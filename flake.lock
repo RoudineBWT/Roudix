@@ -653,11 +653,11 @@
         "scenefx": "scenefx"
       },
       "locked": {
-        "lastModified": 1795938236,
-        "narHash": "sha256-2PWOTkw8i+gj8mfMtk8mnwPVT8TrF+CwmOqTu6nj53g=",
+        "lastModified": 1795947465,
+        "narHash": "sha256-cVPblTi0E97FNMXRIfXrB0ig2rp1BdV9rtvJYkN4eyg=",
         "owner": "mangowm",
         "repo": "mango",
-        "rev": "06f4b52b3ce7bd09b70fb43b8efb3823578c34ee",
+        "rev": "bb2f3038f5e996b998b1839fad89b95d80c0364d",
         "type": "github"
       },
       "original": {
@@ -924,11 +924,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1795939182,
-        "narHash": "sha256-RRQiUqOVF5EReJ6thjp+5f+GMgyb2JFWrZAViScv09E=",
+        "lastModified": 1795946633,
+        "narHash": "sha256-lSgatTed+ofEL/6XkmQU2swy73GQnRZQMU3AtrGQ47Y=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a89db7cdd961e2c9342bb985b48d3aca8050f454",
+        "rev": "1dac8ef6dcc0130b2c4ffeae0da974133d59438a",
         "type": "github"
       },
       "original": {
@@ -1380,11 +1380,11 @@
         "rust-overlay": "rust-overlay_4"
       },
       "locked": {
-        "lastModified": 1795912426,
-        "narHash": "sha256-VItjrq9nacACVT6s22x9EikSGrwCn2U6s0bb82KgCZg=",
+        "lastModified": 1795946839,
+        "narHash": "sha256-f869RQnNyxgGJSzl1SqB5mKhl6Ce52aeQMnckQDDJfM=",
         "owner": "sonorahq",
         "repo": "sonora",
-        "rev": "b9a57ee2ef4a4923f8898598d539858f5dc6086e",
+        "rev": "2259b456baab5150c90483cd713c27dff6789ba0",
         "type": "github"
       },
       "original": {
