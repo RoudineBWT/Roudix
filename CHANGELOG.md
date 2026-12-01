@@ -7,6 +7,14 @@ once they build, then to `main` — so an entry shows up here when it reaches `m
 
 ## [Unreleased]
 
+## [2026.12.01] - 2026-12-01
+
+### Changed
+- feat(icon-theme): add symbolic icons and update index.theme
+- feat(cosmic): add Polkit agent for GUI authentication prompts
+- feat(roudix-icon-theme): add Roudix and Roudix-Light icon themes
+- fix(hosts): correct typo in console keyMap
+
 ## [2026.11.21] - 2026-11-21
 
 ### Changed
