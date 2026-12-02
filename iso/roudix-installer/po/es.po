@@ -1229,6 +1229,10 @@ msgid "Faugus Launcher"
 msgstr "Faugus Launcher"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Epic Games Launcher"
+msgstr "Epic Games Launcher"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Prism Launcher (Minecraft)"
 msgstr "Prism Launcher (Minecraft)"
 

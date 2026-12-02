@@ -37,7 +37,7 @@
 - 全系统提供 `ffmpegthumbnailer`（文件管理器中的视频缩略图）
 - KDE 上使用 `protonup-qt`，其他桌面环境使用 `protonplus`
 - Heroic、Lutris、Faugus Launcher、Prism Launcher（Minecraft，或使用 Modrinth App 作为替代 — `roudix.gaming.apps.modrinth.enable`）以及 Vintage Story（通过 roudix-caches）
-- 每个游戏应用都可通过 `roudix.gaming.apps.<lutris|heroic|faugus|prismlauncher|vintagestory|mangohud>.enable` 单独启用/禁用（默认全部为 `true`）
+- 每个游戏应用都可通过 `roudix.gaming.apps.<lutris|heroic|faugus|epic|prismlauncher|vintagestory|mangohud>.enable` 单独启用/禁用（默认全部为 `true`）
 - 可选的 [Millennium](https://github.com/SteamClientHomebrew/Millennium) 魔改 Steam 客户端（主题 + 插件）— 默认关闭，通过 `roudix.gaming.steam.millennium.enable = true` 启用（或在安装程序中启用）。非官方 mod；`game-performance` 的沙盒调整和 Proton 兼容工具仍可正常使用，改回 `false` 即可恢复原版 Steam
 - 可选的类主机游戏模式：`roudix.gaming.gamescopeSession.enable` 会在登录界面添加一个 "Steam (Gaming Mode)" 会话（在 gamescope 中运行 Steam Big Picture，支持 VRR/HDR/MangoApp，启动时检测刷新率）。在 Steam 中点击"切换到桌面"会打开你的桌面，而 "Return to Gaming Mode" 应用可以直接返回游戏，无需经过登录界面。基于 GLF-OS；支持 niri、umbriel、GNOME、KDE、Hyprland 和 MangoWC
 - 可选的 Decky Loader（Steam 插件），通过 `roudix.gaming.gamescopeSession.decky.enable` 启用，从 Jovian-NixOS 的 flake input 获取（用 `nix flake update jovian` 更新，无需手动维护 sha）；没有二进制缓存，因此首次重建时会在本地编译

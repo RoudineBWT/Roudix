@@ -8,6 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: roudix-kernel-switcher\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 22:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -154,16 +155,27 @@ msgid "Variants"
 msgstr ""
 
 #: roudix-kernel-switcher.py
-#, python-brace-format
-msgid "Kernel source: {source}"
+msgid "Search kernels"
 msgstr ""
 
 #: roudix-kernel-switcher.py
-msgid "Nvidia options"
+msgid "About Kernel Switcher"
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "Quit"
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "Active kernel"
 msgstr ""
 
 #: roudix-kernel-switcher.py
 msgid "Kernel source"
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "Nvidia options"
 msgstr ""
 
 #: roudix-kernel-switcher.py
@@ -182,11 +194,27 @@ msgid ""
 msgstr ""
 
 #: roudix-kernel-switcher.py
-msgid "Select a kernel variant above."
+msgid "No results"
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "No kernel matches your search."
 msgstr ""
 
 #: roudix-kernel-switcher.py
 msgid "Apply & Rebuild"
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "Done"
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "Details"
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "Building…"
 msgstr ""
 
 #: roudix-kernel-switcher.py
@@ -206,7 +234,11 @@ msgid ""
 msgstr ""
 
 #: roudix-kernel-switcher.py
-msgid "Active kernel"
+msgid "Active"
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "Select a kernel variant above."
 msgstr ""
 
 #: roudix-kernel-switcher.py
@@ -216,10 +248,6 @@ msgstr ""
 
 #: roudix-kernel-switcher.py
 msgid "Nvidia options changed."
-msgstr ""
-
-#: roudix-kernel-switcher.py
-msgid "Already the active kernel."
 msgstr ""
 
 #: roudix-kernel-switcher.py
@@ -250,7 +278,7 @@ msgid "✗ Error writing config: {error}"
 msgstr ""
 
 #: roudix-kernel-switcher.py
-msgid "Building…"
+msgid "Your NixOS configuration is being rebuilt. This may take a few minutes."
 msgstr ""
 
 #: roudix-kernel-switcher.py
@@ -280,8 +308,12 @@ msgid "ERROR: {error}"
 msgstr ""
 
 #: roudix-kernel-switcher.py
+msgid "Kernel switched"
+msgstr ""
+
+#: roudix-kernel-switcher.py
 #, python-brace-format
-msgid "✓ Done — reboot to apply {kernel}."
+msgid "Reboot to start using {kernel}."
 msgstr ""
 
 #: roudix-kernel-switcher.py
@@ -289,11 +321,23 @@ msgid "✓ Rebuild completed successfully. Reboot to apply changes."
 msgstr ""
 
 #: roudix-kernel-switcher.py
+msgid "Build failed"
+msgstr ""
+
+#: roudix-kernel-switcher.py
 #, python-brace-format
-msgid "✗ Build failed (exit {rc}). See log."
+msgid "Exit code {rc}. See the details below."
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "Back"
 msgstr ""
 
 #: roudix-kernel-switcher.py
 #, python-brace-format
 msgid "✗ Rebuild failed (exit code {rc})."
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "Switch between CachyOS kernel variants"
 msgstr ""

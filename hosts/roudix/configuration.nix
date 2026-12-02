@@ -90,6 +90,7 @@
   roudix.gaming.apps.lutris.enable        = lib.mkDefault false;
   roudix.gaming.apps.heroic.enable        = lib.mkDefault false;
   roudix.gaming.apps.faugus.enable        = lib.mkDefault false;
+  roudix.gaming.apps.epic.enable          = lib.mkDefault false;
   roudix.gaming.apps.prismlauncher.enable = lib.mkDefault false;
   roudix.gaming.apps.modrinth.enable      = lib.mkDefault false;
   roudix.gaming.apps.vintagestory.enable  = lib.mkDefault false;

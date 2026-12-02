@@ -66,6 +66,7 @@ in
     ]
     ++ lib.optional apps.heroic.enable heroic
     ++ lib.optional apps.faugus.enable (callPackage "${roudixPkgs}/faugus" {})
+    ++ lib.optional apps.epic.enable (callPackage "${roudixPkgs}/epic-games-launcher" {})
     ++ lib.optional apps.prismlauncher.enable prismlauncher
     ++ lib.optional apps.modrinth.enable modrinth-app
     ++ lib.optional apps.lutris.enable lutris

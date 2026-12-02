@@ -112,6 +112,12 @@ in
       defaultText = lib.literalExpression "config.roudix.gaming.enable";
       description = "Installer Faugus Launcher.";
     };
+    epic.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = config.roudix.gaming.enable;
+      defaultText = lib.literalExpression "config.roudix.gaming.enable";
+      description = "Installer Epic Games Launcher (build Linux officiel, via roudix-caches).";
+    };
     prismlauncher.enable = lib.mkOption {
       type = lib.types.bool;
       default = config.roudix.gaming.enable;

@@ -166,6 +166,7 @@
   roudix.gaming.apps.lutris.enable        = false;
   roudix.gaming.apps.heroic.enable        = false;
   roudix.gaming.apps.faugus.enable        = false;
+  roudix.gaming.apps.epic.enable          = false; # Epic Games Launcher (official Linux build, via roudix-caches)
   roudix.gaming.apps.prismlauncher.enable = false;
   roudix.gaming.apps.modrinth.enable      = false; # alternative to Prism Launcher
   roudix.gaming.apps.vintagestory.enable  = false;

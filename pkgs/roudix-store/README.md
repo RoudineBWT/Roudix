@@ -8,9 +8,17 @@ Nobara's [dnf-app-center](https://github.com/Nobara-Project/dnf-app-center)
 
 ![Nix tab](../../assets/screenshot/roudix-store-nix.png)
 
+App page, with the *Source* chooser open:
+
+![Nix app page](../../assets/screenshot/roudix-store-nix-app.png)
+
 **Flatpak tab** — Flathub apps, with a *Source* chooser for the system or user installation:
 
 ![Flatpak tab](../../assets/screenshot/roudix-store-flatpak.png)
+
+App page, with the *Source* chooser open:
+
+![Flatpak app page](../../assets/screenshot/roudix-store-flatpak-app.png)
 
 - Catalog / icons: `nixos-appstream-data` (flake input), via libappstream.
 - Search beyond AppStream apps: nixpkgs `packages.json.br`, cached 7 days.

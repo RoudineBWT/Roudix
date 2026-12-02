@@ -3,6 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: roudix-kernel-switcher\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 22:08+0000\n"
 "PO-Revision-Date: 2026-10-23 00:00+0000\n"
 "Last-Translator: Claude\n"
 "Language-Team: Hindi\n"
@@ -156,17 +157,28 @@ msgid "Variants"
 msgstr "वेरिएंट"
 
 #: roudix-kernel-switcher.py
-#, python-brace-format
-msgid "Kernel source: {source}"
-msgstr "कर्नल स्रोत: {source}"
+msgid "Search kernels"
+msgstr ""
 
 #: roudix-kernel-switcher.py
-msgid "Nvidia options"
-msgstr "Nvidia विकल्प"
+msgid "About Kernel Switcher"
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "Quit"
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "Active kernel"
+msgstr "सक्रिय कर्नल"
 
 #: roudix-kernel-switcher.py
 msgid "Kernel source"
 msgstr "कर्नेल स्रोत"
+
+#: roudix-kernel-switcher.py
+msgid "Nvidia options"
+msgstr "Nvidia विकल्प"
 
 #: roudix-kernel-switcher.py
 msgid ""
@@ -188,12 +200,28 @@ msgstr ""
 "समय लगता है।"
 
 #: roudix-kernel-switcher.py
-msgid "Select a kernel variant above."
-msgstr "ऊपर से कोई कर्नल वेरिएंट चुनें।"
+msgid "No results"
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "No kernel matches your search."
+msgstr ""
 
 #: roudix-kernel-switcher.py
 msgid "Apply & Rebuild"
 msgstr "लागू करें और रीबिल्ड करें"
+
+#: roudix-kernel-switcher.py
+msgid "Done"
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "Details"
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "Building…"
+msgstr "बिल्ड हो रहा है…"
 
 #: roudix-kernel-switcher.py
 msgid "Chaotic-Nyx (GPU: nvidia)"
@@ -216,8 +244,12 @@ msgstr ""
 "अधिक समय लगता है।"
 
 #: roudix-kernel-switcher.py
-msgid "Active kernel"
-msgstr "सक्रिय कर्नल"
+msgid "Active"
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "Select a kernel variant above."
+msgstr "ऊपर से कोई कर्नल वेरिएंट चुनें।"
 
 #: roudix-kernel-switcher.py
 #, python-brace-format
@@ -227,10 +259,6 @@ msgstr "इस पर स्विच होगा: {variant}"
 #: roudix-kernel-switcher.py
 msgid "Nvidia options changed."
 msgstr "Nvidia विकल्प बदले गए।"
-
-#: roudix-kernel-switcher.py
-msgid "Already the active kernel."
-msgstr "यह पहले से सक्रिय कर्नल है।"
 
 #: roudix-kernel-switcher.py
 #, python-brace-format
@@ -260,8 +288,8 @@ msgid "✗ Error writing config: {error}"
 msgstr "✗ कॉन्फ़िगरेशन लिखने में त्रुटि: {error}"
 
 #: roudix-kernel-switcher.py
-msgid "Building…"
-msgstr "बिल्ड हो रहा है…"
+msgid "Your NixOS configuration is being rebuilt. This may take a few minutes."
+msgstr ""
 
 #: roudix-kernel-switcher.py
 msgid "Important Notices:"
@@ -290,20 +318,51 @@ msgid "ERROR: {error}"
 msgstr "त्रुटि: {error}"
 
 #: roudix-kernel-switcher.py
+msgid "Kernel switched"
+msgstr ""
+
+#: roudix-kernel-switcher.py
 #, python-brace-format
-msgid "✓ Done — reboot to apply {kernel}."
-msgstr "✓ हो गया — {kernel} लागू करने के लिए रीबूट करें।"
+msgid "Reboot to start using {kernel}."
+msgstr ""
 
 #: roudix-kernel-switcher.py
 msgid "✓ Rebuild completed successfully. Reboot to apply changes."
 msgstr "✓ रीबिल्ड सफलतापूर्वक पूरा हुआ। बदलाव लागू करने के लिए रीबूट करें।"
 
 #: roudix-kernel-switcher.py
+msgid "Build failed"
+msgstr ""
+
+#: roudix-kernel-switcher.py
 #, python-brace-format
-msgid "✗ Build failed (exit {rc}). See log."
-msgstr "✗ बिल्ड विफल रहा (एग्ज़िट कोड {rc})। लॉग देखें।"
+msgid "Exit code {rc}. See the details below."
+msgstr ""
+
+#: roudix-kernel-switcher.py
+msgid "Back"
+msgstr ""
 
 #: roudix-kernel-switcher.py
 #, python-brace-format
 msgid "✗ Rebuild failed (exit code {rc})."
 msgstr "✗ रीबिल्ड विफल रहा (एग्ज़िट कोड {rc})।"
+
+#: roudix-kernel-switcher.py
+msgid "Switch between CachyOS kernel variants"
+msgstr ""
+
+#, python-brace-format
+#~ msgid "Kernel source: {source}"
+#~ msgstr "कर्नल स्रोत: {source}"
+
+#~ msgid "Already the active kernel."
+#~ msgstr "यह पहले से सक्रिय कर्नल है।"
+
+#, python-brace-format
+#~ msgid "✓ Done — reboot to apply {kernel}."
+#~ msgstr "✓ हो गया — {kernel} लागू करने के लिए रीबूट करें।"
+
+#, python-brace-format
+#~ msgid "✗ Build failed (exit {rc}). See log."
+#~ msgstr "✗ बिल्ड विफल रहा (एग्ज़िट कोड {rc})। लॉग देखें।"

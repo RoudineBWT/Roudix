@@ -142,6 +142,7 @@ Edita `hosts/roudix/local.nix` para que coincida con tu hardware:
   # roudix.gaming.apps.lutris.enable        = false;
   # roudix.gaming.apps.heroic.enable        = false;
   # roudix.gaming.apps.faugus.enable        = false;
+  # roudix.gaming.apps.epic.enable          = false;
   # roudix.gaming.apps.prismlauncher.enable = false;
   # roudix.gaming.apps.vintagestory.enable  = false;
   # roudix.gaming.apps.mangohud.enable      = false;

@@ -429,6 +429,7 @@ class OptionsPage(Adw.NavigationPage):
             ("lutris", tr_noop("Lutris"), state.gaming_apps_lutris),
             ("heroic", tr_noop("Heroic Games Launcher (Epic/GOG/Amazon)"), state.gaming_apps_heroic),
             ("faugus", tr_noop("Faugus Launcher"), state.gaming_apps_faugus),
+            ("epic", tr_noop("Epic Games Launcher"), state.gaming_apps_epic),
             ("prismlauncher", tr_noop("Prism Launcher (Minecraft)"), state.gaming_apps_prismlauncher),
             ("modrinth", tr_noop("Modrinth App (alternative to Prism)"), state.gaming_apps_modrinth),
             ("vintagestory", tr_noop("Vintage Story"), state.gaming_apps_vintagestory),
@@ -1403,6 +1404,7 @@ class OptionsPage(Adw.NavigationPage):
         s.gaming_apps_lutris = self.gaming_apps_rows["lutris"].get_active()
         s.gaming_apps_heroic = self.gaming_apps_rows["heroic"].get_active()
         s.gaming_apps_faugus = self.gaming_apps_rows["faugus"].get_active()
+        s.gaming_apps_epic = self.gaming_apps_rows["epic"].get_active()
         s.gaming_apps_prismlauncher = self.gaming_apps_rows["prismlauncher"].get_active()
         s.gaming_apps_modrinth = self.gaming_apps_rows["modrinth"].get_active()
         s.gaming_apps_vintagestory = self.gaming_apps_rows["vintagestory"].get_active()
