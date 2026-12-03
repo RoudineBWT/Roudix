@@ -63,6 +63,7 @@ OPTION_TO_ATTR = {
     "roudix.gaming.apps.prismlauncher.enable": "gaming_apps_prismlauncher",
     "roudix.gaming.apps.modrinth.enable": "gaming_apps_modrinth",
     "roudix.gaming.apps.vintagestory.enable": "gaming_apps_vintagestory",
+    "roudix.gaming.apps.bedrock.enable": "gaming_apps_bedrock",
     "roudix.gaming.apps.mangohud.enable": "gaming_apps_mangohud",
     "roudix.gaming.steam.millennium.enable": "gaming_steam_millennium",
     "roudix.mesa.useGit": "mesa_use_git",

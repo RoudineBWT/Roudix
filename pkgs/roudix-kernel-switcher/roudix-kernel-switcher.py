@@ -54,6 +54,23 @@ def setup_logging():
 
 log = logging.getLogger("roudix-kernel-switcher")
 
+
+def reset_log():
+    """Start the persistent log afresh. Called when a rebuild launched from the app
+    begins, so switcher.log only holds the latest run instead of growing for ever."""
+    for h in logging.getLogger().handlers:
+        if isinstance(h, logging.FileHandler) and h.baseFilename == os.path.abspath(LOG_FILE):
+            h.acquire()
+            try:
+                h.flush()
+                if h.stream:
+                    h.stream.truncate(0)
+                    h.stream.seek(0)
+            except OSError:
+                pass  # a log we cannot truncate must never break the rebuild
+            finally:
+                h.release()
+
 # ── translations (gettext) ───────────────────────────────────────────────────
 # Messages are written in English: tr("…"). Catalogs live in po/<lang>.po and the Nix
 # package compiles them to share/locale/<lang>/LC_MESSAGES/roudix-kernel-switcher.mo. The language
@@ -694,6 +711,7 @@ class KernelPage(Adw.Bin):
         self._term_line(tr("No issues currently reported."), "info")
         self._term_line("", "dim")
         self._term_line("=" * 50, "section")
+        reset_log()
         threading.Thread(target=self._run_rebuild, daemon=True).start()
 
     # ── Rebuild ───────────────────────────────────────────────────────────

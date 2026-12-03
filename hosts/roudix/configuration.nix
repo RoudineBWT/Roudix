@@ -94,6 +94,7 @@
   roudix.gaming.apps.prismlauncher.enable = lib.mkDefault false;
   roudix.gaming.apps.modrinth.enable      = lib.mkDefault false;
   roudix.gaming.apps.vintagestory.enable  = lib.mkDefault false;
+  roudix.gaming.apps.bedrock.enable       = lib.mkDefault false;
   roudix.gaming.apps.mangohud.enable      = lib.mkDefault false;
   # Umbriel only: Discord/Telegram/Spotify as named scratchpads (show/
   # hide/toggle via keybind) instead of tiled in a fixed spot. See

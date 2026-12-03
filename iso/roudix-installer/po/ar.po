@@ -229,6 +229,14 @@ msgid "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
 msgstr "نواة OGC من Bazzite (يجب تسجيل مفتاح Universal Blue بعد التثبيت)"
 
 #: src/roudix_installer/choices.py
+msgid ""
+"openSUSE kernel (no MOK; openSUSE's CA goes in the firmware db after the "
+"install)"
+msgstr ""
+"نواة openSUSE (بلا MOK؛ تُضاف CA الخاصة بـ openSUSE إلى db في الفيرموير بعد "
+"التثبيت)"
+
+#: src/roudix_installer/choices.py
 msgid "Automatic (Limine decides)"
 msgstr "تلقائي (يقرر Limine)"
 
@@ -1237,6 +1245,10 @@ msgid "Vintage Story"
 msgstr "Vintage Story"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Minecraft Bedrock (BedrockOnLinux)"
+msgstr "Minecraft Bedrock (BedrockOnLinux)"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "MangoHud (in-game perf overlay)"
 msgstr "MangoHud (عرض الأداء داخل اللعبة)"
 
@@ -1372,7 +1384,7 @@ msgstr ""
 msgid "EAC Linux v2 boot entry (experimental)"
 msgstr "إدخال إقلاع EAC Linux v2 (تجريبي)"
 
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/pages/options.py
 msgid ""
 "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs Secure "
 "Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
@@ -1558,8 +1570,9 @@ msgid "Chatterino2 (third-party Twitch chat)"
 msgstr "Chatterino2 (دردشة Twitch من جهة خارجية)"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "NVIDIA GPU: only Bazzite ships signed NVIDIA modules"
-msgstr "بطاقة NVIDIA: وحده Bazzite يوفّر وحدات NVIDIA موقّعة"
+msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
+msgstr ""
+"بطاقة NVIDIA: وحدات NVIDIA الموقّعة من Bazzite هي الوحيدة التي جرى اختبارها"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
@@ -1685,6 +1698,14 @@ msgstr "إضافات الألعاب"
 #: src/roudix_installer/questions.py
 msgid "Features"
 msgstr "الميزات"
+
+#: src/roudix_installer/questions.py
+msgid ""
+"Separate “NixOS EAC” entry on a Fedora/Bazzite/openSUSE-signed kernel. Needs "
+"Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+msgstr ""
+"إدخال «NixOS EAC» منفصل بنواة موقّعة من Fedora أو Bazzite أو openSUSE. يتطلب "
+"Secure Boot وTPM 2.0؛ ولم تؤكد Epic بعد أنها تقبل ذلك."
 
 #: src/roudix_installer/questions.py
 msgid "Content-creation tools"

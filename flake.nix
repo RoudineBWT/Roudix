@@ -188,13 +188,23 @@
       url = "github:sonorahq/sonora";
     };
 
+    # BedrockOnLinux — launcher for Minecraft Bedrock (Windows build, via
+    # WineGDK) with real Xbox sign-in, Friends and Realms. Only used by
+    # roudix.gaming.apps.bedrock.enable. Follows our nixpkgs as its README
+    # recommends: the package is only the launcher wrapper, the Wine engine
+    # and the game are downloaded at first launch.
+    bedrock-on-linux = {
+      url = "github:Wyze3306/BedrockOnLinux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # EAC Linux v2 boot path: a separate "NixOS EAC" boot entry running a
     # Fedora/Bazzite-signed kernel (modules/system/boot/secure-boot.nix,
     # docs/secure-boot-eac.md). Pinned to a commit on purpose — it writes to
     # the ESP and the firmware boot entries, so it only moves when we bump it
     # after reading the diff. It stays inert unless roudix.boot.eac.enable.
     eacnix = {
-      url = "github:RoudineBWT/eacnix";
+      url = "github:RoudineBWT/roudix-eac";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

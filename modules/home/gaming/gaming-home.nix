@@ -71,6 +71,7 @@ in
     ++ lib.optional apps.modrinth.enable modrinth-app
     ++ lib.optional apps.lutris.enable lutris
     ++ lib.optional apps.vintagestory.enable vintagestory
+    ++ lib.optional apps.bedrock.enable inputs.bedrock-on-linux.packages.${pkgs.stdenv.hostPlatform.system}.default
     ++ lib.optional apps.mangohud.enable mangohud
   );
 }

@@ -150,6 +150,7 @@ Edit `hosts/roudix/local.nix` to match your hardware:
   # roudix.gaming.apps.epic.enable          = false;
   # roudix.gaming.apps.prismlauncher.enable = false;
   # roudix.gaming.apps.vintagestory.enable  = false;
+  # roudix.gaming.apps.bedrock.enable       = false;
   # roudix.gaming.apps.mangohud.enable      = false;
 
   # ── Bare-compositor integration (niri/hyprland/mangowc/umbriel only) ───────

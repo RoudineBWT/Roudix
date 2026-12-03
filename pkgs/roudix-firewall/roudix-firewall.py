@@ -39,6 +39,23 @@ ANSI_ESCAPE = re.compile(r"\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])")
 log = logging.getLogger("roudix-firewall")
 
 
+def reset_log():
+    """Start the persistent log afresh. Called when a rebuild launched from the app
+    begins, so firewall.log only holds the latest run instead of growing for ever."""
+    for h in logging.getLogger().handlers:
+        if isinstance(h, logging.FileHandler) and h.baseFilename == os.path.abspath(LOG_FILE):
+            h.acquire()
+            try:
+                h.flush()
+                if h.stream:
+                    h.stream.truncate(0)
+                    h.stream.seek(0)
+            except OSError:
+                pass  # a log we cannot truncate must never break the rebuild
+            finally:
+                h.release()
+
+
 def setup_logging():
     os.makedirs(LOG_DIR, exist_ok=True)
     logging.basicConfig(
@@ -293,6 +310,7 @@ class RebuildDialog(Adw.Dialog):
 
     def _run(self):
         cmd = fw.rebuild_command()
+        reset_log()
         log.info("Running: %s", " ".join(cmd))
         GLib.idle_add(self._line, "$ " + " ".join(cmd), "dim")
         rc = 1

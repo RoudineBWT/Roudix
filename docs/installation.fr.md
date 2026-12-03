@@ -150,6 +150,7 @@ Modifiez `hosts/roudix/local.nix` pour correspondre à votre matériel :
   # roudix.gaming.apps.epic.enable          = false;
   # roudix.gaming.apps.prismlauncher.enable = false;
   # roudix.gaming.apps.vintagestory.enable  = false;
+  # roudix.gaming.apps.bedrock.enable       = false;
   # roudix.gaming.apps.mangohud.enable      = false;
 
   # ── Intégration compositeur nu (niri/hyprland/mangowc/umbriel uniquement) ───────

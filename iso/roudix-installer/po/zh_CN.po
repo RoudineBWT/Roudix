@@ -227,6 +227,12 @@ msgid "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
 msgstr "Bazzite OGC 内核（安装后需注册 Universal Blue 的密钥）"
 
 #: src/roudix_installer/choices.py
+msgid ""
+"openSUSE kernel (no MOK; openSUSE's CA goes in the firmware db after the "
+"install)"
+msgstr "openSUSE 内核（无需 MOK；安装后 openSUSE 的 CA 会写入固件 db）"
+
+#: src/roudix_installer/choices.py
 msgid "Automatic (Limine decides)"
 msgstr "自动（由 Limine 决定）"
 
@@ -1229,6 +1235,10 @@ msgid "Vintage Story"
 msgstr "Vintage Story"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Minecraft Bedrock (BedrockOnLinux)"
+msgstr "Minecraft Bedrock (BedrockOnLinux)"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "MangoHud (in-game perf overlay)"
 msgstr "MangoHud（游戏内性能显示）"
 
@@ -1362,7 +1372,7 @@ msgstr ""
 msgid "EAC Linux v2 boot entry (experimental)"
 msgstr "EAC Linux v2 启动项（实验性）"
 
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/pages/options.py
 msgid ""
 "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs Secure "
 "Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
@@ -1547,8 +1557,8 @@ msgid "Chatterino2 (third-party Twitch chat)"
 msgstr "Chatterino2（第三方 Twitch 聊天）"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "NVIDIA GPU: only Bazzite ships signed NVIDIA modules"
-msgstr "NVIDIA 显卡：只有 Bazzite 提供已签名的 NVIDIA 模块"
+msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
+msgstr "NVIDIA 显卡：Bazzite 已签名的 NVIDIA 模块是经过测试的"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
@@ -1672,6 +1682,14 @@ msgstr "游戏附加项"
 #: src/roudix_installer/questions.py
 msgid "Features"
 msgstr "功能"
+
+#: src/roudix_installer/questions.py
+msgid ""
+"Separate “NixOS EAC” entry on a Fedora/Bazzite/openSUSE-signed kernel. Needs "
+"Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+msgstr ""
+"单独的“NixOS EAC”启动项，使用由 Fedora、Bazzite 或 openSUSE 签名的内核。需要 "
+"Secure Boot 和 TPM 2.0；Epic 尚未确认会接受这种方式。"
 
 #: src/roudix_installer/questions.py
 msgid "Content-creation tools"

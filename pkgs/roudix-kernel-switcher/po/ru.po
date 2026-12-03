@@ -162,15 +162,15 @@ msgstr "Варианты"
 
 #: roudix-kernel-switcher.py
 msgid "Search kernels"
-msgstr ""
+msgstr "Поиск ядер"
 
 #: roudix-kernel-switcher.py
 msgid "About Kernel Switcher"
-msgstr ""
+msgstr "О программе Kernel Switcher"
 
 #: roudix-kernel-switcher.py
 msgid "Quit"
-msgstr ""
+msgstr "Выйти"
 
 #: roudix-kernel-switcher.py
 msgid "Active kernel"
@@ -205,11 +205,11 @@ msgstr ""
 
 #: roudix-kernel-switcher.py
 msgid "No results"
-msgstr ""
+msgstr "Ничего не найдено"
 
 #: roudix-kernel-switcher.py
 msgid "No kernel matches your search."
-msgstr ""
+msgstr "Ни одно ядро не соответствует запросу."
 
 #: roudix-kernel-switcher.py
 msgid "Apply & Rebuild"
@@ -217,11 +217,11 @@ msgstr "Применить и пересобрать"
 
 #: roudix-kernel-switcher.py
 msgid "Done"
-msgstr ""
+msgstr "Готово"
 
 #: roudix-kernel-switcher.py
 msgid "Details"
-msgstr ""
+msgstr "Подробности"
 
 #: roudix-kernel-switcher.py
 msgid "Building…"
@@ -249,7 +249,7 @@ msgstr ""
 
 #: roudix-kernel-switcher.py
 msgid "Active"
-msgstr ""
+msgstr "Активно"
 
 #: roudix-kernel-switcher.py
 msgid "Select a kernel variant above."
@@ -294,7 +294,7 @@ msgstr "✗ Ошибка записи конфигурации: {error}"
 
 #: roudix-kernel-switcher.py
 msgid "Your NixOS configuration is being rebuilt. This may take a few minutes."
-msgstr ""
+msgstr "Ваша конфигурация NixOS пересобирается. Это может занять несколько минут."
 
 #: roudix-kernel-switcher.py
 msgid "Important Notices:"
@@ -324,12 +324,12 @@ msgstr "ОШИБКА: {error}"
 
 #: roudix-kernel-switcher.py
 msgid "Kernel switched"
-msgstr ""
+msgstr "Ядро переключено"
 
 #: roudix-kernel-switcher.py
 #, python-brace-format
 msgid "Reboot to start using {kernel}."
-msgstr ""
+msgstr "Перезагрузитесь, чтобы начать использовать {kernel}."
 
 #: roudix-kernel-switcher.py
 msgid "✓ Rebuild completed successfully. Reboot to apply changes."
@@ -339,16 +339,16 @@ msgstr ""
 
 #: roudix-kernel-switcher.py
 msgid "Build failed"
-msgstr ""
+msgstr "Сборка не удалась"
 
 #: roudix-kernel-switcher.py
 #, python-brace-format
 msgid "Exit code {rc}. See the details below."
-msgstr ""
+msgstr "Код завершения {rc}. Подробности ниже."
 
 #: roudix-kernel-switcher.py
 msgid "Back"
-msgstr ""
+msgstr "Назад"
 
 #: roudix-kernel-switcher.py
 #, python-brace-format
@@ -357,7 +357,7 @@ msgstr "✗ Пересборка не удалась (код завершени�
 
 #: roudix-kernel-switcher.py
 msgid "Switch between CachyOS kernel variants"
-msgstr ""
+msgstr "Переключение между вариантами ядра CachyOS"
 
 #, python-brace-format
 #~ msgid "Kernel source: {source}"

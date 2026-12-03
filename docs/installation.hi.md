@@ -145,6 +145,7 @@ cp modules/system/boot/boot.local.nix.example modules/system/boot/boot.local.nix
   # roudix.gaming.apps.epic.enable          = false;
   # roudix.gaming.apps.prismlauncher.enable = false;
   # roudix.gaming.apps.vintagestory.enable  = false;
+  # roudix.gaming.apps.bedrock.enable       = false;
   # roudix.gaming.apps.mangohud.enable      = false;
 
   # ── बिना DE वाले कंपोज़िटर का इंटीग्रेशन (केवल niri/hyprland/mangowc/umbriel) ───────

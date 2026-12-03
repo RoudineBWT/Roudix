@@ -133,6 +133,7 @@ class InstallState:
     gaming_apps_prismlauncher: bool = False # roudix.gaming.apps.prismlauncher.enable
     gaming_apps_modrinth: bool = False      # roudix.gaming.apps.modrinth.enable — alt. to Prism
     gaming_apps_vintagestory: bool = False  # roudix.gaming.apps.vintagestory.enable
+    gaming_apps_bedrock: bool = False       # roudix.gaming.apps.bedrock.enable — Minecraft Bedrock (BedrockOnLinux)
     gaming_apps_mangohud: bool = False      # roudix.gaming.apps.mangohud.enable
     gaming_steam_millennium: bool = False   # roudix.gaming.steam.millennium.enable — modded Steam client, off by default
     timezone: str = "Europe/Brussels"
@@ -167,7 +168,7 @@ class InstallState:
     boot_resolution: str = "auto"    # roudix.boot.menuResolution — "auto" | "<w>x<h>" (Limine menu; main screen with several screens)
     secure_boot: bool = False        # roudix.boot.secureBoot.enable — sign the bootloader (Limine with sbctl, systemd-boot with lanzaboote; UEFI only). Keys are created at install, enrolling them in the firmware stays manual
     eac_enable: bool = False         # roudix.boot.eac.enable — separate "NixOS EAC" boot entry for EAC Linux v2 (experimental, Limine only)
-    eac_vendor: str = "fedora"       # roudix.boot.eac.vendor — fedora | bazzite
+    eac_vendor: str = "fedora"       # roudix.boot.eac.vendor — fedora | bazzite | opensuse
     plymouth_theme: str = "roudix"   # roudix.boot.plymouth.theme — roudix | roudix-spin | roudix-gradient | roudix-ember | roudix-panda | none (= plymouth.enable false)
     matrix_client: str = "none"      # none | element | cinny
     discord: str = "none"            # roudix.discord — vencord | vanilla | vesktop | none

@@ -433,6 +433,7 @@ class OptionsPage(Adw.NavigationPage):
             ("prismlauncher", tr_noop("Prism Launcher (Minecraft)"), state.gaming_apps_prismlauncher),
             ("modrinth", tr_noop("Modrinth App (alternative to Prism)"), state.gaming_apps_modrinth),
             ("vintagestory", tr_noop("Vintage Story"), state.gaming_apps_vintagestory),
+            ("bedrock", tr_noop("Minecraft Bedrock (BedrockOnLinux)"), state.gaming_apps_bedrock),
             ("mangohud", tr_noop("MangoHud (in-game perf overlay)"), state.gaming_apps_mangohud),
         ):
             row = Adw.SwitchRow(title=tr(title))
@@ -1107,7 +1108,7 @@ class OptionsPage(Adw.NavigationPage):
             self._set_combo_value(self.eac_vendor_row, "bazzite")
         self.eac_vendor_row.set_sensitive(not nvidia)
         self.eac_vendor_row.set_subtitle(
-            tr("NVIDIA GPU: only Bazzite ships signed NVIDIA modules") if nvidia else ""
+            tr("NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones") if nvidia else ""
         )
 
     def _sync_other_os_rows(self):
@@ -1408,6 +1409,7 @@ class OptionsPage(Adw.NavigationPage):
         s.gaming_apps_prismlauncher = self.gaming_apps_rows["prismlauncher"].get_active()
         s.gaming_apps_modrinth = self.gaming_apps_rows["modrinth"].get_active()
         s.gaming_apps_vintagestory = self.gaming_apps_rows["vintagestory"].get_active()
+        s.gaming_apps_bedrock = self.gaming_apps_rows["bedrock"].get_active()
         s.gaming_apps_mangohud = self.gaming_apps_rows["mangohud"].get_active()
         s.mesa_use_git = self.mesa_git_row.get_active()
         s.mesa_git_source = self._selected_value(self.mesa_git_source_row)

@@ -36,7 +36,7 @@
 - `game-performance` 包装器 — 在游戏运行期间切换到专用的 `tuned-adm` 性能配置，通过 `systemd-run --user --scope` cgroup 进行跟踪（因此即使 Steam 重新 fork/分离也不受影响），并在退出时恢复（用法：在 Steam 启动选项中填写 `game-performance %command%`）— 有意禁用 GameMode（在此与 ananicy-cpp 不兼容）
 - 全系统提供 `ffmpegthumbnailer`（文件管理器中的视频缩略图）
 - KDE 上使用 `protonup-qt`，其他桌面环境使用 `protonplus`
-- Heroic、Lutris、Faugus Launcher、Prism Launcher（Minecraft，或使用 Modrinth App 作为替代 — `roudix.gaming.apps.modrinth.enable`）以及 Vintage Story（通过 roudix-caches）
+- Heroic、Lutris、Faugus Launcher、Prism Launcher（Minecraft，或使用 Modrinth App 作为替代 — `roudix.gaming.apps.modrinth.enable`）以及 Vintage Story（通过 roudix-caches），另可选通过 BedrockOnLinux 安装 Minecraft Bedrock（`roudix.gaming.apps.bedrock.enable`，默认关闭 — Xbox 登录、好友、Realms；需拥有该游戏）
 - 每个游戏应用都可通过 `roudix.gaming.apps.<lutris|heroic|faugus|epic|prismlauncher|vintagestory|mangohud>.enable` 单独启用/禁用（默认全部为 `true`）
 - 可选的 [Millennium](https://github.com/SteamClientHomebrew/Millennium) 魔改 Steam 客户端（主题 + 插件）— 默认关闭，通过 `roudix.gaming.steam.millennium.enable = true` 启用（或在安装程序中启用）。非官方 mod；`game-performance` 的沙盒调整和 Proton 兼容工具仍可正常使用，改回 `false` 即可恢复原版 Steam
 - 可选的类主机游戏模式：`roudix.gaming.gamescopeSession.enable` 会在登录界面添加一个 "Steam (Gaming Mode)" 会话（在 gamescope 中运行 Steam Big Picture，支持 VRR/HDR/MangoApp，启动时检测刷新率）。在 Steam 中点击"切换到桌面"会打开你的桌面，而 "Return to Gaming Mode" 应用可以直接返回游戏，无需经过登录界面。基于 GLF-OS；支持 niri、umbriel、GNOME、KDE、Hyprland 和 MangoWC

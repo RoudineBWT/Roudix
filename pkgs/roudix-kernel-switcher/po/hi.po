@@ -158,15 +158,15 @@ msgstr "वेरिएंट"
 
 #: roudix-kernel-switcher.py
 msgid "Search kernels"
-msgstr ""
+msgstr "कर्नल खोजें"
 
 #: roudix-kernel-switcher.py
 msgid "About Kernel Switcher"
-msgstr ""
+msgstr "Kernel Switcher के बारे में"
 
 #: roudix-kernel-switcher.py
 msgid "Quit"
-msgstr ""
+msgstr "बाहर निकलें"
 
 #: roudix-kernel-switcher.py
 msgid "Active kernel"
@@ -201,11 +201,11 @@ msgstr ""
 
 #: roudix-kernel-switcher.py
 msgid "No results"
-msgstr ""
+msgstr "कोई परिणाम नहीं"
 
 #: roudix-kernel-switcher.py
 msgid "No kernel matches your search."
-msgstr ""
+msgstr "आपकी खोज से कोई कर्नल मेल नहीं खाता।"
 
 #: roudix-kernel-switcher.py
 msgid "Apply & Rebuild"
@@ -213,11 +213,11 @@ msgstr "लागू करें और रीबिल्ड करें"
 
 #: roudix-kernel-switcher.py
 msgid "Done"
-msgstr ""
+msgstr "हो गया"
 
 #: roudix-kernel-switcher.py
 msgid "Details"
-msgstr ""
+msgstr "विवरण"
 
 #: roudix-kernel-switcher.py
 msgid "Building…"
@@ -245,7 +245,7 @@ msgstr ""
 
 #: roudix-kernel-switcher.py
 msgid "Active"
-msgstr ""
+msgstr "सक्रिय"
 
 #: roudix-kernel-switcher.py
 msgid "Select a kernel variant above."
@@ -289,7 +289,7 @@ msgstr "✗ कॉन्फ़िगरेशन लिखने में त�
 
 #: roudix-kernel-switcher.py
 msgid "Your NixOS configuration is being rebuilt. This may take a few minutes."
-msgstr ""
+msgstr "आपका NixOS कॉन्फ़िगरेशन दोबारा बनाया जा रहा है। इसमें कुछ मिनट लग सकते हैं।"
 
 #: roudix-kernel-switcher.py
 msgid "Important Notices:"
@@ -319,12 +319,12 @@ msgstr "त्रुटि: {error}"
 
 #: roudix-kernel-switcher.py
 msgid "Kernel switched"
-msgstr ""
+msgstr "कर्नल बदल दिया गया"
 
 #: roudix-kernel-switcher.py
 #, python-brace-format
 msgid "Reboot to start using {kernel}."
-msgstr ""
+msgstr "{kernel} का उपयोग शुरू करने के लिए रीबूट करें।"
 
 #: roudix-kernel-switcher.py
 msgid "✓ Rebuild completed successfully. Reboot to apply changes."
@@ -332,16 +332,16 @@ msgstr "✓ रीबिल्ड सफलतापूर्वक पूरा
 
 #: roudix-kernel-switcher.py
 msgid "Build failed"
-msgstr ""
+msgstr "बिल्ड विफल रहा"
 
 #: roudix-kernel-switcher.py
 #, python-brace-format
 msgid "Exit code {rc}. See the details below."
-msgstr ""
+msgstr "एग्ज़िट कोड {rc}। नीचे विवरण देखें।"
 
 #: roudix-kernel-switcher.py
 msgid "Back"
-msgstr ""
+msgstr "वापस"
 
 #: roudix-kernel-switcher.py
 #, python-brace-format
@@ -350,7 +350,7 @@ msgstr "✗ रीबिल्ड विफल रहा (एग्ज़िट 
 
 #: roudix-kernel-switcher.py
 msgid "Switch between CachyOS kernel variants"
-msgstr ""
+msgstr "CachyOS कर्नल वेरिएंट के बीच स्विच करें"
 
 #, python-brace-format
 #~ msgid "Kernel source: {source}"

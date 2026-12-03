@@ -145,6 +145,7 @@ cp modules/system/boot/boot.local.nix.example modules/system/boot/boot.local.nix
   # roudix.gaming.apps.epic.enable          = false;
   # roudix.gaming.apps.prismlauncher.enable = false;
   # roudix.gaming.apps.vintagestory.enable  = false;
+  # roudix.gaming.apps.bedrock.enable       = false;
   # roudix.gaming.apps.mangohud.enable      = false;
 
   # ── Интеграция с «голым» композитором (только niri/hyprland/mangowc/umbriel) ───────

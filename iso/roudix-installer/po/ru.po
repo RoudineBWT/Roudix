@@ -235,6 +235,14 @@ msgstr ""
 "установки)"
 
 #: src/roudix_installer/choices.py
+msgid ""
+"openSUSE kernel (no MOK; openSUSE's CA goes in the firmware db after the "
+"install)"
+msgstr ""
+"Ядро openSUSE (без MOK; CA openSUSE добавляется в db прошивки после "
+"установки)"
+
+#: src/roudix_installer/choices.py
 msgid "Automatic (Limine decides)"
 msgstr "Автоматически (решает Limine)"
 
@@ -1246,6 +1254,10 @@ msgid "Vintage Story"
 msgstr "Vintage Story"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Minecraft Bedrock (BedrockOnLinux)"
+msgstr "Minecraft Bedrock (BedrockOnLinux)"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "MangoHud (in-game perf overlay)"
 msgstr "MangoHud (оверлей производительности в играх)"
 
@@ -1381,7 +1393,7 @@ msgstr ""
 msgid "EAC Linux v2 boot entry (experimental)"
 msgstr "Пункт загрузки EAC Linux v2 (экспериментально)"
 
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/pages/options.py
 msgid ""
 "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs Secure "
 "Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
@@ -1570,8 +1582,8 @@ msgid "Chatterino2 (third-party Twitch chat)"
 msgstr "Chatterino2 (сторонний чат Twitch)"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "NVIDIA GPU: only Bazzite ships signed NVIDIA modules"
-msgstr "Видеокарта NVIDIA: подписанные модули NVIDIA есть только у Bazzite"
+msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
+msgstr "Видеокарта NVIDIA: протестированы подписанные модули NVIDIA от Bazzite"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
@@ -1697,6 +1709,15 @@ msgstr "Игровые дополнения"
 #: src/roudix_installer/questions.py
 msgid "Features"
 msgstr "Возможности"
+
+#: src/roudix_installer/questions.py
+msgid ""
+"Separate “NixOS EAC” entry on a Fedora/Bazzite/openSUSE-signed kernel. Needs "
+"Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+msgstr ""
+"Отдельный пункт «NixOS EAC» с ядром, подписанным Fedora, Bazzite или "
+"openSUSE. Нужны Secure Boot и TPM 2.0; Epic пока не подтвердила, что это "
+"будет принято."
 
 #: src/roudix_installer/questions.py
 msgid "Content-creation tools"

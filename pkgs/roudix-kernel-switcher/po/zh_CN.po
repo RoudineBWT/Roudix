@@ -154,15 +154,15 @@ msgstr "变体"
 
 #: roudix-kernel-switcher.py
 msgid "Search kernels"
-msgstr ""
+msgstr "搜索内核"
 
 #: roudix-kernel-switcher.py
 msgid "About Kernel Switcher"
-msgstr ""
+msgstr "关于 Kernel Switcher"
 
 #: roudix-kernel-switcher.py
 msgid "Quit"
-msgstr ""
+msgstr "退出"
 
 #: roudix-kernel-switcher.py
 msgid "Active kernel"
@@ -194,11 +194,11 @@ msgstr "试用 Nvidia 测试版驱动。始终在本地编译，因此重新构�
 
 #: roudix-kernel-switcher.py
 msgid "No results"
-msgstr ""
+msgstr "无结果"
 
 #: roudix-kernel-switcher.py
 msgid "No kernel matches your search."
-msgstr ""
+msgstr "没有与搜索匹配的内核。"
 
 #: roudix-kernel-switcher.py
 msgid "Apply & Rebuild"
@@ -206,11 +206,11 @@ msgstr "应用并重新构建"
 
 #: roudix-kernel-switcher.py
 msgid "Done"
-msgstr ""
+msgstr "完成"
 
 #: roudix-kernel-switcher.py
 msgid "Details"
-msgstr ""
+msgstr "详情"
 
 #: roudix-kernel-switcher.py
 msgid "Building…"
@@ -237,7 +237,7 @@ msgstr ""
 
 #: roudix-kernel-switcher.py
 msgid "Active"
-msgstr ""
+msgstr "当前"
 
 #: roudix-kernel-switcher.py
 msgid "Select a kernel variant above."
@@ -281,7 +281,7 @@ msgstr "✗ 写入配置时出错：{error}"
 
 #: roudix-kernel-switcher.py
 msgid "Your NixOS configuration is being rebuilt. This may take a few minutes."
-msgstr ""
+msgstr "正在重新构建您的 NixOS 配置，这可能需要几分钟。"
 
 #: roudix-kernel-switcher.py
 msgid "Important Notices:"
@@ -311,12 +311,12 @@ msgstr "错误：{error}"
 
 #: roudix-kernel-switcher.py
 msgid "Kernel switched"
-msgstr ""
+msgstr "内核已切换"
 
 #: roudix-kernel-switcher.py
 #, python-brace-format
 msgid "Reboot to start using {kernel}."
-msgstr ""
+msgstr "重启后即可使用 {kernel}。"
 
 #: roudix-kernel-switcher.py
 msgid "✓ Rebuild completed successfully. Reboot to apply changes."
@@ -324,16 +324,16 @@ msgstr "✓ 重新构建成功。重启以应用更改。"
 
 #: roudix-kernel-switcher.py
 msgid "Build failed"
-msgstr ""
+msgstr "构建失败"
 
 #: roudix-kernel-switcher.py
 #, python-brace-format
 msgid "Exit code {rc}. See the details below."
-msgstr ""
+msgstr "退出代码 {rc}。请参阅下方详情。"
 
 #: roudix-kernel-switcher.py
 msgid "Back"
-msgstr ""
+msgstr "返回"
 
 #: roudix-kernel-switcher.py
 #, python-brace-format
@@ -342,7 +342,7 @@ msgstr "✗ 重新构建失败（退出码 {rc}）。"
 
 #: roudix-kernel-switcher.py
 msgid "Switch between CachyOS kernel variants"
-msgstr ""
+msgstr "在 CachyOS 内核变体之间切换"
 
 #, python-brace-format
 #~ msgid "Kernel source: {source}"

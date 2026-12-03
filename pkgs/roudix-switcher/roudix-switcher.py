@@ -361,6 +361,7 @@ GAMING_APPS = [
     {"id": "prismlauncher", "name": "Prism Launcher", "key": "roudix.gaming.apps.prismlauncher.enable", "default": False},
     {"id": "modrinth",      "name": "Modrinth",       "key": "roudix.gaming.apps.modrinth.enable",      "default": False},
     {"id": "vintagestory",  "name": "Vintage Story",  "key": "roudix.gaming.apps.vintagestory.enable",  "default": False},
+    {"id": "bedrock",       "name": "Minecraft Bedrock", "key": "roudix.gaming.apps.bedrock.enable",    "default": False},
     {"id": "mangohud",      "name": "MangoHud",       "key": "roudix.gaming.apps.mangohud.enable",      "default": False},
     {"id": "goverlay",      "name": tr("GOverlay (GUI to configure MangoHud / vkBasalt)"), "key": "roudix.gaming.apps.goverlay.enable", "default": False},
     {"id": "oversteer",     "name": tr("Oversteer (racing wheel configuration)"),           "key": "roudix.gaming.apps.oversteer.enable", "default": False},
@@ -799,6 +800,7 @@ BOOT_SECURITY_TOGGLES = [
 EAC_VENDORS = [
     {"id": "fedora",  "name": "fedora",  "subtitle": tr("Fedora kernel — nothing to enroll"), "icon": "fedora.svg"},
     {"id": "bazzite", "name": "bazzite", "subtitle": tr("Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo eacnix-enroll-mok)"), "icon": "bazzite.svg"},
+    {"id": "opensuse", "name": "openSUSE", "subtitle": tr("openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see docs/secure-boot-eac.md)"), "icon": "opensuse.svg"},
 ]
 
 # "Drivers" page. roudix.mesa.useGit (on/off) + roudix.mesa.gitSource (which
@@ -1121,6 +1123,23 @@ def setup_logging():
 log = logging.getLogger("roudix-switcher")
 
 
+def reset_log():
+    """Start the persistent log afresh. Called when a rebuild launched from the app
+    begins, so switcher.log only holds the latest run instead of growing for ever."""
+    for h in logging.getLogger().handlers:
+        if isinstance(h, logging.FileHandler) and h.baseFilename == os.path.abspath(LOG_FILE):
+            h.acquire()
+            try:
+                h.flush()
+                if h.stream:
+                    h.stream.truncate(0)
+                    h.stream.seek(0)
+            except OSError:
+                pass  # a log we cannot truncate must never break the rebuild
+            finally:
+                h.release()
+
+
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
 def strip_ansi(text):
@@ -1424,76 +1443,130 @@ def set_shell(shell_id):
         return str(e)
 
 
-# id (as used in EDITORS/TERMINALS/FILE_MANAGERS/etc.) -> standard
-# freedesktop icon name to try in the icon theme *actually active* on this
-# session (Papirus, Tela, whatever roudix.iconTheme is set to — this reads
-# live via Gtk.IconTheme, it doesn't care which one) before falling back to
-# roudix-switcher's own bundled SVG.
+# id (as used in EDITORS/TERMINALS/FILE_MANAGERS/etc.) -> icon-theme name(s)
+# for that app: the `Icon=` value of its .desktop file, plus the aliases
+# the common themes use (Papirus, Tela, Qogir, Colloid, WhiteSur, Roudix...).
+# A str or a list; the first name the theme has wins.
 #
-# Deliberately NOT exhaustive: only apps I'm confident ship a real icon in
-# mainstream themes belong here. Niche/branded apps most themes don't cover
-# (Zen Twilight/Beta, Helium, AyuGram, Ghostty, Clapper, Fragments, Ptyxis,
-# Faugus, Vintage Story, ...) are left out on purpose, so they always use
-# the bundled custom SVG instead of a missed or wrong-guess lookup. Safe to
-# extend: has_icon() below just no-ops (silent fallback) for any entry that
-# turns out not to exist in a given theme, it never breaks anything.
+# Lookup order in load_icon(): 1) the icon theme *actually active* on this
+# session (read live via Gtk.IconTheme, whichever one roudix.iconTheme
+# selected), 2) roudix-icon-theme, 3) roudix-switcher's own bundled SVG in
+# icons/. So the switcher follows the user's theme, and only falls back to
+# its own art for what neither theme ships (niri, Umbriel, Noctalia, ...).
+#
+# Deliberately left out, so they always show the bundled art:
+#   - desktops (niri, hyprland, gnome, kde, cinnamon, cosmic, mangowc,
+#     umbriel) and base systems (fedora, bazzite, opensuse): Roudix's own
+#     artwork on purpose, whatever the icon theme;
+#   - "nautilus" and "vencord": custom artwork on purpose (see below);
+#   - apps no theme ships (noctalia, caelestia, dms, luciole, sonora,
+#     openlinkhub).
+# Safe to extend: a name that doesn't exist in a theme just falls through.
 APP_ICON_THEME_NAMES = {
     # Editors
-    "vscode":     "code",
-    "neovim":     "nvim",
-    "zed":        "zed",
+    "vscode":     ["code", "visual-studio-code", "com.visualstudio.code"],
+    "neovim":     ["nvim", "neovim"],
+    "zed":        ["zed", "dev.zed.Zed"],
     # Terminals
-    "kitty":      "kitty",
-    "alacritty":  "Alacritty",
-    "wezterm":    "org.wezfurlong.wezterm",
-    "konsole":    "org.kde.konsole",
+    "ghostty":    ["com.mitchellh.ghostty", "ghostty"],
+    "kitty":      ["kitty", "net.kovidgoyal.kitty"],
+    "alacritty":  ["Alacritty", "alacritty", "org.alacritty.Alacritty"],
+    "foot":       ["foot", "org.codeberg.dnkl.foot"],
+    "wezterm":    ["org.wezfurlong.wezterm", "wezterm"],
+    "ptyxis":     ["org.gnome.Ptyxis", "ptyxis"],
+    "konsole":    ["org.kde.konsole", "konsole"],
+    # Login shells
+    "fish":       ["fish", "org.fishshell.fish"],
+    "bash":       "bash",
     # File managers
     # "nautilus" deliberately excluded: custom bundled icon on purpose,
     # always shown regardless of the active theme's own Nautilus icon.
-    "dolphin":    "org.kde.dolphin",
+    "dolphin":    ["org.kde.dolphin", "dolphin"],
     "nemo":       "nemo",
-    "thunar":     "org.xfce.thunar",
+    "thunar":     ["org.xfce.thunar", "thunar"],
     "pcmanfm-qt": "pcmanfm-qt",
     # Matrix / chat
-    "element":    "im.riot.Riot",
+    "element":    ["im.riot.Riot", "element", "io.element.Element"],
+    "cinny":      ["cinny", "in.cinny.Cinny"],
     # "vencord" deliberately excluded: custom bundled icon on purpose (kept
     # visually distinct from vanilla Discord), always shown regardless of
     # the active theme's own Discord icon.
-    "vanilla":    "discord",
-    "telegram":   "telegram",
+    "vanilla":    ["discord", "com.discordapp.Discord"],
+    "vesktop":    ["vesktop", "dev.vencord.Vesktop"],
+    "telegram":   ["org.telegram.desktop", "telegram", "telegram-desktop"],
+    "ayugram":    ["com.ayugram.desktop", "ayugram", "ayugram-desktop"],
     # Video players
-    "vlc":        "vlc",
-    "mpv":        "mpv",
-    "celluloid":  "io.github.celluloid_player.Celluloid",
+    "vlc":        ["vlc", "org.videolan.VLC"],
+    "clapper":    ["com.github.rafostar.Clapper", "clapper"],
+    "mpv":        ["mpv", "io.mpv.Mpv"],
+    "celluloid":  ["io.github.celluloid_player.Celluloid", "celluloid"],
     # Torrent clients
-    "qbittorrent": "qbittorrent",
-    "deluge":     "deluge",
+    "qbittorrent": ["qbittorrent", "org.qbittorrent.qBittorrent"],
+    "fragments":   ["de.haeckerfelix.Fragments", "fragments"],
+    "deluge":      "deluge",
     # Music players
-    "spotify":    "spotify",
-    # "ytmdesktop" deliberately excluded: niche app, not in mainstream
-    # icon themes — needs real, hand-drawn art of its own (see docstring
-    # above). Falls back to a generic icon until then.
+    "spotify":    ["spotify", "spotify-client", "com.spotify.Client"],
+    "ytmdesktop": ["youtube-music-desktop-app", "youtube-music", "ytmdesktop"],
     # Mail clients
-    "thunderbird": "thunderbird",
-    "geary":       "org.gnome.Geary",
-    # "betterbird" deliberately excluded: same situation as ytmdesktop —
-    # not in any mainstream icon theme, needs real art of its own.
+    "thunderbird": ["thunderbird", "org.mozilla.Thunderbird"],
+    "betterbird":  ["eu.betterbird.Betterbird", "betterbird"],
+    "geary":       ["org.gnome.Geary", "geary"],
     # Password managers (generic "password" icon when the theme lacks them)
-    "bitwarden":   "bitwarden",
-    "keepassxc":   "keepassxc",
-    "protonpass":  "proton-pass",
+    "bitwarden":   ["bitwarden", "com.bitwarden.desktop"],
+    "keepassxc":   ["keepassxc", "org.keepassxc.KeePassXC"],
+    "protonpass":  ["proton-pass", "me.proton.Pass"],
+    # Office
+    "libreoffice": ["libreoffice-startcenter", "libreoffice-main", "libreoffice"],
+    "onlyoffice":  ["onlyoffice-desktopeditors", "org.onlyoffice.desktopeditors", "onlyoffice"],
+    # Peripherals
+    "openrgb":     ["org.openrgb.OpenRGB", "openrgb"],
+    # Video editors
+    "kdenlive":    ["org.kde.kdenlive", "kdenlive"],
+    "davinci-resolve":        ["davinci-resolve"],
+    "davinci-resolve-studio": ["davinci-resolve-studio", "davinci-resolve"],
+    "shotcut":     ["org.shotcut.Shotcut", "shotcut"],
+    # Zen Browser channels
+    "beta":        ["zen-browser", "zen", "app.zen_browser.zen"],
+    "twilight":    "zen-twilight",
 }
+
+
+_ROUDIX_THEME_UNSET = object()
+_roudix_icon_theme_cache = _ROUDIX_THEME_UNSET
+
+
+def _roudix_icon_theme():
+    """roudix-icon-theme as a standalone Gtk.IconTheme, independent of the
+    theme the session uses: second stop of load_icon(), after the active
+    theme and before the bundled art. Found through
+    ROUDIX_ICON_THEME_PREVIEW_PATH (set by default.nix); None when it isn't
+    there (e.g. running the script outside the Nix build)."""
+    global _roudix_icon_theme_cache
+    if _roudix_icon_theme_cache is _ROUDIX_THEME_UNSET:
+        theme = None
+        dirs = [
+            d for d in os.environ.get("ROUDIX_ICON_THEME_PREVIEW_PATH", "").split(":")
+            if d and os.path.isdir(os.path.join(d, "Roudix"))
+        ]
+        if dirs:
+            theme = Gtk.IconTheme()
+            theme.set_search_path(dirs)
+            theme.set_theme_name("Roudix")
+        _roudix_icon_theme_cache = theme
+    return _roudix_icon_theme_cache
 
 
 def load_icon(icon_filename, dark, icon_theme_name=None):
     """Load icon from dark/ or light/ subfolder, fallback to theme icon.
 
-    icon_theme_name, when given, is tried FIRST against whatever GTK icon
+    icon_theme_name (a name or a list of names, see APP_ICON_THEME_NAMES),
+    when given, is tried FIRST against whatever GTK icon
     theme is actually active on this session — if that theme (Papirus,
     Tela, ...) really ships this app's icon, that's what gets shown, so the
     switcher's own icons track the user's chosen theme instead of staying
     fixed art forever. Falls through to icon_filename (bundled art) the
-    moment the active theme doesn't have it, silently and safely — this is
+    moment neither the active theme nor roudix-icon-theme (tried
+    second) has it, silently and safely — this is
     exactly the fallback that avoids ever needing to hand-copy a theme's
     icon file into roudix-switcher for apps that DO exist in the theme
     (Brave, VLC, Dolphin, ...); only apps genuinely missing from every
@@ -1505,13 +1578,27 @@ def load_icon(icon_filename, dark, icon_theme_name=None):
     used for entries built at runtime with no dedicated artwork shipped in
     icons/, e.g. icon themes found by scan_icon_themes()."""
     if icon_theme_name:
+        names = [icon_theme_name] if isinstance(icon_theme_name, str) else list(icon_theme_name)
         display = Gdk.Display.get_default()
         if display is not None:
             gtk_icon_theme = Gtk.IconTheme.get_for_display(display)
-            if gtk_icon_theme.has_icon(icon_theme_name):
-                img = Gtk.Image.new_from_icon_name(icon_theme_name)
-                img.set_pixel_size(32)
-                return img
+            for name in names:
+                if gtk_icon_theme.has_icon(name):
+                    img = Gtk.Image.new_from_icon_name(name)
+                    img.set_pixel_size(32)
+                    img._roudix_themed = True   # see SelectorGroup.update_icons()
+                    return img
+        roudix_theme = _roudix_icon_theme()
+        if roudix_theme is not None:
+            for name in names:
+                if roudix_theme.has_icon(name):
+                    paintable = roudix_theme.lookup_icon(
+                        name, None, 32, 2, Gtk.TextDirection.NONE,
+                        Gtk.IconLookupFlags.FORCE_REGULAR)
+                    img = Gtk.Image.new_from_paintable(paintable)
+                    img.set_pixel_size(32)
+                    img._roudix_themed = True
+                    return img
     if os.path.isabs(icon_filename) and os.path.isfile(icon_filename):
         img = Gtk.Image.new_from_file(icon_filename)
         img.set_pixel_size(32)
@@ -1899,6 +1986,8 @@ class SelectorGroup(Gtk.Box):
         self._dark = dark
         theme = "dark" if dark else "light"
         for env_id, (img_widget, icon_filename) in self.icon_widgets.items():
+            if getattr(img_widget, "_roudix_themed", False):
+                continue   # comes from an icon theme: no dark/light variant to swap
             path = os.path.join(ICONS_DIR, theme, icon_filename)
             if os.path.exists(path):
                 img_widget.set_from_file(path)
@@ -2759,9 +2848,13 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         eac_vendors = EAC_VENDORS
         eac_vendor_current = get_active_string_option("roudix.boot.eac.vendor", "fedora")
         if get_string_option("hardware.myGpu", "amd") == "nvidia":
-            # Fedora ships no signed NVIDIA modules: only Bazzite's kernel works on NVIDIA.
-            eac_vendors = [v for v in EAC_VENDORS if v["id"] == "bazzite"]
-            eac_vendor_current = "bazzite"
+            # Fedora ships no signed NVIDIA modules: Bazzite's kernel is the tested one on
+            # NVIDIA. openSUSE's signed NVIDIA modules are new and untested, so it is only
+            # listed when it is already chosen (local.nix), never imposed or silently undone.
+            keep = {"bazzite"} | ({"opensuse"} if eac_vendor_current == "opensuse" else set())
+            eac_vendors = [v for v in EAC_VENDORS if v["id"] in keep]
+            if eac_vendor_current not in keep:
+                eac_vendor_current = "bazzite"
         self.eac_vendor_selector = SelectorGroup(tr("EAC kernel"), eac_vendors, eac_vendor_current, dark)
         system_page.append(self.eac_vendor_selector)
 
@@ -4336,6 +4429,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.apply_btn.set_sensitive(False)
         self.exit_btn.set_sensitive(False)
 
+        reset_log()
         log.info(
             "Starting NixOS rebuild (nh os %s) — DE: %s, shell: %s",
             mode,
