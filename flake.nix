@@ -132,7 +132,7 @@
     };
 
     helium = {
-      url = "github:x13-me/helium-nix/rolling";
+      url = "github:cowingtonpost1/helium-nix/rolling";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
