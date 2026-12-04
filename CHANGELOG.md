@@ -7,6 +7,12 @@ once they build, then to `main` — so an entry shows up here when it reaches `m
 
 ## [Unreleased]
 
+## [2026.12.04] - 2026-12-04
+
+### Changed
+- fix(flake): update helium-nix URL because another one does not get update anymore
+- feat(gaming): add Minecraft Bedrock as an opt-in gaming app
+
 ## [2026.12.01] - 2026-12-01
 
 ### Changed
