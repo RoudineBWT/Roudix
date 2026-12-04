@@ -672,6 +672,14 @@ msgstr ""
 "fois (sudo eacnix-enroll-mok)"
 
 #: roudix-switcher.py
+msgid ""
+"openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see "
+"docs/secure-boot-eac.md)"
+msgstr ""
+"Kernel openSUSE — pas de MOK, mais la CA d'openSUSE est ajoutée à la db du "
+"firmware (voir docs/secure-boot-eac.md)"
+
+#: roudix-switcher.py
 msgid "Mesa-git (bleeding-edge GPU drivers)"
 msgstr "Mesa-git (pilotes GPU bleeding-edge)"
 
@@ -1500,12 +1508,12 @@ msgid "Umbriel — disabled effects"
 msgstr "Umbriel — effets désactivés"
 
 #: roudix-switcher.py
-msgid "Exit"
-msgstr "Quitter"
-
-#: roudix-switcher.py
 msgid "Apply & Rebuild"
 msgstr "Appliquer et reconstruire"
+
+#: roudix-switcher.py
+msgid "Exit"
+msgstr "Quitter"
 
 #: roudix-switcher.py
 msgid "Gaming disabled"

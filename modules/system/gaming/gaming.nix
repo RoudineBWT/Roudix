@@ -112,6 +112,12 @@ in
       defaultText = lib.literalExpression "config.roudix.gaming.enable";
       description = "Installer Faugus Launcher.";
     };
+    epic.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = config.roudix.gaming.enable;
+      defaultText = lib.literalExpression "config.roudix.gaming.enable";
+      description = "Installer Epic Games Launcher (build Linux officiel, via roudix-caches).";
+    };
     prismlauncher.enable = lib.mkOption {
       type = lib.types.bool;
       default = config.roudix.gaming.enable;
@@ -128,6 +134,16 @@ in
       default = config.roudix.gaming.enable;
       defaultText = lib.literalExpression "config.roudix.gaming.enable";
       description = "Installer Vintage Story.";
+    };
+    bedrock.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Installer BedrockOnLinux (Minecraft Bedrock for Windows via WineGDK,
+        avec connexion Xbox, amis, serveurs et Realms). Opt-in, désactivé par
+        défaut : il faut posséder Minecraft sur un compte Microsoft. Le jeu et
+        le moteur Wine sont téléchargés au premier lancement.
+      '';
     };
     mangohud.enable = lib.mkOption {
       type = lib.types.bool;

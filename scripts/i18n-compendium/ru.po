@@ -278,3 +278,18 @@ msgstr "Создано для Roudix: оранжевые глифы на тём�
 
 msgid "Made for Roudix, on light tiles"
 msgstr "Создано для Roudix, на светлых плитках"
+
+msgid "openSUSE kernel (no MOK; openSUSE's CA goes in the firmware db after the install)"
+msgstr "Ядро openSUSE (без MOK; CA openSUSE добавляется в db прошивки после установки)"
+
+msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
+msgstr "Видеокарта NVIDIA: протестированы подписанные модули NVIDIA от Bazzite"
+
+msgid "Separate “NixOS EAC” entry on a Fedora/Bazzite/openSUSE-signed kernel. Needs Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+msgstr "Отдельный пункт «NixOS EAC» с ядром, подписанным Fedora, Bazzite или openSUSE. Нужны Secure Boot и TPM 2.0; Epic пока не подтвердила, что это будет принято."
+
+msgid "openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see docs/secure-boot-eac.md)"
+msgstr "Ядро openSUSE — без MOK, но CA openSUSE добавляется в db прошивки (см. docs/secure-boot-eac.md)"
+
+msgid "Minecraft Bedrock (BedrockOnLinux)"
+msgstr "Minecraft Bedrock (BedrockOnLinux)"

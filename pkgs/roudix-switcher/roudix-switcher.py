@@ -357,9 +357,11 @@ GAMING_APPS = [
     {"id": "lutris",        "name": "Lutris",         "key": "roudix.gaming.apps.lutris.enable",        "default": False},
     {"id": "heroic",        "name": "Heroic",         "key": "roudix.gaming.apps.heroic.enable",        "default": False},
     {"id": "faugus",        "name": "Faugus Launcher","key": "roudix.gaming.apps.faugus.enable",        "default": False},
+    {"id": "epic",          "name": "Epic Games Launcher", "key": "roudix.gaming.apps.epic.enable",     "default": False},
     {"id": "prismlauncher", "name": "Prism Launcher", "key": "roudix.gaming.apps.prismlauncher.enable", "default": False},
     {"id": "modrinth",      "name": "Modrinth",       "key": "roudix.gaming.apps.modrinth.enable",      "default": False},
     {"id": "vintagestory",  "name": "Vintage Story",  "key": "roudix.gaming.apps.vintagestory.enable",  "default": False},
+    {"id": "bedrock",       "name": "Minecraft Bedrock", "key": "roudix.gaming.apps.bedrock.enable",    "default": False},
     {"id": "mangohud",      "name": "MangoHud",       "key": "roudix.gaming.apps.mangohud.enable",      "default": False},
     {"id": "goverlay",      "name": tr("GOverlay (GUI to configure MangoHud / vkBasalt)"), "key": "roudix.gaming.apps.goverlay.enable", "default": False},
     {"id": "oversteer",     "name": tr("Oversteer (racing wheel configuration)"),           "key": "roudix.gaming.apps.oversteer.enable", "default": False},
@@ -798,6 +800,7 @@ BOOT_SECURITY_TOGGLES = [
 EAC_VENDORS = [
     {"id": "fedora",  "name": "fedora",  "subtitle": tr("Fedora kernel — nothing to enroll"), "icon": "fedora.svg"},
     {"id": "bazzite", "name": "bazzite", "subtitle": tr("Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo eacnix-enroll-mok)"), "icon": "bazzite.svg"},
+    {"id": "opensuse", "name": "openSUSE", "subtitle": tr("openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see docs/secure-boot-eac.md)"), "icon": "opensuse.svg"},
 ]
 
 # "Drivers" page. roudix.mesa.useGit (on/off) + roudix.mesa.gitSource (which
@@ -1120,6 +1123,23 @@ def setup_logging():
 log = logging.getLogger("roudix-switcher")
 
 
+def reset_log():
+    """Start the persistent log afresh. Called when a rebuild launched from the app
+    begins, so switcher.log only holds the latest run instead of growing for ever."""
+    for h in logging.getLogger().handlers:
+        if isinstance(h, logging.FileHandler) and h.baseFilename == os.path.abspath(LOG_FILE):
+            h.acquire()
+            try:
+                h.flush()
+                if h.stream:
+                    h.stream.truncate(0)
+                    h.stream.seek(0)
+            except OSError:
+                pass  # a log we cannot truncate must never break the rebuild
+            finally:
+                h.release()
+
+
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
 def strip_ansi(text):
@@ -1423,76 +1443,130 @@ def set_shell(shell_id):
         return str(e)
 
 
-# id (as used in EDITORS/TERMINALS/FILE_MANAGERS/etc.) -> standard
-# freedesktop icon name to try in the icon theme *actually active* on this
-# session (Papirus, Tela, whatever roudix.iconTheme is set to — this reads
-# live via Gtk.IconTheme, it doesn't care which one) before falling back to
-# roudix-switcher's own bundled SVG.
+# id (as used in EDITORS/TERMINALS/FILE_MANAGERS/etc.) -> icon-theme name(s)
+# for that app: the `Icon=` value of its .desktop file, plus the aliases
+# the common themes use (Papirus, Tela, Qogir, Colloid, WhiteSur, Roudix...).
+# A str or a list; the first name the theme has wins.
 #
-# Deliberately NOT exhaustive: only apps I'm confident ship a real icon in
-# mainstream themes belong here. Niche/branded apps most themes don't cover
-# (Zen Twilight/Beta, Helium, AyuGram, Ghostty, Clapper, Fragments, Ptyxis,
-# Faugus, Vintage Story, ...) are left out on purpose, so they always use
-# the bundled custom SVG instead of a missed or wrong-guess lookup. Safe to
-# extend: has_icon() below just no-ops (silent fallback) for any entry that
-# turns out not to exist in a given theme, it never breaks anything.
+# Lookup order in load_icon(): 1) the icon theme *actually active* on this
+# session (read live via Gtk.IconTheme, whichever one roudix.iconTheme
+# selected), 2) roudix-icon-theme, 3) roudix-switcher's own bundled SVG in
+# icons/. So the switcher follows the user's theme, and only falls back to
+# its own art for what neither theme ships (niri, Umbriel, Noctalia, ...).
+#
+# Deliberately left out, so they always show the bundled art:
+#   - desktops (niri, hyprland, gnome, kde, cinnamon, cosmic, mangowc,
+#     umbriel) and base systems (fedora, bazzite, opensuse): Roudix's own
+#     artwork on purpose, whatever the icon theme;
+#   - "nautilus" and "vencord": custom artwork on purpose (see below);
+#   - apps no theme ships (noctalia, caelestia, dms, luciole, sonora,
+#     openlinkhub).
+# Safe to extend: a name that doesn't exist in a theme just falls through.
 APP_ICON_THEME_NAMES = {
     # Editors
-    "vscode":     "code",
-    "neovim":     "nvim",
-    "zed":        "zed",
+    "vscode":     ["code", "visual-studio-code", "com.visualstudio.code"],
+    "neovim":     ["nvim", "neovim"],
+    "zed":        ["zed", "dev.zed.Zed"],
     # Terminals
-    "kitty":      "kitty",
-    "alacritty":  "Alacritty",
-    "wezterm":    "org.wezfurlong.wezterm",
-    "konsole":    "org.kde.konsole",
+    "ghostty":    ["com.mitchellh.ghostty", "ghostty"],
+    "kitty":      ["kitty", "net.kovidgoyal.kitty"],
+    "alacritty":  ["Alacritty", "alacritty", "org.alacritty.Alacritty"],
+    "foot":       ["foot", "org.codeberg.dnkl.foot"],
+    "wezterm":    ["org.wezfurlong.wezterm", "wezterm"],
+    "ptyxis":     ["org.gnome.Ptyxis", "ptyxis"],
+    "konsole":    ["org.kde.konsole", "konsole"],
+    # Login shells
+    "fish":       ["fish", "org.fishshell.fish"],
+    "bash":       "bash",
     # File managers
     # "nautilus" deliberately excluded: custom bundled icon on purpose,
     # always shown regardless of the active theme's own Nautilus icon.
-    "dolphin":    "org.kde.dolphin",
+    "dolphin":    ["org.kde.dolphin", "dolphin"],
     "nemo":       "nemo",
-    "thunar":     "org.xfce.thunar",
+    "thunar":     ["org.xfce.thunar", "thunar"],
     "pcmanfm-qt": "pcmanfm-qt",
     # Matrix / chat
-    "element":    "im.riot.Riot",
+    "element":    ["im.riot.Riot", "element", "io.element.Element"],
+    "cinny":      ["cinny", "in.cinny.Cinny"],
     # "vencord" deliberately excluded: custom bundled icon on purpose (kept
     # visually distinct from vanilla Discord), always shown regardless of
     # the active theme's own Discord icon.
-    "vanilla":    "discord",
-    "telegram":   "telegram",
+    "vanilla":    ["discord", "com.discordapp.Discord"],
+    "vesktop":    ["vesktop", "dev.vencord.Vesktop"],
+    "telegram":   ["org.telegram.desktop", "telegram", "telegram-desktop"],
+    "ayugram":    ["com.ayugram.desktop", "ayugram", "ayugram-desktop"],
     # Video players
-    "vlc":        "vlc",
-    "mpv":        "mpv",
-    "celluloid":  "io.github.celluloid_player.Celluloid",
+    "vlc":        ["vlc", "org.videolan.VLC"],
+    "clapper":    ["com.github.rafostar.Clapper", "clapper"],
+    "mpv":        ["mpv", "io.mpv.Mpv"],
+    "celluloid":  ["io.github.celluloid_player.Celluloid", "celluloid"],
     # Torrent clients
-    "qbittorrent": "qbittorrent",
-    "deluge":     "deluge",
+    "qbittorrent": ["qbittorrent", "org.qbittorrent.qBittorrent"],
+    "fragments":   ["de.haeckerfelix.Fragments", "fragments"],
+    "deluge":      "deluge",
     # Music players
-    "spotify":    "spotify",
-    # "ytmdesktop" deliberately excluded: niche app, not in mainstream
-    # icon themes — needs real, hand-drawn art of its own (see docstring
-    # above). Falls back to a generic icon until then.
+    "spotify":    ["spotify", "spotify-client", "com.spotify.Client"],
+    "ytmdesktop": ["youtube-music-desktop-app", "youtube-music", "ytmdesktop"],
     # Mail clients
-    "thunderbird": "thunderbird",
-    "geary":       "org.gnome.Geary",
-    # "betterbird" deliberately excluded: same situation as ytmdesktop —
-    # not in any mainstream icon theme, needs real art of its own.
+    "thunderbird": ["thunderbird", "org.mozilla.Thunderbird"],
+    "betterbird":  ["eu.betterbird.Betterbird", "betterbird"],
+    "geary":       ["org.gnome.Geary", "geary"],
     # Password managers (generic "password" icon when the theme lacks them)
-    "bitwarden":   "bitwarden",
-    "keepassxc":   "keepassxc",
-    "protonpass":  "proton-pass",
+    "bitwarden":   ["bitwarden", "com.bitwarden.desktop"],
+    "keepassxc":   ["keepassxc", "org.keepassxc.KeePassXC"],
+    "protonpass":  ["proton-pass", "me.proton.Pass"],
+    # Office
+    "libreoffice": ["libreoffice-startcenter", "libreoffice-main", "libreoffice"],
+    "onlyoffice":  ["onlyoffice-desktopeditors", "org.onlyoffice.desktopeditors", "onlyoffice"],
+    # Peripherals
+    "openrgb":     ["org.openrgb.OpenRGB", "openrgb"],
+    # Video editors
+    "kdenlive":    ["org.kde.kdenlive", "kdenlive"],
+    "davinci-resolve":        ["davinci-resolve"],
+    "davinci-resolve-studio": ["davinci-resolve-studio", "davinci-resolve"],
+    "shotcut":     ["org.shotcut.Shotcut", "shotcut"],
+    # Zen Browser channels
+    "beta":        ["zen-browser", "zen", "app.zen_browser.zen"],
+    "twilight":    "zen-twilight",
 }
+
+
+_ROUDIX_THEME_UNSET = object()
+_roudix_icon_theme_cache = _ROUDIX_THEME_UNSET
+
+
+def _roudix_icon_theme():
+    """roudix-icon-theme as a standalone Gtk.IconTheme, independent of the
+    theme the session uses: second stop of load_icon(), after the active
+    theme and before the bundled art. Found through
+    ROUDIX_ICON_THEME_PREVIEW_PATH (set by default.nix); None when it isn't
+    there (e.g. running the script outside the Nix build)."""
+    global _roudix_icon_theme_cache
+    if _roudix_icon_theme_cache is _ROUDIX_THEME_UNSET:
+        theme = None
+        dirs = [
+            d for d in os.environ.get("ROUDIX_ICON_THEME_PREVIEW_PATH", "").split(":")
+            if d and os.path.isdir(os.path.join(d, "Roudix"))
+        ]
+        if dirs:
+            theme = Gtk.IconTheme()
+            theme.set_search_path(dirs)
+            theme.set_theme_name("Roudix")
+        _roudix_icon_theme_cache = theme
+    return _roudix_icon_theme_cache
 
 
 def load_icon(icon_filename, dark, icon_theme_name=None):
     """Load icon from dark/ or light/ subfolder, fallback to theme icon.
 
-    icon_theme_name, when given, is tried FIRST against whatever GTK icon
+    icon_theme_name (a name or a list of names, see APP_ICON_THEME_NAMES),
+    when given, is tried FIRST against whatever GTK icon
     theme is actually active on this session — if that theme (Papirus,
     Tela, ...) really ships this app's icon, that's what gets shown, so the
     switcher's own icons track the user's chosen theme instead of staying
     fixed art forever. Falls through to icon_filename (bundled art) the
-    moment the active theme doesn't have it, silently and safely — this is
+    moment neither the active theme nor roudix-icon-theme (tried
+    second) has it, silently and safely — this is
     exactly the fallback that avoids ever needing to hand-copy a theme's
     icon file into roudix-switcher for apps that DO exist in the theme
     (Brave, VLC, Dolphin, ...); only apps genuinely missing from every
@@ -1504,13 +1578,27 @@ def load_icon(icon_filename, dark, icon_theme_name=None):
     used for entries built at runtime with no dedicated artwork shipped in
     icons/, e.g. icon themes found by scan_icon_themes()."""
     if icon_theme_name:
+        names = [icon_theme_name] if isinstance(icon_theme_name, str) else list(icon_theme_name)
         display = Gdk.Display.get_default()
         if display is not None:
             gtk_icon_theme = Gtk.IconTheme.get_for_display(display)
-            if gtk_icon_theme.has_icon(icon_theme_name):
-                img = Gtk.Image.new_from_icon_name(icon_theme_name)
-                img.set_pixel_size(32)
-                return img
+            for name in names:
+                if gtk_icon_theme.has_icon(name):
+                    img = Gtk.Image.new_from_icon_name(name)
+                    img.set_pixel_size(32)
+                    img._roudix_themed = True   # see SelectorGroup.update_icons()
+                    return img
+        roudix_theme = _roudix_icon_theme()
+        if roudix_theme is not None:
+            for name in names:
+                if roudix_theme.has_icon(name):
+                    paintable = roudix_theme.lookup_icon(
+                        name, None, 32, 2, Gtk.TextDirection.NONE,
+                        Gtk.IconLookupFlags.FORCE_REGULAR)
+                    img = Gtk.Image.new_from_paintable(paintable)
+                    img.set_pixel_size(32)
+                    img._roudix_themed = True
+                    return img
     if os.path.isabs(icon_filename) and os.path.isfile(icon_filename):
         img = Gtk.Image.new_from_file(icon_filename)
         img.set_pixel_size(32)
@@ -1726,6 +1814,44 @@ def scan_icon_themes():
     return sorted(found.values(), key=lambda t: t["name"].lower())
 
 
+class _RowTitle:
+    """Adapter: code that used a Gtk.Label next to a Gtk.Switch keeps calling
+    set_label(); the text now lives in an Adw.ActionRow title."""
+    def __init__(self, row):
+        self._row = row
+
+    def set_label(self, text):
+        self._row.set_title(GLib.markup_escape_text(text))
+
+
+class _GroupNote:
+    """Adapter: a former dim Gtk.Label note, now the description of an
+    Adw.PreferencesGroup (visibility follows the group's own)."""
+    def __init__(self, group):
+        self._group = group
+
+    def set_label(self, text):
+        self._group.set_description(GLib.markup_escape_text(text))
+
+    def set_visible(self, visible):
+        pass
+
+
+def _switch_row(title, active=False, subtitle=None):
+    """A one-row Adw.PreferencesGroup holding a titled Gtk.Switch.
+    Returns (group, row, switch)."""
+    group = Adw.PreferencesGroup()
+    row = Adw.ActionRow(title=GLib.markup_escape_text(title))
+    if subtitle:
+        row.set_subtitle(GLib.markup_escape_text(subtitle))
+    sw = Gtk.Switch(valign=Gtk.Align.CENTER)
+    sw.set_active(active)
+    row.add_suffix(sw)
+    row.set_activatable_widget(sw)
+    group.add(row)
+    return group, row, sw
+
+
 # ── Reusable selector widget ──────────────────────────────────────────────────
 
 class SelectorGroup(Gtk.Box):
@@ -1739,10 +1865,10 @@ class SelectorGroup(Gtk.Box):
     def __init__(self, title: str, items: list, current: str, dark: bool):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=6)
 
-        label = Gtk.Label()
-        label.set_markup(f"<b>{GLib.markup_escape_text(title)}</b>")
-        label.set_halign(Gtk.Align.START)
-        self.append(label)
+        self.group = Adw.PreferencesGroup()
+        if title:
+            self.group.set_title(GLib.markup_escape_text(title))
+        self.append(self.group)
 
         self.selected_id = current
         # Optional callback(item_id), called after the selection changed
@@ -1752,11 +1878,6 @@ class SelectorGroup(Gtk.Box):
         self.rows: dict[str, Gtk.CheckButton] = {}
         self._dark = dark
         self._row_widgets: dict[str, Adw.ActionRow] = {}
-
-        self.list_box = Gtk.ListBox()
-        self.list_box.set_selection_mode(Gtk.SelectionMode.NONE)
-        self.list_box.add_css_class("boxed-list")
-        self.append(self.list_box)
 
         for item in items:
             self._append_item(item)
@@ -1792,15 +1913,22 @@ class SelectorGroup(Gtk.Box):
             row.set_sensitive(False)
         else:
             check = Gtk.CheckButton()
+            check.add_css_class("selection-mode")   # round, GNOME-Settings style
             check.set_valign(Gtk.Align.CENTER)
             if item["id"] == self.selected_id:
                 check.set_active(True)
             check.connect("toggled", self._on_toggled, item["id"])
+            # The whole row is the click target (the check is only the
+            # indicator); clicking the active row never un-selects it.
+            check.set_can_target(False)
+            check.set_can_focus(False)
             row.add_suffix(check)
+            row.set_activatable(True)
+            row.connect("activated", lambda _r, c=check: c.get_active() or c.set_active(True))
             self.rows[item["id"]] = check
 
         self._row_widgets[item["id"]] = row
-        self.list_box.append(row)
+        self.group.add(row)
 
     def add_item(self, item: dict):
         """Append a new item row (e.g. caelestia) if not already present."""
@@ -1812,7 +1940,7 @@ class SelectorGroup(Gtk.Box):
         row = self._row_widgets.pop(item_id, None)
         if row is None:
             return
-        self.list_box.remove(row)
+        self.group.remove(row)
         self.icon_widgets.pop(item_id, None)
         self.rows.pop(item_id, None)
         # If the removed item was selected, select the first available
@@ -1858,6 +1986,8 @@ class SelectorGroup(Gtk.Box):
         self._dark = dark
         theme = "dark" if dark else "light"
         for env_id, (img_widget, icon_filename) in self.icon_widgets.items():
+            if getattr(img_widget, "_roudix_themed", False):
+                continue   # comes from an icon theme: no dark/light variant to swap
             path = os.path.join(ICONS_DIR, theme, icon_filename)
             if os.path.exists(path):
                 img_widget.set_from_file(path)
@@ -1875,29 +2005,26 @@ class ToggleListGroup(Gtk.Box):
     def __init__(self, title: str, items: list, current: dict):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=6)
 
+        group = Adw.PreferencesGroup()
         if title:
-            label = Gtk.Label()
-            label.set_markup(f"<b>{GLib.markup_escape_text(title)}</b>")
-            label.set_halign(Gtk.Align.START)
-            self.append(label)
+            group.set_title(GLib.markup_escape_text(title))
+        self.append(group)
+        self.group = group
 
         self.switches: dict[str, Gtk.Switch] = {}
-
-        list_box = Gtk.ListBox()
-        list_box.set_selection_mode(Gtk.SelectionMode.NONE)
-        list_box.add_css_class("boxed-list")
-        self.append(list_box)
 
         for item in items:
             row = Adw.ActionRow()
             row.set_title(item["name"])
+            if item.get("subtitle"):
+                row.set_subtitle(item["subtitle"])
             sw = Gtk.Switch()
             sw.set_valign(Gtk.Align.CENTER)
             sw.set_active(current.get(item["id"], True))
             row.add_suffix(sw)
             row.set_activatable_widget(sw)
             self.switches[item["id"]] = sw
-            list_box.append(row)
+            group.add(row)
 
     def get_states(self) -> dict:
         return {item_id: sw.get_active() for item_id, sw in self.switches.items()}
@@ -1916,7 +2043,8 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app)
         self.set_title(tr("Roudix — Customizer"))
-        self.set_default_size(760, 640)
+        self.set_default_size(980, 720)
+        self.set_size_request(360, 400)
         self.set_resizable(True)
 
         # Force an opaque background on the content area: on some
@@ -1947,137 +2075,147 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.style_manager.connect("notify::dark", self.on_theme_changed)
         dark = self.style_manager.get_dark()
 
-        # ── Main layout ───────────────────────────────────────────────────
-        toolbar = Adw.ToolbarView()
-        self.set_content(toolbar)
+        # ── Main layout: navigation split view (GNOME Settings-like) ──────
+        # Sidebar of categories on the left, the selected page on the right;
+        # it collapses to a single column (with a back button) on narrow
+        # windows.
+        self.split_view = Adw.NavigationSplitView()
+        self.split_view.set_min_sidebar_width(220)
+        self.split_view.set_max_sidebar_width(280)
+        self.split_view.set_sidebar_width_fraction(0.27)
+        self.set_content(self.split_view)
 
-        header = Adw.HeaderBar()
-        toolbar.add_top_bar(header)
+        breakpoint_ = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 640sp"))
+        breakpoint_.add_setter(self.split_view, "collapsed", True)
+        self.add_breakpoint(breakpoint_)
 
-        scroll = Gtk.ScrolledWindow()
-        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-        scroll.set_vexpand(True)
+        # Content side: header bar (page title + Apply) / page / status bar.
+        content_toolbar = Adw.ToolbarView()
+        self._content_toolbar = content_toolbar
+        self._content_header = Adw.HeaderBar()
+        self.content_title = Adw.WindowTitle(title="", subtitle="")
+        self._content_header.set_title_widget(self.content_title)
+        content_toolbar.add_top_bar(self._content_header)
+        self._content_page = Adw.NavigationPage.new(content_toolbar, "")
+        self.split_view.set_content(self._content_page)
 
-        clamp = Adw.Clamp()
-        clamp.set_maximum_size(920)
-        clamp.set_tightening_threshold(600)
-
-        main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        main_box.set_margin_top(16)
-        main_box.set_margin_bottom(16)
-        main_box.set_margin_start(16)
-        main_box.set_margin_end(16)
-
-        # ── Description ───────────────────────────────────────────────────
+        # Intro text (shown at the top of the Desktop page).
         desc = Gtk.Label()
         desc.set_markup(
             tr("<b>Customize your Roudix</b>\n"
                 "<span size='small'>Pick your desktop, shell and tweaks below.\n"
                 "The system will rebuild after your selection — this may take a few minutes.</span>")
         )
-        desc.set_justify(Gtk.Justification.CENTER)
+        desc.set_justify(Gtk.Justification.LEFT)
+        desc.set_xalign(0)
+        desc.set_halign(Gtk.Align.START)
         desc.set_wrap(True)
-        main_box.append(desc)
+        desc._intro = True
+        self._intro_label = desc
 
-        # ── Sidebar (categories) + content pages ────────────────────────────
-        # Layout inspired by a "GLF Customizer"-style preferences panel:
-        # a category list on the left, the selected category's detail on
-        # the right. Each page stays faithful to the underlying Nix
-        # option's real shape (single-choice list for an enum, independent
-        # switches for a set of booleans) rather than forcing everything
-        # into checkboxes.
-        split_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
-        split_row.set_vexpand(True)
-
-        sidebar_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
-        sidebar_box.set_size_request(190, -1)
+        # ── Sidebar: categories ────────────────────────────────────────────
+        sidebar_toolbar = Adw.ToolbarView()
+        sidebar_header = Adw.HeaderBar()
+        sidebar_header.set_title_widget(Adw.WindowTitle(title=tr("Roudix — Customizer"), subtitle=""))
+        sidebar_toolbar.add_top_bar(sidebar_header)
 
         self.category_list = Gtk.ListBox()
         self.category_list.set_selection_mode(Gtk.SelectionMode.SINGLE)
         self.category_list.add_css_class("navigation-sidebar")
-        self.category_list.set_vexpand(True)
 
+        # (id, label, [icon candidates]) — first icon the active theme has wins.
         CATEGORIES = [
-            ("desktop",     tr("Desktop")),
-            ("gaming",      "Gaming"),
-            ("content_creation", tr("Content Creation")),
-            ("editor",      tr("Editor")),
-            ("terminal",    "Terminal"),
-            ("browser",     tr("Browser")),
-            ("login_shell", tr("Login Shell")),
-            ("filemanager", tr("File Manager")),
-            ("chat",        tr("Chat Client")),
-            ("apps",        tr("Apps")),
-            ("drivers",     tr("Drivers")),
-            ("system",      tr("System")),
-            ("integration", tr("Integration")),
-            ("icon_theme", tr("Icon Theme")),
+            ("desktop",     tr("Desktop"),          ["video-display-symbolic", "computer-symbolic"]),
+            ("gaming",      "Gaming",               ["input-gaming-symbolic", "applications-games-symbolic"]),
+            ("content_creation", tr("Content Creation"), ["camera-video-symbolic", "applications-multimedia-symbolic"]),
+            ("editor",      tr("Editor"),           ["text-editor-symbolic", "accessories-text-editor-symbolic"]),
+            ("terminal",    "Terminal",             ["utilities-terminal-symbolic"]),
+            ("browser",     tr("Browser"),          ["web-browser-symbolic", "network-workgroup-symbolic"]),
+            ("login_shell", tr("Login Shell"),      ["system-run-symbolic", "utilities-terminal-symbolic"]),
+            ("filemanager", tr("File Manager"),     ["folder-symbolic", "system-file-manager-symbolic"]),
+            ("chat",        tr("Chat Client"),      ["chat-bubble-text-symbolic", "mail-message-new-symbolic"]),
+            ("apps",        tr("Apps"),             ["view-app-grid-symbolic", "view-grid-symbolic", "applications-system-symbolic"]),
+            ("drivers",     tr("Drivers"),          ["video-card-symbolic", "drive-harddisk-symbolic"]),
+            ("system",      tr("System"),           ["emblem-system-symbolic", "preferences-system-symbolic"]),
+            ("integration", tr("Integration"),      ["application-x-addon-symbolic", "puzzle-piece-symbolic", "preferences-other-symbolic"]),
+            ("icon_theme",  tr("Icon Theme"),       ["preferences-desktop-theme-symbolic", "image-x-generic-symbolic"]),
         ]
+        _icon_theme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default())
+
+        def _first_icon(cands):
+            for c in cands:
+                if _icon_theme.has_icon(c):
+                    return c
+            return "applications-system-symbolic"
+
         self._category_rows = {}
-        for cat_id, cat_name in CATEGORIES:
+        for cat_id, cat_name, cat_icons in CATEGORIES:
             row = Gtk.ListBoxRow()
+            row_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+            row_box.set_margin_top(6)
+            row_box.set_margin_bottom(6)
+            row_box.set_margin_start(4)
+            row_box.set_margin_end(4)
+            row_box.append(Gtk.Image.new_from_icon_name(_first_icon(cat_icons)))
             row_label = Gtk.Label(label=cat_name, halign=Gtk.Align.START)
-            row_label.set_margin_start(10)
-            row_label.set_margin_top(8)
-            row_label.set_margin_bottom(8)
-            row.set_child(row_label)
+            row_label.set_ellipsize(Pango.EllipsizeMode.END)
+            row_box.append(row_label)
+            row.set_child(row_box)
             row.category_id = cat_id
+            row.category_name = cat_name
             self._category_rows[cat_id] = row
             self.category_list.append(row)
 
-        sidebar_box.append(self.category_list)
+        sidebar_scroll = Gtk.ScrolledWindow()
+        sidebar_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        sidebar_scroll.set_vexpand(True)
+        sidebar_scroll.set_child(self.category_list)
+        sidebar_toolbar.set_content(sidebar_scroll)
 
         # Only "Gaming" has a real notion of "N/M enabled" (packages that
         # get installed or not) — the other categories are exclusive
         # choices with no honest equivalent to that counter.
         self.gaming_counter_label = Gtk.Label(xalign=0)
         self.gaming_counter_label.add_css_class("dim-label")
-        self.gaming_counter_label.set_margin_start(10)
-        self.gaming_counter_label.set_margin_top(6)
+        self.gaming_counter_label.add_css_class("caption")
+        self.gaming_counter_label.set_margin_start(16)
+        self.gaming_counter_label.set_margin_end(16)
+        self.gaming_counter_label.set_margin_top(8)
         self.gaming_counter_label.set_margin_bottom(10)
-        sidebar_box.append(self.gaming_counter_label)
+        # (not shown: kept as an unparented label so _update_gaming_counter() stays valid)
 
-        split_row.append(sidebar_box)
-        split_row.append(Gtk.Separator(orientation=Gtk.Orientation.VERTICAL))
+        self.split_view.set_sidebar(Adw.NavigationPage.new(sidebar_toolbar, tr("Roudix — Customizer")))
 
+        # ── Content pages (stack inside a clamped scroller) ─────────────────
         self.content_stack = Gtk.Stack()
         self.content_stack.set_hexpand(True)
         self.content_stack.set_valign(Gtk.Align.START)
-        # Without this (vhomogeneous default = True), the Stack always
-        # requests the height of its TALLEST page (System, the longest),
-        # even while showing Login Shell — which would cancel out the
-        # shrinking wanted below.
+        # vhomogeneous=False + NONE transition: each page is measured on its
+        # own, so a short page never keeps the height of a longer one (the
+        # large empty area bug seen with CROSSFADE on some GTK4 versions).
         self.content_stack.set_vhomogeneous(False)
-        # CROSSFADE forces the Stack to keep, for the duration of the
-        # transition, a size equal to the MAX of both pages (old + new) —
-        # and on some GTK4 versions this "inflated" size stays stuck after
-        # the transition instead of shrinking back to the displayed page's
-        # real height. That's what creates the large empty area under a
-        # short page (Browser, Gaming...) after coming from a longer page
-        # (System). NONE avoids the problem entirely: each page is
-        # measured on its own, never retaining a previous page's size.
+        self.content_stack.set_hhomogeneous(False)
         self.content_stack.set_transition_type(Gtk.StackTransitionType.NONE)
+
+        clamp = Adw.Clamp()
+        clamp.set_maximum_size(760)
+        clamp.set_tightening_threshold(560)
+        clamp.set_margin_top(24)
+        clamp.set_margin_bottom(24)
+        clamp.set_margin_start(12)
+        clamp.set_margin_end(12)
+        clamp.set_child(self.content_stack)
 
         content_scroll = Gtk.ScrolledWindow()
         content_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         content_scroll.set_hexpand(True)
-        # Fill all the vertical space actually available in the window
-        # (like the sidebar right next to it) instead of an arbitrary
-        # fixed cap (480px): on a resized/maximized window, that cap left
-        # a large unfilled gap below the whole panel. With vexpand + FILL,
-        # the panel (sidebar + options) uses all available height;
-        # AUTOMATIC only shows a scrollbar if a page's content exceeds
-        # that height.
         content_scroll.set_vexpand(True)
-        content_scroll.set_valign(Gtk.Align.FILL)
         # Opaque theme background, so the area under a short page doesn't
         # let the window's blurred background show through.
         content_scroll.add_css_class("roudix-content-bg")
-        content_scroll.set_child(self.content_stack)
-        split_row.append(content_scroll)
+        content_scroll.set_child(clamp)
+        content_toolbar.set_content(content_scroll)
         self.content_scroll = content_scroll
-
-        main_box.append(split_row)
 
         # ── "Desktop" page: DE + shell ───────────────────────────────────
         desktop_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
@@ -2085,6 +2223,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         desktop_page.set_margin_start(16)
         desktop_page.set_margin_end(16)
         desktop_page.set_margin_bottom(16)
+        desktop_page.append(self._intro_label)
 
         self.de_selector = SelectorGroup(
             tr("Desktop environment"),
@@ -2114,27 +2253,15 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         # toggles chat/Spotify apps between fixed tiling (false, default)
         # and named scratchpads (true). Shown for either DE; the row reads
         # and writes whichever key matches the DE currently selected.
-        self.scratchpad_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        self.scratchpad_row.set_margin_top(8)
-        self.scratchpad_label = Gtk.Label(label=tr("Scratchpad apps"), halign=Gtk.Align.START)
-        self.scratchpad_label.set_hexpand(True)
-        self.scratchpad_switch = Gtk.Switch()
-        self.scratchpad_switch.set_valign(Gtk.Align.CENTER)
         initial_scratchpad_de = current_de if current_de in SCRATCHPAD_SUPPORTED_DE else "umbriel"
-        self.scratchpad_switch.set_active(get_bool_option(scratchpad_option_key(initial_scratchpad_de), False))
-        self.scratchpad_row.append(self.scratchpad_label)
-        self.scratchpad_row.append(self.scratchpad_switch)
+        self.scratchpad_row, _sp_row, self.scratchpad_switch = _switch_row(
+            tr("Scratchpad apps"),
+            get_bool_option(scratchpad_option_key(initial_scratchpad_de), False),
+        )
+        self.scratchpad_row.set_description(GLib.markup_escape_text(SCRATCHPAD_NOTE[initial_scratchpad_de]))
         self.scratchpad_row.set_visible(current_de in SCRATCHPAD_SUPPORTED_DE)
         desktop_page.append(self.scratchpad_row)
-
-        self.scratchpad_note = Gtk.Label(
-            label=SCRATCHPAD_NOTE[initial_scratchpad_de],
-        )
-        self.scratchpad_note.add_css_class("dim-label")
-        self.scratchpad_note.set_wrap(True)
-        self.scratchpad_note.set_halign(Gtk.Align.START)
-        self.scratchpad_note.set_visible(current_de in SCRATCHPAD_SUPPORTED_DE)
-        desktop_page.append(self.scratchpad_note)
+        self.scratchpad_note = _GroupNote(self.scratchpad_row)
 
         # roudix.umbriel.effects — shader/animation setup, Umbriel only.
         self.umbriel_effects_selector = SelectorGroup(
@@ -2168,30 +2295,21 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         # roudix.desktop.latest.<id> — nixpkgs (default) or latest (flake)
         # version of the selected compositor and of the selected shell.
-        self.latest_group = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        latest_title = Gtk.Label(halign=Gtk.Align.START)
-        latest_title.set_markup(f"<b>{tr('Versions')}</b>")
-        self.latest_group.append(latest_title)
+        self.latest_group = Adw.PreferencesGroup()
+        self.latest_group.set_title(GLib.markup_escape_text(tr("Versions")))
+        self.latest_group.set_description(GLib.markup_escape_text(LATEST_NOTE))
 
         def _latest_row(initial_component):
-            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-            label = Gtk.Label(label=latest_switch_label(initial_component), halign=Gtk.Align.START)
-            label.set_hexpand(True)
-            switch = Gtk.Switch()
-            switch.set_valign(Gtk.Align.CENTER)
-            row.append(label)
-            row.append(switch)
-            self.latest_group.append(row)
-            return row, label, switch
+            row = Adw.ActionRow(title=GLib.markup_escape_text(latest_switch_label(initial_component)))
+            switch = Gtk.Switch(valign=Gtk.Align.CENTER)
+            row.add_suffix(switch)
+            row.set_activatable_widget(switch)
+            self.latest_group.add(row)
+            return row, _RowTitle(row), switch
 
         self.latest_de_row, self.latest_de_label, self.latest_de_switch = _latest_row("niri")
         self.latest_shell_row, self.latest_shell_label, self.latest_shell_switch = _latest_row("noctalia")
 
-        self.latest_note = Gtk.Label(label=LATEST_NOTE)
-        self.latest_note.add_css_class("dim-label")
-        self.latest_note.set_wrap(True)
-        self.latest_note.set_halign(Gtk.Align.START)
-        self.latest_group.append(self.latest_note)
         desktop_page.append(self.latest_group)
 
         self.shell_selector.on_selected = lambda _id: self._on_shell_selected()
@@ -2207,28 +2325,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         gaming_page.set_margin_end(16)
         gaming_page.set_margin_bottom(16)
 
-        self.gaming_header = gaming_header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        gaming_title_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        gtitle = Gtk.Label(label="Gaming", halign=Gtk.Align.START)
-        gtitle.add_css_class("title-2")
-        gsubtitle = Gtk.Label(
-            label=tr("Launchers and tools installed for gaming."),
-            halign=Gtk.Align.START,
-        )
-        gsubtitle.add_css_class("dim-label")
-        gaming_title_box.append(gtitle)
-        gaming_title_box.append(gsubtitle)
-        gaming_title_box.set_hexpand(True)
-        gaming_header.append(gaming_title_box)
-
         cur_gaming_master = get_bool_option("roudix.gaming.enable", False)
-        self.gaming_master_switch = Gtk.Switch()
-        self.gaming_master_switch.set_valign(Gtk.Align.CENTER)
-        self.gaming_master_switch.set_active(cur_gaming_master)
-        gaming_header.append(self.gaming_master_switch)
-        gaming_page.append(gaming_header)
-        self.gaming_sep = Gtk.Separator()
-        gaming_page.append(self.gaming_sep)
+        self.gaming_header, _g_row, self.gaming_master_switch = _switch_row(
+            "Gaming", cur_gaming_master, tr("Launchers and tools installed for gaming."))
+        gaming_page.append(self.gaming_header)
+        self.gaming_sep = Gtk.Box()   # placeholder: hidden together with the header by the host filter
 
         self.gaming_apps = host_filter_items(GAMING_APPS)
         gaming_current = {app["id"]: get_bool_option(app["key"], app["default"]) for app in self.gaming_apps}
@@ -2236,13 +2337,10 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.gaming_apps_group.set_sensitive(cur_gaming_master)
         gaming_page.append(self.gaming_apps_group)
 
-        self.gaming_extras_label = extras_label = Gtk.Label(halign=Gtk.Align.START)
-        extras_label.set_markup("<b>Tweaks</b>")
-        extras_label.set_margin_top(8)
-        gaming_page.append(extras_label)
+        self.gaming_extras_label = Gtk.Box()   # placeholder (title now lives on the group)
         self.gaming_extras = host_filter_items(GAMING_EXTRAS)
         gaming_extras_current = {e["id"]: get_bool_option(e["key"], e["default"]) for e in self.gaming_extras}
-        self.gaming_extras_group = ToggleListGroup("", self.gaming_extras, gaming_extras_current)
+        self.gaming_extras_group = ToggleListGroup("Tweaks", self.gaming_extras, gaming_extras_current)
         gaming_page.append(self.gaming_extras_group)
 
         # roudix.gaming.mangohud.defaultPreset — default MangoHud overlay level
@@ -2271,15 +2369,9 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         cc_page.set_margin_end(16)
         cc_page.set_margin_bottom(16)
 
-        self.cc_master_row = cc_master_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        cc_master_label = Gtk.Label(label=tr("Content Creation"), halign=Gtk.Align.START)
-        cc_master_label.set_hexpand(True)
-        self.cc_master_switch = Gtk.Switch()
-        self.cc_master_switch.set_valign(Gtk.Align.CENTER)
-        self.cc_master_switch.set_active(get_bool_option("roudix.contentCreation.enable", False))
-        cc_master_row.append(cc_master_label)
-        cc_master_row.append(self.cc_master_switch)
-        cc_page.append(cc_master_row)
+        self.cc_master_row, _cc_row, self.cc_master_switch = _switch_row(
+            tr("Content Creation"), get_bool_option("roudix.contentCreation.enable", False))
+        cc_page.append(self.cc_master_row)
 
         self.cc_toggles = host_filter_items(CONTENT_CREATION_TOGGLES)
         cc_current = {t["id"]: get_bool_option(t["key"], t["default"]) for t in self.cc_toggles}
@@ -2339,8 +2431,6 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         browser_page.set_margin_end(16)
         browser_page.set_margin_bottom(16)
 
-        btitle = Gtk.Label(label=tr("Browser"), halign=Gtk.Align.START)
-        btitle.add_css_class("title-2")
         bsubtitle = Gtk.Label(
             label=tr("Pick any number — the first one checked below becomes the "
                 "default (niri's MOD+B shortcut)."),
@@ -2348,9 +2438,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         )
         bsubtitle.add_css_class("dim-label")
         bsubtitle.set_wrap(True)
-        browser_page.append(btitle)
         browser_page.append(bsubtitle)
-        browser_page.append(Gtk.Separator())
 
         current_browsers = set(get_list_option("roudix.browsers", []))
         browser_current = {b["id"]: (b["id"] in current_browsers) for b in BROWSERS}
@@ -2365,30 +2453,16 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         # Sine switch only makes sense if Zen is enabled, and the mods
         # checklist only if Sine is too — so the three are chained in
         # cascade rather than always visible.
-        self.zen_row = zen_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        zen_row.set_margin_top(8)
-        zen_label = Gtk.Label(label="Zen Browser", halign=Gtk.Align.START)
-        zen_label.set_hexpand(True)
-        self.zen_switch = Gtk.Switch()
-        self.zen_switch.set_valign(Gtk.Align.CENTER)
-        self.zen_switch.set_active(get_bool_option("roudix.zen.enable", False))
-        zen_row.append(zen_label)
-        zen_row.append(self.zen_switch)
-        browser_page.append(zen_row)
+        self.zen_row, _zen_row, self.zen_switch = _switch_row(
+            "Zen Browser", get_bool_option("roudix.zen.enable", False))
+        browser_page.append(self.zen_row)
 
         current_zen_variant = get_string_option("roudix.zen.variant", "twilight")
         self.zen_variant_selector = SelectorGroup(tr("Zen channel"), ZEN_VARIANTS, current_zen_variant, dark)
         browser_page.append(self.zen_variant_selector)
 
-        self.sine_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        sine_label = Gtk.Label(label=tr("Sine mod loader"), halign=Gtk.Align.START)
-        sine_label.set_hexpand(True)
-        self.sine_switch = Gtk.Switch()
-        self.sine_switch.set_valign(Gtk.Align.CENTER)
         current_sine = get_bool_option("roudix.zen.sine.enable", False)
-        self.sine_switch.set_active(current_sine)
-        self.sine_row.append(sine_label)
-        self.sine_row.append(self.sine_switch)
+        self.sine_row, _sine_row, self.sine_switch = _switch_row(tr("Sine mod loader"), current_sine)
         browser_page.append(self.sine_row)
 
         self.sine_note = Gtk.Label(
@@ -2774,9 +2848,13 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         eac_vendors = EAC_VENDORS
         eac_vendor_current = get_active_string_option("roudix.boot.eac.vendor", "fedora")
         if get_string_option("hardware.myGpu", "amd") == "nvidia":
-            # Fedora ships no signed NVIDIA modules: only Bazzite's kernel works on NVIDIA.
-            eac_vendors = [v for v in EAC_VENDORS if v["id"] == "bazzite"]
-            eac_vendor_current = "bazzite"
+            # Fedora ships no signed NVIDIA modules: Bazzite's kernel is the tested one on
+            # NVIDIA. openSUSE's signed NVIDIA modules are new and untested, so it is only
+            # listed when it is already chosen (local.nix), never imposed or silently undone.
+            keep = {"bazzite"} | ({"opensuse"} if eac_vendor_current == "opensuse" else set())
+            eac_vendors = [v for v in EAC_VENDORS if v["id"] in keep]
+            if eac_vendor_current not in keep:
+                eac_vendor_current = "bazzite"
         self.eac_vendor_selector = SelectorGroup(tr("EAC kernel"), eac_vendors, eac_vendor_current, dark)
         system_page.append(self.eac_vendor_selector)
 
@@ -2953,9 +3031,37 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         self.content_stack.add_named(icon_theme_page, "icon_theme")
 
+        # Uniform GNOME-style rhythm: groups 24px apart, notes hugging the
+        # group they follow. (The pages above were written with their own
+        # ad-hoc margins/spacing.)
+        _page = self.content_stack.get_first_child()
+        while _page is not None:
+            for _m in ("top", "bottom", "start", "end"):
+                getattr(_page, f"set_margin_{_m}")(0)
+            _page.set_spacing(6)
+            _first = True
+            _child = _page.get_first_child()
+            while _child is not None:
+                if getattr(_child, "_intro", False):
+                    _child.set_margin_bottom(6)
+                elif isinstance(_child, Gtk.Label):
+                    _child.set_margin_top(0)
+                    _child.set_margin_start(12)
+                    _child.set_margin_end(12)
+                    _child.set_xalign(0)
+                    _child.add_css_class("caption")
+                    _child.add_css_class("dim-label")
+                else:
+                    _child.set_margin_top(0 if _first else 18)
+                _first = False
+                _child = _child.get_next_sibling()
+            _page = _page.get_next_sibling()
+
         self.content_stack.set_visible_child_name("desktop")
         self.category_list.select_row(self._category_rows["desktop"])
         self.category_list.connect("row-selected", self._on_category_selected)
+        self.category_list.connect("row-activated", lambda _lb, _row: self.split_view.set_show_content(True))
+        self._set_page_title(self._category_rows["desktop"])
 
         self._update_gaming_counter()
         self._update_integration_visibility(current_de)
@@ -3091,36 +3197,45 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         term_scroll.set_child(self.term_view)
         term_frame.set_child(term_scroll)
 
-        status_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        # Status bar under the page: only takes room while there is something
+        # to show (terminal output, progress, result message).
+        status_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        status_box.set_margin_top(12)
+        status_box.set_margin_bottom(12)
+        status_box.set_margin_start(16)
+        status_box.set_margin_end(16)
         status_box.append(term_frame)
         status_box.append(self.progress_bar)
         status_box.append(self.status)
-        main_box.append(status_box)
+        self._status_box = status_box
+        self._content_toolbar.add_bottom_bar(status_box)
+
+        def _refresh_status_box(*_):
+            status_box.set_visible(
+                self.term_frame.get_visible()
+                or self.progress_bar.get_visible()
+                or bool(self.status.get_label())
+            )
+
+        self.term_frame.connect("notify::visible", _refresh_status_box)
+        self.progress_bar.connect("notify::visible", _refresh_status_box)
+        self.status.connect("notify::label", _refresh_status_box)
+        _refresh_status_box()
 
         self._pulse_source = None
 
-        clamp.set_child(main_box)
-        scroll.set_child(clamp)
-        toolbar.set_content(scroll)
-
         # ── Buttons ───────────────────────────────────────────────────────
-        btn_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        btn_box.set_margin_top(8)
-        btn_box.set_margin_bottom(16)
-        btn_box.set_margin_start(16)
-        btn_box.set_margin_end(16)
-        btn_box.set_homogeneous(True)
-
-        self.exit_btn = Gtk.Button(label=tr("Exit"))
-        self.exit_btn.connect("clicked", lambda _: self.close())
-        btn_box.append(self.exit_btn)
-
+        # Apply lives in the header bar (primary action, GNOME style). The
+        # window's own close button replaces "Exit"; the button object is
+        # kept (hidden) because the rebuild code toggles its sensitivity.
         self.apply_btn = Gtk.Button(label=tr("Apply & Rebuild"))
         self.apply_btn.add_css_class("suggested-action")
         self.apply_btn.connect("clicked", self.on_apply)
-        btn_box.append(self.apply_btn)
+        self._content_header.pack_end(self.apply_btn)
 
-        toolbar.add_bottom_bar(btn_box)
+        self.exit_btn = Gtk.Button(label=tr("Exit"))
+        self.exit_btn.connect("clicked", lambda _: self.close())
+        self.exit_btn.set_visible(False)
 
     # ── Helpers ───────────────────────────────────────────────────────────
 
@@ -3311,10 +3426,16 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                     self.category_list.select_row(row)
                     break
 
+    def _set_page_title(self, row):
+        self.content_title.set_title(row.category_name)
+        self._content_page.set_title(row.category_name)
+
     def _on_category_selected(self, listbox, row):
         if row is None:
             return
         self.content_stack.set_visible_child_name(row.category_id)
+        self._set_page_title(row)
+        self.split_view.set_show_content(True)
         # Safety net: forces the ScrolledWindow to re-measure against the
         # newly shown page rather than keeping the (potentially larger)
         # previous page's allocation.
@@ -4308,6 +4429,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.apply_btn.set_sensitive(False)
         self.exit_btn.set_sensitive(False)
 
+        reset_log()
         log.info(
             "Starting NixOS rebuild (nh os %s) — DE: %s, shell: %s",
             mode,

@@ -231,6 +231,14 @@ msgstr ""
 "instalación)"
 
 #: src/roudix_installer/choices.py
+msgid ""
+"openSUSE kernel (no MOK; openSUSE's CA goes in the firmware db after the "
+"install)"
+msgstr ""
+"Kernel de openSUSE (sin MOK; la CA de openSUSE se añade a la db del firmware "
+"tras la instalación)"
+
+#: src/roudix_installer/choices.py
 msgid "Automatic (Limine decides)"
 msgstr "Automático (Limine decide)"
 
@@ -1229,6 +1237,10 @@ msgid "Faugus Launcher"
 msgstr "Faugus Launcher"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Epic Games Launcher"
+msgstr "Epic Games Launcher"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Prism Launcher (Minecraft)"
 msgstr "Prism Launcher (Minecraft)"
 
@@ -1239,6 +1251,10 @@ msgstr "Modrinth App (alternativa a Prism)"
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Vintage Story"
 msgstr "Vintage Story"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Minecraft Bedrock (BedrockOnLinux)"
+msgstr "Minecraft Bedrock (BedrockOnLinux)"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "MangoHud (in-game perf overlay)"
@@ -1376,7 +1392,7 @@ msgstr ""
 msgid "EAC Linux v2 boot entry (experimental)"
 msgstr "Entrada de arranque EAC Linux v2 (experimental)"
 
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/pages/options.py
 msgid ""
 "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs Secure "
 "Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
@@ -1569,8 +1585,9 @@ msgid "Chatterino2 (third-party Twitch chat)"
 msgstr "Chatterino2 (chat de Twitch de terceros)"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "NVIDIA GPU: only Bazzite ships signed NVIDIA modules"
-msgstr "GPU NVIDIA: solo Bazzite incluye módulos NVIDIA firmados"
+msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
+msgstr ""
+"GPU NVIDIA: los módulos NVIDIA firmados de Bazzite son los únicos probados"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
@@ -1696,6 +1713,15 @@ msgstr "Extras para juegos"
 #: src/roudix_installer/questions.py
 msgid "Features"
 msgstr "Funciones"
+
+#: src/roudix_installer/questions.py
+msgid ""
+"Separate “NixOS EAC” entry on a Fedora/Bazzite/openSUSE-signed kernel. Needs "
+"Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+msgstr ""
+"Entrada «NixOS EAC» aparte, con un kernel firmado por Fedora, Bazzite u "
+"openSUSE. Requiere Secure Boot y un TPM 2.0; Epic aún no ha confirmado que "
+"lo acepte."
 
 #: src/roudix_installer/questions.py
 msgid "Content-creation tools"

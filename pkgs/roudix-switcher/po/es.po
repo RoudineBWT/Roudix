@@ -129,7 +129,8 @@ msgstr "gnome-keyring + xdg-desktop-portal-gtk/-gnome (por defecto)"
 
 #: roudix-switcher.py
 msgid "Made for Roudix: orange glyphs on dark tiles, Roudix folders"
-msgstr "Hecho para Roudix: glifos naranjas sobre mosaicos oscuros, carpetas Roudix"
+msgstr ""
+"Hecho para Roudix: glifos naranjas sobre mosaicos oscuros, carpetas Roudix"
 
 #: roudix-switcher.py
 msgid "Made for Roudix, on light tiles"
@@ -670,6 +671,14 @@ msgid ""
 msgstr ""
 "Kernel OGC de Bazzite — la clave de Universal Blue debe registrarse una vez "
 "(sudo eacnix-enroll-mok)"
+
+#: roudix-switcher.py
+msgid ""
+"openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see "
+"docs/secure-boot-eac.md)"
+msgstr ""
+"Kernel de openSUSE — sin MOK, pero la CA de openSUSE se añade a la db del "
+"firmware (ver docs/secure-boot-eac.md)"
 
 #: roudix-switcher.py
 msgid "Mesa-git (bleeding-edge GPU drivers)"
@@ -1505,12 +1514,12 @@ msgid "Umbriel — disabled effects"
 msgstr "Umbriel — efectos desactivados"
 
 #: roudix-switcher.py
-msgid "Exit"
-msgstr "Salir"
-
-#: roudix-switcher.py
 msgid "Apply & Rebuild"
 msgstr "Aplicar y reconstruir"
+
+#: roudix-switcher.py
+msgid "Exit"
+msgstr "Salir"
 
 #: roudix-switcher.py
 msgid "Gaming disabled"

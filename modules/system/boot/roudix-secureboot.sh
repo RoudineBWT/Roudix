@@ -3,7 +3,8 @@
 # Secure Boot in Roudix means the bootloader signed with your sbctl keys
 # (roudix.boot.secureBoot): Limine signed by nixpkgs' Limine module, or
 # systemd-boot signed by lanzaboote together with one signed unified kernel
-# image per generation. Optionally (Limine only), the separate "NixOS EAC" boot entry (roudix.boot.eac). The
+# image per generation. Optionally (Limine only), the separate "NixOS EAC" boot entry (roudix.boot.eac;
+# with vendor = "opensuse" also openSUSE's CA in the firmware db, enrolled next to your keys). The
 # firmware part (Setup Mode, turning Secure Boot on) can't be done from the
 # running system: this tool shows where you are, runs the steps that can be
 # automated and tells you the next one. Docs: docs/secure-boot-eac.md.
@@ -27,9 +28,12 @@ db_guid="d719b2cb-3d3a-4596-a3bc-dad00e67656f"
 cfg_bootloader="${ROUDIX_BOOTLOADER:-}"
 cfg_secureboot="${ROUDIX_SB_ENABLED:-}"
 cfg_eac="${ROUDIX_EAC_ENABLED:-}"
+cfg_eac_vendor="${ROUDIX_EAC_VENDOR:-}"
+eac_bin="${ROUDIX_SB_EAC_BIN:-/usr/local/bin/easyanticheat_eos}"
 
 assume_yes=0
 MOK_FAILED=0
+OPENSUSE_CA_MISSING=0
 
 if [ -t 1 ]; then
   green=$'\e[32m'; red=$'\e[31m'; yellow=$'\e[33m'; bold=$'\e[1m'; reset=$'\e[0m'
@@ -44,7 +48,9 @@ Usage: roudix-secureboot [-y] [command]
 Commands:
   status       Show where you are and the next step (default)
   create-keys  Create the sbctl signing keys (in /var/lib/sbctl)
-  enroll       Enroll your keys, next to Microsoft's (needs the firmware in Setup Mode)
+  enroll       Enroll your keys, next to Microsoft's, plus any certificate in
+               /var/lib/sbctl/keys/custom/db (openSUSE's CA for the EAC entry)
+               (needs the firmware in Setup Mode)
   firmware     Reboot into the firmware setup (to clear keys / turn Secure Boot on)
   verify       Check that the bootloader is signed (Limine, or systemd-boot and its
                kernel images) and point at the EAC check
@@ -107,6 +113,21 @@ own_keys_enrolled() {
   [ -r "$efivars/db-$db_guid" ] || return 1
   hex="$(od -An -v -t x1 "$efivars/db-$db_guid" | tr -d ' \n')"
   [[ "$hex" == *"${gb,,}"* ]]
+}
+
+# Certificates sbctl enrolls into the firmware db next to your own key
+# (`sbctl enroll-keys --custom`). roudix.boot.eac with vendor = "opensuse" puts
+# openSUSE's Secure Boot CA there when you rebuild.
+custom_db_dir="$sbctl_dir/keys/custom/db"
+custom_db_certs() { local f; for f in "$custom_db_dir"/*.der; do printf '%s\n' "$f"; done; }
+
+# Is this certificate (DER) in the firmware's db? EFI signature lists hold it verbatim.
+cert_in_db() {
+  local want have
+  [ -r "$1" ] && [ -r "$efivars/db-$db_guid" ] || return 1
+  want="$(od -An -v -t x1 "$1" | tr -d ' \n')"
+  have="$(od -An -v -t x1 "$efivars/db-$db_guid" | tr -d ' \n')"
+  [[ "$have" == *"$want"* ]]
 }
 
 verify_output() { sbctl verify 2>/dev/null || true; }
@@ -179,6 +200,33 @@ mok_status() {
   return 0
 }
 
+# openSUSE's chain has no shim, so no MOK is involved; what it needs instead is
+# openSUSE's CA in the firmware db, or the firmware refuses to start the EAC entry.
+opensuse_status() {
+  local cert
+  cert="$custom_db_dir/opensuse-secureboot-ca.der"
+  if [ ! -r "$cert" ]; then
+    warn "openSUSE CA: not in $custom_db_dir yet (rebuild with roudix.boot.eac.vendor = \"opensuse\")"
+  elif cert_in_db "$cert"; then
+    ok "openSUSE CA: enrolled in the firmware db"
+    OPENSUSE_CA_MISSING=0
+  else
+    bad "openSUSE CA: not in the firmware db, so the EAC entry won't start"
+    OPENSUSE_CA_MISSING=1
+  fi
+}
+
+# EAC's service binary is not part of Roudix: Epic's installer drops it in
+# /usr/local/bin the first time a protected game asks for it.
+eac_service_status() {
+  if [ -x "$eac_bin" ]; then
+    ok "EAC service: installed ($eac_bin)"
+  else
+    info "EAC service: not installed yet. Epic's installer adds it the first time a protected game starts"
+    info "(from a graphical session: it asks for your password through a polkit agent)."
+  fi
+}
+
 # ── commands ────────────────────────────────────────────────────────────────
 
 cmd_status() {
@@ -227,7 +275,12 @@ cmd_status() {
 
   if [ "$loader" = "limine" ]; then
     if has_entry 'NixOS EAC'; then ok "EAC boot entry: present"; else info "EAC boot entry: not set up"; fi
-    mok_status
+    if [ "$cfg_eac_vendor" = "opensuse" ]; then
+      opensuse_status
+    else
+      mok_status
+    fi
+    if [ "$cfg_eac" = "true" ]; then eac_service_status; fi
   fi
 
   if [ -n "$cfg_secureboot$cfg_eac" ]; then
@@ -256,6 +309,11 @@ cmd_status() {
         warn "Some enrolled MOKs aren't well-known, so EAC would refuse this boot."
         info "Remove one:  mokutil --export, then  mokutil --delete MOK-000N.der, reboot and confirm in MokManager."
         info "Third-party tools like Ventoy: see \"Third-party keys\" in docs/secure-boot-eac.md."
+      fi
+      if [ "$OPENSUSE_CA_MISSING" -eq 1 ]; then
+        warn "The openSUSE EAC entry can't start until its CA is in the firmware db."
+        info "Put the firmware back in Setup Mode (clear the keys, see:  roudix-secureboot firmware),"
+        info "boot Roudix, then run:  roudix-secureboot enroll   (it adds the CA next to your keys)."
       fi
       if has_entry 'NixOS EAC'; then
         info "To use the EAC entry:  sudo eac-reboot   then, inside it:  sudo eacnix-check"
@@ -286,9 +344,18 @@ cmd_enroll() {
   if has_entry 'Windows Boot Manager'; then
     warn "Windows is installed: changing the Secure Boot keys can make BitLocker ask for its recovery key."
   fi
-  info "This enrolls your keys together with Microsoft's and the firmware's own (sbctl enroll-keys -m -f)."
+  local custom=() certs
+  mapfile -t certs < <(custom_db_certs)
+  if [ "${#certs[@]}" -gt 0 ]; then
+    custom=(--custom)
+    info "Extra certificates for the firmware db (sbctl keys/custom/db), enrolled too:"
+    printf '    %s\n' "${certs[@]##*/}"
+  elif [ "$cfg_eac" = "true" ] && [ "$cfg_eac_vendor" = "opensuse" ]; then
+    die "roudix.boot.eac.vendor = \"opensuse\" needs openSUSE's CA next to your keys, and it isn't in $custom_db_dir yet. Rebuild first (sudo nixos-rebuild switch) so the CA is put there, then run this again."
+  fi
+  info "This enrolls your keys together with Microsoft's and the firmware's own (sbctl enroll-keys -m -f${custom[*]:+ ${custom[*]}})."
   confirm "Enroll now?" || die "Cancelled."
-  sbctl enroll-keys -m -f
+  sbctl enroll-keys -m -f "${custom[@]}"
   ok "Keys enrolled."
   info "Next: set roudix.boot.secureBoot.enable = true; in your local.nix, rebuild, then:  roudix-secureboot verify"
 }

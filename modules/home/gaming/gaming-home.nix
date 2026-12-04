@@ -66,10 +66,12 @@ in
     ]
     ++ lib.optional apps.heroic.enable heroic
     ++ lib.optional apps.faugus.enable (callPackage "${roudixPkgs}/faugus" {})
+    ++ lib.optional apps.epic.enable (callPackage "${roudixPkgs}/epic-games-launcher" {})
     ++ lib.optional apps.prismlauncher.enable prismlauncher
     ++ lib.optional apps.modrinth.enable modrinth-app
     ++ lib.optional apps.lutris.enable lutris
     ++ lib.optional apps.vintagestory.enable vintagestory
+    ++ lib.optional apps.bedrock.enable inputs.bedrock-on-linux.packages.${pkgs.stdenv.hostPlatform.system}.default
     ++ lib.optional apps.mangohud.enable mangohud
   );
 }
