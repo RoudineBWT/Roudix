@@ -17,6 +17,12 @@ and it rebuilds the boot entry. SCX scheduler selection lives in its own app,
    `nh os boot --elevation-strategy pkexec --accept-flake-config ~/.config/roudix`.
 4. **Reboot** to boot into the new kernel (it uses `boot`, not `switch`).
 
+The UI follows the GNOME HIG (libadwaita): kernels are grouped in boxed lists with an
+**Active** badge, a search bar (`Ctrl+F` or just start typing) filters the ~40 variants,
+the **Apply & Rebuild** bar only slides in when there is something to apply, and the
+rebuild runs on its own page with a spinner, the latest `nh` line and a collapsible
+**Details** log.
+
 The host name is the machine's hostname; override it with `ROUDIX_HOST=<name>`,
 and the flake path with `NH_FLAKE`.
 

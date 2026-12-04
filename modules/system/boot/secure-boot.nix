@@ -11,12 +11,16 @@
 #                            signed unified kernel images, same sbctl keys).
 #  * roudix.boot.eac         adds eacnix's "NixOS EAC" entry: Fedora's or
 #                            Bazzite's signed kernel behind Fedora's
-#                            Microsoft-signed shim, measured by the TPM.
+#                            Microsoft-signed shim, or openSUSE's signed kernel
+#                            behind openSUSE's signed systemd-boot (no shim, no
+#                            MOK, openSUSE's CA in the firmware db), measured
+#                            by the TPM.
 let
   cfg = config.roudix.boot;
   limine = cfg.bootloader == "limine";
   systemdBoot = cfg.bootloader == "systemd-boot";
   nvidia = config.hardware.myGpu == "nvidia";
+  opensuse = cfg.eac.vendor == "opensuse";
 
   # Guided setup: shows where you are (keys, firmware mode, Secure Boot, Limine
   # signature, EAC entry) and runs the steps that can be automated. Installed on
@@ -30,6 +34,7 @@ let
       ROUDIX_BOOTLOADER = cfg.bootloader;
       ROUDIX_SB_ENABLED = lib.boolToString cfg.secureBoot.enable;
       ROUDIX_EAC_ENABLED = lib.boolToString cfg.eac.enable;
+      ROUDIX_EAC_VENDOR = cfg.eac.vendor;
     };
     text = builtins.readFile ./roudix-secureboot.sh;
   };
@@ -83,12 +88,31 @@ in
 
       vendor = lib.mkOption {
         description = ''
-          Whose signed kernel the EAC entry boots: "fedora" (nothing to
-          enroll) or "bazzite" (the OGC kernel; needs Universal Blue's key
-          enrolled once as a MOK with `sudo eacnix-enroll-mok`).
+          Whose signed kernel the EAC entry boots:
+          "fedora" (nothing to enroll),
+          "bazzite" (the OGC kernel; needs Universal Blue's key enrolled once
+          as a MOK with `sudo eacnix-enroll-mok`), or
+          "opensuse" (Tumbleweed's kernel behind its own signed systemd-boot:
+          no shim, no MOK, but openSUSE's CA must be in the firmware db, which
+          `roudix-secureboot enroll` does once the CA is in place: rebuild
+          with this vendor first, see docs/secure-boot-eac.md). openSUSE also
+          covers NVIDIA (Turing and newer) and, with `kmps`, v4l2loopback and
+          bcachefs.
         '';
-        type = lib.types.enum [ "fedora" "bazzite" ];
+        type = lib.types.enum [ "fedora" "bazzite" "opensuse" ];
         default = "fedora";
+      };
+
+      kmps = lib.mkOption {
+        description = ''
+          With vendor = "opensuse": out-of-tree modules to load in the EAC
+          entry from openSUSE's signed builds. A module built locally (the
+          normal entry's v4l2loopback, say) can't load there: the kernel
+          refuses modules it didn't sign.
+        '';
+        type = lib.types.listOf (lib.types.enum [ "bcachefs" "v4l2loopback" ]);
+        default = [ ];
+        example = [ "v4l2loopback" ];
       };
 
       addToBootOrder = lib.mkOption {
@@ -150,6 +174,7 @@ in
       eacnix = {
         enable = true;
         vendor = cfg.eac.vendor;
+        opensuse.kmps = cfg.eac.kmps;
         boot = {
           generations = cfg.eac.generations;
           addToBootOrder = cfg.eac.addToBootOrder;
@@ -168,20 +193,38 @@ in
         fi
       '');
 
-      # NVIDIA: Fedora ships no signed NVIDIA modules, Universal Blue does (Bazzite
-      # vendor), so the EAC entry runs their signed modules and the userspace of
-      # the same version. The flavour follows hardware.nvidiaOpen (open modules =
-      # Turing and newer; the proprietary ones only exist for older GPUs, on
-      # Bazzite's LTS kernel).
-      eacnix.nvidia = lib.mkIf (nvidia && cfg.eac.vendor == "bazzite") {
+      # openSUSE's boot path starts from its own CA, which the firmware has to
+      # hold in its db. sbctl enrolls what is in keys/custom/db with
+      # `enroll-keys --custom` (roudix-secureboot enroll does that); this puts the
+      # CA there on activation, so rebuild with this vendor BEFORE enrolling.
+      systemd.tmpfiles.rules = lib.mkIf opensuse (
+        [ "d /var/lib/sbctl/keys/custom/db 0700 root root -" ]
+        ++ map (cert: "C+ /var/lib/sbctl/keys/custom/db/opensuse-secureboot-ca.der - - - - ${cert}")
+          config.system.build.eacnix.dbCerts
+      );
+
+      # NVIDIA: Fedora ships no signed NVIDIA modules. Universal Blue does (Bazzite
+      # vendor) and so does openSUSE, so the EAC entry runs their signed modules
+      # and the userspace of the same version. The flavour follows
+      # hardware.nvidiaOpen (open modules = Turing and newer; the proprietary
+      # ones only exist for older GPUs, on Bazzite's LTS kernel).
+      eacnix.nvidia = lib.mkIf (nvidia && (cfg.eac.vendor == "bazzite" || opensuse)) {
         enable = true;
         flavor = if config.hardware.nvidiaOpen then "open" else "proprietary";
       };
 
       assertions = [
         {
-          assertion = nvidia -> cfg.eac.vendor == "bazzite";
-          message = "roudix.boot.eac with an NVIDIA GPU needs roudix.boot.eac.vendor = \"bazzite\": Fedora ships no signed NVIDIA modules, so the NixOS EAC entry would have no NVIDIA driver.";
+          assertion = nvidia -> cfg.eac.vendor != "fedora";
+          message = "roudix.boot.eac with an NVIDIA GPU needs roudix.boot.eac.vendor = \"bazzite\" or \"opensuse\": Fedora ships no signed NVIDIA modules, so the NixOS EAC entry would have no NVIDIA driver.";
+        }
+        {
+          assertion = (nvidia && opensuse) -> config.hardware.nvidiaOpen;
+          message = "roudix.boot.eac.vendor = \"opensuse\" only has NVIDIA's open modules (Turing and newer). For an older GPU use vendor = \"bazzite\" (its LTS kernel has the proprietary ones).";
+        }
+        {
+          assertion = cfg.eac.kmps != [ ] -> opensuse;
+          message = "roudix.boot.eac.kmps only applies with roudix.boot.eac.vendor = \"opensuse\".";
         }
         {
           assertion = cfg.eac.addToBootOrder -> config.boot.loader.efi.canTouchEfiVariables;
@@ -196,6 +239,11 @@ in
           Limine cannot boot with Secure Boot on. Enable roudix.boot.secureBoot
           (docs/secure-boot-eac.md) or the normal entry stops booting the day
           you turn Secure Boot on.
+        ''
+        ++ lib.optional (nvidia && opensuse) ''
+          roudix.boot.eac.vendor = "opensuse" with NVIDIA is new and untested on real
+          hardware: if the EAC entry comes up without the NVIDIA driver, use
+          vendor = "bazzite" (the normal entry is not affected either way).
         ''
         ++ lib.optional (nvidia && config.hardware.nvidiaLaptop) ''
           roudix.boot.eac: hybrid NVIDIA laptops (hardware.nvidiaLaptop) are not

@@ -641,6 +641,12 @@ msgid ""
 msgstr ""
 
 #: roudix-switcher.py
+msgid ""
+"openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see "
+"docs/secure-boot-eac.md)"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Mesa-git (bleeding-edge GPU drivers)"
 msgstr ""
 
@@ -1403,11 +1409,11 @@ msgid "Umbriel — disabled effects"
 msgstr ""
 
 #: roudix-switcher.py
-msgid "Exit"
+msgid "Apply & Rebuild"
 msgstr ""
 
 #: roudix-switcher.py
-msgid "Apply & Rebuild"
+msgid "Exit"
 msgstr ""
 
 #: roudix-switcher.py

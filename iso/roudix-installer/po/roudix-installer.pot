@@ -230,6 +230,12 @@ msgid "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
 msgstr ""
 
 #: src/roudix_installer/choices.py
+msgid ""
+"openSUSE kernel (no MOK; openSUSE's CA goes in the firmware db after the "
+"install)"
+msgstr ""
+
+#: src/roudix_installer/choices.py
 msgid "Automatic (Limine decides)"
 msgstr ""
 
@@ -1207,6 +1213,10 @@ msgid "Faugus Launcher"
 msgstr ""
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Epic Games Launcher"
+msgstr ""
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Prism Launcher (Minecraft)"
 msgstr ""
 
@@ -1216,6 +1226,10 @@ msgstr ""
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Vintage Story"
+msgstr ""
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Minecraft Bedrock (BedrockOnLinux)"
 msgstr ""
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
@@ -1348,7 +1362,7 @@ msgstr ""
 msgid "EAC Linux v2 boot entry (experimental)"
 msgstr ""
 
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/pages/options.py
 msgid ""
 "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs Secure "
 "Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
@@ -1530,7 +1544,7 @@ msgid "Chatterino2 (third-party Twitch chat)"
 msgstr ""
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "NVIDIA GPU: only Bazzite ships signed NVIDIA modules"
+msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
 msgstr ""
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
@@ -1650,6 +1664,12 @@ msgstr ""
 
 #: src/roudix_installer/questions.py
 msgid "Features"
+msgstr ""
+
+#: src/roudix_installer/questions.py
+msgid ""
+"Separate “NixOS EAC” entry on a Fedora/Bazzite/openSUSE-signed kernel. Needs "
+"Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
 msgstr ""
 
 #: src/roudix_installer/questions.py

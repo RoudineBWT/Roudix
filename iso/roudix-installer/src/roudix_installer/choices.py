@@ -237,6 +237,7 @@ def _eac_vendors():
     return [
         ("fedora", tr("Fedora kernel (nothing to enroll)")),
         ("bazzite", tr("Bazzite OGC kernel (Universal Blue's key to enroll after the install)")),
+        ("opensuse", tr("openSUSE kernel (no MOK; openSUSE's CA goes in the firmware db after the install)")),
     ]
 
 

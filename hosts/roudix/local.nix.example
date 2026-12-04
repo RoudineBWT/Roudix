@@ -153,7 +153,9 @@
   roudix.boot.secureBoot.enable = false;           # sign the bootloader with your sbctl keys (Limine, or systemd-boot through lanzaboote) so the normal entry boots with Secure Boot ON
   roudix.boot.secureBoot.autoGenerateKeys = false; # create the sbctl keys at install time if missing (enrolling them stays manual)
   roudix.boot.eac.enable = false;                  # add a separate "NixOS EAC" boot entry (Fedora/Bazzite-signed kernel) for EAC Linux v2 games — Epic has not confirmed it accepts this yet
-  roudix.boot.eac.vendor = "fedora";               # "fedora" (nothing to enroll) or "bazzite" (OGC kernel, needs Universal Blue's MOK: sudo eacnix-enroll-mok)
+  roudix.boot.eac.vendor = "fedora";               # "fedora" (nothing to enroll), "bazzite" (OGC kernel, needs Universal Blue's MOK: sudo eacnix-enroll-mok) or "opensuse" (no MOK, but openSUSE's CA goes in the firmware db: see docs/secure-boot-eac.md)
+  roudix.boot.eac.kmps = [ ];                      # with vendor = "opensuse": signed out-of-tree modules for the EAC entry, [ "v4l2loopback" "bcachefs" ]
+  # services.easyanticheat-eos.enable = true;      # EAC service units for Epic's installer; already on by default when roudix.boot.eac.enable is on
   roudix.boot.eac.addToBootOrder = false;          # list "NixOS EAC" in the firmware boot menu (otherwise: sudo eac-reboot)
   roudix.boot.eac.generations = 3;                 # EAC generations kept on the ESP
   roudix.boot.plymouth.enable = true;      # boot splash (Plymouth); false = plain text boot
@@ -166,9 +168,11 @@
   roudix.gaming.apps.lutris.enable        = false;
   roudix.gaming.apps.heroic.enable        = false;
   roudix.gaming.apps.faugus.enable        = false;
+  roudix.gaming.apps.epic.enable          = false; # Epic Games Launcher (official Linux build, via roudix-caches)
   roudix.gaming.apps.prismlauncher.enable = false;
   roudix.gaming.apps.modrinth.enable      = false; # alternative to Prism Launcher
   roudix.gaming.apps.vintagestory.enable  = false;
+  roudix.gaming.apps.bedrock.enable       = false; # Minecraft Bedrock (BedrockOnLinux: Xbox sign-in, Realms; needs a Microsoft account that owns the game)
   roudix.gaming.apps.mangohud.enable      = false;
   # roudix.gaming.apps.goverlay.enable      = false; # GOverlay: GUI to configure MangoHud / vkBasalt
   # roudix.gaming.apps.oversteer.enable     = false; # Oversteer: racing wheel configuration (+ udev rules)

@@ -209,6 +209,52 @@ world 1 2 1 1 0 0 absent 1
 out="$(run -y enroll)"
 expect "enroll warns about BitLocker" "BitLocker" "$out"
 
+# openSUSE EAC vendor: its CA goes into the firmware db next to your keys
+# (sbctl keys/custom/db, enroll --custom). `world` leaves db as someone else's.
+ca_cert() { mkdir -p "$work/w/sbctl/keys/custom/db"; printf 'FAKE-OPENSUSE-CA-DER' > "$work/w/sbctl/keys/custom/db/opensuse-secureboot-ca.der"; }
+ca_in_db() { printf 'FAKE-OPENSUSE-CA-DER' >> "$work/w/efivars/db-$DBGUID"; }
+
+world 1 2 1 1 0 0 absent
+ca_cert
+out="$(run -y enroll)"
+expect "enroll lists the extra db certificate" "opensuse-secureboot-ca.der" "$out"
+expect "enroll adds --custom when certificates are there" "enroll-keys -m -f --custom" "$(cat "$work/log")"
+
+world 1 2 1 1 0 0 absent
+if out="$(ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=opensuse run -y enroll)"; then n=$((n+1)); echo "not ok $n - opensuse enroll needs the CA in place"; fails=$((fails+1))
+else expect "opensuse enroll without the CA: rebuild first" "Rebuild first" "$out"; fi
+refute "…and enrolled nothing" "enroll-keys" "$(cat "$work/log")"
+
+world 1 2 1 1 0 0 absent
+out="$(ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=fedora run -y enroll)"
+refute "other vendors: plain enroll, no --custom" "--custom" "$(cat "$work/log")"
+
+# status with the openSUSE vendor (Limine, Secure Boot on, Limine signed)
+world 1 2 1 0 1 1 signed 0 1
+out="$(ROUDIX_BOOTLOADER=limine ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=opensuse run status)"
+expect "opensuse status: CA not placed yet" "not in $work/w/sbctl/keys/custom/db yet" "$out"
+refute "opensuse status: no MOK check without a shim" "MOKs:" "$out"
+
+world 1 2 1 0 1 1 signed 0 1; ca_cert
+out="$(ROUDIX_BOOTLOADER=limine ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=opensuse run status)"
+expect "opensuse status: CA missing from the firmware db" "not in the firmware db" "$out"
+expect "opensuse status: tells how to add it" "roudix-secureboot enroll" "$out"
+
+world 1 2 1 0 1 1 signed 0 1; ca_cert; ca_in_db
+out="$(ROUDIX_BOOTLOADER=limine ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=opensuse run status)"
+expect "opensuse status: CA enrolled" "openSUSE CA: enrolled in the firmware db" "$out"
+refute "opensuse status: nothing to fix" "can't start until" "$out"
+
+# EAC service (Epic's binary in /usr/local/bin, installed by their setup)
+world 1 2 1 0 1 1 signed 0 1
+out="$(ROUDIX_BOOTLOADER=limine ROUDIX_EAC_ENABLED=true ROUDIX_SB_EAC_BIN="$work/none" run status)"
+expect "EAC service: not installed yet is explained" "EAC service: not installed yet" "$out"
+: > "$work/eac_bin"; chmod +x "$work/eac_bin"
+out="$(ROUDIX_BOOTLOADER=limine ROUDIX_EAC_ENABLED=true ROUDIX_SB_EAC_BIN="$work/eac_bin" run status)"
+expect "EAC service: installed is reported" "EAC service: installed" "$out"
+out="$(ROUDIX_BOOTLOADER=limine ROUDIX_SB_EAC_BIN="$work/eac_bin" run status)"
+refute "EAC off: no service line" "EAC service" "$out"
+
 # create-keys
 world 1 2 0 - 0 - absent
 out="$(run create-keys)"
