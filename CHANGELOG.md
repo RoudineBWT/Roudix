@@ -7,6 +7,12 @@ once they build, then to `main` — so an entry shows up here when it reaches `m
 
 ## [Unreleased]
 
+## [2026.12.05] - 2026-12-05
+
+### Changed
+- fix: add Velocitty palette and drop unused binding i18n: translate legacy GPU and Velocitty strings
+- feat(plymouth,switcher): add new Plymouth themes and CachyOS icons
+
 ## [2026.12.04] - 2026-12-04
 
 ### Changed
