@@ -91,9 +91,13 @@ Plymouth.SetDisplayNormalFunction(display_normal_callback);
 
 # ── Status / error messages ─────────────────────────────────────────────────
 message.sprite = Sprite();
-message.sprite.SetPosition(cx - 150, track.y + 24, 20);
 
 fun message_callback(text) {
-  message.sprite.SetImage(Image.Text(text, 0.965, 0.886, 0.769));
+  # Centred under the password box, clamped so a long line never leaves the screen.
+  message.image = Image.Text(text, 0.965, 0.886, 0.769);
+  message.sprite.SetImage(message.image);
+  mx = cx - message.image.GetWidth() / 2;
+  if (mx < Window.GetX()) mx = Window.GetX();
+  message.sprite.SetPosition(mx, box.y + 52, 20);
 }
 Plymouth.SetMessageFunction(message_callback);

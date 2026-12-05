@@ -333,7 +333,7 @@ sudo dmidecode -t memory | grep 'Part Number'
 | `xanmod-lts` | XanMod LTS (nixpkgs) — Nvidia मॉड्यूल लोकल रूप से दोबारा बना |
 | `xanmod-latest` | XanMod मुख्य ब्रांच (nixpkgs) — Nvidia मॉड्यूल लोकल रूप से दोबारा बना |
 
-> **NVIDIA नोट:** केवल GTX 20xx / RTX सीरीज़ और नए मॉडल समर्थित हैं। RTX 20xx+ (Turing+) के लिए ओपन ड्राइवर डिफ़ॉल्ट रूप से चालू हैं। GTX 10xx/16xx समर्थित नहीं हैं।
+> **NVIDIA नोट:** GTX 16xx / RTX 20xx और नए मॉडल (Turing+) ओपन ड्राइवर इस्तेमाल करते हैं, जो डिफ़ॉल्ट रूप से चालू हैं। GTX 9xx / 10xx (Maxwell / Pascal) और Titan V इसके बजाय लेगेसी 580 ड्राइवर पर चलते हैं (`hardware.nvidiaLegacy`, कार्ड की PCI ID से अपने-आप चुना जाता है): क्लोज़्ड-सोर्स और स्थानीय रूप से कंपाइल। इससे पुराने कार्ड (Kepler और उससे पहले) समर्थित नहीं हैं।
 
 > **Spicetify Comfy थीम नोट:** पहले बिल्ड के बाद color.ini हाथ से कॉपी करें:
 > ```bash

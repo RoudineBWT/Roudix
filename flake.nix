@@ -146,7 +146,7 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    brave-previews ={
+    brave ={
     url = "github:roudinebwt/brave-preview";
     inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -203,7 +203,7 @@
     # docs/secure-boot-eac.md). Pinned to a commit on purpose — it writes to
     # the ESP and the firmware boot entries, so it only moves when we bump it
     # after reading the diff. It stays inert unless roudix.boot.eac.enable.
-    eacnix = {
+    roudix-eac = {
       url = "github:RoudineBWT/roudix-eac";
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -278,7 +278,7 @@
           inputs.nix-flatpak.nixosModules.nix-flatpak
           inputs.mango.nixosModules.mango
           inputs.chaotic.nixosModules.default
-          inputs.eacnix.nixosModules.default
+          inputs.roudix-eac.nixosModules.default
           inputs.lanzaboote.nixosModules.lanzaboote
           (./hosts + "/${hostName}/configuration.nix")
           ./version.nix

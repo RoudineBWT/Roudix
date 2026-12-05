@@ -1,8 +1,8 @@
 from gi.repository import Adw, Gtk
 
 from roudix_installer import existing_nixos, host_defaults, host_profile, multiboot
-from roudix_installer.state import valid_username
-from roudix_installer.hardware_detect import detect_cpu, detect_gpu, detect_laptop, detect_thinkpad, detect_vm, detect_main_screen, detect_screen_count, is_bios_boot
+from roudix_installer.state import LEGACY_KERNEL, WAYLAND_POOR_DESKTOP, valid_username, wayland_poor_gpu
+from roudix_installer.hardware_detect import detect_cpu, detect_gpu, detect_laptop, detect_nvidia_legacy_branch, detect_thinkpad, detect_vm, detect_main_screen, detect_screen_count, is_bios_boot
 from roudix_installer.i18n import tr, tr_noop
 from roudix_installer.ui_helpers import page_with_header
 
@@ -15,6 +15,7 @@ from roudix_installer.choices import (  # noqa: F401 — option lists live in ch
     _mesa_git_sources,
     _nvidia_driver_sources,
     _nvidia_kernel_sources,
+    _nvidia_legacy_branches,
     _video_editors,
     _zen_variants,
     seed_allowed,
@@ -129,6 +130,13 @@ class OptionsPage(Adw.NavigationPage):
         if gpu_detected:
             state.gpu = gpu_detected
             state.nvidia_laptop = nvidia_laptop_detected
+        if gpu_detected in ("nvidia", "nouveau"):
+            branch_detected = detect_nvidia_legacy_branch()
+            if branch_detected:             # Maxwell / Pascal / Volta, Kepler or Fermi card (only ever switched ON)
+                state.nvidia_legacy = True
+                state.nvidia_legacy_branch = branch_detected
+                state.nvidia_open = False   # the legacy drivers are closed-source
+                state.kernel = LEGACY_KERNEL   # the sources follow (see _sync_nvidia_row)
         if cpu_detected:
             state.cpu = cpu_detected
         # Laptop (TLP) / ThinkPad: only ever switched ON by detection, so a
@@ -212,9 +220,8 @@ class OptionsPage(Adw.NavigationPage):
             _nvidia_kernel_sources(),
             state.nvidia_kernel_source,
         )
-        self.nvidia_kernel_source_row.set_subtitle(
-            tr("Chaotic-Nyx: precompiled Nvidia module. xddxdd: more kernels, Nvidia module built locally.")
-        )
+        self._kernel_source_sub = tr("Chaotic-Nyx: precompiled Nvidia module. xddxdd: more kernels, Nvidia module built locally.")
+        self.nvidia_kernel_source_row.set_subtitle(self._kernel_source_sub)
         hw_group.add(self.nvidia_kernel_source_row)
 
         self.nvidia_driver_source_row = self._combo(
@@ -222,14 +229,32 @@ class OptionsPage(Adw.NavigationPage):
             _nvidia_driver_sources(),
             state.nvidia_driver_source,
         )
-        self.nvidia_driver_source_row.set_subtitle(
-            tr("nixpkgs: always built locally against your kernel.")
-        )
+        self._driver_source_sub = tr("nixpkgs: always built locally against your kernel.")
+        self.nvidia_driver_source_row.set_subtitle(self._driver_source_sub)
+        self._pre_legacy = None   # (kernel source, driver source, kernel) shown before the legacy driver forced them
         hw_group.add(self.nvidia_driver_source_row)
+
+        self.nvidia_legacy_row = Adw.SwitchRow(title=tr("Nvidia legacy driver (GTX 4xx - 10xx)"))
+        self.nvidia_legacy_row.set_subtitle(
+            tr("For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the current driver no longer supports them. Closed-source branch, built locally. Replaces the open modules and the beta driver.")
+        )
+        self.nvidia_legacy_row.set_active(state.nvidia_legacy)
+        hw_group.add(self.nvidia_legacy_row)
+
+        # Only shown with the legacy driver on (see _sync_nvidia_row)
+        self.nvidia_legacy_branch_row = self._combo(
+            tr("Legacy driver branch"),
+            _nvidia_legacy_branches(),
+            state.nvidia_legacy_branch,
+        )
+        self.nvidia_legacy_branch_row.set_subtitle(
+            tr("Fermi (390) is X11 only and fails to build on the newest kernels: the “Nouveau (NVIDIA open source)” GPU profile is usually the better choice for it.")
+        )
+        hw_group.add(self.nvidia_legacy_branch_row)
 
         self.nvidia_open_row = Adw.SwitchRow(title=tr("Open kernel modules"))
         self.nvidia_open_row.set_subtitle(
-            tr("RTX 20xx and newer. Turn off for GTX 10xx / 16xx cards.")
+            tr("GTX 16xx / RTX 20xx and newer. Not available with the legacy driver.")
         )
         self.nvidia_open_row.set_active(state.nvidia_open)
         hw_group.add(self.nvidia_open_row)
@@ -390,6 +415,7 @@ class OptionsPage(Adw.NavigationPage):
         self._sync_latest_rows()
         self._sync_file_manager_row()
         self._sync_desktop_integration_row()
+        self._sync_desktop_forced()
         self.desktop_row.connect(
             "notify::selected", lambda *_: self._sync_file_manager_row()
         )
@@ -622,7 +648,7 @@ class OptionsPage(Adw.NavigationPage):
 
         self.eac_row = Adw.SwitchRow(title=tr("EAC Linux v2 boot entry (experimental)"))
         self.eac_row.set_subtitle(
-            tr("Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs Secure Boot "
+            tr("Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs Secure Boot "
                "and a TPM 2.0; Epic has not confirmed it accepts this yet.")
         )
         self.eac_row.set_active(state.eac_enable)
@@ -880,6 +906,13 @@ class OptionsPage(Adw.NavigationPage):
         self.bootloader_row.connect("notify::selected", lambda *_: self._sync_other_os_rows())
         self._sync_other_os_rows()
         self.gpu_row.connect("notify::selected", lambda *_: self._sync_nvidia_row())
+        # Old GPU without decent Wayland: the desktop row is locked on Cinnamon
+        for _row, _signal in ((self.gpu_row, "notify::selected"), (self.nvidia_legacy_row, "notify::active"),
+                              (self.nvidia_legacy_branch_row, "notify::selected")):
+            _row.connect(_signal, lambda *_: self._sync_desktop_forced())
+        # Legacy and open modules exclude each other: one on greys the other out
+        self.nvidia_legacy_row.connect("notify::active", lambda *_: self._sync_nvidia_row())
+        self.nvidia_open_row.connect("notify::active", lambda *_: self._sync_nvidia_row())
         self.gpu_row.connect("notify::selected", lambda *_: self._sync_undervolt_row())
         self.gpu_row.connect("notify::selected", lambda *_: self._sync_kernel_row())
         self.nvidia_kernel_source_row.connect("notify::selected", lambda *_: self._sync_kernel_row())
@@ -936,6 +969,8 @@ class OptionsPage(Adw.NavigationPage):
         "nvidia_kernel_source_row": ["hardware.nvidiaKernelSource"],
         "nvidia_driver_source_row": ["hardware.nvidiaDriverSource"],
         "nvidia_beta_row": ["hardware.nvidiaBeta"], "nvidia_open_row": ["hardware.nvidiaOpen"],
+        "nvidia_legacy_row": ["hardware.nvidiaLegacy"],
+        "nvidia_legacy_branch_row": ["hardware.nvidiaLegacyBranch"],
         "browser_row": ["roudix.browsers"], "brave_variant_row": ["roudix.browsers"],
         "zen_row": ["roudix.zen.enable"], "zen_variant_row": ["roudix.zen.variant"],
         "zen_mods_row": ["roudix.zen.mods"], "zen_sine_row": ["roudix.zen.sine.enable"],
@@ -993,7 +1028,7 @@ class OptionsPage(Adw.NavigationPage):
     }
     # group -> rows it contains (a group with no visible row is hidden too)
     HOST_GROUP_ROWS = {
-        "hw_group": ["gpu_row", "nvidia_laptop_row", "laptop_row", "laptop_backend_row", "thinkpad_row", "undervolt_row", "cpu_row", "kernel_row", "nvidia_kernel_source_row", "nvidia_driver_source_row", "nvidia_open_row", "nvidia_beta_row"],
+        "hw_group": ["gpu_row", "nvidia_laptop_row", "laptop_row", "laptop_backend_row", "thinkpad_row", "undervolt_row", "cpu_row", "kernel_row", "nvidia_kernel_source_row", "nvidia_driver_source_row", "nvidia_legacy_row", "nvidia_legacy_branch_row", "nvidia_open_row", "nvidia_beta_row"],
         "browser_group": ["browser_row", "brave_variant_row", "zen_row", "zen_variant_row", "zen_mods_row", "zen_sine_row", "zen_sine_mods_row"],
         "desktop_group": ["desktop_row", "shell_row", "latest_de_row", "latest_shell_row", "latest_note", "default_shell_row", "terminal_row", "file_manager_row", "editor_row", "desktop_integration_row"],
         "sys_group": ["vm_guest_row", "gaming_row", "ananicy_row", "millennium_row", "mesa_git_row", "mesa_git_source_row", "timezone_row", "locale_row", "keymap_row", "gfx_keyboard_row"],
@@ -1102,13 +1137,10 @@ class OptionsPage(Adw.NavigationPage):
         self.secure_boot_row.set_visible(not bios)
         self.eac_row.set_visible(limine and not bios)
         self.eac_vendor_row.set_visible(limine and not bios and self.eac_row.get_active())
-        # Fedora ships no signed NVIDIA modules: on NVIDIA only Bazzite's kernel works.
+        # Both vendors sign NVIDIA modules; openSUSE only the open ones (Turing and newer).
         nvidia = self._selected_value(self.gpu_row) == "nvidia"
-        if nvidia:
-            self._set_combo_value(self.eac_vendor_row, "bazzite")
-        self.eac_vendor_row.set_sensitive(not nvidia)
         self.eac_vendor_row.set_subtitle(
-            tr("NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones") if nvidia else ""
+            tr("NVIDIA GPU: openSUSE signs only the open modules (Turing and newer); CachyOS also has the proprietary ones") if nvidia else ""
         )
 
     def _sync_other_os_rows(self):
@@ -1126,11 +1158,81 @@ class OptionsPage(Adw.NavigationPage):
         )
 
     def _sync_nvidia_row(self):
-        is_nvidia = self._selected_value(self.gpu_row) == "nvidia"
-        self.nvidia_laptop_row.set_visible(is_nvidia)
+        gpu = self._selected_value(self.gpu_row)
+        is_nvidia = gpu == "nvidia"
+        # Optimus flag: also on nouveau (it pulls in the Intel / AMD iGPU stack)
+        self.nvidia_laptop_row.set_visible(is_nvidia or gpu == "nouveau")
         for row in (self.nvidia_kernel_source_row, self.nvidia_driver_source_row,
-                    self.nvidia_open_row, self.nvidia_beta_row):
+                    self.nvidia_legacy_row, self.nvidia_open_row, self.nvidia_beta_row):
             row.set_visible(is_nvidia)
+
+        # The legacy drivers (580 / 470 / 390) are closed-source and always built locally:
+        # the open modules (Turing and newer) and the beta driver do not apply to them, and
+        # the open modules cannot drive a legacy card either. So:
+        #   legacy on      -> open + beta are switched off and greyed out, the branch row shows
+        #   open modules on -> the legacy switch is greyed out
+        # (turning one off frees the other). Changing a switch here re-enters this method once
+        # through notify::active, with nothing left to change, so it stops there.
+        legacy = self.nvidia_legacy_row.get_active()
+        self.nvidia_legacy_branch_row.set_visible(is_nvidia and legacy)
+
+        # A legacy driver is built locally from nixpkgs, on a plain gcc LTS kernel: the driver source
+        # goes to nixpkgs and the kernel source to xddxdd (the kernel proposal to nixpkgs-lts, still
+        # changeable), both greyed out meanwhile (see state.nvidia_kernel_source). Leaving the legacy
+        # driver puts back what the rows showed before.
+        forced = is_nvidia and legacy
+        if forced and self._pre_legacy is None:
+            self._pre_legacy = (self._selected_value(self.nvidia_kernel_source_row),
+                                self._selected_value(self.nvidia_driver_source_row),
+                                self._selected_value(self.kernel_row))
+            self._set_combo_value(self.nvidia_driver_source_row, "nixpkgs")
+            self._set_combo_value(self.nvidia_kernel_source_row, "xddxdd")   # rebuilds the kernel list
+            self._set_combo_value(self.kernel_row, LEGACY_KERNEL)
+        elif not forced and self._pre_legacy is not None:
+            kernel_source, driver_source, kernel = self._pre_legacy
+            self._pre_legacy = None
+            self._set_combo_value(self.nvidia_driver_source_row, driver_source)
+            self._set_combo_value(self.nvidia_kernel_source_row, kernel_source)   # rebuilds the kernel list
+            self._set_combo_value(self.kernel_row, kernel)
+        self.nvidia_kernel_source_row.set_sensitive(not forced)
+        self.nvidia_driver_source_row.set_sensitive(not forced)
+        self.nvidia_kernel_source_row.set_subtitle(
+            tr("Legacy driver: always xddxdd (plain kernels, the module is built locally).") if forced else self._kernel_source_sub)
+        self.nvidia_driver_source_row.set_subtitle(
+            tr("Legacy driver: always the nixpkgs driver, built locally against your kernel.") if forced else self._driver_source_sub)
+        if legacy:
+            if self.nvidia_open_row.get_active():
+                self.nvidia_open_row.set_active(False)
+            if self.nvidia_beta_row.get_active():
+                self.nvidia_beta_row.set_active(False)
+        self.nvidia_open_row.set_sensitive(not legacy)
+        self.nvidia_beta_row.set_sensitive(not legacy)
+        open_on = self.nvidia_open_row.get_active()
+        self.nvidia_legacy_row.set_sensitive(legacy or not open_on)
+        self.nvidia_legacy_row.set_tooltip_text(
+            tr("Turn off “Open kernel modules” first to use a legacy driver.") if (open_on and not legacy) else None
+        )
+
+    def _sync_desktop_forced(self):
+        """Old GPU (TeraScale, nouveau, NVIDIA legacy 470 / 390): Wayland compositors run poorly or
+        not at all on them, so the desktop is locked on Cinnamon (X11). Changing to another GPU
+        puts back the desktop that was selected before."""
+        forced = wayland_poor_gpu(
+            self._selected_value(self.gpu_row),
+            self.nvidia_legacy_row.get_active(),
+            self._selected_value(self.nvidia_legacy_branch_row),
+        )
+        pre = getattr(self, "_pre_forced_desktop", None)
+        if forced and pre is None:
+            self._pre_forced_desktop = self._selected_value(self.desktop_row)
+            self._set_combo_value(self.desktop_row, WAYLAND_POOR_DESKTOP)
+        elif not forced and pre is not None:
+            self._pre_forced_desktop = None
+            self._set_combo_value(self.desktop_row, pre)
+        self.desktop_row.set_sensitive(not forced)
+        self.desktop_row.set_subtitle(
+            tr("This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used.") if forced else ""
+        )
 
     def _sync_mesa_row(self):
         self.mesa_git_source_row.set_visible(self.mesa_git_row.get_active())
@@ -1364,6 +1466,8 @@ class OptionsPage(Adw.NavigationPage):
         s.nvidia_driver_source = self._selected_value(self.nvidia_driver_source_row)
         s.nvidia_beta = self.nvidia_beta_row.get_active()
         s.nvidia_open = self.nvidia_open_row.get_active()
+        s.nvidia_legacy = self.nvidia_legacy_row.get_active()
+        s.nvidia_legacy_branch = self._selected_value(self.nvidia_legacy_branch_row)
         if s.gpu == "nvidia" and s.nvidia_kernel_source == "chaotic":
             s.kernel_chaotic = kernel_value
         else:

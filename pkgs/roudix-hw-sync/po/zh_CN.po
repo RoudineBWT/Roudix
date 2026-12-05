@@ -13,6 +13,18 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: roudix-hw-sync-gui.py
+msgid "580 — Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx)"
+msgstr "580 — Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx)"
+
+#: roudix-hw-sync-gui.py
+msgid "470 — Kepler (GTX 6xx / 7xx)"
+msgstr "470 — Kepler (GTX 6xx / 7xx)"
+
+#: roudix-hw-sync-gui.py
+msgid "390 — Fermi (GTX 4xx / 5xx), X11 only"
+msgstr "390 — Fermi（GTX 4xx / 5xx），仅限 X11"
+
+#: roudix-hw-sync-gui.py
 msgid "AMD — modern (RDNA / GCN 3+, RX 400 and newer)"
 msgstr "AMD — 现代（RDNA / GCN 3+，RX 400 及更新）"
 
@@ -25,8 +37,20 @@ msgid "AMD — legacy (GCN 1.x / 2.x, HD 7xxx, R9 2xx)"
 msgstr "AMD — 旧款（GCN 1.x / 2.x，HD 7xxx，R9 2xx）"
 
 #: roudix-hw-sync-gui.py
+msgid "AMD — TeraScale (HD 2000-6000, radeon driver, no Vulkan)"
+msgstr "AMD — TeraScale（HD 2000-6000，radeon 驱动，无 Vulkan）"
+
+#: roudix-hw-sync-gui.py
+msgid "Nouveau (NVIDIA open source) — GeForce 8 to Fermi"
+msgstr "Nouveau (NVIDIA open source) — GeForce 8 至 Fermi"
+
+#: roudix-hw-sync-gui.py
 msgid "Intel (integrated or Arc)"
 msgstr "Intel（集成显卡或 Arc）"
+
+#: roudix-hw-sync-gui.py
+msgid "Virtual machine (virtio, QXL, VMware)"
+msgstr "虚拟机（virtio、QXL、VMware）"
 
 #: roudix-hw-sync-gui.py
 msgid "Detection failed."
@@ -62,6 +86,22 @@ msgid "Hybrid graphics (Optimus): Intel/AMD chip + NVIDIA card"
 msgstr "混合显卡（Optimus）：Intel/AMD 芯片 + NVIDIA 显卡"
 
 #: roudix-hw-sync-gui.py
+msgid ""
+"Needed for GTX 750 Ti, 9xx, 10xx, Titan V and the older Kepler / Fermi "
+"cards: uses a legacy driver."
+msgstr ""
+"GTX 750 Ti、9xx、10xx、Titan V 以及更早的 Kepler / Fermi 显卡需要此选项：使用"
+"旧版驱动。"
+
+#: roudix-hw-sync-gui.py
+msgid "Older NVIDIA card (GTX 4xx - 10xx)"
+msgstr "较旧的 NVIDIA 显卡（GTX 4xx - 10xx）"
+
+#: roudix-hw-sync-gui.py
+msgid "Legacy driver branch"
+msgstr "旧版驱动分支"
+
+#: roudix-hw-sync-gui.py
 msgid "Checking…"
 msgstr "正在检查…"
 
@@ -88,6 +128,11 @@ msgstr "应用并重新构建"
 #: roudix-hw-sync-gui.py
 msgid "Could not detect your hardware"
 msgstr "无法检测你的硬件"
+
+#: roudix-hw-sync-gui.py
+#, python-brace-format
+msgid "Detected: {ids}"
+msgstr "检测到：{ids}"
 
 #: roudix-hw-sync-gui.py
 msgid "Something went wrong"
@@ -129,6 +174,11 @@ msgstr "是"
 #, python-brace-format
 msgid "Hybrid laptop: <b>{answer}</b>"
 msgstr "混合显卡笔记本：<b>{answer}</b>"
+
+#: roudix-hw-sync-gui.py
+#, python-brace-format
+msgid "Legacy NVIDIA driver: <b>{answer}</b>"
+msgstr "NVIDIA 旧版驱动：<b>{answer}</b>"
 
 #: roudix-hw-sync-gui.py
 msgid "A backup of your settings is kept as <tt>local.nix.bak</tt>."
@@ -226,6 +276,16 @@ msgstr "无效的 --thinkpad：%s"
 
 #: roudix-hw-sync
 #, sh-printf-format
+msgid "Invalid --nvidia-legacy: %s"
+msgstr "无效的 --nvidia-legacy：%s"
+
+#: roudix-hw-sync
+#, sh-printf-format
+msgid "Invalid --nvidia-branch: %s"
+msgstr "无效的 --nvidia-branch：%s"
+
+#: roudix-hw-sync
+#, sh-printf-format
 msgid "local.nix not found: %s"
 msgstr "找不到 local.nix：%s"
 
@@ -241,6 +301,83 @@ msgstr "未检测到 GPU，请使用 --gpu ..."
 #, sh-printf-format
 msgid "Detected: CPU=%s  GPU=%s  nvidiaLaptop=%s"
 msgstr "检测到：CPU=%s  GPU=%s  nvidiaLaptop=%s"
+
+#: roudix-hw-sync
+#, sh-printf-format
+msgid "NVIDIA GPU: %s (%s)  nvidiaLegacy=%s"
+msgstr "NVIDIA GPU：%s (%s)  nvidiaLegacy=%s"
+
+#: roudix-hw-sync
+#, sh-printf-format
+msgid "NVIDIA legacy driver branch: %s"
+msgstr "NVIDIA 旧版驱动分支：%s"
+
+#: roudix-hw-sync
+msgid ""
+"warning: this NVIDIA GPU is Tesla-generation (GeForce 8/9, GT 1xx-3xx) or "
+"older: no proprietary driver builds on a recent kernel, hardware.myGpu = "
+"nouveau is the profile for it"
+msgstr ""
+"警告：此 NVIDIA GPU 属于 Tesla 世代（GeForce 8/9、GT 1xx-3xx）或更早：没有任"
+"何专有驱动能在较新的内核上编译，应使用 hardware.myGpu = nouveau 配置"
+
+#: roudix-hw-sync
+msgid ""
+"warning: Fermi GPU on the proprietary legacy_390 driver: X11 only, broken on "
+"kernel >= 7.2, hardware.myGpu = nouveau is the safer choice"
+msgstr ""
+"警告：Fermi GPU 使用专有的 legacy_390 驱动：仅限 X11，在内核 >= 7.2 上无法使"
+"用，hardware.myGpu = nouveau 是更稳妥的选择"
+
+#: roudix-hw-sync
+msgid ""
+"warning: old and recent NVIDIA GPUs together, one driver cannot drive both: "
+"using the recent GPU settings"
+msgstr ""
+"警告：同时存在新旧 NVIDIA 显卡，一个驱动无法同时支持两者：将采用较新显卡的设"
+"置"
+
+#: roudix-hw-sync
+#, sh-printf-format
+msgid "NVIDIA GPU: %s (%s), open-source nouveau driver"
+msgstr "NVIDIA GPU：%s（%s），开源 nouveau 驱动"
+
+#: roudix-hw-sync
+#, sh-printf-format
+msgid "AMD GPU: %s (%s)"
+msgstr "AMD GPU：%s (%s)"
+
+#: roudix-hw-sync
+msgid ""
+"note: this AMD GPU is TeraScale (HD 2xxx-6xxx) or older: amdgpu does not "
+"drive it, it stays on the radeon driver (OpenGL only, no Vulkan): profile "
+"amd-terascale"
+msgstr ""
+"注意：此 AMD GPU 属于 TeraScale（HD 2xxx-6xxx）或更早：amdgpu 不支持它，它保"
+"持使用 radeon 驱动（仅 OpenGL，无 Vulkan）：配置 amd-terascale"
+
+#: roudix-hw-sync
+msgid ""
+"warning: old and recent AMD GPUs together: using the recent GPU settings"
+msgstr "警告：同时存在新旧 AMD 显卡：将采用较新显卡的设置"
+
+#: roudix-hw-sync
+msgid ""
+"warning: this AMD GPU is not in the known list, check hardware.myGpu (amd / "
+"amd-igpu / amd-legacy / amd-terascale) or use --gpu"
+msgstr ""
+"警告：此 AMD GPU 不在已知列表中，请检查 hardware.myGpu（amd / amd-igpu / amd-"
+"legacy / amd-terascale），或使用 --gpu"
+
+#: roudix-hw-sync
+msgid ""
+"note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) "
+"is used whatever roudix.desktop.type says "
+"(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+msgstr ""
+"注意：此 GPU 运行 Wayland 合成器效果很差或完全无法运行：无论 "
+"roudix.desktop.type 设置为何，都将使用 Cinnamon（X11）（设置 "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false 可停用此行为）"
 
 #: roudix-hw-sync
 #, sh-printf-format
@@ -275,3 +412,13 @@ msgid ""
 msgstr ""
 "现在请重新构建：rebuild   （或：nh os boot --accept-flake-config path:"
 "$NH_FLAKE）"
+
+#~ msgid "NVIDIA — open-source driver (nouveau, GeForce 8 to Fermi)"
+#~ msgstr "NVIDIA — 开源驱动（nouveau，GeForce 8 至 Fermi）"
+
+#~ msgid ""
+#~ "warning: this NVIDIA GPU is Kepler or older, no current driver supports "
+#~ "it (a legacy_470 / legacy_390 setup by hand is needed)"
+#~ msgstr ""
+#~ "警告：这块 NVIDIA 显卡为 Kepler 或更早架构，当前驱动均不支持（需要手动配"
+#~ "置 legacy_470 / legacy_390）"

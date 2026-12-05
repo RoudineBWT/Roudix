@@ -14,7 +14,7 @@
     ../../modules/system/power
     ../../modules/system/audio
     ../../modules/system/virtualization
-     inputs.brave-previews.nixosModules.default
+     inputs.brave.nixosModules.default
   ] ++ lib.optional (builtins.pathExists ./local.nix) ./local.nix
   # Written by roudix-firewall (gitignored, like local.nix): ports, trusted interfaces
   ++ lib.optional (builtins.pathExists ./firewall.local.nix) ./firewall.local.nix
@@ -26,7 +26,7 @@
   roudix.browsers = lib.mkDefault [];
 
   # ── Hardware ────────────────────────────────────────────────────────────
-  hardware.myGpu    = lib.mkDefault "amd";              # "amd", "nvidia" or "intel"
+  hardware.myGpu    = lib.mkDefault "amd";              # "amd", "amd-igpu", "amd-legacy", "amd-terascale", "nvidia", "nouveau", "intel" or "vm"
   hardware.myCpu    = lib.mkDefault "intel";            # "intel" or "amd"
   hardware.myKernel = lib.mkDefault "zen"; # xddxdd — used when hardware.myGpu != "nvidia", see README
   hardware.myKernelChaotic = lib.mkDefault "cachyos";     # Chaotic-Nyx — used only when hardware.myGpu == "nvidia"

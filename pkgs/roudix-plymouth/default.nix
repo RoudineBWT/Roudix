@@ -3,7 +3,7 @@
   imagemagick,
 }:
 
-# Plymouth boot splashes for Roudix. One package, five themes (pick one with
+# Plymouth boot splashes for Roudix. One package, nine themes (pick one with
 # roudix.boot.plymouth.theme, modules/system/boot/plymouth.nix):
 #
 #   roudix           logo, gentle pulse, thin progress bar        (default)
@@ -11,12 +11,16 @@
 #   roudix-gradient  warm gradient background + pulsing glow behind the logo
 #   roudix-ember     embers rising, a 72-tick progress ring, logo in a growing glow
 #   roudix-panda     Pandoudix, the mascot (waves; sleeps on shutdown; teary on messages)
+#   roudix-dots      logo + five bouncing dots, no bar
+#   roudix-orbit     logo inside a ring of dots, a comet runs around it
+#   roudix-sonar     rings spreading from the logo like a sonar ping + thin bar
+#   roudix-light     cream background, progress line along the bottom of the screen
 #
 # All of them share the Limine menu colours and a LUKS password prompt. Every
 # image is generated here from the logo / mascot (no binary copies to maintain).
 stdenvNoCC.mkDerivation {
   pname = "roudix-plymouth";
-  version = "1.3.0";
+  version = "1.4.0";
 
   src = ../../assets;
 
@@ -56,7 +60,13 @@ stdenvNoCC.mkDerivation {
     ImageDir=$theme
     ScriptFile=$theme/$1.script
     DESC
-      cp ${./.}/$1.script "$theme/$1.script"
+      # The newer themes share the password prompt / message code (prompt.script),
+      # appended to their own script; "cat >" because store files are read-only.
+      if [ "$3" = prompt ]; then
+        cat ${./.}/$1.script ${./.}/prompt.script > "$theme/$1.script"
+      else
+        cp ${./.}/$1.script "$theme/$1.script"
+      fi
     }
 
     # ── roudix: pulsing logo ────────────────────────────────────────────────
@@ -108,6 +118,34 @@ stdenvNoCC.mkDerivation {
     magick $mascot/pandoudix-wave.png  -resize 320x320 "$theme/panda-wave.png"
     magick $mascot/pandoudix-sleep.png -resize 320x320 "$theme/panda-sleep.png"
     magick $mascot/pandoudix-tear.png  -resize 320x320 "$theme/panda-tear.png"
+
+    # ── roudix-dots: logo + five bouncing dots ──────────────────────────────
+    common roudix-dots "Roudix boot splash, bouncing dots" prompt
+    magick $src/logo/roudix-logo.png -resize 240x240 "$theme/logo.png"
+    magick -size 14x14 xc:none -fill '#ff8c42' \
+      -draw 'circle 7,7 7,0.5' "$theme/dot.png"
+
+    # ── roudix-orbit: ring of dots with a comet running around it ───────────
+    common roudix-orbit "Roudix boot splash, orbiting comet" prompt
+    magick $src/logo/roudix-logo.png -resize 220x220 "$theme/logo.png"
+    magick -size 10x10 xc:none -fill '#ff8c42' \
+      -draw 'circle 5,5 5,0.5' "$theme/dot-dim.png"
+    magick -size 10x10 xc:none -fill '#ffb35c' \
+      -draw 'circle 5,5 5,0.5' "$theme/dot-lit.png"
+
+    # ── roudix-sonar: rings spreading from the logo (16 pre-drawn sizes) ────
+    common roudix-sonar "Roudix boot splash, sonar rings" prompt
+    magick $src/logo/roudix-logo.png -resize 200x200 "$theme/logo.png"
+    for i in $(seq 0 15); do
+      r=$((60 + i * 9))
+      magick -size 420x420 xc:none -fill none -stroke '#ff8c42' -strokewidth 3 \
+        -draw "circle 210,210 210,$((210 - r))" "$theme/ring-$i.png"
+    done
+
+    # ── roudix-light: cream background, progress line along the bottom ──────
+    common roudix-light "Roudix boot splash, light" prompt
+    magick $src/logo/roudix-logo.png -resize 256x256 "$theme/logo.png"
+    magick -size 8x4 xc:'#ff8c42' "$theme/line.png"
   '';
 
   meta = {

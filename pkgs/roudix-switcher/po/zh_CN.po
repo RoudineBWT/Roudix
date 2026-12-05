@@ -190,6 +190,10 @@ msgid "KDE's terminal emulator"
 msgstr "KDE 的终端模拟器"
 
 #: roudix-switcher.py
+msgid "Linux Mint's XApp terminal"
+msgstr "Linux Mint 的 XApp 终端"
+
+#: roudix-switcher.py
 msgid "Friendly interactive shell (Roudix default)"
 msgstr "友好的交互式 shell（Roudix 默认）"
 
@@ -568,6 +572,38 @@ msgid "The mascot: waves on boot, sleeps on shutdown"
 msgstr "吉祥物：开机时挥手，关机时入睡"
 
 #: roudix-switcher.py
+msgid "Logo with five bouncing dots"
+msgstr "带五个弹跳圆点的徽标"
+
+#: roudix-switcher.py
+msgid "Roudix — dots"
+msgstr "Roudix — dots"
+
+#: roudix-switcher.py
+msgid "Logo inside a ring of dots, a comet running around it"
+msgstr "徽标位于圆点环中，一颗彗星绕其运行"
+
+#: roudix-switcher.py
+msgid "Roudix — orbit"
+msgstr "Roudix — orbit"
+
+#: roudix-switcher.py
+msgid "Rings spreading from the logo, thin progress bar"
+msgstr "从徽标向外扩散的圆环，细进度条"
+
+#: roudix-switcher.py
+msgid "Roudix — sonar"
+msgstr "Roudix — sonar"
+
+#: roudix-switcher.py
+msgid "Cream background, progress line along the bottom"
+msgstr "奶油色背景，底部为进度线"
+
+#: roudix-switcher.py
+msgid "Roudix — light"
+msgstr "Roudix — light"
+
+#: roudix-switcher.py
 msgid "Hidden"
 msgstr "隐藏"
 
@@ -642,23 +678,20 @@ msgid "List “NixOS EAC” in the firmware boot menu (otherwise: sudo eac-reboo
 msgstr "在固件启动菜单中列出“NixOS EAC”（否则：sudo eac-reboot）"
 
 #: roudix-switcher.py
-msgid "Fedora kernel — nothing to enroll"
-msgstr "Fedora 内核 — 无需注册密钥"
-
-#: roudix-switcher.py
-msgid ""
-"Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo eacnix-"
-"enroll-mok)"
-msgstr ""
-"Bazzite OGC 内核 — 需要先注册一次 Universal Blue 的密钥（sudo eacnix-enroll-"
-"mok）"
-
-#: roudix-switcher.py
 msgid ""
 "openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see "
 "docs/secure-boot-eac.md)"
 msgstr ""
-"openSUSE 内核——无需 MOK，但 openSUSE 的 CA 会写入固件 db（参见 docs/secure-boot-eac.md）"
+"openSUSE 内核——无需 MOK，但 openSUSE 的 CA 会写入固件 db（参见 docs/secure-"
+"boot-eac.md）"
+
+#: roudix-switcher.py
+msgid ""
+"CachyOS EAC kernel — no MOK, but the CachyOS EAC CA goes in the firmware db "
+"(see docs/secure-boot-eac.md)"
+msgstr ""
+"CachyOS EAC 内核——无需 MOK，但 CachyOS EAC 的 CA 会写入固件 db（参见 docs/"
+"secure-boot-eac.md）"
 
 #: roudix-switcher.py
 msgid "Mesa-git (bleeding-edge GPU drivers)"
@@ -673,12 +706,28 @@ msgid "mesa-git from nix-gaming-edge, with a stable-mesa fallback boot entry"
 msgstr "来自 nix-gaming-edge 的 mesa-git，附带 stable-mesa 回退启动项"
 
 #: roudix-switcher.py
-msgid "Open kernel modules (RTX 20xx and newer — turn off for GTX 10xx/16xx)"
-msgstr "开源内核模块（RTX 20xx 及更新——GTX 10xx/16xx 请关闭）"
+msgid "Legacy driver (GTX 4xx - 10xx, Titan V) — branch below"
+msgstr "旧版驱动（GTX 4xx - 10xx、Titan V）— 请在下方选择分支"
+
+#: roudix-switcher.py
+msgid "Open kernel modules (GTX 16xx / RTX 20xx and newer)"
+msgstr "开源内核模块（GTX 16xx / RTX 20xx 及更新）"
 
 #: roudix-switcher.py
 msgid "Beta driver (always built locally)"
 msgstr "测试版驱动（始终在本地编译）"
+
+#: roudix-switcher.py
+msgid "Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V)"
+msgstr "Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V)"
+
+#: roudix-switcher.py
+msgid "Kepler (GTX 6xx / 7xx), X11 recommended"
+msgstr "Kepler（GTX 6xx / 7xx），推荐使用 X11"
+
+#: roudix-switcher.py
+msgid "Fermi (GTX 4xx / 5xx), X11 only, broken on kernel 7.2 and newer"
+msgstr "Fermi（GTX 4xx / 5xx），仅限 X11，在 7.2 及更新的内核上无法使用"
 
 #: roudix-switcher.py
 msgid "Precompiled nvidia_cachyos on a Chaotic-Nyx kernel, no local build"
@@ -1097,6 +1146,16 @@ msgid "Desktop environment"
 msgstr "桌面环境"
 
 #: roudix-switcher.py
+msgid ""
+"This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is "
+"used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to "
+"choose another desktop."
+msgstr ""
+"此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon（X11）。"
+"如要选择其他桌面，请在 local.nix 中设置 "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false。"
+
+#: roudix-switcher.py
 msgid "Graphical shell"
 msgstr "图形 shell"
 
@@ -1373,6 +1432,10 @@ msgstr "Nvidia"
 #: roudix-switcher.py
 msgid "Nvidia driver source"
 msgstr "Nvidia 驱动来源"
+
+#: roudix-switcher.py
+msgid "Nvidia legacy driver branch"
+msgstr "Nvidia 旧版驱动分支"
 
 #: roudix-switcher.py
 msgid ""
@@ -1813,3 +1876,13 @@ msgstr "✗ 意外错误：{e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ 意外错误：{markup_escape_text}</span>"
+
+#~ msgid "Fedora kernel — nothing to enroll"
+#~ msgstr "Fedora 内核 — 无需注册密钥"
+
+#~ msgid ""
+#~ "Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo "
+#~ "eacnix-enroll-mok)"
+#~ msgstr ""
+#~ "Bazzite OGC 内核 — 需要先注册一次 Universal Blue 的密钥（sudo eacnix-"
+#~ "enroll-mok）"

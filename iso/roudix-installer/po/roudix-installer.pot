@@ -218,21 +218,35 @@ msgid "Pandoudix — the mascot"
 msgstr ""
 
 #: src/roudix_installer/choices.py
+msgid "Roudix Dots — logo with five bouncing dots"
+msgstr ""
+
+#: src/roudix_installer/choices.py
+msgid "Roudix Orbit — logo inside a ring of dots, a comet runs around it"
+msgstr ""
+
+#: src/roudix_installer/choices.py
+msgid "Roudix Sonar — rings spreading from the logo"
+msgstr ""
+
+#: src/roudix_installer/choices.py
+msgid "Roudix Light — cream background, progress line at the bottom"
+msgstr ""
+
+#: src/roudix_installer/choices.py
 msgid "No splash — plain text boot"
-msgstr ""
-
-#: src/roudix_installer/choices.py
-msgid "Fedora kernel (nothing to enroll)"
-msgstr ""
-
-#: src/roudix_installer/choices.py
-msgid "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
 msgstr ""
 
 #: src/roudix_installer/choices.py
 msgid ""
 "openSUSE kernel (no MOK; openSUSE's CA goes in the firmware db after the "
 "install)"
+msgstr ""
+
+#: src/roudix_installer/choices.py
+msgid ""
+"CachyOS EAC kernel (no MOK; the CachyOS EAC CA goes in the firmware db after "
+"the install)"
 msgstr ""
 
 #: src/roudix_installer/choices.py
@@ -807,6 +821,14 @@ msgid "AMD legacy — GCN 1.x/2.x"
 msgstr ""
 
 #: src/roudix_installer/choices.py
+msgid "AMD TeraScale — HD 2000-6000 (radeon, no Vulkan)"
+msgstr ""
+
+#: src/roudix_installer/choices.py
+msgid "Nouveau (NVIDIA open source) — GeForce 8 to Fermi"
+msgstr ""
+
+#: src/roudix_installer/choices.py
 msgid "Intel (integrated / Arc)"
 msgstr ""
 
@@ -816,6 +838,18 @@ msgstr ""
 
 #: src/roudix_installer/choices.py
 msgid "tuned — gaming laptop (keeps game-performance)"
+msgstr ""
+
+#: src/roudix_installer/choices.py
+msgid "580 — Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx)"
+msgstr ""
+
+#: src/roudix_installer/choices.py
+msgid "470 — Kepler (GTX 6xx / 7xx)"
+msgstr ""
+
+#: src/roudix_installer/choices.py
+msgid "390 — Fermi (GTX 4xx / 5xx), X11 only"
 msgstr ""
 
 #: src/roudix_installer/choices.py
@@ -1087,11 +1121,33 @@ msgid "nixpkgs: always built locally against your kernel."
 msgstr ""
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Nvidia legacy driver (GTX 4xx - 10xx)"
+msgstr ""
+
+#: src/roudix_installer/pages/options.py
+msgid ""
+"For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the "
+"current driver no longer supports them. Closed-source branch, built locally. "
+"Replaces the open modules and the beta driver."
+msgstr ""
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Legacy driver branch"
+msgstr ""
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid ""
+"Fermi (390) is X11 only and fails to build on the newest kernels: the "
+"“Nouveau (NVIDIA open source)” GPU profile is usually the better choice for "
+"it."
+msgstr ""
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Open kernel modules"
 msgstr ""
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "RTX 20xx and newer. Turn off for GTX 10xx / 16xx cards."
+msgid "GTX 16xx / RTX 20xx and newer. Not available with the legacy driver."
 msgstr ""
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
@@ -1362,10 +1418,10 @@ msgstr ""
 msgid "EAC Linux v2 boot entry (experimental)"
 msgstr ""
 
-#: src/roudix_installer/pages/options.py
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid ""
-"Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs Secure "
-"Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+"Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs "
+"Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
 msgstr ""
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
@@ -1544,7 +1600,29 @@ msgid "Chatterino2 (third-party Twitch chat)"
 msgstr ""
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
+msgid ""
+"NVIDIA GPU: openSUSE signs only the open modules (Turing and newer); CachyOS "
+"also has the proprietary ones"
+msgstr ""
+
+#: src/roudix_installer/pages/options.py
+msgid ""
+"Legacy driver: always xddxdd (plain kernels, the module is built locally)."
+msgstr ""
+
+#: src/roudix_installer/pages/options.py
+msgid ""
+"Legacy driver: always the nixpkgs driver, built locally against your kernel."
+msgstr ""
+
+#: src/roudix_installer/pages/options.py
+msgid "Turn off “Open kernel modules” first to use a legacy driver."
+msgstr ""
+
+#: src/roudix_installer/pages/options.py
+msgid ""
+"This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
+"used."
 msgstr ""
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
@@ -1659,17 +1737,26 @@ msgid "Can't be empty."
 msgstr ""
 
 #: src/roudix_installer/questions.py
+msgid ""
+"this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
+"session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop anyway."
+msgstr ""
+
+#: src/roudix_installer/questions.py
+msgid ""
+"For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the "
+"current driver no longer supports them. Closed-source branch, built locally "
+"from nixpkgs on a plain xddxdd / nixpkgs-lts kernel. Replaces the open "
+"modules, the beta driver and the Chaotic-Nyx sources."
+msgstr ""
+
+#: src/roudix_installer/questions.py
 msgid "Gaming extras"
 msgstr ""
 
 #: src/roudix_installer/questions.py
 msgid "Features"
-msgstr ""
-
-#: src/roudix_installer/questions.py
-msgid ""
-"Separate “NixOS EAC” entry on a Fedora/Bazzite/openSUSE-signed kernel. Needs "
-"Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
 msgstr ""
 
 #: src/roudix_installer/questions.py

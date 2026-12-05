@@ -43,7 +43,7 @@
 | Graphical shell | Noctalia · Dux Shell · Caelestia |
 | Desktop Environment | KDE Plasma · GNOME · Cinnamon · COSMIC |
 | Display Manager | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · Ly (Hyprland/MangoWC without Noctalia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon) · cosmic-greeter (COSMIC) |
-| Terminal | Configurable (Ghostty, Kitty, Alacritty, Foot, WezTerm, Konsole, Ptyxis) |
+| Terminal | Configurable (Ghostty, Kitty, Alacritty, Foot, WezTerm, Konsole, Ptyxis, Velocitty) |
 | Shell | Fish · Bash |
 | Browser | Configurable (Brave, Helium, Vivaldi, Firefox, LibreWolf, Chromium, Ungoogled Chromium, Chrome, Edge — Zen via `roudix.zen`) |
 | File Manager | Configurable (Nautilus, Thunar, Dolphin, Nemo) |
@@ -161,7 +161,7 @@ roudix/
 | helium | [x13-me/helium-nix](https://github.com/x13-me/helium-nix) |
 | nix-flatpak | [gmodena/nix-flatpak](https://github.com/gmodena/nix-flatpak) |
 | plasma-manager | [nix-community/plasma-manager](https://github.com/nix-community/plasma-manager) |
-| brave-previews | [roudinebwt/brave-preview](https://github.com/roudinebwt/brave-preview) |
+| brave | [roudinebwt/brave-preview](https://github.com/roudinebwt/brave-preview) |
 | roudix-caches | [RoudineBWT/Roudix-caches](https://github.com/RoudineBWT/Roudix-caches) |
 | nix-gaming-edge | [powerofthe69/nix-gaming-edge](https://github.com/powerofthe69/nix-gaming-edge) |
 | betterbird-nix | [TheAnachronism/betterbird-nix](https://github.com/TheAnachronism/betterbird-nix) |
@@ -173,7 +173,7 @@ roudix/
 | jovian | [Jovian-Experiments/Jovian-NixOS](https://github.com/Jovian-Experiments/Jovian-NixOS) — Decky Loader only |
 | nixos-appstream-data | [vlinkz/nixos-appstream-data](https://github.com/vlinkz/nixos-appstream-data) — Roudix Store catalog |
 | sonora | [sonorahq/sonora](https://github.com/sonorahq/sonora) |
-| eacnix | [samos667/eacnix](https://github.com/samos667/eacnix) — pinned commit, only used with `roudix.boot.eac.enable` |
+| roudix-eac | [RoudineBWT/roudix-eac](https://github.com/RoudineBWT/roudix-eac) — pinned commit, only used with `roudix.boot.eac.enable` |
 ---
 
 ## See also

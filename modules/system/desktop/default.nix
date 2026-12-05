@@ -33,6 +33,7 @@ in
     ./gnome.nix
     ./kde.nix
     ./cinnamon.nix
+    ./legacy-gpu.nix   # old GPUs (no decent Wayland): Cinnamon is forced
     ./cosmic.nix
     ./hyprland.nix
     ./mangowc.nix

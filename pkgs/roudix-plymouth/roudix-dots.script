@@ -1,0 +1,55 @@
+# Roudix Plymouth theme "roudix-dots" (script module)
+#   - steady logo fading in, five dots bouncing in a wave under it (no bar).
+# Colours come from the Limine menu: background #150b05, tan #eab676, cream #f6e2c4.
+
+Window.SetBackgroundTopColor(0.082, 0.043, 0.020);
+Window.SetBackgroundBottomColor(0.082, 0.043, 0.020);
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+cx = Window.GetX() + screen_w / 2;
+cy = Window.GetY() + screen_h / 2;
+
+# ── Logo ────────────────────────────────────────────────────────────────────
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.x = cx - logo.image.GetWidth() / 2;
+logo.y = cy - logo.image.GetHeight() / 2 - 40;
+logo.sprite.SetPosition(logo.x, logo.y, 10);
+logo.sprite.SetOpacity(0);
+
+# ── Dots ────────────────────────────────────────────────────────────────────
+dots.count = 5;
+dots.gap = 26;
+dots.image = Image("dot.png");
+dots.y = logo.y + logo.image.GetHeight() + 48;
+for (d = 0; d < dots.count; d++) {
+  dots.x[d] = cx + (d - (dots.count - 1) / 2) * dots.gap - dots.image.GetWidth() / 2;
+  dots.sprite[d] = Sprite(dots.image);
+  dots.sprite[d].SetPosition(dots.x[d], dots.y, 10);
+  dots.sprite[d].SetOpacity(0);
+}
+
+# ── Animation (called ~50 times per second) ─────────────────────────────────
+# Each dot jumps up to 12 px, 0.55 rad (~0.1 s) after its left neighbour; one
+# cycle takes ~1.4 s (0.09 rad per frame ≈ 70 frames).
+frame = 0;
+fun refresh_callback() {
+  frame++;
+  fade = frame / 50.0;
+  if (fade > 1) fade = 1;
+  logo.sprite.SetOpacity(fade);
+  for (d = 0; d < dots.count; d++) {
+    s = Math.Sin(frame * 0.09 - d * 0.55);
+    if (s < 0) s = 0;
+    dots.sprite[d].SetPosition(dots.x[d], dots.y - 12 * s, 10);
+    dots.sprite[d].SetOpacity((0.35 + 0.65 * s) * fade);
+  }
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+# No progress bar: the dots are the "busy" indicator.
+
+ui.box_y = dots.y + 50;
+ui.prompt_r = 0.918; ui.prompt_g = 0.714; ui.prompt_b = 0.463;
+ui.msg_r = 0.965;    ui.msg_g = 0.886;    ui.msg_b = 0.769;

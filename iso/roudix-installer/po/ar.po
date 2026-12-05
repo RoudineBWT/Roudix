@@ -217,16 +217,24 @@ msgid "Pandoudix — the mascot"
 msgstr "Pandoudix — التميمة"
 
 #: src/roudix_installer/choices.py
+msgid "Roudix Dots — logo with five bouncing dots"
+msgstr "Roudix Dots — الشعار مع خمس نقاط متقافزة"
+
+#: src/roudix_installer/choices.py
+msgid "Roudix Orbit — logo inside a ring of dots, a comet runs around it"
+msgstr "Roudix Orbit — الشعار داخل حلقة من النقاط يدور حولها مذنّب"
+
+#: src/roudix_installer/choices.py
+msgid "Roudix Sonar — rings spreading from the logo"
+msgstr "Roudix Sonar — حلقات تنتشر من الشعار"
+
+#: src/roudix_installer/choices.py
+msgid "Roudix Light — cream background, progress line at the bottom"
+msgstr "Roudix Light — خلفية كريمية وخط تقدّم في الأسفل"
+
+#: src/roudix_installer/choices.py
 msgid "No splash — plain text boot"
 msgstr "بدون شاشة إقلاع — إقلاع نصي عادي"
-
-#: src/roudix_installer/choices.py
-msgid "Fedora kernel (nothing to enroll)"
-msgstr "نواة Fedora (لا شيء لتسجيله)"
-
-#: src/roudix_installer/choices.py
-msgid "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
-msgstr "نواة OGC من Bazzite (يجب تسجيل مفتاح Universal Blue بعد التثبيت)"
 
 #: src/roudix_installer/choices.py
 msgid ""
@@ -235,6 +243,14 @@ msgid ""
 msgstr ""
 "نواة openSUSE (بلا MOK؛ تُضاف CA الخاصة بـ openSUSE إلى db في الفيرموير بعد "
 "التثبيت)"
+
+#: src/roudix_installer/choices.py
+msgid ""
+"CachyOS EAC kernel (no MOK; the CachyOS EAC CA goes in the firmware db after "
+"the install)"
+msgstr ""
+"نواة CachyOS EAC (بلا MOK؛ تُضاف CA الخاصة بـ CachyOS EAC إلى db في الفيرموير "
+"بعد التثبيت)"
 
 #: src/roudix_installer/choices.py
 msgid "Automatic (Limine decides)"
@@ -808,6 +824,14 @@ msgid "AMD legacy — GCN 1.x/2.x"
 msgstr "AMD قديمة — GCN 1.x/2.x"
 
 #: src/roudix_installer/choices.py
+msgid "AMD TeraScale — HD 2000-6000 (radeon, no Vulkan)"
+msgstr "AMD TeraScale — HD 2000-6000 (radeon، بدون Vulkan)"
+
+#: src/roudix_installer/choices.py
+msgid "Nouveau (NVIDIA open source) — GeForce 8 to Fermi"
+msgstr "Nouveau (NVIDIA open source) — من GeForce 8 إلى Fermi"
+
+#: src/roudix_installer/choices.py
 msgid "Intel (integrated / Arc)"
 msgstr "Intel (مدمجة / Arc)"
 
@@ -818,6 +842,18 @@ msgstr "TLP — أفضل عمر للبطارية"
 #: src/roudix_installer/choices.py
 msgid "tuned — gaming laptop (keeps game-performance)"
 msgstr "tuned — حاسوب محمول للألعاب (يُبقي game-performance)"
+
+#: src/roudix_installer/choices.py
+msgid "580 — Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx)"
+msgstr "580 — Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx)"
+
+#: src/roudix_installer/choices.py
+msgid "470 — Kepler (GTX 6xx / 7xx)"
+msgstr "470 — Kepler (GTX 6xx / 7xx)"
+
+#: src/roudix_installer/choices.py
+msgid "390 — Fermi (GTX 4xx / 5xx), X11 only"
+msgstr "390 — Fermi (GTX 4xx / 5xx)، X11 فقط"
 
 #: src/roudix_installer/choices.py
 msgid "Twilight (default)"
@@ -1099,12 +1135,39 @@ msgid "nixpkgs: always built locally against your kernel."
 msgstr "nixpkgs: يُبنى دائمًا محليًا لنواتك."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Nvidia legacy driver (GTX 4xx - 10xx)"
+msgstr "تعريف Nvidia القديم (GTX 4xx - 10xx)"
+
+#: src/roudix_installer/pages/options.py
+msgid ""
+"For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the "
+"current driver no longer supports them. Closed-source branch, built locally. "
+"Replaces the open modules and the beta driver."
+msgstr ""
+"لبطاقات GTX 750 Ti وسلسلتي 9xx و10xx وTitan V وبطاقات Kepler / Fermi الأقدم: "
+"التعريف الحالي لم يعد يدعمها. فرع مغلق المصدر يُبنى محليًا. يحلّ محل الوحدات "
+"المفتوحة والتعريف التجريبي."
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Legacy driver branch"
+msgstr "فرع التعريف القديم"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid ""
+"Fermi (390) is X11 only and fails to build on the newest kernels: the "
+"“Nouveau (NVIDIA open source)” GPU profile is usually the better choice for "
+"it."
+msgstr ""
+"Fermi (390) يعمل على X11 فقط ولا يُبنى على أحدث أنوية النظام: ملف GPU "
+"«Nouveau (NVIDIA open source)» هو عادةً الخيار الأفضل لهذه البطاقات."
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Open kernel modules"
 msgstr "وحدات النواة المفتوحة"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "RTX 20xx and newer. Turn off for GTX 10xx / 16xx cards."
-msgstr "لبطاقات RTX 20xx وما بعدها. عطّلها لبطاقات GTX 10xx / 16xx."
+msgid "GTX 16xx / RTX 20xx and newer. Not available with the legacy driver."
+msgstr "GTX 16xx / RTX 20xx والأحدث. غير متاح مع التعريف القديم."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Nvidia beta driver (built locally)"
@@ -1384,13 +1447,13 @@ msgstr ""
 msgid "EAC Linux v2 boot entry (experimental)"
 msgstr "إدخال إقلاع EAC Linux v2 (تجريبي)"
 
-#: src/roudix_installer/pages/options.py
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid ""
-"Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs Secure "
-"Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+"Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs "
+"Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
 msgstr ""
-"إدخال «NixOS EAC» منفصل بنواة موقّعة من Fedora أو Bazzite. يتطلب Secure Boot "
-"وTPM 2.0؛ ولم تؤكد Epic بعد أنها تقبل ذلك."
+"إدخال «NixOS EAC» منفصل بنواة موقّعة من openSUSE أو CachyOS. يتطلب Secure "
+"Boot وTPM 2.0؛ ولم تؤكد Epic بعد أنها تقبل ذلك."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "EAC kernel"
@@ -1570,9 +1633,34 @@ msgid "Chatterino2 (third-party Twitch chat)"
 msgstr "Chatterino2 (دردشة Twitch من جهة خارجية)"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
+msgid ""
+"NVIDIA GPU: openSUSE signs only the open modules (Turing and newer); CachyOS "
+"also has the proprietary ones"
 msgstr ""
-"بطاقة NVIDIA: وحدات NVIDIA الموقّعة من Bazzite هي الوحيدة التي جرى اختبارها"
+"بطاقة NVIDIA: توقّع openSUSE الوحدات المفتوحة فقط (Turing وما بعدها)؛ بينما "
+"توفّر CachyOS الوحدات الاحتكارية أيضًا"
+
+#: src/roudix_installer/pages/options.py
+msgid ""
+"Legacy driver: always xddxdd (plain kernels, the module is built locally)."
+msgstr "التعريف القديم: دائمًا xddxdd (أنوية عادية، وتُبنى الوحدة محليًا)."
+
+#: src/roudix_installer/pages/options.py
+msgid ""
+"Legacy driver: always the nixpkgs driver, built locally against your kernel."
+msgstr "التعريف القديم: دائمًا تعريف nixpkgs، ويُبنى محليًا لنواتك."
+
+#: src/roudix_installer/pages/options.py
+msgid "Turn off “Open kernel modules” first to use a legacy driver."
+msgstr "عطّل «وحدات النواة المفتوحة» أولًا لاستخدام تعريف قديم."
+
+#: src/roudix_installer/pages/options.py
+msgid ""
+"This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
+"used."
+msgstr ""
+"يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا: يُستخدم "
+"Cinnamon (X11)."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
@@ -1692,20 +1780,34 @@ msgid "Can't be empty."
 msgstr "لا يمكن أن يكون فارغًا."
 
 #: src/roudix_installer/questions.py
+msgid ""
+"this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
+"session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop anyway."
+msgstr ""
+"يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا، لذا "
+"يُستخدم Cinnamon (جلسة X11). اضبط roudix.desktop.forceCinnamonOnLegacyGpu = "
+"false في local.nix لاختيار سطح مكتب آخر رغم ذلك."
+
+#: src/roudix_installer/questions.py
+msgid ""
+"For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the "
+"current driver no longer supports them. Closed-source branch, built locally "
+"from nixpkgs on a plain xddxdd / nixpkgs-lts kernel. Replaces the open "
+"modules, the beta driver and the Chaotic-Nyx sources."
+msgstr ""
+"لبطاقات GTX 750 Ti وسلسلتي 9xx و10xx وTitan V وبطاقات Kepler / Fermi الأقدم: "
+"التعريف الحالي لم يعد يدعمها. فرع مغلق المصدر يُبنى محليًا من nixpkgs على نواة "
+"xddxdd / nixpkgs-lts عادية. يحلّ محل الوحدات المفتوحة والتعريف التجريبي "
+"ومصادر Chaotic-Nyx."
+
+#: src/roudix_installer/questions.py
 msgid "Gaming extras"
 msgstr "إضافات الألعاب"
 
 #: src/roudix_installer/questions.py
 msgid "Features"
 msgstr "الميزات"
-
-#: src/roudix_installer/questions.py
-msgid ""
-"Separate “NixOS EAC” entry on a Fedora/Bazzite/openSUSE-signed kernel. Needs "
-"Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
-msgstr ""
-"إدخال «NixOS EAC» منفصل بنواة موقّعة من Fedora أو Bazzite أو openSUSE. يتطلب "
-"Secure Boot وTPM 2.0؛ ولم تؤكد Epic بعد أنها تقبل ذلك."
 
 #: src/roudix_installer/questions.py
 msgid "Content-creation tools"
@@ -2217,3 +2319,21 @@ msgstr "تمت المقاطعة — قد يكون التثبيت غير مكتم
 #: src/roudix_installer/tui.py
 msgid "Aborted — nothing was changed."
 msgstr "أُلغي — لم يتم تغيير أي شيء."
+
+#~ msgid "Fedora kernel (nothing to enroll)"
+#~ msgstr "نواة Fedora (لا شيء لتسجيله)"
+
+#~ msgid ""
+#~ "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
+#~ msgstr "نواة OGC من Bazzite (يجب تسجيل مفتاح Universal Blue بعد التثبيت)"
+
+#~ msgid ""
+#~ "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs "
+#~ "Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+#~ msgstr ""
+#~ "إدخال «NixOS EAC» منفصل بنواة موقّعة من Fedora أو Bazzite. يتطلب Secure "
+#~ "Boot وTPM 2.0؛ ولم تؤكد Epic بعد أنها تقبل ذلك."
+
+#~ msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
+#~ msgstr ""
+#~ "بطاقة NVIDIA: وحدات NVIDIA الموقّعة من Bazzite هي الوحيدة التي جرى اختبارها"

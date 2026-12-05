@@ -12,6 +12,9 @@
 {
   # ── Desktop ───────────────────────────────────────────────────────────────
   roudix.desktop.type = "niri";               # "niri", "gnome", "kde", "cinnamon", "cosmic", "hyprland", "mangowc" or "umbriel"
+  # Old GPUs (hardware.myGpu = "amd-terascale" or "nouveau", NVIDIA legacy 470 / 390) run Wayland compositors poorly
+  # or not at all: Cinnamon (X11) is forced there whatever the line above says. Set false to choose freely anyway.
+  # roudix.desktop.forceCinnamonOnLegacyGpu = true;
 
   # ── Desktop shell ─────────────────────────────────────────────────────────
   # Only used when roudix.desktop.type = "niri", "hyprland", "mangowc" or "umbriel"
@@ -78,14 +81,16 @@
   roudix.memory.type    = "ddr5";         # "ddr4" or "ddr5"
   roudix.memory.smBus   = "i2c-9";        # found via: i2cdetect -l
   roudix.memory.sku    = "CMH64GX5M2B5200C40"; # found via: sudo dmidecode -t memory | grep 'Part Number'
-  hardware.myGpu    = "amd";                  # "amd", "amd-igpu" (APU), "amd-legacy", "nvidia" or "intel"
+  hardware.myGpu    = "amd";                  # "amd", "amd-igpu" (APU), "amd-legacy" (GCN 1.x/2.x), "amd-terascale" (HD 2000-6000, radeon), "nvidia", "nouveau" (NVIDIA open-source: GeForce 8 to Fermi), "intel" or "vm"
   hardware.nvidiaLaptop = false;              # enable this only for Laptops with nvidia Dgpu
   roudix.nvidia_config.nvidiaBusId = null;    # laptop only, e.g. "PCI:1:0:0" (decimal, from lspci) — filled by the installer
   roudix.nvidia_config.intelBusId  = null;    # laptop with Intel iGPU, e.g. "PCI:0:2:0"
   roudix.nvidia_config.amdgpuBusId = null;    # laptop with AMD iGPU, e.g. "PCI:5:0:0"
   roudix.nvidia_config.primeMode   = "offload"; # "offload" (battery, Wayland) or "sync"
   hardware.myCpu    = "intel";               # "intel" or "amd"
-  # hardware.nvidiaOpen = true;               # Nvidia only: open kernel modules (default true). Set false for GTX 10xx/16xx (not supported by the open driver)
+  # hardware.nvidiaOpen = true;               # Nvidia only: open kernel modules (default true; Turing+ = GTX 16xx / RTX 20xx and newer). GTX 10xx and older: use hardware.nvidiaLegacy
+  # AMD TeraScale (hardware.myGpu = "amd-terascale") and NVIDIA nouveau (hardware.myGpu = "nouveau") need nothing more:
+  # radeon / nouveau + Mesa, OpenGL (no Vulkan on TeraScale and Fermi or older). The installer / roudix-hw-sync pick them from the card.
   # AMD APU (hardware.myGpu = "amd-igpu") only:
   # hardware.amdIgpuQuirks  = [ ];            # if you hit symptoms: "sg-display" (white screen/flicker), "psr" (panel freezes), "deep-sleep" (force S3)
   # hardware.amdIgpuGttGiB  = null;           # max system RAM (GiB) the iGPU may map as GTT, e.g. 24 (large games / local LLMs); null = kernel default. Keep it below your RAM
@@ -118,6 +123,16 @@
   # Nvidia only: test the beta driver (nvidiaPackages.beta). Always built
   # locally, no precompiled module.
   # hardware.nvidiaBeta = false;
+  # Nvidia only: old cards the current driver (590+) dropped. This selects a
+  # closed-source legacy branch (hardware.nvidiaLegacyBranch below), built
+  # locally. Overrides nvidiaOpen and nvidiaBeta. If the module fails to build on
+  # a recent kernel, use hardware.myKernelChaotic = "nixpkgs-lts".
+  # hardware.nvidiaLegacy = false;
+  # Nvidia only, with nvidiaLegacy: which legacy branch. "580" = Maxwell / Pascal /
+  # Volta (GTX 750 Ti, 9xx, 10xx, Titan V); "470" = Kepler (GTX 6xx / 7xx), X11
+  # recommended; "390" = Fermi (GTX 4xx / 5xx), X11 only and broken on kernel >= 7.2
+  # (hardware.myGpu = "nouveau" is the better choice for Fermi and older).
+  # hardware.nvidiaLegacyBranch = "580";
   # Nvidia only: "chaotic" (default) = precompiled nvidia_cachyos when the
   # kernel is a Chaotic-Nyx cachyos* one, "nixpkgs" = always the nixpkgs driver
   # built locally.
@@ -153,13 +168,24 @@
   roudix.boot.secureBoot.enable = false;           # sign the bootloader with your sbctl keys (Limine, or systemd-boot through lanzaboote) so the normal entry boots with Secure Boot ON
   roudix.boot.secureBoot.autoGenerateKeys = false; # create the sbctl keys at install time if missing (enrolling them stays manual)
   roudix.boot.eac.enable = false;                  # add a separate "NixOS EAC" boot entry (Fedora/Bazzite-signed kernel) for EAC Linux v2 games — Epic has not confirmed it accepts this yet
-  roudix.boot.eac.vendor = "fedora";               # "fedora" (nothing to enroll), "bazzite" (OGC kernel, needs Universal Blue's MOK: sudo eacnix-enroll-mok) or "opensuse" (no MOK, but openSUSE's CA goes in the firmware db: see docs/secure-boot-eac.md)
-  roudix.boot.eac.kmps = [ ];                      # with vendor = "opensuse": signed out-of-tree modules for the EAC entry, [ "v4l2loopback" "bcachefs" ]
+   # Whose signed kernel the "NixOS EAC" entry boots. Both are signed by a CA that
+  # you enroll ONCE in the firmware db (no shim, no MOK; see docs/secure-boot-eac.md):
+  #   "opensuse" — openSUSE Tumbleweed kernel. Its CA is on Epic's list of well-known
+  #                keys. Signed extra modules: bcachefs, v4l2loopback (OBS virtual cam).
+  #                NVIDIA: open modules only (Turing / RTX 20xx and newer).
+  #   "cachyos"  — CachyOS linux-cachyos-eac. CachyOS says Epic accepts its CA, but
+  #                that is not confirmed. Signed extra modules: r8125, zfs.
+  #                NVIDIA: open (Turing+) or proprietary 580xx (GTX 10xx/16xx and older).
+  # Any other out-of-tree module is NOT signed by either vendor and cannot load there.
+  # NVIDIA needs nothing more: it follows hardware.myGpu and hardware.nvidiaOpen.
+  roudix.boot.eac.vendor = "opensuse";             # "opensuse" or "cachyos" (see above)
+  roudix.boot.eac.extraCaVendors = [ ];            # also enroll the OTHER vendor's CA in the firmware db, e.g. [ "cachyos" ] while vendor = "opensuse": switching vendor later then needs only a rebuild, no new Setup Mode. Set it BEFORE `roudix-secureboot enroll`
+  roudix.boot.eac.kmps = [ ];                      # signed out-of-tree modules for the EAC entry: opensuse -> [ "v4l2loopback" "bcachefs" ], cachyos -> [ "r8125" "zfs" ]
   # services.easyanticheat-eos.enable = true;      # EAC service units for Epic's installer; already on by default when roudix.boot.eac.enable is on
   roudix.boot.eac.addToBootOrder = false;          # list "NixOS EAC" in the firmware boot menu (otherwise: sudo eac-reboot)
   roudix.boot.eac.generations = 3;                 # EAC generations kept on the ESP
   roudix.boot.plymouth.enable = true;      # boot splash (Plymouth); false = plain text boot
-  roudix.boot.plymouth.theme  = "roudix";   # "roudix" (logo, gentle pulse), "roudix-spin" (logo turning), "roudix-gradient" (gradient + glow), "roudix-ember" (embers + progress ring) or "roudix-panda" (Pandoudix: waves on boot, sleeps on shutdown). roudix-switcher shows a preview of each
+  roudix.boot.plymouth.theme  = "roudix";   # "roudix" (logo, gentle pulse), "roudix-spin" (logo turning), "roudix-gradient" (gradient + glow), "roudix-ember" (embers + progress ring), "roudix-panda" (Pandoudix: waves on boot, sleeps on shutdown), "roudix-dots", "roudix-orbit", "roudix-sonar" or "roudix-light" (cream background). roudix-switcher shows a preview of each
   roudix.boot.plymouth.quiet  = true;       # hide kernel/initrd messages during boot (false to debug a boot problem)
   roudix.terminal = "ghostty"; # "ghostty", "kitty", "alacritty", "foot" or "wezterm"
   roudix.fileManager = "nautilus"; # dolphin, thunar, nautilus, nemo, or "luciole" (only with roudix.desktop.shell = "noctalia")

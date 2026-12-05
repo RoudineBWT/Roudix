@@ -333,7 +333,7 @@ Roudix 根据你的 GPU 使用**两个不同的内核来源**：
 | `xanmod-lts` | XanMod LTS (nixpkgs) — Nvidia 模块在本地重新构建 |
 | `xanmod-latest` | XanMod 主分支 (nixpkgs) — Nvidia 模块在本地重新构建 |
 
-> **NVIDIA 说明：** 仅支持 GTX 20xx / RTX 系列及更新型号。RTX 20xx+（Turing+）默认启用开源驱动。不支持 GTX 10xx/16xx。
+> **NVIDIA 说明：** GTX 16xx / RTX 20xx 及更新型号（Turing+）使用开源驱动，默认启用。GTX 9xx / 10xx（Maxwell / Pascal）和 Titan V 改用旧版 580 驱动（`hardware.nvidiaLegacy`，根据显卡的 PCI ID 自动选择）：闭源，并在本地编译。更旧的显卡（Kepler 及更早）不受支持。
 
 > **Spicetify Comfy 主题说明：** 首次构建之后，请手动复制 color.ini：
 > ```bash

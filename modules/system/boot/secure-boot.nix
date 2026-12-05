@@ -9,18 +9,30 @@
 #                            OS entries) keeps booting with Secure Boot ON.
 #                            systemd-boot: lanzaboote (signed systemd-boot +
 #                            signed unified kernel images, same sbctl keys).
-#  * roudix.boot.eac         adds eacnix's "NixOS EAC" entry: Fedora's or
-#                            Bazzite's signed kernel behind Fedora's
-#                            Microsoft-signed shim, or openSUSE's signed kernel
-#                            behind openSUSE's signed systemd-boot (no shim, no
-#                            MOK, openSUSE's CA in the firmware db), measured
-#                            by the TPM.
+#  * roudix.boot.eac         adds eacnix's "NixOS EAC" entry: openSUSE's or
+#                            CachyOS's signed kernel behind the vendor's signed
+#                            systemd-boot (no shim, no MOK, the vendor's CA in
+#                            the firmware db), measured by the TPM.
 let
   cfg = config.roudix.boot;
   limine = cfg.bootloader == "limine";
   systemdBoot = cfg.bootloader == "systemd-boot";
   nvidia = config.hardware.myGpu == "nvidia";
   opensuse = cfg.eac.vendor == "opensuse";
+  # The vendor's CA file name in sbctl's custom db directory (roudix-secureboot.sh knows both).
+  caFiles = {
+    opensuse = "opensuse-secureboot-ca.der";
+    cachyos = "cachyos-eac-ca.der";
+  };
+  caFile = caFiles.${cfg.eac.vendor};
+  # Vendors whose CA is also put in the db (never the active one: its CA is already there).
+  extraCaVendors = lib.filter (v: v != cfg.eac.vendor) (lib.unique cfg.eac.extraCaVendors);
+  # Out-of-tree modules each vendor signs.
+  vendorKmps = {
+    opensuse = [ "bcachefs" "v4l2loopback" ];
+    cachyos = [ "r8125" "zfs" ];
+  };
+  kmpsOf = vendor: lib.filter (k: lib.elem k vendorKmps.${vendor}) cfg.eac.kmps;
 
   # Guided setup: shows where you are (keys, firmware mode, Secure Boot, Limine
   # signature, EAC entry) and runs the steps that can be automated. Installed on
@@ -35,6 +47,7 @@ let
       ROUDIX_SB_ENABLED = lib.boolToString cfg.secureBoot.enable;
       ROUDIX_EAC_ENABLED = lib.boolToString cfg.eac.enable;
       ROUDIX_EAC_VENDOR = cfg.eac.vendor;
+      ROUDIX_EAC_EXTRA_CA = lib.concatStringsSep " " extraCaVendors;
     };
     text = builtins.readFile ./roudix-secureboot.sh;
   };
@@ -73,7 +86,7 @@ in
         description = ''
           Add a separate "NixOS EAC" boot entry meant for Easy Anti-Cheat
           Linux v2 games (eacnix). It boots NixOS userspace on a kernel signed
-          by Fedora or Universal Blue; your normal entry and kernel are not
+          by openSUSE or CachyOS; your normal entry and kernel are not
           touched. Needs UEFI, Secure Boot ON in the firmware and a TPM 2.0.
           Whether EAC accepts this setup is not confirmed by Epic yet.
 
@@ -89,28 +102,48 @@ in
       vendor = lib.mkOption {
         description = ''
           Whose signed kernel the EAC entry boots:
-          "fedora" (nothing to enroll),
-          "bazzite" (the OGC kernel; needs Universal Blue's key enrolled once
-          as a MOK with `sudo eacnix-enroll-mok`), or
           "opensuse" (Tumbleweed's kernel behind its own signed systemd-boot:
           no shim, no MOK, but openSUSE's CA must be in the firmware db, which
           `roudix-secureboot enroll` does once the CA is in place: rebuild
-          with this vendor first, see docs/secure-boot-eac.md). openSUSE also
-          covers NVIDIA (Turing and newer) and, with `kmps`, v4l2loopback and
-          bcachefs.
+          with this vendor first, see docs/secure-boot-eac.md), or
+          "cachyos" (CachyOS's linux-cachyos-eac behind CachyOS's signed
+          systemd-boot, the same way with the CachyOS EAC CA; CachyOS says
+          Epic accepts its key, check Epic's list yourself). Both cover
+          NVIDIA (open modules, Turing and newer; CachyOS also has the
+          proprietary 580 branch for older GPUs) and signed out-of-tree
+          modules (`kmps`).
         '';
-        type = lib.types.enum [ "fedora" "bazzite" "opensuse" ];
-        default = "fedora";
+        type = lib.types.enum [ "opensuse" "cachyos" ];
+        default = "opensuse";
+      };
+
+      extraCaVendors = lib.mkOption {
+        description = ''
+          Also put the OTHER vendor's Secure Boot CA in the firmware db (next
+          to the one of `vendor`), so that trying the other vendor later only
+          needs a rebuild: no new trip through the firmware's Setup Mode.
+          The CA is only a certificate in sbctl's `keys/custom/db`; it does
+          not install or boot that vendor's kernel. Set it BEFORE
+          `roudix-secureboot enroll`: a CA added after the keys are enrolled
+          only reaches the firmware with another Setup Mode + enroll.
+          Each extra CA makes the firmware trust that vendor's signed binaries,
+          so only list a vendor you may actually boot.
+        '';
+        type = lib.types.listOf (lib.types.enum [ "opensuse" "cachyos" ]);
+        default = [ ];
+        example = [ "cachyos" ];
       };
 
       kmps = lib.mkOption {
         description = ''
-          With vendor = "opensuse": out-of-tree modules to load in the EAC
-          entry from openSUSE's signed builds. A module built locally (the
-          normal entry's v4l2loopback, say) can't load there: the kernel
-          refuses modules it didn't sign.
+          Out-of-tree modules to load in the EAC entry from the vendor's
+          signed builds: openSUSE's `bcachefs` and `v4l2loopback`, CachyOS's
+          `r8125` and `zfs` (only the kernel module; the userspace tools come
+          from NixOS's zfs). A module built locally (the normal entry's
+          v4l2loopback, say) can't load there: the kernel refuses modules it
+          didn't sign.
         '';
-        type = lib.types.listOf (lib.types.enum [ "bcachefs" "v4l2loopback" ]);
+        type = lib.types.listOf (lib.types.enum [ "bcachefs" "v4l2loopback" "r8125" "zfs" ]);
         default = [ ];
         example = [ "v4l2loopback" ];
       };
@@ -174,7 +207,8 @@ in
       eacnix = {
         enable = true;
         vendor = cfg.eac.vendor;
-        opensuse.kmps = cfg.eac.kmps;
+        opensuse.kmps = kmpsOf "opensuse";
+        cachyos.kmps = kmpsOf "cachyos";
         boot = {
           generations = cfg.eac.generations;
           addToBootOrder = cfg.eac.addToBootOrder;
@@ -193,38 +227,34 @@ in
         fi
       '');
 
-      # openSUSE's boot path starts from its own CA, which the firmware has to
+      # The vendor's boot path starts from its own CA, which the firmware has to
       # hold in its db. sbctl enrolls what is in keys/custom/db with
       # `enroll-keys --custom` (roudix-secureboot enroll does that); this puts the
       # CA there on activation, so rebuild with this vendor BEFORE enrolling.
-      systemd.tmpfiles.rules = lib.mkIf opensuse (
+      systemd.tmpfiles.rules =
         [ "d /var/lib/sbctl/keys/custom/db 0700 root root -" ]
-        ++ map (cert: "C+ /var/lib/sbctl/keys/custom/db/opensuse-secureboot-ca.der - - - - ${cert}")
+        ++ map (cert: "C+ /var/lib/sbctl/keys/custom/db/${caFile} - - - - ${cert}")
           config.system.build.eacnix.dbCerts
-      );
+        ++ map (v: "C+ /var/lib/sbctl/keys/custom/db/${caFiles.${v}} - - - - ${config.system.build.eacnix.vendorCaCerts.${v}}")
+          extraCaVendors;
 
-      # NVIDIA: Fedora ships no signed NVIDIA modules. Universal Blue does (Bazzite
-      # vendor) and so does openSUSE, so the EAC entry runs their signed modules
-      # and the userspace of the same version. The flavour follows
+      # NVIDIA: both vendors ship signed NVIDIA modules, so the EAC entry runs
+      # them with the userspace of the same version. The flavour follows
       # hardware.nvidiaOpen (open modules = Turing and newer; the proprietary
-      # ones only exist for older GPUs, on Bazzite's LTS kernel).
-      eacnix.nvidia = lib.mkIf (nvidia && (cfg.eac.vendor == "bazzite" || opensuse)) {
+      # ones only exist for older GPUs, from CachyOS).
+      eacnix.nvidia = lib.mkIf nvidia {
         enable = true;
         flavor = if config.hardware.nvidiaOpen then "open" else "proprietary";
       };
 
       assertions = [
         {
-          assertion = nvidia -> cfg.eac.vendor != "fedora";
-          message = "roudix.boot.eac with an NVIDIA GPU needs roudix.boot.eac.vendor = \"bazzite\" or \"opensuse\": Fedora ships no signed NVIDIA modules, so the NixOS EAC entry would have no NVIDIA driver.";
-        }
-        {
           assertion = (nvidia && opensuse) -> config.hardware.nvidiaOpen;
-          message = "roudix.boot.eac.vendor = \"opensuse\" only has NVIDIA's open modules (Turing and newer). For an older GPU use vendor = \"bazzite\" (its LTS kernel has the proprietary ones).";
+          message = "roudix.boot.eac.vendor = \"opensuse\" only has NVIDIA's open modules (Turing and newer). For an older GPU use vendor = \"cachyos\" (it has the proprietary 580 branch).";
         }
         {
-          assertion = cfg.eac.kmps != [ ] -> opensuse;
-          message = "roudix.boot.eac.kmps only applies with roudix.boot.eac.vendor = \"opensuse\".";
+          assertion = lib.all (k: lib.elem k vendorKmps.${cfg.eac.vendor}) cfg.eac.kmps;
+          message = "roudix.boot.eac.kmps has modules the vendor \"${cfg.eac.vendor}\" doesn't sign (openSUSE: ${toString vendorKmps.opensuse}; CachyOS: ${toString vendorKmps.cachyos}).";
         }
         {
           assertion = cfg.eac.addToBootOrder -> config.boot.loader.efi.canTouchEfiVariables;
@@ -240,10 +270,10 @@ in
           (docs/secure-boot-eac.md) or the normal entry stops booting the day
           you turn Secure Boot on.
         ''
-        ++ lib.optional (nvidia && opensuse) ''
-          roudix.boot.eac.vendor = "opensuse" with NVIDIA is new and untested on real
-          hardware: if the EAC entry comes up without the NVIDIA driver, use
-          vendor = "bazzite" (the normal entry is not affected either way).
+        ++ lib.optional nvidia ''
+          roudix.boot.eac with NVIDIA is new and untested on real hardware: if
+          the EAC entry comes up without the NVIDIA driver, try the other
+          vendor (the normal entry is not affected either way).
         ''
         ++ lib.optional (nvidia && config.hardware.nvidiaLaptop) ''
           roudix.boot.eac: hybrid NVIDIA laptops (hardware.nvidiaLaptop) are not

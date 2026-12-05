@@ -24,18 +24,21 @@ from roudix_installer.choices import (
     _default_shells, _desktop_integrations, _desktops, _discord, _eac_vendors, _editors,
     _file_managers, _fluxer_channel, _gfx_keyboard_layouts, _gpus, _kernels, _kernels_chaotic,
     _keymaps, _laptop_backends, _latest_title, _locales, _mail_client, _matrix, _memory_types,
-    _mesa_git_sources, _music_player, _nvidia_driver_sources, _nvidia_kernel_sources, _office,
+    _mesa_git_sources, _music_player, _nvidia_driver_sources, _nvidia_kernel_sources,
+    _nvidia_legacy_branches, _office,
     _password_manager, _plymouth_themes, _rgb_options, _shells, _spicetify_themes, _telegram,
     _terminals, _timezones, _torrent_client, _video_editors, _video_player, _zen_variants,
     seed_allowed,
 )
 from roudix_installer.config_gen import OFFICE_DICTIONARIES
 from roudix_installer.hardware_detect import (
-    detect_cpu, detect_gpu, detect_laptop, detect_main_screen, detect_ram_sku, detect_screen_count,
-    detect_smbus, detect_thinkpad, detect_vm, is_bios_boot,
+    detect_cpu, detect_gpu, detect_laptop, detect_main_screen, detect_nvidia_legacy_branch, detect_ram_sku,
+    detect_screen_count, detect_smbus, detect_thinkpad, detect_vm, is_bios_boot,
 )
 from roudix_installer.i18n import tr, tr_noop
-from roudix_installer.state import safe_nix_text
+from roudix_installer.state import (
+    LEGACY_KERNEL, WAYLAND_POOR_DESKTOP, nvidia_uses_chaotic, safe_nix_text, wayland_poor_gpu,
+)
 
 SHELL_DESKTOPS = ("niri", "hyprland", "mangowc", "umbriel")   # compositors with a separate shell (bar/UI)
 SKIP = object()   # `force` result: do not ask, do not touch the value
@@ -81,6 +84,13 @@ def prepare(state, ctx: Ctx) -> dict:
     if gpu:
         state.gpu = gpu
         state.nvidia_laptop = nvidia_laptop
+    if gpu in ("nvidia", "nouveau"):
+        branch = detect_nvidia_legacy_branch()
+        if branch:                      # Maxwell / Pascal / Volta, Kepler or Fermi card (only ever switched ON)
+            state.nvidia_legacy = True
+            state.nvidia_legacy_branch = branch
+            state.nvidia_open = False   # the legacy drivers are closed-source: the open modules do not apply
+            state.kernel = LEGACY_KERNEL   # sources are forced to nixpkgs / xddxdd (state.nvidia_*_source)
     if cpu:
         state.cpu = cpu
     if nvidia_laptop or detect_laptop():
@@ -192,7 +202,25 @@ def _interval(value: str):
 
 
 def _use_chaotic(s) -> bool:
-    return s.gpu == "nvidia" and s.nvidia_kernel_source == "chaotic"
+    return nvidia_uses_chaotic(s)
+
+
+def _set_legacy(s, value):
+    """Answer to the legacy-driver question. Turning it on also moves the kernel proposal to the
+    LTS one (see state.nvidia_kernel_source: the kernel list becomes the xddxdd one)."""
+    s.nvidia_legacy = value
+    if value:
+        s.kernel = LEGACY_KERNEL
+
+
+def _desktop_force(s, _ctx):
+    """Old GPU without decent Wayland: Cinnamon (X11), not asked (see state.wayland_poor_gpu)."""
+    return WAYLAND_POOR_DESKTOP if wayland_poor_gpu(s.gpu, s.nvidia_legacy, s.nvidia_legacy_branch) else None
+
+
+def _desktop_force_note(_s, _ctx):
+    return tr("this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 session) is used. "
+              "Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to choose another desktop anyway.")
 
 
 def _file_manager_force(s, _ctx):
@@ -252,6 +280,8 @@ def build() -> list:
                               tr_noop("System"), "RGB", tr_noop("Extras"), "Apps",
                               tr_noop("Content Creation"))
     nvidia = lambda s, c: s.gpu == "nvidia"                       # noqa: E731
+    nvidia_current = lambda s, c: s.gpu == "nvidia" and not s.nvidia_legacy   # noqa: E731
+    nvidia_like = lambda s, c: s.gpu in ("nvidia", "nouveau")     # noqa: E731
     limine = lambda s, c: s.bootloader == "limine"                # noqa: E731
     shelled = lambda s, c: s.desktop in SHELL_DESKTOPS            # noqa: E731
     return [
@@ -259,7 +289,7 @@ def build() -> list:
         Q("gpu", H, "GPU", "choice", "gpu", keys=("hardware.myGpu",),
           choices=lambda s, c: _mark_detected(_gpus(), c.gpu_detected)),
         Q("nvidia_laptop", H, tr_noop("Optimus laptop (Intel/AMD + NVIDIA dGPU)"), "bool", "nvidia_laptop",
-          keys=("hardware.nvidiaLaptop",), when=nvidia),
+          keys=("hardware.nvidiaLaptop",), when=nvidia_like),
         Q("laptop", H, tr_noop("Laptop (TLP)"), "bool", "laptop", keys=("roudix.laptop.enable",)),
         Q("laptop_backend", H, tr_noop("Laptop power manager"), "choice", "laptop_backend",
           keys=("roudix.laptop.backend",), when=lambda s, c: s.laptop, choices=lambda s, c: _laptop_backends()),
@@ -269,16 +299,23 @@ def build() -> list:
           keys=("roudix.undervolt.only-amd.enable",), when=lambda s, c: s.gpu in ("amd", "amd-legacy")),
         Q("cpu", H, "CPU", "choice", "cpu", keys=("hardware.myCpu",),
           choices=lambda s, c: _mark_detected(_cpus(), c.cpu_detected)),
+        Q("nvidia_legacy", H, tr_noop("Nvidia legacy driver (GTX 4xx - 10xx)"), "bool", "nvidia_legacy",
+          keys=("hardware.nvidiaLegacy",), when=nvidia, set=_set_legacy,
+          hint=tr_noop("For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the current driver no longer supports them. Closed-source branch, built locally from nixpkgs on a plain xddxdd / nixpkgs-lts kernel. Replaces the open modules, the beta driver and the Chaotic-Nyx sources.")),
+        Q("nvidia_legacy_branch", H, tr_noop("Legacy driver branch"), "choice", "nvidia_legacy_branch",
+          keys=("hardware.nvidiaLegacyBranch",), when=lambda s, c: s.gpu == "nvidia" and s.nvidia_legacy,
+          choices=lambda s, c: _nvidia_legacy_branches(),
+          hint=tr_noop("Fermi (390) is X11 only and fails to build on the newest kernels: the “Nouveau (NVIDIA open source)” GPU profile is usually the better choice for it.")),
         Q("nvidia_kernel_source", H, tr_noop("Kernel source (Nvidia)"), "choice", "nvidia_kernel_source",
-          keys=("hardware.nvidiaKernelSource",), when=nvidia, choices=lambda s, c: _nvidia_kernel_sources(),
+          keys=("hardware.nvidiaKernelSource",), when=nvidia_current, choices=lambda s, c: _nvidia_kernel_sources(),
           hint=tr_noop("Chaotic-Nyx: precompiled Nvidia module. xddxdd: more kernels, Nvidia module built locally.")),
         Q("nvidia_driver_source", H, tr_noop("Nvidia driver source"), "choice", "nvidia_driver_source",
-          keys=("hardware.nvidiaDriverSource",), when=nvidia, choices=lambda s, c: _nvidia_driver_sources(),
+          keys=("hardware.nvidiaDriverSource",), when=nvidia_current, choices=lambda s, c: _nvidia_driver_sources(),
           hint=tr_noop("nixpkgs: always built locally against your kernel.")),
         Q("nvidia_open", H, tr_noop("Open kernel modules"), "bool", "nvidia_open", keys=("hardware.nvidiaOpen",),
-          when=nvidia, hint=tr_noop("RTX 20xx and newer. Turn off for GTX 10xx / 16xx cards.")),
+          when=nvidia_current, hint=tr_noop("GTX 16xx / RTX 20xx and newer. Not available with the legacy driver.")),
         Q("nvidia_beta", H, tr_noop("Nvidia beta driver (built locally)"), "bool", "nvidia_beta",
-          keys=("hardware.nvidiaBeta",), when=nvidia),
+          keys=("hardware.nvidiaBeta",), when=nvidia_current),
         Q("kernel", H,
           lambda s: tr("Kernel (Chaotic-Nyx)") if _use_chaotic(s) else tr("Kernel (xddxdd)"), "choice",
           keys=("hardware.myKernel", "hardware.myKernelChaotic"),
@@ -305,7 +342,7 @@ def build() -> list:
           validate=_safe_list),
         # ── Desktop ──
         Q("desktop", D, tr_noop("Compositor / desktop"), "choice", "desktop", keys=("roudix.desktop.type",),
-          choices=lambda s, c: _desktops()),
+          choices=lambda s, c: _desktops(), force=_desktop_force, note=_desktop_force_note),
         Q("shell", D, tr_noop("Graphical shell (bar/UI)"), "choice", "desktop_shell", keys=("roudix.desktop.shell",),
           when=shelled, choices=lambda s, c: _shells(s.desktop)),
         Q("latest_de", D, lambda s: _latest_title(LATEST_DESKTOPS.get(s.desktop, s.desktop)), "bool", keys=(),
@@ -407,13 +444,12 @@ def build() -> list:
                        "done afterwards (docs/secure-boot-eac.md).")),
         Q("eac", E, tr_noop("EAC Linux v2 boot entry (experimental)"), "bool", "eac_enable",
           keys=("roudix.boot.eac.enable",), when=lambda s, c: s.bootloader == "limine" and not c.bios,
-          hint=tr_noop("Separate “NixOS EAC” entry on a Fedora/Bazzite/openSUSE-signed kernel. Needs Secure Boot "
+          hint=tr_noop("Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs Secure Boot "
                        "and a TPM 2.0; Epic has not confirmed it accepts this yet.")),
         Q("eac_vendor", E, tr_noop("EAC kernel"), "choice", "eac_vendor", keys=("roudix.boot.eac.vendor",),
           when=lambda s, c: s.bootloader == "limine" and not c.bios and s.eac_enable,
           choices=lambda s, c: _eac_vendors(),
-          force=lambda s, c: "bazzite" if s.gpu == "nvidia" else None,
-          note=lambda s, c: tr("NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones")),
+          note=lambda s, c: tr("NVIDIA GPU: openSUSE signs only the open modules (Turing and newer); CachyOS also has the proprietary ones") if s.gpu == "nvidia" else None),
         Q("matrix", E, tr_noop("Matrix client"), "choice", "matrix_client", keys=("roudix.matrixClient",),
           choices=lambda s, c: _matrix()),
         Q("discord", E, tr_noop("Discord"), "choice", "discord", keys=("roudix.discord",),

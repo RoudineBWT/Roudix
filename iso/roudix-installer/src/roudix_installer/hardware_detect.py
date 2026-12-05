@@ -37,7 +37,7 @@ def _pci_display_vendors() -> set:
     {"amd", "nvidia", "intel"}.
     """
     vendors = set()
-    pci_root = Path("/sys/bus/pci/devices")
+    pci_root = _PCI_ROOT
     if not pci_root.is_dir():
         return vendors
 
@@ -59,25 +59,190 @@ def _pci_display_vendors() -> set:
 def detect_gpu():
     """
     Returns (gpu, nvidia_laptop):
-      gpu           -> "amd" | "nvidia" | "intel" | None (nothing detected)
+      gpu           -> "amd" | "amd-igpu" | "amd-legacy" | "amd-terascale" |
+                       "nvidia" | "nouveau" | "intel" | None (nothing detected)
       nvidia_laptop -> True if an NVIDIA dGPU was found alongside an
                        Intel/AMD iGPU (Optimus/PowerXpress laptop)
 
-    Never returns "amd-legacy" — telling GCN 1.x/2.x apart from modern
-    RDNA needs a PCI-ID generation lookup that's out of scope here, same
-    as the old bash installer (which also just asks a follow-up question
-    once "amd" is confirmed).
+    The AMD flavour comes from the card's PCI device ID (detect_amd_flavour):
+    GCN 1.x/2.x -> "amd-legacy", APU -> "amd-igpu", TeraScale and older ->
+    "amd-terascale", discrete RDNA / GCN 3+ -> "amd". An AMD ID the table does
+    not know (a recent chip) gives plain "amd".
+
+    An NVIDIA card is "nvidia" (proprietary driver, with a legacy branch for
+    Maxwell..Kepler: detect_nvidia_legacy_branch) except Fermi and older, which
+    no proprietary driver serves on a recent kernel: those get "nouveau".
     """
     vendors = _pci_display_vendors()
 
     if "nvidia" in vendors:
         nvidia_laptop = "intel" in vendors or "amd" in vendors
+        if detect_nvidia_generation() in _NVIDIA_OPEN_SOURCE_ONLY:
+            return "nouveau", nvidia_laptop
         return "nvidia", nvidia_laptop
     if "amd" in vendors:
-        return "amd", False
+        return detect_amd_flavour(), False
     if "intel" in vendors:
         return "intel", False
     return None, False
+
+
+_PCI_ROOT = Path("/sys/bus/pci/devices")   # (module-level so tests can point elsewhere)
+_NVIDIA_TURING_FIRST_ID = 0x1E00    # TU102 starts at 0x1E02: RTX 20xx, GTX 16xx and everything newer
+_NVIDIA_MAXWELL_FIRST_ID = 0x1340   # GM108 starts here; below it is Kepler or older
+
+# Below 0x1340 the generation comes from a table of runs (first_id, last_id, class): an ID
+# inside a run takes its class, so new SKUs of a known chip resolve too. Whatever is below
+# 0x1340 and in no run (Tesla architecture, GeForce 8/9/GT 1xx-3xx, Curie and older) is
+# "tesla-or-older". Generated from pci.ids by scripts/gen-nvidia-gpu-ids.py; the same table
+# is in roudix-hw-sync (pkgs/roudix-hw-sync/roudix-hw-sync): keep them in sync.
+_NVIDIA_RUNS = (
+    (0x06C0, 0x06DF, "fermi"),
+    (0x0DC0, 0x0F06, "fermi"),
+    (0x0FA0, 0x0FA5, "kepler"),
+    (0x0FC0, 0x103F, "kepler"),
+    (0x1040, 0x109B, "fermi"),
+    (0x1140, 0x1140, "fermi"),
+    (0x1180, 0x11FF, "kepler"),
+    (0x1200, 0x1251, "fermi"),
+    (0x1280, 0x130B, "kepler"),
+)
+
+# Newest first: with several NVIDIA cards the newest one decides (one driver cannot drive an
+# old and a recent card together).
+_NVIDIA_NEWEST_FIRST = ("turing+", "maxwell-volta", "kepler", "fermi", "tesla-or-older")
+# hardware.nvidiaLegacyBranch of the generations that need a legacy proprietary driver.
+_NVIDIA_LEGACY_BRANCH = {"maxwell-volta": "580", "kepler": "470", "fermi": "390"}
+# Generations with no proprietary driver worth using on a recent kernel: nouveau.
+_NVIDIA_OPEN_SOURCE_ONLY = ("fermi", "tesla-or-older")
+
+
+def nvidia_generation(device_id: int) -> str:
+    """NVIDIA generation class from a PCI device ID:
+      "turing+"         Turing and newer — the current driver, open kernel modules
+      "maxwell-volta"   Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V) —
+                        dropped from the 590 driver branch, they need legacy_580
+      "kepler"          GeForce GT/GTX 6xx / 7xx, Quadro K — legacy_470
+      "fermi"           GeForce GT/GTX 4xx / 5xx — legacy_390 (X11 only, broken on kernel
+                        >= 7.2) or, by default, nouveau
+      "tesla-or-older"  GeForce 8/9, GT 1xx-3xx and older — nouveau
+    Same table and thresholds as roudix-hw-sync (pkgs/roudix-hw-sync/roudix-hw-sync): keep them in sync."""
+    if device_id >= _NVIDIA_TURING_FIRST_ID:
+        return "turing+"
+    if device_id >= _NVIDIA_MAXWELL_FIRST_ID:
+        return "maxwell-volta"
+    for first, last, cls in _NVIDIA_RUNS:
+        if first <= device_id <= last:
+            return cls
+    return "tesla-or-older"
+
+
+def _nvidia_generations() -> list:
+    """Generation of every NVIDIA display card found (PCI class 0x03xxxx, vendor 0x10de)."""
+    gens = []
+    if _PCI_ROOT.is_dir():
+        for device in _PCI_ROOT.iterdir():
+            try:
+                if not (device / "class").read_text().strip().startswith("0x03"):
+                    continue
+                if (device / "vendor").read_text().strip().lower() != "0x10de":
+                    continue
+                gens.append(nvidia_generation(int((device / "device").read_text().strip(), 16)))
+            except (OSError, ValueError):
+                continue
+    return gens
+
+
+def detect_nvidia_generation():
+    """Generation of the newest NVIDIA display card found (see nvidia_generation), or None
+    when there is no NVIDIA card."""
+    gens = _nvidia_generations()
+    for gen in _NVIDIA_NEWEST_FIRST:
+        if gen in gens:
+            return gen
+    return None
+
+
+def detect_nvidia_legacy_branch() -> str:
+    """hardware.nvidiaLegacyBranch for the NVIDIA card found: "580" (Maxwell / Pascal / Volta),
+    "470" (Kepler) or "390" (Fermi); "" when the current driver fits (Turing and newer) or when
+    only nouveau can drive the card (Tesla and older), or when there is no NVIDIA card."""
+    return _NVIDIA_LEGACY_BRANCH.get(detect_nvidia_generation() or "", "")
+
+
+def detect_nvidia_legacy() -> bool:
+    """True when the NVIDIA card found needs hardware.nvidiaLegacy on the proprietary driver
+    (Maxwell / Pascal / Volta, Kepler, Fermi). With several NVIDIA cards the newest one decides."""
+    return bool(detect_nvidia_legacy_branch())
+
+
+# AMD generation from the PCI device ID. A run is (first_id, last_id, class): an ID inside
+# a run takes its class, so new SKUs of a known chip resolve too. Classes:
+#   "modern"  discrete RDNA / GCN 3+        -> hardware.myGpu = "amd"
+#   "igpu"    APU, Carrizo and newer        -> "amd-igpu"
+#   "legacy"  GCN 1.x/2.x (SI/CIK)          -> "amd-legacy"
+#   "tera"    TeraScale and older (radeon only, no amdgpu, no Vulkan) -> "amd-terascale"
+# Generated from the kernel's amdgpu / radeon ID lists by scripts/gen-amd-gpu-ids.py; the
+# same table is in roudix-hw-sync (pkgs/roudix-hw-sync/roudix-hw-sync): keep them in sync.
+_AMD_RUNS = (
+    (0x1114, 0x1114, "igpu"),
+    (0x1304, 0x131D, "legacy"),
+    (0x13DB, 0x1902, "igpu"),
+    (0x3150, 0x5E4F, "tera"),
+    (0x6600, 0x666F, "legacy"),
+    (0x66A0, 0x66AF, "modern"),
+    (0x6700, 0x677B, "tera"),
+    (0x6780, 0x67BE, "legacy"),
+    (0x67C0, 0x67FF, "modern"),
+    (0x6800, 0x683F, "legacy"),
+    (0x6840, 0x6849, "tera"),
+    (0x684C, 0x684C, "legacy"),
+    (0x6850, 0x6859, "tera"),
+    (0x6860, 0x687F, "modern"),
+    (0x6880, 0x68FE, "tera"),
+    (0x6900, 0x6FDF, "modern"),
+    (0x7100, 0x7297, "tera"),
+    (0x7300, 0x75FF, "modern"),
+    (0x7834, 0x980A, "tera"),
+    (0x9830, 0x985F, "legacy"),
+    (0x9870, 0x98E4, "igpu"),
+    (0x9900, 0x99A4, "tera"),
+)
+
+
+def amd_generation(device_id: int) -> str:
+    """"modern" | "igpu" | "legacy" | "tera" | "unknown" for an AMD PCI device ID."""
+    for first, last, cls in _AMD_RUNS:
+        if first <= device_id <= last:
+            return cls
+    return "unknown"
+
+
+def detect_amd_flavour() -> str:
+    """hardware.myGpu value for the AMD display cards found: "amd" | "amd-igpu" | "amd-legacy"
+    | "amd-terascale". With several AMD cards the most capable kind decides: discrete modern >
+    GCN 1.x/2.x > APU > TeraScale (an APU next to a discrete card is the usual desktop case and
+    stays on "amd"). An ID the table does not know (a recent chip) gives "amd"."""
+    gens = set()
+    if _PCI_ROOT.is_dir():
+        for device in _PCI_ROOT.iterdir():
+            try:
+                if not (device / "class").read_text().strip().startswith("0x03"):
+                    continue
+                if (device / "vendor").read_text().strip().lower() != "0x1002":
+                    continue
+                gens.add(amd_generation(int((device / "device").read_text().strip(), 16)))
+            except (OSError, ValueError):
+                continue
+    if "modern" in gens:
+        return "amd"
+    if "legacy" in gens:
+        return "amd-legacy"
+    if "igpu" in gens:
+        return "amd-igpu"
+    if "tera" in gens:
+        return "amd-terascale"
+    return "amd"
 
 
 def detect_cpu():

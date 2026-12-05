@@ -18,6 +18,18 @@ msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: roudix-hw-sync-gui.py
+msgid "580 — Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx)"
+msgstr ""
+
+#: roudix-hw-sync-gui.py
+msgid "470 — Kepler (GTX 6xx / 7xx)"
+msgstr ""
+
+#: roudix-hw-sync-gui.py
+msgid "390 — Fermi (GTX 4xx / 5xx), X11 only"
+msgstr ""
+
+#: roudix-hw-sync-gui.py
 msgid "AMD — modern (RDNA / GCN 3+, RX 400 and newer)"
 msgstr ""
 
@@ -30,7 +42,19 @@ msgid "AMD — legacy (GCN 1.x / 2.x, HD 7xxx, R9 2xx)"
 msgstr ""
 
 #: roudix-hw-sync-gui.py
+msgid "AMD — TeraScale (HD 2000-6000, radeon driver, no Vulkan)"
+msgstr ""
+
+#: roudix-hw-sync-gui.py
+msgid "Nouveau (NVIDIA open source) — GeForce 8 to Fermi"
+msgstr ""
+
+#: roudix-hw-sync-gui.py
 msgid "Intel (integrated or Arc)"
+msgstr ""
+
+#: roudix-hw-sync-gui.py
+msgid "Virtual machine (virtio, QXL, VMware)"
 msgstr ""
 
 #: roudix-hw-sync-gui.py
@@ -65,6 +89,20 @@ msgid "Hybrid graphics (Optimus): Intel/AMD chip + NVIDIA card"
 msgstr ""
 
 #: roudix-hw-sync-gui.py
+msgid ""
+"Needed for GTX 750 Ti, 9xx, 10xx, Titan V and the older Kepler / Fermi "
+"cards: uses a legacy driver."
+msgstr ""
+
+#: roudix-hw-sync-gui.py
+msgid "Older NVIDIA card (GTX 4xx - 10xx)"
+msgstr ""
+
+#: roudix-hw-sync-gui.py
+msgid "Legacy driver branch"
+msgstr ""
+
+#: roudix-hw-sync-gui.py
 msgid "Checking…"
 msgstr ""
 
@@ -90,6 +128,11 @@ msgstr ""
 
 #: roudix-hw-sync-gui.py
 msgid "Could not detect your hardware"
+msgstr ""
+
+#: roudix-hw-sync-gui.py
+#, python-brace-format
+msgid "Detected: {ids}"
 msgstr ""
 
 #: roudix-hw-sync-gui.py
@@ -132,6 +175,11 @@ msgstr ""
 #: roudix-hw-sync-gui.py
 #, python-brace-format
 msgid "Hybrid laptop: <b>{answer}</b>"
+msgstr ""
+
+#: roudix-hw-sync-gui.py
+#, python-brace-format
+msgid "Legacy NVIDIA driver: <b>{answer}</b>"
 msgstr ""
 
 #: roudix-hw-sync-gui.py
@@ -230,6 +278,16 @@ msgstr ""
 
 #: roudix-hw-sync
 #, sh-printf-format
+msgid "Invalid --nvidia-legacy: %s"
+msgstr ""
+
+#: roudix-hw-sync
+#, sh-printf-format
+msgid "Invalid --nvidia-branch: %s"
+msgstr ""
+
+#: roudix-hw-sync
+#, sh-printf-format
 msgid "local.nix not found: %s"
 msgstr ""
 
@@ -244,6 +302,70 @@ msgstr ""
 #: roudix-hw-sync
 #, sh-printf-format
 msgid "Detected: CPU=%s  GPU=%s  nvidiaLaptop=%s"
+msgstr ""
+
+#: roudix-hw-sync
+#, sh-printf-format
+msgid "NVIDIA GPU: %s (%s)  nvidiaLegacy=%s"
+msgstr ""
+
+#: roudix-hw-sync
+#, sh-printf-format
+msgid "NVIDIA legacy driver branch: %s"
+msgstr ""
+
+#: roudix-hw-sync
+msgid ""
+"warning: this NVIDIA GPU is Tesla-generation (GeForce 8/9, GT 1xx-3xx) or "
+"older: no proprietary driver builds on a recent kernel, hardware.myGpu = "
+"nouveau is the profile for it"
+msgstr ""
+
+#: roudix-hw-sync
+msgid ""
+"warning: Fermi GPU on the proprietary legacy_390 driver: X11 only, broken on "
+"kernel >= 7.2, hardware.myGpu = nouveau is the safer choice"
+msgstr ""
+
+#: roudix-hw-sync
+msgid ""
+"warning: old and recent NVIDIA GPUs together, one driver cannot drive both: "
+"using the recent GPU settings"
+msgstr ""
+
+#: roudix-hw-sync
+#, sh-printf-format
+msgid "NVIDIA GPU: %s (%s), open-source nouveau driver"
+msgstr ""
+
+#: roudix-hw-sync
+#, sh-printf-format
+msgid "AMD GPU: %s (%s)"
+msgstr ""
+
+#: roudix-hw-sync
+msgid ""
+"note: this AMD GPU is TeraScale (HD 2xxx-6xxx) or older: amdgpu does not "
+"drive it, it stays on the radeon driver (OpenGL only, no Vulkan): profile "
+"amd-terascale"
+msgstr ""
+
+#: roudix-hw-sync
+msgid ""
+"warning: old and recent AMD GPUs together: using the recent GPU settings"
+msgstr ""
+
+#: roudix-hw-sync
+msgid ""
+"warning: this AMD GPU is not in the known list, check hardware.myGpu (amd / "
+"amd-igpu / amd-legacy / amd-terascale) or use --gpu"
+msgstr ""
+
+#: roudix-hw-sync
+msgid ""
+"note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) "
+"is used whatever roudix.desktop.type says "
+"(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr ""
 
 #: roudix-hw-sync
