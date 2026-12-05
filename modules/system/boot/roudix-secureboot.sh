@@ -301,10 +301,13 @@ cmd_status() {
 
   if [ "$loader" = "limine" ]; then
     if has_entry 'NixOS EAC'; then ok "EAC boot entry: present"; else info "EAC boot entry: not set up"; fi
-    if vendor_ca; then
-      opensuse_status
-    else
-      mok_status
+    # Vendor CA and MOKs only matter to the EAC entry: skipped when it is off.
+    if [ "$cfg_eac" != "false" ]; then
+      if vendor_ca; then
+        opensuse_status
+      else
+        mok_status
+      fi
     fi
     if [ "$cfg_eac" = "true" ]; then eac_service_status; fi
   fi

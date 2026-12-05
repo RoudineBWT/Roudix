@@ -46,8 +46,10 @@ let
       ROUDIX_BOOTLOADER = cfg.bootloader;
       ROUDIX_SB_ENABLED = lib.boolToString cfg.secureBoot.enable;
       ROUDIX_EAC_ENABLED = lib.boolToString cfg.eac.enable;
-      ROUDIX_EAC_VENDOR = cfg.eac.vendor;
-      ROUDIX_EAC_EXTRA_CA = lib.concatStringsSep " " extraCaVendors;
+      # Empty while eac is off: eac.vendor / eac.extraCaVendors are then never
+      # evaluated, so changing them has no effect on the rebuild.
+      ROUDIX_EAC_VENDOR = lib.optionalString cfg.eac.enable cfg.eac.vendor;
+      ROUDIX_EAC_EXTRA_CA = lib.optionalString cfg.eac.enable (lib.concatStringsSep " " extraCaVendors);
     };
     text = builtins.readFile ./roudix-secureboot.sh;
   };
