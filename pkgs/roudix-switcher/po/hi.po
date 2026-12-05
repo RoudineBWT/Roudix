@@ -570,6 +570,38 @@ msgid "The mascot: waves on boot, sleeps on shutdown"
 msgstr "शुभंकर: बूट पर हाथ हिलाता है, शटडाउन पर सो जाता है"
 
 #: roudix-switcher.py
+msgid "Logo with five bouncing dots"
+msgstr "पाँच उछलते बिंदुओं वाला लोगो"
+
+#: roudix-switcher.py
+msgid "Roudix — dots"
+msgstr "Roudix — dots"
+
+#: roudix-switcher.py
+msgid "Logo inside a ring of dots, a comet running around it"
+msgstr "बिंदुओं के घेरे के भीतर लोगो, उसके चारों ओर घूमता धूमकेतु"
+
+#: roudix-switcher.py
+msgid "Roudix — orbit"
+msgstr "Roudix — orbit"
+
+#: roudix-switcher.py
+msgid "Rings spreading from the logo, thin progress bar"
+msgstr "लोगो से फैलते छल्ले, पतली प्रगति पट्टी"
+
+#: roudix-switcher.py
+msgid "Roudix — sonar"
+msgstr "Roudix — sonar"
+
+#: roudix-switcher.py
+msgid "Cream background, progress line along the bottom"
+msgstr "क्रीम पृष्ठभूमि, नीचे की ओर प्रगति रेखा"
+
+#: roudix-switcher.py
+msgid "Roudix — light"
+msgstr "Roudix — light"
+
+#: roudix-switcher.py
 msgid "Hidden"
 msgstr "छिपा हुआ"
 
@@ -645,24 +677,20 @@ msgid "List “NixOS EAC” in the firmware boot menu (otherwise: sudo eac-reboo
 msgstr "फ़र्मवेयर बूट मेनू में “NixOS EAC” दिखाएँ (अन्यथा: sudo eac-reboot)"
 
 #: roudix-switcher.py
-msgid "Fedora kernel — nothing to enroll"
-msgstr "Fedora कर्नेल — कुछ दर्ज करने की ज़रूरत नहीं"
-
-#: roudix-switcher.py
-msgid ""
-"Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo eacnix-"
-"enroll-mok)"
-msgstr ""
-"Bazzite का OGC कर्नेल — Universal Blue की कुंजी एक बार दर्ज करनी होगी (sudo "
-"eacnix-enroll-mok)"
-
-#: roudix-switcher.py
 msgid ""
 "openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see "
 "docs/secure-boot-eac.md)"
 msgstr ""
-"openSUSE कर्नेल — MOK नहीं चाहिए, पर openSUSE का CA फ़र्मवेयर db में जोड़ा"
-" जाता है (देखें docs/secure-boot-eac.md)"
+"openSUSE कर्नेल — MOK नहीं चाहिए, पर openSUSE का CA फ़र्मवेयर db में जोड़ा जाता है (देखें "
+"docs/secure-boot-eac.md)"
+
+#: roudix-switcher.py
+msgid ""
+"CachyOS EAC kernel — no MOK, but the CachyOS EAC CA goes in the firmware db "
+"(see docs/secure-boot-eac.md)"
+msgstr ""
+"CachyOS EAC कर्नेल — MOK नहीं चाहिए, पर CachyOS EAC का CA फ़र्मवेयर db में जोड़ा जाता "
+"है (देखें docs/secure-boot-eac.md)"
 
 #: roudix-switcher.py
 msgid "Mesa-git (bleeding-edge GPU drivers)"
@@ -677,12 +705,28 @@ msgid "mesa-git from nix-gaming-edge, with a stable-mesa fallback boot entry"
 msgstr "nix-gaming-edge से mesa-git, stable-mesa फ़ॉलबैक बूट एंट्री के साथ"
 
 #: roudix-switcher.py
-msgid "Open kernel modules (RTX 20xx and newer — turn off for GTX 10xx/16xx)"
-msgstr "ओपन कर्नेल मॉड्यूल (RTX 20xx और नए — GTX 10xx/16xx के लिए बंद करें)"
+msgid "Legacy driver (GTX 4xx - 10xx, Titan V) — branch below"
+msgstr "लेगेसी ड्राइवर (GTX 4xx - 10xx, Titan V) — ब्रांच नीचे"
+
+#: roudix-switcher.py
+msgid "Open kernel modules (GTX 16xx / RTX 20xx and newer)"
+msgstr "ओपन कर्नेल मॉड्यूल (GTX 16xx / RTX 20xx और नए)"
 
 #: roudix-switcher.py
 msgid "Beta driver (always built locally)"
 msgstr "बीटा ड्राइवर (हमेशा स्थानीय रूप से बनता है)"
+
+#: roudix-switcher.py
+msgid "Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V)"
+msgstr "Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V)"
+
+#: roudix-switcher.py
+msgid "Kepler (GTX 6xx / 7xx), X11 recommended"
+msgstr "Kepler (GTX 6xx / 7xx), X11 अनुशंसित"
+
+#: roudix-switcher.py
+msgid "Fermi (GTX 4xx / 5xx), X11 only, broken on kernel 7.2 and newer"
+msgstr "Fermi (GTX 4xx / 5xx), केवल X11, कर्नेल 7.2 और नए पर काम नहीं करता"
 
 #: roudix-switcher.py
 msgid "Precompiled nvidia_cachyos on a Chaotic-Nyx kernel, no local build"
@@ -1393,6 +1437,10 @@ msgid "Nvidia driver source"
 msgstr "Nvidia ड्राइवर स्रोत"
 
 #: roudix-switcher.py
+msgid "Nvidia legacy driver branch"
+msgstr "Nvidia लेगेसी ड्राइवर ब्रांच"
+
+#: roudix-switcher.py
 msgid ""
 "The precompiled Nvidia module only exists for a Chaotic-Nyx kernel on the "
 "stable driver. With any other kernel, the beta driver or the nixpkgs source, "
@@ -1870,3 +1918,13 @@ msgstr "✗ अप्रत्याशित त्रुटि: {e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ अप्रत्याशित त्रुटि: {markup_escape_text}</span>"
+
+#~ msgid "Fedora kernel — nothing to enroll"
+#~ msgstr "Fedora कर्नेल — कुछ दर्ज करने की ज़रूरत नहीं"
+
+#~ msgid ""
+#~ "Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo "
+#~ "eacnix-enroll-mok)"
+#~ msgstr ""
+#~ "Bazzite का OGC कर्नेल — Universal Blue की कुंजी एक बार दर्ज करनी होगी (sudo "
+#~ "eacnix-enroll-mok)"

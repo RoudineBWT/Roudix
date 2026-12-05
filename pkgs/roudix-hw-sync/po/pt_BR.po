@@ -13,6 +13,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: roudix-hw-sync-gui.py
+msgid "580 — Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx)"
+msgstr "580 — Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx)"
+
+#: roudix-hw-sync-gui.py
+msgid "470 — Kepler (GTX 6xx / 7xx)"
+msgstr "470 — Kepler (GTX 6xx / 7xx)"
+
+#: roudix-hw-sync-gui.py
+msgid "390 — Fermi (GTX 4xx / 5xx), X11 only"
+msgstr "390 — Fermi (GTX 4xx / 5xx), somente X11"
+
+#: roudix-hw-sync-gui.py
 msgid "AMD — modern (RDNA / GCN 3+, RX 400 and newer)"
 msgstr "AMD — moderna (RDNA / GCN 3+, RX 400 e mais recentes)"
 
@@ -25,8 +37,20 @@ msgid "AMD — legacy (GCN 1.x / 2.x, HD 7xxx, R9 2xx)"
 msgstr "AMD — antiga (GCN 1.x / 2.x, HD 7xxx, R9 2xx)"
 
 #: roudix-hw-sync-gui.py
+msgid "AMD — TeraScale (HD 2000-6000, radeon driver, no Vulkan)"
+msgstr "AMD — TeraScale (HD 2000-6000, driver radeon, sem Vulkan)"
+
+#: roudix-hw-sync-gui.py
+msgid "Nouveau (NVIDIA open source) — GeForce 8 to Fermi"
+msgstr "Nouveau (NVIDIA open source) — de GeForce 8 a Fermi"
+
+#: roudix-hw-sync-gui.py
 msgid "Intel (integrated or Arc)"
 msgstr "Intel (integrada ou Arc)"
+
+#: roudix-hw-sync-gui.py
+msgid "Virtual machine (virtio, QXL, VMware)"
+msgstr "Máquina virtual (virtio, QXL, VMware)"
 
 #: roudix-hw-sync-gui.py
 msgid "Detection failed."
@@ -63,6 +87,22 @@ msgid "Hybrid graphics (Optimus): Intel/AMD chip + NVIDIA card"
 msgstr "Gráficos híbridos (Optimus): chip Intel/AMD + placa NVIDIA"
 
 #: roudix-hw-sync-gui.py
+msgid ""
+"Needed for GTX 750 Ti, 9xx, 10xx, Titan V and the older Kepler / Fermi "
+"cards: uses a legacy driver."
+msgstr ""
+"Necessário para GTX 750 Ti, 9xx, 10xx, Titan V e as placas Kepler / Fermi "
+"mais antigas: usa um driver legacy."
+
+#: roudix-hw-sync-gui.py
+msgid "Older NVIDIA card (GTX 4xx - 10xx)"
+msgstr "Placa NVIDIA antiga (GTX 4xx - 10xx)"
+
+#: roudix-hw-sync-gui.py
+msgid "Legacy driver branch"
+msgstr "Branch do driver legacy"
+
+#: roudix-hw-sync-gui.py
 msgid "Checking…"
 msgstr "Verificando…"
 
@@ -89,6 +129,11 @@ msgstr "Aplicar e reconstruir"
 #: roudix-hw-sync-gui.py
 msgid "Could not detect your hardware"
 msgstr "Não foi possível detectar seu hardware"
+
+#: roudix-hw-sync-gui.py
+#, python-brace-format
+msgid "Detected: {ids}"
+msgstr "Detectado: {ids}"
 
 #: roudix-hw-sync-gui.py
 msgid "Something went wrong"
@@ -131,6 +176,11 @@ msgstr "sim"
 #, python-brace-format
 msgid "Hybrid laptop: <b>{answer}</b>"
 msgstr "Notebook híbrido: <b>{answer}</b>"
+
+#: roudix-hw-sync-gui.py
+#, python-brace-format
+msgid "Legacy NVIDIA driver: <b>{answer}</b>"
+msgstr "Driver NVIDIA legacy: <b>{answer}</b>"
 
 #: roudix-hw-sync-gui.py
 msgid "A backup of your settings is kept as <tt>local.nix.bak</tt>."
@@ -231,6 +281,16 @@ msgstr "Valor de --thinkpad inválido: %s"
 
 #: roudix-hw-sync
 #, sh-printf-format
+msgid "Invalid --nvidia-legacy: %s"
+msgstr "Valor de --nvidia-legacy inválido: %s"
+
+#: roudix-hw-sync
+#, sh-printf-format
+msgid "Invalid --nvidia-branch: %s"
+msgstr "--nvidia-branch inválido: %s"
+
+#: roudix-hw-sync
+#, sh-printf-format
 msgid "local.nix not found: %s"
 msgstr "local.nix não encontrado: %s"
 
@@ -246,6 +306,77 @@ msgstr "GPU não detectada, use --gpu ..."
 #, sh-printf-format
 msgid "Detected: CPU=%s  GPU=%s  nvidiaLaptop=%s"
 msgstr "Detectado: CPU=%s  GPU=%s  nvidiaLaptop=%s"
+
+#: roudix-hw-sync
+#, sh-printf-format
+msgid "NVIDIA GPU: %s (%s)  nvidiaLegacy=%s"
+msgstr "GPU NVIDIA: %s (%s)  nvidiaLegacy=%s"
+
+#: roudix-hw-sync
+#, sh-printf-format
+msgid "NVIDIA legacy driver branch: %s"
+msgstr "Branch do driver legacy da NVIDIA: %s"
+
+#: roudix-hw-sync
+msgid ""
+"warning: this NVIDIA GPU is Tesla-generation (GeForce 8/9, GT 1xx-3xx) or "
+"older: no proprietary driver builds on a recent kernel, hardware.myGpu = "
+"nouveau is the profile for it"
+msgstr ""
+"aviso: esta GPU NVIDIA é da geração Tesla (GeForce 8/9, GT 1xx-3xx) ou "
+"anterior: nenhum driver proprietário compila em um kernel recente, "
+"hardware.myGpu = nouveau é o perfil adequado"
+
+#: roudix-hw-sync
+msgid ""
+"warning: Fermi GPU on the proprietary legacy_390 driver: X11 only, broken on "
+"kernel >= 7.2, hardware.myGpu = nouveau is the safer choice"
+msgstr ""
+"aviso: GPU Fermi com o driver proprietário legacy_390: somente X11, quebrado "
+"no kernel >= 7.2, hardware.myGpu = nouveau é a escolha mais segura"
+
+#: roudix-hw-sync
+msgid ""
+"warning: old and recent NVIDIA GPUs together, one driver cannot drive both: "
+"using the recent GPU settings"
+msgstr ""
+"aviso: GPUs NVIDIA antigas e recentes juntas, um único driver não consegue "
+"controlar as duas: serão usadas as configurações da mais recente"
+
+#: roudix-hw-sync
+#, sh-printf-format
+msgid "NVIDIA GPU: %s (%s), open-source nouveau driver"
+msgstr "GPU NVIDIA: %s (%s), driver de código aberto nouveau"
+
+#: roudix-hw-sync
+#, sh-printf-format
+msgid "AMD GPU: %s (%s)"
+msgstr "GPU AMD: %s (%s)"
+
+#: roudix-hw-sync
+msgid ""
+"note: this AMD GPU is TeraScale (HD 2xxx-6xxx) or older: amdgpu does not "
+"drive it, it stays on the radeon driver (OpenGL only, no Vulkan): profile "
+"amd-terascale"
+msgstr ""
+"nota: esta GPU AMD é TeraScale (HD 2xxx-6xxx) ou anterior: o amdgpu não a "
+"controla, ela continua no driver radeon (somente OpenGL, sem Vulkan): perfil "
+"amd-terascale"
+
+#: roudix-hw-sync
+msgid ""
+"warning: old and recent AMD GPUs together: using the recent GPU settings"
+msgstr ""
+"aviso: GPUs AMD antigas e recentes juntas: serão usadas as configurações da "
+"mais recente"
+
+#: roudix-hw-sync
+msgid ""
+"warning: this AMD GPU is not in the known list, check hardware.myGpu (amd / "
+"amd-igpu / amd-legacy / amd-terascale) or use --gpu"
+msgstr ""
+"aviso: esta GPU AMD não está na lista conhecida, verifique hardware.myGpu "
+"(amd / amd-igpu / amd-legacy / amd-terascale) ou use --gpu"
 
 #: roudix-hw-sync
 #, sh-printf-format
@@ -280,3 +411,13 @@ msgid ""
 msgstr ""
 "Agora reconstrua: rebuild   (ou: nh os boot --accept-flake-config path:"
 "$NH_FLAKE)"
+
+#~ msgid "NVIDIA — open-source driver (nouveau, GeForce 8 to Fermi)"
+#~ msgstr "NVIDIA — driver de código aberto (nouveau, de GeForce 8 a Fermi)"
+
+#~ msgid ""
+#~ "warning: this NVIDIA GPU is Kepler or older, no current driver supports "
+#~ "it (a legacy_470 / legacy_390 setup by hand is needed)"
+#~ msgstr ""
+#~ "aviso: esta GPU NVIDIA é Kepler ou mais antiga, nenhum driver atual a "
+#~ "suporta (é preciso configurar legacy_470 / legacy_390 manualmente)"

@@ -11,7 +11,10 @@ from pathlib import Path
 from roudix_installer import multiboot
 from roudix_installer.hardware_detect import detect_prime_bus_ids
 from roudix_installer.host_profile import FIXED, restore_fixed_lines
-from roudix_installer.state import InstallState, valid_hostname, valid_username
+from roudix_installer.state import (
+    InstallState, effective_desktop, nvidia_driver_source, nvidia_kernel_source, nvidia_uses_chaotic,
+    valid_hostname, valid_username,
+)
 
 # roudix.officeDictionaries accepts exactly these codes (modules/system/apps/utilities/office.nix)
 OFFICE_DICTIONARIES = ("en", "fr", "es", "de", "it", "pt")
@@ -129,9 +132,9 @@ def _set_list_option(text: str, key: str, values: list) -> str:
 
 
 def _eac_vendor(state: InstallState) -> str:
-    """Fedora ships no signed NVIDIA modules: on NVIDIA the EAC entry must use Bazzite's.
-    openSUSE's signed NVIDIA modules are untested, so the installer doesn't pick them either."""
-    return "bazzite" if state.gpu == "nvidia" else state.eac_vendor
+    """Both vendors ship signed NVIDIA modules; the module itself refuses openSUSE with a
+    proprietary-only (pre-Turing) NVIDIA GPU."""
+    return state.eac_vendor
 
 
 def _file_manager_value(state: InstallState) -> str:
@@ -210,7 +213,7 @@ def patch_local_nix(state: InstallState, local_nix_text: str) -> str:
     t = _sub_bool(t, "hardware.nvidiaLaptop", state.nvidia_laptop)
     # Optimus laptop: PRIME bus IDs, detected on the target machine (the
     # installer runs on it). Written as `null` for everything else.
-    prime_ids = detect_prime_bus_ids() if (state.gpu == "nvidia" and state.nvidia_laptop) else {}
+    prime_ids = detect_prime_bus_ids() if (state.gpu in ("nvidia", "nouveau") and state.nvidia_laptop) else {}
     for key in ("nvidiaBusId", "intelBusId", "amdgpuBusId"):
         t = _set_nullable_string_option(t, f"roudix.nvidia_config.{key}", prime_ids.get(key, ""))
     t = _sub_bool(t, "roudix.laptop.enable", state.laptop)
@@ -219,22 +222,26 @@ def patch_local_nix(state: InstallState, local_nix_text: str) -> str:
     t = _sub_bool(t, "roudix.undervolt.only-amd.enable", state.undervolt_enable)
     t = _sub_string(t, "hardware.myCpu", state.cpu)
     is_nvidia = state.gpu == "nvidia"
-    # nvidia hosts take the Chaotic-Nyx kernels unless they opted into xddxdd's
-    use_chaotic = is_nvidia and state.nvidia_kernel_source == "chaotic"
+    # nvidia hosts take the Chaotic-Nyx kernels unless they opted into xddxdd's (or use a legacy
+    # driver, which is built locally on an xddxdd / nixpkgs kernel: see state.nvidia_kernel_source)
+    use_chaotic = nvidia_uses_chaotic(state)
     t = _set_kernel_option(t, "hardware.myKernel", not use_chaotic, state.kernel)
     t = _set_kernel_option(t, "hardware.myKernelChaotic", use_chaotic, state.kernel_chaotic)
     if is_nvidia:
-        t = _set_string_option(t, "hardware.nvidiaKernelSource", state.nvidia_kernel_source)
-        t = _set_string_option(t, "hardware.nvidiaDriverSource", state.nvidia_driver_source)
+        t = _set_string_option(t, "hardware.nvidiaKernelSource", nvidia_kernel_source(state))
+        t = _set_string_option(t, "hardware.nvidiaDriverSource", nvidia_driver_source(state))
         t = _set_bool_option(t, "hardware.nvidiaBeta", state.nvidia_beta)
         t = _set_bool_option(t, "hardware.nvidiaOpen", state.nvidia_open)
+        t = _set_bool_option(t, "hardware.nvidiaLegacy", state.nvidia_legacy)
+        if state.nvidia_legacy:
+            t = _set_string_option(t, "hardware.nvidiaLegacyBranch", state.nvidia_legacy_branch)
     t = _sub_list_single(t, "roudix.browsers", state.browser)
     t = _sub_bool(t, "roudix.zen.enable", state.zen_browser)
     t = _sub_string(t, "roudix.zen.variant", state.zen_variant)
     t = _sub_bool(t, "roudix.zen.sine.enable", state.zen_sine_enable)
     t = _sub_list(t, "roudix.zen.mods", state.zen_mods)
     t = _sub_list(t, "roudix.zen.sine.mods", state.zen_sine_mods)
-    t = _sub_string(t, "roudix.desktop.type", state.desktop)
+    t = _sub_string(t, "roudix.desktop.type", effective_desktop(state))
     t = _sub_string(t, "roudix.desktop.shell", state.desktop_shell)
     for component in ("noctalia", "dms", "caelestia"):
         t = _set_bool_option(t, f"roudix.desktop.latest.{component}", getattr(state, f"latest_{component}"))
@@ -358,7 +365,7 @@ def _expected_values(state: InstallState) -> list:
     the same set the old bash installer re-checks with check_opt()."""
     strings = {
         "roudix.rgb": state.rgb, "hardware.myGpu": state.gpu, "hardware.myCpu": state.cpu,
-        "roudix.desktop.type": state.desktop, "roudix.desktop.shell": state.desktop_shell,
+        "roudix.desktop.type": effective_desktop(state), "roudix.desktop.shell": state.desktop_shell,
         "roudix.editor": state.editor, "roudix.desktopIntegration": state.desktop_integration,
         "roudix.terminal": state.terminal, "roudix.fileManager": _file_manager_value(state),
         "roudix.shell": state.default_shell, "time.timeZone": state.timezone,
@@ -398,10 +405,13 @@ def _expected_values(state: InstallState) -> list:
     if state.mesa_use_git:
         strings["roudix.mesa.gitSource"] = state.mesa_git_source
     if state.gpu == "nvidia":
-        strings["hardware.nvidiaKernelSource"] = state.nvidia_kernel_source
-        strings["hardware.nvidiaDriverSource"] = state.nvidia_driver_source
+        strings["hardware.nvidiaKernelSource"] = nvidia_kernel_source(state)
+        strings["hardware.nvidiaDriverSource"] = nvidia_driver_source(state)
         bools["hardware.nvidiaBeta"] = state.nvidia_beta
         bools["hardware.nvidiaOpen"] = state.nvidia_open
+        bools["hardware.nvidiaLegacy"] = state.nvidia_legacy
+        if state.nvidia_legacy:
+            strings["hardware.nvidiaLegacyBranch"] = state.nvidia_legacy_branch
     if state.plymouth_theme != "none":
         strings["roudix.boot.plymouth.theme"] = state.plymouth_theme
     out = [(k, "str", v) for k, v in strings.items()]

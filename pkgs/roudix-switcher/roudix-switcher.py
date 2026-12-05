@@ -375,6 +375,7 @@ TERMINALS = [
     {"id": "wezterm",   "name": "WezTerm",   "subtitle": tr("Cross-platform, Lua-configurable"),  "icon": "wezterm.svg"},
     {"id": "ptyxis",    "name": "Ptyxis",    "subtitle": tr("GNOME's container-aware terminal"),  "icon": "ptyxis.svg"},
     {"id": "konsole",   "name": "Konsole",   "subtitle": tr("KDE's terminal emulator"),           "icon": "konsole.svg"},
+    {"id": "velocitty", "name": "Velocitty", "subtitle": tr("Linux Mint's XApp terminal"),       "icon": "velocitty.svg"},
 ]
 
 # roudix.browsers is a LIST (not an enum): several browsers can be
@@ -755,6 +756,14 @@ PLYMOUTH_THEMES = [
      "preview": "roudix-ember.png"},
     {"id": "roudix-panda",    "name": tr("Pandoudix"),       "subtitle": tr("The mascot: waves on boot, sleeps on shutdown"),
      "preview": "roudix-panda.png"},
+    {"id": "roudix-dots",     "name": tr("Roudix — dots"),   "subtitle": tr("Logo with five bouncing dots"),
+     "preview": "roudix-dots.png"},
+    {"id": "roudix-orbit",    "name": tr("Roudix — orbit"),  "subtitle": tr("Logo inside a ring of dots, a comet running around it"),
+     "preview": "roudix-orbit.png"},
+    {"id": "roudix-sonar",    "name": tr("Roudix — sonar"),  "subtitle": tr("Rings spreading from the logo, thin progress bar"),
+     "preview": "roudix-sonar.png"},
+    {"id": "roudix-light",    "name": tr("Roudix — light"),  "subtitle": tr("Cream background, progress line along the bottom"),
+     "preview": "roudix-light.png"},
 ]
 
 # roudix.gaming.mangohud.defaultPreset (modules/system/gaming/gaming.nix) — niveau
@@ -798,9 +807,8 @@ BOOT_SECURITY_TOGGLES = [
 ]
 # roudix.boot.eac.vendor — whose signed kernel the “NixOS EAC” entry boots.
 EAC_VENDORS = [
-    {"id": "fedora",  "name": "fedora",  "subtitle": tr("Fedora kernel — nothing to enroll"), "icon": "fedora.svg"},
-    {"id": "bazzite", "name": "bazzite", "subtitle": tr("Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo eacnix-enroll-mok)"), "icon": "bazzite.svg"},
     {"id": "opensuse", "name": "openSUSE", "subtitle": tr("openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see docs/secure-boot-eac.md)"), "icon": "opensuse.svg"},
+    {"id": "cachyos", "name": "CachyOS", "subtitle": tr("CachyOS EAC kernel — no MOK, but the CachyOS EAC CA goes in the firmware db (see docs/secure-boot-eac.md)"), "icon": "cachyos.svg"},
 ]
 
 # "Drivers" page. roudix.mesa.useGit (on/off) + roudix.mesa.gitSource (which
@@ -814,8 +822,15 @@ MESA_GIT_SOURCES = [
     {"id": "gaming-edge", "name": "nix-gaming-edge", "subtitle": tr("mesa-git from nix-gaming-edge, with a stable-mesa fallback boot entry")},
 ]
 DRIVERS_NVIDIA_TOGGLES = [
-    {"id": "nvidiaOpen", "name": tr("Open kernel modules (RTX 20xx and newer — turn off for GTX 10xx/16xx)"), "key": "hardware.nvidiaOpen", "default": True},
+    {"id": "nvidiaLegacy", "name": tr("Legacy driver (GTX 4xx - 10xx, Titan V) — branch below"), "key": "hardware.nvidiaLegacy", "default": False},
+    {"id": "nvidiaOpen", "name": tr("Open kernel modules (GTX 16xx / RTX 20xx and newer)"), "key": "hardware.nvidiaOpen", "default": True},
     {"id": "nvidiaBeta", "name": tr("Beta driver (always built locally)"), "key": "hardware.nvidiaBeta", "default": False},
+]
+# hardware.nvidiaLegacyBranch: which closed-source driver "Legacy driver" selects
+NVIDIA_LEGACY_BRANCHES = [
+    {"id": "580", "name": "580", "subtitle": tr("Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V)")},
+    {"id": "470", "name": "470", "subtitle": tr("Kepler (GTX 6xx / 7xx), X11 recommended")},
+    {"id": "390", "name": "390", "subtitle": tr("Fermi (GTX 4xx / 5xx), X11 only, broken on kernel 7.2 and newer")},
 ]
 NVIDIA_DRIVER_SOURCES = [
     {"id": "chaotic", "name": "Chaotic-Nyx", "subtitle": tr("Precompiled nvidia_cachyos on a Chaotic-Nyx kernel, no local build")},
@@ -1146,7 +1161,22 @@ def strip_ansi(text):
     return ANSI_ESCAPE.sub('', text)
 
 
+def wayland_poor_gpu_now() -> bool:
+    """True when this host's GPU runs Wayland compositors poorly or not at all (TeraScale, nouveau,
+    NVIDIA legacy 470 / 390): the system then forces Cinnamon (modules/system/desktop/legacy-gpu.nix),
+    unless roudix.desktop.forceCinnamonOnLegacyGpu = false. Same list as the installer."""
+    if not get_bool_option("roudix.desktop.forceCinnamonOnLegacyGpu", True):
+        return False
+    gpu = get_string_option("hardware.myGpu", "amd")
+    if gpu in ("amd-terascale", "nouveau"):
+        return True
+    return (gpu == "nvidia" and get_bool_option("hardware.nvidiaLegacy", False)
+            and get_active_string_option("hardware.nvidiaLegacyBranch", "580") != "580")
+
+
 def get_current_de():
+    if wayland_poor_gpu_now():
+        return "cinnamon"
     # local.nix first, then the host's own default (hosts/<host>/configuration.nix,
     # e.g. `roudix.desktop.type = lib.mkDefault "cinnamon";` on nixie, which has
     # no desktop line in its local.nix), then niri.
@@ -1475,6 +1505,7 @@ APP_ICON_THEME_NAMES = {
     "wezterm":    ["org.wezfurlong.wezterm", "wezterm"],
     "ptyxis":     ["org.gnome.Ptyxis", "ptyxis"],
     "konsole":    ["org.kde.konsole", "konsole"],
+    "velocitty":  ["org.x.velocitty", "velocitty"],
     # Login shells
     "fish":       ["fish", "org.fishshell.fish"],
     "bash":       "bash",
@@ -2234,6 +2265,18 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         for de_id, check in self.de_selector.rows.items():
             check.connect("toggled", self._on_de_toggled)
         desktop_page.append(self.de_selector)
+        if wayland_poor_gpu_now():
+            # Old GPU: only Cinnamon (X11) runs, the system forces it anyway
+            for de_id, check in self.de_selector.rows.items():
+                if de_id != "cinnamon":
+                    check.set_sensitive(False)
+            forced_note = Gtk.Label(
+                label=tr("This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is used. "
+                         "Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to choose another desktop."),
+                wrap=True, xalign=0,
+            )
+            forced_note.add_css_class("dim-label")
+            desktop_page.append(forced_note)
 
         initial_shells = shells_for_de(current_de)
         if current_shell not in {s["id"] for s in initial_shells}:
@@ -2845,16 +2888,12 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.boot_security_group = ToggleListGroup(tr("Secure Boot and EAC (experimental)"), self.boot_security_toggles, boot_security_current)
         system_page.append(self.boot_security_group)
 
+        # Both vendors ship signed NVIDIA modules (openSUSE's open ones only: an older
+        # GPU needs CachyOS, and the module's assertion says so).
         eac_vendors = EAC_VENDORS
-        eac_vendor_current = get_active_string_option("roudix.boot.eac.vendor", "fedora")
-        if get_string_option("hardware.myGpu", "amd") == "nvidia":
-            # Fedora ships no signed NVIDIA modules: Bazzite's kernel is the tested one on
-            # NVIDIA. openSUSE's signed NVIDIA modules are new and untested, so it is only
-            # listed when it is already chosen (local.nix), never imposed or silently undone.
-            keep = {"bazzite"} | ({"opensuse"} if eac_vendor_current == "opensuse" else set())
-            eac_vendors = [v for v in EAC_VENDORS if v["id"] in keep]
-            if eac_vendor_current not in keep:
-                eac_vendor_current = "bazzite"
+        eac_vendor_current = get_active_string_option("roudix.boot.eac.vendor", "opensuse")
+        if eac_vendor_current not in {v["id"] for v in EAC_VENDORS}:
+            eac_vendor_current = "opensuse"  # a removed vendor (fedora, bazzite) in local.nix
         self.eac_vendor_selector = SelectorGroup(tr("EAC kernel"), eac_vendors, eac_vendor_current, dark)
         system_page.append(self.eac_vendor_selector)
 
@@ -2936,6 +2975,18 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             get_active_string_option("hardware.nvidiaDriverSource", "chaotic"), dark,
         )
         drivers_page.append(self.nvidia_source_selector)
+
+        self.nvidia_branch_selector = SelectorGroup(
+            tr("Nvidia legacy driver branch"), NVIDIA_LEGACY_BRANCHES,
+            get_active_string_option("hardware.nvidiaLegacyBranch", "580"), dark,
+        )
+        drivers_page.append(self.nvidia_branch_selector)
+        # Legacy and open modules exclude each other (see _sync_nvidia_exclusive)
+        for _sw in (self.nvidia_driver_group.switches.get("nvidiaLegacy"),
+                    self.nvidia_driver_group.switches.get("nvidiaOpen")):
+            if _sw is not None:
+                _sw.connect("notify::active", self._sync_nvidia_exclusive)
+        self._sync_nvidia_exclusive()
 
         self.nvidia_driver_note = Gtk.Label(
             label=tr("The precompiled Nvidia module only exists for a Chaotic-Nyx kernel on the stable "
@@ -3091,12 +3142,14 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
              "label": tr("Boot splash"),                  "relevant": lambda de: True},
             {"widget": self.laptop_backend_selector,      "key": "roudix.laptop.backend",     "default": "tlp",
              "label": tr("Laptop power backend"),         "relevant": lambda de: self._laptop_enabled()},
-            {"widget": self.eac_vendor_selector,          "key": "roudix.boot.eac.vendor",    "default": "fedora",
+            {"widget": self.eac_vendor_selector,          "key": "roudix.boot.eac.vendor",    "default": "opensuse",
              "label": tr("EAC kernel"),                   "relevant": lambda de: self._boot_is_limine() and not self._boot_is_bios() and self._eac_enabled()},
             {"widget": self.mesa_source_selector,         "key": "roudix.mesa.gitSource",        "default": "chaotic",
              "label": tr("Mesa-git source"),              "relevant": lambda de: self._mesa_git_on()},
             {"widget": self.nvidia_source_selector,       "key": "hardware.nvidiaDriverSource",   "default": "chaotic",
              "label": tr("Nvidia driver source"),         "relevant": lambda de: self._drivers_gpu_nvidia},
+            {"widget": self.nvidia_branch_selector,       "key": "hardware.nvidiaLegacyBranch",   "default": "580",
+             "label": tr("Nvidia legacy driver branch"),  "relevant": lambda de: self._drivers_gpu_nvidia and self._nvidia_legacy_on()},
             {"widget": self.mangohud_preset_selector,     "key": "roudix.gaming.mangohud.defaultPreset", "default": "full",
              "label": tr("MangoHud overlay level"),       "relevant": lambda de: self._mangohud_enabled()},
             {"widget": self.fluxer_channel_selector,      "key": "roudix.apps.fluxer.channel", "default": "stable",
@@ -3384,6 +3437,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                 (self.mesa_source_selector,    host_lists("roudix.mesa.gitSource", "roudix.mesa.useGit")),
                 (self.nvidia_driver_group,     bool(self.nvidia_driver_toggles) and self._drivers_gpu_nvidia),
                 (self.nvidia_source_selector,  host_lists("hardware.nvidiaDriverSource", "hardware.myGpu") and self._drivers_gpu_nvidia),
+                (self.nvidia_branch_selector,  host_lists("hardware.nvidiaLegacyBranch", "hardware.nvidiaLegacy") and self._drivers_gpu_nvidia),
                 (self.nvidia_driver_note,      self._drivers_gpu_nvidia),
             ],
             "system": [
@@ -3527,6 +3581,28 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
     def _mesa_git_on(self) -> bool:
         sw = self.mesa_group.switches.get("mesaGit")
         return sw is not None and sw.get_active()
+
+    def _nvidia_legacy_on(self) -> bool:
+        sw = self.nvidia_driver_group.switches.get("nvidiaLegacy")
+        return sw is not None and sw.get_active()
+
+    def _sync_nvidia_exclusive(self, *_args):
+        """The legacy drivers (580 / 470 / 390) are closed-source and always built locally, so the
+        open modules (Turing and newer) and the beta driver do not apply to them, and the open
+        modules cannot drive a legacy card. Legacy on greys out open + beta and enables the branch
+        choice; open modules on greys out the legacy switch. Nothing is switched here, only greyed:
+        the legacy switch stays usable while it is on, so the two can never block each other."""
+        sw = self.nvidia_driver_group.switches
+        legacy, opn, beta = sw.get("nvidiaLegacy"), sw.get("nvidiaOpen"), sw.get("nvidiaBeta")
+        legacy_on = legacy is not None and legacy.get_active()
+        for other in (opn, beta):
+            if other is not None:
+                other.set_sensitive(not legacy_on)
+        if legacy is not None:
+            legacy.set_sensitive(legacy_on or not (opn is not None and opn.get_active()))
+        self.nvidia_branch_selector.set_sensitive(legacy_on)
+        # A legacy driver is always built locally from nixpkgs: the driver source has no say
+        self.nvidia_source_selector.set_sensitive(not legacy_on)
 
     def _eac_enabled(self) -> bool:
         sw = self.boot_security_group.switches.get("eac")

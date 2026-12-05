@@ -43,7 +43,7 @@
 | 图形 shell | Noctalia · Dux Shell · Caelestia |
 | 桌面环境 | KDE Plasma · Gnome |
 | 显示管理器 | DMS Greeter （仅 Dms） · Noctalia Greeter （仅 noctalia） · plasma-login-manager （仅 KDE） · GDM （仅 Gnome） |
-| 终端 | 可配置 (Ghossty, Kitty, Foot, Wzertem, Konsole, Ptyxis) |
+| 终端 | 可配置 (Ghossty, Kitty, Foot, Wzertem, Konsole, Ptyxis, Velocitty) |
 | Shell | Fish · Bash |
 | 浏览器 | 可配置 (Brave, Helium, Vivaldi, Firefox, LibreWolf, Chromium, Zen Twilight) |
 | 文件管理器 | 可配置 (Nautilus, Thunar, Dolphin, Nemo) |
@@ -225,7 +225,7 @@ roudix/
 | helium | [x13-me/helium-nix](https://github.com/x13-me/helium-nix) |
 | nix-flatpak | [gmodena/nix-flatpak](https://github.com/gmodena/nix-flatpak) |
 | plasma-manager | [nix-community/plasma-manager](https://github.com/nix-community/plasma-manager) |
-| brave-previews | [roudinebwt/brave-preview](https://github.com/roudinebwt/brave-preview) |
+| brave | [roudinebwt/brave-preview](https://github.com/roudinebwt/brave-preview) |
 | roudix-caches | [RoudineBWT/Roudix-caches](https://github.com/RoudineBWT/Roudix-caches) |
 | nix-gaming-edge | [powerofthe69/nix-gaming-edge](https://github.com/powerofthe69/nix-gaming-edge) |
 | betterbird-nix | [TheAnachronism/betterbird-nix](https://github.com/TheAnachronism/betterbird-nix) |

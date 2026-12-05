@@ -43,7 +43,7 @@
 | Shell graphique | Noctalia · Dux Shell · Caelestia |
 | Environnement de bureau | KDE Plasma · GNOME · Cinnamon · COSMIC |
 | Gestionnaire de connexion | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · Ly (Hyprland/MangoWC sans Noctalia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon) · cosmic-greeter (COSMIC) |
-| Terminal | Configurable (Ghostty, Kitty, Alacritty, Foot, WezTerm, Konsole, Ptyxis) |
+| Terminal | Configurable (Ghostty, Kitty, Alacritty, Foot, WezTerm, Konsole, Ptyxis, Velocitty) |
 | Shell | Fish · Bash |
 | Navigateur | Configurable (Brave, Helium, Vivaldi, Firefox, LibreWolf, Chromium, Ungoogled Chromium, Chrome, Edge — Zen via `roudix.zen`) |
 | Gestionnaire de fichiers | Configurable (Nautilus, Thunar, Dolphin, Nemo) |
@@ -161,7 +161,7 @@ roudix/
 | helium | [x13-me/helium-nix](https://github.com/x13-me/helium-nix) |
 | nix-flatpak | [gmodena/nix-flatpak](https://github.com/gmodena/nix-flatpak) |
 | plasma-manager | [nix-community/plasma-manager](https://github.com/nix-community/plasma-manager) |
-| brave-previews | [roudinebwt/brave-preview](https://github.com/roudinebwt/brave-preview) |
+| brave | [roudinebwt/brave-preview](https://github.com/roudinebwt/brave-preview) |
 | roudix-caches | [RoudineBWT/Roudix-caches](https://github.com/RoudineBWT/Roudix-caches) |
 | nix-gaming-edge | [powerofthe69/nix-gaming-edge](https://github.com/powerofthe69/nix-gaming-edge) |
 | betterbird-nix | [TheAnachronism/betterbird-nix](https://github.com/TheAnachronism/betterbird-nix) |
@@ -173,7 +173,7 @@ roudix/
 | jovian | [Jovian-Experiments/Jovian-NixOS](https://github.com/Jovian-Experiments/Jovian-NixOS) — Decky Loader uniquement |
 | nixos-appstream-data | [vlinkz/nixos-appstream-data](https://github.com/vlinkz/nixos-appstream-data) — catalogue du Roudix Store |
 | sonora | [sonorahq/sonora](https://github.com/sonorahq/sonora) |
-| eacnix | [samos667/eacnix](https://github.com/samos667/eacnix) — commit épinglé, utilisé seulement avec `roudix.boot.eac.enable` |
+| roudix-eac | [RoudineBWT/roudix-eac](https://github.com/RoudineBWT/roudix-eac) — commit épinglé, utilisé seulement avec `roudix.boot.eac.enable` |
 
 ---
 

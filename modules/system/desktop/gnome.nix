@@ -53,6 +53,7 @@ let
     wezterm   = [ "org.wezfurlong.wezterm.desktop" ];
     ptyxis    = [ "org.gnome.Ptyxis.desktop" ];
     konsole   = [ "org.kde.konsole.desktop" ];
+    velocitty = [ "org.x.velocitty.desktop" ];
   };
 
   # Same layout as vanilla GNOME / Fedora Workstation (gnome-shell
@@ -102,12 +103,12 @@ let
     };
 
     "org/gnome/desktop/background" = {
-      picture-uri      = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-ember-cove.png";
-      picture-uri-dark = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-ember-cove.png";
+      picture-uri      = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-amber-repose.png";
+      picture-uri-dark = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-amber-repose.png";
       picture-options  = "zoom";
     };
     "org/gnome/desktop/screensaver" = {
-      picture-uri = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-ember-cove.png";
+      picture-uri = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-amber-repose.png";
     };
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";

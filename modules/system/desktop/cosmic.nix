@@ -4,7 +4,7 @@ let
 
   # Default Roudix wallpaper (installed by pkgs/roudix-branding, linked into
   # /run/current-system/sw/share/backgrounds through desktop-integration.nix).
-  wallpaper = "/run/current-system/sw/share/backgrounds/roudix/roudix-ember-cove.png";
+  wallpaper = "/run/current-system/sw/share/backgrounds/roudix/roudix-amber-repose.png";
 
   # ── Default UI font: RoudixSans ───────────────────────────────────────
   # Installed on every desktop by pkgs/roudix-mono-font (fonts.packages in
@@ -63,6 +63,7 @@ let
     wezterm   = [ "org.wezfurlong.wezterm" ];
     ptyxis    = [ "org.gnome.Ptyxis" ];
     konsole   = [ "org.kde.konsole" ];
+    velocitty = [ "org.x.velocitty" ];
   };
 
   # Same idea as the GNOME dash and the Plasma task manager: the browser(s)
@@ -169,7 +170,7 @@ let
       # in Settings writes the user's own file, which wins.
       (mkDefault "com.system76.CosmicSettings.Wallpaper" "current-folder"
         ''Some(${ron.str "/run/current-system/sw/share/backgrounds"})'')
-      # Wallpaper: the same Ember Cove as the other desktops, same on all outputs.
+      # Wallpaper: the same Amber Repose as the other desktops, same on all outputs.
       (mkDefault "com.system76.CosmicBackground" "same-on-all" "true")
       (mkDefault "com.system76.CosmicBackground" "all"
         ''(output: "all", source: Path(${ron.str wallpaper}), filter_by_theme: false, rotation_frequency: 300, filter_method: Lanczos, scaling_mode: Zoom, sampling_method: Alphanumeric)'')
@@ -183,7 +184,7 @@ in
     services.desktopManager.cosmic.enable = true;
     services.displayManager.cosmic-greeter.enable = true;
 
-    # The greeter shows each user's last wallpaper (Roudix Ember Cove by default,
+    # The greeter shows each user's last wallpaper (Roudix Amber Repose by default,
     # see cosmicDefaults) and theme; its built-in fallback image is only used
     # before the very first login. cosmic-greeter-daemon reads each user's
     # COSMIC config to paint it. Without XDG_DATA_DIRS a systemd service only

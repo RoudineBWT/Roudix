@@ -43,7 +43,7 @@
 | Shell gráfico | Noctalia · Dux Shell · Caelestia |
 | Entorno de escritorio | KDE Plasma · Gnome |
 | Gestor de inicio de sesión | DMS Greeter (solo Dms) · Noctalia Greeter (solo noctalia) · plasma-login-manager (solo KDE) · GDM (solo Gnome) |
-| Terminal | Configurable (Ghossty, Kitty, Foot, Wzertem, Konsole, Ptyxis) |
+| Terminal | Configurable (Ghossty, Kitty, Foot, Wzertem, Konsole, Ptyxis, Velocitty) |
 | Shell | Fish · Bash |
 | Navegador | Configurable (Brave, Helium, Vivaldi, Firefox, LibreWolf, Chromium, Zen Twilight) |
 | Gestor de archivos | Configurable (Nautilus, Thunar, Dolphin, Nemo) |
@@ -225,7 +225,7 @@ roudix/
 | helium | [x13-me/helium-nix](https://github.com/x13-me/helium-nix) |
 | nix-flatpak | [gmodena/nix-flatpak](https://github.com/gmodena/nix-flatpak) |
 | plasma-manager | [nix-community/plasma-manager](https://github.com/nix-community/plasma-manager) |
-| brave-previews | [roudinebwt/brave-preview](https://github.com/roudinebwt/brave-preview) |
+| brave | [roudinebwt/brave-preview](https://github.com/roudinebwt/brave-preview) |
 | roudix-caches | [RoudineBWT/Roudix-caches](https://github.com/RoudineBWT/Roudix-caches) |
 | nix-gaming-edge | [powerofthe69/nix-gaming-edge](https://github.com/powerofthe69/nix-gaming-edge) |
 | betterbird-nix | [TheAnachronism/betterbird-nix](https://github.com/TheAnachronism/betterbird-nix) |

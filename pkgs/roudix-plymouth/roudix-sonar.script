@@ -1,0 +1,72 @@
+# Roudix Plymouth theme "roudix-sonar" (script module)
+#   - steady logo, three rings spreading out from it like a sonar ping and
+#     fading, thin progress bar underneath.
+# Colours come from the Limine menu: background #150b05, tan #eab676, cream #f6e2c4.
+
+Window.SetBackgroundTopColor(0.082, 0.043, 0.020);
+Window.SetBackgroundBottomColor(0.082, 0.043, 0.020);
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+cx = Window.GetX() + screen_w / 2;
+cy = Window.GetY() + screen_h / 2 - 30;
+
+# ── Logo ────────────────────────────────────────────────────────────────────
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetPosition(cx - logo.image.GetWidth() / 2, cy - logo.image.GetHeight() / 2, 10);
+
+# ── Rings: 16 pre-drawn sizes (ring-0..15.png, all 420x420) ────────────────
+# Swapping to an already-loaded image is cheap, scaling every frame would not be.
+sonar.frames = 16;
+sonar.rings = 3;
+for (i = 0; i < sonar.frames; i++) {
+  sonar.img[i] = Image("ring-" + i + ".png");
+}
+sonar.x = cx - sonar.img[0].GetWidth() / 2;
+sonar.y = cy - sonar.img[0].GetHeight() / 2;
+for (r = 0; r < sonar.rings; r++) {
+  sonar.sprite[r] = Sprite(sonar.img[0]);
+  sonar.sprite[r].SetPosition(sonar.x, sonar.y, 5);
+  sonar.sprite[r].SetOpacity(0);
+}
+
+# ── Progress bar ────────────────────────────────────────────────────────────
+track.image = Image("track.png");
+track.sprite = Sprite(track.image);
+track.x = cx - track.image.GetWidth() / 2;
+track.y = cy + 235;
+track.sprite.SetPosition(track.x, track.y, 10);
+
+fill.image = Image("fill.png");
+fill.sprite = Sprite();
+fill.sprite.SetPosition(track.x, track.y, 11);
+
+fun progress_callback(duration, progress) {
+  if (progress > 0.01) {
+    fill.sprite.SetImage(fill.image.Scale(fill.image.GetWidth() * progress, fill.image.GetHeight()));
+  }
+}
+Plymouth.SetBootProgressFunction(progress_callback);
+
+# ── Animation (called ~50 times per second) ─────────────────────────────────
+# One ring takes 96 frames (≈ 1.9 s) to grow from the logo to full size; the
+# three are staggered by a third of that. Each fades out as it grows.
+frame = 0;
+fun refresh_callback() {
+  frame++;
+  fade = frame / 50.0;
+  if (fade > 1) fade = 1;
+  for (r = 0; r < sonar.rings; r++) {
+    p = ((frame + r * 32) % 96) / 96.0;        # 0 → 1 over one ping
+    n = Math.Int(p * sonar.frames);
+    if (n > sonar.frames - 1) n = sonar.frames - 1;
+    sonar.sprite[r].SetImage(sonar.img[n]);
+    sonar.sprite[r].SetOpacity((1 - p) * 0.85 * fade);
+  }
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+ui.box_y = track.y + 36;
+ui.prompt_r = 0.918; ui.prompt_g = 0.714; ui.prompt_b = 0.463;
+ui.msg_r = 0.965;    ui.msg_g = 0.886;    ui.msg_b = 0.769;

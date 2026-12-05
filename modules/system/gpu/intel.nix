@@ -17,9 +17,10 @@
 let
   cfg = config.hardware;
   ids = cfg.intelXeForceProbe;
-  # Optimus laptop with an Intel iGPU: hardware.myGpu is "nvidia", but the
-  # iGPU still drives the screen and needs its own media / compute stack.
-  hybridIgpu = cfg.myGpu == "nvidia" && cfg.nvidiaLaptop
+  # Optimus laptop with an Intel iGPU: hardware.myGpu is "nvidia" (or
+  # "nouveau"), but the iGPU still drives the screen and needs its own media /
+  # compute stack.
+  hybridIgpu = (cfg.myGpu == "nvidia" || cfg.myGpu == "nouveau") && cfg.nvidiaLaptop
     && config.roudix.nvidia_config.intelBusId != null;
   # Laptop with an Intel CPU and an AMD GPU (myGpu = amd*): the Intel iGPU is
   # still there and drives the screen, so it needs its media / compute stack

@@ -14,7 +14,7 @@
 { lib, pkgs, ... }:
 {
   # ── Hardware — ThinkPad L380 (Intel i3/i5-8250U, UHD 620) ────────────────
-  hardware.myGpu    = "intel";                  # "amd", "nvidia" or "intel"
+  hardware.myGpu    = "intel";                  # "amd", "amd-igpu", "amd-legacy", "amd-terascale", "nvidia", "nouveau", "intel" or "vm"
   hardware.myCpu    = "intel";                  # "intel" or "amd"
   # hardware.intelIgpuQuirks = [ ];           # Intel iGPU only, if you hit flicker/freezes: "psr", "fbc" and/or "dc-off"
   hardware.myKernel = "nixpkgs-lts";     # see README for all variants
@@ -33,7 +33,7 @@
 
   # ── Boot ─────────────────────────────────────────────────────────────────
   roudix.boot.bootloader = "systemd-boot";      # "limine" or "systemd-boot"
-  roudix.boot.plymouth.theme = "roudix";        # boot splash: "roudix", "roudix-spin", "roudix-gradient", "roudix-ember" or "roudix-panda"
+  roudix.boot.plymouth.theme = "roudix";        # boot splash: "roudix", "roudix-spin", "roudix-gradient", "roudix-ember", "roudix-panda", "roudix-dots", "roudix-orbit", "roudix-sonar" or "roudix-light"
 
   # ── Hands-off updates: the whole point of this host ──────────────────────
   roudix.autoupdate.enable   = true;

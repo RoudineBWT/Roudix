@@ -10,6 +10,7 @@ let
     wezterm   = pkgs.wezterm;
     ptyxis    = pkgs.ptyxis;
     konsole   = pkgs.kdePackages.konsole;
+    velocitty = pkgs.velocitty;
   }.${terminalType};
 in
 {

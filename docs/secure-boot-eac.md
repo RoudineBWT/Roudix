@@ -11,8 +11,12 @@ can trust: Secure Boot on, TPM 2.0 with measured boot, a kernel and modules
 signed with a **well-known key**, kernel lockdown, no kexec, IOMMU on, BPF LSM.
 Epic's list of well-known keys has Fedora, Universal Blue (Bazzite), Canonical,
 Debian, openSUSE, … and Microsoft (which signs shim). It does not have a
-Roudix key, nor CachyOS' or xddxdd's: a kernel built by Nix and signed with
-your own key does not qualify, whatever its config.
+Roudix key, nor xddxdd's: a kernel built by Nix and signed with your own key
+does not qualify, whatever its config. CachyOS says that Epic accepts the key
+of its `linux-cachyos-eac` kernel (November 2026 release); that comes from
+CachyOS, not from Epic's list, which this repository cannot read: check it
+yourself before relying on the `cachyos` vendor. (This page used to say that
+CachyOS was not on the list; that predates CachyOS's EAC kernel.)
 
 ## What Roudix does about it
 
@@ -21,13 +25,15 @@ Two independent options:
 | Option | What it does |
 |---|---|
 | `roudix.boot.secureBoot.enable` | Signs the bootloader with your own sbctl keys, so the normal Roudix entry boots with Secure Boot ON: **Limine** (signed with sbctl; your kernel, the Limine wallpaper and your other OS entries stay) or **systemd-boot** (through lanzaboote: signed systemd-boot plus one signed unified kernel image per generation). Same keys and same steps for both, enrolled next to Microsoft's. |
-| `roudix.boot.eac.enable` | Adds a separate **"NixOS EAC"** entry ([eacnix](https://github.com/samos667/eacnix)): NixOS userspace on Fedora's (or Bazzite's OGC) signed kernel, through Fedora's Microsoft-signed shim and grub, or on openSUSE's signed kernel through openSUSE's own signed systemd-boot (no shim, no MOK). Your normal entry is not changed. |
+| `roudix.boot.eac.enable` | Adds a separate **"NixOS EAC"** entry ([eacnix](https://github.com/samos667/eacnix)): NixOS userspace on openSUSE's or CachyOS's signed kernel, through the vendor's own signed systemd-boot (no shim, no MOK). Your normal entry is not changed. |
 
-`roudix.boot.eac.vendor` = `"fedora"` (default, nothing to enroll),
-`"bazzite"` (needs Universal Blue's key enrolled once as a MOK:
-`sudo eacnix-enroll-mok`, then `sudo eac-reboot` and "Enroll MOK" in the blue
-screen) or `"opensuse"` (no MOK, but openSUSE's CA goes into the firmware `db`:
-[see below](#the-opensuse-vendor-no-shim-no-mok)). `addToBootOrder` lists the entry in the firmware boot menu;
+`roudix.boot.eac.vendor` = `"opensuse"` (default) or `"cachyos"`. Neither needs
+a MOK, but the vendor's CA goes into the firmware `db`:
+[see below](#the-opensuse-and-cachyos-vendors-no-shim-no-mok). The `fedora` and
+`bazzite` vendors were removed: a `local.nix` that still names one fails to
+evaluate, and a Universal Blue MOK enrolled earlier stays in the firmware until
+you delete it (`mokutil --delete`; `eacnix-check` fails on it).
+`addToBootOrder` lists the entry in the firmware boot menu;
 `generations` is how many EAC generations stay on the ESP.
 
 Epic's FAQ explicitly allows a separate compliant boot entry for protected
@@ -70,17 +76,19 @@ Both bootloaders get the same Secure Boot support; pick with
   patches; locally built kernel modules (v4l2loopback virtual camera, xone,
   ZFS…) are left out of that entry, with a warning at build time; hibernation
   is blocked by lockdown.
-- **NVIDIA** needs the Bazzite or the openSUSE vendor: Fedora ships no signed
-  NVIDIA modules, Universal Blue and openSUSE do. With `hardware.myGpu = "nvidia"` Roudix turns on
-  `eacnix.nvidia` for you (open modules when `hardware.nvidiaOpen` is on,
-  i.e. Turing and newer; the proprietary ones, pre-Turing only, run on Bazzite's
-  LTS kernel; openSUSE has the open modules only), and refuses
-  `vendor = "fedora"` with an NVIDIA GPU. The installers and `roudix-switcher`
-  pick Bazzite by themselves on NVIDIA.
+- **NVIDIA:** both vendors ship signed NVIDIA modules. With
+  `hardware.myGpu = "nvidia"` Roudix turns on `eacnix.nvidia` for you (open
+  modules when `hardware.nvidiaOpen` is on, i.e. Turing and newer; the
+  proprietary 580 branch, pre-Turing only, comes from CachyOS; openSUSE has the
+  open modules only and the build refuses it for an older GPU).
   Tested upstream only in VMs without a GPU; hybrid laptops (PRIME) are not
-  covered and raise a warning.
-- **Vendor pins age.** Kernel, grub and shim are pinned together and must be
-  bumped together; Bazzite images are pruned from ghcr.io after a few months.
+  covered and raise a warning. CachyOS's NVIDIA driver versions are read from
+  its package database by eacnix's `scripts/bump_cachyos.py`; until that has run
+  once, `vendor = "cachyos"` with NVIDIA refuses to evaluate.
+- **Vendor pins age.** openSUSE's kernel, KMPs and systemd-boot come from one
+  Tumbleweed snapshot, CachyOS's kernel, modules and systemd-boot from one
+  version of its rolling repo, and both mirrors drop old files: the pins must
+  be bumped together and often (eacnix's weekly workflows do it).
 - **Other OS entries** chainloaded by Limine (`boot.local.nix`) must be signed
   to boot with Secure Boot on. Windows' boot manager and shim-based distros
   (Fedora, openSUSE, …) are; a custom or unsigned loader is not (sign it with
@@ -93,10 +101,10 @@ The same options are exposed outside `local.nix`, all off by default:
 - **The GTK and terminal installers** ask for them on the options page:
   "Secure Boot (sign the bootloader)" with Limine or systemd-boot, and, only with
   Limine, "EAC Linux v2 boot entry (experimental)" and, once that one is on, the
-  EAC kernel (Fedora or Bazzite OGC). With Secure Boot on, the sbctl keys are created on the new
+  EAC kernel (openSUSE or CachyOS). With Secure Boot on, the sbctl keys are created on the new
   system during the install (`autoGenerateKeys`). **Enrolling them in the
-  firmware stays manual**, as described below. For a Bazzite kernel the MOK
-  enrollment (`sudo eacnix-enroll-mok`) is also done after the install.
+  firmware stays manual**, as described below, and so does adding the vendor's
+  CA to the firmware `db` (`roudix-secureboot enroll` does it).
 - **`roudix-switcher`** has a "Secure Boot and EAC (experimental)" group on the
   System page with the same two switches and the EAC kernel choice (the EAC
   ones only with Limine; the Secure Boot switch works with both bootloaders). Turning Secure Boot on there rebuilds with signing enabled, so create
@@ -135,8 +143,8 @@ does not behave as described.
    reboot. If the machine does not boot, disable Secure Boot in the firmware:
    Roudix boots as before. The ESP backup and the live USB cover the rest.
 8. **Optional — EAC entry (Limine only):** set `roudix.boot.eac.enable = true;`
-   (`vendor = "bazzite"` if you want the OGC kernel, `"opensuse"` for the
-   no-MOK path: do its extra steps below first), rebuild, then
+   (`vendor = "opensuse"` or `"cachyos"`: do the extra steps below first),
+   rebuild, then
    `sudo eac-reboot` to boot it once. In it, `sudo eacnix-check` checks every
    requirement against the TPM event log. The next reboot returns to the
    normal entry.
@@ -162,49 +170,65 @@ installer puts the binary in `/usr/local/bin` and asks for your password
 through a polkit agent, so do that from a graphical session.
 `roudix-secureboot status` shows whether the binary is there.
 
-## The openSUSE vendor (no shim, no MOK)
+## The openSUSE and CachyOS vendors (no shim, no MOK)
 
 `roudix.boot.eac.vendor = "opensuse"` boots NixOS userspace on openSUSE
-Tumbleweed's signed kernel, behind openSUSE's own signed systemd-boot, which the
-firmware starts directly. Compared to Fedora/Bazzite:
+Tumbleweed's signed kernel, `"cachyos"` on CachyOS's `linux-cachyos-eac`. Both
+sit behind the vendor's own signed systemd-boot, which the firmware starts
+directly:
 
 - **No shim, no MOK.** Nothing is enrolled in shim, so there is no MokManager
   step and nothing for Ventoy and similar tools to clash with. What it needs
-  instead is openSUSE's Secure Boot CA in the firmware `db`, next to your keys
-  and Microsoft's (Epic's FAQ allows your own keys in `db`; whether EAC accepts
-  openSUSE's CA there is not confirmed by Epic, like the rest of this).
-- **Signed out-of-tree modules.** openSUSE signs its kernel module packages with
-  the kernel's own keys, so they load in the EAC entry: `roudix.boot.eac.kmps =
-  [ "v4l2loopback" "bcachefs" ];` (your locally built v4l2loopback can't).
-- **NVIDIA (Turing and newer) without a MOK.** With `hardware.myGpu = "nvidia"`
-  and `hardware.nvidiaOpen`, Roudix turns on `eacnix.nvidia`: openSUSE's signed
-  open modules plus NVIDIA's userspace at the same version. **New and untested
-  on real hardware** (nobody on the project has run it on an NVIDIA GPU yet):
-  if the EAC entry comes up without the driver, use `vendor = "bazzite"`. Pre-Turing
-  GPUs need Bazzite's LTS kernel.
+  instead is the vendor's Secure Boot CA in the firmware `db`, next to your keys
+  and Microsoft's (Epic's FAQ allows your own keys in `db`). openSUSE's CA is
+  on Epic's list; for CachyOS see the note at the top of this page.
+  Never re-sign the vendor's systemd-boot or kernel: that would replace the
+  vendor's signature.
+- **Signed out-of-tree modules.** Both vendors sign their module packages with
+  the kernel's own keys, so they load in the EAC entry:
+  `roudix.boot.eac.kmps = [ "v4l2loopback" "bcachefs" ];` for openSUSE,
+  `[ "r8125" "zfs" ];` for CachyOS (`zfs` is only the kernel module). Your
+  locally built v4l2loopback can't load there.
+- **NVIDIA without a MOK.** With `hardware.myGpu = "nvidia"`, Roudix turns on
+  `eacnix.nvidia`: the vendor's signed modules plus NVIDIA's userspace at the
+  same version. **New and untested on real hardware** (nobody on the project
+  has run it on an NVIDIA GPU yet): if the EAC entry comes up without the
+  driver, try the other vendor.
 - **Order matters.** The CA has to be on the machine before you enroll, so:
   1. set `roudix.boot.eac.enable = true;` and `roudix.boot.eac.vendor =
-     "opensuse";`, rebuild (this puts the CA in `/var/lib/sbctl/keys/custom/db`);
+     "opensuse";` (or `"cachyos"`), rebuild (this puts the CA in
+     `/var/lib/sbctl/keys/custom/db`);
   2. firmware in Setup Mode, then `roudix-secureboot enroll`: it adds
      `--custom` by itself when certificates are in that folder;
   3. continue with the normal steps (Secure Boot on, `roudix-secureboot status`
-     shows "openSUSE CA: enrolled in the firmware db").
+     shows "openSUSE CA: enrolled in the firmware db", or "CachyOS EAC CA: ...").
 
   If your keys are already enrolled (no CA in `db`), `roudix-secureboot status`
   says so; the fix is to put the firmware back in Setup Mode and enroll again
   (`roudix-secureboot firmware`, then `enroll`). Without the CA the firmware
   refuses to start the EAC entry; the normal entry is not affected.
+- **Both CAs at once (to try the other vendor).** The firmware `db` can hold
+  both CAs. `roudix.boot.eac.extraCaVendors = [ "cachyos" ];` (with
+  `vendor = "opensuse"`, or the reverse) puts the second CA in
+  `/var/lib/sbctl/keys/custom/db` too, so `roudix-secureboot enroll` enrolls
+  both and switching `vendor` later needs only a rebuild. It installs no second
+  kernel, and the EAC entry still boots the one `vendor` names. Set it before
+  enrolling: added afterwards, it only reaches the firmware with another Setup
+  Mode + `enroll`. `roudix-secureboot status` lists the extra CAs. Each extra CA
+  makes the firmware trust that vendor's signed binaries, so only add one you
+  mean to boot.
 - **Menu.** systemd-boot reads its entries from the ESP root, so the EAC
   generations (`eacnix-generation-N`) can also show up in another
   systemd-boot's menu. Roudix uses Limine, which doesn't list them. Reach the
   entry with `sudo eac-reboot` (it sets a one-shot entry, so the default of the
   ESP's `loader.conf` doesn't matter) or the "NixOS EAC" firmware entry.
-- **Checking.** `sudo eacnix-check` inside the entry checks the same
-  requirements through the running system (no shim means no MOK list or PCR 4
-  shim chain to parse); it fails if any MOK is enrolled.
-- **Pins.** Kernel, KMPs, systemd-boot and NVIDIA come from one dated
-  Tumbleweed snapshot (`pkgs/opensuse/update.py` in eacnix), and each EAC
-  generation takes about 100 MiB on the ESP; consider `eac.generations = 1`.
+- **Checking.** `sudo eacnix-check` inside the entry checks the requirements
+  through the running system (no shim means no MOK list or PCR 4 shim chain to
+  parse); it fails if any MOK is enrolled.
+- **Pins.** openSUSE's kernel, KMPs, systemd-boot and NVIDIA come from one dated
+  Tumbleweed snapshot (`pkgs/opensuse/update.py` in eacnix); CachyOS's from one
+  version of its repo (`scripts/bump_cachyos.py`). Each EAC generation takes
+  about 100 MiB on the ESP; consider `eac.generations = 1`.
 
 ## Third-party keys (Ventoy and similar)
 

@@ -293,3 +293,147 @@ msgstr "Kernel do openSUSE — sem MOK, mas a CA do openSUSE vai para o db do fi
 
 msgid "Minecraft Bedrock (BedrockOnLinux)"
 msgstr "Minecraft Bedrock (BedrockOnLinux)"
+
+msgid "CachyOS EAC kernel (no MOK; the CachyOS EAC CA goes in the firmware db after the install)"
+msgstr "Kernel CachyOS EAC (sem MOK; a CA do CachyOS EAC vai para o db do firmware após a instalação)"
+
+msgid "Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+msgstr "Entrada “NixOS EAC” separada, com um kernel assinado pelo openSUSE ou pelo CachyOS. Requer Secure Boot e TPM 2.0; a Epic ainda não confirmou que aceita isso."
+
+msgid "NVIDIA GPU: openSUSE signs only the open modules (Turing and newer); CachyOS also has the proprietary ones"
+msgstr "GPU NVIDIA: o openSUSE assina apenas os módulos abertos (Turing e mais recentes); o CachyOS também tem os proprietários"
+
+msgid "CachyOS EAC kernel — no MOK, but the CachyOS EAC CA goes in the firmware db (see docs/secure-boot-eac.md)"
+msgstr "Kernel CachyOS EAC — sem MOK, mas a CA do CachyOS EAC vai para o db do firmware (veja docs/secure-boot-eac.md)"
+
+msgid "Roudix Dots — logo with five bouncing dots"
+msgstr "Roudix Dots — logo com cinco pontos que quicam"
+
+msgid "Roudix Orbit — logo inside a ring of dots, a comet runs around it"
+msgstr "Roudix Orbit — logo dentro de um anel de pontos, com um cometa girando ao redor"
+
+msgid "Roudix Sonar — rings spreading from the logo"
+msgstr "Roudix Sonar — anéis que se expandem a partir do logo"
+
+msgid "Roudix Light — cream background, progress line at the bottom"
+msgstr "Roudix Light — fundo creme, linha de progresso na parte inferior"
+
+msgid "AMD TeraScale — HD 2000-6000 (radeon, no Vulkan)"
+msgstr "AMD TeraScale — HD 2000-6000 (radeon, sem Vulkan)"
+
+msgid "NVIDIA open-source (nouveau) — GeForce 8 to Fermi"
+msgstr "NVIDIA de código aberto (nouveau) — de GeForce 8 a Fermi"
+
+msgid "580 — Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx)"
+msgstr "580 — Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx)"
+
+msgid "470 — Kepler (GTX 6xx / 7xx)"
+msgstr "470 — Kepler (GTX 6xx / 7xx)"
+
+msgid "390 — Fermi (GTX 4xx / 5xx), X11 only"
+msgstr "390 — Fermi (GTX 4xx / 5xx), somente X11"
+
+msgid "Legacy driver branch"
+msgstr "Branch do driver legacy"
+
+msgid "Fermi (390) is X11 only and fails to build on the newest kernels: the NVIDIA open-source (nouveau) GPU profile is usually the better choice for it."
+msgstr "O Fermi (390) só funciona no X11 e não compila nos kernels mais recentes: o perfil de GPU NVIDIA de código aberto (nouveau) costuma ser a melhor escolha para essas placas."
+
+msgid "Turn off “Open kernel modules” first to use a legacy driver."
+msgstr "Desative primeiro «Módulos de kernel abertos» para usar um driver legacy."
+
+msgid "Nvidia legacy driver (GTX 4xx - 10xx)"
+msgstr "Driver legacy da Nvidia (GTX 4xx - 10xx)"
+
+msgid "For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the current driver no longer supports them. Closed-source branch, built locally. Replaces the open modules and the beta driver."
+msgstr "Para GTX 750 Ti, 9xx, 10xx, Titan V e as placas Kepler / Fermi mais antigas: o driver atual não as suporta mais. Branch proprietário, compilado localmente. Substitui os módulos abertos e o driver beta."
+
+msgid "GTX 16xx / RTX 20xx and newer. Not available with the legacy driver."
+msgstr "GTX 16xx / RTX 20xx e mais recentes. Indisponível com o driver legacy."
+
+msgid "Logo with five bouncing dots"
+msgstr "Logo com cinco pontos que quicam"
+
+msgid "Logo inside a ring of dots, a comet running around it"
+msgstr "Logo dentro de um anel de pontos, com um cometa girando ao redor"
+
+msgid "Rings spreading from the logo, thin progress bar"
+msgstr "Anéis que se expandem a partir do logo, barra de progresso fina"
+
+msgid "Cream background, progress line along the bottom"
+msgstr "Fundo creme, linha de progresso na parte inferior"
+
+msgid "Kepler (GTX 6xx / 7xx), X11 recommended"
+msgstr "Kepler (GTX 6xx / 7xx), X11 recomendado"
+
+msgid "Fermi (GTX 4xx / 5xx), X11 only, broken on kernel 7.2 and newer"
+msgstr "Fermi (GTX 4xx / 5xx), somente X11, quebrado no kernel 7.2 e mais recentes"
+
+msgid "Roudix — dots"
+msgstr "Roudix — dots"
+
+msgid "Roudix — orbit"
+msgstr "Roudix — orbit"
+
+msgid "Roudix — sonar"
+msgstr "Roudix — sonar"
+
+msgid "Roudix — light"
+msgstr "Roudix — light"
+
+msgid "Legacy driver (GTX 4xx - 10xx, Titan V) — branch below"
+msgstr "Driver legacy (GTX 4xx - 10xx, Titan V) — branch abaixo"
+
+msgid "Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V)"
+msgstr "Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V)"
+
+msgid "Nvidia legacy driver branch"
+msgstr "Branch do driver legacy da Nvidia"
+
+msgid "AMD — TeraScale (HD 2000-6000, radeon driver, no Vulkan)"
+msgstr "AMD — TeraScale (HD 2000-6000, driver radeon, sem Vulkan)"
+
+msgid "NVIDIA — open-source driver (nouveau, GeForce 8 to Fermi)"
+msgstr "NVIDIA — driver de código aberto (nouveau, de GeForce 8 a Fermi)"
+
+msgid "NVIDIA legacy driver branch: %s"
+msgstr "Branch do driver legacy da NVIDIA: %s"
+
+msgid "warning: this NVIDIA GPU is Tesla-generation (GeForce 8/9, GT 1xx-3xx) or older: no proprietary driver builds on a recent kernel, hardware.myGpu = nouveau is the profile for it"
+msgstr "aviso: esta GPU NVIDIA é da geração Tesla (GeForce 8/9, GT 1xx-3xx) ou anterior: nenhum driver proprietário compila em um kernel recente, hardware.myGpu = nouveau é o perfil adequado"
+
+msgid "warning: Fermi GPU on the proprietary legacy_390 driver: X11 only, broken on kernel >= 7.2, hardware.myGpu = nouveau is the safer choice"
+msgstr "aviso: GPU Fermi com o driver proprietário legacy_390: somente X11, quebrado no kernel >= 7.2, hardware.myGpu = nouveau é a escolha mais segura"
+
+msgid "Needed for GTX 750 Ti, 9xx, 10xx, Titan V and the older Kepler / Fermi cards: uses a legacy driver."
+msgstr "Necessário para GTX 750 Ti, 9xx, 10xx, Titan V e as placas Kepler / Fermi mais antigas: usa um driver legacy."
+
+msgid "Older NVIDIA card (GTX 4xx - 10xx)"
+msgstr "Placa NVIDIA antiga (GTX 4xx - 10xx)"
+
+msgid "Invalid --nvidia-branch: %s"
+msgstr "--nvidia-branch inválido: %s"
+
+msgid "NVIDIA GPU: %s (%s), open-source nouveau driver"
+msgstr "GPU NVIDIA: %s (%s), driver de código aberto nouveau"
+
+msgid "note: this AMD GPU is TeraScale (HD 2xxx-6xxx) or older: amdgpu does not drive it, it stays on the radeon driver (OpenGL only, no Vulkan): profile amd-terascale"
+msgstr "nota: esta GPU AMD é TeraScale (HD 2xxx-6xxx) ou anterior: o amdgpu não a controla, ela continua no driver radeon (somente OpenGL, sem Vulkan): perfil amd-terascale"
+
+msgid "warning: this AMD GPU is not in the known list, check hardware.myGpu (amd / amd-igpu / amd-legacy / amd-terascale) or use --gpu"
+msgstr "aviso: esta GPU AMD não está na lista conhecida, verifique hardware.myGpu (amd / amd-igpu / amd-legacy / amd-terascale) ou use --gpu"
+
+msgid "Nouveau (NVIDIA open source) — GeForce 8 to Fermi"
+msgstr "Nouveau (NVIDIA open source) — de GeForce 8 a Fermi"
+
+msgid "Fermi (390) is X11 only and fails to build on the newest kernels: the “Nouveau (NVIDIA open source)” GPU profile is usually the better choice for it."
+msgstr "O Fermi (390) só funciona no X11 e não compila nos kernels mais recentes: o perfil de GPU «Nouveau (NVIDIA open source)» costuma ser a melhor escolha para essas placas."
+
+msgid "Legacy driver: always xddxdd (plain kernels, the module is built locally)."
+msgstr "Driver legacy: sempre xddxdd (kernels padrão, o módulo é compilado localmente)."
+
+msgid "Legacy driver: always the nixpkgs driver, built locally against your kernel."
+msgstr "Driver legacy: sempre o driver do nixpkgs, compilado localmente para o seu kernel."
+
+msgid "For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the current driver no longer supports them. Closed-source branch, built locally from nixpkgs on a plain xddxdd / nixpkgs-lts kernel. Replaces the open modules, the beta driver and the Chaotic-Nyx sources."
+msgstr "Para GTX 750 Ti, 9xx, 10xx, Titan V e as placas Kepler / Fermi mais antigas: o driver atual não as suporta mais. Branch proprietário, compilado localmente a partir do nixpkgs em um kernel xddxdd / nixpkgs-lts padrão. Substitui os módulos abertos, o driver beta e as fontes do Chaotic-Nyx."

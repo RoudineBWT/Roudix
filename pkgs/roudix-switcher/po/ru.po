@@ -582,6 +582,38 @@ msgid "The mascot: waves on boot, sleeps on shutdown"
 msgstr "Талисман: машет при загрузке, засыпает при выключении"
 
 #: roudix-switcher.py
+msgid "Logo with five bouncing dots"
+msgstr "Логотип с пятью прыгающими точками"
+
+#: roudix-switcher.py
+msgid "Roudix — dots"
+msgstr "Roudix — dots"
+
+#: roudix-switcher.py
+msgid "Logo inside a ring of dots, a comet running around it"
+msgstr "Логотип в кольце из точек, вокруг которого бежит комета"
+
+#: roudix-switcher.py
+msgid "Roudix — orbit"
+msgstr "Roudix — orbit"
+
+#: roudix-switcher.py
+msgid "Rings spreading from the logo, thin progress bar"
+msgstr "Кольца, расходящиеся от логотипа, тонкая полоса прогресса"
+
+#: roudix-switcher.py
+msgid "Roudix — sonar"
+msgstr "Roudix — sonar"
+
+#: roudix-switcher.py
+msgid "Cream background, progress line along the bottom"
+msgstr "Кремовый фон, полоса прогресса внизу"
+
+#: roudix-switcher.py
+msgid "Roudix — light"
+msgstr "Roudix — light"
+
+#: roudix-switcher.py
 msgid "Hidden"
 msgstr "Скрыт"
 
@@ -659,23 +691,19 @@ msgstr ""
 "Показывать «NixOS EAC» в меню загрузки прошивки (иначе: sudo eac-reboot)"
 
 #: roudix-switcher.py
-msgid "Fedora kernel — nothing to enroll"
-msgstr "Ядро Fedora — ничего регистрировать не нужно"
-
-#: roudix-switcher.py
-msgid ""
-"Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo eacnix-"
-"enroll-mok)"
-msgstr ""
-"Ядро OGC от Bazzite — ключ Universal Blue нужно один раз зарегистрировать "
-"(sudo eacnix-enroll-mok)"
-
-#: roudix-switcher.py
 msgid ""
 "openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see "
 "docs/secure-boot-eac.md)"
 msgstr ""
-"Ядро openSUSE — без MOK, но CA openSUSE добавляется в db прошивки (см. "
+"Ядро openSUSE — без MOK, но CA openSUSE добавляется в db прошивки (см. docs/"
+"secure-boot-eac.md)"
+
+#: roudix-switcher.py
+msgid ""
+"CachyOS EAC kernel — no MOK, but the CachyOS EAC CA goes in the firmware db "
+"(see docs/secure-boot-eac.md)"
+msgstr ""
+"Ядро CachyOS EAC — без MOK, но CA CachyOS EAC добавляется в db прошивки (см. "
 "docs/secure-boot-eac.md)"
 
 #: roudix-switcher.py
@@ -692,12 +720,28 @@ msgstr ""
 "mesa-git из nix-gaming-edge с резервной загрузочной записью stable-mesa"
 
 #: roudix-switcher.py
-msgid "Open kernel modules (RTX 20xx and newer — turn off for GTX 10xx/16xx)"
-msgstr "Открытые модули ядра (RTX 20xx и новее — отключите для GTX 10xx/16xx)"
+msgid "Legacy driver (GTX 4xx - 10xx, Titan V) — branch below"
+msgstr "Legacy-драйвер (GTX 4xx - 10xx, Titan V) — ветка ниже"
+
+#: roudix-switcher.py
+msgid "Open kernel modules (GTX 16xx / RTX 20xx and newer)"
+msgstr "Открытые модули ядра (GTX 16xx / RTX 20xx и новее)"
 
 #: roudix-switcher.py
 msgid "Beta driver (always built locally)"
 msgstr "Бета-драйвер (всегда собирается локально)"
+
+#: roudix-switcher.py
+msgid "Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V)"
+msgstr "Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V)"
+
+#: roudix-switcher.py
+msgid "Kepler (GTX 6xx / 7xx), X11 recommended"
+msgstr "Kepler (GTX 6xx / 7xx), рекомендуется X11"
+
+#: roudix-switcher.py
+msgid "Fermi (GTX 4xx / 5xx), X11 only, broken on kernel 7.2 and newer"
+msgstr "Fermi (GTX 4xx / 5xx), только X11, не работает на ядре 7.2 и новее"
 
 #: roudix-switcher.py
 msgid "Precompiled nvidia_cachyos on a Chaotic-Nyx kernel, no local build"
@@ -1427,6 +1471,10 @@ msgid "Nvidia driver source"
 msgstr "Источник драйвера Nvidia"
 
 #: roudix-switcher.py
+msgid "Nvidia legacy driver branch"
+msgstr "Ветка legacy-драйвера Nvidia"
+
+#: roudix-switcher.py
 msgid ""
 "The precompiled Nvidia module only exists for a Chaotic-Nyx kernel on the "
 "stable driver. With any other kernel, the beta driver or the nixpkgs source, "
@@ -1916,3 +1964,13 @@ msgstr "✗ Непредвиденная ошибка: {e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Непредвиденная ошибка: {markup_escape_text}</span>"
+
+#~ msgid "Fedora kernel — nothing to enroll"
+#~ msgstr "Ядро Fedora — ничего регистрировать не нужно"
+
+#~ msgid ""
+#~ "Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo "
+#~ "eacnix-enroll-mok)"
+#~ msgstr ""
+#~ "Ядро OGC от Bazzite — ключ Universal Blue нужно один раз зарегистрировать "
+#~ "(sudo eacnix-enroll-mok)"

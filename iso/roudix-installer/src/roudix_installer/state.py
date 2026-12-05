@@ -21,6 +21,52 @@ _USERNAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_.-]{0,31}$")
 _HOSTNAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$")
 
 
+# ── NVIDIA legacy driver: forced sources ───────────────────────────────
+# A legacy driver (hardware.nvidiaLegacy: 580 / 470 / 390) is always built locally from
+# nixpkgs, so the precompiled Chaotic-Nyx module has nothing to offer. And a module built by
+# hand fits a plain gcc LTS kernel best: the newest CachyOS / clang-LTO kernels of Chaotic-Nyx
+# are the ones that break old modules (legacy_390 is already broken on kernel >= 7.2). So with
+# it the driver source is nixpkgs, the kernel source xddxdd, and the kernel nixpkgs-lts by
+# default (still changeable in the xddxdd list). Used wherever the two sources are read.
+LEGACY_KERNEL = "nixpkgs-lts"
+
+
+# ── Old GPUs and Wayland ────────────────────────────────────────────────
+# Every desktop but Cinnamon is a Wayland session, which the GPUs below cannot run well
+# (TeraScale / radeon: OpenGL only, no Vulkan; nouveau: Fermi and older have no Vulkan and
+# crash compositors; NVIDIA legacy 470 / 390: limited / no Wayland). Cinnamon (X11) is forced
+# on them. Keep in sync with modules/system/desktop/legacy-gpu.nix, roudix-hw-sync and the switcher.
+WAYLAND_POOR_DESKTOP = "cinnamon"
+
+
+def wayland_poor_gpu(gpu: str, nvidia_legacy: bool = False, legacy_branch: str = "580") -> bool:
+    """True for a GPU profile that runs Wayland compositors poorly or not at all."""
+    if gpu in ("amd-terascale", "nouveau"):
+        return True
+    return gpu == "nvidia" and bool(nvidia_legacy) and legacy_branch != "580"
+
+
+def effective_desktop(s) -> str:
+    """roudix.desktop.type to write: Cinnamon on a GPU without decent Wayland, else the choice."""
+    return WAYLAND_POOR_DESKTOP if wayland_poor_gpu(s.gpu, s.nvidia_legacy, s.nvidia_legacy_branch) else s.desktop
+
+
+def nvidia_kernel_source(s) -> str:
+    """hardware.nvidiaKernelSource to use: xddxdd with a legacy NVIDIA driver."""
+    return "xddxdd" if (s.gpu == "nvidia" and s.nvidia_legacy) else s.nvidia_kernel_source
+
+
+def nvidia_driver_source(s) -> str:
+    """hardware.nvidiaDriverSource to use: nixpkgs with a legacy NVIDIA driver."""
+    return "nixpkgs" if (s.gpu == "nvidia" and s.nvidia_legacy) else s.nvidia_driver_source
+
+
+def nvidia_uses_chaotic(s) -> bool:
+    """True when the kernel comes from the Chaotic-Nyx list (nvidia host, chaotic kernel source,
+    no legacy driver)."""
+    return s.gpu == "nvidia" and nvidia_kernel_source(s) == "chaotic"
+
+
 def valid_username(name: str) -> bool:
     return bool(_USERNAME_RE.fullmatch(name or "")) and name != "root" and ".." not in name
 
@@ -82,7 +128,7 @@ class InstallState:
     disk: DiskChoice = field(default_factory=DiskChoice)
 
     # ── Hardware ──────────────────────────────────────────────────────────
-    gpu: str = "amd"                 # amd | amd-igpu | amd-legacy | nvidia | intel
+    gpu: str = "amd"                 # amd | amd-igpu | amd-legacy | amd-terascale | nvidia | nouveau | intel
     nvidia_laptop: bool = False
     laptop: bool = False             # roudix.laptop.enable — TLP, force-disables tuned
     laptop_thinkpad: bool = False    # roudix.laptop.thinkpad — 40/80% charge thresholds
@@ -168,8 +214,8 @@ class InstallState:
     boot_resolution: str = "auto"    # roudix.boot.menuResolution — "auto" | "<w>x<h>" (Limine menu; main screen with several screens)
     secure_boot: bool = False        # roudix.boot.secureBoot.enable — sign the bootloader (Limine with sbctl, systemd-boot with lanzaboote; UEFI only). Keys are created at install, enrolling them in the firmware stays manual
     eac_enable: bool = False         # roudix.boot.eac.enable — separate "NixOS EAC" boot entry for EAC Linux v2 (experimental, Limine only)
-    eac_vendor: str = "fedora"       # roudix.boot.eac.vendor — fedora | bazzite | opensuse
-    plymouth_theme: str = "roudix"   # roudix.boot.plymouth.theme — roudix | roudix-spin | roudix-gradient | roudix-ember | roudix-panda | none (= plymouth.enable false)
+    eac_vendor: str = "opensuse"     # roudix.boot.eac.vendor — opensuse | cachyos
+    plymouth_theme: str = "roudix"   # roudix.boot.plymouth.theme — roudix | roudix-spin | roudix-gradient | roudix-ember | roudix-panda | roudix-dots | roudix-orbit | roudix-sonar | roudix-light | none (= plymouth.enable false)
     matrix_client: str = "none"      # none | element | cinny
     discord: str = "none"            # roudix.discord — vencord | vanilla | vesktop | none
     telegram: str = "none"           # roudix.telegram — none | telegram | ayugram
@@ -210,7 +256,9 @@ class InstallState:
     mesa_git_source: str = "chaotic"  # roudix.mesa.gitSource — chaotic | gaming-edge (only when mesa_use_git)
     nvidia_kernel_source: str = "chaotic"  # hardware.nvidiaKernelSource — chaotic | xddxdd (nvidia only)
     nvidia_driver_source: str = "chaotic"  # hardware.nvidiaDriverSource — chaotic | nixpkgs (nvidia only)
-    nvidia_open: bool = True         # hardware.nvidiaOpen — open kernel modules; GTX 10xx/16xx need false (nvidia only)
+    nvidia_open: bool = True         # hardware.nvidiaOpen — open kernel modules (Turing+: GTX 16xx / RTX 20xx and newer; nvidia only)
+    nvidia_legacy: bool = False      # hardware.nvidiaLegacy — closed-source legacy branch (see nvidia_legacy_branch), overrides open/beta (nvidia only)
+    nvidia_legacy_branch: str = "580"  # hardware.nvidiaLegacyBranch — 580 Maxwell/Pascal/Volta (GTX 750 Ti/9xx/10xx) | 470 Kepler (GTX 6xx/7xx) | 390 Fermi (GTX 4xx/5xx); only written when nvidia_legacy
     nvidia_beta: bool = False        # hardware.nvidiaBeta — beta driver, built locally (nvidia only)
 
     # ── Content creation ─────────────────────────────────────────────────

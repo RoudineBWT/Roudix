@@ -12,9 +12,13 @@ let
 in
 {
   options.roudix.terminal = mkOption {
-    type = types.enum [ "ghostty" "kitty" "alacritty" "foot" "wezterm" "ptyxis" "konsole" ];
+    type = types.enum [ "ghostty" "kitty" "alacritty" "foot" "wezterm" "ptyxis" "konsole" "velocitty" ];
     default = "ghostty";
-    description = "Terminal émulateur par défaut installé et configuré comme terminal principal.";
+    description = ''
+      Terminal émulateur par défaut installé et configuré comme terminal principal.
+      "velocitty" is the XApp terminal of Linux Mint 27 (VTE / GTK4); it gets the
+      Roudix palette (assets/velocitty) and runs commands with `velocitty -e`.
+    '';
   };
 
   config = mkMerge [
@@ -51,6 +55,18 @@ in
             };
           };
         }
+      ];
+    })
+
+    # ── Velocitty: Roudix palette as the default ──────────────────────────
+    # Palette file comes from roudix-branding (share/velocitty/palettes,
+    # light + dark variants). Default = system dconf, so the user's own
+    # choice in Velocitty still wins.
+    (mkIf (terminal == "velocitty") {
+      environment.pathsToLink = [ "/share/velocitty" ];
+      programs.dconf.enable = true;
+      programs.dconf.profiles.user.databases = [
+        { settings."org/x/velocitty".palette = "Roudix"; }
       ];
     })
   ];

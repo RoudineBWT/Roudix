@@ -293,3 +293,147 @@ msgstr "openSUSE 内核——无需 MOK，但 openSUSE 的 CA 会写入固件 db
 
 msgid "Minecraft Bedrock (BedrockOnLinux)"
 msgstr "Minecraft Bedrock (BedrockOnLinux)"
+
+msgid "CachyOS EAC kernel (no MOK; the CachyOS EAC CA goes in the firmware db after the install)"
+msgstr "CachyOS EAC 内核（无需 MOK；安装后 CachyOS EAC 的 CA 会写入固件 db）"
+
+msgid "Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+msgstr "单独的“NixOS EAC”启动项，使用由 openSUSE 或 CachyOS 签名的内核。需要 Secure Boot 和 TPM 2.0；Epic 尚未确认会接受这种方式。"
+
+msgid "NVIDIA GPU: openSUSE signs only the open modules (Turing and newer); CachyOS also has the proprietary ones"
+msgstr "NVIDIA GPU：openSUSE 只签名开源模块（Turing 及更新架构）；CachyOS 还提供专有模块"
+
+msgid "CachyOS EAC kernel — no MOK, but the CachyOS EAC CA goes in the firmware db (see docs/secure-boot-eac.md)"
+msgstr "CachyOS EAC 内核——无需 MOK，但 CachyOS EAC 的 CA 会写入固件 db（参见 docs/secure-boot-eac.md）"
+
+msgid "Roudix Dots — logo with five bouncing dots"
+msgstr "Roudix Dots — 带五个弹跳圆点的徽标"
+
+msgid "Roudix Orbit — logo inside a ring of dots, a comet runs around it"
+msgstr "Roudix Orbit — 徽标位于圆点环中，一颗彗星绕其运行"
+
+msgid "Roudix Sonar — rings spreading from the logo"
+msgstr "Roudix Sonar — 从徽标向外扩散的圆环"
+
+msgid "Roudix Light — cream background, progress line at the bottom"
+msgstr "Roudix Light — 奶油色背景，底部为进度线"
+
+msgid "AMD TeraScale — HD 2000-6000 (radeon, no Vulkan)"
+msgstr "AMD TeraScale — HD 2000-6000（radeon，无 Vulkan）"
+
+msgid "NVIDIA open-source (nouveau) — GeForce 8 to Fermi"
+msgstr "NVIDIA 开源驱动（nouveau）— GeForce 8 至 Fermi"
+
+msgid "580 — Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx)"
+msgstr "580 — Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx)"
+
+msgid "470 — Kepler (GTX 6xx / 7xx)"
+msgstr "470 — Kepler (GTX 6xx / 7xx)"
+
+msgid "390 — Fermi (GTX 4xx / 5xx), X11 only"
+msgstr "390 — Fermi（GTX 4xx / 5xx），仅限 X11"
+
+msgid "Legacy driver branch"
+msgstr "旧版驱动分支"
+
+msgid "Fermi (390) is X11 only and fails to build on the newest kernels: the NVIDIA open-source (nouveau) GPU profile is usually the better choice for it."
+msgstr "Fermi（390）仅支持 X11，且无法在最新内核上编译：对这些显卡来说，NVIDIA 开源（nouveau）GPU 配置通常是更好的选择。"
+
+msgid "Turn off “Open kernel modules” first to use a legacy driver."
+msgstr "请先关闭“开源内核模块”，再使用旧版驱动。"
+
+msgid "Nvidia legacy driver (GTX 4xx - 10xx)"
+msgstr "Nvidia 旧版驱动（GTX 4xx - 10xx）"
+
+msgid "For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the current driver no longer supports them. Closed-source branch, built locally. Replaces the open modules and the beta driver."
+msgstr "适用于 GTX 750 Ti、9xx、10xx、Titan V 以及更早的 Kepler / Fermi 显卡：当前驱动已不再支持它们。闭源分支，在本地编译。将替代开源模块和测试版驱动。"
+
+msgid "GTX 16xx / RTX 20xx and newer. Not available with the legacy driver."
+msgstr "GTX 16xx / RTX 20xx 及更新型号。不适用于旧版驱动。"
+
+msgid "Logo with five bouncing dots"
+msgstr "带五个弹跳圆点的徽标"
+
+msgid "Logo inside a ring of dots, a comet running around it"
+msgstr "徽标位于圆点环中，一颗彗星绕其运行"
+
+msgid "Rings spreading from the logo, thin progress bar"
+msgstr "从徽标向外扩散的圆环，细进度条"
+
+msgid "Cream background, progress line along the bottom"
+msgstr "奶油色背景，底部为进度线"
+
+msgid "Kepler (GTX 6xx / 7xx), X11 recommended"
+msgstr "Kepler（GTX 6xx / 7xx），推荐使用 X11"
+
+msgid "Fermi (GTX 4xx / 5xx), X11 only, broken on kernel 7.2 and newer"
+msgstr "Fermi（GTX 4xx / 5xx），仅限 X11，在 7.2 及更新的内核上无法使用"
+
+msgid "Roudix — dots"
+msgstr "Roudix — dots"
+
+msgid "Roudix — orbit"
+msgstr "Roudix — orbit"
+
+msgid "Roudix — sonar"
+msgstr "Roudix — sonar"
+
+msgid "Roudix — light"
+msgstr "Roudix — light"
+
+msgid "Legacy driver (GTX 4xx - 10xx, Titan V) — branch below"
+msgstr "旧版驱动（GTX 4xx - 10xx、Titan V）— 请在下方选择分支"
+
+msgid "Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V)"
+msgstr "Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V)"
+
+msgid "Nvidia legacy driver branch"
+msgstr "Nvidia 旧版驱动分支"
+
+msgid "AMD — TeraScale (HD 2000-6000, radeon driver, no Vulkan)"
+msgstr "AMD — TeraScale（HD 2000-6000，radeon 驱动，无 Vulkan）"
+
+msgid "NVIDIA — open-source driver (nouveau, GeForce 8 to Fermi)"
+msgstr "NVIDIA — 开源驱动（nouveau，GeForce 8 至 Fermi）"
+
+msgid "NVIDIA legacy driver branch: %s"
+msgstr "NVIDIA 旧版驱动分支：%s"
+
+msgid "warning: this NVIDIA GPU is Tesla-generation (GeForce 8/9, GT 1xx-3xx) or older: no proprietary driver builds on a recent kernel, hardware.myGpu = nouveau is the profile for it"
+msgstr "警告：此 NVIDIA GPU 属于 Tesla 世代（GeForce 8/9、GT 1xx-3xx）或更早：没有任何专有驱动能在较新的内核上编译，应使用 hardware.myGpu = nouveau 配置"
+
+msgid "warning: Fermi GPU on the proprietary legacy_390 driver: X11 only, broken on kernel >= 7.2, hardware.myGpu = nouveau is the safer choice"
+msgstr "警告：Fermi GPU 使用专有的 legacy_390 驱动：仅限 X11，在内核 >= 7.2 上无法使用，hardware.myGpu = nouveau 是更稳妥的选择"
+
+msgid "Needed for GTX 750 Ti, 9xx, 10xx, Titan V and the older Kepler / Fermi cards: uses a legacy driver."
+msgstr "GTX 750 Ti、9xx、10xx、Titan V 以及更早的 Kepler / Fermi 显卡需要此选项：使用旧版驱动。"
+
+msgid "Older NVIDIA card (GTX 4xx - 10xx)"
+msgstr "较旧的 NVIDIA 显卡（GTX 4xx - 10xx）"
+
+msgid "Invalid --nvidia-branch: %s"
+msgstr "无效的 --nvidia-branch：%s"
+
+msgid "NVIDIA GPU: %s (%s), open-source nouveau driver"
+msgstr "NVIDIA GPU：%s（%s），开源 nouveau 驱动"
+
+msgid "note: this AMD GPU is TeraScale (HD 2xxx-6xxx) or older: amdgpu does not drive it, it stays on the radeon driver (OpenGL only, no Vulkan): profile amd-terascale"
+msgstr "注意：此 AMD GPU 属于 TeraScale（HD 2xxx-6xxx）或更早：amdgpu 不支持它，它保持使用 radeon 驱动（仅 OpenGL，无 Vulkan）：配置 amd-terascale"
+
+msgid "warning: this AMD GPU is not in the known list, check hardware.myGpu (amd / amd-igpu / amd-legacy / amd-terascale) or use --gpu"
+msgstr "警告：此 AMD GPU 不在已知列表中，请检查 hardware.myGpu（amd / amd-igpu / amd-legacy / amd-terascale），或使用 --gpu"
+
+msgid "Nouveau (NVIDIA open source) — GeForce 8 to Fermi"
+msgstr "Nouveau (NVIDIA open source) — GeForce 8 至 Fermi"
+
+msgid "Fermi (390) is X11 only and fails to build on the newest kernels: the “Nouveau (NVIDIA open source)” GPU profile is usually the better choice for it."
+msgstr "Fermi（390）仅支持 X11，且无法在最新内核上编译：对这些显卡来说，“Nouveau (NVIDIA open source)”GPU 配置通常是更好的选择。"
+
+msgid "Legacy driver: always xddxdd (plain kernels, the module is built locally)."
+msgstr "旧版驱动：始终使用 xddxdd（普通内核，模块在本地编译）。"
+
+msgid "Legacy driver: always the nixpkgs driver, built locally against your kernel."
+msgstr "旧版驱动：始终使用 nixpkgs 驱动，针对你的内核在本地编译。"
+
+msgid "For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the current driver no longer supports them. Closed-source branch, built locally from nixpkgs on a plain xddxdd / nixpkgs-lts kernel. Replaces the open modules, the beta driver and the Chaotic-Nyx sources."
+msgstr "适用于 GTX 750 Ti、9xx、10xx、Titan V 以及更早的 Kepler / Fermi 显卡：当前驱动已不再支持它们。闭源分支，在普通的 xddxdd / nixpkgs-lts 内核上从 nixpkgs 本地编译。将替代开源模块、测试版驱动和 Chaotic-Nyx 源。"

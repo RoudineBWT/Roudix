@@ -245,6 +245,23 @@ out="$(ROUDIX_BOOTLOADER=limine ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=opensu
 expect "opensuse status: CA enrolled" "openSUSE CA: enrolled in the firmware db" "$out"
 refute "opensuse status: nothing to fix" "can't start until" "$out"
 
+# CachyOS EAC vendor: same flow with its own CA file (cachyos-eac-ca.der)
+cachyos_cert() { mkdir -p "$work/w/sbctl/keys/custom/db"; printf 'FAKE-CACHYOS-CA-DER' > "$work/w/sbctl/keys/custom/db/cachyos-eac-ca.der"; }
+cachyos_in_db() { printf 'FAKE-CACHYOS-CA-DER' >> "$work/w/efivars/db-$DBGUID"; }
+
+world 1 2 1 1 0 0 absent
+if out="$(ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=cachyos run -y enroll)"; then n=$((n+1)); echo "not ok $n - cachyos enroll needs the CA in place"; fails=$((fails+1))
+else expect "cachyos enroll without the CA: rebuild first" "Rebuild first" "$out"; expect "cachyos enroll names its CA" "CachyOS EAC's CA" "$out"; fi
+
+world 1 2 1 0 1 1 signed 0 1
+out="$(ROUDIX_BOOTLOADER=limine ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=cachyos run status)"
+expect "cachyos status: CA not placed yet" "CachyOS EAC CA: not in $work/w/sbctl/keys/custom/db yet" "$out"
+refute "cachyos status: no MOK check without a shim" "MOKs:" "$out"
+
+world 1 2 1 0 1 1 signed 0 1; cachyos_cert; cachyos_in_db
+out="$(ROUDIX_BOOTLOADER=limine ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=cachyos run status)"
+expect "cachyos status: CA enrolled" "CachyOS EAC CA: enrolled in the firmware db" "$out"
+
 # EAC service (Epic's binary in /usr/local/bin, installed by their setup)
 world 1 2 1 0 1 1 signed 0 1
 out="$(ROUDIX_BOOTLOADER=limine ROUDIX_EAC_ENABLED=true ROUDIX_SB_EAC_BIN="$work/none" run status)"

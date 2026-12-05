@@ -24,8 +24,17 @@ in
                            glow (the showy one)
           roudix-panda     Pandoudix, the mascot (waves on boot, sleeps on
                            shutdown, teary when a message shows up)
+          roudix-dots      logo with five bouncing dots, no progress bar
+          roudix-orbit     logo inside a ring of dots, a comet runs around it
+          roudix-sonar     rings spreading from the logo like a sonar ping,
+                           thin progress bar
+          roudix-light     light theme: cream background, orange progress
+                           line along the bottom of the screen
       '';
-      type = lib.types.enum [ "roudix" "roudix-spin" "roudix-gradient" "roudix-ember" "roudix-panda" ];
+      type = lib.types.enum [
+        "roudix" "roudix-spin" "roudix-gradient" "roudix-ember" "roudix-panda"
+        "roudix-dots" "roudix-orbit" "roudix-sonar" "roudix-light"
+      ];
       default = "roudix";
     };
 

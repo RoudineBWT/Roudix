@@ -43,7 +43,7 @@
 | Графическая оболочка | Noctalia · Dux Shell · Caelestia |
 | Окружение рабочего стола | KDE Plasma · Gnome |
 | Менеджер входа | DMS Greeter (только Dms) · Noctalia Greeter (только noctalia) · plasma-login-manager (только KDE) · GDM (только Gnome) |
-| Терминал | Настраивается (Ghossty, Kitty, Foot, Wzertem, Konsole, Ptyxis) |
+| Терминал | Настраивается (Ghossty, Kitty, Foot, Wzertem, Konsole, Ptyxis, Velocitty) |
 | Оболочка | Fish · Bash |
 | Браузер | Настраивается (Brave, Helium, Vivaldi, Firefox, LibreWolf, Chromium, Zen Twilight) |
 | Файловый менеджер | Настраивается (Nautilus, Thunar, Dolphin, Nemo) |
@@ -225,7 +225,7 @@ roudix/
 | helium | [x13-me/helium-nix](https://github.com/x13-me/helium-nix) |
 | nix-flatpak | [gmodena/nix-flatpak](https://github.com/gmodena/nix-flatpak) |
 | plasma-manager | [nix-community/plasma-manager](https://github.com/nix-community/plasma-manager) |
-| brave-previews | [roudinebwt/brave-preview](https://github.com/roudinebwt/brave-preview) |
+| brave | [roudinebwt/brave-preview](https://github.com/roudinebwt/brave-preview) |
 | roudix-caches | [RoudineBWT/Roudix-caches](https://github.com/RoudineBWT/Roudix-caches) |
 | nix-gaming-edge | [powerofthe69/nix-gaming-edge](https://github.com/powerofthe69/nix-gaming-edge) |
 | betterbird-nix | [TheAnachronism/betterbird-nix](https://github.com/TheAnachronism/betterbird-nix) |

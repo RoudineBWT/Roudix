@@ -579,6 +579,38 @@ msgid "The mascot: waves on boot, sleeps on shutdown"
 msgstr "A mascote: acena na inicialização e dorme no desligamento"
 
 #: roudix-switcher.py
+msgid "Logo with five bouncing dots"
+msgstr "Logo com cinco pontos que quicam"
+
+#: roudix-switcher.py
+msgid "Roudix — dots"
+msgstr "Roudix — dots"
+
+#: roudix-switcher.py
+msgid "Logo inside a ring of dots, a comet running around it"
+msgstr "Logo dentro de um anel de pontos, com um cometa girando ao redor"
+
+#: roudix-switcher.py
+msgid "Roudix — orbit"
+msgstr "Roudix — orbit"
+
+#: roudix-switcher.py
+msgid "Rings spreading from the logo, thin progress bar"
+msgstr "Anéis que se expandem a partir do logo, barra de progresso fina"
+
+#: roudix-switcher.py
+msgid "Roudix — sonar"
+msgstr "Roudix — sonar"
+
+#: roudix-switcher.py
+msgid "Cream background, progress line along the bottom"
+msgstr "Fundo creme, linha de progresso na parte inferior"
+
+#: roudix-switcher.py
+msgid "Roudix — light"
+msgstr "Roudix — light"
+
+#: roudix-switcher.py
 msgid "Hidden"
 msgstr "Oculto"
 
@@ -658,23 +690,19 @@ msgstr ""
 "reboot)"
 
 #: roudix-switcher.py
-msgid "Fedora kernel — nothing to enroll"
-msgstr "Kernel do Fedora — nada para registrar"
-
-#: roudix-switcher.py
-msgid ""
-"Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo eacnix-"
-"enroll-mok)"
-msgstr ""
-"Kernel OGC do Bazzite — a chave da Universal Blue precisa ser registrada uma "
-"vez (sudo eacnix-enroll-mok)"
-
-#: roudix-switcher.py
 msgid ""
 "openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see "
 "docs/secure-boot-eac.md)"
 msgstr ""
-"Kernel do openSUSE — sem MOK, mas a CA do openSUSE vai para o db do "
+"Kernel do openSUSE — sem MOK, mas a CA do openSUSE vai para o db do firmware "
+"(veja docs/secure-boot-eac.md)"
+
+#: roudix-switcher.py
+msgid ""
+"CachyOS EAC kernel — no MOK, but the CachyOS EAC CA goes in the firmware db "
+"(see docs/secure-boot-eac.md)"
+msgstr ""
+"Kernel CachyOS EAC — sem MOK, mas a CA do CachyOS EAC vai para o db do "
 "firmware (veja docs/secure-boot-eac.md)"
 
 #: roudix-switcher.py
@@ -691,14 +719,29 @@ msgstr ""
 "mesa-git do nix-gaming-edge, com uma entrada de boot de reserva stable-mesa"
 
 #: roudix-switcher.py
-msgid "Open kernel modules (RTX 20xx and newer — turn off for GTX 10xx/16xx)"
-msgstr ""
-"Módulos de kernel abertos (RTX 20xx e mais recentes — desative para GTX 10xx/"
-"16xx)"
+msgid "Legacy driver (GTX 4xx - 10xx, Titan V) — branch below"
+msgstr "Driver legacy (GTX 4xx - 10xx, Titan V) — branch abaixo"
+
+#: roudix-switcher.py
+msgid "Open kernel modules (GTX 16xx / RTX 20xx and newer)"
+msgstr "Módulos de kernel abertos (GTX 16xx / RTX 20xx e mais recentes)"
 
 #: roudix-switcher.py
 msgid "Beta driver (always built locally)"
 msgstr "Driver beta (sempre compilado localmente)"
+
+#: roudix-switcher.py
+msgid "Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V)"
+msgstr "Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V)"
+
+#: roudix-switcher.py
+msgid "Kepler (GTX 6xx / 7xx), X11 recommended"
+msgstr "Kepler (GTX 6xx / 7xx), X11 recomendado"
+
+#: roudix-switcher.py
+msgid "Fermi (GTX 4xx / 5xx), X11 only, broken on kernel 7.2 and newer"
+msgstr ""
+"Fermi (GTX 4xx / 5xx), somente X11, quebrado no kernel 7.2 e mais recentes"
 
 #: roudix-switcher.py
 msgid "Precompiled nvidia_cachyos on a Chaotic-Nyx kernel, no local build"
@@ -1427,6 +1470,10 @@ msgid "Nvidia driver source"
 msgstr "Origem do driver Nvidia"
 
 #: roudix-switcher.py
+msgid "Nvidia legacy driver branch"
+msgstr "Branch do driver legacy da Nvidia"
+
+#: roudix-switcher.py
 msgid ""
 "The precompiled Nvidia module only exists for a Chaotic-Nyx kernel on the "
 "stable driver. With any other kernel, the beta driver or the nixpkgs source, "
@@ -1915,3 +1962,13 @@ msgstr "✗ Erro inesperado: {e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Erro inesperado: {markup_escape_text}</span>"
+
+#~ msgid "Fedora kernel — nothing to enroll"
+#~ msgstr "Kernel do Fedora — nada para registrar"
+
+#~ msgid ""
+#~ "Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo "
+#~ "eacnix-enroll-mok)"
+#~ msgstr ""
+#~ "Kernel OGC do Bazzite — a chave da Universal Blue precisa ser registrada "
+#~ "uma vez (sudo eacnix-enroll-mok)"
