@@ -370,6 +370,16 @@ msgstr ""
 "legacy / amd-terascale），或使用 --gpu"
 
 #: roudix-hw-sync
+msgid ""
+"note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) "
+"is used whatever roudix.desktop.type says "
+"(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+msgstr ""
+"注意：此 GPU 运行 Wayland 合成器效果很差或完全无法运行：无论 "
+"roudix.desktop.type 设置为何，都将使用 Cinnamon（X11）（设置 "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false 可停用此行为）"
+
+#: roudix-hw-sync
 #, sh-printf-format
 msgid "Laptop (TLP): %s  ThinkPad: %s"
 msgstr "笔记本（TLP）：%s  ThinkPad：%s"

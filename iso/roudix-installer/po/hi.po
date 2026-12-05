@@ -1155,9 +1155,8 @@ msgid ""
 "“Nouveau (NVIDIA open source)” GPU profile is usually the better choice for "
 "it."
 msgstr ""
-"Fermi (390) केवल X11 पर चलता है और नवीनतम कर्नेल पर बिल्ड नहीं होता: इन "
-"कार्डों के लिए “Nouveau (NVIDIA open source)” GPU प्रोफ़ाइल आमतौर पर बेहतर "
-"विकल्प है।"
+"Fermi (390) केवल X11 पर चलता है और नवीनतम कर्नेल पर बिल्ड नहीं होता: इन कार्डों के "
+"लिए “Nouveau (NVIDIA open source)” GPU प्रोफ़ाइल आमतौर पर बेहतर विकल्प है।"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Open kernel modules"
@@ -1641,20 +1640,25 @@ msgstr ""
 #: src/roudix_installer/pages/options.py
 msgid ""
 "Legacy driver: always xddxdd (plain kernels, the module is built locally)."
-msgstr ""
-"लेगेसी ड्राइवर: हमेशा xddxdd (सामान्य कर्नेल, मॉड्यूल लोकल रूप से बिल्ड होता "
-"है)।"
+msgstr "लेगेसी ड्राइवर: हमेशा xddxdd (सामान्य कर्नेल, मॉड्यूल लोकल रूप से बिल्ड होता है)।"
 
 #: src/roudix_installer/pages/options.py
 msgid ""
 "Legacy driver: always the nixpkgs driver, built locally against your kernel."
 msgstr ""
-"लेगेसी ड्राइवर: हमेशा nixpkgs का ड्राइवर, आपके कर्नेल के लिए लोकल रूप से "
-"बिल्ड होता है।"
+"लेगेसी ड्राइवर: हमेशा nixpkgs का ड्राइवर, आपके कर्नेल के लिए लोकल रूप से बिल्ड होता है।"
 
 #: src/roudix_installer/pages/options.py
 msgid "Turn off “Open kernel modules” first to use a legacy driver."
 msgstr "लेगेसी ड्राइवर इस्तेमाल करने के लिए पहले “ओपन कर्नेल मॉड्यूल” बंद करें।"
+
+#: src/roudix_installer/pages/options.py
+msgid ""
+"This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
+"used."
+msgstr ""
+"यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता: Cinnamon (X11) "
+"इस्तेमाल होता है।"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
@@ -1775,15 +1779,25 @@ msgstr "खाली नहीं हो सकता।"
 
 #: src/roudix_installer/questions.py
 msgid ""
+"this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
+"session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop anyway."
+msgstr ""
+"यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता, इसलिए Cinnamon "
+"(X11 सत्र) इस्तेमाल होता है। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
+
+#: src/roudix_installer/questions.py
+msgid ""
 "For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the "
 "current driver no longer supports them. Closed-source branch, built locally "
 "from nixpkgs on a plain xddxdd / nixpkgs-lts kernel. Replaces the open "
 "modules, the beta driver and the Chaotic-Nyx sources."
 msgstr ""
 "GTX 750 Ti, 9xx, 10xx, Titan V और पुराने Kepler / Fermi कार्ड के लिए: मौजूदा "
-"ड्राइवर अब इन्हें सपोर्ट नहीं करता। क्लोज़्ड-सोर्स ब्रांच, सामान्य xddxdd / "
-"nixpkgs-lts कर्नेल पर nixpkgs से लोकल रूप से बिल्ड होती है। ओपन मॉड्यूल, "
-"बीटा ड्राइवर और Chaotic-Nyx स्रोतों की जगह लेती है।"
+"ड्राइवर अब इन्हें सपोर्ट नहीं करता। क्लोज़्ड-सोर्स ब्रांच, सामान्य xddxdd / nixpkgs-lts "
+"कर्नेल पर nixpkgs से लोकल रूप से बिल्ड होती है। ओपन मॉड्यूल, बीटा ड्राइवर और Chaotic-"
+"Nyx स्रोतों की जगह लेती है।"
 
 #: src/roudix_installer/questions.py
 msgid "Gaming extras"

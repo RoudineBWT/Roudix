@@ -59,11 +59,11 @@ in
     })
 
     # ── Velocitty: Roudix palette as the default ──────────────────────────
-    # Palette file comes from roudix-branding (share/velocitty/palettes,
-    # light + dark variants). Default = system dconf, so the user's own
-    # choice in Velocitty still wins.
+    # Palette file (assets/velocitty, light + dark variants) is installed per
+    # user by modules/home/apps/utilities/terminal.nix: Velocitty doesn't search
+    # XDG_DATA_DIRS. Default = system dconf, so the user's own choice in
+    # Velocitty still wins.
     (mkIf (terminal == "velocitty") {
-      environment.pathsToLink = [ "/share/velocitty" ];
       programs.dconf.enable = true;
       programs.dconf.profiles.user.databases = [
         { settings."org/x/velocitty".palette = "Roudix"; }

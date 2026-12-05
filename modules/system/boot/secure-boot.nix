@@ -19,7 +19,6 @@ let
   systemdBoot = cfg.bootloader == "systemd-boot";
   nvidia = config.hardware.myGpu == "nvidia";
   opensuse = cfg.eac.vendor == "opensuse";
-  cachyos = cfg.eac.vendor == "cachyos";
   # The vendor's CA file name in sbctl's custom db directory (roudix-secureboot.sh knows both).
   caFiles = {
     opensuse = "opensuse-secureboot-ca.der";

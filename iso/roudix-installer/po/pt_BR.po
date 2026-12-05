@@ -1678,6 +1678,14 @@ msgid "Turn off “Open kernel modules” first to use a legacy driver."
 msgstr ""
 "Desative primeiro «Módulos de kernel abertos» para usar um driver legacy."
 
+#: src/roudix_installer/pages/options.py
+msgid ""
+"This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
+"used."
+msgstr ""
+"Esta GPU executa mal ou não executa os compositores Wayland: o Cinnamon "
+"(X11) é usado."
+
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
 msgstr "Kernel (Chaotic-Nyx)"
@@ -1794,6 +1802,17 @@ msgstr "Permitido: {codes}"
 #: src/roudix_installer/questions.py
 msgid "Can't be empty."
 msgstr "Não pode ficar vazio."
+
+#: src/roudix_installer/questions.py
+msgid ""
+"this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
+"session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop anyway."
+msgstr ""
+"esta GPU executa mal ou não executa os compositores Wayland, então o "
+"Cinnamon (uma sessão X11) é usado. Defina "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false no local.nix para escolher "
+"outro desktop mesmo assim."
 
 #: src/roudix_installer/questions.py
 msgid ""

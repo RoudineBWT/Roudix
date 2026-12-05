@@ -379,6 +379,17 @@ msgstr ""
 "hardware.myGpu (amd / amd-igpu / amd-legacy / amd-terascale) ou utilise --gpu"
 
 #: roudix-hw-sync
+msgid ""
+"note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) "
+"is used whatever roudix.desktop.type says "
+"(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+msgstr ""
+"note : ce GPU fait mal tourner, voire pas du tout, les compositeurs "
+"Wayland : Cinnamon (X11) est utilisé quelle que soit la valeur de "
+"roudix.desktop.type (roudix.desktop.forceCinnamonOnLegacyGpu = false pour "
+"désactiver ce comportement)"
+
+#: roudix-hw-sync
 #, sh-printf-format
 msgid "Laptop (TLP): %s  ThinkPad: %s"
 msgstr "Portable (TLP) : %s  ThinkPad : %s"

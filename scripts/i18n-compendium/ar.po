@@ -437,3 +437,18 @@ msgstr "التعريف القديم: دائمًا تعريف nixpkgs، ويُب�
 
 msgid "For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the current driver no longer supports them. Closed-source branch, built locally from nixpkgs on a plain xddxdd / nixpkgs-lts kernel. Replaces the open modules, the beta driver and the Chaotic-Nyx sources."
 msgstr "لبطاقات GTX 750 Ti وسلسلتي 9xx و10xx وTitan V وبطاقات Kepler / Fermi الأقدم: التعريف الحالي لم يعد يدعمها. فرع مغلق المصدر يُبنى محليًا من nixpkgs على نواة xddxdd / nixpkgs-lts عادية. يحلّ محل الوحدات المفتوحة والتعريف التجريبي ومصادر Chaotic-Nyx."
+
+msgid "Linux Mint's XApp terminal"
+msgstr "طرفية XApp من Linux Mint"
+
+msgid "This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used."
+msgstr "يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا: يُستخدم Cinnamon (X11)."
+
+msgid "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to choose another desktop anyway."
+msgstr "يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا، لذا يُستخدم Cinnamon (جلسة X11). اضبط roudix.desktop.forceCinnamonOnLegacyGpu = false في local.nix لاختيار سطح مكتب آخر رغم ذلك."
+
+msgid "This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to choose another desktop."
+msgstr "يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا، لذا يُستخدم Cinnamon (X11). اضبط roudix.desktop.forceCinnamonOnLegacyGpu = false في local.nix لاختيار سطح مكتب آخر."
+
+msgid "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used whatever roudix.desktop.type says (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+msgstr "ملاحظة: يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا: يُستخدم Cinnamon (X11) مهما كانت قيمة roudix.desktop.type (roudix.desktop.forceCinnamonOnLegacyGpu = false لإلغاء ذلك)"

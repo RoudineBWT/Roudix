@@ -199,6 +199,10 @@ msgid "KDE's terminal emulator"
 msgstr "Эмулятор терминала KDE"
 
 #: roudix-switcher.py
+msgid "Linux Mint's XApp terminal"
+msgstr "Терминал XApp из Linux Mint"
+
+#: roudix-switcher.py
 msgid "Friendly interactive shell (Roudix default)"
 msgstr "Дружелюбная интерактивная оболочка (по умолчанию в Roudix)"
 
@@ -1181,6 +1185,17 @@ msgstr "Тема значков"
 #: roudix-switcher.py
 msgid "Desktop environment"
 msgstr "Окружение рабочего стола"
+
+#: roudix-switcher.py
+msgid ""
+"This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is "
+"used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to "
+"choose another desktop."
+msgstr ""
+"Эта видеокарта плохо работает с композиторами Wayland или не работает вовсе, "
+"поэтому используется Cinnamon (X11). Задайте "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false в local.nix, чтобы выбрать "
+"другое окружение."
 
 #: roudix-switcher.py
 msgid "Graphical shell"

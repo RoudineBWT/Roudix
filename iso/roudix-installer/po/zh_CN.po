@@ -1638,6 +1638,13 @@ msgstr "旧版驱动：始终使用 nixpkgs 驱动，针对你的内核在本地
 msgid "Turn off “Open kernel modules” first to use a legacy driver."
 msgstr "请先关闭“开源内核模块”，再使用旧版驱动。"
 
+#: src/roudix_installer/pages/options.py
+msgid ""
+"This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
+"used."
+msgstr ""
+"此 GPU 运行 Wayland 合成器效果很差或完全无法运行：将使用 Cinnamon（X11）。"
+
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
 msgstr "Kernel (Chaotic-Nyx)"
@@ -1752,6 +1759,16 @@ msgstr "允许：{codes}"
 #: src/roudix_installer/questions.py
 msgid "Can't be empty."
 msgstr "不能为空。"
+
+#: src/roudix_installer/questions.py
+msgid ""
+"this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
+"session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop anyway."
+msgstr ""
+"此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon（X11 会"
+"话）。如仍要选择其他桌面，请在 local.nix 中设置 "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false。"
 
 #: src/roudix_installer/questions.py
 msgid ""

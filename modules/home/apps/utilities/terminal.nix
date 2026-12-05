@@ -1,4 +1,4 @@
-{ pkgs, osConfig, ... }:
+{ lib, pkgs, osConfig, ... }:
 let
   terminalType = osConfig.roudix.terminal or "ghostty";
 
@@ -18,4 +18,10 @@ in
   # "none", il y en a toujours un. Option déclarée dans
   # modules/system/apps/utilities/terminal.nix
   home.packages = [ terminalPackage ];
+
+  # Velocitty only looks for palettes in ~/.local/share/velocitty/palettes and
+  # in its own package, not in the system profile.
+  xdg.dataFile = lib.mkIf (terminalType == "velocitty") {
+    "velocitty/palettes/Roudix.palette".source = ../../../../assets/velocitty/Roudix.palette;
+  };
 }

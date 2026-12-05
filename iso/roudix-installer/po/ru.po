@@ -1668,6 +1668,14 @@ msgid "Turn off “Open kernel modules” first to use a legacy driver."
 msgstr ""
 "Сначала отключите «Открытые модули ядра», чтобы использовать legacy-драйвер."
 
+#: src/roudix_installer/pages/options.py
+msgid ""
+"This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
+"used."
+msgstr ""
+"Эта видеокарта плохо работает с композиторами Wayland или не работает вовсе: "
+"используется Cinnamon (X11)."
+
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
 msgstr "Kernel (Chaotic-Nyx)"
@@ -1784,6 +1792,17 @@ msgstr "Допустимо: {codes}"
 #: src/roudix_installer/questions.py
 msgid "Can't be empty."
 msgstr "Не может быть пустым."
+
+#: src/roudix_installer/questions.py
+msgid ""
+"this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
+"session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop anyway."
+msgstr ""
+"эта видеокарта плохо работает с композиторами Wayland или не работает вовсе, "
+"поэтому используется Cinnamon (сеанс X11). Задайте "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false в local.nix, чтобы всё же "
+"выбрать другое окружение."
 
 #: src/roudix_installer/questions.py
 msgid ""

@@ -79,9 +79,6 @@ stdenvNoCC.mkDerivation {
     # Ptyxis: one palette file with light + dark variants.
     mkdir -p $out/share/org.gnome.Ptyxis/palettes
     cp $src/ptyxis/Roudix.palette $out/share/org.gnome.Ptyxis/palettes/Roudix.palette
-    # Velocitty (XApp terminal): same idea, light + dark in one file.
-    mkdir -p $out/share/velocitty/palettes
-    cp $src/velocitty/Roudix.palette $out/share/velocitty/palettes/Roudix.palette
 
     # ── Wallpapers SVG (fallback) ─────────────────────────────────────────────
     mkdir -p $out/share/backgrounds/roudix

@@ -437,3 +437,18 @@ msgstr "旧版驱动：始终使用 nixpkgs 驱动，针对你的内核在本地
 
 msgid "For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the current driver no longer supports them. Closed-source branch, built locally from nixpkgs on a plain xddxdd / nixpkgs-lts kernel. Replaces the open modules, the beta driver and the Chaotic-Nyx sources."
 msgstr "适用于 GTX 750 Ti、9xx、10xx、Titan V 以及更早的 Kepler / Fermi 显卡：当前驱动已不再支持它们。闭源分支，在普通的 xddxdd / nixpkgs-lts 内核上从 nixpkgs 本地编译。将替代开源模块、测试版驱动和 Chaotic-Nyx 源。"
+
+msgid "Linux Mint's XApp terminal"
+msgstr "Linux Mint 的 XApp 终端"
+
+msgid "This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used."
+msgstr "此 GPU 运行 Wayland 合成器效果很差或完全无法运行：将使用 Cinnamon（X11）。"
+
+msgid "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to choose another desktop anyway."
+msgstr "此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon（X11 会话）。如仍要选择其他桌面，请在 local.nix 中设置 roudix.desktop.forceCinnamonOnLegacyGpu = false。"
+
+msgid "This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to choose another desktop."
+msgstr "此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon（X11）。如要选择其他桌面，请在 local.nix 中设置 roudix.desktop.forceCinnamonOnLegacyGpu = false。"
+
+msgid "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used whatever roudix.desktop.type says (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+msgstr "注意：此 GPU 运行 Wayland 合成器效果很差或完全无法运行：无论 roudix.desktop.type 设置为何，都将使用 Cinnamon（X11）（设置 roudix.desktop.forceCinnamonOnLegacyGpu = false 可停用此行为）"

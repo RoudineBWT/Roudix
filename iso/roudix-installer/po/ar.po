@@ -1654,6 +1654,14 @@ msgstr "التعريف القديم: دائمًا تعريف nixpkgs، ويُب�
 msgid "Turn off “Open kernel modules” first to use a legacy driver."
 msgstr "عطّل «وحدات النواة المفتوحة» أولًا لاستخدام تعريف قديم."
 
+#: src/roudix_installer/pages/options.py
+msgid ""
+"This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
+"used."
+msgstr ""
+"يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا: يُستخدم "
+"Cinnamon (X11)."
+
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
 msgstr "Kernel (Chaotic-Nyx)"
@@ -1773,14 +1781,24 @@ msgstr "لا يمكن أن يكون فارغًا."
 
 #: src/roudix_installer/questions.py
 msgid ""
+"this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
+"session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop anyway."
+msgstr ""
+"يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا، لذا "
+"يُستخدم Cinnamon (جلسة X11). اضبط roudix.desktop.forceCinnamonOnLegacyGpu = "
+"false في local.nix لاختيار سطح مكتب آخر رغم ذلك."
+
+#: src/roudix_installer/questions.py
+msgid ""
 "For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the "
 "current driver no longer supports them. Closed-source branch, built locally "
 "from nixpkgs on a plain xddxdd / nixpkgs-lts kernel. Replaces the open "
 "modules, the beta driver and the Chaotic-Nyx sources."
 msgstr ""
 "لبطاقات GTX 750 Ti وسلسلتي 9xx و10xx وTitan V وبطاقات Kepler / Fermi الأقدم: "
-"التعريف الحالي لم يعد يدعمها. فرع مغلق المصدر يُبنى محليًا من nixpkgs على "
-"نواة xddxdd / nixpkgs-lts عادية. يحلّ محل الوحدات المفتوحة والتعريف التجريبي "
+"التعريف الحالي لم يعد يدعمها. فرع مغلق المصدر يُبنى محليًا من nixpkgs على نواة "
+"xddxdd / nixpkgs-lts عادية. يحلّ محل الوحدات المفتوحة والتعريف التجريبي "
 "ومصادر Chaotic-Nyx."
 
 #: src/roudix_installer/questions.py

@@ -382,6 +382,17 @@ msgstr ""
 "--gpu"
 
 #: roudix-hw-sync
+msgid ""
+"note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) "
+"is used whatever roudix.desktop.type says "
+"(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+msgstr ""
+"примечание: эта видеокарта плохо работает с композиторами Wayland или не "
+"работает вовсе: используется Cinnamon (X11) независимо от значения "
+"roudix.desktop.type (roudix.desktop.forceCinnamonOnLegacyGpu = false, чтобы "
+"отключить это)"
+
+#: roudix-hw-sync
 #, sh-printf-format
 msgid "Laptop (TLP): %s  ThinkPad: %s"
 msgstr "Ноутбук (TLP): %s  ThinkPad: %s"

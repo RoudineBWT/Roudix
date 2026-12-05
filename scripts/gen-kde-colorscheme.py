@@ -6,6 +6,7 @@ Roudix colours):
   assets/konsole/Roudix{Dark,Light}.colorscheme           Konsole colour schemes
   assets/konsole/Roudix.profile                           Konsole default profile
   assets/ptyxis/Roudix.palette                            Ptyxis palette (light + dark)
+  assets/velocitty/Roudix.palette                         Velocitty palette (light + dark)
 
 Usage: python3 scripts/gen-kde-colorscheme.py
 """
@@ -17,6 +18,7 @@ PALETTE = ROOT / "assets/palette/Roudix.json"
 OUT = ROOT / "assets/kde/color-schemes"
 OUT_KONSOLE = ROOT / "assets/konsole"
 OUT_PTYXIS = ROOT / "assets/ptyxis"
+OUT_VELOCITTY = ROOT / "assets/velocitty"
 ANSI = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"]
 
 
@@ -189,11 +191,34 @@ def build_ptyxis(raw):
     return "\n".join(out)
 
 
+def build_velocitty(raw):
+    """Velocitty palette. Unlike Ptyxis, colours are numbered 1-16, and the
+    title bar, session (Admin/Remote) and tab colours are all mandatory."""
+    out = ["[Palette]", "Name=Roudix", ""]
+    for sec, key in (("Light", "light"), ("Dark", "dark")):
+        p = raw[key]
+        t = p["terminal"]
+        n, b = t["normal"], t["bright"]
+        out += ["[%s]" % sec, "Foreground=%s" % t["foreground"],
+                "Background=%s" % t["background"],
+                "Titlebar=%s" % p["mSurfaceVariant"]]
+        colours = [n[c] for c in ANSI] + [b[c] for c in ANSI]
+        out += ["Color%d=%s" % (i, c) for i, c in enumerate(colours, 1)]
+        out += ["%s=%s" % kv for kv in (
+            ("Admin", p["mError"]), ("Remote", n["blue"]), ("Blue", n["blue"]),
+            ("Turquoise", b["cyan"]), ("Teal", n["cyan"]), ("Green", n["green"]),
+            ("Red", n["red"]), ("Purple", n["magenta"]), ("Pink", b["magenta"]),
+            ("Orange", p["mPrimary"]), ("Yellow", n["yellow"]))]
+        out.append("")
+    return "\n".join(out)
+
+
 def main():
     raw = json.loads(PALETTE.read_text())
     OUT.mkdir(parents=True, exist_ok=True)
     OUT_KONSOLE.mkdir(parents=True, exist_ok=True)
     OUT_PTYXIS.mkdir(parents=True, exist_ok=True)
+    OUT_VELOCITTY.mkdir(parents=True, exist_ok=True)
     for key, name in (("dark", "RoudixDark"), ("light", "RoudixLight")):
         (OUT / f"{name}.colors").write_text(build(name, raw[key], key == "dark"))
         print("wrote", OUT / f"{name}.colors")
@@ -205,6 +230,8 @@ def main():
     print("wrote", OUT_KONSOLE / "Roudix.profile")
     (OUT_PTYXIS / "Roudix.palette").write_text(build_ptyxis(raw))
     print("wrote", OUT_PTYXIS / "Roudix.palette")
+    (OUT_VELOCITTY / "Roudix.palette").write_text(build_velocitty(raw))
+    print("wrote", OUT_VELOCITTY / "Roudix.palette")
 
 
 if __name__ == "__main__":
