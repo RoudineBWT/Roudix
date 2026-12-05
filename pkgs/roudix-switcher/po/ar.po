@@ -191,6 +191,10 @@ msgid "KDE's terminal emulator"
 msgstr "محاكي الطرفية في KDE"
 
 #: roudix-switcher.py
+msgid "Linux Mint's XApp terminal"
+msgstr "طرفية XApp من Linux Mint"
+
+#: roudix-switcher.py
 msgid "Friendly interactive shell (Roudix default)"
 msgstr "صدفة تفاعلية ودودة (الافتراضية في Roudix)"
 
@@ -570,6 +574,38 @@ msgid "The mascot: waves on boot, sleeps on shutdown"
 msgstr "التميمة: تلوّح عند الإقلاع وتنام عند الإيقاف"
 
 #: roudix-switcher.py
+msgid "Logo with five bouncing dots"
+msgstr "الشعار مع خمس نقاط متقافزة"
+
+#: roudix-switcher.py
+msgid "Roudix — dots"
+msgstr "Roudix — dots"
+
+#: roudix-switcher.py
+msgid "Logo inside a ring of dots, a comet running around it"
+msgstr "الشعار داخل حلقة من النقاط يدور حولها مذنّب"
+
+#: roudix-switcher.py
+msgid "Roudix — orbit"
+msgstr "Roudix — orbit"
+
+#: roudix-switcher.py
+msgid "Rings spreading from the logo, thin progress bar"
+msgstr "حلقات تنتشر من الشعار، وشريط تقدّم رفيع"
+
+#: roudix-switcher.py
+msgid "Roudix — sonar"
+msgstr "Roudix — sonar"
+
+#: roudix-switcher.py
+msgid "Cream background, progress line along the bottom"
+msgstr "خلفية كريمية وخط تقدّم على طول الأسفل"
+
+#: roudix-switcher.py
+msgid "Roudix — light"
+msgstr "Roudix — light"
+
+#: roudix-switcher.py
 msgid "Hidden"
 msgstr "مخفي"
 
@@ -645,23 +681,19 @@ msgstr ""
 "إدراج «NixOS EAC» في قائمة إقلاع البرنامج الثابت (وإلا: sudo eac-reboot)"
 
 #: roudix-switcher.py
-msgid "Fedora kernel — nothing to enroll"
-msgstr "نواة Fedora — لا شيء لتسجيله"
-
-#: roudix-switcher.py
-msgid ""
-"Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo eacnix-"
-"enroll-mok)"
-msgstr ""
-"نواة OGC من Bazzite — يجب تسجيل مفتاح Universal Blue مرة واحدة (sudo eacnix-"
-"enroll-mok)"
-
-#: roudix-switcher.py
 msgid ""
 "openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see "
 "docs/secure-boot-eac.md)"
 msgstr ""
-"نواة openSUSE — بلا MOK، لكن تُضاف CA الخاصة بـ openSUSE إلى db في "
+"نواة openSUSE — بلا MOK، لكن تُضاف CA الخاصة بـ openSUSE إلى db في الفيرموير "
+"(انظر docs/secure-boot-eac.md)"
+
+#: roudix-switcher.py
+msgid ""
+"CachyOS EAC kernel — no MOK, but the CachyOS EAC CA goes in the firmware db "
+"(see docs/secure-boot-eac.md)"
+msgstr ""
+"نواة CachyOS EAC — بلا MOK، لكن تُضاف CA الخاصة بـ CachyOS EAC إلى db في "
 "الفيرموير (انظر docs/secure-boot-eac.md)"
 
 #: roudix-switcher.py
@@ -677,13 +709,28 @@ msgid "mesa-git from nix-gaming-edge, with a stable-mesa fallback boot entry"
 msgstr "mesa-git من nix-gaming-edge مع إدخال إقلاع احتياطي stable-mesa"
 
 #: roudix-switcher.py
-msgid "Open kernel modules (RTX 20xx and newer — turn off for GTX 10xx/16xx)"
-msgstr ""
-"وحدات النواة المفتوحة (RTX 20xx وما بعدها — عطّلها لبطاقات GTX 10xx/16xx)"
+msgid "Legacy driver (GTX 4xx - 10xx, Titan V) — branch below"
+msgstr "التعريف القديم (GTX 4xx - 10xx وTitan V) — الفرع أدناه"
+
+#: roudix-switcher.py
+msgid "Open kernel modules (GTX 16xx / RTX 20xx and newer)"
+msgstr "وحدات النواة المفتوحة (GTX 16xx / RTX 20xx وما بعدها)"
 
 #: roudix-switcher.py
 msgid "Beta driver (always built locally)"
 msgstr "برنامج التشغيل التجريبي (يُبنى دائمًا محليًا)"
+
+#: roudix-switcher.py
+msgid "Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V)"
+msgstr "Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx, Titan V)"
+
+#: roudix-switcher.py
+msgid "Kepler (GTX 6xx / 7xx), X11 recommended"
+msgstr "Kepler (GTX 6xx / 7xx)، يُنصح بـ X11"
+
+#: roudix-switcher.py
+msgid "Fermi (GTX 4xx / 5xx), X11 only, broken on kernel 7.2 and newer"
+msgstr "Fermi (GTX 4xx / 5xx)، X11 فقط، لا يعمل على النواة 7.2 وما بعدها"
 
 #: roudix-switcher.py
 msgid "Precompiled nvidia_cachyos on a Chaotic-Nyx kernel, no local build"
@@ -1113,6 +1160,16 @@ msgid "Desktop environment"
 msgstr "بيئة سطح المكتب"
 
 #: roudix-switcher.py
+msgid ""
+"This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is "
+"used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to "
+"choose another desktop."
+msgstr ""
+"يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا، لذا "
+"يُستخدم Cinnamon (X11). اضبط roudix.desktop.forceCinnamonOnLegacyGpu = false "
+"في local.nix لاختيار سطح مكتب آخر."
+
+#: roudix-switcher.py
 msgid "Graphical shell"
 msgstr "الواجهة الرسومية"
 
@@ -1393,6 +1450,10 @@ msgstr "Nvidia"
 #: roudix-switcher.py
 msgid "Nvidia driver source"
 msgstr "مصدر برنامج تشغيل Nvidia"
+
+#: roudix-switcher.py
+msgid "Nvidia legacy driver branch"
+msgstr "فرع تعريف Nvidia القديم"
 
 #: roudix-switcher.py
 msgid ""
@@ -1869,3 +1930,13 @@ msgstr "✗ خطأ غير متوقع: {e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ خطأ غير متوقع: {markup_escape_text}</span>"
+
+#~ msgid "Fedora kernel — nothing to enroll"
+#~ msgstr "نواة Fedora — لا شيء لتسجيله"
+
+#~ msgid ""
+#~ "Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo "
+#~ "eacnix-enroll-mok)"
+#~ msgstr ""
+#~ "نواة OGC من Bazzite — يجب تسجيل مفتاح Universal Blue مرة واحدة (sudo "
+#~ "eacnix-enroll-mok)"

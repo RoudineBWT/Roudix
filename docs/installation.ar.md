@@ -333,7 +333,7 @@ sudo dmidecode -t memory | grep 'Part Number'
 | `xanmod-lts` | XanMod LTS (nixpkgs) — وحدة Nvidia تُعاد بناؤها محليًا |
 | `xanmod-latest` | الفرع الرئيسي لـ XanMod (nixpkgs) — وحدة Nvidia تُعاد بناؤها محليًا |
 
-> **ملاحظة حول NVIDIA:** المدعوم فقط GTX 20xx / سلسلة RTX وما بعدها. التعريفات المفتوحة مفعّلة افتراضيًا لبطاقات RTX 20xx+ (Turing+). بطاقات GTX 10xx/16xx غير مدعومة.
+> **ملاحظة حول NVIDIA:** بطاقات GTX 16xx / RTX 20xx وما بعدها (Turing+) تستخدم التعريفات المفتوحة، وهي مفعّلة افتراضيًا. أما GTX 9xx / 10xx (Maxwell / Pascal) وTitan V فتعمل بدلًا من ذلك على تعريف Legacy 580 (`hardware.nvidiaLegacy`، يُختار تلقائيًا من معرّف PCI للبطاقة): مغلق المصدر ويُبنى محليًا. البطاقات الأقدم (Kepler وما قبلها) غير مدعومة.
 
 > **ملاحظة حول سمة Spicetify Comfy:** بعد أول بناء، انسخ الملف color.ini يدويًا:
 > ```bash

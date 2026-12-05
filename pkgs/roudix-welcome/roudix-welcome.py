@@ -257,6 +257,7 @@ TERMINALS = {
     "wezterm":        lambda c: ["wezterm", "start", "--", *c],
     "konsole":        lambda c: ["konsole", "-e", *c],
     "ptyxis":         lambda c: ["ptyxis", "--", *c],
+    "velocitty":      lambda c: ["velocitty", "-e", *c],
     "gnome-terminal": lambda c: ["gnome-terminal", "--", *c],
     "xterm":          lambda c: ["xterm", "-e", *c],
 }

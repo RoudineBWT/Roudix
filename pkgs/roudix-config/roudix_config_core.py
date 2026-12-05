@@ -712,7 +712,7 @@ def rebuild_argv() -> list[str]:
 
 
 _TERMINALS = ("ghostty", "kitty", "foot", "alacritty", "wezterm", "konsole",
-              "gnome-terminal", "ptyxis", "xfce4-terminal", "xterm")
+              "gnome-terminal", "ptyxis", "velocitty", "xfce4-terminal", "xterm")
 _EXEC_FLAG = {"gnome-terminal": ["--"], "ptyxis": ["--"], "xfce4-terminal": ["-x"], "wezterm": ["start", "--"]}
 
 

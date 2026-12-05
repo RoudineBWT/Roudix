@@ -4,7 +4,7 @@
 # (roudix.boot.secureBoot): Limine signed by nixpkgs' Limine module, or
 # systemd-boot signed by lanzaboote together with one signed unified kernel
 # image per generation. Optionally (Limine only), the separate "NixOS EAC" boot entry (roudix.boot.eac;
-# with vendor = "opensuse" also openSUSE's CA in the firmware db, enrolled next to your keys). The
+# with vendor = "opensuse" or "cachyos" also the vendor's CA in the firmware db, enrolled next to your keys). The
 # firmware part (Setup Mode, turning Secure Boot on) can't be done from the
 # running system: this tool shows where you are, runs the steps that can be
 # automated and tells you the next one. Docs: docs/secure-boot-eac.md.
@@ -29,11 +29,14 @@ cfg_bootloader="${ROUDIX_BOOTLOADER:-}"
 cfg_secureboot="${ROUDIX_SB_ENABLED:-}"
 cfg_eac="${ROUDIX_EAC_ENABLED:-}"
 cfg_eac_vendor="${ROUDIX_EAC_VENDOR:-}"
+cfg_eac_extra_ca="${ROUDIX_EAC_EXTRA_CA:-}"
 eac_bin="${ROUDIX_SB_EAC_BIN:-/usr/local/bin/easyanticheat_eos}"
 
 assume_yes=0
 MOK_FAILED=0
 OPENSUSE_CA_MISSING=0
+ca_label=""
+ca_file=""
 
 if [ -t 1 ]; then
   green=$'\e[32m'; red=$'\e[31m'; yellow=$'\e[33m'; bold=$'\e[1m'; reset=$'\e[0m'
@@ -49,7 +52,7 @@ Commands:
   status       Show where you are and the next step (default)
   create-keys  Create the sbctl signing keys (in /var/lib/sbctl)
   enroll       Enroll your keys, next to Microsoft's, plus any certificate in
-               /var/lib/sbctl/keys/custom/db (openSUSE's CA for the EAC entry)
+               /var/lib/sbctl/keys/custom/db (the vendor's CA for the EAC entry)
                (needs the firmware in Setup Mode)
   firmware     Reboot into the firmware setup (to clear keys / turn Secure Boot on)
   verify       Check that the bootloader is signed (Limine, or systemd-boot and its
@@ -116,8 +119,8 @@ own_keys_enrolled() {
 }
 
 # Certificates sbctl enrolls into the firmware db next to your own key
-# (`sbctl enroll-keys --custom`). roudix.boot.eac with vendor = "opensuse" puts
-# openSUSE's Secure Boot CA there when you rebuild.
+# (`sbctl enroll-keys --custom`). roudix.boot.eac with vendor = "opensuse" or
+# "cachyos" puts the vendor's Secure Boot CA there when you rebuild.
 custom_db_dir="$sbctl_dir/keys/custom/db"
 custom_db_certs() { local f; for f in "$custom_db_dir"/*.der; do printf '%s\n' "$f"; done; }
 
@@ -200,20 +203,43 @@ mok_status() {
   return 0
 }
 
-# openSUSE's chain has no shim, so no MOK is involved; what it needs instead is
-# openSUSE's CA in the firmware db, or the firmware refuses to start the EAC entry.
+# The vendors with a CA of their own (no shim, so no MOK is involved): what the
+# EAC entry needs is the vendor's CA in the firmware db, or the firmware refuses
+# to start it. Sets ca_label and ca_file for the configured vendor.
+vendor_ca() {
+  case "${1:-$cfg_eac_vendor}" in
+    opensuse) ca_label="openSUSE"; ca_file="opensuse-secureboot-ca.der" ;;
+    cachyos) ca_label="CachyOS EAC"; ca_file="cachyos-eac-ca.der" ;;
+    *) return 1 ;;
+  esac
+}
+
 opensuse_status() {
-  local cert
-  cert="$custom_db_dir/opensuse-secureboot-ca.der"
+  local cert v
+  vendor_ca || return 0
+  cert="$custom_db_dir/$ca_file"
   if [ ! -r "$cert" ]; then
-    warn "openSUSE CA: not in $custom_db_dir yet (rebuild with roudix.boot.eac.vendor = \"opensuse\")"
+    warn "$ca_label CA: not in $custom_db_dir yet (rebuild with roudix.boot.eac.vendor = \"$cfg_eac_vendor\")"
   elif cert_in_db "$cert"; then
-    ok "openSUSE CA: enrolled in the firmware db"
+    ok "$ca_label CA: enrolled in the firmware db"
     OPENSUSE_CA_MISSING=0
   else
-    bad "openSUSE CA: not in the firmware db, so the EAC entry won't start"
+    bad "$ca_label CA: not in the firmware db, so the EAC entry won't start"
     OPENSUSE_CA_MISSING=1
   fi
+  # CAs of other vendors (roudix.boot.eac.extraCaVendors): informational only,
+  # the EAC entry does not depend on them.
+  for v in $cfg_eac_extra_ca; do
+    vendor_ca "$v" || continue
+    cert="$custom_db_dir/$ca_file"
+    if [ ! -r "$cert" ]; then
+      info "$ca_label CA (extra): not in $custom_db_dir yet, rebuild to add it"
+    elif cert_in_db "$cert"; then
+      ok "$ca_label CA (extra): enrolled in the firmware db"
+    else
+      warn "$ca_label CA (extra): not in the firmware db yet (Setup Mode + roudix-secureboot enroll)"
+    fi
+  done
 }
 
 # EAC's service binary is not part of Roudix: Epic's installer drops it in
@@ -275,10 +301,13 @@ cmd_status() {
 
   if [ "$loader" = "limine" ]; then
     if has_entry 'NixOS EAC'; then ok "EAC boot entry: present"; else info "EAC boot entry: not set up"; fi
-    if [ "$cfg_eac_vendor" = "opensuse" ]; then
-      opensuse_status
-    else
-      mok_status
+    # Vendor CA and MOKs only matter to the EAC entry: skipped when it is off.
+    if [ "$cfg_eac" != "false" ]; then
+      if vendor_ca; then
+        opensuse_status
+      else
+        mok_status
+      fi
     fi
     if [ "$cfg_eac" = "true" ]; then eac_service_status; fi
   fi
@@ -311,7 +340,8 @@ cmd_status() {
         info "Third-party tools like Ventoy: see \"Third-party keys\" in docs/secure-boot-eac.md."
       fi
       if [ "$OPENSUSE_CA_MISSING" -eq 1 ]; then
-        warn "The openSUSE EAC entry can't start until its CA is in the firmware db."
+        vendor_ca || true
+        warn "The ${ca_label:-vendor} EAC entry can't start until its CA is in the firmware db."
         info "Put the firmware back in Setup Mode (clear the keys, see:  roudix-secureboot firmware),"
         info "boot Roudix, then run:  roudix-secureboot enroll   (it adds the CA next to your keys)."
       fi
@@ -350,8 +380,8 @@ cmd_enroll() {
     custom=(--custom)
     info "Extra certificates for the firmware db (sbctl keys/custom/db), enrolled too:"
     printf '    %s\n' "${certs[@]##*/}"
-  elif [ "$cfg_eac" = "true" ] && [ "$cfg_eac_vendor" = "opensuse" ]; then
-    die "roudix.boot.eac.vendor = \"opensuse\" needs openSUSE's CA next to your keys, and it isn't in $custom_db_dir yet. Rebuild first (sudo nixos-rebuild switch) so the CA is put there, then run this again."
+  elif [ "$cfg_eac" = "true" ] && vendor_ca; then
+    die "roudix.boot.eac.vendor = \"$cfg_eac_vendor\" needs $ca_label's CA next to your keys, and it isn't in $custom_db_dir yet. Rebuild first (sudo nixos-rebuild switch) so the CA is put there, then run this again."
   fi
   info "This enrolls your keys together with Microsoft's and the firmware's own (sbctl enroll-keys -m -f${custom[*]:+ ${custom[*]}})."
   confirm "Enroll now?" || die "Cancelled."

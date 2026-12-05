@@ -2,12 +2,20 @@
 # roudix-hw-sync — re-detect CPU/GPU and patch hosts/<host>/local.nix
 #
 # Usage: roudix-hw-sync [-n|--dry-run] [--detect]
-#                       [--gpu amd|amd-igpu|amd-legacy|nvidia|intel]
+#                       [--gpu amd|amd-igpu|amd-legacy|amd-terascale|nvidia|nouveau|intel|vm]
 #                       [--cpu amd|intel] [--laptop true|false]
 #                       [--tlp true|false] [--thinkpad true|false]
+#                       [--nvidia-legacy true|false] [--nvidia-branch 580|470|390]
 #                       [-f /path/to/local.nix]
 #
-# Touches only: hardware.myGpu, hardware.myCpu, hardware.nvidiaLaptop,
+# Touches only: hardware.myGpu (nvidia / nouveau / amd / amd-igpu / amd-legacy / amd-terascale /
+# intel / vm; the AMD flavour comes from the card's PCI device ID: discrete RDNA/GCN 3+ = amd,
+# APU = amd-igpu, GCN 1.x/2.x = amd-legacy, TeraScale and older = amd-terascale; an NVIDIA
+# Fermi or older card gets nouveau), hardware.myCpu, hardware.nvidiaLaptop,
+# hardware.nvidiaLegacy + hardware.nvidiaLegacyBranch (and with it nvidiaDriverSource = nixpkgs,
+# nvidiaKernelSource = xddxdd, a cachyos hardware.myKernel -> nixpkgs-lts) (from the NVIDIA card's PCI device ID:
+# Maxwell/Pascal/Volta need the 580 legacy driver, Kepler 470, Fermi 390, Turing and newer
+# the current one),
 # roudix.laptop.enable / roudix.laptop.thinkpad (laptop detected from DMI
 # chassis type or a system battery; ThinkPad from DMI),
 # roudix.nvidia_config.*BusId, the hardware.myKernel / myKernelChaotic toggle
@@ -26,7 +34,7 @@ export TEXTDOMAIN TEXTDOMAINDIR
 gt="@gettext@"; [ -x "$gt" ] || gt="$(command -v gettext 2>/dev/null || true)"
 _t() { if [ -n "$gt" ]; then "$gt" "$1"; else printf %s "$1"; fi; }
 
-dry=0; detect_only=0; force_gpu=""; force_cpu=""; force_laptop=""; force_tlp=""; force_thinkpad=""
+dry=0; detect_only=0; force_gpu=""; force_cpu=""; force_laptop=""; force_tlp=""; force_thinkpad=""; force_nvlegacy=""; force_nvbranch=""
 nh_flake="$(printenv NH_FLAKE)"; [ -n "$nh_flake" ] || nh_flake="$HOME/.config/roudix"
 host="$(printenv ROUDIX_HOST)"; [ -n "$host" ] || host="$(uname -n)"
 file="$nh_flake/hosts/$host/local.nix"
@@ -43,18 +51,22 @@ while [ $# -gt 0 ]; do
     --laptop)     force_laptop="${2:-}"; shift ;;
     --tlp)        force_tlp="${2:-}"; shift ;;
     --thinkpad)   force_thinkpad="${2:-}"; shift ;;
+    --nvidia-legacy) force_nvlegacy="${2:-}"; shift ;;
+    --nvidia-branch) force_nvbranch="${2:-}"; shift ;;
     -f)           file="${2:-}"; shift ;;
-    -h|--help)    sed -n 2,15p "$0"; exit 0 ;;
+    -h|--help)    sed -n 2,23p "$0"; exit 0 ;;
     *) printf "$(_t 'Unknown option: %s')\n" "$1" >&2; exit 1 ;;
   esac
   shift
 done
 
-case "$force_gpu" in ""|amd|amd-igpu|amd-legacy|nvidia|intel) ;; *) printf "$(_t 'Invalid --gpu: %s')\n" "$force_gpu" >&2; exit 1 ;; esac
+case "$force_gpu" in ""|amd|amd-igpu|amd-legacy|amd-terascale|nvidia|nouveau|intel|vm) ;; *) printf "$(_t 'Invalid --gpu: %s')\n" "$force_gpu" >&2; exit 1 ;; esac
 case "$force_cpu" in ""|amd|intel) ;; *) printf "$(_t 'Invalid --cpu: %s')\n" "$force_cpu" >&2; exit 1 ;; esac
 case "$force_laptop" in ""|true|false) ;; *) printf "$(_t 'Invalid --laptop: %s')\n" "$force_laptop" >&2; exit 1 ;; esac
 case "$force_tlp" in ""|true|false) ;; *) printf "$(_t 'Invalid --tlp: %s')\n" "$force_tlp" >&2; exit 1 ;; esac
 case "$force_thinkpad" in ""|true|false) ;; *) printf "$(_t 'Invalid --thinkpad: %s')\n" "$force_thinkpad" >&2; exit 1 ;; esac
+case "$force_nvlegacy" in ""|true|false) ;; *) printf "$(_t 'Invalid --nvidia-legacy: %s')\n" "$force_nvlegacy" >&2; exit 1 ;; esac
+case "$force_nvbranch" in ""|580|470|390) ;; *) printf "$(_t 'Invalid --nvidia-branch: %s')\n" "$force_nvbranch" >&2; exit 1 ;; esac
 
 [ -f "$file" ] || { printf "$(_t 'local.nix not found: %s')\n" "$file" >&2; exit 1; }
 orig="$file"; file="$(mktemp)"; cp "$orig" "$file"   # work on a copy, write back at the end
@@ -93,6 +105,122 @@ set_bool_or_add() {
   sed -i "${last}i\\  $1 = $2;  # $3" "$file"
 }
 
+# set_bool_uncomment_or_add <key> <true|false> <comment>: for an option that must be ON even
+# when its line ships commented out (hardware.nvidiaLegacy): uncomment it if needed, then
+# set it, or append it when the file has no such line at all.
+set_bool_uncomment_or_add() {
+  if ! grep -qE "^[[:space:]]*$(esc "$1")[[:space:]]*=" "$file"; then
+    sed -i -E "s|^([[:space:]]*)#[[:space:]]*($(esc "$1")[[:space:]]*=)|\1\2|" "$file"
+  fi
+  set_bool_or_add "$1" "$2" "$3"
+}
+
+# set_str_uncomment_or_add <key> <value> <comment>: string twin of the helper above
+# (hardware.nvidiaLegacyBranch): uncomment the line if it ships commented out, set it, or
+# append it when the file has no such line at all.
+set_str_uncomment_or_add() {
+  if ! grep -qE "^[[:space:]]*$(esc "$1")[[:space:]]*=" "$file"; then
+    sed -i -E "s|^([[:space:]]*)#[[:space:]]*($(esc "$1")[[:space:]]*=)|\1\2|" "$file"
+  fi
+  if grep -qE "^[[:space:]]*$(esc "$1")[[:space:]]*=" "$file"; then set_str "$1" "$2"; return 0; fi
+  local last; last="$(grep -nE '^[[:space:]]*}[[:space:]]*$' "$file" | tail -1 | cut -d: -f1)"
+  [ -n "$last" ] || return 0
+  sed -i "${last}i\\  $1 = \"$2\";  # $3" "$file"
+}
+
+# NVIDIA generation from the PCI device ID. The driver branches split on it: Turing
+# (first ID 0x1E02: RTX 20xx, GTX 16xx) and newer run the current driver (open modules);
+# Maxwell / Pascal / Volta (0x1340-0x1DFF) were dropped from the 590 branch and need
+# legacy_580. Below 0x1340 the generation comes from a table of runs "<first>-<last>:<class>"
+# (an ID inside a run takes its class, so new SKUs of a known chip resolve too): kepler
+# (GeForce 600/700, Quadro K) = legacy_470, fermi (GeForce 400/500) = legacy_390 or nouveau.
+# Whatever is below 0x1340 and in no run (Tesla architecture, GeForce 8/9/GT 1xx-3xx, Curie
+# and older) has no proprietary driver that builds on a recent kernel: nouveau.
+# Generated from pci.ids by scripts/gen-nvidia-gpu-ids.py; the same table is in the
+# installer (hardware_detect.py): keep them in sync.
+nv_runs=(
+  06c0-06df:fermi
+  0dc0-0f06:fermi
+  0fa0-0fa5:kepler
+  0fc0-103f:kepler
+  1040-109b:fermi
+  1140-1140:fermi
+  1180-11ff:kepler
+  1200-1251:fermi
+  1280-130b:kepler
+)
+nv_ids=(); nv_new=0; nv_maxwell=0; nv_kepler=0; nv_fermi=0; nv_old=0
+nv_classify() {   # <PCI device dir>
+  local did n e lo hi c cls=old rest
+  did="$(cat "$1/device" 2>/dev/null)"; did="${did#0x}"
+  [[ "$did" =~ ^[0-9a-fA-F]{4}$ ]] || return 0
+  n=$((16#$did)); nv_ids+=("10de:${did,,}")
+  if   [ "$n" -ge $((16#1e00)) ]; then cls=new
+  elif [ "$n" -ge $((16#1340)) ]; then cls=maxwell
+  else
+    for e in "${nv_runs[@]}"; do
+      lo=$((16#${e%%-*})); rest="${e#*-}"; hi=$((16#${rest%%:*})); c="${rest#*:}"
+      if [ "$n" -ge "$lo" ] && [ "$n" -le "$hi" ]; then cls="$c"; break; fi
+    done
+  fi
+  case "$cls" in
+    new)    nv_new=$((nv_new + 1)) ;;
+    maxwell) nv_maxwell=$((nv_maxwell + 1)) ;;
+    kepler) nv_kepler=$((nv_kepler + 1)) ;;
+    fermi)  nv_fermi=$((nv_fermi + 1)) ;;
+    *)      nv_old=$((nv_old + 1)) ;;
+  esac
+}
+
+# AMD generation from the PCI device ID. A run is "<first>-<last>:<class>": an ID inside
+# a run takes its class (so new SKUs of a known chip resolve too). Classes: modern =
+# discrete RDNA / GCN 3+ (hardware.myGpu = amd), igpu = APU, Carrizo and newer (amd-igpu),
+# legacy = GCN 1.x/2.x, SI/CIK (amd-legacy), tera = TeraScale and older (radeon only, no
+# amdgpu, no Vulkan: amd-terascale). Generated from the kernel's amdgpu / radeon ID lists
+# by scripts/gen-amd-gpu-ids.py, the same table is in the installer (hardware_detect.py).
+amd_runs=(
+  1114-1114:igpu
+  1304-131d:legacy
+  13db-1902:igpu
+  3150-5e4f:tera
+  6600-666f:legacy
+  66a0-66af:modern
+  6700-677b:tera
+  6780-67be:legacy
+  67c0-67ff:modern
+  6800-683f:legacy
+  6840-6849:tera
+  684c-684c:legacy
+  6850-6859:tera
+  6860-687f:modern
+  6880-68fe:tera
+  6900-6fdf:modern
+  7100-7297:tera
+  7300-75ff:modern
+  7834-980a:tera
+  9830-985f:legacy
+  9870-98e4:igpu
+  9900-99a4:tera
+)
+amd_ids=(); amd_modern=0; amd_igpu=0; amd_legacy_n=0; amd_tera=0; amd_unknown=0
+amd_classify() {   # <PCI device dir>
+  local did n e lo hi c cls=unknown rest
+  did="$(cat "$1/device" 2>/dev/null)"; did="${did#0x}"
+  [[ "$did" =~ ^[0-9a-fA-F]{4}$ ]] || return 0
+  n=$((16#$did)); amd_ids+=("1002:${did,,}")
+  for e in "${amd_runs[@]}"; do
+    lo=$((16#${e%%-*})); rest="${e#*-}"; hi=$((16#${rest%%:*})); c="${rest#*:}"
+    if [ "$n" -ge "$lo" ] && [ "$n" -le "$hi" ]; then cls="$c"; break; fi
+  done
+  case "$cls" in
+    modern)  amd_modern=$((amd_modern + 1)) ;;
+    igpu)    amd_igpu=$((amd_igpu + 1)) ;;
+    legacy)  amd_legacy_n=$((amd_legacy_n + 1)) ;;
+    tera)    amd_tera=$((amd_tera + 1)) ;;
+    *)       amd_unknown=$((amd_unknown + 1)) ;;
+  esac
+}
+
 # ── Detect (same logic as the installer, hardware_detect.py) ───────────────────────────
 cpu="$force_cpu"
 if [ -z "$cpu" ]; then
@@ -102,36 +230,91 @@ if [ -z "$cpu" ]; then
 fi
 
 declare -A ids=()
-n_nv=0; n_amd=0; n_intel=0
+n_nv=0; n_amd=0; n_intel=0; n_vm=0; gpu_ids=()
 for dev in "$pci_dir"/*; do
   [ "$(cut -c1-4 "$dev/class" 2>/dev/null)" = 0x03 ] || continue   # display controllers
-  case "$(cat "$dev/vendor" 2>/dev/null)" in
-    0x10de) k=nvidiaBusId; n_nv=1 ;;
-    0x1002) k=amdgpuBusId; n_amd=1 ;;
+  vendor="$(cat "$dev/vendor" 2>/dev/null)"
+  case "$vendor" in
+    0x10de) k=nvidiaBusId; n_nv=1; nv_classify "$dev" ;;
+    0x1002) k=amdgpuBusId; n_amd=1; amd_classify "$dev" ;;
     0x8086) k=intelBusId;  n_intel=1 ;;
+    # virtual GPUs: virtio-gpu (1af4), QXL (1b36), VMware SVGA (15ad), Bochs/std VGA (1234),
+    # VirtualBox (80ee), Hyper-V (1414), Cirrus (1013)
+    0x1af4|0x1b36|0x15ad|0x1234|0x80ee|0x1414|0x1013) k=vmBusId; n_vm=1 ;;
     *) continue ;;
   esac
+  did="$(cat "$dev/device" 2>/dev/null)"; gpu_ids+=("${vendor#0x}:${did#0x}")
   [ -z "${ids[$k]:-}" ] || continue
   a="$(basename "$dev")"; b="${a#*:}"; b="${b%%:*}"; r="${a##*:}"
   ids[$k]="PCI:$((16#$b)):$((16#${r%%.*})):$((16#${r##*.}))"   # sysfs is hex, PRIME wants decimal
 done
 
+# NVIDIA generation (several NVIDIA cards: the newest one decides) -> which driver:
+#   turing+          current driver, open modules          (nvidia)
+#   maxwell-volta    legacy_580                            (nvidia + nvidiaLegacy, branch 580)
+#   kepler           legacy_470                            (nvidia + nvidiaLegacy, branch 470)
+#   fermi            nouveau, or legacy_390 if chosen      (branch 390: X11 only, kernel < 7.2)
+#   tesla-or-older   nouveau (no proprietary driver builds on a recent kernel)
+nv_gen=""
+if   [ "$nv_new" -gt 0 ];     then nv_gen="turing+"
+elif [ "$nv_maxwell" -gt 0 ]; then nv_gen="maxwell-volta"
+elif [ "$nv_kepler" -gt 0 ];  then nv_gen="kepler"
+elif [ "$nv_fermi" -gt 0 ];   then nv_gen="fermi"
+elif [ "$nv_old" -gt 0 ];     then nv_gen="tesla-or-older"; fi
+nv_legacy=false; nv_branch=""
+case "$nv_gen" in
+  maxwell-volta) nv_legacy=true; nv_branch=580 ;;
+  kepler)        nv_legacy=true; nv_branch=470 ;;
+  fermi)         nv_legacy=true; nv_branch=390 ;;
+esac
+[ -z "$force_nvlegacy" ] || nv_legacy="$force_nvlegacy"
+[ -z "$force_nvbranch" ] || nv_branch="$force_nvbranch"
+
 gpu="$force_gpu"
 if [ -z "$gpu" ]; then
-  if   [ $n_nv = 1 ];    then gpu=nvidia
+  if   [ $n_nv = 1 ];    then
+    gpu=nvidia
+    # An open-source setup already in local.nix is the user's choice: keep it on any generation
+    # (nouveau is an alternative to the proprietary driver on Kepler and newer). Fermi and older
+    # go to nouveau by default; a Fermi card already on the proprietary driver (legacy_390) stays.
+    if [ "$(cur hardware.myGpu)" = nouveau ]; then gpu=nouveau
+    else
+      case "$nv_gen" in
+        fermi) [ "$(cur hardware.myGpu)" = nvidia ] || gpu=nouveau ;;
+        tesla-or-older) gpu=nouveau ;;
+      esac
+    fi
   elif [ $n_amd = 1 ];   then gpu=amd
   elif [ $n_intel = 1 ]; then gpu=intel
+  elif [ $n_vm = 1 ];    then gpu=vm
   else echo "$(_t 'GPU not detected, use --gpu ...')" >&2; exit 1; fi
-  # keep the AMD flavour already chosen (amd-igpu / amd-legacy)
-  case "$(cur hardware.myGpu)" in
-    amd-igpu)   [ "$gpu" = amd ] && gpu=amd-igpu ;;
-    amd-legacy) [ "$gpu" = amd ] && gpu=amd-legacy ;;
+fi
+
+# AMD flavour from the card generation (several AMD GPUs: the most recent kind decides,
+# discrete modern > legacy GCN 1.x/2.x > APU > TeraScale).
+amd_gen=""
+if [ $n_amd = 1 ]; then
+  if   [ "$amd_modern" -gt 0 ];   then amd_gen=modern
+  elif [ "$amd_legacy_n" -gt 0 ]; then amd_gen=legacy
+  elif [ "$amd_igpu" -gt 0 ];     then amd_gen=igpu
+  elif [ "$amd_tera" -gt 0 ];     then amd_gen=terascale
+  elif [ "$amd_unknown" -gt 0 ];  then amd_gen=unknown; fi
+fi
+if [ -z "$force_gpu" ] && [ "$gpu" = amd ]; then
+  case "$amd_gen" in
+    legacy)    gpu=amd-legacy ;;
+    igpu)      gpu=amd-igpu ;;
+    terascale) gpu=amd-terascale ;;
+    unknown)   # ID not in the table (a recent chip): keep the AMD flavour already chosen
+      case "$(cur hardware.myGpu)" in
+        amd-igpu) gpu=amd-igpu ;; amd-legacy) gpu=amd-legacy ;; amd-terascale) gpu=amd-terascale ;;
+      esac ;;
   esac
 fi
 
-# Optimus = NVIDIA dGPU + an Intel/AMD iGPU
+# Optimus = NVIDIA dGPU + an Intel/AMD iGPU (the iGPU stack is pulled in for nouveau too)
 laptop=false
-if [ "$gpu" = nvidia ]; then
+if [ "$gpu" = nvidia ] || [ "$gpu" = nouveau ]; then
   if [ -n "$force_laptop" ]; then laptop="$force_laptop"
   elif [ $n_amd = 1 ] || [ $n_intel = 1 ]; then laptop=true; fi
 fi
@@ -161,18 +344,77 @@ fi
 if [ $detect_only -eq 1 ]; then
   echo "cpu=$cpu"; echo "gpu=$gpu"; echo "laptop=$laptop"
   echo "tlp=$tlp"; echo "thinkpad=$thinkpad"
+  echo "nvidia_ids=${nv_ids[*]:-}"; echo "nvidia_gen=$nv_gen"; echo "nvidia_legacy=$nv_legacy"
+  echo "nvidia_branch=$nv_branch"
+  echo "amd_ids=${amd_ids[*]:-}"; echo "amd_gen=$amd_gen"; echo "gpu_ids=${gpu_ids[*]:-}"
   echo "current_cpu=$(cur hardware.myCpu)"; echo "current_gpu=$(cur hardware.myGpu)"
   echo "current_laptop=$(cur hardware.nvidiaLaptop)"
   echo "current_tlp=$(cur roudix.laptop.enable)"; echo "current_thinkpad=$(cur roudix.laptop.thinkpad)"
+  echo "current_nvidia_legacy=$(cur hardware.nvidiaLegacy)"
+  echo "current_nvidia_branch=$(cur hardware.nvidiaLegacyBranch)"
   exit 0
 fi
 
 printf "$(_t 'Detected: CPU=%s  GPU=%s  nvidiaLaptop=%s')\n" "$cpu" "$gpu" "$laptop"
 
+if [ "$gpu" = nvidia ] && [ -n "$nv_gen" ]; then
+  printf "$(_t 'NVIDIA GPU: %s (%s)  nvidiaLegacy=%s')\n" "${nv_ids[*]}" "$nv_gen" "$nv_legacy"
+  [ "$nv_legacy" != true ] || [ -z "$nv_branch" ] || printf "$(_t 'NVIDIA legacy driver branch: %s')\n" "$nv_branch"
+  if [ "$nv_gen" = tesla-or-older ]; then
+    echo "$(_t 'warning: this NVIDIA GPU is Tesla-generation (GeForce 8/9, GT 1xx-3xx) or older: no proprietary driver builds on a recent kernel, hardware.myGpu = nouveau is the profile for it')" >&2
+  elif [ "$nv_gen" = fermi ]; then
+    echo "$(_t 'warning: Fermi GPU on the proprietary legacy_390 driver: X11 only, broken on kernel >= 7.2, hardware.myGpu = nouveau is the safer choice')" >&2
+  elif [ "$nv_new" -gt 0 ] && [ $((nv_maxwell + nv_kepler + nv_fermi + nv_old)) -gt 0 ]; then
+    echo "$(_t 'warning: old and recent NVIDIA GPUs together, one driver cannot drive both: using the recent GPU settings')" >&2
+  fi
+elif [ "$gpu" = nouveau ] && [ -n "$nv_gen" ]; then
+  printf "$(_t 'NVIDIA GPU: %s (%s), open-source nouveau driver')\n" "${nv_ids[*]}" "$nv_gen"
+fi
+
+case "$gpu" in amd|amd-igpu|amd-legacy|amd-terascale)
+  if [ -n "$amd_gen" ]; then
+    printf "$(_t 'AMD GPU: %s (%s)')\n" "${amd_ids[*]:-}" "$amd_gen"
+    if [ "$amd_gen" = terascale ]; then
+      echo "$(_t 'note: this AMD GPU is TeraScale (HD 2xxx-6xxx) or older: amdgpu does not drive it, it stays on the radeon driver (OpenGL only, no Vulkan): profile amd-terascale')" >&2
+    elif [ "$amd_gen" = modern ] && [ $((amd_legacy_n + amd_tera)) -gt 0 ]; then
+      echo "$(_t 'warning: old and recent AMD GPUs together: using the recent GPU settings')" >&2
+    elif [ "$amd_gen" = unknown ] && [ -z "$force_gpu" ]; then
+      echo "$(_t 'warning: this AMD GPU is not in the known list, check hardware.myGpu (amd / amd-igpu / amd-legacy / amd-terascale) or use --gpu')" >&2
+    fi
+  fi ;;
+esac
+
+# Old GPU without decent Wayland: the system forces Cinnamon (X11), whatever roudix.desktop.type says
+# (modules/system/desktop/legacy-gpu.nix). Same list as the installer's state.wayland_poor_gpu.
+wl_poor=0
+case "$gpu" in
+  amd-terascale|nouveau) wl_poor=1 ;;
+  nvidia) if [ "$nv_legacy" = true ] && [ -n "$nv_branch" ] && [ "$nv_branch" != 580 ]; then wl_poor=1; fi ;;
+esac
+if [ "$wl_poor" = 1 ]; then
+  echo "$(_t 'note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used whatever roudix.desktop.type says (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)')" >&2
+fi
+
 # ── Patch ────────────────────────────────────────────────────────────────
 set_str  hardware.myGpu "$gpu"
 set_str  hardware.myCpu "$cpu"
 set_bool hardware.nvidiaLaptop "$laptop"
+
+# nvidiaLegacy + nvidiaLegacyBranch: only on an NVIDIA host whose card was identified (or when
+# forced). ON is written even if the line is commented out or missing; OFF only edits an
+# existing line. The branch (580 Maxwell/Pascal/Volta, 470 Kepler, 390 Fermi) follows the card.
+if [ "$gpu" = nvidia ] && { [ -n "$nv_gen" ] || [ -n "$force_nvlegacy" ]; }; then
+  if [ "$nv_legacy" = true ]; then
+    set_bool_uncomment_or_add hardware.nvidiaLegacy true "roudix-hw-sync: this NVIDIA GPU needs a legacy driver (see hardware.nvidiaLegacyBranch)"
+    [ -z "$nv_branch" ] || set_str_uncomment_or_add hardware.nvidiaLegacyBranch "$nv_branch" "roudix-hw-sync: 580 Maxwell/Pascal/Volta, 470 Kepler, 390 Fermi"
+    # A legacy driver is built locally from nixpkgs, on a plain kernel: nixpkgs driver, xddxdd
+    # kernel source (the Chaotic-Nyx precompiled module and its clang/LTO kernels do not apply)
+    set_str_uncomment_or_add hardware.nvidiaDriverSource nixpkgs "roudix-hw-sync: legacy NVIDIA driver, built locally"
+    set_str_uncomment_or_add hardware.nvidiaKernelSource xddxdd "roudix-hw-sync: legacy NVIDIA driver, plain nixpkgs / xddxdd kernels"
+  else
+    set_bool hardware.nvidiaLegacy false
+  fi
+fi
 
 # TLP / ThinkPad. Added to local.nix when missing, but only to turn them ON: on a
 # desktop with no such line nothing is written.
@@ -206,6 +448,13 @@ elif [ "$gpu" = nvidia ]; then
   fi
 elif has hardware.myKernel; then
   set_active hardware.myKernel true; set_active hardware.myKernelChaotic false
+fi
+
+# A legacy NVIDIA driver is built locally: a cachyos kernel (clang / LTO builds are what breaks old
+# modules) gives way to the plain nixpkgs LTS one. The other xddxdd kernels (zen, nixpkgs-*, xanmod-*) stay.
+if [ "$gpu" = nvidia ] && [ "$nv_legacy" = true ]; then
+  cur_kernel=$(grep -oP '^[[:space:]]*hardware\.myKernel\s*=\s*"\K[^"]+' "$file" 2>/dev/null | head -1)
+  case "$cur_kernel" in cachyos*) set_str hardware.myKernel nixpkgs-lts ;; esac
 fi
 
 # AMD-only undervolting: off on any other GPU (left as-is on amd / amd-legacy)

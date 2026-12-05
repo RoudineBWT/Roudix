@@ -4,6 +4,7 @@ What the "check before starting" screen lists — one function for every front-e
 """
 from roudix_installer import existing_nixos
 from roudix_installer.i18n import tr, trc
+from roudix_installer.state import nvidia_uses_chaotic
 
 
 def _versions_rows(s):
@@ -32,7 +33,7 @@ def summary_rows(s) -> list:
                   or tr("no partition assigned"),
     }[s.disk.mode]
 
-    use_chaotic = s.gpu == "nvidia" and s.nvidia_kernel_source == "chaotic"
+    use_chaotic = nvidia_uses_chaotic(s)
     kernel_display = s.kernel_chaotic if use_chaotic else s.kernel
     kernel_source = "Chaotic-Nyx" if use_chaotic else "xddxdd"
 

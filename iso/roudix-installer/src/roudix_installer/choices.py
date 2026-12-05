@@ -228,6 +228,10 @@ def _plymouth_themes():
         ("roudix-gradient", tr("Roudix Gradient — warm gradient, glow behind the logo")),
         ("roudix-ember", tr("Roudix Ember — rising embers, progress ring")),
         ("roudix-panda", tr("Pandoudix — the mascot")),
+        ("roudix-dots", tr("Roudix Dots — logo with five bouncing dots")),
+        ("roudix-orbit", tr("Roudix Orbit — logo inside a ring of dots, a comet runs around it")),
+        ("roudix-sonar", tr("Roudix Sonar — rings spreading from the logo")),
+        ("roudix-light", tr("Roudix Light — cream background, progress line at the bottom")),
         ("none", tr("No splash — plain text boot")),
     ]
 
@@ -235,9 +239,8 @@ def _plymouth_themes():
 def _eac_vendors():
     # roudix.boot.eac.vendor — whose signed kernel the "NixOS EAC" entry boots.
     return [
-        ("fedora", tr("Fedora kernel (nothing to enroll)")),
-        ("bazzite", tr("Bazzite OGC kernel (Universal Blue's key to enroll after the install)")),
         ("opensuse", tr("openSUSE kernel (no MOK; openSUSE's CA goes in the firmware db after the install)")),
+        ("cachyos", tr("CachyOS EAC kernel (no MOK; the CachyOS EAC CA goes in the firmware db after the install)")),
     ]
 
 
@@ -573,7 +576,9 @@ def _gpus():
         ("amd", "AMD — RDNA / GCN 3+"),
         ("amd-igpu", tr("AMD integrated (Ryzen APU)")),
         ("amd-legacy", tr("AMD legacy — GCN 1.x/2.x")),
+        ("amd-terascale", tr("AMD TeraScale — HD 2000-6000 (radeon, no Vulkan)")),
         ("nvidia", "NVIDIA"),
+        ("nouveau", tr("Nouveau (NVIDIA open source) — GeForce 8 to Fermi")),
         ("intel", tr("Intel (integrated / Arc)")),
     ]
 
@@ -586,6 +591,14 @@ def _laptop_backends():
     return [
         ("tlp", tr("TLP — best battery life")),
         ("tuned", tr("tuned — gaming laptop (keeps game-performance)")),
+    ]
+
+
+def _nvidia_legacy_branches():
+    return [
+        ("580", tr("580 — Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx)")),
+        ("470", tr("470 — Kepler (GTX 6xx / 7xx)")),
+        ("390", tr("390 — Fermi (GTX 4xx / 5xx), X11 only")),
     ]
 
 

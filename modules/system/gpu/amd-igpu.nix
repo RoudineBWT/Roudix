@@ -16,9 +16,10 @@
 #     working S3.
 let
   cfg = config.hardware;
-  # Optimus laptop with an AMD iGPU: myGpu is "nvidia" but the APU still
-  # drives the screen and needs firmware + the amdgpu module in the initrd.
-  hybridIgpu = cfg.myGpu == "nvidia" && cfg.nvidiaLaptop
+  # Optimus laptop with an AMD iGPU: myGpu is "nvidia" (or "nouveau") but the
+  # APU still drives the screen and needs firmware + the amdgpu module in the
+  # initrd.
+  hybridIgpu = (cfg.myGpu == "nvidia" || cfg.myGpu == "nouveau") && cfg.nvidiaLaptop
     && config.roudix.nvidia_config.amdgpuBusId != null;
   quirkParams = {
     # Scatter/gather display off: display buffers come from the BIOS VRAM

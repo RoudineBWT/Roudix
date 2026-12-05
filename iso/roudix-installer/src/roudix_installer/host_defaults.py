@@ -72,6 +72,8 @@ OPTION_TO_ATTR = {
     "hardware.nvidiaDriverSource": "nvidia_driver_source",
     "hardware.nvidiaBeta": "nvidia_beta",
     "hardware.nvidiaOpen": "nvidia_open",
+    "hardware.nvidiaLegacy": "nvidia_legacy",
+    "hardware.nvidiaLegacyBranch": "nvidia_legacy_branch",
     "roudix.printing.enable": "printing_enable",
     "roudix.boot.plymouth.theme": "plymouth_theme",
     "time.timeZone": "timezone",

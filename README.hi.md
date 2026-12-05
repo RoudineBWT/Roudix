@@ -43,7 +43,7 @@
 | ग्राफ़िकल शेल | Noctalia · Dux Shell · Caelestia |
 | डेस्कटॉप एनवायरनमेंट | KDE Plasma · Gnome |
 | डिस्प्ले मैनेजर | DMS Greeter (केवल Dms) · Noctalia Greeter (केवल noctalia) · plasma-login-manager (केवल KDE) · GDM (केवल Gnome) |
-| टर्मिनल | कॉन्फ़िगर करने योग्य (Ghossty, Kitty, Foot, Wzertem, Konsole, Ptyxis) |
+| टर्मिनल | कॉन्फ़िगर करने योग्य (Ghossty, Kitty, Foot, Wzertem, Konsole, Ptyxis, Velocitty) |
 | शेल | Fish · Bash |
 | ब्राउज़र | कॉन्फ़िगर करने योग्य (Brave, Helium, Vivaldi, Firefox, LibreWolf, Chromium, Zen Twilight) |
 | फ़ाइल मैनेजर | कॉन्फ़िगर करने योग्य (Nautilus, Thunar, Dolphin, Nemo) |
@@ -225,7 +225,7 @@ roudix/
 | helium | [x13-me/helium-nix](https://github.com/x13-me/helium-nix) |
 | nix-flatpak | [gmodena/nix-flatpak](https://github.com/gmodena/nix-flatpak) |
 | plasma-manager | [nix-community/plasma-manager](https://github.com/nix-community/plasma-manager) |
-| brave-previews | [roudinebwt/brave-preview](https://github.com/roudinebwt/brave-preview) |
+| brave | [roudinebwt/brave-preview](https://github.com/roudinebwt/brave-preview) |
 | roudix-caches | [RoudineBWT/Roudix-caches](https://github.com/RoudineBWT/Roudix-caches) |
 | nix-gaming-edge | [powerofthe69/nix-gaming-edge](https://github.com/powerofthe69/nix-gaming-edge) |
 | betterbird-nix | [TheAnachronism/betterbird-nix](https://github.com/TheAnachronism/betterbird-nix) |

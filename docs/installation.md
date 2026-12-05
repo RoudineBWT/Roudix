@@ -338,7 +338,11 @@ Both options also accept a handful of **plain nixpkgs kernels**, entirely outsid
 | `xanmod-lts` | XanMod LTS (nixpkgs) — Nvidia module rebuilt locally |
 | `xanmod-latest` | XanMod main branch (nixpkgs) — Nvidia module rebuilt locally |
 
-> **NVIDIA note:** Only GTX 20xx / RTX series and newer are supported. Open drivers enabled by default for RTX 20xx+ (Turing+). GTX 10xx/16xx are not supported.
+> **NVIDIA note:** GTX 16xx / RTX 20xx and newer (Turing+) use the open drivers, enabled by default. Older cards run on a legacy driver instead (`hardware.nvidiaLegacy` + `hardware.nvidiaLegacyBranch`, picked automatically from your card's PCI ID): `580` for GTX 750 Ti, 9xx, 10xx (Maxwell / Pascal) and Titan V, `470` for Kepler (GTX 6xx / 7xx). They are closed-source and built locally, and the legacy driver and the open kernel modules exclude each other. Fermi (GTX 4xx / 5xx) and older (GeForce 8/9, GT 1xx–3xx) have no proprietary driver that builds on a recent kernel: they get the open-source `nouveau` profile (`hardware.myGpu = "nouveau"`). Fermi can still be forced onto the `390` branch (X11 only, not on kernel 7.2+).
+>
+> **Old GPUs and Wayland:** every desktop but Cinnamon is a Wayland session. On the GPUs that run Wayland compositors poorly or not at all (`amd-terascale`, `nouveau`, NVIDIA legacy `470` / `390`), Cinnamon (X11) is forced: the installer does not ask for the desktop, and `roudix.desktop.type` is overridden whatever `local.nix` says. Set `roudix.desktop.forceCinnamonOnLegacyGpu = false` to choose freely anyway (for example a recent card on `nouveau`).
+>
+> **AMD note:** Radeon HD 2xxx–6xxx and the pre-Kaveri APUs (Llano, Trinity, Richland) use the `amd-terascale` profile (`radeon` driver, OpenGL only, no Vulkan); GCN 1.x/2.x cards (HD 7xxx, R7/R9 2xx, Kaveri) use `amd-legacy` (amdgpu, with Vulkan).
 
 > **Spicetify Comfy theme note:** After your first build, copy the color.ini manually:
 > ```bash

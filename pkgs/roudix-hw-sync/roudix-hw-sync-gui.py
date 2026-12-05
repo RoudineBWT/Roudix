@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # roudix-hw-sync-gui — GTK4/Adwaita front-end for roudix-hw-sync.
-# Changed your PC? Re-detects CPU/GPU and updates hardware.myGpu / myCpu /
-# nvidiaLaptop (+ kernel toggle, PRIME bus IDs, AMD undervolt) in local.nix.
+# Changed your PC? Re-detects CPU/GPU (the AMD flavour and the NVIDIA generation come from the
+# card's PCI ID) and updates hardware.myGpu / myCpu / nvidiaLaptop / nvidiaLegacy (+ kernel
+# toggle, PRIME bus IDs, AMD undervolt) in local.nix.
 # All the logic lives in the roudix-hw-sync CLI, this app only drives it.
 
 import gi
@@ -61,12 +62,21 @@ ngettext = _translation.ngettext   # ngettext("one", "many", n)
 
 
 CPUS = [("amd", "AMD"), ("intel", "Intel")]
+# NVIDIA legacy driver branches (hardware.nvidiaLegacyBranch), picked from the card's generation
+NV_BRANCHES = [
+    ("580", tr("580 — Maxwell / Pascal / Volta (GTX 750 Ti, 9xx, 10xx)")),
+    ("470", tr("470 — Kepler (GTX 6xx / 7xx)")),
+    ("390", tr("390 — Fermi (GTX 4xx / 5xx), X11 only")),
+]
 GPUS = [
     ("amd",        tr("AMD — modern (RDNA / GCN 3+, RX 400 and newer)")),
     ("amd-igpu",   tr("AMD — integrated (Ryzen APU)")),
     ("amd-legacy", tr("AMD — legacy (GCN 1.x / 2.x, HD 7xxx, R9 2xx)")),
+    ("amd-terascale", tr("AMD — TeraScale (HD 2000-6000, radeon driver, no Vulkan)")),
     ("nvidia",     "NVIDIA"),
+    ("nouveau",    tr("Nouveau (NVIDIA open source) — GeForce 8 to Fermi")),
     ("intel",      tr("Intel (integrated or Arc)")),
+    ("vm",         tr("Virtual machine (virtio, QXL, VMware)")),
 ]
 
 
@@ -138,6 +148,20 @@ class HwSyncWindow(Adw.ApplicationWindow):
             subtitle=tr("Hybrid graphics (Optimus): Intel/AMD chip + NVIDIA card"))
         self._laptop_row.connect("notify::active", self._on_changed)
         group.add(self._laptop_row)
+
+        # NVIDIA generation (read from the card's PCI ID by the CLI): Maxwell / Pascal / Volta
+        # need the 580 legacy driver, Kepler 470, Fermi 390: the current one no longer drives them.
+        self._legacy_sub = tr("Needed for GTX 750 Ti, 9xx, 10xx, Titan V and the older Kepler / Fermi cards: uses a legacy driver.")
+        self._legacy_row = Adw.SwitchRow(
+            title=tr("Older NVIDIA card (GTX 4xx - 10xx)"),
+            subtitle=self._legacy_sub)
+        self._legacy_row.connect("notify::active", self._on_changed)
+        group.add(self._legacy_row)
+
+        self._branch_row = Adw.ComboRow(title=tr("Legacy driver branch"))
+        self._branch_row.set_model(Gtk.StringList.new([l for _, l in NV_BRANCHES]))
+        self._branch_row.connect("notify::selected", self._on_changed)
+        group.add(self._branch_row)
 
         # ── Status + preview ──────────────────────────────────────────────
         self._status = Adw.ActionRow(title=tr("Checking…"))
@@ -214,8 +238,17 @@ class HwSyncWindow(Adw.ApplicationWindow):
     def _selection(self):
         gpu = GPUS[self._gpu_row.get_selected()][0]
         cpu = CPUS[self._cpu_row.get_selected()][0]
-        laptop = "true" if (gpu == "nvidia" and self._laptop_row.get_active()) else "false"
-        return cpu, gpu, laptop
+        laptop = "true" if (gpu in ("nvidia", "nouveau") and self._laptop_row.get_active()) else "false"
+        legacy = "true" if (gpu == "nvidia" and self._legacy_row.get_active()) else "false"
+        return cpu, gpu, laptop, legacy
+
+    def _core_args(self):
+        """CLI arguments for the current selection (the legacy branch only with the legacy driver)."""
+        cpu, gpu, laptop, legacy = self._selection()
+        args = ["--cpu", cpu, "--gpu", gpu, "--laptop", laptop, "--nvidia-legacy", legacy]
+        if legacy == "true":
+            args += ["--nvidia-branch", NV_BRANCHES[self._branch_row.get_selected()][0]]
+        return args
 
     def _load(self):
         """(Re)detect the hardware and fill the rows."""
@@ -235,19 +268,33 @@ class HwSyncWindow(Adw.ApplicationWindow):
         self._cpu_row.set_selected([c for c, _ in CPUS].index(d["cpu"]) if d["cpu"] in dict(CPUS) else 0)
         self._gpu_row.set_selected([g for g, _ in GPUS].index(d["gpu"]) if d["gpu"] in dict(GPUS) else 0)
         self._laptop_row.set_active(d.get("laptop") == "true")
-        self._laptop_row.set_visible(d["gpu"] == "nvidia")
+        self._laptop_row.set_visible(d["gpu"] in ("nvidia", "nouveau"))
+        self._legacy_row.set_active(d.get("nvidia_legacy") == "true")
+        self._legacy_row.set_visible(d["gpu"] == "nvidia")
+        branch = d.get("nvidia_branch") or d.get("current_nvidia_branch") or "580"
+        self._branch_row.set_selected([b for b, _ in NV_BRANCHES].index(branch) if branch in dict(NV_BRANCHES) else 0)
+        self._branch_row.set_visible(d["gpu"] == "nvidia" and self._legacy_row.get_active())
+        # PCI IDs the detection is based on (the AMD flavour, like the NVIDIA generation, comes from them)
+        gpu_ids = d.get("gpu_ids", "").strip()
+        self._gpu_row.set_subtitle(tr("Detected: {ids}").format(ids=gpu_ids) if gpu_ids else "")
+        ids = d.get("nvidia_ids", "").strip()
+        self._legacy_row.set_subtitle(
+            self._legacy_sub + ("\n" + tr("Detected: {ids}").format(ids=ids) if ids else ""))
         self._loading = False
         self._refresh_preview()
 
     def _on_changed(self, *_a):
         if self._loading:
             return
-        self._laptop_row.set_visible(self._selection()[1] == "nvidia")
+        gpu = self._selection()[1]
+        is_nvidia = gpu == "nvidia"
+        self._laptop_row.set_visible(is_nvidia or gpu == "nouveau")
+        self._legacy_row.set_visible(is_nvidia)
+        self._branch_row.set_visible(is_nvidia and self._legacy_row.get_active())
         self._refresh_preview()
 
     def _refresh_preview(self):
-        cpu, gpu, laptop = self._selection()
-        rc, out, err = run_core("-n", "--cpu", cpu, "--gpu", gpu, "--laptop", laptop)
+        rc, out, err = run_core("-n", *self._core_args())
         if rc != 0:
             self._error = True
             self._status.set_title(tr("Something went wrong"))
@@ -278,19 +325,24 @@ class HwSyncWindow(Adw.ApplicationWindow):
         self._save_btn.set_sensitive(ok and self._changes > 0)
         self._build_btn.set_sensitive(ok)
         self._rescan_btn.set_sensitive(not self._busy)
-        for row in (self._cpu_row, self._gpu_row, self._laptop_row):
+        for row in (self._cpu_row, self._gpu_row, self._laptop_row, self._legacy_row, self._branch_row):
             row.set_sensitive(not self._busy)
 
     # ── Apply ─────────────────────────────────────────────────────────────
     def _confirm(self, rebuild):
-        cpu, gpu, laptop = self._selection()
+        cpu, gpu, laptop, legacy = self._selection()
         dialog = Adw.AlertDialog()
         dialog.set_heading(tr("Apply changes?"))
         body = tr("CPU: <b>{cpu}</b>").format(cpu=cpu) + "\n" + \
                tr("GPU: <b>{gpu}</b>").format(gpu=gpu)
-        if gpu == "nvidia":
+        if gpu in ("nvidia", "nouveau"):
             answer = tr("yes") if laptop == "true" else tr("no")
             body += "\n" + tr("Hybrid laptop: <b>{answer}</b>").format(answer=answer)
+        if gpu == "nvidia":
+            answer = tr("yes") if legacy == "true" else tr("no")
+            body += "\n" + tr("Legacy NVIDIA driver: <b>{answer}</b>").format(answer=answer)
+            if legacy == "true":
+                body += " (" + NV_BRANCHES[self._branch_row.get_selected()][0] + ")"
         body += "\n\n" + tr("A backup of your settings is kept as <tt>local.nix.bak</tt>.")
         if rebuild:
             body += "\n" + tr("Your system will then be rebuilt, this can take a few minutes.")
@@ -306,9 +358,8 @@ class HwSyncWindow(Adw.ApplicationWindow):
     def _on_confirm(self, _dialog, response, rebuild):
         if response != "confirm":
             return
-        cpu, gpu, laptop = self._selection()
         if self._changes > 0:
-            rc, out, err = run_core("--cpu", cpu, "--gpu", gpu, "--laptop", laptop)
+            rc, out, err = run_core(*self._core_args())
             if rc != 0:
                 self._status.set_title(tr("✗ Could not write local.nix"))
                 self._status.set_subtitle(err or out)

@@ -8,7 +8,7 @@
 #   roudix.store.flatpaksBeta   : same, from the flathub-beta remote
 #   roudix.store.systemFlakePackages : "<flake>#<attr>" references installed system-wide, taken
 #                                 from the flake inputs' `packages.<system>.<attr>`
-#                                 (e.g. "roudix-caches#faugus", "brave-previews#brave-nightly")
+#                                 (e.g. "roudix-caches#faugus", "brave#brave-nightly")
 #   roudix.store.flakeSources   : which flake inputs the store offers, and how (see below). The
 #                                 resulting catalog is written to /etc/roudix-store/flake-catalog.json,
 #                                 which roudix-store reads: it never has to evaluate a flake itself.
@@ -153,7 +153,7 @@ in
           exclude = [ "scxctl" ];  # scxctl backs roudix-scheduler
           aliases = { faugus = "faugus-launcher"; };
         };
-        brave-previews = {
+        brave = {
           label = "Brave Previews";
           aliases = { brave-stable = "brave"; };
         };

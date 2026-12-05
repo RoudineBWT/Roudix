@@ -338,7 +338,7 @@ Les deux options acceptent aussi quelques **kernels nixpkgs bruts**, entièremen
 | `xanmod-lts` | XanMod LTS (nixpkgs) — module Nvidia recompilé localement |
 | `xanmod-latest` | XanMod branche main (nixpkgs) — module Nvidia recompilé localement |
 
-> **Note NVIDIA :** Seules les séries GTX 20xx / RTX et plus récentes sont supportées. Les pilotes open sont activés par défaut pour les RTX 20xx+ (Turing+). Les GTX 10xx/16xx ne sont pas supportées.
+> **Note NVIDIA :** les GTX 16xx / RTX 20xx et plus récentes (Turing+) utilisent les pilotes open, activés par défaut. Les GTX 9xx / 10xx (Maxwell / Pascal) et la Titan V utilisent à la place le pilote legacy 580 (`hardware.nvidiaLegacy`, choisi automatiquement d'après l'ID PCI de ta carte) : propriétaire et compilé localement. Les cartes plus anciennes (Kepler et avant) ne sont pas supportées.
 
 > **Note thème Spicetify Comfy :** Après votre premier build, copiez le color.ini manuellement :
 > ```bash

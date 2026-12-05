@@ -4,13 +4,13 @@ let
 
   # Default Roudix wallpaper (installed by pkgs/roudix-branding, linked into
   # /run/current-system/sw/share/backgrounds through desktop-integration.nix).
-  defaultWallpaperPath = "/run/current-system/sw/share/backgrounds/roudix/roudix-ember-cove.png";
+  defaultWallpaperPath = "/run/current-system/sw/share/backgrounds/roudix/roudix-amber-repose.png";
   wallpaper   = "file://${defaultWallpaperPath}";
 
   # ── LightDM (slick-greeter) wallpaper ─────────────────────────────────
   # slick-greeter has no settings app, it only reads `background=` from its
   # config. That config lives in the Nix store, so the path it points to is
-  # a mutable file instead: by default a symlink to the Ember Cove wallpaper,
+  # a mutable file instead: by default a symlink to the Amber Repose wallpaper,
   # replaced by `roudix-lightdm-wallpaper <image>` — no rebuild needed.
   lightdmBgDir = "/var/lib/roudix/lightdm";
   lightdmBg    = "${lightdmBgDir}/background.png";
@@ -22,7 +22,7 @@ let
       usage() {
         cat <<'EOF'
       Usage: roudix-lightdm-wallpaper <image>   set the LightDM login wallpaper
-             roudix-lightdm-wallpaper --reset   restore the Roudix Ember Cove default
+             roudix-lightdm-wallpaper --reset   restore the Roudix Amber Repose default
       EOF
       }
 
@@ -38,7 +38,7 @@ let
 
       if [ "$1" = "--reset" ]; then
         ln -sfn "${defaultWallpaperPath}" "$dest"
-        echo "LightDM wallpaper reset to Roudix Ember Cove."
+        echo "LightDM wallpaper reset to Roudix Amber Repose."
         exit 0
       fi
 
@@ -229,7 +229,7 @@ in
 
     services.xserver.enable = true;
     services.xserver.displayManager.lightdm.enable = true;
-    # Mutable file (default: Ember Cove) — change it with roudix-lightdm-wallpaper.
+    # Mutable file (default: Amber Repose) — change it with roudix-lightdm-wallpaper.
     services.xserver.displayManager.lightdm.background = lightdmBg;
     systemd.tmpfiles.rules = [
       "d /var/lib/roudix 0755 root root -"
@@ -279,9 +279,15 @@ in
 
     # Roudix provides its own terminal; warpinator opens LAN ports nobody
     # asked for on a hands-off family machine.
+    # gnome-system-monitor and gnome-calendar are replaced by the new XApps
+    # of Linux Mint 27 / Cinnamon 6.8 (Superlight, Clockenstein), added to
+    # systemPackages below. Excluding a package the module does not ship is
+    # harmless, so a stale entry never breaks the evaluation.
     environment.cinnamon.excludePackages = with pkgs; [
       gnome-terminal
       warpinator
+      gnome-system-monitor
+      gnome-calendar
     ];
 
     environment.systemPackages = with pkgs; [
@@ -296,6 +302,14 @@ in
       capitaine-cursors
       roudix-cursor
       roudixLightdmWallpaper
+
+      # New XApps of Linux Mint 27 "Adrien" (all in nixpkgs, top-level):
+      superlight    # system monitor (replaces gnome-system-monitor)
+      unfold        # archive manager (replaces file-roller as the app)
+      clockenstein  # calendar: local, Google, CalDAV (replaces gnome-calendar)
+      xepub         # ePub reader (xreader stays for PDF and the rest)
+      velocitty     # terminal (replaces gnome-terminal, already excluded above;
+                    # roudix.terminal stays the default for Ctrl+Alt+T)
     ];
   };
 }

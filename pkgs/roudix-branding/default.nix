@@ -144,15 +144,15 @@ stdenvNoCC.mkDerivation {
       -depth 8 \
       $out/share/backgrounds/roudix/roudix_wallpaper_drift.png
 
-    # ── Default wallpaper: roudix-ember-cove (GNOME + KDE + COSMIC + Cinnamon) ─
-    convert $src/wallpapers/roudix-ember-cove.png \
+    # ── Default wallpaper: roudix-amber-repose (GNOME + KDE + COSMIC + Cinnamon) ─
+    convert $src/wallpapers/roudix-amber-repose.png \
       -strip \
       -define png:color-type=2 \
       -depth 8 \
-      $out/share/backgrounds/roudix/roudix-ember-cove.png
+      $out/share/backgrounds/roudix/roudix-amber-repose.png
 
     # ── Extra wallpapers PNG (GNOME) ──────────────────────────────────────────
-    for WP in roudix-bamboo-dusk roudix-emberlit-valley roudix-emblem; do
+    for WP in roudix-ember-cove roudix-bamboo-dusk roudix-emberlit-valley roudix-emblem roudix-solstice roudix-ember-halo roudix-kaede-shrine; do
       convert $src/wallpapers/$WP.png \
         -strip \
         -define png:color-type=2 \
@@ -160,7 +160,7 @@ stdenvNoCC.mkDerivation {
         $out/share/backgrounds/roudix/$WP.png
     done
 
-    # ── Wallpaper KDE Ember Cove (default) ──────────────────────────────────────────────────────────────────────────
+    # ── Wallpaper KDE Ember Cove ──────────────────────────────────────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixEmberCove/contents/images
 
     cp $src/wallpapers/roudix-ember-cove.png \
@@ -253,6 +253,102 @@ JSONEOF
   },
   "KPackageStructure": "Wallpaper/Images",
   "X-KDE-PluginInfo-Name": "RoudixEmblem"
+}
+JSONEOF
+
+    # ── Wallpaper KDE Kaede Shrine ─────────────────────────────────────
+    mkdir -p $out/share/wallpapers/RoudixKaedeShrine/contents/images
+
+    cp $src/wallpapers/roudix-kaede-shrine.png \
+      $out/share/wallpapers/RoudixKaedeShrine/contents/images/2560x1440.png
+
+    convert $src/wallpapers/roudix-kaede-shrine.png \
+      -resize 400x225 \
+      $out/share/wallpapers/RoudixKaedeShrine/contents/screenshot.png
+
+    cat <<JSONEOF > $out/share/wallpapers/RoudixKaedeShrine/metadata.json
+{
+  "KPlugin": {
+    "Authors": [ { "Name": "Roudix" } ],
+    "Id": "RoudixKaedeShrine",
+    "License": "AGPL-3.0+",
+    "Name": "Roudix Kaede Shrine",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Wallpaper/Images",
+  "X-KDE-PluginInfo-Name": "RoudixKaedeShrine"
+}
+JSONEOF
+
+    # ── Wallpaper KDE Roudix Solstice ───────────────────────────────────────────
+    mkdir -p $out/share/wallpapers/RoudixSolstice/contents/images
+
+    cp $src/wallpapers/roudix-solstice.png \
+      $out/share/wallpapers/RoudixSolstice/contents/images/2560x1440.png
+
+    convert $src/wallpapers/roudix-solstice.png \
+      -resize 400x225 \
+      $out/share/wallpapers/RoudixSolstice/contents/screenshot.png
+
+    cat <<JSONEOF > $out/share/wallpapers/RoudixSolstice/metadata.json
+{
+  "KPlugin": {
+    "Authors": [ { "Name": "Roudix" } ],
+    "Id": "RoudixSolstice",
+    "License": "AGPL-3.0+",
+    "Name": "Roudix Solstice",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Wallpaper/Images",
+  "X-KDE-PluginInfo-Name": "RoudixSolstice"
+}
+JSONEOF
+
+    # ── Wallpaper KDE Roudix Ember Halo ───────────────────────────────────────────
+    mkdir -p $out/share/wallpapers/RoudixEmberHalo/contents/images
+
+    cp $src/wallpapers/roudix-ember-halo.png \
+      $out/share/wallpapers/RoudixEmberHalo/contents/images/2560x1440.png
+
+    convert $src/wallpapers/roudix-ember-halo.png \
+      -resize 400x225 \
+      $out/share/wallpapers/RoudixEmberHalo/contents/screenshot.png
+
+    cat <<JSONEOF > $out/share/wallpapers/RoudixEmberHalo/metadata.json
+{
+  "KPlugin": {
+    "Authors": [ { "Name": "Roudix" } ],
+    "Id": "RoudixEmberHalo",
+    "License": "AGPL-3.0+",
+    "Name": "Roudix Ember Halo",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Wallpaper/Images",
+  "X-KDE-PluginInfo-Name": "RoudixEmberHalo"
+}
+JSONEOF
+
+    # ── Wallpaper KDE Roudix Amber Repose (default) ───────────────────────────────────────────
+    mkdir -p $out/share/wallpapers/RoudixAmberRepose/contents/images
+
+    cp $src/wallpapers/roudix-amber-repose.png \
+      $out/share/wallpapers/RoudixAmberRepose/contents/images/2560x1440.png
+
+    convert $src/wallpapers/roudix-amber-repose.png \
+      -resize 400x225 \
+      $out/share/wallpapers/RoudixAmberRepose/contents/screenshot.png
+
+    cat <<JSONEOF > $out/share/wallpapers/RoudixAmberRepose/metadata.json
+{
+  "KPlugin": {
+    "Authors": [ { "Name": "Roudix" } ],
+    "Id": "RoudixAmberRepose",
+    "License": "AGPL-3.0+",
+    "Name": "Roudix Amber Repose",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Wallpaper/Images",
+  "X-KDE-PluginInfo-Name": "RoudixAmberRepose"
 }
 JSONEOF
 
@@ -462,6 +558,14 @@ JSONEOF
 <!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
 <wallpapers>
   <wallpaper deleted="false">
+    <name>Roudix Kaede Shrine</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-kaede-shrine.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
     <name>Roudix Ember Cove</name>
     <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-ember-cove.png</filename>
     <options>zoom</options>
@@ -488,6 +592,30 @@ JSONEOF
   <wallpaper deleted="false">
     <name>Roudix Emblem</name>
     <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-emblem.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Solstice</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-solstice.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Ember Halo</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-ember-halo.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Amber Repose</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-amber-repose.png</filename>
     <options>zoom</options>
     <shade_type>solid</shade_type>
     <pcolor>#14100D</pcolor>

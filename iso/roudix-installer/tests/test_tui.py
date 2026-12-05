@@ -165,6 +165,94 @@ class Questions(unittest.TestCase):
         self.assertIn("nvidia_beta", self.ids(s))
         self.assertIn("nvidia_kernel_source", self.ids(s))
 
+    def test_legacy_driver_replaces_the_source_questions(self):
+        """A legacy NVIDIA driver is built locally from nixpkgs on an xddxdd kernel: the source,
+        open-modules and beta questions are not asked, the branch one is."""
+        s = InstallState()
+        s.gpu = "nvidia"
+        s.nvidia_legacy = False
+        ids = self.ids(s)
+        for q in ("nvidia_kernel_source", "nvidia_driver_source", "nvidia_open", "nvidia_beta"):
+            self.assertIn(q, ids)
+        self.assertNotIn("nvidia_legacy_branch", ids)
+        s.nvidia_legacy = True
+        ids = self.ids(s)
+        for q in ("nvidia_kernel_source", "nvidia_driver_source", "nvidia_open", "nvidia_beta"):
+            self.assertNotIn(q, ids)
+        self.assertIn("nvidia_legacy_branch", ids)
+
+    def test_answering_legacy_moves_the_kernel_proposal_to_lts(self):
+        from roudix_installer.state import LEGACY_KERNEL
+        s = InstallState()
+        s.gpu = "nvidia"
+        s.kernel = "cachyos-latest-v3"
+        q = next(q for q in questions.build() if q.id == "nvidia_legacy")
+        q.store(s, True)
+        self.assertTrue(s.nvidia_legacy)
+        self.assertEqual(s.kernel, LEGACY_KERNEL)
+
+    def test_legacy_forces_the_sources(self):
+        from roudix_installer.state import nvidia_driver_source, nvidia_kernel_source, nvidia_uses_chaotic
+        s = InstallState()
+        s.gpu = "nvidia"
+        s.nvidia_kernel_source = s.nvidia_driver_source = "chaotic"
+        self.assertTrue(nvidia_uses_chaotic(s))
+        self.assertEqual((nvidia_kernel_source(s), nvidia_driver_source(s)), ("chaotic", "chaotic"))
+        s.nvidia_legacy = True
+        self.assertFalse(nvidia_uses_chaotic(s))
+        self.assertEqual((nvidia_kernel_source(s), nvidia_driver_source(s)), ("xddxdd", "nixpkgs"))
+        s.gpu = "amd"          # only on an nvidia host
+        self.assertEqual(nvidia_kernel_source(s), "chaotic")
+
+    def test_legacy_config_is_written_with_the_forced_sources(self):
+        from roudix_installer import config_gen
+        example = (ROOT / "hosts" / "roudix" / "local.nix.example").read_text()
+        s = InstallState()
+        s.gpu = "nvidia"
+        s.nvidia_legacy, s.nvidia_legacy_branch = True, "470"
+        s.nvidia_kernel_source = s.nvidia_driver_source = "chaotic"   # what the user had before
+        s.kernel = "nixpkgs-lts"
+        out = config_gen.patch_local_nix(s, example)
+        self.assertRegex(out, r'(?m)^\s*hardware\.nvidiaKernelSource\s*=\s*"xddxdd"')
+        self.assertRegex(out, r'(?m)^\s*hardware\.nvidiaDriverSource\s*=\s*"nixpkgs"')
+        self.assertRegex(out, r'(?m)^\s*hardware\.nvidiaLegacyBranch\s*=\s*"470"')
+        self.assertRegex(out, r'(?m)^\s*hardware\.myKernel\s*=\s*"nixpkgs-lts"')
+        self.assertEqual(config_gen.verify_local_nix(s, example, out), [])
+
+    def test_old_gpu_forces_cinnamon(self):
+        """TeraScale, nouveau and the NVIDIA legacy 470 / 390 branches have no decent Wayland: the
+        desktop is not asked, it is Cinnamon. 580 (Maxwell / Pascal) and recent GPUs choose freely."""
+        from roudix_installer.state import effective_desktop, wayland_poor_gpu
+        q = next(q for q in questions.build() if q.id == "desktop")
+        cases = [
+            (dict(gpu="amd-terascale"), True), (dict(gpu="nouveau"), True),
+            (dict(gpu="nvidia", nvidia_legacy=True, nvidia_legacy_branch="470"), True),
+            (dict(gpu="nvidia", nvidia_legacy=True, nvidia_legacy_branch="390"), True),
+            (dict(gpu="nvidia", nvidia_legacy=True, nvidia_legacy_branch="580"), False),
+            (dict(gpu="nvidia", nvidia_legacy=False, nvidia_legacy_branch="470"), False),   # branch ignored
+            (dict(gpu="amd-legacy"), False), (dict(gpu="amd"), False), (dict(gpu="intel"), False),
+        ]
+        for attrs, forced in cases:
+            s = InstallState()
+            s.desktop = "niri"
+            for k, v in attrs.items():
+                setattr(s, k, v)
+            self.assertEqual(wayland_poor_gpu(s.gpu, s.nvidia_legacy, s.nvidia_legacy_branch), forced, attrs)
+            self.assertEqual(q.force(s, questions.Ctx()), "cinnamon" if forced else None, attrs)
+            self.assertEqual(effective_desktop(s), "cinnamon" if forced else "niri", attrs)
+
+    def test_old_gpu_config_is_written_with_cinnamon(self):
+        from roudix_installer import config_gen
+        example = (ROOT / "hosts" / "roudix" / "local.nix.example").read_text()
+        s = InstallState()
+        s.gpu, s.desktop = "amd-terascale", "niri"      # a stale answer must not be written
+        out = config_gen.patch_local_nix(s, example)
+        self.assertRegex(out, r'(?m)^\s*roudix\.desktop\.type\s*=\s*"cinnamon"')
+        self.assertEqual(config_gen.verify_local_nix(s, example, out), [])
+        s.gpu = "amd"
+        out = config_gen.patch_local_nix(s, example)
+        self.assertRegex(out, r'(?m)^\s*roudix\.desktop\.type\s*=\s*"niri"')
+
     def test_dependent_questions(self):
         s = InstallState()
         s.gaming = False
