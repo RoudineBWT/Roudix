@@ -227,6 +227,22 @@ msgid "Noctalia's native Wayland file manager"
 msgstr "مدير ملفات Noctalia الأصلي لـ Wayland"
 
 #: roudix-switcher.py
+msgid "Text editor"
+msgstr "محرر النصوص"
+
+#: roudix-switcher.py
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr "محرر نصوص GNOME (Kate مع تكامل KDE)"
+
+#: roudix-switcher.py
+msgid "Code editor"
+msgstr "محرر الأكواد"
+
+#: roudix-switcher.py
+msgid "The editor picked on the Editor page"
+msgstr "المحرر المختار في صفحة المحرر"
+
+#: roudix-switcher.py
 msgid "Full-featured Matrix client"
 msgstr "عميل Matrix متكامل"
 
@@ -1132,6 +1148,10 @@ msgid "File Manager"
 msgstr "مدير الملفات"
 
 #: roudix-switcher.py
+msgid "Default Apps"
+msgstr "التطبيقات الافتراضية"
+
+#: roudix-switcher.py
 msgid "Chat Client"
 msgstr "عميل الدردشة"
 
@@ -1292,6 +1312,21 @@ msgstr ""
 #: roudix-switcher.py
 msgid "File manager"
 msgstr "مدير الملفات"
+
+#: roudix-switcher.py
+msgid ""
+"Which app opens links, folders, text files, images and videos. The file "
+"manager, video player, mail client and torrent client follow the choice made "
+"on their own page."
+msgstr "أي تطبيق يفتح الروابط والمجلدات والملفات النصية والصور ومقاطع الفيديو. يتبع مدير الملفات ومشغّل الفيديو وعميل البريد وعميل التورنت الاختيار الذي تم في صفحة كل منها."
+
+#: roudix-switcher.py
+msgid "Browser for links"
+msgstr "متصفح الروابط"
+
+#: roudix-switcher.py
+msgid "Text files"
+msgstr "الملفات النصية"
 
 #: roudix-switcher.py
 msgid "Matrix client"
@@ -1507,6 +1542,14 @@ msgstr ""
 "التغيير التالي لسمة/لون Noctalia المميز."
 
 #: roudix-switcher.py
+msgid "Default browser"
+msgstr "المتصفح الافتراضي"
+
+#: roudix-switcher.py
+msgid "Default app for text files"
+msgstr "التطبيق الافتراضي للملفات النصية"
+
+#: roudix-switcher.py
 msgid "Update interval"
 msgstr "الفاصل الزمني للتحديث"
 
@@ -1550,6 +1593,11 @@ msgstr "الألعاب معطّلة"
 #, python-brace-format
 msgid "{enabled}/{len} gaming apps enabled"
 msgstr "تم تفعيل {enabled}/{len} من تطبيقات الألعاب"
+
+#: roudix-switcher.py
+msgid ""
+"The first browser ticked on the Browser page (or Zen if it is the only one)"
+msgstr "أول متصفح تم تحديده في صفحة المتصفحات (أو Zen إذا كان الوحيد)"
 
 #: roudix-switcher.py
 msgid "<span color='gray'>No changes detected — nothing to do.</span>"

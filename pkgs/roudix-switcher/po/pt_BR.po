@@ -232,6 +232,22 @@ msgid "Noctalia's native Wayland file manager"
 msgstr "O gerenciador de arquivos Wayland nativo da Noctalia"
 
 #: roudix-switcher.py
+msgid "Text editor"
+msgstr "Editor de texto"
+
+#: roudix-switcher.py
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr "Editor de Texto do GNOME (Kate com a integração do KDE)"
+
+#: roudix-switcher.py
+msgid "Code editor"
+msgstr "Editor de código"
+
+#: roudix-switcher.py
+msgid "The editor picked on the Editor page"
+msgstr "O editor escolhido na página Editor"
+
+#: roudix-switcher.py
 msgid "Full-featured Matrix client"
 msgstr "Cliente Matrix completo"
 
@@ -1159,6 +1175,10 @@ msgid "File Manager"
 msgstr "Gerenciador de arquivos"
 
 #: roudix-switcher.py
+msgid "Default Apps"
+msgstr "Aplicativos padrão"
+
+#: roudix-switcher.py
 msgid "Chat Client"
 msgstr "Cliente de chat"
 
@@ -1321,6 +1341,21 @@ msgstr ""
 #: roudix-switcher.py
 msgid "File manager"
 msgstr "Gerenciador de arquivos"
+
+#: roudix-switcher.py
+msgid ""
+"Which app opens links, folders, text files, images and videos. The file "
+"manager, video player, mail client and torrent client follow the choice made "
+"on their own page."
+msgstr "Qual aplicativo abre links, pastas, arquivos de texto, imagens e vídeos. O gerenciador de arquivos, o reprodutor de vídeo, o cliente de e-mail e o cliente de torrent seguem a escolha feita na própria página."
+
+#: roudix-switcher.py
+msgid "Browser for links"
+msgstr "Navegador para links"
+
+#: roudix-switcher.py
+msgid "Text files"
+msgstr "Arquivos de texto"
 
 #: roudix-switcher.py
 msgid "Matrix client"
@@ -1540,6 +1575,14 @@ msgstr ""
 "acontece na próxima mudança de tema/destaque do Noctalia."
 
 #: roudix-switcher.py
+msgid "Default browser"
+msgstr "Navegador padrão"
+
+#: roudix-switcher.py
+msgid "Default app for text files"
+msgstr "Aplicativo padrão para arquivos de texto"
+
+#: roudix-switcher.py
 msgid "Update interval"
 msgstr "Intervalo de atualização"
 
@@ -1583,6 +1626,11 @@ msgstr "Jogos desativados"
 #, python-brace-format
 msgid "{enabled}/{len} gaming apps enabled"
 msgstr "{enabled}/{len} aplicativos de jogos ativados"
+
+#: roudix-switcher.py
+msgid ""
+"The first browser ticked on the Browser page (or Zen if it is the only one)"
+msgstr "O primeiro navegador marcado na página Navegador (ou o Zen, se for o único)"
 
 #: roudix-switcher.py
 msgid "<span color='gray'>No changes detected — nothing to do.</span>"

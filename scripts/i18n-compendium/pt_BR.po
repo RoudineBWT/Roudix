@@ -452,3 +452,102 @@ msgstr "Esta GPU executa mal ou não executa os compositores Wayland, então o C
 
 msgid "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used whatever roudix.desktop.type says (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr "nota: esta GPU executa mal ou não executa os compositores Wayland: o Cinnamon (X11) é usado independentemente de roudix.desktop.type (roudix.desktop.forceCinnamonOnLegacyGpu = false para desativar)"
+
+msgid "Resolution"
+msgstr "Resolução"
+
+msgid "Refresh rate"
+msgstr "Taxa de atualização"
+
+msgid "Screens reset — rebuild required."
+msgstr "Telas redefinidas — rebuild necessário."
+
+msgid "Drag a screen to arrange them (they snap to each other's edges). Changes are applied by “Save” then “Rebuild”."
+msgstr "Arraste uma tela para organizá-las (elas se encaixam nas bordas das outras). As alterações são aplicadas com “Salvar” e depois “Rebuild”."
+
+msgid "Unsaved changes"
+msgstr "Alterações não salvas"
+
+msgid "Discard"
+msgstr "Descartar"
+
+msgid "Custom mode (2560x1440@144)"
+msgstr "Modo personalizado (2560x1440@144)"
+
+msgid "Scale"
+msgstr "Escala"
+
+msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
+msgstr "1× = sem zoom. Valores fracionários (1,25; 1,5…) são aceitos."
+
+msgid "Orientation"
+msgstr "Orientação"
+
+msgid "Flip"
+msgstr "Espelhar"
+
+msgid "Mirror the image horizontally"
+msgstr "Espelha a imagem horizontalmente"
+
+msgid "Fullscreen only"
+msgstr "Somente em tela cheia"
+
+msgid "Variable refresh rate"
+msgstr "Taxa de atualização variável (VRR)"
+
+msgid "FreeSync / G-Sync (the monitor must support it)"
+msgstr "FreeSync / G-Sync (o monitor precisa ter suporte)"
+
+msgid "Position"
+msgstr "Posição"
+
+msgid "In logical pixels, from the top-left corner. Drag the screens above, or type exact values here."
+msgstr "Em pixels lógicos, a partir do canto superior esquerdo. Arraste as telas acima ou digite valores exatos aqui."
+
+msgid "Not detected — the compositor must be running. Use the custom mode below."
+msgstr "Não detectado — o compositor precisa estar em execução. Use o modo personalizado abaixo."
+
+msgid "position"
+msgstr "posição"
+
+msgid "position: use x,y (e.g. 1920,0)"
+msgstr "posição: use x,y (ex.: 1920,0)"
+
+msgid "Position x,y (logical pixels, from the top-left corner)"
+msgstr "Posição x,y (pixels lógicos, a partir do canto superior esquerdo)"
+
+msgid "e edit (resolution, scale, rotation, position{names}) · r back to the output's defaults"
+msgstr "e editar (resolução, escala, rotação, posição{names}) · r voltar aos valores padrão da saída"
+
+msgid "Text editor"
+msgstr "Editor de texto"
+
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr "Editor de Texto do GNOME (Kate com a integração do KDE)"
+
+msgid "Code editor"
+msgstr "Editor de código"
+
+msgid "The editor picked on the Editor page"
+msgstr "O editor escolhido na página Editor"
+
+msgid "Default Apps"
+msgstr "Aplicativos padrão"
+
+msgid "Browser for links"
+msgstr "Navegador para links"
+
+msgid "Text files"
+msgstr "Arquivos de texto"
+
+msgid "Default browser"
+msgstr "Navegador padrão"
+
+msgid "Default app for text files"
+msgstr "Aplicativo padrão para arquivos de texto"
+
+msgid "Which app opens links, folders, text files, images and videos. The file manager, video player, mail client and torrent client follow the choice made on their own page."
+msgstr "Qual aplicativo abre links, pastas, arquivos de texto, imagens e vídeos. O gerenciador de arquivos, o reprodutor de vídeo, o cliente de e-mail e o cliente de torrent seguem a escolha feita na própria página."
+
+msgid "The first browser ticked on the Browser page (or Zen if it is the only one)"
+msgstr "O primeiro navegador marcado na página Navegador (ou o Zen, se for o único)"

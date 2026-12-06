@@ -90,8 +90,18 @@ msgstr ""
 msgid "Opacity: a number between 0 and 1"
 msgstr ""
 
-#: roudix-config-gui.py roudix-config.py
-msgid "Output"
+#: roudix-config-gui.py
+msgid ""
+"Drag a screen to arrange them (they snap to each other's edges). Changes are "
+"applied by “Save” then “Rebuild”."
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Unsaved changes"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Discard"
 msgstr ""
 
 #: roudix-config-gui.py
@@ -99,28 +109,65 @@ msgid "Display"
 msgstr ""
 
 #: roudix-config-gui.py
-#, python-brace-format
-msgid "The mode format is {example}"
+msgid "Resolution"
 msgstr ""
 
 #: roudix-config-gui.py
-msgid "Detected modes (the compositor must be running)"
+msgid "Refresh rate"
 msgstr ""
 
 #: roudix-config-gui.py
-msgid "(pick one)"
+msgid "Custom mode (2560x1440@144)"
 msgstr ""
 
 #: roudix-config-gui.py
-msgid "Resolution / refresh rate"
+msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Scale"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Orientation"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Flip"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Mirror the image horizontally"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Fullscreen only"
+msgstr ""
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "Off"
+msgstr ""
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "On"
 msgstr ""
 
 #: roudix-config-gui.py roudix-config.py
-msgid "Scale (0.25 to 4)"
+msgid "Variable refresh rate"
 msgstr ""
 
-#: roudix-config-gui.py roudix-config.py
-msgid "Rotation"
+#: roudix-config-gui.py
+msgid "FreeSync / G-Sync (the monitor must support it)"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid ""
+"In logical pixels, from the top-left corner. Drag the screens above, or type "
+"exact values here."
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Position"
 msgstr ""
 
 #: roudix-config-gui.py
@@ -138,28 +185,31 @@ msgstr ""
 msgid "This screen's workspace names"
 msgstr ""
 
+#: roudix-config-gui.py
+msgid "Restore this screen's default values"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Default"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid ""
+"Not detected — the compositor must be running. Use the custom mode below."
+msgstr ""
+
 #: roudix-config-gui.py roudix-config.py
-msgid " (current)"
+#, python-brace-format
+msgid "{n} saved — rebuild required."
 msgstr ""
 
 #: roudix-config-gui.py
-msgid "Pick a screen"
-msgstr ""
-
-#: roudix-config-gui.py roudix_config_backends.py
-msgid "Mode: use 2560x1440 or 2560x1440@240"
+#, python-brace-format
+msgid "{name} reset — rebuild required."
 msgstr ""
 
 #: roudix-config-gui.py
-msgid "Scale: a number"
-msgstr ""
-
-#: roudix-config-gui.py
-msgid "Scale between 0.25 and 4"
-msgstr ""
-
-#: roudix-config-gui.py
-msgid "Nothing to save"
+msgid "Screens reset — rebuild required."
 msgstr ""
 
 #: roudix-config-gui.py
@@ -321,29 +371,6 @@ msgstr ""
 msgid "  ·  title: {m}"
 msgstr ""
 
-#: roudix-config-gui.py
-#, python-brace-format
-msgid "{get} · scale {get2} · rotation {get3}"
-msgstr ""
-
-#: roudix-config-gui.py roudix-config.py
-msgid "dynamic"
-msgstr ""
-
-#: roudix-config-gui.py
-msgid ""
-"\n"
-"workspaces: "
-msgstr ""
-
-#: roudix-config-gui.py
-msgid "Default"
-msgstr ""
-
-#: roudix-config-gui.py
-msgid "Restore this screen's default values"
-msgstr ""
-
 #: roudix-config-gui.py roudix-config.py
 msgid "Shortcuts reset — rebuild required."
 msgstr ""
@@ -363,16 +390,6 @@ msgstr ""
 
 #: roudix-config-gui.py roudix-config.py
 msgid "Rule deleted — rebuild required."
-msgstr ""
-
-#: roudix-config-gui.py roudix-config.py
-#, python-brace-format
-msgid "{n} saved — rebuild required."
-msgstr ""
-
-#: roudix-config-gui.py
-#, python-brace-format
-msgid "{name} reset — rebuild required."
 msgstr ""
 
 #: roudix-config-gui.py roudix-config.py
@@ -419,11 +436,27 @@ msgid "Screen — Ctrl+S save · Esc cancel"
 msgstr ""
 
 #: roudix-config.py
+msgid "Output"
+msgstr ""
+
+#: roudix-config.py
 msgid "Resolution / refresh rate (detected modes when the compositor runs)"
 msgstr ""
 
 #: roudix-config.py
 msgid "(pick a mode)"
+msgstr ""
+
+#: roudix-config.py
+msgid "Scale (0.25 to 4)"
+msgstr ""
+
+#: roudix-config.py
+msgid "Rotation"
+msgstr ""
+
+#: roudix-config.py
+msgid "Position x,y (logical pixels, from the top-left corner)"
 msgstr ""
 
 #: roudix-config.py
@@ -441,6 +474,10 @@ msgid ""
 msgstr ""
 
 #: roudix-config.py
+msgid " (current)"
+msgstr ""
+
+#: roudix-config.py
 msgid "pick an output"
 msgstr ""
 
@@ -454,6 +491,10 @@ msgstr ""
 
 #: roudix-config.py
 msgid "scale between 0.25 and 4"
+msgstr ""
+
+#: roudix-config.py
+msgid "position: use x,y (e.g. 1920,0)"
 msgstr ""
 
 #: roudix-config.py
@@ -538,7 +579,8 @@ msgstr ""
 #: roudix-config.py
 #, python-brace-format
 msgid ""
-"e edit (resolution, scale, rotation{names}) · r back to the output's defaults"
+"e edit (resolution, scale, rotation, position{names}) · r back to the "
+"output's defaults"
 msgstr ""
 
 #: roudix-config.py
@@ -580,6 +622,10 @@ msgid "output"
 msgstr ""
 
 #: roudix-config.py
+msgid "position"
+msgstr ""
+
+#: roudix-config.py
 msgid "rotation"
 msgstr ""
 
@@ -601,6 +647,10 @@ msgstr ""
 
 #: roudix-config.py
 msgid "value"
+msgstr ""
+
+#: roudix-config.py
+msgid "dynamic"
 msgstr ""
 
 #: roudix-config.py
@@ -858,6 +908,10 @@ msgid "Hide the shortcut overlay at startup"
 msgstr ""
 
 #: roudix_config_backends.py
+msgid "Mode: use 2560x1440 or 2560x1440@240"
+msgstr ""
+
+#: roudix_config_backends.py
 msgid "e.g. Mod+Q, Mod+Shift+Return, XF86AudioMute"
 msgstr ""
 
@@ -963,14 +1017,6 @@ msgstr ""
 
 #: roudix_config_core.py
 msgid "Fullscreen"
-msgstr ""
-
-#: roudix_config_core.py
-msgid "Off"
-msgstr ""
-
-#: roudix_config_core.py
-msgid "On"
 msgstr ""
 
 #: roudix_config_core.py

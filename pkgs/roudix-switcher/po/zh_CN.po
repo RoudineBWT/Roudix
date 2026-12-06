@@ -226,6 +226,22 @@ msgid "Noctalia's native Wayland file manager"
 msgstr "Noctalia 的原生 Wayland 文件管理器"
 
 #: roudix-switcher.py
+msgid "Text editor"
+msgstr "文本编辑器"
+
+#: roudix-switcher.py
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr "GNOME 文本编辑器(Kate,集成 KDE)"
+
+#: roudix-switcher.py
+msgid "Code editor"
+msgstr "代码编辑器"
+
+#: roudix-switcher.py
+msgid "The editor picked on the Editor page"
+msgstr "在“编辑器”页面选择的编辑器"
+
+#: roudix-switcher.py
 msgid "Full-featured Matrix client"
 msgstr "功能完整的 Matrix 客户端"
 
@@ -1118,6 +1134,10 @@ msgid "File Manager"
 msgstr "文件管理器"
 
 #: roudix-switcher.py
+msgid "Default Apps"
+msgstr "默认应用"
+
+#: roudix-switcher.py
 msgid "Chat Client"
 msgstr "聊天客户端"
 
@@ -1274,6 +1294,21 @@ msgstr ""
 #: roudix-switcher.py
 msgid "File manager"
 msgstr "文件管理器"
+
+#: roudix-switcher.py
+msgid ""
+"Which app opens links, folders, text files, images and videos. The file "
+"manager, video player, mail client and torrent client follow the choice made "
+"on their own page."
+msgstr "由哪个应用打开链接、文件夹、文本文件、图片和视频。文件管理器、视频播放器、邮件客户端和种子客户端遵循各自页面中的选择。"
+
+#: roudix-switcher.py
+msgid "Browser for links"
+msgstr "用于链接的浏览器"
+
+#: roudix-switcher.py
+msgid "Text files"
+msgstr "文本文件"
 
 #: roudix-switcher.py
 msgid "Matrix client"
@@ -1486,6 +1521,14 @@ msgstr ""
 "选择器。使用 Tela 时，首次重新着色会在下一次 Noctalia 主题/强调色更改时发生。"
 
 #: roudix-switcher.py
+msgid "Default browser"
+msgstr "默认浏览器"
+
+#: roudix-switcher.py
+msgid "Default app for text files"
+msgstr "文本文件的默认应用"
+
+#: roudix-switcher.py
 msgid "Update interval"
 msgstr "更新间隔"
 
@@ -1529,6 +1572,11 @@ msgstr "游戏已禁用"
 #, python-brace-format
 msgid "{enabled}/{len} gaming apps enabled"
 msgstr "已启用 {enabled}/{len} 个游戏应用"
+
+#: roudix-switcher.py
+msgid ""
+"The first browser ticked on the Browser page (or Zen if it is the only one)"
+msgstr "“浏览器”页面中勾选的第一个浏览器(如果只有 Zen,则为 Zen)"
 
 #: roudix-switcher.py
 msgid "<span color='gray'>No changes detected — nothing to do.</span>"

@@ -87,38 +87,85 @@ msgstr "截图和录屏"
 msgid "Opacity: a number between 0 and 1"
 msgstr "不透明度：0 到 1 之间的数字"
 
-#: roudix-config-gui.py roudix-config.py
-msgid "Output"
-msgstr "输出"
+#: roudix-config-gui.py
+msgid ""
+"Drag a screen to arrange them (they snap to each other's edges). Changes are "
+"applied by “Save” then “Rebuild”."
+msgstr "拖动屏幕来排列它们（会吸附到其他屏幕的边缘）。先点“保存”，再点“Rebuild”即可应用更改。"
+
+#: roudix-config-gui.py
+msgid "Unsaved changes"
+msgstr "有未保存的更改"
+
+#: roudix-config-gui.py
+msgid "Discard"
+msgstr "放弃更改"
 
 #: roudix-config-gui.py
 msgid "Display"
 msgstr "显示"
 
 #: roudix-config-gui.py
-#, python-brace-format
-msgid "The mode format is {example}"
-msgstr "模式格式为 {example}"
+msgid "Resolution"
+msgstr "分辨率"
 
 #: roudix-config-gui.py
-msgid "Detected modes (the compositor must be running)"
-msgstr "检测到的模式（合成器必须正在运行）"
+msgid "Refresh rate"
+msgstr "刷新率"
 
 #: roudix-config-gui.py
-msgid "(pick one)"
-msgstr "（请选择）"
+msgid "Custom mode (2560x1440@144)"
+msgstr "自定义模式（2560x1440@144）"
 
 #: roudix-config-gui.py
-msgid "Resolution / refresh rate"
-msgstr "分辨率 / 刷新率"
+msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
+msgstr "1× = 不缩放。支持小数值（1.25、1.5…）。"
+
+#: roudix-config-gui.py
+msgid "Scale"
+msgstr "缩放"
+
+#: roudix-config-gui.py
+msgid "Orientation"
+msgstr "方向"
+
+#: roudix-config-gui.py
+msgid "Flip"
+msgstr "镜像"
+
+#: roudix-config-gui.py
+msgid "Mirror the image horizontally"
+msgstr "水平镜像显示图像"
+
+#: roudix-config-gui.py
+msgid "Fullscreen only"
+msgstr "仅全屏时"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "Off"
+msgstr "关闭"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "On"
+msgstr "开启"
 
 #: roudix-config-gui.py roudix-config.py
-msgid "Scale (0.25 to 4)"
-msgstr "缩放（0.25 到 4）"
+msgid "Variable refresh rate"
+msgstr "可变刷新率（VRR）"
 
-#: roudix-config-gui.py roudix-config.py
-msgid "Rotation"
-msgstr "旋转"
+#: roudix-config-gui.py
+msgid "FreeSync / G-Sync (the monitor must support it)"
+msgstr "FreeSync / G-Sync（显示器需支持）"
+
+#: roudix-config-gui.py
+msgid ""
+"In logical pixels, from the top-left corner. Drag the screens above, or type "
+"exact values here."
+msgstr "以逻辑像素为单位，从左上角算起。可拖动上方的屏幕，或在此输入精确数值。"
+
+#: roudix-config-gui.py
+msgid "Position"
+msgstr "位置"
 
 #: roudix-config-gui.py
 msgid "Workspaces"
@@ -137,29 +184,32 @@ msgstr ""
 msgid "This screen's workspace names"
 msgstr "此屏幕的 workspace 名称"
 
+#: roudix-config-gui.py
+msgid "Restore this screen's default values"
+msgstr "恢复此屏幕的默认值"
+
+#: roudix-config-gui.py
+msgid "Default"
+msgstr "默认"
+
+#: roudix-config-gui.py
+msgid ""
+"Not detected — the compositor must be running. Use the custom mode below."
+msgstr "未检测到 — 合成器必须正在运行。请使用下方的自定义模式。"
+
 #: roudix-config-gui.py roudix-config.py
-msgid " (current)"
-msgstr "（当前）"
+#, python-brace-format
+msgid "{n} saved — rebuild required."
+msgstr "{n} 已保存 — 需要 rebuild。"
 
 #: roudix-config-gui.py
-msgid "Pick a screen"
-msgstr "选择一个屏幕"
-
-#: roudix-config-gui.py roudix_config_backends.py
-msgid "Mode: use 2560x1440 or 2560x1440@240"
-msgstr "模式：使用 2560x1440 或 2560x1440@240"
+#, python-brace-format
+msgid "{name} reset — rebuild required."
+msgstr "{name} 已重置 — 需要 rebuild。"
 
 #: roudix-config-gui.py
-msgid "Scale: a number"
-msgstr "缩放：一个数字"
-
-#: roudix-config-gui.py
-msgid "Scale between 0.25 and 4"
-msgstr "缩放介于 0.25 和 4 之间"
-
-#: roudix-config-gui.py
-msgid "Nothing to save"
-msgstr "没有需要保存的内容"
+msgid "Screens reset — rebuild required."
+msgstr "屏幕已重置 — 需要 rebuild。"
 
 #: roudix-config-gui.py
 msgid "Shortcut"
@@ -328,31 +378,6 @@ msgstr "使用 + 按钮添加一条"
 msgid "  ·  title: {m}"
 msgstr "  ·  标题：{m}"
 
-#: roudix-config-gui.py
-#, python-brace-format
-msgid "{get} · scale {get2} · rotation {get3}"
-msgstr "{get} · 缩放 {get2} · 旋转 {get3}"
-
-#: roudix-config-gui.py roudix-config.py
-msgid "dynamic"
-msgstr "动态"
-
-#: roudix-config-gui.py
-msgid ""
-"\n"
-"workspaces: "
-msgstr ""
-"\n"
-"workspaces："
-
-#: roudix-config-gui.py
-msgid "Default"
-msgstr "默认"
-
-#: roudix-config-gui.py
-msgid "Restore this screen's default values"
-msgstr "恢复此屏幕的默认值"
-
 #: roudix-config-gui.py roudix-config.py
 msgid "Shortcuts reset — rebuild required."
 msgstr "快捷键已重置 — 需要 rebuild。"
@@ -373,16 +398,6 @@ msgstr "规则已保存 — 需要 rebuild。"
 #: roudix-config-gui.py roudix-config.py
 msgid "Rule deleted — rebuild required."
 msgstr "规则已删除 — 需要 rebuild。"
-
-#: roudix-config-gui.py roudix-config.py
-#, python-brace-format
-msgid "{n} saved — rebuild required."
-msgstr "{n} 已保存 — 需要 rebuild。"
-
-#: roudix-config-gui.py
-#, python-brace-format
-msgid "{name} reset — rebuild required."
-msgstr "{name} 已重置 — 需要 rebuild。"
 
 #: roudix-config-gui.py roudix-config.py
 #, python-brace-format
@@ -428,12 +443,28 @@ msgid "Screen — Ctrl+S save · Esc cancel"
 msgstr "屏幕 — Ctrl+S 保存 · Esc 取消"
 
 #: roudix-config.py
+msgid "Output"
+msgstr "输出"
+
+#: roudix-config.py
 msgid "Resolution / refresh rate (detected modes when the compositor runs)"
 msgstr "分辨率 / 刷新率（合成器运行时显示检测到的模式）"
 
 #: roudix-config.py
 msgid "(pick a mode)"
 msgstr "（选择一个模式）"
+
+#: roudix-config.py
+msgid "Scale (0.25 to 4)"
+msgstr "缩放（0.25 到 4）"
+
+#: roudix-config.py
+msgid "Rotation"
+msgstr "旋转"
+
+#: roudix-config.py
+msgid "Position x,y (logical pixels, from the top-left corner)"
+msgstr "位置 x,y（逻辑像素，从左上角算起）"
 
 #: roudix-config.py
 msgid "This screen's workspace names, separated by spaces"
@@ -452,6 +483,10 @@ msgstr ""
 "转到该屏幕。"
 
 #: roudix-config.py
+msgid " (current)"
+msgstr "（当前）"
+
+#: roudix-config.py
 msgid "pick an output"
 msgstr "选择一个输出"
 
@@ -466,6 +501,10 @@ msgstr "缩放：一个数字"
 #: roudix-config.py
 msgid "scale between 0.25 and 4"
 msgstr "缩放介于 0.25 和 4 之间"
+
+#: roudix-config.py
+msgid "position: use x,y (e.g. 1920,0)"
+msgstr "位置：请使用 x,y（例如 1920,0）"
 
 #: roudix-config.py
 msgid "nothing to save"
@@ -551,8 +590,9 @@ msgstr "，workspace 名称"
 #: roudix-config.py
 #, python-brace-format
 msgid ""
-"e edit (resolution, scale, rotation{names}) · r back to the output's defaults"
-msgstr "e 编辑（分辨率、缩放、旋转{names}） · r 恢复该输出的默认值"
+"e edit (resolution, scale, rotation, position{names}) · r back to the "
+"output's defaults"
+msgstr "e 编辑（分辨率、缩放、旋转、位置{names}）· r 恢复该输出的默认值"
 
 #: roudix-config.py
 #, python-brace-format
@@ -600,6 +640,10 @@ msgid "output"
 msgstr "输出"
 
 #: roudix-config.py
+msgid "position"
+msgstr "位置"
+
+#: roudix-config.py
 msgid "rotation"
 msgstr "旋转"
 
@@ -622,6 +666,10 @@ msgstr "设置项"
 #: roudix-config.py
 msgid "value"
 msgstr "值"
+
+#: roudix-config.py
+msgid "dynamic"
+msgstr "动态"
 
 #: roudix-config.py
 #, python-brace-format
@@ -878,6 +926,10 @@ msgid "Hide the shortcut overlay at startup"
 msgstr "启动时隐藏快捷键提示层"
 
 #: roudix_config_backends.py
+msgid "Mode: use 2560x1440 or 2560x1440@240"
+msgstr "模式：使用 2560x1440 或 2560x1440@240"
+
+#: roudix_config_backends.py
 msgid "e.g. Mod+Q, Mod+Shift+Return, XF86AudioMute"
 msgstr "例如 Mod+Q、Mod+Shift+Return、XF86AudioMute"
 
@@ -991,14 +1043,6 @@ msgid "Fullscreen"
 msgstr "全屏"
 
 #: roudix_config_core.py
-msgid "Off"
-msgstr "关闭"
-
-#: roudix_config_core.py
-msgid "On"
-msgstr "开启"
-
-#: roudix_config_core.py
 msgid "Hidden from captures"
 msgstr "在截图和录屏中隐藏"
 
@@ -1074,3 +1118,33 @@ msgstr "Nix 语法有效"
 #: roudix_config_core.py
 msgid "syntax error"
 msgstr "语法错误"
+
+#, python-brace-format
+#~ msgid "The mode format is {example}"
+#~ msgstr "模式格式为 {example}"
+
+#~ msgid "(pick one)"
+#~ msgstr "（请选择）"
+
+#~ msgid "Pick a screen"
+#~ msgstr "选择一个屏幕"
+
+#~ msgid "Scale: a number"
+#~ msgstr "缩放：一个数字"
+
+#~ msgid "Scale between 0.25 and 4"
+#~ msgstr "缩放介于 0.25 和 4 之间"
+
+#~ msgid "Nothing to save"
+#~ msgstr "没有需要保存的内容"
+
+#, python-brace-format
+#~ msgid "{get} · scale {get2} · rotation {get3}"
+#~ msgstr "{get} · 缩放 {get2} · 旋转 {get3}"
+
+#~ msgid ""
+#~ "\n"
+#~ "workspaces: "
+#~ msgstr ""
+#~ "\n"
+#~ "workspaces："

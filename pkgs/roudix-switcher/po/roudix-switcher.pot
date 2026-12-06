@@ -218,6 +218,22 @@ msgid "Noctalia's native Wayland file manager"
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Text editor"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Code editor"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "The editor picked on the Editor page"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Full-featured Matrix client"
 msgstr ""
 
@@ -1097,6 +1113,10 @@ msgid "File Manager"
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Default Apps"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Chat Client"
 msgstr ""
 
@@ -1245,6 +1265,21 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "File manager"
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
+"Which app opens links, folders, text files, images and videos. The file "
+"manager, video player, mail client and torrent client follow the choice made "
+"on their own page."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Browser for links"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Text files"
 msgstr ""
 
 #: roudix-switcher.py
@@ -1440,6 +1475,14 @@ msgid ""
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Default browser"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Default app for text files"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Update interval"
 msgstr ""
 
@@ -1482,6 +1525,11 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid "{enabled}/{len} gaming apps enabled"
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
+"The first browser ticked on the Browser page (or Zen if it is the only one)"
 msgstr ""
 
 #: roudix-switcher.py

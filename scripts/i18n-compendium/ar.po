@@ -452,3 +452,102 @@ msgstr "يشغّل هذا المعالج الرسومي مركّبات Wayland �
 
 msgid "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used whatever roudix.desktop.type says (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr "ملاحظة: يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا: يُستخدم Cinnamon (X11) مهما كانت قيمة roudix.desktop.type (roudix.desktop.forceCinnamonOnLegacyGpu = false لإلغاء ذلك)"
+
+msgid "Resolution"
+msgstr "الدقة"
+
+msgid "Refresh rate"
+msgstr "معدل التحديث"
+
+msgid "Screens reset — rebuild required."
+msgstr "أُعيد تعيين الشاشات — يلزم rebuild."
+
+msgid "Drag a screen to arrange them (they snap to each other's edges). Changes are applied by “Save” then “Rebuild”."
+msgstr "اسحب الشاشات لترتيبها (تلتصق بحواف بعضها). تُطبَّق التغييرات بـ «حفظ» ثم «Rebuild»."
+
+msgid "Unsaved changes"
+msgstr "تغييرات غير محفوظة"
+
+msgid "Discard"
+msgstr "تجاهل التغييرات"
+
+msgid "Custom mode (2560x1440@144)"
+msgstr "وضع مخصص (2560x1440@144)"
+
+msgid "Scale"
+msgstr "المقياس"
+
+msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
+msgstr "1× = بدون تكبير. القيم الكسرية (1.25، 1.5…) مدعومة."
+
+msgid "Orientation"
+msgstr "الاتجاه"
+
+msgid "Flip"
+msgstr "قلب"
+
+msgid "Mirror the image horizontally"
+msgstr "يعكس الصورة أفقيًا"
+
+msgid "Fullscreen only"
+msgstr "في وضع ملء الشاشة فقط"
+
+msgid "Variable refresh rate"
+msgstr "معدل التحديث المتغير (VRR)"
+
+msgid "FreeSync / G-Sync (the monitor must support it)"
+msgstr "FreeSync / G-Sync (يجب أن تدعمه الشاشة)"
+
+msgid "Position"
+msgstr "الموضع"
+
+msgid "In logical pixels, from the top-left corner. Drag the screens above, or type exact values here."
+msgstr "بالبكسل المنطقي، من الزاوية العلوية اليسرى. اسحب الشاشات أعلاه أو اكتب قيمًا دقيقة هنا."
+
+msgid "Not detected — the compositor must be running. Use the custom mode below."
+msgstr "لم يتم الكشف — يجب أن يكون المُركِّب (compositor) قيد التشغيل. استخدم الوضع المخصص أدناه."
+
+msgid "position"
+msgstr "الموضع"
+
+msgid "position: use x,y (e.g. 1920,0)"
+msgstr "الموضع: استخدم x,y (مثل 1920,0)"
+
+msgid "Position x,y (logical pixels, from the top-left corner)"
+msgstr "الموضع x,y (بكسل منطقي، من الزاوية العلوية اليسرى)"
+
+msgid "e edit (resolution, scale, rotation, position{names}) · r back to the output's defaults"
+msgstr "e تعديل (الدقة، المقياس، التدوير، الموضع{names}) · r العودة إلى القيم الافتراضية للمخرج"
+
+msgid "Text editor"
+msgstr "محرر النصوص"
+
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr "محرر نصوص GNOME (Kate مع تكامل KDE)"
+
+msgid "Code editor"
+msgstr "محرر الأكواد"
+
+msgid "The editor picked on the Editor page"
+msgstr "المحرر المختار في صفحة المحرر"
+
+msgid "Default Apps"
+msgstr "التطبيقات الافتراضية"
+
+msgid "Browser for links"
+msgstr "متصفح الروابط"
+
+msgid "Text files"
+msgstr "الملفات النصية"
+
+msgid "Default browser"
+msgstr "المتصفح الافتراضي"
+
+msgid "Default app for text files"
+msgstr "التطبيق الافتراضي للملفات النصية"
+
+msgid "Which app opens links, folders, text files, images and videos. The file manager, video player, mail client and torrent client follow the choice made on their own page."
+msgstr "أي تطبيق يفتح الروابط والمجلدات والملفات النصية والصور ومقاطع الفيديو. يتبع مدير الملفات ومشغّل الفيديو وعميل البريد وعميل التورنت الاختيار الذي تم في صفحة كل منها."
+
+msgid "The first browser ticked on the Browser page (or Zen if it is the only one)"
+msgstr "أول متصفح تم تحديده في صفحة المتصفحات (أو Zen إذا كان الوحيد)"

@@ -203,6 +203,7 @@ def make_app():
             super().__init__()
             self.name0, self.names, self.cfg, self.live = name, names, cfg, live
             self.has_ws = backend().workspace_names
+            self.vrr_choices = backend().vrr_choices
 
         def compose(self) -> ComposeResult:
             with Vertical(id="box"):
@@ -218,6 +219,11 @@ def make_app():
                     yield Input(id="scale", placeholder="ex. 1 ou 1.25")
                     yield Label(tr("Rotation"))
                     yield Select([(t, t) for t in TRANSFORMS], id="transform", prompt=UNSET, allow_blank=True)
+                    yield Label(tr("Position x,y (logical pixels, from the top-left corner)"))
+                    yield Input(id="position", placeholder="ex. 1920,0")
+                    if self.vrr_choices:
+                        yield Label(tr("Variable refresh rate"))
+                        yield Select([(v, v) for v in self.vrr_choices], id="vrr", prompt=UNSET, allow_blank=True)
                     if self.has_ws:
                         yield Label(tr("This screen's workspace names, separated by spaces"))
                         yield Input(id="workspaces", placeholder=tr("e.g.  web code chat   (or icons)"))
@@ -237,6 +243,10 @@ def make_app():
             self.query_one("#mode", Input).value = str(cfg.get("mode", ""))
             self.query_one("#scale", Input).value = "" if "scale" not in cfg else str(cfg["scale"])
             put(self.query_one("#transform", Select), cfg.get("transform", BLANK))
+            pos = cfg.get("position")
+            self.query_one("#position", Input).value = f"{pos[0]},{pos[1]}" if isinstance(pos, list) and len(pos) == 2 else ""
+            if self.vrr_choices:
+                put(self.query_one("#vrr", Select), cfg.get("vrr", BLANK))
             if self.has_ws:
                 ws = cfg.get("workspaces")
                 self.query_one("#workspaces", Input).value = " ".join(ws) if isinstance(ws, list) else ""
@@ -269,6 +279,16 @@ def make_app():
             transform = chosen(self.query_one("#transform", Select))
             if transform:
                 ch["transform"] = transform
+            pos = self.query_one("#position", Input).value.strip()
+            if pos:
+                m = re.fullmatch(r"(-?\d+)\s*[,; ]\s*(-?\d+)", pos)
+                if not m:
+                    raise ValueError(tr("position: use x,y (e.g. 1920,0)"))
+                ch["position"] = [int(m.group(1)), int(m.group(2))]
+            if self.vrr_choices:
+                vrr = chosen(self.query_one("#vrr", Select))
+                if vrr:
+                    ch["vrr"] = vrr
             if self.has_ws:
                 ws = self.query_one("#workspaces", Input).value.split()
                 if ws:
@@ -410,7 +430,7 @@ def make_app():
                     yield Static(tr("a add · e edit · d delete"), classes="hint")
                 with TabPane(tr("Screens"), id="t-screens"):
                     yield DataTable(id="screens", cursor_type="row")
-                    yield Static(tr("e edit (resolution, scale, rotation{names}) · r back to the output's defaults").format(names=(tr(", workspace names") if B.workspace_names else "")), classes="hint")
+                    yield Static(tr("e edit (resolution, scale, rotation, position{names}) · r back to the output's defaults").format(names=(tr(", workspace names") if B.workspace_names else "")), classes="hint")
                 with TabPane(tr("Shortcuts"), id="t-binds"):
                     yield DataTable(id="binds", cursor_type="row")
                     if B.binds_mode == "keys":
@@ -434,7 +454,7 @@ def make_app():
         def on_mount(self) -> None:
             self.query_one("#rules", DataTable).add_columns("app_id", tr("title"), tr("settings"))
             self.query_one("#screens", DataTable).add_columns(
-                tr("output"), "mode", tr("scale"), tr("rotation"),
+                tr("output"), "mode", tr("scale"), tr("rotation"), tr("position"),
                 *(["workspaces"] if backend().workspace_names else []))
             self.query_one("#binds", DataTable).add_columns(tr("shortcut"), "action")
             self.query_one("#settings", DataTable).add_columns(tr("group"), tr("setting"), tr("value"))
@@ -468,7 +488,9 @@ def make_app():
             B = backend()
             for n in self.screen_names():
                 c = eff.get(n, {})
-                row = [n, str(c.get("mode", "auto")), str(c.get("scale", 1)), str(c.get("transform", "normal"))]
+                pos = c.get("position")
+                row = [n, str(c.get("mode", "auto")), str(c.get("scale", 1)), str(c.get("transform", "normal")),
+                       f"{pos[0]},{pos[1]}" if isinstance(pos, list) and len(pos) == 2 else "auto"]
                 if B.workspace_names:
                     ws = c.get("workspaces")
                     row.append(" ".join(ws) if isinstance(ws, list) else str(ws or tr("dynamic")))

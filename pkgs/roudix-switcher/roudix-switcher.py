@@ -429,6 +429,21 @@ def file_managers_for_shell(shell_id: str) -> list:
     """Return the file manager list appropriate for the given graphical shell."""
     return FILE_MANAGERS + (FILE_MANAGER_LUCIOLE if shell_id == "noctalia" else [])
 
+# ── Default apps (xdg mime associations) ──────────────────────────────────────
+# roudix.defaultApps.* (modules/system/apps/default-apps.nix). Only meaningful on
+# the bare compositors: GNOME / KDE / Cinnamon / COSMIC have their own
+# "Default applications" panel. The file manager, video player, mail and torrent
+# clients are not repeated here: they follow the choice of their own page.
+DEFAULT_APPS_SUPPORTED_DE = FILE_MANAGER_SUPPORTED_DE
+DEFAULT_APP_AUTO = "auto"   # written as `null`
+
+DEFAULT_TEXT_EDITORS = [
+    {"id": "text-editor", "name": tr("Text editor"),
+     "subtitle": tr("GNOME Text Editor (Kate with the KDE integration)")},
+    {"id": "code-editor", "name": tr("Code editor"),
+     "subtitle": tr("The editor picked on the Editor page")},
+]
+
 MATRIX_CLIENTS = [
     {"id": "element", "name": "Element", "subtitle": tr("Full-featured Matrix client"),      "icon": "element.svg"},
     {"id": "cinny",   "name": "Cinny",   "subtitle": tr("Lightweight Matrix client"),                 "icon": "cinny.svg"},
@@ -2164,6 +2179,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             ("browser",     tr("Browser"),          ["web-browser-symbolic", "network-workgroup-symbolic"]),
             ("login_shell", tr("Login Shell"),      ["system-run-symbolic", "utilities-terminal-symbolic"]),
             ("filemanager", tr("File Manager"),     ["folder-symbolic", "system-file-manager-symbolic"]),
+            ("default_apps", tr("Default Apps"),    ["preferences-desktop-default-applications-symbolic", "emblem-default-symbolic", "starred-symbolic"]),
             ("chat",        tr("Chat Client"),      ["chat-bubble-text-symbolic", "mail-message-new-symbolic"]),
             ("apps",        tr("Apps"),             ["view-app-grid-symbolic", "view-grid-symbolic", "applications-system-symbolic"]),
             ("drivers",     tr("Drivers"),          ["video-card-symbolic", "drive-harddisk-symbolic"]),
@@ -2643,6 +2659,44 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         self.content_stack.add_named(filemanager_page, "filemanager")
 
+        # ── "Default apps" page (niri/hyprland/mangowc/umbriel only) ───────
+        default_apps_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        default_apps_page.set_margin_top(4)
+        default_apps_page.set_margin_start(16)
+        default_apps_page.set_margin_end(16)
+        default_apps_page.set_margin_bottom(16)
+
+        self.default_apps_note = Gtk.Label(
+            label=tr("Which app opens links, folders, text files, images and videos. "
+                     "The file manager, video player, mail client and torrent client "
+                     "follow the choice made on their own page."),
+            halign=Gtk.Align.START,
+        )
+        self.default_apps_note.add_css_class("dim-label")
+        self.default_apps_note.set_wrap(True)
+        default_apps_page.append(self.default_apps_note)
+
+        initial_default_browsers = self._default_browser_items()
+        current_default_browser = get_active_string_option("roudix.defaultApps.browser", DEFAULT_APP_AUTO)
+        if current_default_browser not in {b["id"] for b in initial_default_browsers}:
+            current_default_browser = DEFAULT_APP_AUTO   # browser no longer installed
+        self.default_browser_selector = SelectorGroup(
+            tr("Browser for links"), initial_default_browsers, current_default_browser, dark)
+        default_apps_page.append(self.default_browser_selector)
+        # The choices follow the browsers ticked on the Browser page (and Zen).
+        for _sw in self.browser_group.switches.values():
+            _sw.connect("notify::active", self._sync_default_browser_items)
+        self.zen_switch.connect("notify::active", self._sync_default_browser_items)
+
+        current_default_text = get_active_string_option("roudix.defaultApps.textEditor", "text-editor")
+        if current_default_text not in {e["id"] for e in DEFAULT_TEXT_EDITORS}:
+            current_default_text = "text-editor"
+        self.default_texteditor_selector = SelectorGroup(
+            tr("Text files"), DEFAULT_TEXT_EDITORS, current_default_text, dark)
+        default_apps_page.append(self.default_texteditor_selector)
+
+        self.content_stack.add_named(default_apps_page, "default_apps")
+
         # ── "Chat Client" page ──────────────────────────────────────────────
         chat_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         chat_page.set_margin_top(4)
@@ -3117,6 +3171,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self._update_gaming_counter()
         self._update_integration_visibility(current_de)
         self._update_filemanager_visibility(current_de)
+        self._update_default_apps_visibility(current_de)
         self._update_icon_theme_visibility(current_de)
 
         # Options added after the original pages, handled by generic loops in
@@ -3128,6 +3183,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.extra_selectors = [
             {"widget": self.umbriel_effects_selector,     "key": "roudix.umbriel.effects",     "default": "roudix",
              "label": tr("Umbriel effects"),              "relevant": lambda de: de == "umbriel"},
+            {"widget": self.default_browser_selector,     "key": "roudix.defaultApps.browser", "default": DEFAULT_APP_AUTO,
+             "label": tr("Default browser"),              "relevant": lambda de: de in DEFAULT_APPS_SUPPORTED_DE,
+             "null_value": DEFAULT_APP_AUTO},
+            {"widget": self.default_texteditor_selector,  "key": "roudix.defaultApps.textEditor", "default": "text-editor",
+             "label": tr("Default app for text files"),   "relevant": lambda de: de in DEFAULT_APPS_SUPPORTED_DE},
             {"widget": self.password_manager_selector,    "key": "roudix.passwordManager",     "default": "none",
              "label": tr("Password manager"),             "relevant": lambda de: True},
             {"widget": self.office_selector,              "key": "roudix.office",              "default": "none",
@@ -3414,6 +3474,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             ],
             "login_shell": [(self.login_shell_selector, host_lists("roudix.shell"))],
             "filemanager": [(self.filemanager_selector, host_lists("roudix.fileManager"))],
+            "default_apps": [
+                (self.default_apps_note,           host_lists("roudix.defaultApps.browser", "roudix.defaultApps.textEditor")),
+                (self.default_browser_selector,    host_lists("roudix.defaultApps.browser")),
+                (self.default_texteditor_selector, host_lists("roudix.defaultApps.textEditor")),
+            ],
             "chat": [
                 (self.matrix_selector,   host_lists("roudix.matrixClient")),
                 (self.discord_selector,  host_lists("roudix.discord")),
@@ -3524,6 +3589,33 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         retombe sur Desktop si elle était sélectionnée."""
         supported = de_id in DESKTOP_INTEGRATION_SUPPORTED_DE
         row = self._category_rows["integration"]
+        row.set_visible(supported)
+        if not supported and self.category_list.get_selected_row() is row:
+            self.category_list.select_row(self._category_rows["desktop"])
+
+    def _default_browser_items(self) -> list:
+        """Choices for the default browser: "automatic" plus the browsers
+        currently ticked on the Browser page (and Zen when it is on)."""
+        items = [{"id": DEFAULT_APP_AUTO, "name": tr("Automatic"),
+                  "subtitle": tr("The first browser ticked on the Browser page (or Zen if it is the only one)")}]
+        states = self.browser_group.get_states()
+        items += [{"id": b["id"], "name": b["name"], "subtitle": ""}
+                  for b in BROWSERS if states.get(b["id"])]
+        if self.zen_switch.get_active():
+            items.append({"id": "zen", "name": "Zen Browser", "subtitle": ""})
+        return items
+
+    def _sync_default_browser_items(self, *_args):
+        """A browser was ticked/unticked (or Zen toggled): reconcile the list.
+        A browser that disappears while selected falls back to "automatic"."""
+        self.default_browser_selector.sync_items(self._default_browser_items())
+
+    def _update_default_apps_visibility(self, de_id: str):
+        """Cache la page Default Apps pour gnome/kde/cinnamon/cosmic (leur
+        panneau natif s'en charge) et retombe sur Desktop si elle était
+        sélectionnée."""
+        supported = de_id in DEFAULT_APPS_SUPPORTED_DE
+        row = self._category_rows["default_apps"]
         row.set_visible(supported)
         if not supported and self.category_list.get_selected_row() is row:
             self.category_list.select_row(self._category_rows["desktop"])
@@ -3732,6 +3824,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.shell_selector.set_visible(visible)
         self._update_integration_visibility(new_de)
         self._update_filemanager_visibility(new_de)
+        self._update_default_apps_visibility(new_de)
         self._update_icon_theme_visibility(new_de)
 
         scratchpad_visible = new_de in SCRATCHPAD_SUPPORTED_DE

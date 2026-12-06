@@ -452,3 +452,102 @@ msgstr "Эта видеокарта плохо работает с композ�
 
 msgid "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used whatever roudix.desktop.type says (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr "примечание: эта видеокарта плохо работает с композиторами Wayland или не работает вовсе: используется Cinnamon (X11) независимо от значения roudix.desktop.type (roudix.desktop.forceCinnamonOnLegacyGpu = false, чтобы отключить это)"
+
+msgid "Resolution"
+msgstr "Разрешение"
+
+msgid "Refresh rate"
+msgstr "Частота обновления"
+
+msgid "Screens reset — rebuild required."
+msgstr "Экраны сброшены — требуется rebuild."
+
+msgid "Drag a screen to arrange them (they snap to each other's edges). Changes are applied by “Save” then “Rebuild”."
+msgstr "Перетаскивайте экраны, чтобы расположить их (они прилипают к краям друг друга). Изменения применяются кнопкой «Сохранить», затем «Rebuild»."
+
+msgid "Unsaved changes"
+msgstr "Несохранённые изменения"
+
+msgid "Discard"
+msgstr "Отменить изменения"
+
+msgid "Custom mode (2560x1440@144)"
+msgstr "Свой режим (2560x1440@144)"
+
+msgid "Scale"
+msgstr "Масштаб"
+
+msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
+msgstr "1× = без масштабирования. Поддерживаются дробные значения (1,25; 1,5…)."
+
+msgid "Orientation"
+msgstr "Ориентация"
+
+msgid "Flip"
+msgstr "Отражение"
+
+msgid "Mirror the image horizontally"
+msgstr "Отражает изображение по горизонтали"
+
+msgid "Fullscreen only"
+msgstr "Только в полноэкранном режиме"
+
+msgid "Variable refresh rate"
+msgstr "Переменная частота обновления (VRR)"
+
+msgid "FreeSync / G-Sync (the monitor must support it)"
+msgstr "FreeSync / G-Sync (монитор должен это поддерживать)"
+
+msgid "Position"
+msgstr "Положение"
+
+msgid "In logical pixels, from the top-left corner. Drag the screens above, or type exact values here."
+msgstr "В логических пикселях от верхнего левого угла. Перетаскивайте экраны выше или введите точные значения здесь."
+
+msgid "Not detected — the compositor must be running. Use the custom mode below."
+msgstr "Не обнаружено — композитор должен быть запущен. Используйте свой режим ниже."
+
+msgid "position"
+msgstr "положение"
+
+msgid "position: use x,y (e.g. 1920,0)"
+msgstr "положение: используйте x,y (напр. 1920,0)"
+
+msgid "Position x,y (logical pixels, from the top-left corner)"
+msgstr "Положение x,y (логические пиксели от верхнего левого угла)"
+
+msgid "e edit (resolution, scale, rotation, position{names}) · r back to the output's defaults"
+msgstr "e изменить (разрешение, масштаб, поворот, положение{names}) · r вернуть значения выхода по умолчанию"
+
+msgid "Text editor"
+msgstr "Текстовый редактор"
+
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr "Текстовый редактор GNOME (Kate с интеграцией KDE)"
+
+msgid "Code editor"
+msgstr "Редактор кода"
+
+msgid "The editor picked on the Editor page"
+msgstr "Редактор, выбранный на странице «Редактор»"
+
+msgid "Default Apps"
+msgstr "Приложения по умолчанию"
+
+msgid "Browser for links"
+msgstr "Браузер для ссылок"
+
+msgid "Text files"
+msgstr "Текстовые файлы"
+
+msgid "Default browser"
+msgstr "Браузер по умолчанию"
+
+msgid "Default app for text files"
+msgstr "Приложение по умолчанию для текстовых файлов"
+
+msgid "Which app opens links, folders, text files, images and videos. The file manager, video player, mail client and torrent client follow the choice made on their own page."
+msgstr "Какое приложение открывает ссылки, папки, текстовые файлы, изображения и видео. Файловый менеджер, видеоплеер, почтовый клиент и торрент-клиент следуют выбору, сделанному на их собственной странице."
+
+msgid "The first browser ticked on the Browser page (or Zen if it is the only one)"
+msgstr "Первый браузер, отмеченный на странице «Браузер» (или Zen, если он единственный)"

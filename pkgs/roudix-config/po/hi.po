@@ -88,38 +88,85 @@ msgstr "स्क्रीनशॉट और रिकॉर्डिंग"
 msgid "Opacity: a number between 0 and 1"
 msgstr "अपारदर्शिता: 0 और 1 के बीच की संख्या"
 
-#: roudix-config-gui.py roudix-config.py
-msgid "Output"
-msgstr "आउटपुट"
+#: roudix-config-gui.py
+msgid ""
+"Drag a screen to arrange them (they snap to each other's edges). Changes are "
+"applied by “Save” then “Rebuild”."
+msgstr "स्क्रीन को व्यवस्थित करने के लिए खींचें (वे एक-दूसरे के किनारों से जुड़ जाती हैं)। बदलाव “सहेजें” और फिर “Rebuild” से लागू होते हैं।"
+
+#: roudix-config-gui.py
+msgid "Unsaved changes"
+msgstr "अनसहेजे बदलाव"
+
+#: roudix-config-gui.py
+msgid "Discard"
+msgstr "बदलाव रद्द करें"
 
 #: roudix-config-gui.py
 msgid "Display"
 msgstr "डिस्प्ले"
 
 #: roudix-config-gui.py
-#, python-brace-format
-msgid "The mode format is {example}"
-msgstr "मोड का प्रारूप {example} है"
+msgid "Resolution"
+msgstr "रिज़ॉल्यूशन"
 
 #: roudix-config-gui.py
-msgid "Detected modes (the compositor must be running)"
-msgstr "पहचाने गए मोड (कंपोज़िटर चल रहा होना चाहिए)"
+msgid "Refresh rate"
+msgstr "रिफ़्रेश रेट"
 
 #: roudix-config-gui.py
-msgid "(pick one)"
-msgstr "(एक चुनें)"
+msgid "Custom mode (2560x1440@144)"
+msgstr "कस्टम मोड (2560x1440@144)"
 
 #: roudix-config-gui.py
-msgid "Resolution / refresh rate"
-msgstr "रिज़ॉल्यूशन / रिफ़्रेश रेट"
+msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
+msgstr "1× = कोई ज़ूम नहीं। भिन्नात्मक मान (1.25, 1.5…) समर्थित हैं।"
+
+#: roudix-config-gui.py
+msgid "Scale"
+msgstr "स्केल"
+
+#: roudix-config-gui.py
+msgid "Orientation"
+msgstr "ओरिएंटेशन"
+
+#: roudix-config-gui.py
+msgid "Flip"
+msgstr "मिरर"
+
+#: roudix-config-gui.py
+msgid "Mirror the image horizontally"
+msgstr "छवि को क्षैतिज रूप से उलटता है"
+
+#: roudix-config-gui.py
+msgid "Fullscreen only"
+msgstr "केवल फ़ुलस्क्रीन में"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "Off"
+msgstr "बंद"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "On"
+msgstr "चालू"
 
 #: roudix-config-gui.py roudix-config.py
-msgid "Scale (0.25 to 4)"
-msgstr "स्केल (0.25 से 4)"
+msgid "Variable refresh rate"
+msgstr "वेरिएबल रिफ़्रेश रेट (VRR)"
 
-#: roudix-config-gui.py roudix-config.py
-msgid "Rotation"
-msgstr "घुमाव"
+#: roudix-config-gui.py
+msgid "FreeSync / G-Sync (the monitor must support it)"
+msgstr "FreeSync / G-Sync (मॉनिटर में इसका समर्थन होना चाहिए)"
+
+#: roudix-config-gui.py
+msgid ""
+"In logical pixels, from the top-left corner. Drag the screens above, or type "
+"exact values here."
+msgstr "लॉजिकल पिक्सेल में, ऊपर-बाएँ कोने से। ऊपर स्क्रीन खींचें, या यहाँ सटीक मान लिखें।"
+
+#: roudix-config-gui.py
+msgid "Position"
+msgstr "स्थिति"
 
 #: roudix-config-gui.py
 msgid "Workspaces"
@@ -138,29 +185,32 @@ msgstr ""
 msgid "This screen's workspace names"
 msgstr "इस स्क्रीन के workspace नाम"
 
+#: roudix-config-gui.py
+msgid "Restore this screen's default values"
+msgstr "इस स्क्रीन के डिफ़ॉल्ट मान बहाल करें"
+
+#: roudix-config-gui.py
+msgid "Default"
+msgstr "डिफ़ॉल्ट"
+
+#: roudix-config-gui.py
+msgid ""
+"Not detected — the compositor must be running. Use the custom mode below."
+msgstr "नहीं मिला — कंपोज़िटर चल रहा होना चाहिए। नीचे कस्टम मोड का उपयोग करें।"
+
 #: roudix-config-gui.py roudix-config.py
-msgid " (current)"
-msgstr " (वर्तमान)"
+#, python-brace-format
+msgid "{n} saved — rebuild required."
+msgstr "{n} सहेजा गया — rebuild आवश्यक है।"
 
 #: roudix-config-gui.py
-msgid "Pick a screen"
-msgstr "कोई स्क्रीन चुनें"
-
-#: roudix-config-gui.py roudix_config_backends.py
-msgid "Mode: use 2560x1440 or 2560x1440@240"
-msgstr "मोड: 2560x1440 या 2560x1440@240 इस्तेमाल करें"
+#, python-brace-format
+msgid "{name} reset — rebuild required."
+msgstr "{name} रीसेट हुआ — rebuild आवश्यक है।"
 
 #: roudix-config-gui.py
-msgid "Scale: a number"
-msgstr "स्केल: एक संख्या"
-
-#: roudix-config-gui.py
-msgid "Scale between 0.25 and 4"
-msgstr "स्केल 0.25 और 4 के बीच हो"
-
-#: roudix-config-gui.py
-msgid "Nothing to save"
-msgstr "सहेजने के लिए कुछ नहीं"
+msgid "Screens reset — rebuild required."
+msgstr "स्क्रीन रीसेट हुईं — rebuild आवश्यक है।"
 
 #: roudix-config-gui.py
 msgid "Shortcut"
@@ -329,31 +379,6 @@ msgstr "+ बटन से एक जोड़ें"
 msgid "  ·  title: {m}"
 msgstr "  ·  शीर्षक: {m}"
 
-#: roudix-config-gui.py
-#, python-brace-format
-msgid "{get} · scale {get2} · rotation {get3}"
-msgstr "{get} · स्केल {get2} · घुमाव {get3}"
-
-#: roudix-config-gui.py roudix-config.py
-msgid "dynamic"
-msgstr "डायनामिक"
-
-#: roudix-config-gui.py
-msgid ""
-"\n"
-"workspaces: "
-msgstr ""
-"\n"
-"workspaces: "
-
-#: roudix-config-gui.py
-msgid "Default"
-msgstr "डिफ़ॉल्ट"
-
-#: roudix-config-gui.py
-msgid "Restore this screen's default values"
-msgstr "इस स्क्रीन के डिफ़ॉल्ट मान बहाल करें"
-
 #: roudix-config-gui.py roudix-config.py
 msgid "Shortcuts reset — rebuild required."
 msgstr "शॉर्टकट रीसेट हुए — rebuild आवश्यक है।"
@@ -374,16 +399,6 @@ msgstr "नियम सहेजा गया — rebuild आवश्यक �
 #: roudix-config-gui.py roudix-config.py
 msgid "Rule deleted — rebuild required."
 msgstr "नियम हटाया गया — rebuild आवश्यक है।"
-
-#: roudix-config-gui.py roudix-config.py
-#, python-brace-format
-msgid "{n} saved — rebuild required."
-msgstr "{n} सहेजा गया — rebuild आवश्यक है।"
-
-#: roudix-config-gui.py
-#, python-brace-format
-msgid "{name} reset — rebuild required."
-msgstr "{name} रीसेट हुआ — rebuild आवश्यक है।"
 
 #: roudix-config-gui.py roudix-config.py
 #, python-brace-format
@@ -429,12 +444,28 @@ msgid "Screen — Ctrl+S save · Esc cancel"
 msgstr "स्क्रीन — Ctrl+S सहेजें · Esc रद्द करें"
 
 #: roudix-config.py
+msgid "Output"
+msgstr "आउटपुट"
+
+#: roudix-config.py
 msgid "Resolution / refresh rate (detected modes when the compositor runs)"
 msgstr "रिज़ॉल्यूशन / रिफ़्रेश रेट (कंपोज़िटर चलने पर पहचाने गए मोड)"
 
 #: roudix-config.py
 msgid "(pick a mode)"
 msgstr "(एक मोड चुनें)"
+
+#: roudix-config.py
+msgid "Scale (0.25 to 4)"
+msgstr "स्केल (0.25 से 4)"
+
+#: roudix-config.py
+msgid "Rotation"
+msgstr "घुमाव"
+
+#: roudix-config.py
+msgid "Position x,y (logical pixels, from the top-left corner)"
+msgstr "स्थिति x,y (लॉजिकल पिक्सेल, ऊपर-बाएँ कोने से)"
 
 #: roudix-config.py
 msgid "This screen's workspace names, separated by spaces"
@@ -453,6 +484,10 @@ msgstr ""
 "और Mod+N हमेशा उसी स्क्रीन पर कूद जाएगा।"
 
 #: roudix-config.py
+msgid " (current)"
+msgstr " (वर्तमान)"
+
+#: roudix-config.py
 msgid "pick an output"
 msgstr "कोई आउटपुट चुनें"
 
@@ -467,6 +502,10 @@ msgstr "स्केल: एक संख्या"
 #: roudix-config.py
 msgid "scale between 0.25 and 4"
 msgstr "स्केल 0.25 और 4 के बीच हो"
+
+#: roudix-config.py
+msgid "position: use x,y (e.g. 1920,0)"
+msgstr "स्थिति: x,y का उपयोग करें (उदा. 1920,0)"
 
 #: roudix-config.py
 msgid "nothing to save"
@@ -552,8 +591,9 @@ msgstr ", workspace नाम"
 #: roudix-config.py
 #, python-brace-format
 msgid ""
-"e edit (resolution, scale, rotation{names}) · r back to the output's defaults"
-msgstr "e संपादित करें (रिज़ॉल्यूशन, स्केल, घुमाव{names}) · r आउटपुट के डिफ़ॉल्ट पर लौटें"
+"e edit (resolution, scale, rotation, position{names}) · r back to the "
+"output's defaults"
+msgstr "e संपादित करें (रिज़ॉल्यूशन, स्केल, रोटेशन, स्थिति{names}) · r आउटपुट के डिफ़ॉल्ट पर लौटें"
 
 #: roudix-config.py
 #, python-brace-format
@@ -602,6 +642,10 @@ msgid "output"
 msgstr "आउटपुट"
 
 #: roudix-config.py
+msgid "position"
+msgstr "स्थिति"
+
+#: roudix-config.py
 msgid "rotation"
 msgstr "घुमाव"
 
@@ -624,6 +668,10 @@ msgstr "सेटिंग"
 #: roudix-config.py
 msgid "value"
 msgstr "मान"
+
+#: roudix-config.py
+msgid "dynamic"
+msgstr "डायनामिक"
 
 #: roudix-config.py
 #, python-brace-format
@@ -880,6 +928,10 @@ msgid "Hide the shortcut overlay at startup"
 msgstr "शुरू होने पर शॉर्टकट ओवरले छिपाएँ"
 
 #: roudix_config_backends.py
+msgid "Mode: use 2560x1440 or 2560x1440@240"
+msgstr "मोड: 2560x1440 या 2560x1440@240 इस्तेमाल करें"
+
+#: roudix_config_backends.py
 msgid "e.g. Mod+Q, Mod+Shift+Return, XF86AudioMute"
 msgstr "जैसे Mod+Q, Mod+Shift+Return, XF86AudioMute"
 
@@ -994,14 +1046,6 @@ msgid "Fullscreen"
 msgstr "फ़ुलस्क्रीन"
 
 #: roudix_config_core.py
-msgid "Off"
-msgstr "बंद"
-
-#: roudix_config_core.py
-msgid "On"
-msgstr "चालू"
-
-#: roudix_config_core.py
 msgid "Hidden from captures"
 msgstr "कैप्चर में छिपी"
 
@@ -1078,3 +1122,33 @@ msgstr "मान्य Nix सिंटैक्स"
 #: roudix_config_core.py
 msgid "syntax error"
 msgstr "सिंटैक्स त्रुटि"
+
+#, python-brace-format
+#~ msgid "The mode format is {example}"
+#~ msgstr "मोड का प्रारूप {example} है"
+
+#~ msgid "(pick one)"
+#~ msgstr "(एक चुनें)"
+
+#~ msgid "Pick a screen"
+#~ msgstr "कोई स्क्रीन चुनें"
+
+#~ msgid "Scale: a number"
+#~ msgstr "स्केल: एक संख्या"
+
+#~ msgid "Scale between 0.25 and 4"
+#~ msgstr "स्केल 0.25 और 4 के बीच हो"
+
+#~ msgid "Nothing to save"
+#~ msgstr "सहेजने के लिए कुछ नहीं"
+
+#, python-brace-format
+#~ msgid "{get} · scale {get2} · rotation {get3}"
+#~ msgstr "{get} · स्केल {get2} · घुमाव {get3}"
+
+#~ msgid ""
+#~ "\n"
+#~ "workspaces: "
+#~ msgstr ""
+#~ "\n"
+#~ "workspaces: "

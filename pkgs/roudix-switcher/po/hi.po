@@ -227,6 +227,22 @@ msgid "Noctalia's native Wayland file manager"
 msgstr "Noctalia का नेटिव Wayland फ़ाइल मैनेजर"
 
 #: roudix-switcher.py
+msgid "Text editor"
+msgstr "टेक्स्ट एडिटर"
+
+#: roudix-switcher.py
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr "GNOME टेक्स्ट एडिटर (KDE इंटीग्रेशन वाला Kate)"
+
+#: roudix-switcher.py
+msgid "Code editor"
+msgstr "कोड एडिटर"
+
+#: roudix-switcher.py
+msgid "The editor picked on the Editor page"
+msgstr "एडिटर पेज पर चुना गया एडिटर"
+
+#: roudix-switcher.py
 msgid "Full-featured Matrix client"
 msgstr "पूरी सुविधाओं वाला Matrix क्लाइंट"
 
@@ -1130,6 +1146,10 @@ msgid "File Manager"
 msgstr "फ़ाइल मैनेजर"
 
 #: roudix-switcher.py
+msgid "Default Apps"
+msgstr "डिफ़ॉल्ट ऐप्स"
+
+#: roudix-switcher.py
 msgid "Chat Client"
 msgstr "चैट क्लाइंट"
 
@@ -1288,6 +1308,21 @@ msgstr ""
 #: roudix-switcher.py
 msgid "File manager"
 msgstr "फ़ाइल मैनेजर"
+
+#: roudix-switcher.py
+msgid ""
+"Which app opens links, folders, text files, images and videos. The file "
+"manager, video player, mail client and torrent client follow the choice made "
+"on their own page."
+msgstr "कौन-सा ऐप लिंक, फ़ोल्डर, टेक्स्ट फ़ाइलें, चित्र और वीडियो खोलता है। फ़ाइल मैनेजर, वीडियो प्लेयर, मेल क्लाइंट और टोरेंट क्लाइंट अपने-अपने पेज पर किए गए चुनाव का पालन करते हैं।"
+
+#: roudix-switcher.py
+msgid "Browser for links"
+msgstr "लिंक के लिए ब्राउज़र"
+
+#: roudix-switcher.py
+msgid "Text files"
+msgstr "टेक्स्ट फ़ाइलें"
 
 #: roudix-switcher.py
 msgid "Matrix client"
@@ -1505,6 +1540,14 @@ msgstr ""
 "बदलने पर होती है।"
 
 #: roudix-switcher.py
+msgid "Default browser"
+msgstr "डिफ़ॉल्ट ब्राउज़र"
+
+#: roudix-switcher.py
+msgid "Default app for text files"
+msgstr "टेक्स्ट फ़ाइलों के लिए डिफ़ॉल्ट ऐप"
+
+#: roudix-switcher.py
 msgid "Update interval"
 msgstr "अपडेट अंतराल"
 
@@ -1548,6 +1591,11 @@ msgstr "गेमिंग बंद"
 #, python-brace-format
 msgid "{enabled}/{len} gaming apps enabled"
 msgstr "{enabled}/{len} गेमिंग ऐप चालू"
+
+#: roudix-switcher.py
+msgid ""
+"The first browser ticked on the Browser page (or Zen if it is the only one)"
+msgstr "ब्राउज़र पेज पर चुना गया पहला ब्राउज़र (या Zen, अगर वही अकेला है)"
 
 #: roudix-switcher.py
 msgid "<span color='gray'>No changes detected — nothing to do.</span>"

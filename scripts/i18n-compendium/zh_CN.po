@@ -452,3 +452,102 @@ msgstr "此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因�
 
 msgid "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used whatever roudix.desktop.type says (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr "注意：此 GPU 运行 Wayland 合成器效果很差或完全无法运行：无论 roudix.desktop.type 设置为何，都将使用 Cinnamon（X11）（设置 roudix.desktop.forceCinnamonOnLegacyGpu = false 可停用此行为）"
+
+msgid "Resolution"
+msgstr "分辨率"
+
+msgid "Refresh rate"
+msgstr "刷新率"
+
+msgid "Screens reset — rebuild required."
+msgstr "屏幕已重置 — 需要 rebuild。"
+
+msgid "Drag a screen to arrange them (they snap to each other's edges). Changes are applied by “Save” then “Rebuild”."
+msgstr "拖动屏幕来排列它们（会吸附到其他屏幕的边缘）。先点“保存”，再点“Rebuild”即可应用更改。"
+
+msgid "Unsaved changes"
+msgstr "有未保存的更改"
+
+msgid "Discard"
+msgstr "放弃更改"
+
+msgid "Custom mode (2560x1440@144)"
+msgstr "自定义模式（2560x1440@144）"
+
+msgid "Scale"
+msgstr "缩放"
+
+msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
+msgstr "1× = 不缩放。支持小数值（1.25、1.5…）。"
+
+msgid "Orientation"
+msgstr "方向"
+
+msgid "Flip"
+msgstr "镜像"
+
+msgid "Mirror the image horizontally"
+msgstr "水平镜像显示图像"
+
+msgid "Fullscreen only"
+msgstr "仅全屏时"
+
+msgid "Variable refresh rate"
+msgstr "可变刷新率（VRR）"
+
+msgid "FreeSync / G-Sync (the monitor must support it)"
+msgstr "FreeSync / G-Sync（显示器需支持）"
+
+msgid "Position"
+msgstr "位置"
+
+msgid "In logical pixels, from the top-left corner. Drag the screens above, or type exact values here."
+msgstr "以逻辑像素为单位，从左上角算起。可拖动上方的屏幕，或在此输入精确数值。"
+
+msgid "Not detected — the compositor must be running. Use the custom mode below."
+msgstr "未检测到 — 合成器必须正在运行。请使用下方的自定义模式。"
+
+msgid "position"
+msgstr "位置"
+
+msgid "position: use x,y (e.g. 1920,0)"
+msgstr "位置：请使用 x,y（例如 1920,0）"
+
+msgid "Position x,y (logical pixels, from the top-left corner)"
+msgstr "位置 x,y（逻辑像素，从左上角算起）"
+
+msgid "e edit (resolution, scale, rotation, position{names}) · r back to the output's defaults"
+msgstr "e 编辑（分辨率、缩放、旋转、位置{names}）· r 恢复该输出的默认值"
+
+msgid "Text editor"
+msgstr "文本编辑器"
+
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr "GNOME 文本编辑器(Kate,集成 KDE)"
+
+msgid "Code editor"
+msgstr "代码编辑器"
+
+msgid "The editor picked on the Editor page"
+msgstr "在“编辑器”页面选择的编辑器"
+
+msgid "Default Apps"
+msgstr "默认应用"
+
+msgid "Browser for links"
+msgstr "用于链接的浏览器"
+
+msgid "Text files"
+msgstr "文本文件"
+
+msgid "Default browser"
+msgstr "默认浏览器"
+
+msgid "Default app for text files"
+msgstr "文本文件的默认应用"
+
+msgid "Which app opens links, folders, text files, images and videos. The file manager, video player, mail client and torrent client follow the choice made on their own page."
+msgstr "由哪个应用打开链接、文件夹、文本文件、图片和视频。文件管理器、视频播放器、邮件客户端和种子客户端遵循各自页面中的选择。"
+
+msgid "The first browser ticked on the Browser page (or Zen if it is the only one)"
+msgstr "“浏览器”页面中勾选的第一个浏览器(如果只有 Zen,则为 Zen)"

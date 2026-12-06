@@ -3,6 +3,7 @@ let
   # One interpreter for both front-ends: PyGObject (GUI) + Textual (TUI).
   py = pkgs.python3.withPackages (ps: with ps; [
     pygobject3
+    pycairo   # LayoutArea (screen arrangement canvas) draws with cairo
     textual
   ]);
 in
