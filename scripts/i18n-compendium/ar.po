@@ -551,3 +551,27 @@ msgstr "أي تطبيق يفتح الروابط والمجلدات والملف�
 
 msgid "The first browser ticked on the Browser page (or Zen if it is the only one)"
 msgstr "أول متصفح تم تحديده في صفحة المتصفحات (أو Zen إذا كان الوحيد)"
+
+msgid "Loading the app catalog…"
+msgstr "جارٍ تحميل فهرس التطبيقات…"
+
+msgid "Updating catalog…"
+msgstr "جارٍ تحديث الفهرس…"
+
+msgid "Check for a newer catalog"
+msgstr "التحقق من وجود فهرس أحدث"
+
+msgid "{n} Flatpak apps"
+msgstr "{n} تطبيق Flatpak"
+
+msgid "{n} Nix apps"
+msgstr "{n} تطبيق Nix"
+
+msgid "The catalog is remembered: this only takes a while the very first time."
+msgstr "يتم حفظ الفهرس: يستغرق الأمر وقتًا فقط في المرة الأولى."
+
+msgid "Already updating…"
+msgstr "التحديث جارٍ بالفعل…"
+
+msgid "Could not refresh the catalog: {exc}"
+msgstr "تعذّر تحديث الفهرس: {exc}"

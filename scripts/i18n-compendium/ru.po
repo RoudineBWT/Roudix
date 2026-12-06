@@ -551,3 +551,27 @@ msgstr "Какое приложение открывает ссылки, пап�
 
 msgid "The first browser ticked on the Browser page (or Zen if it is the only one)"
 msgstr "Первый браузер, отмеченный на странице «Браузер» (или Zen, если он единственный)"
+
+msgid "Loading the app catalog…"
+msgstr "Загрузка каталога приложений…"
+
+msgid "Updating catalog…"
+msgstr "Обновление каталога…"
+
+msgid "Check for a newer catalog"
+msgstr "Проверить наличие более нового каталога"
+
+msgid "{n} Flatpak apps"
+msgstr "Приложений Flatpak: {n}"
+
+msgid "{n} Nix apps"
+msgstr "Приложений Nix: {n}"
+
+msgid "The catalog is remembered: this only takes a while the very first time."
+msgstr "Каталог сохраняется: долго только в самый первый раз."
+
+msgid "Already updating…"
+msgstr "Обновление уже идёт…"
+
+msgid "Could not refresh the catalog: {exc}"
+msgstr "Не удалось обновить каталог: {exc}"

@@ -744,8 +744,8 @@ msgid "View Queue"
 msgstr "कतार देखें"
 
 #: roudix_store/ui.py
-msgid "Loading AppStream metadata and the nixpkgs index…"
-msgstr "AppStream मेटाडेटा और nixpkgs इंडेक्स लोड हो रहे हैं…"
+msgid "Loading the app catalog…"
+msgstr "ऐप कैटलॉग लोड हो रहा है…"
 
 #: roudix_store/ui.py
 msgid "Drop one or more .rpm files to install them."
@@ -784,6 +784,14 @@ msgstr "ऐप्लिकेशन खोजें…"
 #: roudix_store/ui.py
 msgid "All repositories"
 msgstr "सभी रिपॉज़िटरी"
+
+#: roudix_store/ui.py
+msgid "Updating catalog…"
+msgstr "कैटलॉग अपडेट हो रहा है…"
+
+#: roudix_store/ui.py
+msgid "Check for a newer catalog"
+msgstr "नए कैटलॉग की जाँच करें"
 
 #: roudix_store/ui.py
 msgid "Updater settings"
@@ -915,6 +923,24 @@ msgid "Important Notices"
 msgstr "महत्वपूर्ण सूचनाएँ"
 
 #: roudix_store/ui.py
+msgid "Welcome to Roudix Store"
+msgstr "Roudix Store में आपका स्वागत है"
+
+#: roudix_store/ui.py
+msgid "Pick a featured app, browse a category, or use the search bar above."
+msgstr "कोई विशेष ऐप चुनें, किसी श्रेणी में ब्राउज़ करें या ऊपर दिए खोज बार का उपयोग करें।"
+
+#: roudix_store/ui.py
+#, python-brace-format
+msgid "{n} Flatpak apps"
+msgstr "{n} Flatpak ऐप"
+
+#: roudix_store/ui.py
+#, python-brace-format
+msgid "{n} Nix apps"
+msgstr "{n} Nix ऐप"
+
+#: roudix_store/ui.py
 msgid "Featured apps"
 msgstr "विशेष ऐप्स"
 
@@ -963,6 +989,14 @@ msgid "Loading…"
 msgstr "लोड हो रहा है…"
 
 #: roudix_store/ui.py
+msgid "The catalog is remembered: this only takes a while the very first time."
+msgstr "कैटलॉग याद रखा जाता है: इसमें सिर्फ़ पहली बार समय लगता है।"
+
+#: roudix_store/ui.py
+msgid "Already updating…"
+msgstr "अपडेट पहले से चल रहा है…"
+
+#: roudix_store/ui.py
 #, python-brace-format
 msgid "Loaded {len} applications ({n_nix} nixpkgs, {n_flatpak} Flatpak)."
 msgstr "{len} ऐप्लिकेशन लोड हुए ({n_nix} nixpkgs, {n_flatpak} Flatpak)।"
@@ -983,6 +1017,11 @@ msgstr ""
 "{exc}"
 
 #: roudix_store/ui.py
+#, python-brace-format
+msgid "Could not refresh the catalog: {exc}"
+msgstr "कैटलॉग रीफ़्रेश नहीं हो सका: {exc}"
+
+#: roudix_store/ui.py
 msgid "Failed to load metadata."
 msgstr "मेटाडेटा लोड नहीं हो सका।"
 
@@ -993,14 +1032,6 @@ msgstr "शुरू करना विफल"
 #: roudix_store/ui.py
 msgid "All"
 msgstr "सभी"
-
-#: roudix_store/ui.py
-msgid "Welcome to Roudix Store"
-msgstr "Roudix Store में आपका स्वागत है"
-
-#: roudix_store/ui.py
-msgid "Pick a featured app, browse a category, or use the search bar above."
-msgstr "कोई विशेष ऐप चुनें, किसी श्रेणी में ब्राउज़ करें या ऊपर दिए खोज बार का उपयोग करें।"
 
 #: roudix_store/ui.py
 #, python-brace-format
@@ -1292,3 +1323,6 @@ msgstr "इंस्टॉलेशन की पुष्टि करें"
 #, python-brace-format
 msgid "You have {len} package(s) ready. Do you want to install them?"
 msgstr "आपके पास {len} पैकेज तैयार हैं। क्या आप इन्हें इंस्टॉल करना चाहते हैं?"
+
+#~ msgid "Loading AppStream metadata and the nixpkgs index…"
+#~ msgstr "AppStream मेटाडेटा और nixpkgs इंडेक्स लोड हो रहे हैं…"

@@ -551,3 +551,27 @@ msgstr "由哪个应用打开链接、文件夹、文本文件、图片和视频
 
 msgid "The first browser ticked on the Browser page (or Zen if it is the only one)"
 msgstr "“浏览器”页面中勾选的第一个浏览器(如果只有 Zen,则为 Zen)"
+
+msgid "Loading the app catalog…"
+msgstr "正在加载应用目录…"
+
+msgid "Updating catalog…"
+msgstr "正在更新目录…"
+
+msgid "Check for a newer catalog"
+msgstr "检查是否有更新的目录"
+
+msgid "{n} Flatpak apps"
+msgstr "{n} 个 Flatpak 应用"
+
+msgid "{n} Nix apps"
+msgstr "{n} 个 Nix 应用"
+
+msgid "The catalog is remembered: this only takes a while the very first time."
+msgstr "目录会被缓存:只有第一次会比较慢。"
+
+msgid "Already updating…"
+msgstr "正在更新中…"
+
+msgid "Could not refresh the catalog: {exc}"
+msgstr "无法刷新目录:{exc}"

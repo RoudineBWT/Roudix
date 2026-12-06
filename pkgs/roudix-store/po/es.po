@@ -232,7 +232,9 @@ msgstr "Aplicado."
 #: roudix_store/nix_backend.py
 #, python-brace-format
 msgid "{pkg} is now in your configuration — removing the quick-install copy."
-msgstr "{pkg} ahora está en tu configuración — eliminando la copia de instalación rápida."
+msgstr ""
+"{pkg} ahora está en tu configuración — eliminando la copia de instalación "
+"rápida."
 
 #: roudix_store/nix_backend.py
 msgid "Repositories are managed by the Roudix flake."
@@ -750,8 +752,8 @@ msgid "View Queue"
 msgstr "Ver cola"
 
 #: roudix_store/ui.py
-msgid "Loading AppStream metadata and the nixpkgs index…"
-msgstr "Cargando metadatos de AppStream y el índice de nixpkgs…"
+msgid "Loading the app catalog…"
+msgstr "Cargando el catálogo de aplicaciones…"
 
 #: roudix_store/ui.py
 msgid "Drop one or more .rpm files to install them."
@@ -790,6 +792,14 @@ msgstr "Buscar aplicaciones…"
 #: roudix_store/ui.py
 msgid "All repositories"
 msgstr "Todos los repositorios"
+
+#: roudix_store/ui.py
+msgid "Updating catalog…"
+msgstr "Actualizando el catálogo…"
+
+#: roudix_store/ui.py
+msgid "Check for a newer catalog"
+msgstr "Buscar un catálogo más reciente"
 
 #: roudix_store/ui.py
 msgid "Updater settings"
@@ -923,6 +933,26 @@ msgid "Important Notices"
 msgstr "Avisos importantes"
 
 #: roudix_store/ui.py
+msgid "Welcome to Roudix Store"
+msgstr "Te damos la bienvenida a Roudix Store"
+
+#: roudix_store/ui.py
+msgid "Pick a featured app, browse a category, or use the search bar above."
+msgstr ""
+"Elige una app destacada, explora una categoría o usa la barra de búsqueda de "
+"arriba."
+
+#: roudix_store/ui.py
+#, python-brace-format
+msgid "{n} Flatpak apps"
+msgstr "{n} aplicaciones Flatpak"
+
+#: roudix_store/ui.py
+#, python-brace-format
+msgid "{n} Nix apps"
+msgstr "{n} aplicaciones Nix"
+
+#: roudix_store/ui.py
 msgid "Featured apps"
 msgstr "Apps destacadas"
 
@@ -971,6 +1001,14 @@ msgid "Loading…"
 msgstr "Cargando…"
 
 #: roudix_store/ui.py
+msgid "The catalog is remembered: this only takes a while the very first time."
+msgstr "El catálogo se guarda: solo tarda la primera vez."
+
+#: roudix_store/ui.py
+msgid "Already updating…"
+msgstr "Ya se está actualizando…"
+
+#: roudix_store/ui.py
 #, python-brace-format
 msgid "Loaded {len} applications ({n_nix} nixpkgs, {n_flatpak} Flatpak)."
 msgstr ""
@@ -992,6 +1030,11 @@ msgstr ""
 "{exc}"
 
 #: roudix_store/ui.py
+#, python-brace-format
+msgid "Could not refresh the catalog: {exc}"
+msgstr "No se pudo actualizar el catálogo: {exc}"
+
+#: roudix_store/ui.py
 msgid "Failed to load metadata."
 msgstr "Error al cargar los metadatos."
 
@@ -1002,14 +1045,6 @@ msgstr "Error al iniciar"
 #: roudix_store/ui.py
 msgid "All"
 msgstr "Todo"
-
-#: roudix_store/ui.py
-msgid "Welcome to Roudix Store"
-msgstr "Te damos la bienvenida a Roudix Store"
-
-#: roudix_store/ui.py
-msgid "Pick a featured app, browse a category, or use the search bar above."
-msgstr "Elige una app destacada, explora una categoría o usa la barra de búsqueda de arriba."
 
 #: roudix_store/ui.py
 #, python-brace-format
@@ -1306,3 +1341,6 @@ msgstr "Confirmar instalación"
 #, python-brace-format
 msgid "You have {len} package(s) ready. Do you want to install them?"
 msgstr "Tienes {len} paquete(s) listo(s). ¿Quieres instalarlos?"
+
+#~ msgid "Loading AppStream metadata and the nixpkgs index…"
+#~ msgstr "Cargando metadatos de AppStream y el índice de nixpkgs…"

@@ -551,3 +551,27 @@ msgstr "कौन-सा ऐप लिंक, फ़ोल्डर, टेक�
 
 msgid "The first browser ticked on the Browser page (or Zen if it is the only one)"
 msgstr "ब्राउज़र पेज पर चुना गया पहला ब्राउज़र (या Zen, अगर वही अकेला है)"
+
+msgid "Loading the app catalog…"
+msgstr "ऐप कैटलॉग लोड हो रहा है…"
+
+msgid "Updating catalog…"
+msgstr "कैटलॉग अपडेट हो रहा है…"
+
+msgid "Check for a newer catalog"
+msgstr "नए कैटलॉग की जाँच करें"
+
+msgid "{n} Flatpak apps"
+msgstr "{n} Flatpak ऐप"
+
+msgid "{n} Nix apps"
+msgstr "{n} Nix ऐप"
+
+msgid "The catalog is remembered: this only takes a while the very first time."
+msgstr "कैटलॉग याद रखा जाता है: इसमें सिर्फ़ पहली बार समय लगता है।"
+
+msgid "Already updating…"
+msgstr "अपडेट पहले से चल रहा है…"
+
+msgid "Could not refresh the catalog: {exc}"
+msgstr "कैटलॉग रीफ़्रेश नहीं हो सका: {exc}"

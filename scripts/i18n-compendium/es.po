@@ -551,3 +551,27 @@ msgstr "Qué aplicación abre los enlaces, las carpetas, los archivos de texto, 
 
 msgid "The first browser ticked on the Browser page (or Zen if it is the only one)"
 msgstr "El primer navegador marcado en la página Navegador (o Zen si es el único)"
+
+msgid "Loading the app catalog…"
+msgstr "Cargando el catálogo de aplicaciones…"
+
+msgid "Updating catalog…"
+msgstr "Actualizando el catálogo…"
+
+msgid "Check for a newer catalog"
+msgstr "Buscar un catálogo más reciente"
+
+msgid "{n} Flatpak apps"
+msgstr "{n} aplicaciones Flatpak"
+
+msgid "{n} Nix apps"
+msgstr "{n} aplicaciones Nix"
+
+msgid "The catalog is remembered: this only takes a while the very first time."
+msgstr "El catálogo se guarda: solo tarda la primera vez."
+
+msgid "Already updating…"
+msgstr "Ya se está actualizando…"
+
+msgid "Could not refresh the catalog: {exc}"
+msgstr "No se pudo actualizar el catálogo: {exc}"
