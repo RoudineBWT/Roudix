@@ -78,13 +78,27 @@ unchanged index costs one tiny `304`, and when you're offline the cached copy ke
 (the next attempt waits an hour). The refresh button forces a check; delete the cache
 directory to start from scratch.
 
-## Catalog cache
+## Catalog cache and startup
 
-The parsed AppStream catalog (nixpkgs + the Flatpak remotes) is cached in
-`~/.cache/roudix-store/catalog.json`, so only the very first start waits for the parsing. The cache
-remembers what it was built from (the nixos-appstream-data store path, each Flatpak remote's
-`appstream.xml.gz`, the language): when a new package arrives — a flake update, a refreshed
-Flathub — it is rebuilt automatically on the next start.
+The store starts from what it remembers, then checks in the background — it never makes you wait for
+a catalog it already has:
+
+1. **Instantly** (milliseconds): the last parsed catalog and the last known *installed* state are read
+   from `~/.cache/roudix-store/` and the window is usable straight away.
+2. **In the background** (a small "Updating catalog…" chip shows in the top bar): the real installed
+   state (`flatpak list`, `nix profile list`, profiles — run side by side) and, source by source,
+   whether the catalog is still current. The window is only redrawn if something actually changed.
+
+Only the very first start, with nothing cached yet, waits behind a loading page.
+
+The catalog is stored in independent **shards** (`catalog/`): nixpkgs, and each Flatpak remote of
+each installation. A shard is rebuilt only when *its* sources change — a flake update re-parses
+nixpkgs only, a refreshed Flathub re-parses Flathub only — and the previous catalog stays on screen
+meanwhile. Sources are compared by **content** (hash of `appstream.xml.gz`, store path of
+nixos-appstream-data), so a touched file, a different terminal, or `LANGUAGE` being set or not no
+longer invalidates anything. Delete `~/.cache/roudix-store` to start from scratch.
+
+Tests (no GTK needed): `python3 -I -m unittest discover -s pkgs/roudix-store/tests`.
 
 ## Packages from your flakes
 

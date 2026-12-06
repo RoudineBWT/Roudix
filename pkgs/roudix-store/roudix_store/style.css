@@ -1,0 +1,254 @@
+/* Roudix Store — look & feel.
+ * Built on libadwaita's named colours (@accent_bg_color, @card_bg_color…), so it follows the
+ * Roudix theme (dark brown + orange) and any accent the user picks. */
+
+window { background: @window_bg_color; }
+
+/* ── top bar ─────────────────────────────────────────────────────────── */
+windowhandle > box.top-bar {
+  padding: 10px 14px;
+  border-bottom: 1px solid alpha(currentColor, 0.08);
+  background: mix(@window_bg_color, @headerbar_bg_color, 0.8);
+}
+windowhandle > box.top-bar searchentry {
+  min-height: 34px;
+  border-radius: 999px;
+  padding: 0 12px;
+  background: alpha(currentColor, 0.06);
+  box-shadow: none;
+  border: 1px solid alpha(currentColor, 0.06);
+  transition: background 150ms ease, border-color 150ms ease;
+}
+windowhandle > box.top-bar searchentry:focus-within {
+  background: alpha(currentColor, 0.09);
+  border-color: alpha(@accent_bg_color, 0.8);
+}
+
+/* "Updating catalog…" — shown while the cached catalog is being re-checked */
+.sync-chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: alpha(@accent_bg_color, 0.16);
+  color: @accent_color;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+/* ── sidebar ─────────────────────────────────────────────────────────── */
+.sidebar {
+  margin: 0;
+  padding: 12px 8px 8px 12px;
+  background: transparent;
+  border: 0;
+}
+.sidebar-section {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  color: alpha(currentColor, 0.45);
+}
+.sidebar-section-box { margin: 0; padding: 14px 10px 4px 10px; }
+.sidebar-section-box image { color: @window_fg_color; -gtk-icon-style: symbolic; }
+
+.nav-button {
+  border: 0;
+  padding: 0;
+  margin: 1px 0;
+  background: none;
+  box-shadow: none;
+  min-height: 0;
+}
+.nav-button > box {
+  border-radius: 10px;
+  padding: 9px 12px;
+  transition: background 150ms ease;
+}
+.nav-button:hover > box { background: alpha(currentColor, 0.06); }
+.nav-button .nav-label { font-weight: 500; }
+.nav-button .nav-icon { opacity: 0.8; }
+.nav-button .nav-arrow { color: @accent_color; font-weight: 700; }
+.nav-button.active > box { background: alpha(@accent_bg_color, 0.18); }
+.nav-button.active .nav-label { font-weight: 800; color: @accent_color; }
+.nav-button.active .nav-icon { opacity: 1; color: @accent_color; }
+
+/* Nix | Flatpak switch */
+.sidebar .linked > togglebutton {
+  padding: 7px 0;
+  font-weight: 700;
+  border-radius: 10px;
+}
+.sidebar .linked > togglebutton:checked {
+  background: @accent_bg_color;
+  color: @accent_fg_color;
+}
+
+/* ── content ─────────────────────────────────────────────────────────── */
+.content-box { margin: 10px 14px 12px 0; }
+.content-header { margin: 8px 4px 10px 4px; min-width: 0; }
+.content-header .title-1 { font-weight: 800; }
+
+.queue-bottom-bar {
+  padding: 10px 16px;
+  border-top: 1px solid alpha(currentColor, 0.08);
+  background: mix(@window_bg_color, @headerbar_bg_color, 0.85);
+}
+.queue-bottom-status { min-width: 180px; }
+.updates-action-bar { margin: 8px 0 4px 0; }
+.update-check { margin-right: 6px; }
+
+.subcat-strip { padding: 4px 0 10px 0; min-width: 0; }
+.subcat-strip > box { min-width: 0; }
+.subcat-strip-frame {
+  margin: 2px;
+  padding: 0;
+  background: alpha(currentColor, 0.04);
+  border-radius: 999px;
+  min-width: 0;
+}
+.subcat-page { padding: 2px 8px; }
+.pan-button {
+  border: 0;
+  padding: 6px;
+  margin: 0;
+  background: none;
+  box-shadow: none;
+  color: alpha(currentColor, 0.4);
+}
+.pan-button.available { color: @accent_color; }
+.subcategory-chip {
+  margin: 4px 2px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: transparent;
+  transition: background 150ms ease;
+}
+.subcategory-chip:hover { background: alpha(currentColor, 0.06); }
+.subcategory-chip.active { background: @accent_bg_color; }
+.subcategory-label { font-weight: 500; }
+.subcategory-chip.active .subcategory-label { font-weight: 800; color: @accent_fg_color; }
+
+/* ── app cards ───────────────────────────────────────────────────────── */
+.app-list { background: transparent; }
+.app-list row,
+.app-list row:selected,
+.app-list row:hover { background: transparent; box-shadow: none; }
+.app-list-row { margin: 3px 0; }
+
+.app-card {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: alpha(@card_bg_color, 0.8);
+  border: 1px solid alpha(currentColor, 0.07);
+  box-shadow: 0 1px 2px alpha(black, 0.12);
+  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.app-card:hover {
+  background: mix(@card_bg_color, @accent_bg_color, 0.08);
+  border-color: alpha(@accent_bg_color, 0.55);
+  box-shadow: 0 8px 22px alpha(black, 0.28);
+}
+.app-icon-plate {
+  padding: 4px;
+  border-radius: 14px;
+  background: alpha(currentColor, 0.05);
+}
+.app-title { font-size: 1.03em; font-weight: 800; }
+.app-summary { margin-top: 0; font-size: 0.93em; color: alpha(currentColor, 0.7); }
+.app-meta { font-size: 0.92em; color: alpha(currentColor, 0.65); margin-top: 4px; }
+
+.installed-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.72em;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: alpha(@success_color, 0.18);
+  color: @success_color;
+}
+
+button.app-action {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 999px;
+  transition: background 150ms ease;
+}
+button.app-action.suggested-action { background: alpha(@accent_bg_color, 0.2); color: @accent_color; }
+button.app-action.suggested-action:hover { background: @accent_bg_color; color: @accent_fg_color; }
+button.app-action.destructive-action { background: alpha(@destructive_bg_color, 0.14); color: @destructive_color; }
+button.app-action.destructive-action:hover { background: @destructive_bg_color; color: @destructive_fg_color; }
+
+/* ── welcome page ────────────────────────────────────────────────────── */
+.home-hero {
+  padding: 28px 30px;
+  border-radius: 22px;
+  background-image: linear-gradient(135deg, alpha(@accent_bg_color, 0.34), alpha(@accent_bg_color, 0.06) 70%);
+  border: 1px solid alpha(@accent_bg_color, 0.35);
+}
+.home-hero .hero-title { font-size: 1.9em; font-weight: 900; }
+.home-hero .hero-sub { color: alpha(currentColor, 0.75); }
+.home-hero .hero-stat {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: alpha(currentColor, 0.1);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+.home-heading { font-size: 1.15em; font-weight: 800; margin-top: 10px; }
+
+button.home-category {
+  padding: 16px 10px;
+  border-radius: 16px;
+  background: alpha(@card_bg_color, 0.8);
+  border: 1px solid alpha(currentColor, 0.07);
+  box-shadow: none;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+button.home-category:hover {
+  background: mix(@card_bg_color, @accent_bg_color, 0.14);
+  border-color: alpha(@accent_bg_color, 0.55);
+}
+button.home-category image { color: @accent_color; }
+
+/* ── details, repos, news, queue ─────────────────────────────────────── */
+.detail-hero {
+  padding: 26px 30px;
+  border-radius: 22px;
+  background-image: linear-gradient(135deg, alpha(@accent_bg_color, 0.18), alpha(@card_bg_color, 0.8) 65%);
+  border: 1px solid alpha(currentColor, 0.08);
+}
+.repo-card {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: alpha(@card_bg_color, 0.75);
+  border: 1px solid alpha(currentColor, 0.07);
+  margin: 6px 0;
+}
+.news-card {
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: alpha(@card_bg_color, 0.75);
+  border: 1px solid alpha(currentColor, 0.07);
+}
+.news-heading { font-size: 1.18em; font-weight: 800; }
+.news-body { font-size: 1.02em; line-height: 1.45; }
+.news-panel {
+  background: alpha(@window_bg_color, 0.5);
+  border-left: 1px solid alpha(currentColor, 0.08);
+}
+.queue-item-card { border-radius: 16px; }
+
+/* ── first-start loading page: pulsing placeholder cards ─────────────── */
+@keyframes rx-pulse {
+  0%   { opacity: 0.35; }
+  50%  { opacity: 0.8; }
+  100% { opacity: 0.35; }
+}
+.skeleton-card {
+  min-height: 78px;
+  border-radius: 16px;
+  background: alpha(currentColor, 0.07);
+  animation: rx-pulse 1.5s ease-in-out infinite;
+}
+.loading-title { font-size: 1.15em; font-weight: 800; }

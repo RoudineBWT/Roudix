@@ -1,24 +1,28 @@
 from __future__ import annotations
 
-import json
 import os
 import platform
 import re
 import sys
+import time
 from urllib.parse import unquote, urlparse
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 
+from . import cache
 from .models import AppEntry
 
 
-# Parsed catalog, cached on disk: only the first start (or a changed catalog) pays for the parsing.
-CATALOG_CACHE = os.path.join(os.path.expanduser("~/.cache/roudix-store"), "catalog.json")
-CATALOG_SCHEMA = 1  # bump when the way entries are built changes
+# The parsed catalog is cached on disk in independent shards (nixpkgs, and each Flatpak remote of each
+# installation): a refreshed Flathub only re-parses Flathub, a flake update only re-parses nixpkgs, and
+# the previous catalog is shown while that happens (see load_snapshot / revalidate).
+CATALOG_SCHEMA = 2  # bump when the way entries are built changes
+MANIFEST = cache.CATALOG_DIR / "manifest.json"
+LEGACY_CACHE = cache.CACHE_ROOT / "catalog.json"  # single-file cache of earlier versions
 
 DEBUG_ICONS = os.environ.get("APPSTORE_DEBUG_ICONS") == "1"
 DEBUG_ICON_FILTER = os.environ.get("APPSTORE_DEBUG_ICON_FILTER", "").strip().casefold()
@@ -101,6 +105,17 @@ def _flatpak_icon_by_id(active: Path, app_id: str) -> str | None:
     return None
 
 
+FLATPAK_SCOPES = ("system", "user")  # same order as _flatpak_roots()
+
+
+@dataclass
+class _Shard:
+    key: str
+    fingerprint: dict
+    build: Callable[[], list[AppEntry]]
+    remote: str | None = None  # Flatpak remote, None for nixpkgs
+
+
 class AppStreamCatalog:
     def __init__(self) -> None:
         try:
@@ -123,7 +138,7 @@ class AppStreamCatalog:
             self.pool.reset_extra_data_locations()
             self.pool.set_load_std_data_locations(False)  # no OS desktop files/metainfo noise
             self.pool.add_extra_data_location(root, AppStream.FormatStyle.CATALOG)
-        # Flatpak remotes are read separately (see _load_flatpak), never through the pool.
+        # Flatpak remotes are read separately (see _parse_flatpak_shard), never through the pool.
         self.pool.remove_flags(AppStream.PoolFlags.LOAD_FLATPAK)
 
     def _ensure_pool(self) -> None:
@@ -131,109 +146,159 @@ class AppStreamCatalog:
             self.pool.load()
             self._pool_loaded = True
 
-    @staticmethod
-    def _sig(path: str) -> list:
-        try:
-            st = os.stat(path)
-        except OSError:
-            return [path, None, None]
-        return [path, st.st_size, st.st_mtime_ns]
-
-    def _fingerprint(self) -> dict:
-        """Everything the parsed catalog depends on. When one of these changes — a new nixos-appstream-data
-        (new packages), a refreshed Flathub appstream, another language — the cache is rebuilt."""
+    # ── shards: what the catalog is made of ──────────────────────────────
+    def _shard_specs(self, recorded: dict) -> list[_Shard]:
+        """The shards the catalog is made of *now*, each with the fingerprint it would be built from."""
+        base = {"schema": CATALOG_SCHEMA, "fields": list(AppEntry.__slots__), "locale": cache.locale_tag()}
         root = os.environ.get("ROUDIX_STORE_CATALOG")
-        nix: list = []
+        nix_meta = dict(base, kind="nix")
         if root and os.path.isdir(root):
-            nix = [os.path.realpath(root), self._sig(root)]  # a store path changes with its content
-        flatpak: list = []
+            nix_meta["root"] = os.path.realpath(root)  # a store path changes with its content
+        else:
+            nix_meta["day"] = int(time.time() // 86400)  # OS catalog: no way to tell, re-read daily
+        specs = [_Shard("nix", {"meta": nix_meta, "files": {}}, self._parse_nix)]
         arch = platform.machine()
-        for fp_root in _flatpak_roots():
+        for scope, fp_root in zip(FLATPAK_SCOPES, _flatpak_roots()):
             if not fp_root.is_dir():
                 continue
             for remote in FLATPAK_REMOTES:
-                for active in sorted(fp_root.glob(f"{remote}/{arch}/active")):
-                    xml = next((f for f in (active / "appstream.xml.gz", active / "appstream.xml") if f.is_file()), None)
-                    if xml is not None:
-                        flatpak.append([os.path.realpath(active), self._sig(str(xml))])
-        return {
-            "schema": CATALOG_SCHEMA,
-            "fields": list(AppEntry.__slots__),
-            "arch": arch,
-            "locale": [os.environ.get(v, "") for v in ("LC_ALL", "LC_MESSAGES", "LANG", "LANGUAGE")],
-            "nix": nix,
-            "flatpak": flatpak,
-        }
+                active = next(iter(sorted(fp_root.glob(f"{remote}/{arch}/active"))), None)
+                if active is None:
+                    continue
+                xml = next((f for f in (active / "appstream.xml.gz", active / "appstream.xml") if f.is_file()), None)
+                if xml is None:
+                    continue
+                key = f"flatpak-{scope}-{remote}"
+                previous = (((recorded.get(key) or {}).get("fingerprint") or {}).get("files") or {}).get("xml")
+                stamp = cache.file_stamp(xml, previous)
+                if stamp is None:
+                    continue
+                meta = dict(base, kind="flatpak", arch=arch, active=os.path.realpath(active))  # icons live there
+                specs.append(_Shard(
+                    key, {"meta": meta, "files": {"xml": stamp}},
+                    lambda x=xml, r=remote, a=active: self._parse_flatpak_shard(x, r, a), remote))
+        return specs
 
     @staticmethod
-    def _read_cache(fingerprint: dict) -> list[AppEntry] | None:
-        try:
-            with open(CATALOG_CACHE, encoding="utf-8") as fh:
-                data = json.load(fh)
-            if data.get("fingerprint") != fingerprint:
-                return None
-            apps = [AppEntry(**item) for item in data["apps"]]
-        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+    def _read_manifest() -> dict | None:
+        data = cache.read_json(MANIFEST)
+        if (isinstance(data, dict) and data.get("schema") == CATALOG_SCHEMA
+                and data.get("fields") == list(AppEntry.__slots__)
+                and isinstance(data.get("order"), list) and isinstance(data.get("shards"), dict)):
+            return data
+        return None
+
+    @staticmethod
+    def _read_shard(key: str) -> list[AppEntry] | None:
+        rows = cache.read_json(cache.shard_file(key))
+        if not isinstance(rows, list):
             return None
-        return apps or None
+        try:
+            return [AppEntry(**row) for row in rows]
+        except (TypeError, ValueError):
+            return None  # written by another version of the store: build it again
 
     @staticmethod
-    def _write_cache(fingerprint: dict, apps: list[AppEntry]) -> None:
-        try:
-            os.makedirs(os.path.dirname(CATALOG_CACHE), exist_ok=True)
-            tmp = f"{CATALOG_CACHE}.{os.getpid()}.tmp"
-            with open(tmp, "w", encoding="utf-8") as fh:
-                json.dump({"fingerprint": fingerprint, "apps": [asdict(app) for app in apps]}, fh)
-            os.replace(tmp, CATALOG_CACHE)  # never a half-written cache
-        except OSError:
-            pass  # read-only home…: just parse again next time
-
-    def load(self) -> list[AppEntry]:
-        fingerprint = self._fingerprint()
-        cached = self._read_cache(fingerprint)
-        if cached is not None:
-            return cached
-        apps = self._parse()
-        self._write_cache(fingerprint, apps)  # before anything mutates the entries (installed flags…)
+    def _merge(order: list[str], remotes: dict[str, str | None], shards: dict[str, list[AppEntry]]) -> list[AppEntry]:
+        """nixpkgs apps + one entry per Flatpak app id. `repo_ids` lists the remotes that carry it
+        (flathub first, then flathub-beta); the stable metadata wins when both exist. The system and user
+        copies of a remote are merged (system first): where to install is picked on the details page."""
+        nix_apps: list[AppEntry] = []
+        by_id: dict[str, dict[str, AppEntry]] = {}
+        for key in order:
+            entries = shards.get(key) or []
+            remote = remotes.get(key)
+            if remote is None:
+                nix_apps.extend(entries)
+                continue
+            for entry in entries:
+                by_id.setdefault(entry.appstream_id, {}).setdefault(remote, entry)
+        flatpak_apps: list[AppEntry] = []
+        for by_remote in by_id.values():
+            present = [r for r in FLATPAK_REMOTES if r in by_remote]
+            entry = by_remote[present[0]]
+            entry.repo_ids = present
+            flatpak_apps.append(entry)
+        apps = nix_apps + flatpak_apps
+        apps.sort(key=lambda item: item.name.casefold())
         return apps
 
-    def _parse(self) -> list[AppEntry]:
+    # ── what the UI calls ────────────────────────────────────────────────
+    def load_snapshot(self) -> list[AppEntry] | None:
+        """The catalog as last built, *without checking it is still current*: milliseconds, no
+        libappstream. None when nothing usable is cached (first start)."""
+        manifest = self._read_manifest()
+        if manifest is None:
+            return None
+        order = [k for k in manifest["order"] if isinstance(k, str)]
+        remotes = manifest.get("remotes") or {}
+        shards = {key: self._read_shard(key) for key in order}
+        if any(entries is None for entries in shards.values()):
+            return None
+        apps = self._merge(order, remotes, shards)  # type: ignore[arg-type]
+        return apps or None
+
+    def revalidate(self) -> tuple[list[AppEntry], bool]:
+        """Bring the cache up to date: every shard whose sources are unchanged is read from disk, only
+        the others are parsed again. Returns (apps, changed): `changed` is False when the catalog is
+        exactly the one `load_snapshot` returned."""
+        manifest = self._read_manifest()
+        recorded = manifest["shards"] if manifest else {}
+        specs = self._shard_specs(recorded)
+        shards: dict[str, list[AppEntry]] = {}
+        changed = manifest is None
+        for spec in specs:
+            entries = None
+            known = recorded.get(spec.key)
+            if known and cache.fingerprints_match(known.get("fingerprint"), spec.fingerprint):
+                entries = self._read_shard(spec.key)
+            if entries is None:
+                entries = spec.build()
+                # written before _merge touches the entries
+                cache.write_json_atomic(cache.shard_file(spec.key), [asdict(e) for e in entries])
+                changed = True
+            shards[spec.key] = entries
+        order = [spec.key for spec in specs]
+        remotes = {spec.key: spec.remote for spec in specs}
+        if manifest is not None and manifest["order"] != order:
+            changed = True  # a remote appeared or disappeared
+        new_manifest = {
+            "schema": CATALOG_SCHEMA, "fields": list(AppEntry.__slots__), "order": order, "remotes": remotes,
+            "shards": {spec.key: {"fingerprint": spec.fingerprint} for spec in specs},
+        }
+        if new_manifest != manifest:  # also refreshes the stamps (mtime) so the next start never re-hashes
+            cache.write_json_atomic(MANIFEST, new_manifest)
+        for key in recorded:
+            if key not in order:
+                try:
+                    cache.shard_file(key).unlink()
+                except OSError:
+                    pass
+        try:
+            LEGACY_CACHE.unlink()
+        except OSError:
+            pass
+        return self._merge(order, remotes, shards), changed
+
+    def load(self) -> list[AppEntry]:
+        return self.revalidate()[0]
+
+    def _parse_nix(self) -> list[AppEntry]:
         self._ensure_pool()
         apps: list[AppEntry] = []
         for component in self._as_list(self.pool.get_components()):
             entry = self._component_to_entry(component)
             if entry:
                 apps.append(entry)
-
-        apps.extend(self._load_flatpak())
-        apps.sort(key=lambda item: item.name.casefold())
         return apps
 
-    def _load_flatpak(self) -> list[AppEntry]:
-        """One entry per app id. `repo_ids` lists the remotes that carry it (flathub first, then
-        flathub-beta); the stable metadata wins when both exist. The system and user copies of a
-        remote are merged: where to install is picked on the details page."""
-        by_id: dict[str, dict[str, AppEntry]] = {}
-        arch = platform.machine()
-        for root in _flatpak_roots():
-            if not root.is_dir():
-                continue
-            for remote in FLATPAK_REMOTES:
-                # layout: <root>/<remote>/<arch>/active/appstream.xml.gz (+ icons/)
-                for active in sorted(root.glob(f"{remote}/{arch}/active")):
-                    xml = next((f for f in (active / "appstream.xml.gz", active / "appstream.xml") if f.is_file()), None)
-                    if xml is None:
-                        continue
-                    for component in self._parse_flatpak_file(xml, remote):
-                        entry = self._flatpak_entry(component, remote, active)
-                        if entry is not None:
-                            by_id.setdefault(entry.appstream_id, {}).setdefault(remote, entry)
+    def _parse_flatpak_shard(self, xml: Path, remote: str, active: Path) -> list[AppEntry]:
+        """Desktop apps of one remote of one installation (no runtimes/addons)."""
         out: list[AppEntry] = []
-        for remotes in by_id.values():
-            present = [r for r in FLATPAK_REMOTES if r in remotes]
-            entry = remotes[present[0]]
-            entry.repo_ids = present
-            out.append(entry)
+        for component in self._parse_flatpak_file(xml, remote):
+            entry = self._flatpak_entry(component, remote, active)
+            if entry is not None:
+                out.append(entry)
         return out
 
     def _parse_flatpak_file(self, xml: Path, remote: str) -> list[Any]:
@@ -267,7 +332,7 @@ class AppStreamCatalog:
         pkg_names = [str(item) for item in self._as_list(getattr(component, "get_pkgnames", lambda: [])())]
 
         if self._flatpak_bundle(component) is not None:
-            return None  # Flatpak apps are handled by _load_flatpak
+            return None  # Flatpak apps are handled by _parse_flatpak_shard
 
         if not name or not pkg_names:
             return None

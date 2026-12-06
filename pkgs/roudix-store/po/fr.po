@@ -1309,3 +1309,35 @@ msgstr "Confirmer l'installation"
 #, python-brace-format
 msgid "You have {len} package(s) ready. Do you want to install them?"
 msgstr "{len} paquet(s) prêt(s). Veux-tu les installer ?"
+
+#: roudix_store/ui.py
+msgid "Loading the app catalog…"
+msgstr "Chargement du catalogue d’applications…"
+
+#: roudix_store/ui.py
+msgid "Already updating…"
+msgstr "Mise à jour déjà en cours…"
+
+#: roudix_store/ui.py
+msgid "Could not refresh the catalog: {exc}"
+msgstr "Impossible d’actualiser le catalogue : {exc}"
+
+#: roudix_store/ui.py
+msgid "Updating catalog…"
+msgstr "Mise à jour du catalogue…"
+
+#: roudix_store/ui.py
+msgid "Check for a newer catalog"
+msgstr "Vérifier s’il y a un catalogue plus récent"
+
+#: roudix_store/ui.py
+msgid "The catalog is remembered: this only takes a while the very first time."
+msgstr "Le catalogue est mémorisé : c’est long uniquement la toute première fois."
+
+#: roudix_store/ui.py
+msgid "{n} Nix apps"
+msgstr "{n} apps Nix"
+
+#: roudix_store/ui.py
+msgid "{n} Flatpak apps"
+msgstr "{n} apps Flatpak"
