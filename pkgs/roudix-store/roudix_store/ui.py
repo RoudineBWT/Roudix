@@ -865,7 +865,7 @@ class AppCardTile(Gtk.Box):
         self.set_margin_start(4)
         self.set_margin_end(4)
         self.set_hexpand(True)
-        self.set_size_request(300, 88)
+        self.set_size_request(0, 88)
         self.set_valign(Gtk.Align.FILL)
 
         if self._page_mode == "updates":
@@ -961,6 +961,9 @@ class MainWindow(Adw.ApplicationWindow):
         super().__init__(application=app)
         self.set_title("Roudix Store")
         self.set_default_size(1280, 800)
+        # the number of tile columns follows the window width (see _update_columns)
+        for prop in ("default-width", "maximized", "fullscreened"):
+            self.connect(f"notify::{prop}", lambda *_: self._schedule_columns())
 
         self.catalog: AppStreamCatalog | None = None
         self.backend: NixBackend | None = None
@@ -997,6 +1000,8 @@ class MainWindow(Adw.ApplicationWindow):
         self._is_loading = True
         self._syncing = False
         self._resync = False
+        self._grid_cols = 3
+        self._cols_timer = 0
         self._load_gen = 0
 
         provider = Gtk.CssProvider()
@@ -1023,8 +1028,8 @@ class MainWindow(Adw.ApplicationWindow):
 
         sidebar_scroll = Gtk.ScrolledWindow()
         sidebar_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-        sidebar_scroll.set_min_content_width(308)
-        sidebar_scroll.set_size_request(308, -1)
+        sidebar_scroll.set_min_content_width(236)
+        sidebar_scroll.set_size_request(236, -1)
         sidebar_scroll.set_vexpand(True)
         body.append(sidebar_scroll)
 
@@ -1063,7 +1068,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.category_filter_entry.set_hexpand(False)
         self.category_filter_entry.set_halign(Gtk.Align.END)
         self.category_filter_entry.set_valign(Gtk.Align.CENTER)
-        self.category_filter_entry.set_size_request(280, -1)
+        self.category_filter_entry.set_size_request(180, -1)
         self.category_filter_entry.set_visible(False)
         self.category_filter_entry.connect("activate", self._on_category_filter_changed)
         self.title_row.append(self.category_filter_entry)
@@ -1300,7 +1305,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.search_entry = Gtk.SearchEntry()
         self.search_entry.set_placeholder_text(tr("Search applications…"))
         self.search_entry.set_hexpand(False)
-        self.search_entry.set_size_request(280, -1)
+        self.search_entry.set_size_request(220, -1)
         self.search_entry.connect("activate", self._on_search_changed)
         bar.append(self.search_entry)
 
@@ -1427,43 +1432,35 @@ class MainWindow(Adw.ApplicationWindow):
         if not flatpak_support.available():
             self.source = "nix"
             self.source_buttons = {}
-            card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-            card.add_css_class("card")
-            card.set_margin_top(10)
-            card.set_margin_bottom(8)
-            card.set_margin_start(10)
-            card.set_margin_end(10)
-            head = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-            head.set_margin_top(12)
-            head.set_margin_start(12)
-            head.set_margin_end(12)
-            icon = Gtk.Image.new_from_icon_name("system-software-install-symbolic")
-            icon.set_pixel_size(24)
-            icon.set_valign(Gtk.Align.START)
-            head.append(icon)
-            texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+            expander = Gtk.Expander()
+            expander.add_css_class("flatpak-expander")
+            expander.set_margin_top(8)
+            expander.set_margin_bottom(6)
+            expander.set_margin_start(10)
+            expander.set_margin_end(10)
+            head = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            head.append(Gtk.Image.new_from_icon_name("system-software-install-symbolic"))
             title = Gtk.Label(label=tr("Flatpak is not enabled"), xalign=0)
             title.add_css_class("heading")
-            title.set_wrap(True)
+            title.set_ellipsize(Pango.EllipsizeMode.END)
+            title.set_hexpand(True)
+            head.append(title)
+            expander.set_label_widget(head)
+            body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+            body.add_css_class("flatpak-expander-body")
             desc = Gtk.Label(label=tr("Turn it on to install apps from Flathub."), xalign=0)
             desc.add_css_class("dim-label")
             desc.add_css_class("caption")
             desc.set_wrap(True)
-            texts.append(title)
-            texts.append(desc)
-            texts.set_hexpand(True)
-            head.append(texts)
-            card.append(head)
+            body.append(desc)
             button = Gtk.Button(label=tr("Enable Flatpak"))
             button.add_css_class("suggested-action")
             button.add_css_class("pill")
-            button.set_margin_start(12)
-            button.set_margin_end(12)
-            button.set_margin_bottom(12)
             button.set_tooltip_text(tr("Turns on roudix.flatpak.enable, then rebuilds the system."))
             button.connect("clicked", lambda _b: self._prompt_enable_flatpak())
-            card.append(button)
-            return card
+            body.append(button)
+            expander.set_child(body)
+            return expander
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
         box.add_css_class("linked")
         box.set_margin_top(8)
@@ -1649,7 +1646,7 @@ class MainWindow(Adw.ApplicationWindow):
 
         news_panel_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         news_panel_box.add_css_class("news-panel")
-        news_panel_box.set_size_request(350, -1)
+        news_panel_box.set_size_request(300, -1)
         self.news_panel_revealer.set_child(news_panel_box)
 
         self.news_panel_scroll = Gtk.ScrolledWindow()
@@ -1741,7 +1738,10 @@ class MainWindow(Adw.ApplicationWindow):
         stats.set_margin_top(6)
         n_nix = sum(a.source == "nix" for a in self.apps)
         n_flatpak = sum(a.source == "flatpak" for a in self.apps)
-        for text in ((tr("{n} Nix apps").format(n=n_nix),) + ((tr("{n} Flatpak apps").format(n=n_flatpak),) if n_flatpak else ())):
+        chips = [tr("{n} Nix apps").format(n=n_nix)]
+        if n_flatpak:
+            chips.append(tr("{n} Flatpak apps").format(n=n_flatpak))
+        for text in chips:
             chip = Gtk.Label(label=text)
             chip.add_css_class("hero-stat")
             stats.append(chip)
@@ -1798,7 +1798,7 @@ class MainWindow(Adw.ApplicationWindow):
         apps = self._featured_apps()
         if apps:
             self.home_box.append(self._home_heading(tr("Featured apps")))
-            self.home_box.append(self._home_tiles(apps))
+            self.home_box.append(self._home_tiles(apps, self._grid_cols))
         self.home_box.append(self._home_heading(tr("Browse by category")))
         self.home_box.append(self._home_categories())
 
@@ -2114,6 +2114,26 @@ class MainWindow(Adw.ApplicationWindow):
         self._maybe_refresh_featured()
         if not from_cache:
             self._sync_finished(gen)
+        return False
+
+    def _schedule_columns(self) -> None:
+        if self._cols_timer:
+            GLib.source_remove(self._cols_timer)
+        self._cols_timer = GLib.timeout_add(180, self._update_columns)
+
+    def _update_columns(self) -> bool:
+        self._cols_timer = 0
+        width = self.stack.get_width() if hasattr(self, "stack") else 0
+        if width <= 0:
+            return False
+        cols = max(1, min(3, width // 300))
+        if cols != self._grid_cols:
+            self._grid_cols = cols
+            if self.backend is not None and not self._is_loading:
+                self._invalidate_page_caches()
+                self._refresh_main_page(preserve_scroll=True)
+                if self.stack.get_visible_child_name() == "home":
+                    self._refresh_home_page()
         return False
 
     def _index_ready(self, gen: int) -> bool:
@@ -2783,9 +2803,9 @@ class MainWindow(Adw.ApplicationWindow):
 
         update_mode = self.current_group == "system" and self.current_page == "updates" and not self.current_search_text
         compact_grid = (self.view_mode == "grid")
-        cols = 3
+        cols = self._grid_cols
         # Chunk size must be a multiple of cols so grid rows are never split across batches
-        chunk_size = 30
+        chunk_size = 10 * cols
 
         def make_row(app: AppEntry) -> AppCardRow:
             return AppCardRow(
