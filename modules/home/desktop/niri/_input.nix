@@ -17,7 +17,12 @@
 
     mouse.accel-profile = "flat";
 
-    focus-follows-mouse.enable = true;
+    # max-scroll-amount = 0%: hovering a window at the screen edge focuses it
+    # without scrolling the view (no surprise jumps).
+    focus-follows-mouse = {
+      enable = true;
+      max-scroll-amount = "0%";
+    };
     workspace-auto-back-and-forth = true;
   };
 }

@@ -20,7 +20,5 @@ in
       { proportion = 0.5; }
       { proportion = 0.66667; }
     ];
-
-    struts = { };
   };
 }

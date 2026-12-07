@@ -12,26 +12,26 @@ in
     {
       matches = [ { at-startup = true; app-id = "^(discord|vesktop)$"; } ];
       open-on-workspace = ws.chat;
-      default-column-width.fixed = 1316;
-      default-window-height.fixed = 1011;
+      default-column-width.proportion = 0.5;
+      default-window-height.proportion = 0.7;
       default-floating-position = { x = 0; y = 0; relative-to = "top-left"; };
     }
     {
-      matches = [ { at-startup = true; app-id = "Element"; } ];
+      matches = [ { at-startup = true; app-id = "^Element$"; } ];
       open-on-workspace = ws.chat;
-      default-column-width.fixed = 1316;
-      default-window-height.fixed = 1011;
+      default-column-width.proportion = 0.5;
+      default-window-height.proportion = 0.7;
       default-floating-position = { x = 0; y = 0; relative-to = "top-left"; };
     }
     {
       matches = [ { at-startup = true; app-id = "org.telegram.desktop"; } ];
       open-on-workspace = ws.chat;
-      default-column-width.fixed = 555;
-      default-window-height.fixed = 1011;
+      default-column-width.proportion = 0.25;
+      default-window-height.proportion = 0.7;
       default-floating-position = { x = 0; y = 0; relative-to = "top-right"; };
     }
     {
-      matches = [ { app-id = "firefox"; } ];
+      matches = [ { app-id = "^firefox$"; } ];
       open-on-workspace = ws.web;
       open-maximized = true;
     }
@@ -50,27 +50,27 @@ in
       open-focused = true;
     }
     {
-      matches = [ { app-id = "com.mitchellh.ghostty"; } ];
-      default-column-width.fixed = 1505;
-      default-window-height.fixed = 755;
+      matches = [ { app-id = "^com\\.mitchellh\\.ghostty$"; } ];
+      default-column-width.proportion = 0.6;
+      default-window-height.proportion = 0.5;
       open-floating = true;
     }
     {
-      matches = [ { app-id = "steam"; } ];
+      matches = [ { app-id = "^steam$"; } ];
       open-on-workspace = ws.games;
       open-maximized = true;
     }
     {
-      matches = [ { app-id = "openrgb"; } ];
+      matches = [ { app-id = "^openrgb$"; } ];
       open-on-workspace = ws.games;
     }
     {
-      matches = [ { app-id = "kitty"; } ];
+      matches = [ { app-id = "^kitty$"; } ];
       open-on-workspace = ws.term;
       open-floating = true;
     }
     {
-      matches = [ { app-id = "org.gnome.Ptyxis"; } ];
+      matches = [ { app-id = "^org\\.gnome\\.Ptyxis$"; } ];
       open-on-workspace = ws.term;
     }
     {
@@ -95,7 +95,7 @@ in
       open-maximized = true;
     }
     {
-      matches = [ { app-id = "Minecraft"; } ];
+      matches = [ { app-id = "^Minecraft"; } ];
       open-on-workspace = ws.games;
       # On-demand VRR (DP-1, see _output.nix) only turns on when a window asks for it.
       variable-refresh-rate = true;
@@ -114,7 +114,7 @@ in
       open-floating = true;
     }
     {
-      matches = [ { app-id = "steam"; title = "^notificationtoasts_\\d+_desktop$"; } ];
+      matches = [ { app-id = "^steam$"; title = "^notificationtoasts_\\d+_desktop$"; } ];
       default-floating-position = { x = 10; y = 10; relative-to = "bottom-right"; };
     }
     {
@@ -136,9 +136,59 @@ in
       open-on-workspace = ws.files;
     }
     {
-      matches = [ { app-id = "com.github.wwmm.easyeffects"; } ];
+      matches = [ { app-id = "^com\\.github\\.wwmm\\.easyeffects$"; } ];
       open-on-workspace = ws.music;
     }
+    # ── Browsers / music (shell-agnostic placement; blur & opacity stay in
+    #    _rules-noctalia.nix) ──
+    {
+      matches = [ { app-id = "^zen-twilight$"; } ];
+      open-on-workspace = ws.web;
+      open-maximized = true;
+    }
+    {
+      matches = [ { title = "About Zen Twilight"; } ];
+      open-on-workspace = ws.web;
+      open-floating = true;
+    }
+    {
+      matches = [ { app-id = "^brave-origin-beta$"; } ];
+      open-on-workspace = ws.web;
+      open-maximized = true;
+    }
+    {
+      matches = [ { app-id = "^brave-browser$"; } ];
+      open-on-workspace = ws.browser2;
+      open-maximized = true;
+    }
+    {
+      # Spotify reports "Spotify" or "spotify" depending on the toolkit / XWayland.
+      matches = [ { app-id = "(?i)^spotify$"; } ];
+      open-on-workspace = ws.music;
+      open-maximized = true;
+    }
+
+    # ── Small utility windows: floating ──
+    {
+      matches = [
+        { app-id = "^com\\.saivert\\.pwvucontrol$"; }
+        { app-id = "^org\\.pulseaudio\\.pavucontrol$"; }
+        { app-id = "^nm-connection-editor$"; }
+        { app-id = "^org\\.gnome\\.Calculator$"; }
+        { app-id = "^io\\.missioncenter\\.MissionCenter$"; }
+      ];
+      open-floating = true;
+    }
+
+    # ── Password managers: never visible in screen casts / recordings ──
+    {
+      matches = [
+        { app-id = "^org\\.keepassxc\\.KeePassXC$"; }
+        { app-id = "^(Bitwarden|bitwarden)$"; }
+      ];
+      block-out-from = "screencast";
+    }
+
     {
       # Corner radius + clip applied to all windows (matches = [{}] — one
       # empty criteria group — applies to everything; matches = [] — an

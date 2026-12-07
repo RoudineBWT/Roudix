@@ -8,13 +8,8 @@
 { ... }:
 {
   programs.niri.settings = {
-    window-rules = [
-      {
-        matches = [ { app-id = "spotify"; } ];
-        open-on-workspace = (import ./_ws.nix { }).music;
-        open-maximized = true;
-      }
-    ];
+    # Window rules (Spotify, browsers...) are shell-agnostic and live in
+    # _rules-common.nix.
 
     layer-rules = [
       # DMS's own wallpaper layer isn't placed on niri's overview backdrop
