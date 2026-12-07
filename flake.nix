@@ -52,7 +52,7 @@
     nixpkgs-master.url = "github:NixOS/nixpkgs/master";
     nixpkgs-staging-next.url = "github:NixOS/nixpkgs/staging-next";
 
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
@@ -189,7 +189,7 @@
     # `nixpkgs.follows` on purpose: its default package is a prebuilt release
     # binary, and its source build pins its own Rust toolchain.
     sonora ={
-      url = "github:sonorahq/sonora";
+      url = "github:sonorahq/sonora/stable";
     };
 
     # BedrockOnLinux — launcher for Minecraft Bedrock (Windows build, via

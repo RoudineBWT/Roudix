@@ -146,7 +146,7 @@ roudix/
 | Input | Source |
 |-------|--------|
 | nixpkgs | [nixos-unstable](https://github.com/NixOS/nixpkgs/tree/nixos-unstable) |
-| nixpkgs-stable | [nixos-26.05](https://github.com/NixOS/nixpkgs/tree/nixos-26.05) |
+| nixpkgs-stable | [nixos-26.11](https://github.com/NixOS/nixpkgs/tree/nixos-26.11) |
 | niri | [epireyn/niri-flake](https://github.com/epireyn/niri-flake) |
 | home-manager | [nix-community/home-manager](https://github.com/nix-community/home-manager) |
 | noctalia | [noctalia-dev/noctalia](https://github.com/noctalia-dev/noctalia) |
