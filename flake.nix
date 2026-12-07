@@ -150,8 +150,8 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    brave ={
-    url = "github:roudinebwt/brave-preview";
+    roudix-browser ={
+    url = "github:roudinebwt/Roudix-browser";
     inputs.nixpkgs.follows = "nixpkgs";
     };
 

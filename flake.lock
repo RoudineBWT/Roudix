@@ -40,27 +40,6 @@
         "type": "github"
       }
     },
-    "brave": {
-      "inputs": {
-        "flake-utils": "flake-utils",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796636377,
-        "narHash": "sha256-jJIPH2UyZ1JpFT7qxqXHjOTuiiZq4I5DeKTzLmTHn3w=",
-        "owner": "roudinebwt",
-        "repo": "brave-preview",
-        "rev": "364e5e95204333ce4fb872db6836c4766690699d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "roudinebwt",
-        "repo": "brave-preview",
-        "type": "github"
-      }
-    },
     "caelestia-cli": {
       "inputs": {
         "caelestia-shell": [
@@ -411,7 +390,11 @@
     },
     "flake-utils": {
       "inputs": {
-        "systems": "systems"
+        "systems": [
+          "mango",
+          "scenefx",
+          "systems"
+        ]
       },
       "locked": {
         "lastModified": 1731533236,
@@ -429,11 +412,7 @@
     },
     "flake-utils_2": {
       "inputs": {
-        "systems": [
-          "mango",
-          "scenefx",
-          "systems"
-        ]
+        "systems": "systems_2"
       },
       "locked": {
         "lastModified": 1731533236,
@@ -1210,7 +1189,6 @@
       "inputs": {
         "bedrock-on-linux": "bedrock-on-linux",
         "betterbird-nix": "betterbird-nix",
-        "brave": "brave",
         "caelestia-shell": "caelestia-shell",
         "chaotic": "chaotic",
         "cressida": "cressida",
@@ -1235,12 +1213,34 @@
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
         "plasma-manager": "plasma-manager",
+        "roudix-browser": "roudix-browser",
         "roudix-caches": "roudix-caches",
         "roudix-eac": "roudix-eac",
         "sonora": "sonora",
         "spicetify-nix": "spicetify-nix",
         "umbriel": "umbriel",
         "zen-browser": "zen-browser"
+      }
+    },
+    "roudix-browser": {
+      "inputs": {
+        "flake-utils": "flake-utils_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796681821,
+        "narHash": "sha256-nATUQGBx22cgioRDS+HKuHSEbbfPS37INi+zGltYWWk=",
+        "owner": "roudinebwt",
+        "repo": "Roudix-browser",
+        "rev": "3a22e7b101dd7724df8ac2f0e5c38ae2810b01d8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "roudinebwt",
+        "repo": "Roudix-browser",
+        "type": "github"
       }
     },
     "roudix-caches": {
@@ -1373,12 +1373,12 @@
     },
     "scenefx": {
       "inputs": {
-        "flake-utils": "flake-utils_2",
+        "flake-utils": "flake-utils",
         "nixpkgs": [
           "mango",
           "nixpkgs"
         ],
-        "systems": "systems_2"
+        "systems": "systems"
       },
       "locked": {
         "lastModified": 1782624992,
@@ -1438,21 +1438,6 @@
     },
     "systems": {
       "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
-    "systems_2": {
-      "locked": {
         "lastModified": 1689347949,
         "narHash": "sha256-12tWmuL2zgBgZkdoB6qXZsgJEH9LR3oUgpaQq2RbI80=",
         "owner": "nix-systems",
@@ -1463,6 +1448,21 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default-linux",
+        "type": "github"
+      }
+    },
+    "systems_2": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
         "type": "github"
       }
     },
