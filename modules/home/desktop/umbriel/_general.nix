@@ -3,7 +3,10 @@
 ##
 ## Docs: https://docs.noctalia.dev/umbriel/configuration/
 ##       https://docs.noctalia.dev/umbriel/workspaces-overview/
-{ ... }:
+{ osConfig, ... }:
+let
+  terminalCmd = osConfig.roudix.terminal or "ghostty";
+in
 {
   programs.umbriel.settings = {
   general = {
@@ -37,16 +40,14 @@
 
   environment = {
     LD_PRELOAD = "";
-    MOZ_ENABLE_WAYLAND = "1";
     MOZ_DBUS_REMOTE = "1";
-    GDK_BACKEND = "wayland";
-    QT_AUTO_SCREEN_SCALE_FACTOR = "1";
+    # Fallbacks (x11 / xcb) so apps without a Wayland backend still start.
+    # TERM is deliberately NOT set: each terminal sets its own.
+    GDK_BACKEND = "wayland,x11";
+    QT_QPA_PLATFORM = "wayland;xcb";
     QT_WAYLAND_FORCE_DPI = "physical";
     EGL_PLATFORM = "wayland";
-    CLUTTER_BACKEND = "wayland";
-    TERM = "ghostty";
-    TERMINAL = "ghostty";
-    QT_QPA_PLATFORM= "wayland";
+    TERMINAL = terminalCmd;
     _JAVA_AWT_WM_NONREPARENTING = "1";
     ELECTRON_OZONE_PLATFORM_HINT = "auto";
     QT_QPA_PLATFORMTHEME = "qt6ct";

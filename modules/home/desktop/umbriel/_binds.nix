@@ -156,6 +156,17 @@ in
     # maximize-to-edges: true edge-to-edge fullscreen, ignoring the
     # workspace gap.
     "Mod+Shift+F" = "window-toggle-maximize-to-edges";
+    # Fullscreen kept inside the window's own box (umbriel 01f0d6c).
+    "Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen"; repeat = false; };
+    # Magnify the output under the pointer.
+    "Mod+Ctrl+WheelUp" = "zoom-in";
+    "Mod+Ctrl+WheelDown" = "zoom-out";
+    # Move the whole workspace to the other monitor.
+    "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next";
+    "Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous";
+    # Cycle through layout.extent_presets (_layout.nix).
+    "Mod+R" = "window-cycle-primary-extent";
+    "Mod+Ctrl+R" = "window-cycle-primary-extent-back";
     # window-modify-primary-extent replaces the old generic
     # window-modify-width action (removed from Umbriel in favor of an
     # "extent" vocabulary shared across the 3 layouts — scrolling/dwindle/

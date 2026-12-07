@@ -198,9 +198,11 @@ in
       match.content_type = "game";
       tearing = true;
     }
+    # Title-only on purpose: the real app_ids are zen-twilight /
+    # brave-origin-beta (not zen / brave), and Chromium titles its PiP window
+    # "Picture in picture" (no hyphens).
     {
-      match.app_id = [ "^firefox$" "^zen$" "^brave$" ];
-      match.title = "^Picture-in-Picture$";
+      match.title = "^(Picture-in-Picture|Picture in picture)$";
       default_floating = true;
     }
     # Steam notification toasts: default_focused=false + default_pinned=true
