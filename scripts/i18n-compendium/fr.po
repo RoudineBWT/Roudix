@@ -441,3 +441,75 @@ msgstr "Ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland, do
 
 msgid "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used whatever roudix.desktop.type says (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr "note : ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland : Cinnamon (X11) est utilisé quelle que soit la valeur de roudix.desktop.type (roudix.desktop.forceCinnamonOnLegacyGpu = false pour désactiver ce comportement)"
+
+msgid "Resolution"
+msgstr "Résolution"
+
+msgid "Refresh rate"
+msgstr "Taux de rafraîchissement"
+
+msgid "Screens reset — rebuild required."
+msgstr "Écrans réinitialisés — reconstruction nécessaire."
+
+msgid "Drag a screen to arrange them (they snap to each other's edges). Changes are applied by “Save” then “Rebuild”."
+msgstr "Faites glisser un écran pour les disposer (ils s'aimantent aux bords des autres). Les changements s'appliquent avec « Enregistrer » puis « Reconstruire »."
+
+msgid "Unsaved changes"
+msgstr "Modifications non enregistrées"
+
+msgid "Discard"
+msgstr "Annuler les modifications"
+
+msgid "Custom mode (2560x1440@144)"
+msgstr "Mode personnalisé (2560x1440@144)"
+
+msgid "Scale"
+msgstr "Échelle"
+
+msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
+msgstr "1× = pas de zoom. Les valeurs fractionnaires (1,25 ; 1,5…) sont prises en charge."
+
+msgid "Orientation"
+msgstr "Orientation"
+
+msgid "Flip"
+msgstr "Miroir"
+
+msgid "Mirror the image horizontally"
+msgstr "Inverse l'image horizontalement"
+
+msgid "Fullscreen only"
+msgstr "Plein écran seulement"
+
+msgid "Variable refresh rate"
+msgstr "Fréquence de rafraîchissement variable (VRR)"
+
+msgid "FreeSync / G-Sync (the monitor must support it)"
+msgstr "FreeSync / G-Sync (l'écran doit le prendre en charge)"
+
+msgid "Position"
+msgstr "Position"
+
+msgid "In logical pixels, from the top-left corner. Drag the screens above, or type exact values here."
+msgstr "En pixels logiques, depuis le coin supérieur gauche. Faites glisser les écrans ci-dessus, ou saisissez des valeurs exactes ici."
+
+msgid "Not detected — the compositor must be running. Use the custom mode below."
+msgstr "Non détecté — le compositeur doit tourner. Utilisez le mode personnalisé ci-dessous."
+
+msgid "position"
+msgstr "position"
+
+msgid "position: use x,y (e.g. 1920,0)"
+msgstr "position : utilisez x,y (ex. 1920,0)"
+
+msgid "Position x,y (logical pixels, from the top-left corner)"
+msgstr "Position x,y (pixels logiques, depuis le coin supérieur gauche)"
+
+msgid "e edit (resolution, scale, rotation, position{names}) · r back to the output's defaults"
+msgstr "e modifier (résolution, échelle, rotation, position{names}) · r revenir aux valeurs par défaut de la sortie"
+
+msgid "All apps"
+msgstr "Toutes les applications"
+
+msgid "Other"
+msgstr "Autres"

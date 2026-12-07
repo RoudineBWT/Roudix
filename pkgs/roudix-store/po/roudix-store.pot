@@ -338,6 +338,10 @@ msgid "Home"
 msgstr ""
 
 #: roudix_store/ui.py
+msgid "All apps"
+msgstr ""
+
+#: roudix_store/ui.py
 msgid "Installed"
 msgstr ""
 
@@ -379,6 +383,10 @@ msgstr ""
 
 #: roudix_store/ui.py
 msgid "Utilities"
+msgstr ""
+
+#: roudix_store/ui.py
+msgid "Other"
 msgstr ""
 
 #: roudix_store/ui.py
@@ -746,7 +754,7 @@ msgid "View Queue"
 msgstr ""
 
 #: roudix_store/ui.py
-msgid "Loading AppStream metadata and the nixpkgs index…"
+msgid "Loading the app catalog…"
 msgstr ""
 
 #: roudix_store/ui.py
@@ -785,6 +793,14 @@ msgstr ""
 
 #: roudix_store/ui.py
 msgid "All repositories"
+msgstr ""
+
+#: roudix_store/ui.py
+msgid "Updating catalog…"
+msgstr ""
+
+#: roudix_store/ui.py
+msgid "Check for a newer catalog"
 msgstr ""
 
 #: roudix_store/ui.py
@@ -911,6 +927,24 @@ msgid "Important Notices"
 msgstr ""
 
 #: roudix_store/ui.py
+msgid "Welcome to Roudix Store"
+msgstr ""
+
+#: roudix_store/ui.py
+msgid "Pick a featured app, browse a category, or use the search bar above."
+msgstr ""
+
+#: roudix_store/ui.py
+#, python-brace-format
+msgid "{n} Nix apps"
+msgstr ""
+
+#: roudix_store/ui.py
+#, python-brace-format
+msgid "{n} Flatpak apps"
+msgstr ""
+
+#: roudix_store/ui.py
 msgid "Featured apps"
 msgstr ""
 
@@ -959,6 +993,14 @@ msgid "Loading…"
 msgstr ""
 
 #: roudix_store/ui.py
+msgid "The catalog is remembered: this only takes a while the very first time."
+msgstr ""
+
+#: roudix_store/ui.py
+msgid "Already updating…"
+msgstr ""
+
+#: roudix_store/ui.py
 #, python-brace-format
 msgid "Loaded {len} applications ({n_nix} nixpkgs, {n_flatpak} Flatpak)."
 msgstr ""
@@ -976,6 +1018,11 @@ msgid ""
 msgstr ""
 
 #: roudix_store/ui.py
+#, python-brace-format
+msgid "Could not refresh the catalog: {exc}"
+msgstr ""
+
+#: roudix_store/ui.py
 msgid "Failed to load metadata."
 msgstr ""
 
@@ -985,14 +1032,6 @@ msgstr ""
 
 #: roudix_store/ui.py
 msgid "All"
-msgstr ""
-
-#: roudix_store/ui.py
-msgid "Welcome to Roudix Store"
-msgstr ""
-
-#: roudix_store/ui.py
-msgid "Pick a featured app, browse a category, or use the search bar above."
 msgstr ""
 
 #: roudix_store/ui.py

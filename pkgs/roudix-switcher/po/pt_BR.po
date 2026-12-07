@@ -232,6 +232,22 @@ msgid "Noctalia's native Wayland file manager"
 msgstr "O gerenciador de arquivos Wayland nativo da Noctalia"
 
 #: roudix-switcher.py
+msgid "Text editor"
+msgstr "Editor de texto"
+
+#: roudix-switcher.py
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr "Editor de Texto do GNOME (Kate com a integração do KDE)"
+
+#: roudix-switcher.py
+msgid "Code editor"
+msgstr "Editor de código"
+
+#: roudix-switcher.py
+msgid "The editor picked on the Editor page"
+msgstr "O editor escolhido na página Editor"
+
+#: roudix-switcher.py
 msgid "Full-featured Matrix client"
 msgstr "Cliente Matrix completo"
 
@@ -1079,10 +1095,6 @@ msgid "AMD GPU undervolt (LACT)"
 msgstr "Undervolt de GPU AMD (LACT)"
 
 #: roudix-switcher.py
-msgid "Roudix fastfetch config"
-msgstr "Configuração do fastfetch do Roudix"
-
-#: roudix-switcher.py
 msgid "Roudix Welcome (shown at session start)"
 msgstr "Roudix Welcome (exibido ao iniciar a sessão)"
 
@@ -1117,6 +1129,107 @@ msgstr "Hibernação (requer swap, desativada por padrão)"
 #: roudix-switcher.py
 msgid "VM guest (QEMU/Spice agent)"
 msgstr "Convidado de VM (agente QEMU/Spice)"
+
+#: roudix-switcher.py
+msgid "Roudix fastfetch config"
+msgstr "Configuração do fastfetch do Roudix"
+
+#: roudix-switcher.py
+msgid "Footer line (separator + text)"
+msgstr "Linha final (separador + texto)"
+
+#: roudix-switcher.py
+msgid "System, Hardware and Software sections"
+msgstr "Seções Sistema, Hardware e Software"
+
+#: roudix-switcher.py
+msgid "Panda (head)"
+msgstr "Panda (cabeça)"
+
+#: roudix-switcher.py
+msgid ""
+"Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo"
+msgstr "Mesmo layout, com a contagem de pacotes nix + flatpak. Combine com o logo ASCII do Panda"
+
+#: roudix-switcher.py
+msgid "730-day challenge with a progress bar"
+msgstr "Desafio de 730 dias com barra de progresso"
+
+#: roudix-switcher.py
+msgid "Challenge"
+msgstr "Desafio"
+
+#: roudix-switcher.py
+msgid "Days since the system was installed"
+msgstr "Dias desde que o sistema foi instalado"
+
+#: roudix-switcher.py
+msgid "OS Age"
+msgstr "Idade do SO"
+
+#: roudix-switcher.py
+msgid "No install-age line"
+msgstr "Sem linha de idade da instalação"
+
+#: roudix-switcher.py
+msgid "Text logo, coloured with the Roudix colour"
+msgstr "Logo em texto, colorido com a cor do Roudix"
+
+#: roudix-switcher.py
+msgid "Image logo (needs a terminal that can display images)"
+msgstr "Logo em imagem (requer um terminal capaz de exibir imagens)"
+
+#: roudix-switcher.py
+msgid "Roudix emblem"
+msgstr "Emblema do Roudix"
+
+#: roudix-switcher.py
+msgid "Red panda head, multi-colour (use it with the Panda preset)"
+msgstr "Cabeça de panda-vermelho, multicolorida (use com o preset Panda)"
+
+#: roudix-switcher.py
+msgid "Panda (hoodie)"
+msgstr "Panda (moletom)"
+
+#: roudix-switcher.py
+msgid "Red panda wearing the Roudix hoodie"
+msgstr "Panda-vermelho usando o moletom do Roudix"
+
+#: roudix-switcher.py
+msgid "Red panda, head only"
+msgstr "Panda-vermelho, só a cabeça"
+
+#: roudix-switcher.py
+msgid "Panda (ASCII art)"
+msgstr "Panda (arte ASCII)"
+
+#: roudix-switcher.py
+msgid "Red panda head, ASCII-art style"
+msgstr "Cabeça de panda-vermelho, estilo arte ASCII"
+
+#: roudix-switcher.py
+msgid "Kitty graphics protocol: kitty, ghostty"
+msgstr "Protocolo gráfico Kitty: kitty, ghostty"
+
+#: roudix-switcher.py
+msgid "Kitty graphics protocol, alternative mode"
+msgstr "Protocolo gráfico Kitty, modo alternativo"
+
+#: roudix-switcher.py
+msgid "Sixel graphics: foot, WezTerm, xterm..."
+msgstr "Gráficos Sixel: foot, WezTerm, xterm..."
+
+#: roudix-switcher.py
+msgid "iTerm2 graphics protocol"
+msgstr "Protocolo gráfico do iTerm2"
+
+#: roudix-switcher.py
+msgid "Rendered by chafa (symbols or pixels, depending on the terminal)"
+msgstr "Renderizado pelo chafa (símbolos ou pixels, dependendo do terminal)"
+
+#: roudix-switcher.py
+msgid "Let fastfetch pick"
+msgstr "Deixar o fastfetch escolher"
 
 #: roudix-switcher.py
 msgid "Roudix — Customizer"
@@ -1157,6 +1270,10 @@ msgstr "Shell de login"
 #: roudix-switcher.py
 msgid "File Manager"
 msgstr "Gerenciador de arquivos"
+
+#: roudix-switcher.py
+msgid "Default Apps"
+msgstr "Aplicativos padrão"
 
 #: roudix-switcher.py
 msgid "Chat Client"
@@ -1321,6 +1438,24 @@ msgstr ""
 #: roudix-switcher.py
 msgid "File manager"
 msgstr "Gerenciador de arquivos"
+
+#: roudix-switcher.py
+msgid ""
+"Which app opens links, folders, text files, images and videos. The file "
+"manager, video player, mail client and torrent client follow the choice made "
+"on their own page."
+msgstr ""
+"Qual aplicativo abre links, pastas, arquivos de texto, imagens e vídeos. O "
+"gerenciador de arquivos, o reprodutor de vídeo, o cliente de e-mail e o "
+"cliente de torrent seguem a escolha feita na própria página."
+
+#: roudix-switcher.py
+msgid "Browser for links"
+msgstr "Navegador para links"
+
+#: roudix-switcher.py
+msgid "Text files"
+msgstr "Arquivos de texto"
 
 #: roudix-switcher.py
 msgid "Matrix client"
@@ -1540,6 +1675,69 @@ msgstr ""
 "acontece na próxima mudança de tema/destaque do Noctalia."
 
 #: roudix-switcher.py
+msgid "Fastfetch"
+msgstr "Fastfetch"
+
+#: roudix-switcher.py
+msgid ""
+"Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then "
+"only installs fastfetch."
+msgstr "Desative para manter seu próprio ~/.config/fastfetch/config.jsonc: o Roudix passa a instalar apenas o fastfetch."
+
+#: roudix-switcher.py
+msgid "Layout preset"
+msgstr "Preset de layout"
+
+#: roudix-switcher.py
+msgid "Install age"
+msgstr "Idade da instalação"
+
+#: roudix-switcher.py
+msgid "Footer"
+msgstr "Rodapé"
+
+#: roudix-switcher.py
+msgid "Footer text"
+msgstr "Texto do rodapé"
+
+#: roudix-switcher.py
+msgid ""
+"Your own text on the last line of fastfetch. Leave it empty for a blank line."
+msgstr "Seu próprio texto na última linha do fastfetch. Deixe vazio para uma linha em branco."
+
+#: roudix-switcher.py
+msgid "Text"
+msgstr "Texto"
+
+#: roudix-switcher.py
+msgid "Reset to default text"
+msgstr "Restaurar o texto padrão"
+
+#: roudix-switcher.py
+msgid "Logo type"
+msgstr "Tipo de logo"
+
+#: roudix-switcher.py
+msgid "ASCII logo"
+msgstr "Logo ASCII"
+
+#: roudix-switcher.py
+msgid "PNG logo"
+msgstr "Logo PNG"
+
+#: roudix-switcher.py
+msgid "Image protocol"
+msgstr "Protocolo de imagem"
+
+#: roudix-switcher.py
+msgid "Default browser"
+msgstr "Navegador padrão"
+
+#: roudix-switcher.py
+msgid "Default app for text files"
+msgstr "Aplicativo padrão para arquivos de texto"
+
+#: roudix-switcher.py
 msgid "Update interval"
 msgstr "Intervalo de atualização"
 
@@ -1564,6 +1762,34 @@ msgid "Firefox profile (tweaks)"
 msgstr "Perfil do Firefox (ajustes)"
 
 #: roudix-switcher.py
+msgid "Fastfetch layout preset"
+msgstr "Preset de layout do fastfetch"
+
+#: roudix-switcher.py
+msgid "Fastfetch install age"
+msgstr "Idade da instalação no fastfetch"
+
+#: roudix-switcher.py
+msgid "Fastfetch logo type"
+msgstr "Tipo de logo do fastfetch"
+
+#: roudix-switcher.py
+msgid "Fastfetch ASCII logo"
+msgstr "Logo ASCII do fastfetch"
+
+#: roudix-switcher.py
+msgid "Fastfetch PNG logo"
+msgstr "Logo PNG do fastfetch"
+
+#: roudix-switcher.py
+msgid "Fastfetch image protocol"
+msgstr "Protocolo de imagem do fastfetch"
+
+#: roudix-switcher.py
+msgid "Fastfetch footer text"
+msgstr "Texto do rodapé do fastfetch"
+
+#: roudix-switcher.py
 msgid "Umbriel — disabled effects"
 msgstr "Umbriel — efeitos desativados"
 
@@ -1583,6 +1809,12 @@ msgstr "Jogos desativados"
 #, python-brace-format
 msgid "{enabled}/{len} gaming apps enabled"
 msgstr "{enabled}/{len} aplicativos de jogos ativados"
+
+#: roudix-switcher.py
+msgid ""
+"The first browser ticked on the Browser page (or Zen if it is the only one)"
+msgstr ""
+"O primeiro navegador marcado na página Navegador (ou o Zen, se for o único)"
 
 #: roudix-switcher.py
 msgid "<span color='gray'>No changes detected — nothing to do.</span>"

@@ -23,15 +23,17 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from typing import Callable, Iterable
 
-from . import localnix
+from . import cache, localnix, remotes
 from .models import AppEntry
 from .i18n import desktop_locales, tr
 
 INDEX_CACHE = os.path.join(localnix.BACKUP_DIR, "index.json")
 FLAKE_CATALOG = os.environ.get("ROUDIX_STORE_FLAKE_CATALOG") or "/etc/roudix-store/flake-catalog.json"
 INDEX_META = os.path.join(localnix.BACKUP_DIR, "index.meta.json")  # etag, last check, last failure
+STATE_SCHEMA = 1
 INDEX_URL = "https://channels.nixos.org/nixos-unstable/packages.json.br"
 INDEX_MAX_AGE = 7 * 86400   # look for a newer index at most this often
 INDEX_RETRY = 3600          # after a failed check (offline…), wait this long before trying again
@@ -63,7 +65,8 @@ def _reduce_index(raw: dict) -> dict:
 
 
 class NixBackend:
-    def __init__(self) -> None:
+    def __init__(self, lazy: bool = False, state: dict | None = None, index: dict | None = None) -> None:
+        remotes.register()  # extra Flatpak remotes (declared in the config, or added by the user)
         self._index: dict[str, dict] | None = None
         self._index_lock = threading.Lock()
         self._index_load_lock = threading.Lock()  # one (re)load at a time
@@ -85,21 +88,116 @@ class NixBackend:
         # what `nix profile list` holds: {"<flake>#<attr>": element name}, e.g. "nixpkgs#htop" -> "htop"
         self.profile_refs: dict[str, str] = {}
         self.scope = "home"  # set by the UI switch: "home" (user) or "system"
-        self.reload_state()
-        # The cached index is read right away (versions are right on the first display), then
-        # revalidated in the background — only when it is older than INDEX_MAX_AGE.
-        self._index = self._read_index_cache()
+        self.on_index_ready: Callable[[], None] | None = None  # called (from a thread) once the index is loaded
+        if lazy:
+            # Start from what was installed last time (milliseconds); the UI re-checks in the background
+            # with collect_state() and adopts the result only if something changed. The nixpkgs index is
+            # read from disk in the background too: it only gives versions and search beyond AppStream.
+            if state is not None:
+                self.apply_state(state)
+            else:
+                self.load_state_snapshot()
+            self._index = index
+        else:
+            self.reload_state()
+            self._index = self._read_index_cache()
         threading.Thread(target=self._load_index, daemon=True).start()
 
     # ── state ────────────────────────────────────────────────────────────
+    def collect_state(self) -> dict:
+        """Everything the store knows about what is installed. Slow (subprocesses: flatpak, nix) but it
+        touches nothing of `self`, so it can run in a thread; the commands run side by side."""
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            f_flatpak = pool.submit(self._flatpak_list)
+            f_profile = pool.submit(self._profile_list)
+            f_paths = pool.submit(self._nix_paths)
+            f_desktops = pool.submit(self._desktop_apps)
+            installed = localnix.read_all()
+            flake_catalog = self._read_flake_catalog()
+            paths, desktops = f_paths.result(), f_desktops.result()
+            flatpak_actual, profile_refs = f_flatpak.result(), f_profile.result()
+        names = {scope: {self._store_pname(p) for p in found} for scope, found in paths.items()}
+        for scope, entries in desktops.items():
+            names[scope] |= {entry["pname"] for entry in entries.values()}
+        return {
+            "installed": installed, "flatpak_actual": flatpak_actual, "flake_catalog": flake_catalog,
+            "nix_desktops": desktops, "nix_paths": paths, "nix_actual": names, "profile_refs": profile_refs,
+        }
+
+    def apply_state(self, state: dict) -> None:
+        self.installed = state["installed"]
+        self.flatpak_actual = state["flatpak_actual"]
+        self.flake_catalog = state["flake_catalog"]
+        self.nix_desktops = state["nix_desktops"]
+        self.nix_paths = state["nix_paths"]
+        self.nix_actual = state["nix_actual"]
+        self.profile_refs = state["profile_refs"]
+
+    def current_state(self) -> dict:
+        return {
+            "installed": self.installed, "flatpak_actual": self.flatpak_actual, "flake_catalog": self.flake_catalog,
+            "nix_desktops": self.nix_desktops, "nix_paths": self.nix_paths, "nix_actual": self.nix_actual,
+            "profile_refs": self.profile_refs,
+        }
+
     def reload_state(self, force_refresh: bool = False) -> None:
-        self.installed = localnix.read_all()
-        self.flatpak_actual = self._flatpak_list()
-        self._load_flake_catalog()
-        self._refresh_nix_actual()
-        self.profile_refs = self._profile_list()
+        self.apply_state(self.collect_state())
         if force_refresh:
             threading.Thread(target=self._load_index, args=(True,), daemon=True).start()
+
+    # snapshot of the state on disk (the flake catalog is a small file: always read fresh)
+    @staticmethod
+    def save_state_snapshot(state: dict) -> None:
+        cache.write_json_atomic(cache.STATE_FILE, {
+            "schema": STATE_SCHEMA,
+            "installed": {k: sorted(v) for k, v in state["installed"].items()},
+            "flatpak_actual": sorted(list(t) for t in state["flatpak_actual"]),
+            "nix_desktops": state["nix_desktops"],
+            "nix_paths": {k: sorted(v) for k, v in state["nix_paths"].items()},
+            "nix_actual": {k: sorted(v) for k, v in state["nix_actual"].items()},
+            "profile_refs": state["profile_refs"],
+        })
+
+    def load_state_snapshot(self) -> bool:
+        data = cache.read_json(cache.STATE_FILE)
+        try:
+            if not (isinstance(data, dict) and data.get("schema") == STATE_SCHEMA):
+                return False
+            state = {
+                "installed": {scope: set(data["installed"].get(scope, ())) for scope in localnix.SCOPES},
+                "flatpak_actual": {tuple(t) for t in data["flatpak_actual"]},
+                "flake_catalog": self._read_flake_catalog(),
+                "nix_desktops": {"user": dict(data["nix_desktops"]["user"]), "system": dict(data["nix_desktops"]["system"])},
+                "nix_paths": {"user": set(data["nix_paths"]["user"]), "system": set(data["nix_paths"]["system"])},
+                "nix_actual": {"user": set(data["nix_actual"]["user"]), "system": set(data["nix_actual"]["system"])},
+                "profile_refs": dict(data["profile_refs"]),
+            }
+        except (KeyError, TypeError, ValueError, AttributeError):
+            return False
+        self.apply_state(state)
+        return True
+
+    def refresh_index(self) -> None:
+        """Check for a newer nixpkgs index now (conditional request), in the background."""
+        threading.Thread(target=self._load_index, args=(True,), daemon=True).start()
+
+    def when_index_ready(self, callback: Callable[[], None]) -> None:
+        """`callback` runs (in a thread) as soon as the nixpkgs index is loaded — right away if it is."""
+        self.on_index_ready = callback
+        if self._index is not None:
+            callback()
+
+    def fill_versions(self, apps: Iterable[AppEntry]) -> None:
+        """Once the nixpkgs index is there: versions of the apps enriched before it was loaded."""
+        idx = self._index or {}
+        for app in apps:
+            if app.source != "nix" or app.flake_only or app.candidate_version:
+                continue
+            info = idx.get(app.primary_pkg or "")
+            if info and info["version"]:
+                app.candidate_version = info["version"]
+                if app.installed and app.installed_version in (None, "installed", "declared"):
+                    app.installed_version = info["version"]
 
     def _all_installed(self) -> set[str]:
         return self.installed["home"] | self.installed["system"]
@@ -165,9 +263,11 @@ class NixBackend:
         if user:
             user_profiles.insert(0, f"/etc/profiles/per-user/{user}")
         found_user: set[str] = set()
-        for profile in user_profiles:
-            found_user |= cls._profile_paths(profile)
-        return {"user": found_user, "system": cls._profile_paths("/run/current-system/sw")}
+        with ThreadPoolExecutor(max_workers=4) as pool:  # one `nix-store` per profile, side by side
+            system = pool.submit(cls._profile_paths, "/run/current-system/sw")
+            for found in pool.map(cls._profile_paths, user_profiles):
+                found_user |= found
+            return {"user": found_user, "system": system.result()}
 
     # Store paths that are environments / generated files, never an app of their own.
     _NOT_APPS = {"system-path", "home-manager-path", "user-environment", "home-manager-files", "etc"}
@@ -361,7 +461,7 @@ class NixBackend:
         return "home" if scope == "user" else "system"
 
     # ── flake packages (the inputs listed in roudix.store.flakeSources) ──────
-    def _load_flake_catalog(self) -> None:
+    def _read_flake_catalog(self) -> dict[str, dict]:
         data = self._read_json(FLAKE_CATALOG)
         flakes: dict[str, dict] = {}
         if isinstance(data, dict) and isinstance(data.get("flakes"), dict):
@@ -374,7 +474,10 @@ class NixBackend:
                     if isinstance(attr, str) and localnix.NAME_RE.match(attr):
                         packages[attr] = entry
                 flakes[flake] = {"label": str(spec.get("label") or flake), "packages": packages}
-        self.flake_catalog = flakes
+        return flakes
+
+    def _load_flake_catalog(self) -> None:
+        self.flake_catalog = self._read_flake_catalog()
 
     def flake_label(self, remote: str) -> str:
         return self.flake_catalog.get(remote, {}).get("label", remote)
@@ -526,7 +629,7 @@ class NixBackend:
     def flatpak_installed_sources(self, app: AppEntry) -> list[tuple[str, str]]:
         """[(remote, scope)] where `app` is installed or declared; store-managed ones first."""
         found = []
-        for remote in localnix.FLATPAK_REMOTE_LABELS:
+        for remote in list(localnix.FLATPAK_REMOTE_LABELS):
             for scope in ("system", "user"):
                 state = self.flatpak_state(app, remote, scope)
                 if state:
@@ -601,6 +704,11 @@ class NixBackend:
                 if cached is not None:
                     with self._index_lock:
                         self._index = cached
+            if self._index is not None and self.on_index_ready is not None:
+                try:
+                    self.on_index_ready()
+                except Exception:
+                    pass
             meta = self._read_json(INDEX_META)
             meta = meta if isinstance(meta, dict) else {}
             if "checked" not in meta and os.path.exists(INDEX_CACHE):
@@ -765,6 +873,8 @@ class NixBackend:
     @staticmethod
     def _apply_one(state: dict[str, set[str]], action: str, pkg: str, scope: str) -> str | None:
         """Apply one change to a {scope: names} state; returns an error text or None."""
+        if scope in localnix.FLATPAK_SCOPE_INFO:
+            state.setdefault(scope, set())  # extra remotes are not in local.nix: no entry until now
         scope = scope if scope in state else "home"
         if action == "install":
             state[scope].add(pkg)
@@ -822,10 +932,10 @@ class NixBackend:
             localnix.restore_files(saved)
             return False, tr("Could not write local.nix: {res}").format(res=res)
         for scope in new:
-            if new[scope] != self.installed[scope]:
-                changed = ', '.join(sorted(new[scope] ^ self.installed[scope]))
+            if new[scope] != self.installed.get(scope, set()):
+                changed = ', '.join(sorted(new[scope] ^ self.installed.get(scope, set())))
                 say(tr("local.nix updated ({scope}): {changed}").format(scope=scope, changed=changed))
-        if any(new[k] != self.installed[k] for k in localnix.FLATPAK_SCOPE_INFO):
+        if any(new.get(k, set()) != self.installed.get(k, set()) for k in localnix.FLATPAK_SCOPE_INFO):
             say(tr("Flatpak apps are installed/removed by nix-flatpak during the switch — this can take a while."))
 
         cmd = ["nh", "os", "switch", "--elevation-strategy", "pkexec",
@@ -881,6 +991,24 @@ class NixBackend:
                 return parts[2]
         return None
 
+    @staticmethod
+    def _flatpak_ref(pkg: str, remote: str) -> str:
+        return f"{pkg}//beta" if remote == "flathub-beta" else pkg
+
+    @staticmethod
+    def _flatpak_remote_url(flatpak: str, remote: str) -> str:
+        """URL of a remote that exists in the *other* installation (a user remote asked for in system)."""
+        try:
+            out = subprocess.run([flatpak, "remotes", "--columns=name,url"],
+                                 capture_output=True, text=True, timeout=15).stdout
+        except (OSError, subprocess.SubprocessError):
+            return ""
+        for line in out.splitlines():
+            parts = [p.strip() for p in line.split("\t")]
+            if len(parts) >= 2 and parts[0] == remote:
+                return parts[1]
+        return ""
+
     def _ensure_flatpak_remote(self, flatpak: str, remote: str, scope: str, say: Callable[[str], None]) -> bool:
         try:
             out = subprocess.run([flatpak, "remotes", f"--{scope}", "--columns=name"],
@@ -889,7 +1017,7 @@ class NixBackend:
             out = ""
         if remote in {line.strip() for line in out.splitlines()}:
             return True
-        url = localnix.FLATPAK_REMOTE_URLS.get(remote)
+        url = localnix.FLATPAK_REMOTE_URLS.get(remote) or self._flatpak_remote_url(flatpak, remote)
         if not url:
             say(tr("Unknown Flatpak remote '{remote}'.").format(remote=remote))
             return False
@@ -918,13 +1046,14 @@ class NixBackend:
                     if not self._ensure_flatpak_remote(flatpak, remote, scope, say):
                         failures.append(tr("{pkg}: remote {remote} unavailable").format(pkg=pkg, remote=remote))
                         continue
-                    ref = f"{pkg}//beta" if remote == "flathub-beta" else pkg
+                    ref = self._flatpak_ref(pkg, remote)
                     code = self._run_flatpak(flatpak, ["install", "--noninteractive", "-y", f"--{scope}", remote, ref], say)
                     if code != 0:
                         hint = tr(" (system installs ask for authorization through polkit)") if scope == "system" else ""
                         failures.append(tr("{pkg}: flatpak install failed{hint}").format(pkg=pkg, hint=hint))
                         continue
-                final[key].add(pkg)
+                if key in final:  # extra remotes are not recorded in local.nix
+                    final[key].add(pkg)
             else:  # remove
                 if present:
                     branch = self._flatpak_branch(flatpak, pkg, remote, scope)
@@ -936,7 +1065,8 @@ class NixBackend:
                     cleanup.add(scope)
                 else:
                     say(tr("{pkg} is not installed ({where}) — only dropping it from local.nix.").format(pkg=pkg, where=where))
-                final[key].discard(pkg)
+                if key in final:
+                    final[key].discard(pkg)
         for scope in sorted(cleanup):
             say(tr("Cleaning unused runtimes ({scope})…").format(scope=scope))
             self._run_flatpak(flatpak, ["uninstall", "--unused", "--noninteractive", "-y", f"--{scope}"], say)
@@ -948,7 +1078,7 @@ class NixBackend:
                 localnix.restore_files(saved)
                 return False, tr("Flatpak changes were applied but local.nix could not be written: {res}").format(res=res)
             for key in localnix.FLATPAK_SCOPE_INFO:
-                if final[key] != self.installed[key]:
+                if key in final and final[key] != self.installed.get(key):
                     changed = ', '.join(sorted(final[key] ^ self.installed[key]))
                     say(tr("local.nix updated ({key}): {changed}").format(key=key, changed=changed))
             self.installed = final

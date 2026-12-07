@@ -15,6 +15,8 @@ Then rebuild and reload the config (Mod+Shift+R).
 """
 from __future__ import annotations
 
+import copy
+import re
 import sys
 from pathlib import Path
 
@@ -38,7 +40,8 @@ from roudix_config_core import (  # noqa: E402
 from roudix_config_core import (  # noqa: E402
     effective_settings, reset_setting, set_setting_override, settings_catalog, spawn_rebuild,
 )
-from roudix_config_backends import GROUPS  # noqa: E402
+from roudix_config_backends import GROUPS, mode_from_string  # noqa: E402
+from roudix_config_core import _same  # noqa: E402
 
 APP_ID = "io.roudix.config"
 UNSET = tr("(unchanged)")
@@ -231,94 +234,651 @@ class RuleDialog(FormDialog):
             self.preview.set_text(f"⚠ {e}")
 
 
-class OutputDialog(FormDialog):
-    def __init__(self, parent, name, names, cfg, live, on_done):
-        super().__init__(parent, tr("Screen"), on_done, height=760)
-        B = backend()
-        self.names, self.cfg, self.live = names, cfg, live
-        g = self.group(tr("Output"))
-        self.name = combo(tr("Screen"), names)
-        g.add(self.name)
+# ───────────────────────── screens page ─────────────────────────
 
-        g2 = self.group(tr("Display"),
-                        tr("The mode format is {example}").format(example="2560x1440 or 2560x1440@240.000"))
-        self.modes = combo(tr("Detected modes (the compositor must be running)"),
-                           [tr("(pick one)")])
-        self.mode = entry(tr("Resolution / refresh rate"))
-        self.scale = entry(tr("Scale (0.25 to 4)"))
-        self.transform = combo(tr("Rotation"), [UNSET] + TRANSFORMS)
-        for w in (self.modes, self.mode, self.scale, self.transform):
-            g2.add(w)
+ROTATIONS = ["normal", "90", "180", "270"]
 
-        self.workspaces = None
+
+def split_transform(t: str | None) -> tuple[str, bool]:
+    """'flipped-90' -> ('90', True) · 'flipped' -> ('normal', True) · '270' -> ('270', False)."""
+    t = t or "normal"
+    flip = t.startswith("flipped")
+    rest = t.removeprefix("flipped").lstrip("-")
+    return (rest if rest in ROTATIONS else "normal"), flip
+
+
+def join_transform(rot: str, flip: bool) -> str:
+    if not flip:
+        return rot
+    return "flipped" if rot == "normal" else f"flipped-{rot}"
+
+
+def fmt_hz(r: float) -> str:
+    return (f"{r:.2f}".rstrip("0").rstrip(".") if r else "—") + " Hz"
+
+
+def fmt_scale(v: float) -> str:
+    return f"{v:.2f}".rstrip("0").rstrip(".") + "×"
+
+
+class LayoutArea(Gtk.DrawingArea):
+    """The screens drawn to scale; drag one to move it (it snaps to the edges of the others
+    and never overlaps them). Positions are in logical pixels (resolution ÷ scale, rotated)."""
+
+    SNAP_PX = 14          # snapping distance, in widget pixels
+    PAD = 20
+    MAX_ZOOM = 0.16       # a lone screen shouldn't fill the whole area
+
+    def __init__(self, on_select, on_moved):
+        super().__init__(hexpand=True)
+        self.set_content_height(230)
+        self.rects: dict[str, list[int]] = {}      # name -> [x, y, w, h]
+        self.titles: dict[str, tuple[str, str]] = {}
+        self.selected: str | None = None
+        self.on_select, self.on_moved = on_select, on_moved
+        self._drag: dict | None = None
+        self.set_draw_func(self._draw)
+        g = Gtk.GestureDrag()
+        g.connect("drag-begin", self._begin)
+        g.connect("drag-update", self._update)
+        g.connect("drag-end", self._end)
+        self.add_controller(g)
+        Adw.StyleManager.get_default().connect("notify::dark", lambda *_: self.queue_draw())
+
+    # ── geometry ──
+    def _view(self) -> tuple[float, float, float]:
+        """(zoom, ox, oy): widget_x = ox + x * zoom."""
+        W, H = max(self.get_width(), 1), max(self.get_height(), 1)
+        if not self.rects:
+            return 1.0, 0.0, 0.0
+        rs = list(self.rects.values())
+        minx, miny = min(r[0] for r in rs), min(r[1] for r in rs)
+        bw = max(r[0] + r[2] for r in rs) - minx
+        bh = max(r[1] + r[3] for r in rs) - miny
+        # spare room around the group so a screen can be dragged above / below / aside
+        sx, sy = max(r[2] for r in rs) * 0.6, max(r[3] for r in rs) * 0.6
+        zoom = min((W - 2 * self.PAD) / (bw + 2 * sx), (H - 2 * self.PAD) / (bh + 2 * sy), self.MAX_ZOOM)
+        zoom = max(zoom, 0.005)
+        return zoom, (W - bw * zoom) / 2 - minx * zoom, (H - bh * zoom) / 2 - miny * zoom
+
+    def _hit(self, x: float, y: float, view) -> str | None:
+        zoom, ox, oy = view
+        order = sorted(self.rects, key=lambda n: n == self.selected)     # selected one on top
+        for n in reversed(order):
+            rx, ry, rw, rh = self.rects[n]
+            if ox + rx * zoom <= x <= ox + (rx + rw) * zoom and oy + ry * zoom <= y <= oy + (ry + rh) * zoom:
+                return n
+        return None
+
+    def _overlaps(self, name: str, x: int, y: int, w: int, h: int) -> bool:
+        return any(x < ox + ow and x + w > ox and y < oy + oh and y + h > oy
+                   for n, (ox, oy, ow, oh) in self.rects.items() if n != name)
+
+    def _snap(self, name: str, x: float, y: float, w: int, h: int, th: float) -> tuple[float, float]:
+        bx = by = None
+        for n, (ox, oy, ow, oh) in self.rects.items():
+            if n == name:
+                continue
+            for c in (ox + ow, ox - w, ox, ox + ow - w):
+                if abs(x - c) <= th and (bx is None or abs(x - c) < abs(x - bx)):
+                    bx = c
+            for c in (oy + oh, oy - h, oy, oy + oh - h):
+                if abs(y - c) <= th and (by is None or abs(y - c) < abs(y - by)):
+                    by = c
+        return (x if bx is None else bx), (y if by is None else by)
+
+    # ── interaction ──
+    def _begin(self, _g, x, y) -> None:
+        view = self._view()
+        name = self._hit(x, y, view)
+        if name is None:
+            self._drag = None
+            return
+        self.on_select(name)
+        self._drag = {"name": name, "view": view, "start": list(self.rects[name][:2]), "moved": False}
+
+    def _update(self, _g, dx, dy) -> None:
+        d = self._drag
+        if not d:
+            return
+        zoom = d["view"][0]
+        name = d["name"]
+        r = self.rects[name]
+        x, y = self._snap(name, d["start"][0] + dx / zoom, d["start"][1] + dy / zoom, r[2], r[3], self.SNAP_PX / zoom)
+        x, y = int(round(x)), int(round(y))
+        if not self._overlaps(name, x, y, r[2], r[3]):
+            r[0], r[1] = x, y
+        elif not self._overlaps(name, x, r[1], r[2], r[3]):     # slide along one axis instead of freezing
+            r[0] = x
+        elif not self._overlaps(name, r[0], y, r[2], r[3]):
+            r[1] = y
+        else:
+            return
+        d["moved"] = True
+        self.queue_draw()
+
+    def _end(self, _g, _dx, _dy) -> None:
+        d, self._drag = self._drag, None
+        if d and d["moved"]:
+            self.on_moved()
+        self.queue_draw()
+
+    # ── drawing ──
+    def _draw(self, _area, cr, w, h) -> None:
+        try:
+            self._paint(cr)
+        except Exception:      # noqa: BLE001 - a drawing glitch must never take the window down
+            pass
+
+    def _colors(self):
+        try:
+            fg = self.get_color()                         # GTK ≥ 4.10
+        except AttributeError:
+            fg = self.get_style_context().get_color()
+        try:
+            acc = Adw.StyleManager.get_default().get_accent_color_rgba()    # libadwaita ≥ 1.6
+        except AttributeError:
+            acc = None
+        accent = (acc.red, acc.green, acc.blue) if acc is not None else (0.21, 0.52, 0.89)
+        return (fg.red, fg.green, fg.blue), accent
+
+    def _paint(self, cr) -> None:
+        import math
+        (fr, fg_, fb), (ar, ag, ab) = self._colors()
+        zoom, ox, oy = self._drag["view"] if self._drag else self._view()
+        order = sorted(self.rects, key=lambda n: n == self.selected)
+        for n in order:
+            rx, ry, rw, rh = self.rects[n]
+            x, y, w, h = ox + rx * zoom, oy + ry * zoom, rw * zoom, rh * zoom
+            rad = min(8.0, w / 6, h / 6)
+            cr.new_sub_path()
+            cr.arc(x + w - rad, y + rad, rad, -math.pi / 2, 0)
+            cr.arc(x + w - rad, y + h - rad, rad, 0, math.pi / 2)
+            cr.arc(x + rad, y + h - rad, rad, math.pi / 2, math.pi)
+            cr.arc(x + rad, y + rad, rad, math.pi, 3 * math.pi / 2)
+            cr.close_path()
+            sel = n == self.selected
+            cr.set_source_rgba(ar, ag, ab, 0.22) if sel else cr.set_source_rgba(fr, fg_, fb, 0.07)
+            cr.fill_preserve()
+            cr.set_line_width(2.5 if sel else 1.0)
+            cr.set_source_rgba(ar, ag, ab, 1.0) if sel else cr.set_source_rgba(fr, fg_, fb, 0.35)
+            cr.stroke()
+            title, sub = self.titles.get(n, (n, ""))
+            cr.set_source_rgba(fr, fg_, fb, 0.95)
+            cr.select_font_face("sans-serif")
+            cr.set_font_size(13)
+            ext = cr.text_extents(title)
+            cr.move_to(x + (w - ext.width) / 2 - ext.x_bearing, y + h / 2 - (4 if sub else -ext.height / 2))
+            cr.show_text(title)
+            if sub:
+                cr.set_source_rgba(fr, fg_, fb, 0.6)
+                cr.set_font_size(11)
+                ext = cr.text_extents(sub)
+                cr.move_to(x + (w - ext.width) / 2 - ext.x_bearing, y + h / 2 + 14)
+                cr.show_text(sub)
+
+
+class ScreensPage(Gtk.Box):
+    """Screens: arrange them on a canvas, then per screen resolution / refresh rate / scale /
+    rotation / VRR (and the workspace names where the compositor supports them).
+    Edits are held in `draft` until “Save”, which stores them as overrides (rebuild to apply)."""
+
+    def __init__(self, win: "ConfigWindow"):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=10,
+                         margin_top=12, margin_bottom=12, margin_start=12, margin_end=12)
+        self.win = win
+        self.B = backend()
+        self.cur: str | None = None
+        self.names: list[str] = []
+        self.runtime: dict[str, dict] = {}
+        self.base: dict[str, dict] = {}
+        self.draft: dict[str, dict] = {}
+        self._loading = False
+        self._parsed: list[tuple[int, int, float, str]] = []
+        self._res: list[tuple[int, int]] = []
+        self._hz: list[tuple[float, str]] = []
+
+        hint = Gtk.Label(xalign=0, wrap=True, label=tr(
+            "Drag a screen to arrange them (they snap to each other's edges). Changes are applied by "
+            "“Save” then “Rebuild”."))
+        hint.add_css_class("dim-label")
+        self.append(hint)
+
+        self.area = LayoutArea(self.select, self.on_layout_moved)
+        frame = Gtk.Frame(child=self.area)
+        self.append(Adw.Clamp(maximum_size=900, child=frame))
+
+        self.tabs = Gtk.Box(spacing=6, halign=Gtk.Align.CENTER)
+        tabs_scroll = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.AUTOMATIC,
+                                         vscrollbar_policy=Gtk.PolicyType.NEVER, propagate_natural_height=True)
+        tabs_scroll.set_child(self.tabs)
+        self.append(tabs_scroll)
+
+        self.prefs = Adw.PreferencesPage()
+        self.prefs.set_vexpand(True)
+        self.append(self.prefs)
+        self.build_form()
+
+        self.dirty_label = Gtk.Label(label=tr("Unsaved changes"), hexpand=True, xalign=0)
+        discard = Gtk.Button(label=tr("Discard"))
+        discard.connect("clicked", lambda *_: self.refresh())
+        save = Gtk.Button(label=tr("Save"))
+        save.add_css_class("suggested-action")
+        save.connect("clicked", lambda *_: self.save())
+        bar = Gtk.Box(spacing=8, margin_top=4)
+        for w in (self.dirty_label, discard, save):
+            bar.append(w)
+        self.bar = Gtk.Revealer(child=bar, reveal_child=False)
+        self.append(self.bar)
+
+    # ── form ──
+    def build_form(self) -> None:
+        B = self.B
+        self.group = Adw.PreferencesGroup(title=tr("Display"))
+        self.prefs.add(self.group)
+
+        self.res_row = combo(tr("Resolution"), [])
+        self.hz_row = combo(tr("Refresh rate"), [])
+        self.custom_row = Adw.EntryRow(title=tr("Custom mode (2560x1440@144)"), show_apply_button=True)
+        self.custom_row.connect("apply", lambda *_: self.on_custom_mode())
+        self.res_row.connect("notify::selected", lambda *_: self.on_res())
+        self.hz_row.connect("notify::selected", lambda *_: self.on_hz())
+
+        self.scale = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 0.5, 4.0, 0.25)
+        self.scale.set_draw_value(False)
+        self.scale.set_size_request(280, -1)
+        self.scale.set_valign(Gtk.Align.CENTER)
+        for v in (1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0):
+            self.scale.add_mark(v, Gtk.PositionType.BOTTOM, fmt_scale(v))
+        self.scale_val = Gtk.Label(width_chars=5, xalign=1)
+        self.scale.connect("value-changed", self.on_scale)
+        self.scale_row = Adw.ActionRow(title=tr("Scale"), subtitle=tr("1× = no zoom. Fractional values (1.25, 1.5…) are supported."))
+        self.scale_row.add_suffix(self.scale)
+        self.scale_row.add_suffix(self.scale_val)
+
+        self.rot_btns: dict[str, Gtk.ToggleButton] = {}
+        rot_box = Gtk.Box(valign=Gtk.Align.CENTER)
+        rot_box.add_css_class("linked")
+        first = None
+        for r in ROTATIONS:
+            b = Gtk.ToggleButton(label="0°" if r == "normal" else f"{r}°")
+            if first is None:
+                first = b
+            else:
+                b.set_group(first)
+            b.connect("toggled", lambda btn, r=r: btn.get_active() and self.on_rotation(r))
+            self.rot_btns[r] = b
+            rot_box.append(b)
+        self.rot_row = Adw.ActionRow(title=tr("Orientation"))
+        self.rot_row.add_suffix(rot_box)
+        self.flip_row = Adw.SwitchRow(title=tr("Flip"), subtitle=tr("Mirror the image horizontally"))
+        self.flip_row.connect("notify::active", lambda *_: self.on_flip())
+
+        self.vrr_row = None
+        self._vrr_values: list[str] = []
+        if B.vrr_choices:
+            labels = {"off": tr("Off"), "on": tr("On"), "fullscreen": tr("Fullscreen only")}
+            self._vrr_values = list(B.vrr_choices)
+            self.vrr_row = combo(tr("Variable refresh rate"), [UNSET] + [labels[v] for v in self._vrr_values],
+                                 tr("FreeSync / G-Sync (the monitor must support it)"))
+            self.vrr_row.connect("notify::selected", lambda *_: self.on_vrr())
+
+        for w in (self.res_row, self.hz_row, self.custom_row, self.scale_row, self.rot_row, self.flip_row):
+            self.group.add(w)
+        if self.vrr_row is not None:
+            self.group.add(self.vrr_row)
+
+        self.pos_group = Adw.PreferencesGroup(
+            title=tr("Position"), description=tr("In logical pixels, from the top-left corner. Drag the screens above, "
+                                                  "or type exact values here."))
+        self.prefs.add(self.pos_group)
+        self.x_row = Adw.SpinRow(title="X", adjustment=Gtk.Adjustment(lower=0, upper=65535, step_increment=10,
+                                                                       page_increment=100))
+        self.y_row = Adw.SpinRow(title="Y", adjustment=Gtk.Adjustment(lower=0, upper=65535, step_increment=10,
+                                                                       page_increment=100))
+        for r in (self.x_row, self.y_row):
+            r.connect("notify::value", lambda *_: self.on_pos_spin())
+            self.pos_group.add(r)
+
+        self.ws_row = None
         if B.workspace_names:
-            g3 = self.group(tr("Workspaces"),
-                            tr("Names separated by spaces. Avoid a purely numeric name that exists on one screen only: "
+            wg = Adw.PreferencesGroup(
+                title=tr("Workspaces"),
+                description=tr("Names separated by spaces. Avoid a purely numeric name that exists on one screen only: "
                               "the compositor treats it as unique and Mod+N would always jump to that screen."))
-            self.workspaces = entry(tr("This screen's workspace names"))
-            g3.add(self.workspaces)
+            self.prefs.add(wg)
+            self.ws_row = entry(tr("This screen's workspace names"))
+            self.ws_row.connect("changed", lambda *_: self.on_ws())
+            wg.add(self.ws_row)
 
-        if name in names:
-            self.name.set_selected(names.index(name))
-        self.name.connect("notify::selected", lambda *_: self.load_for())
-        self.modes.connect("notify::selected", self.on_mode_pick)
-        self._modes: list[str] = []
-        self.load_for()
+        self.reset_group = Adw.PreferencesGroup()
+        self.prefs.add(self.reset_group)
+        self.reset_row = Adw.ActionRow(title=tr("Restore this screen's default values"))
+        btn = Gtk.Button(label=tr("Default"), valign=Gtk.Align.CENTER)
+        btn.connect("clicked", lambda *_: self.reset_current())
+        self.reset_row.add_suffix(btn)
+        self.reset_group.add(self.reset_row)
 
-    def current_name(self):
-        return self.names[self.name.get_selected()] if self.names else None
+    # ── state ──
+    def refresh(self) -> None:
+        """(Re)load everything from disk / the compositor and drop unsaved edits."""
+        self.runtime = list_outputs_full()
+        self.names = self.win.screen_names()
+        eff = effective_outputs(self.win.live(), get_overrides(self.win.data))
+        self.base = {n: copy.deepcopy(eff.get(n, {})) for n in self.names}
+        self.draft = copy.deepcopy(self.base)
+        if self.cur not in self.names:
+            self.cur = self.names[0] if self.names else None
+        self.rebuild_tabs()
+        self.sync_all()
 
-    def load_for(self) -> None:
-        n = self.current_name()
-        cfg = self.cfg.get(n, {})
-        info = self.live.get(n, {})
-        self._modes = info.get("modes", [])
-        cur = tr(" (current)")
-        self.modes.set_model(Gtk.StringList.new(
-            [tr("(pick one)")] + [m + (cur if m == info.get("current") else "") for m in self._modes]))
-        self.mode.set_text(str(cfg.get("mode", "")))
-        self.scale.set_text("" if "scale" not in cfg else str(cfg["scale"]))
-        t = cfg.get("transform")
-        self.transform.set_selected(TRANSFORMS.index(t) + 1 if t in TRANSFORMS else 0)
-        if self.workspaces is not None:
-            ws = cfg.get("workspaces")
-            self.workspaces.set_text(" ".join(ws) if isinstance(ws, list) else "")
+    def field(self, name: str, key: str, default=None):
+        v = self.draft.get(name, {}).get(key)
+        return v if v is not None else self.runtime.get(name, {}).get(key, default)
 
-    def on_mode_pick(self, *_):
-        i = self.modes.get_selected()
-        if 1 <= i <= len(self._modes):
-            self.mode.set_text(self._modes[i - 1])
-
-    def result(self):
-        import re
-        name = self.current_name()
-        if not name:
-            raise ValueError(tr("Pick a screen"))
-        ch: dict = {}
-        mode = self.mode.get_text().strip()
-        if mode:
-            if not re.fullmatch(r"\d+x\d+(@\d+(\.\d+)?)?", mode):
-                raise ValueError(tr("Mode: use 2560x1440 or 2560x1440@240"))
-            ch["mode"] = mode
-        sc = self.scale.get_text().strip()
-        if sc:
+    def modes_for(self, name: str) -> list[tuple[int, int, float, str]]:
+        ms = list(self.runtime.get(name, {}).get("modes", []))
+        cfg = self.draft.get(name, {}).get("mode")
+        if cfg and not any(_same(cfg, m) for m in ms):
+            ms.append(cfg)
+        out = []
+        for m in ms:
             try:
-                v = float(sc.replace(",", "."))
+                w, h, r = mode_from_string(m)
             except ValueError:
-                raise ValueError(tr("Scale: a number"))
-            if not 0.25 <= v <= 4.0:
-                raise ValueError(tr("Scale between 0.25 and 4"))
-            ch["scale"] = int(v) if v == int(v) else v
-        t = self.transform.get_selected()
-        if t > 0:
-            ch["transform"] = TRANSFORMS[t - 1]
-        if self.workspaces is not None:
-            ws = self.workspaces.get_text().split()
-            if ws:
-                ch["workspaces"] = ws
-        if not ch:
-            raise ValueError(tr("Nothing to save"))
-        return name, ch
+                continue
+            out.append((w, h, r or 0.0, m))
+        return out
+
+    def current_mode(self, name: str):
+        m = self.draft.get(name, {}).get("mode") or self.runtime.get(name, {}).get("current")
+        try:
+            return mode_from_string(m) if m else None
+        except ValueError:
+            return None
+
+    def logical_size(self, name: str) -> tuple[int, int]:
+        cm = self.current_mode(name)
+        w, h = (cm[0], cm[1]) if cm else (1920, 1080)
+        rot, _ = split_transform(self.field(name, "transform", "normal"))
+        if rot in ("90", "270"):
+            w, h = h, w
+        try:
+            sc = float(self.field(name, "scale", 1) or 1)
+        except (TypeError, ValueError):
+            sc = 1.0
+        return max(1, round(w / sc)), max(1, round(h / sc))
+
+    def positions(self) -> dict[str, list[int]]:
+        out, cursor = {}, 0
+        for n in self.names:
+            p = self.draft.get(n, {}).get("position") or self.runtime.get(n, {}).get("position")
+            p = list(p) if p else [cursor, 0]
+            out[n] = p
+            cursor = max(cursor, p[0] + self.logical_size(n)[0])
+        return out
+
+    def changed(self, name: str) -> bool:
+        a, b = self.base.get(name, {}), self.draft.get(name, {})
+        return any(not _same(a.get(k), b.get(k)) for k in set(a) | set(b))
+
+    def set_field(self, key: str, value) -> None:
+        if self._loading or not self.cur:
+            return
+        d = self.draft.setdefault(self.cur, {})
+        if value is None or value == "" or value == []:
+            d.pop(key, None)
+        else:
+            d[key] = value
+        self.sync_canvas()
+        self.update_dirty()
+
+    def update_dirty(self) -> None:
+        dirty = any(self.changed(n) for n in self.names)
+        self.bar.set_reveal_child(dirty)
+
+    # ── sync widgets ← state ──
+    def rebuild_tabs(self) -> None:
+        while (c := self.tabs.get_first_child()) is not None:
+            self.tabs.remove(c)
+        self._tab_btns: dict[str, Gtk.ToggleButton] = {}
+        first = None
+        for n in self.names:
+            lab = self.runtime.get(n, {}).get("label")
+            b = Gtk.ToggleButton(label=f"{n} — {lab}" if lab else n)
+            if first is None:
+                first = b
+            else:
+                b.set_group(first)
+            b.connect("toggled", lambda btn, n=n: btn.get_active() and self.select(n))
+            self._tab_btns[n] = b
+            self.tabs.append(b)
+
+    def sync_all(self) -> None:
+        self.sync_canvas()
+        self.sync_form()
+        self.update_dirty()
+
+    def sync_canvas(self) -> None:
+        pos = self.positions()
+        self.area.rects = {n: [pos[n][0], pos[n][1], *self.logical_size(n)] for n in self.names}
+        titles = {}
+        for n in self.names:
+            cm = self.current_mode(n)
+            titles[n] = (n, f"{cm[0]}×{cm[1]}" if cm else "")
+        self.area.titles = titles
+        self.area.selected = self.cur
+        self.area.queue_draw()
+        if self.cur in self.area.rects:
+            was, self._loading = self._loading, True
+            self.x_row.set_value(self.area.rects[self.cur][0])
+            self.y_row.set_value(self.area.rects[self.cur][1])
+            self._loading = was
+
+    def select(self, name: str) -> None:
+        if name == self.cur and self.area.selected == name:
+            return
+        self.cur = name
+        self.area.selected = name
+        self.area.queue_draw()
+        self.sync_form()
+
+    def sync_form(self) -> None:
+        n = self.cur
+        self._loading = True
+        try:
+            for name, b in getattr(self, "_tab_btns", {}).items():
+                b.set_active(name == n)
+            has = n is not None
+            for w in (self.group, self.pos_group, self.reset_group):
+                w.set_sensitive(has)
+            if not has:
+                return
+            self.group.set_title(n)
+            self.group.set_description(self.runtime.get(n, {}).get("label", ""))
+            self.fill_modes()
+            sc = self.field(n, "scale", 1)
+            try:
+                sc = float(sc)
+            except (TypeError, ValueError):
+                sc = 1.0
+            self.scale.set_value(sc)
+            self.scale_val.set_label(fmt_scale(sc))
+            rot, flip = split_transform(self.field(n, "transform", "normal"))
+            self.rot_btns[rot].set_active(True)
+            self.flip_row.set_active(flip)
+            if self.vrr_row is not None:
+                v = self.draft.get(n, {}).get("vrr")
+                self.vrr_row.set_selected(self._vrr_values.index(v) + 1 if v in self._vrr_values else 0)
+            if self.ws_row is not None:
+                ws = self.draft.get(n, {}).get("workspaces")
+                self.ws_row.set_text(" ".join(ws) if isinstance(ws, list) else "")
+            self.reset_row.set_visible(n in (get_overrides(self.win.data).get("output") or {}))
+        finally:
+            self._loading = False
+
+    def fill_modes(self) -> None:
+        """Resolution list, then the refresh rates of the selected resolution."""
+        n = self.cur
+        self._parsed = self.modes_for(n)
+        self._res = sorted({(w, h) for w, h, _, _ in self._parsed}, key=lambda t: (-t[0] * t[1], -t[0]))
+        cm = self.current_mode(n)
+        have = bool(self._res)
+        self.res_row.set_sensitive(have)
+        self.hz_row.set_sensitive(have)
+        self.res_row.set_subtitle("" if have else tr("Not detected — the compositor must be running. Use the custom mode below."))
+        self.res_row.set_model(Gtk.StringList.new([f"{w} × {h}" for w, h in self._res] or ["—"]))
+        if cm and (cm[0], cm[1]) in self._res:
+            self.res_row.set_selected(self._res.index((cm[0], cm[1])))
+        self.fill_hz(cm[2] if cm else None)
+        self.custom_row.set_text("")
+
+    def fill_hz(self, prefer: float | None) -> None:
+        if not self._res:
+            self._hz = []
+            self.hz_row.set_model(Gtk.StringList.new(["—"]))
+            return
+        w, h = self._res[min(self.res_row.get_selected(), len(self._res) - 1)]
+        rates: dict[float, str] = {}
+        for ww, hh, r, m in self._parsed:
+            if (ww, hh) == (w, h) and round(r, 2) not in rates:
+                rates[round(r, 2)] = m
+        self._hz = sorted(((r, m) for r, m in rates.items()), key=lambda t: -t[0])
+        self.hz_row.set_model(Gtk.StringList.new([fmt_hz(r) for r, _ in self._hz]))
+        if self._hz:
+            idx = 0
+            if prefer:
+                idx = min(range(len(self._hz)), key=lambda i: abs(self._hz[i][0] - prefer))
+            self.hz_row.set_selected(idx)
+
+    # ── handlers ──
+    def on_res(self) -> None:
+        if self._loading or not self.cur or not self._res:
+            return
+        cm = self.current_mode(self.cur)
+        self._loading = True
+        self.fill_hz(cm[2] if cm else None)
+        self._loading = False
+        self.on_hz(force=True)
+
+    def on_hz(self, force: bool = False) -> None:
+        if (self._loading and not force) or not self.cur or not self._hz:
+            return
+        i = min(self.hz_row.get_selected(), len(self._hz) - 1)
+        was, self._loading = self._loading, False
+        self.set_field("mode", self._hz[i][1])
+        self._loading = was
+
+    def on_custom_mode(self) -> None:
+        text = self.custom_row.get_text().strip()
+        if not text:
+            return
+        try:
+            mode_from_string(text)
+        except ValueError as e:
+            self.win.toast(str(e))
+            return
+        self.set_field("mode", text)
+        self.sync_form()
+
+    def on_scale(self, scale) -> None:
+        v = round(round(scale.get_value() / 0.05) * 0.05, 2)
+        self.scale_val.set_label(fmt_scale(v))
+        if self._loading:
+            return
+        self.set_field("scale", int(v) if v == int(v) else v)
+        self.fit_current()
+
+    def on_rotation(self, rot: str) -> None:
+        if self._loading or not self.cur:
+            return
+        flip = self.flip_row.get_active()
+        self.set_field("transform", join_transform(rot, flip))
+        self.fit_current()
+
+    def on_flip(self) -> None:
+        if self._loading or not self.cur:
+            return
+        rot = next((r for r, b in self.rot_btns.items() if b.get_active()), "normal")
+        self.set_field("transform", join_transform(rot, self.flip_row.get_active()))
+
+    def on_vrr(self) -> None:
+        i = self.vrr_row.get_selected()
+        self.set_field("vrr", self._vrr_values[i - 1] if i > 0 else None)
+
+    def on_ws(self) -> None:
+        self.set_field("workspaces", self.ws_row.get_text().split())
+
+    def on_pos_spin(self) -> None:
+        if self._loading or not self.cur:
+            return
+        self.draft.setdefault(self.cur, {})["position"] = [int(self.x_row.get_value()), int(self.y_row.get_value())]
+        self.materialize_positions(exclude=self.cur)
+        self.sync_canvas()
+        self.update_dirty()
+
+    def materialize_positions(self, exclude: str | None = None) -> None:
+        """A layout is one thing: once you place a screen, every screen gets an explicit position."""
+        for n, p in self.positions().items():
+            if n != exclude:
+                self.draft.setdefault(n, {})["position"] = list(p)
+
+    def fit_current(self) -> None:
+        """A bigger/rotated screen may now overlap its neighbours: push it to the right of them."""
+        n = self.cur
+        if not n:
+            return
+        self.materialize_positions()
+        x, y = self.draft[n]["position"]
+        w, h = self.logical_size(n)
+        for _ in range(len(self.names)):
+            hit = [self.draft[o]["position"] + list(self.logical_size(o)) for o in self.names if o != n
+                   and x < self.draft[o]["position"][0] + self.logical_size(o)[0] and x + w > self.draft[o]["position"][0]
+                   and y < self.draft[o]["position"][1] + self.logical_size(o)[1] and y + h > self.draft[o]["position"][1]]
+            if not hit:
+                break
+            x = max(o[0] + o[2] for o in hit)
+        self.draft[n]["position"] = [x, y]
+        self.sync_canvas()
+        self.update_dirty()
+
+    def on_layout_moved(self) -> None:
+        """The user dropped a screen: keep the whole layout in the positive quadrant."""
+        rects = self.area.rects
+        if not rects:
+            return
+        dx, dy = min(r[0] for r in rects.values()), min(r[1] for r in rects.values())
+        for n, r in rects.items():
+            self.draft.setdefault(n, {})["position"] = [r[0] - dx, r[1] - dy]
+        self.sync_canvas()
+        self.update_dirty()
+
+    # ── actions ──
+    def save(self) -> None:
+        if self.win.blocked():
+            return
+        saved = [n for n in self.names if self.changed(n)]
+        for n in saved:
+            desired = {k: v for k, v in self.draft[n].items() if v not in (None, "", [])}
+            save_output_override(n, desired)
+        self.win.reload()
+        self.refresh()
+        if saved:
+            self.win.toast(tr("{n} saved — rebuild required.").format(n=", ".join(saved)))
+
+    def reset_current(self) -> None:
+        if self.win.blocked() or not self.cur:
+            return
+        reset_override("output", self.cur)
+        self.win.reload()
+        self.refresh()
+        self.win.toast(tr("{name} reset — rebuild required.").format(name=self.cur))
+
+    def reset_all(self) -> None:
+        reset_override("output")
+        self.win.reload()
+        self.refresh()
+        self.win.toast(tr("Screens reset — rebuild required."))
 
 
 class BindDialog(FormDialog):
@@ -405,7 +965,8 @@ class ConfigWindow(Adw.ApplicationWindow):
 
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
         self.rules_list = self.make_list_page("rules", tr("Rules"))
-        self.screens_list = self.make_list_page("screens", tr("Screens"))
+        self.screens_page = ScreensPage(self)
+        self.stack.add_titled(self.screens_page, "screens", tr("Screens"))
         self.binds_list = self.make_list_page("binds", tr("Shortcuts"), searchable=True,
                                               hint=self.binds_hint())
         self.make_settings_page()
@@ -498,8 +1059,8 @@ class ConfigWindow(Adw.ApplicationWindow):
 
     def on_page(self, *_) -> None:
         p = self.page_name()
-        self.add_btn.set_visible(p in ("rules", "binds", "screens"))
-        self.reset_btn.set_visible(p in ("binds", "settings"))
+        self.add_btn.set_visible(p in ("rules", "binds"))
+        self.reset_btn.set_visible(p in ("binds", "settings", "screens"))
         self.save_btn.set_visible(p == "nix")
         if p == "nix":
             self.refresh_nix()
@@ -698,27 +1259,7 @@ class ConfigWindow(Adw.ApplicationWindow):
             self.rules_list.append(self.row(title, sub, lambda i=i: self.edit_rule(i), lambda i=i: self.delete_rule(i)))
 
     def render_screens(self) -> None:
-        clear(self.screens_list)
-        B = backend()
-        eff = effective_outputs(self.live(), get_overrides(self.data))
-        ov = get_overrides(self.data).get("output", {})
-        for n in self.screen_names():
-            c = eff.get(n, {})
-            sub = tr("{get} · scale {get2} · rotation {get3}").format(get=c.get('mode', 'auto'), get2=c.get('scale', 1), get3=c.get('transform', 'normal'))
-            if B.workspace_names:
-                ws = c.get("workspaces")
-                dyn = tr("dynamic")
-                sub += tr("\nworkspaces: ") + (" ".join(ws) if isinstance(ws, list) else (ws or dyn))
-            title = n + ("  ✎" if n in ov else "")
-            r = self.row(title, sub, lambda n=n: self.edit_output(n))
-            if n in ov:
-                btn = Gtk.Button(label=tr("Default"),
-                                 tooltip_text=tr("Restore this screen's default values"),
-                                 valign=Gtk.Align.CENTER)
-                btn.add_css_class("flat")
-                btn.connect("clicked", lambda *_, n=n: self.reset_output(n))
-                r.add_prefix(btn)
-            self.screens_list.append(r)
+        self.screens_page.refresh()
 
     def render_binds(self) -> None:
         clear(self.binds_list)
@@ -743,8 +1284,8 @@ class ConfigWindow(Adw.ApplicationWindow):
     def on_add(self) -> None:
         if self.blocked():
             return
-        {"rules": lambda: self.edit_rule(None), "binds": lambda: self.edit_bind(None),
-         "screens": lambda: self.edit_output(None)}.get(self.page_name(), lambda: None)()
+        {"rules": lambda: self.edit_rule(None), "binds": lambda: self.edit_bind(None)}.get(
+            self.page_name(), lambda: None)()
 
     def on_reset(self) -> None:
         if self.blocked():
@@ -754,6 +1295,8 @@ class ConfigWindow(Adw.ApplicationWindow):
             self.reload()
             self.render_binds()
             self.toast(tr("Shortcuts reset — rebuild required."))
+        elif self.page_name() == "screens":
+            self.screens_page.reset_all()
         elif self.page_name() == "settings":
             reset_override("settings")
             self.reload()
@@ -795,28 +1338,6 @@ class ConfigWindow(Adw.ApplicationWindow):
         self.persist()
         self.render_rules()
         self.toast(tr("Rule deleted — rebuild required."))
-
-    def edit_output(self, name) -> None:
-        if self.blocked():
-            return
-        names = self.screen_names()
-        eff = effective_outputs(self.live(), get_overrides(self.data))
-
-        def done(res):
-            n, ch = res
-            save_output_override(n, ch)
-            self.reload()
-            self.render_screens()
-            self.toast(tr("{n} saved — rebuild required.").format(n=n))
-        OutputDialog(self, name, names, eff, list_outputs_full(), done).present()
-
-    def reset_output(self, name) -> None:
-        if self.blocked():
-            return
-        reset_override("output", name)
-        self.reload()
-        self.render_screens()
-        self.toast(tr("{name} reset — rebuild required.").format(name=name))
 
     def edit_bind(self, key) -> None:
         if self.blocked():

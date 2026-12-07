@@ -88,38 +88,92 @@ msgstr "Captures d'écran et enregistrements"
 msgid "Opacity: a number between 0 and 1"
 msgstr "Opacité : un nombre entre 0 et 1"
 
-#: roudix-config-gui.py roudix-config.py
-msgid "Output"
-msgstr "Sortie"
+#: roudix-config-gui.py
+msgid ""
+"Drag a screen to arrange them (they snap to each other's edges). Changes are "
+"applied by “Save” then “Rebuild”."
+msgstr ""
+"Faites glisser un écran pour les disposer (ils s'aimantent aux bords des "
+"autres). Les changements s'appliquent avec « Enregistrer » puis "
+"« Reconstruire »."
+
+#: roudix-config-gui.py
+msgid "Unsaved changes"
+msgstr "Modifications non enregistrées"
+
+#: roudix-config-gui.py
+msgid "Discard"
+msgstr "Annuler les modifications"
 
 #: roudix-config-gui.py
 msgid "Display"
 msgstr "Affichage"
 
 #: roudix-config-gui.py
-#, python-brace-format
-msgid "The mode format is {example}"
-msgstr "Le format du mode est {example}"
+msgid "Resolution"
+msgstr "Résolution"
 
 #: roudix-config-gui.py
-msgid "Detected modes (the compositor must be running)"
-msgstr "Modes détectés (le compositeur doit tourner)"
+msgid "Refresh rate"
+msgstr "Taux de rafraîchissement"
 
 #: roudix-config-gui.py
-msgid "(pick one)"
-msgstr "(choisir)"
+msgid "Custom mode (2560x1440@144)"
+msgstr "Mode personnalisé (2560x1440@144)"
 
 #: roudix-config-gui.py
-msgid "Resolution / refresh rate"
-msgstr "Résolution / fréquence"
+msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
+msgstr ""
+"1× = pas de zoom. Les valeurs fractionnaires (1,25 ; 1,5…) sont prises en "
+"charge."
+
+#: roudix-config-gui.py
+msgid "Scale"
+msgstr "Échelle"
+
+#: roudix-config-gui.py
+msgid "Orientation"
+msgstr "Orientation"
+
+#: roudix-config-gui.py
+msgid "Flip"
+msgstr "Miroir"
+
+#: roudix-config-gui.py
+msgid "Mirror the image horizontally"
+msgstr "Inverse l'image horizontalement"
+
+#: roudix-config-gui.py
+msgid "Fullscreen only"
+msgstr "Plein écran seulement"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "Off"
+msgstr "Désactivé"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "On"
+msgstr "Activé"
 
 #: roudix-config-gui.py roudix-config.py
-msgid "Scale (0.25 to 4)"
-msgstr "Échelle (0.25 à 4)"
+msgid "Variable refresh rate"
+msgstr "Fréquence de rafraîchissement variable (VRR)"
 
-#: roudix-config-gui.py roudix-config.py
-msgid "Rotation"
-msgstr "Rotation"
+#: roudix-config-gui.py
+msgid "FreeSync / G-Sync (the monitor must support it)"
+msgstr "FreeSync / G-Sync (l'écran doit le prendre en charge)"
+
+#: roudix-config-gui.py
+msgid ""
+"In logical pixels, from the top-left corner. Drag the screens above, or type "
+"exact values here."
+msgstr ""
+"En pixels logiques, depuis le coin supérieur gauche. Faites glisser les "
+"écrans ci-dessus, ou saisissez des valeurs exactes ici."
+
+#: roudix-config-gui.py
+msgid "Position"
+msgstr "Position"
 
 #: roudix-config-gui.py
 msgid "Workspaces"
@@ -139,29 +193,34 @@ msgstr ""
 msgid "This screen's workspace names"
 msgstr "Noms des workspaces de cet écran"
 
+#: roudix-config-gui.py
+msgid "Restore this screen's default values"
+msgstr "Remettre les valeurs par défaut de cet écran"
+
+#: roudix-config-gui.py
+msgid "Default"
+msgstr "Défaut"
+
+#: roudix-config-gui.py
+msgid ""
+"Not detected — the compositor must be running. Use the custom mode below."
+msgstr ""
+"Non détecté — le compositeur doit tourner. Utilisez le mode personnalisé ci-"
+"dessous."
+
 #: roudix-config-gui.py roudix-config.py
-msgid " (current)"
-msgstr " (actuel)"
+#, python-brace-format
+msgid "{n} saved — rebuild required."
+msgstr "{n} enregistré — rebuild requis."
 
 #: roudix-config-gui.py
-msgid "Pick a screen"
-msgstr "Choisis un écran"
-
-#: roudix-config-gui.py roudix_config_backends.py
-msgid "Mode: use 2560x1440 or 2560x1440@240"
-msgstr "Mode : format 2560x1440 ou 2560x1440@240"
+#, python-brace-format
+msgid "{name} reset — rebuild required."
+msgstr "{name} remis par défaut — rebuild requis."
 
 #: roudix-config-gui.py
-msgid "Scale: a number"
-msgstr "Échelle : un nombre"
-
-#: roudix-config-gui.py
-msgid "Scale between 0.25 and 4"
-msgstr "Échelle entre 0.25 et 4"
-
-#: roudix-config-gui.py
-msgid "Nothing to save"
-msgstr "Rien à enregistrer"
+msgid "Screens reset — rebuild required."
+msgstr "Écrans réinitialisés — reconstruction nécessaire."
 
 #: roudix-config-gui.py
 msgid "Shortcut"
@@ -335,31 +394,6 @@ msgstr "Ajoute-en une avec le bouton +"
 msgid "  ·  title: {m}"
 msgstr "  ·  titre : {m}"
 
-#: roudix-config-gui.py
-#, python-brace-format
-msgid "{get} · scale {get2} · rotation {get3}"
-msgstr "{get} · échelle {get2} · rotation {get3}"
-
-#: roudix-config-gui.py roudix-config.py
-msgid "dynamic"
-msgstr "dynamiques"
-
-#: roudix-config-gui.py
-msgid ""
-"\n"
-"workspaces: "
-msgstr ""
-"\n"
-"workspaces : "
-
-#: roudix-config-gui.py
-msgid "Default"
-msgstr "Défaut"
-
-#: roudix-config-gui.py
-msgid "Restore this screen's default values"
-msgstr "Remettre les valeurs par défaut de cet écran"
-
 #: roudix-config-gui.py roudix-config.py
 msgid "Shortcuts reset — rebuild required."
 msgstr "Raccourcis remis par défaut — rebuild requis."
@@ -380,16 +414,6 @@ msgstr "Règle enregistrée — rebuild requis."
 #: roudix-config-gui.py roudix-config.py
 msgid "Rule deleted — rebuild required."
 msgstr "Règle supprimée — rebuild requis."
-
-#: roudix-config-gui.py roudix-config.py
-#, python-brace-format
-msgid "{n} saved — rebuild required."
-msgstr "{n} enregistré — rebuild requis."
-
-#: roudix-config-gui.py
-#, python-brace-format
-msgid "{name} reset — rebuild required."
-msgstr "{name} remis par défaut — rebuild requis."
 
 #: roudix-config-gui.py roudix-config.py
 #, python-brace-format
@@ -436,12 +460,28 @@ msgid "Screen — Ctrl+S save · Esc cancel"
 msgstr "Écran — Ctrl+S enregistrer · Échap annuler"
 
 #: roudix-config.py
+msgid "Output"
+msgstr "Sortie"
+
+#: roudix-config.py
 msgid "Resolution / refresh rate (detected modes when the compositor runs)"
 msgstr "Résolution / fréquence (modes détectés si le compositeur tourne)"
 
 #: roudix-config.py
 msgid "(pick a mode)"
 msgstr "(choisir un mode)"
+
+#: roudix-config.py
+msgid "Scale (0.25 to 4)"
+msgstr "Échelle (0.25 à 4)"
+
+#: roudix-config.py
+msgid "Rotation"
+msgstr "Rotation"
+
+#: roudix-config.py
+msgid "Position x,y (logical pixels, from the top-left corner)"
+msgstr "Position x,y (pixels logiques, depuis le coin supérieur gauche)"
 
 #: roudix-config.py
 msgid "This screen's workspace names, separated by spaces"
@@ -460,6 +500,10 @@ msgstr ""
 "le traite comme unique et Mod+N sauterait toujours vers cet écran."
 
 #: roudix-config.py
+msgid " (current)"
+msgstr " (actuel)"
+
+#: roudix-config.py
 msgid "pick an output"
 msgstr "choisis une sortie"
 
@@ -474,6 +518,10 @@ msgstr "échelle : nombre"
 #: roudix-config.py
 msgid "scale between 0.25 and 4"
 msgstr "échelle entre 0.25 et 4"
+
+#: roudix-config.py
+msgid "position: use x,y (e.g. 1920,0)"
+msgstr "position : utilisez x,y (ex. 1920,0)"
 
 #: roudix-config.py
 msgid "nothing to save"
@@ -559,10 +607,11 @@ msgstr ", noms des workspaces"
 #: roudix-config.py
 #, python-brace-format
 msgid ""
-"e edit (resolution, scale, rotation{names}) · r back to the output's defaults"
+"e edit (resolution, scale, rotation, position{names}) · r back to the "
+"output's defaults"
 msgstr ""
-"e modifier (résolution, échelle, rotation{names}) · r revenir aux valeurs "
-"par défaut de la sortie"
+"e modifier (résolution, échelle, rotation, position{names}) · r revenir aux "
+"valeurs par défaut de la sortie"
 
 #: roudix-config.py
 #, python-brace-format
@@ -613,6 +662,10 @@ msgid "output"
 msgstr "sortie"
 
 #: roudix-config.py
+msgid "position"
+msgstr "position"
+
+#: roudix-config.py
 msgid "rotation"
 msgstr "rotation"
 
@@ -635,6 +688,10 @@ msgstr "réglage"
 #: roudix-config.py
 msgid "value"
 msgstr "valeur"
+
+#: roudix-config.py
+msgid "dynamic"
+msgstr "dynamiques"
 
 #: roudix-config.py
 #, python-brace-format
@@ -895,6 +952,10 @@ msgid "Hide the shortcut overlay at startup"
 msgstr "Masquer l'aide des raccourcis au démarrage"
 
 #: roudix_config_backends.py
+msgid "Mode: use 2560x1440 or 2560x1440@240"
+msgstr "Mode : format 2560x1440 ou 2560x1440@240"
+
+#: roudix_config_backends.py
 msgid "e.g. Mod+Q, Mod+Shift+Return, XF86AudioMute"
 msgstr "Ex. Mod+Q, Mod+Shift+Return, XF86AudioMute"
 
@@ -1015,14 +1076,6 @@ msgid "Fullscreen"
 msgstr "Plein écran"
 
 #: roudix_config_core.py
-msgid "Off"
-msgstr "Désactivé"
-
-#: roudix_config_core.py
-msgid "On"
-msgstr "Activé"
-
-#: roudix_config_core.py
 msgid "Hidden from captures"
 msgstr "Masquée des captures"
 
@@ -1100,3 +1153,47 @@ msgstr "syntaxe Nix valide"
 #: roudix_config_core.py
 msgid "syntax error"
 msgstr "erreur de syntaxe"
+
+#, python-brace-format
+#~ msgid "The mode format is {example}"
+#~ msgstr "Le format du mode est {example}"
+
+#~ msgid "Detected modes (the compositor must be running)"
+#~ msgstr "Modes détectés (le compositeur doit tourner)"
+
+#~ msgid "(pick one)"
+#~ msgstr "(choisir)"
+
+#~ msgid "Resolution / refresh rate"
+#~ msgstr "Résolution / fréquence"
+
+#~ msgid "Pick a screen"
+#~ msgstr "Choisis un écran"
+
+#~ msgid "Scale: a number"
+#~ msgstr "Échelle : un nombre"
+
+#~ msgid "Scale between 0.25 and 4"
+#~ msgstr "Échelle entre 0.25 et 4"
+
+#~ msgid "Nothing to save"
+#~ msgstr "Rien à enregistrer"
+
+#, python-brace-format
+#~ msgid "{get} · scale {get2} · rotation {get3}"
+#~ msgstr "{get} · échelle {get2} · rotation {get3}"
+
+#~ msgid ""
+#~ "\n"
+#~ "workspaces: "
+#~ msgstr ""
+#~ "\n"
+#~ "workspaces : "
+
+#, python-brace-format
+#~ msgid ""
+#~ "e edit (resolution, scale, rotation{names}) · r back to the output's "
+#~ "defaults"
+#~ msgstr ""
+#~ "e modifier (résolution, échelle, rotation{names}) · r revenir aux valeurs "
+#~ "par défaut de la sortie"

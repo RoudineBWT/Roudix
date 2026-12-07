@@ -9,6 +9,12 @@ Per source ("nix" / "flatpak") there are two lists:
   pool   : the rest of the tiles are drawn from here; the draw changes every ROTATE_DAYS day(s) and is
            the same for everybody on a given day (the date is the seed), so nothing needs the network.
 
+On top of that, the most *installed* apps come right after the pinned ones: Flathub's "Popular" ranking
+(installs over the last month, fetched at most once a day, kept in ~/.cache/roudix-store/popular.json;
+ROUDIX_STORE_POPULAR=0 turns it off). Nix has no download statistics, so for Nix the same ranking is used
+as a proxy: a nixpkgs app counts as popular when Flathub ranks the same application (same AppStream id,
+or same name). Whatever is missing to fill the page comes from the pool below, as before.
+
 Where the lists come from, first one that has the source wins:
   1. /etc/roudix-store/featured.json (or the file ROUDIX_STORE_FEATURED points at): your own choice
   2. the copy of a remote featured.json kept in ~/.cache/roudix-store, refreshed at most once a day
@@ -43,6 +49,14 @@ REMOTE_MAX_AGE = 86400     # look for a newer remote list at most this often
 REMOTE_RETRY = 3600        # after a failed check (offline…), wait this long
 MAX_BYTES = 256 * 1024     # a remote list bigger than this is ignored
 MAX_ENTRIES = 300          # per list
+
+# Flathub's "Popular" collection (what flathub.org shows as Popular: installs over the last month).
+POPULAR_URL = "https://flathub.org/api/v2/collection/popular"
+POPULAR_CACHE = os.path.join(localnix.BACKUP_DIR, "popular.json")
+POPULAR_MAX_AGE = 86400    # fetch the ranking at most once a day
+POPULAR_RETRY = 3600       # after a failed attempt (offline…)
+POPULAR_MAX_BYTES = 4 * 1024 * 1024
+POPULAR_KEEP = 100         # ranks kept
 
 DEFAULT_FEATURED: dict[str, dict[str, list[str]]] = {
     "nix": {
@@ -116,15 +130,94 @@ def wanted_for(source: str) -> dict[str, list[str]]:
 
 
 def select(source: str, exists: Callable[[str], bool], today: datetime.date | None = None,
-           limit: int = MAX_FEATURED) -> list[str]:
-    """Up to `limit` entries to show: the pinned ones the catalog has, then a draw from the pool that
-    only depends on the date (same for everyone, new every ROTATE_DAYS)."""
+           limit: int = MAX_FEATURED, popular: list[str] | None = None) -> list[str]:
+    """Up to `limit` entries to show: the pinned ones the catalog has, then the most popular ones
+    (`popular`, best first), then a draw from the pool that only depends on the date (same for
+    everyone, new every ROTATE_DAYS)."""
     wanted = wanted_for(source)
-    pinned = [key for key in wanted["pinned"] if exists(key)][:limit]
-    pool = [key for key in wanted["pool"] if key not in pinned and exists(key)]
+    shown = [key for key in wanted["pinned"] if exists(key)][:limit]
+    for key in popular or ():
+        if len(shown) >= limit:
+            break
+        if key not in shown and exists(key):
+            shown.append(key)
+    pool = [key for key in wanted["pool"] if key not in shown and exists(key)]
     day = (today or datetime.date.today()).toordinal() // max(1, ROTATE_DAYS)
     random.Random(f"roudix-store:{source}:{day}").shuffle(pool)
-    return pinned + pool[:max(0, limit - len(pinned))]
+    return shown + pool[:max(0, limit - len(shown))]
+
+
+# ── popularity: Flathub installs ─────────────────────────────────────────
+def popular_enabled() -> bool:
+    return os.environ.get("ROUDIX_STORE_POPULAR", "1") != "0"
+
+
+def _parse_popular(data) -> list[str]:
+    """Application ids, most installed first, from Flathub's answer. Tolerant on purpose: a list or a
+    {"hits": [...]} object, of ids or of objects carrying the id under one of the usual names."""
+    items = data.get("hits") if isinstance(data, dict) else data
+    out: list[str] = []
+    for item in items if isinstance(items, list) else []:
+        app_id = item if isinstance(item, str) else None
+        if isinstance(item, dict):
+            for field in ("app_id", "flatpakAppId", "appId", "id"):
+                if isinstance(item.get(field), str):
+                    app_id = item[field]
+                    break
+        if app_id and localnix.valid_name(app_id) and app_id not in out:
+            out.append(app_id)
+    return out[:POPULAR_KEEP]
+
+
+def popular_ids() -> list[str]:
+    """The cached ranking (empty until the first successful download, or when turned off)."""
+    if not popular_enabled():
+        return []
+    data = _read_json(POPULAR_CACHE)
+    return _parse_popular(data.get("ids") if isinstance(data, dict) else None)
+
+
+def refresh_popular() -> bool:
+    """Download Flathub's ranking if it is due. True when the cached ranking changed."""
+    if not popular_enabled():
+        return False
+    data = _read_json(POPULAR_CACHE)
+    data = data if isinstance(data, dict) else {}
+    now = time.time()
+    last_ok, last_fail = float(data.get("last_ok") or 0), float(data.get("last_fail") or 0)
+    if now - last_ok < POPULAR_MAX_AGE or (last_fail > last_ok and now - last_fail < POPULAR_RETRY):
+        return False
+    ids: list[str] = []
+    for url in (f"{POPULAR_URL}?page=1&per_page={POPULAR_KEEP}", POPULAR_URL):  # 2nd: if the paging is refused
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": "roudix-store", "Accept": "application/json"})
+            with urllib.request.urlopen(request, timeout=8) as response:
+                raw = response.read(POPULAR_MAX_BYTES + 1)
+            if len(raw) <= POPULAR_MAX_BYTES:
+                ids = _parse_popular(json.loads(raw.decode("utf-8")))
+        except (OSError, ValueError):
+            ids = []
+        if ids:
+            break
+    try:
+        if not ids:
+            data["last_fail"] = now
+            _write_json_atomic(POPULAR_CACHE, data)
+            return False
+        changed = ids != data.get("ids")
+        _write_json_atomic(POPULAR_CACHE, {"ids": ids, "last_ok": now, "last_fail": 0})
+        return changed
+    except OSError:
+        return False
+
+
+def refresh_popular_async(on_change: Callable[[], None]) -> None:
+    def worker() -> None:
+        if refresh_popular():
+            on_change()
+
+    if popular_enabled():
+        threading.Thread(target=worker, daemon=True).start()
 
 
 # ── the remote list ──────────────────────────────────────────────────────

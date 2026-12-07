@@ -6,6 +6,7 @@
 #   roudix.store.flatpaks       : Flathub app ids handed to nix-flatpak, system-wide
 #                                 (e.g. "org.mozilla.firefox"); needs roudix.flatpak.enable
 #   roudix.store.flatpaksBeta   : same, from the flathub-beta remote
+#   roudix.store.flatpakRemotes : extra Flatpak remotes (name -> { url; label; }) the store should offer
 #   roudix.store.systemFlakePackages : "<flake>#<attr>" references installed system-wide, taken
 #                                 from the flake inputs' `packages.<system>.<attr>`
 #                                 (e.g. "roudix-caches#faugus", "brave#brave-nightly")
@@ -66,6 +67,26 @@ let
       };
       r = builtins.tryEval (builtins.deepSeq value value);  # a broken package never breaks the rebuild
     in if r.success then r.value else null;
+  # ── extra Flatpak remotes: roudix.store.flatpakRemotes, plus the `roudixStore.flatpakRemotes`
+  # attribute (name -> { url; label? }) any offered flake input may export, so a flake can bring
+  # its own repositories along with its packages
+  flakeRemotes = lib.foldl' (acc: flake:
+    let
+      r = builtins.tryEval (lib.attrByPath [ flake "roudixStore" "flatpakRemotes" ] { } inputs);
+      ok = r.success && builtins.isAttrs r.value;
+    in acc // (if ok then lib.mapAttrs (_: v: { url = v.url or ""; label = v.label or ""; }) r.value else { }))
+    { } (lib.attrNames allSources);
+  allRemotes = flakeRemotes // cfg.flatpakRemotes;
+  # ── flake inputs found by themselves: any input with `packages.<system>` that is not listed in
+  # flakeSources nor in ignoreInputs is offered too (label = input name, every derivation), so a
+  # repo added to flake.nix shows up in the store without touching this module
+  autoSources = lib.optionalAttrs cfg.autoDiscoverInputs (lib.listToAttrs (map
+    (n: lib.nameValuePair n { label = ""; only = [ ]; exclude = [ ]; aliases = { }; names = { }; })
+    (lib.filter
+      (n: n != "self" && !(cfg.flakeSources ? ${n}) && !(lib.elem n cfg.ignoreInputs)
+          && (let r = builtins.tryEval (lib.attrNames (flakeSet n) != [ ]); in r.success && r.value))
+      (lib.attrNames inputs))));
+  allSources = autoSources // cfg.flakeSources;
   flakeCatalog = {
     version = 1;
     inherit system;
@@ -74,7 +95,7 @@ let
         label = if spec.label != "" then spec.label else flake;
         packages = lib.filter (e: e != null) (map (entryFor flake spec) (offeredAttrs flake spec));
       })
-      cfg.flakeSources;
+      allSources;
   };
 in
 {
@@ -108,6 +129,21 @@ in
         };
       });
     };
+    autoDiscoverInputs = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = ''
+        Offer every flake input that exports `packages.<system>` in the store, even when it is not in
+        `flakeSources` (label = input name). Add an input to flake.nix and its apps appear after the
+        next switch. List the inputs that are not apps (shells, kernels, libraries) in `ignoreInputs`,
+        or tune one with `flakeSources.<input>`.
+      '';
+    };
+    ignoreInputs = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      description = "Flake inputs never offered by the automatic discovery.";
+    };
     featuredUrl = lib.mkOption {
       type = lib.types.str;
       default = "";
@@ -117,6 +153,22 @@ in
         the store's welcome page puts forward. The store fetches it at most once a day, keeps a copy in
         ~/.cache/roudix-store and falls back to its built-in list when offline. Empty: built-in list only.
       '';
+    };
+    flatpakRemotes = lib.mkOption {
+      description = ''
+        Extra Flatpak remotes (besides Flathub and Flathub Beta). They are added through nix-flatpak
+        (needs roudix.flatpak.enable) and listed in /etc/roudix-store/flatpak-remotes.json, so the store
+        offers their apps. Remotes you add by hand with `flatpak remote-add` are picked up without this.
+        A flake input offered in `flakeSources` can also export `roudixStore.flatpakRemotes` with the same shape.
+      '';
+      default = { };
+      example = { flathub-nightly = { url = "https://example.org/nightly.flatpakrepo"; label = "Nightly"; }; };
+      type = lib.types.attrsOf (lib.types.submodule {
+        options = {
+          url = lib.mkOption { type = lib.types.str; description = "URL of the .flatpakrepo file (or of the repository)."; };
+          label = lib.mkOption { type = lib.types.str; default = ""; description = "Name shown in the Source chooser (defaults to the remote name)."; };
+        };
+      });
     };
     flatpaks = lib.mkOption {
       type = lib.types.listOf lib.types.str;
@@ -141,7 +193,15 @@ in
       # Quick installs run `nix profile add <flake>#<attr>`: pin each offered flake input in the registry
       # so that resolves to the revision this system uses (nixpkgs is already pinned by NixOS itself)
       nix.registry = lib.mapAttrs (n: _: { flake = lib.mkDefault inputs.${n}; })
-        (lib.filterAttrs (n: _: inputs ? ${n}) cfg.flakeSources);
+        (lib.filterAttrs (n: _: inputs ? ${n}) allSources);
+
+      # inputs that are infrastructure, not apps (a user's list is added to these)
+      roudix.store.ignoreInputs = [
+        "nixpkgs" "nixpkgs-master" "nixpkgs-staging-next" "nixpkgs-stable" "nixos-appstream-data"
+        "chaotic" "niri" "home-manager" "noctalia" "noctalia-greeter" "luciole" "caelestia-shell"
+        "dms" "dank-greeter" "nix-cachyos-kernel" "spicetify-nix" "nix-flatpak" "plasma-manager"
+        "jovian" "lanzaboote"
+      ];
 
       environment.etc."roudix-store/featured-url" = lib.mkIf (cfg.featuredUrl != "") { text = cfg.featuredUrl + "\n"; };
 
@@ -177,9 +237,15 @@ in
       };
 
       environment.etc."roudix-store/flake-catalog.json".text = builtins.toJSON flakeCatalog;
+      environment.etc."roudix-store/flatpak-remotes.json" = lib.mkIf (allRemotes != { }) {
+        text = builtins.toJSON { version = 1; remotes = allRemotes; };
+      };
     }
 
     (lib.mkIf config.roudix.flatpak.enable {
+      services.flatpak.remotes = lib.mapAttrsToList
+        (name: spec: { inherit name; location = spec.url; })
+        (lib.filterAttrs (n: s: s.url != "" && n != "flathub" && n != "flathub-beta") allRemotes);
       services.flatpak.packages =
         map (id: { appId = id; origin = "flathub"; }) cfg.flatpaks
         ++ map (id: { appId = id; origin = "flathub-beta"; }) cfg.flatpaksBeta;

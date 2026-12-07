@@ -10,7 +10,8 @@ The data kept in the block is neutral (see roudix_config_core.build_rule):
     window_rule : [ {match:{app_id,title}, default_output, default_workspace,
                      default_floating|default_maximize|default_fullscreen,
                      blur, opacity, block_capture (Umbriel only)} ]
-    overrides.output[name]  : {mode:"WxH@R", scale, transform, [workspaces]}
+    overrides.output[name]  : {mode:"WxH@R", scale, transform, position:[x,y],
+                               vrr:"off"|"on"|"fullscreen", [workspaces]}
     overrides.keybinds      : compositor-specific (see each backend)
 Backends that need a different native shape (Niri, Mango) also store it under
 `native`, which is what their Nix block consumes.
@@ -613,6 +614,37 @@ _HEAD = """\
 """
 
 
+def _int_pair(v) -> list[int] | None:
+    """[x, y] from a list/tuple/{x,y} (anything else -> None)."""
+    try:
+        if isinstance(v, dict):
+            return [int(v["x"]), int(v["y"])]
+        if isinstance(v, (list, tuple)) and len(v) == 2:
+            return [int(v[0]), int(v[1])]
+    except (KeyError, TypeError, ValueError):
+        pass
+    return None
+
+
+def _runtime_extra(o: dict) -> dict:
+    """Optional facts about a connected output, read defensively from whatever the
+    compositor's CLI prints (missing keys are simply left out)."""
+    info: dict = {}
+    pos = _int_pair(o.get("position"))
+    if pos is None and "x" in o and "y" in o:
+        pos = _int_pair({"x": o["x"], "y": o["y"]})
+    if pos is not None:
+        info["position"] = pos
+    if isinstance(o.get("scale"), (int, float)) and not isinstance(o.get("scale"), bool):
+        info["scale"] = float(o["scale"])
+    if isinstance(o.get("transform"), str):
+        info["transform"] = o["transform"]
+    label = " ".join(str(o[k]) for k in ("make", "model") if o.get(k)).strip()
+    if label:
+        info["label"] = label
+    return info
+
+
 class Backend:
     id = ""
     custom_name = ""           # file under modules/home/
@@ -626,6 +658,7 @@ class Backend:
     placements = ("floating", "maximize", "fullscreen")
     blur_choices = (True, False)   # values offered besides "unchanged"
     capture_choices = ()           # block_capture window rule (screenshots / recordings); Umbriel only
+    vrr_choices: tuple = ()        # values of the output's `vrr` offered by the Screens page
     cli = ""
 
     # ── what the UIs show ──
@@ -657,7 +690,8 @@ class Backend:
         return []
 
     def outputs_runtime(self) -> dict[str, dict]:
-        """name -> {modes: ['2560x1440@240.000', ...], current: str|None}"""
+        """name -> {modes: ['2560x1440@240.000', ...], current: str|None,
+        and when the compositor tells: position:[x,y], scale, transform, label}"""
         return {}
 
     # ── config ──
@@ -746,6 +780,8 @@ class Umbriel(Backend):
     label = "Umbriel"
     workspace_names = True
     capture_choices = (True, False)
+    # "fullscreen" is the value the repo uses; "on"/"off" follow the same naming
+    vrr_choices = ("off", "on", "fullscreen")
     cli = "umbriel"
 
     TEMPLATE = _HEAD + """\
@@ -794,7 +830,7 @@ class Umbriel(Backend):
                     modes.append(s)
                 if m.get("current"):
                     current = s
-            res[o["name"]] = {"modes": modes, "current": current}
+            res[o["name"]] = {"modes": modes, "current": current, **_runtime_extra(o)}
         return res
 
     def load_live(self) -> dict:
@@ -930,6 +966,7 @@ class Mango(Backend):
     modifiers = ["SUPER", "CTRL", "ALT", "SHIFT"]
     placements = ("floating", "fullscreen")      # no clean "maximized" rule in mango
     blur_choices = (False,)                      # window_rule only offers no_blur
+    vrr_choices = ("off", "on")                  # monitor_rule vrr:0|1
     cli = "mmsg"
 
     TEMPLATE = _HEAD + """\
@@ -1007,7 +1044,7 @@ class Mango(Backend):
                         modes.append(s)
                     if m.get("current"):
                         current = s
-                res[o["name"]] = {"modes": modes, "current": current}
+                res[o["name"]] = {"modes": modes, "current": current, **_runtime_extra(o)}
         return res
 
     def load_live(self) -> dict:
@@ -1057,6 +1094,10 @@ class Mango(Backend):
                 cfg["scale"] = float(p["scale"])
             if "rr" in p and p["rr"].isdigit() and int(p["rr"]) in MANGO_RR:
                 cfg["transform"] = MANGO_RR[int(p["rr"])]
+            if p.get("x", "").lstrip("-").isdigit() and p.get("y", "").lstrip("-").isdigit():
+                cfg["position"] = [int(p["x"]), int(p["y"])]
+            if p.get("vrr") in ("0", "1"):
+                cfg["vrr"] = "on" if p["vrr"] == "1" else "off"
             out[name] = cfg
         for n, c in (ov.get("output") or {}).items():
             out.setdefault(n, {}).update({k: v for k, v in c.items() if k != "workspaces"})
@@ -1091,6 +1132,11 @@ class Mango(Backend):
             p["scale"] = f"{c['scale']:g}"
         if "transform" in c:
             p["rr"] = str(MANGO_RR_REV.get(c["transform"], 0))
+        pos = _int_pair(c.get("position"))
+        if pos is not None:
+            p["x"], p["y"] = str(pos[0]), str(pos[1])
+        if c.get("vrr") in ("off", "on", "fullscreen"):
+            p["vrr"] = "0" if c["vrr"] == "off" else "1"
         return p
 
     def effective_binds(self, live: dict, ov: dict) -> dict:
@@ -1209,6 +1255,7 @@ class Niri(Backend):
     can_delete_binds = False
     can_move_binds = False
     workspace_names = False
+    vrr_choices = ("off", "on", "fullscreen")       # false / true / "on-demand"
     cli = "niri"
 
     TEMPLATE = _HEAD + """\
@@ -1268,9 +1315,29 @@ class Niri(Backend):
             modes = [f"{m['width']}x{m['height']}@{_fmt_refresh(m['refresh_rate'])}"
                      for m in o.get("modes", []) or [] if "width" in m]
             cur = o.get("current_mode")
-            res[o["name"]] = {"modes": list(dict.fromkeys(modes)),
-                              "current": modes[cur] if isinstance(cur, int) and 0 <= cur < len(modes) else None}
+            info = {"modes": list(dict.fromkeys(modes)),
+                    "current": modes[cur] if isinstance(cur, int) and 0 <= cur < len(modes) else None}
+            logical = o.get("logical")
+            if isinstance(logical, dict):          # null when the output is off
+                info.update(_runtime_extra({"x": logical.get("x"), "y": logical.get("y"),
+                                            "scale": logical.get("scale"),
+                                            "transform": self.from_niri_transform(logical.get("transform"))}))
+            info.update(_runtime_extra({"make": o.get("make"), "model": o.get("model")}))
+            res[o["name"]] = info
         return res
+
+    @staticmethod
+    def from_niri_transform(t) -> str | None:
+        """niri prints 'Normal', '90', 'Flipped180'... -> our names ('normal', '90', 'flipped-180')."""
+        if not isinstance(t, str):
+            return None
+        m = re.fullmatch(r"(?i)(flipped)?[-_ ]?(normal|\d+)?", t.strip())
+        if not m or not (m.group(1) or m.group(2)):
+            return None
+        rot = (m.group(2) or "normal").lower()
+        if m.group(1):
+            return "flipped" if rot in ("normal", "0") else f"flipped-{rot}"
+        return "normal" if rot in ("normal", "0") else rot
 
     def load_live(self) -> dict:
         nodes = self._kdl()
@@ -1285,6 +1352,12 @@ class Niri(Backend):
                         cfg["scale"] = float(c.args[0])
                     elif c.name == "transform" and c.args:
                         cfg["transform"] = str(c.args[0])
+                    elif c.name == "position":
+                        pos = _int_pair({"x": c.props.get("x"), "y": c.props.get("y")})
+                        if pos is not None:
+                            cfg["position"] = pos
+                    elif c.name == "variable-refresh-rate":
+                        cfg["vrr"] = "fullscreen" if c.props.get("on-demand") else "on"
                 live["output"][str(n.args[0])] = cfg
             elif n.name == "binds":
                 for b in n.children:
@@ -1410,6 +1483,11 @@ class Niri(Backend):
                 o["scale"] = float(c["scale"])
             if "transform" in c:
                 o["transform"] = self.native_transform(c["transform"])
+            pos = _int_pair(c.get("position"))
+            if pos is not None:
+                o["position"] = {"x": pos[0], "y": pos[1]}
+            if c.get("vrr") in ("off", "on", "fullscreen"):
+                o["variable-refresh-rate"] = {"off": False, "on": True, "fullscreen": "on-demand"}[c["vrr"]]
             if o:
                 outs[name] = o
         if outs:

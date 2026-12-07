@@ -452,3 +452,264 @@ msgstr "يشغّل هذا المعالج الرسومي مركّبات Wayland �
 
 msgid "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used whatever roudix.desktop.type says (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr "ملاحظة: يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا: يُستخدم Cinnamon (X11) مهما كانت قيمة roudix.desktop.type (roudix.desktop.forceCinnamonOnLegacyGpu = false لإلغاء ذلك)"
+
+msgid "Resolution"
+msgstr "الدقة"
+
+msgid "Refresh rate"
+msgstr "معدل التحديث"
+
+msgid "Screens reset — rebuild required."
+msgstr "أُعيد تعيين الشاشات — يلزم rebuild."
+
+msgid "Drag a screen to arrange them (they snap to each other's edges). Changes are applied by “Save” then “Rebuild”."
+msgstr "اسحب الشاشات لترتيبها (تلتصق بحواف بعضها). تُطبَّق التغييرات بـ «حفظ» ثم «Rebuild»."
+
+msgid "Unsaved changes"
+msgstr "تغييرات غير محفوظة"
+
+msgid "Discard"
+msgstr "تجاهل التغييرات"
+
+msgid "Custom mode (2560x1440@144)"
+msgstr "وضع مخصص (2560x1440@144)"
+
+msgid "Scale"
+msgstr "المقياس"
+
+msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
+msgstr "1× = بدون تكبير. القيم الكسرية (1.25، 1.5…) مدعومة."
+
+msgid "Orientation"
+msgstr "الاتجاه"
+
+msgid "Flip"
+msgstr "قلب"
+
+msgid "Mirror the image horizontally"
+msgstr "يعكس الصورة أفقيًا"
+
+msgid "Fullscreen only"
+msgstr "في وضع ملء الشاشة فقط"
+
+msgid "Variable refresh rate"
+msgstr "معدل التحديث المتغير (VRR)"
+
+msgid "FreeSync / G-Sync (the monitor must support it)"
+msgstr "FreeSync / G-Sync (يجب أن تدعمه الشاشة)"
+
+msgid "Position"
+msgstr "الموضع"
+
+msgid "In logical pixels, from the top-left corner. Drag the screens above, or type exact values here."
+msgstr "بالبكسل المنطقي، من الزاوية العلوية اليسرى. اسحب الشاشات أعلاه أو اكتب قيمًا دقيقة هنا."
+
+msgid "Not detected — the compositor must be running. Use the custom mode below."
+msgstr "لم يتم الكشف — يجب أن يكون المُركِّب (compositor) قيد التشغيل. استخدم الوضع المخصص أدناه."
+
+msgid "position"
+msgstr "الموضع"
+
+msgid "position: use x,y (e.g. 1920,0)"
+msgstr "الموضع: استخدم x,y (مثل 1920,0)"
+
+msgid "Position x,y (logical pixels, from the top-left corner)"
+msgstr "الموضع x,y (بكسل منطقي، من الزاوية العلوية اليسرى)"
+
+msgid "e edit (resolution, scale, rotation, position{names}) · r back to the output's defaults"
+msgstr "e تعديل (الدقة، المقياس، التدوير، الموضع{names}) · r العودة إلى القيم الافتراضية للمخرج"
+
+msgid "Text editor"
+msgstr "محرر النصوص"
+
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr "محرر نصوص GNOME (Kate مع تكامل KDE)"
+
+msgid "Code editor"
+msgstr "محرر الأكواد"
+
+msgid "The editor picked on the Editor page"
+msgstr "المحرر المختار في صفحة المحرر"
+
+msgid "Default Apps"
+msgstr "التطبيقات الافتراضية"
+
+msgid "Browser for links"
+msgstr "متصفح الروابط"
+
+msgid "Text files"
+msgstr "الملفات النصية"
+
+msgid "Default browser"
+msgstr "المتصفح الافتراضي"
+
+msgid "Default app for text files"
+msgstr "التطبيق الافتراضي للملفات النصية"
+
+msgid "Which app opens links, folders, text files, images and videos. The file manager, video player, mail client and torrent client follow the choice made on their own page."
+msgstr "أي تطبيق يفتح الروابط والمجلدات والملفات النصية والصور ومقاطع الفيديو. يتبع مدير الملفات ومشغّل الفيديو وعميل البريد وعميل التورنت الاختيار الذي تم في صفحة كل منها."
+
+msgid "The first browser ticked on the Browser page (or Zen if it is the only one)"
+msgstr "أول متصفح تم تحديده في صفحة المتصفحات (أو Zen إذا كان الوحيد)"
+
+msgid "Loading the app catalog…"
+msgstr "جارٍ تحميل فهرس التطبيقات…"
+
+msgid "Updating catalog…"
+msgstr "جارٍ تحديث الفهرس…"
+
+msgid "Check for a newer catalog"
+msgstr "التحقق من وجود فهرس أحدث"
+
+msgid "{n} Flatpak apps"
+msgstr "{n} تطبيق Flatpak"
+
+msgid "{n} Nix apps"
+msgstr "{n} تطبيق Nix"
+
+msgid "The catalog is remembered: this only takes a while the very first time."
+msgstr "يتم حفظ الفهرس: يستغرق الأمر وقتًا فقط في المرة الأولى."
+
+msgid "Already updating…"
+msgstr "التحديث جارٍ بالفعل…"
+
+msgid "Could not refresh the catalog: {exc}"
+msgstr "تعذّر تحديث الفهرس: {exc}"
+
+msgid "Footer line (separator + text)"
+msgstr "السطر الأخير (فاصل + نص)"
+
+msgid "System, Hardware and Software sections"
+msgstr "أقسام النظام والعتاد والبرمجيات"
+
+msgid "Panda (head)"
+msgstr "باندا (الرأس)"
+
+msgid "Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo"
+msgstr "نفس التخطيط، مع عدد حزم nix + flatpak. يُستحسن استخدامه مع شعار Panda بنمط ASCII"
+
+msgid "730-day challenge with a progress bar"
+msgstr "تحدي 730 يومًا مع شريط تقدم"
+
+msgid "Challenge"
+msgstr "التحدي"
+
+msgid "Days since the system was installed"
+msgstr "الأيام منذ تثبيت النظام"
+
+msgid "OS Age"
+msgstr "عمر النظام"
+
+msgid "No install-age line"
+msgstr "بدون سطر عمر التثبيت"
+
+msgid "Text logo, coloured with the Roudix colour"
+msgstr "شعار نصي بلون Roudix"
+
+msgid "Image logo (needs a terminal that can display images)"
+msgstr "شعار صورة (يتطلب طرفية تعرض الصور)"
+
+msgid "Roudix emblem"
+msgstr "شعار Roudix"
+
+msgid "Red panda head, multi-colour (use it with the Panda preset)"
+msgstr "رأس باندا حمراء متعدد الألوان (استخدمه مع إعداد Panda)"
+
+msgid "Panda (hoodie)"
+msgstr "باندا (هودي)"
+
+msgid "Red panda wearing the Roudix hoodie"
+msgstr "باندا حمراء ترتدي هودي Roudix"
+
+msgid "Red panda, head only"
+msgstr "باندا حمراء، الرأس فقط"
+
+msgid "Panda (ASCII art)"
+msgstr "باندا (فن ASCII)"
+
+msgid "Red panda head, ASCII-art style"
+msgstr "رأس باندا حمراء بأسلوب فن ASCII"
+
+msgid "Kitty graphics protocol: kitty, ghostty"
+msgstr "بروتوكول Kitty الرسومي: kitty, ghostty"
+
+msgid "Kitty graphics protocol, alternative mode"
+msgstr "بروتوكول Kitty الرسومي، وضع بديل"
+
+msgid "Sixel graphics: foot, WezTerm, xterm..."
+msgstr "رسوميات Sixel: foot, WezTerm, xterm..."
+
+msgid "iTerm2 graphics protocol"
+msgstr "بروتوكول iTerm2 الرسومي"
+
+msgid "Rendered by chafa (symbols or pixels, depending on the terminal)"
+msgstr "يُعرض بواسطة chafa (رموز أو بكسلات حسب الطرفية)"
+
+msgid "Let fastfetch pick"
+msgstr "دع fastfetch يختار"
+
+msgid "Fastfetch"
+msgstr "Fastfetch"
+
+msgid "Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then only installs fastfetch."
+msgstr "عطّله للاحتفاظ بملفك ~/.config/fastfetch/config.jsonc: عندها يكتفي Roudix بتثبيت fastfetch."
+
+msgid "Layout preset"
+msgstr "إعداد التخطيط"
+
+msgid "Install age"
+msgstr "عمر التثبيت"
+
+msgid "Footer"
+msgstr "التذييل"
+
+msgid "Footer text"
+msgstr "نص التذييل"
+
+msgid "Your own text on the last line of fastfetch. Leave it empty for a blank line."
+msgstr "نصك الخاص في آخر سطر من fastfetch. اتركه فارغًا للحصول على سطر فارغ."
+
+msgid "Text"
+msgstr "النص"
+
+msgid "Reset to default text"
+msgstr "إعادة النص الافتراضي"
+
+msgid "Logo type"
+msgstr "نوع الشعار"
+
+msgid "ASCII logo"
+msgstr "شعار ASCII"
+
+msgid "PNG logo"
+msgstr "شعار PNG"
+
+msgid "Image protocol"
+msgstr "بروتوكول الصور"
+
+msgid "Fastfetch layout preset"
+msgstr "إعداد تخطيط fastfetch"
+
+msgid "Fastfetch install age"
+msgstr "عمر التثبيت في fastfetch"
+
+msgid "Fastfetch logo type"
+msgstr "نوع شعار fastfetch"
+
+msgid "Fastfetch ASCII logo"
+msgstr "شعار ASCII لـ fastfetch"
+
+msgid "Fastfetch PNG logo"
+msgstr "شعار PNG لـ fastfetch"
+
+msgid "Fastfetch image protocol"
+msgstr "بروتوكول صور fastfetch"
+
+msgid "Fastfetch footer text"
+msgstr "نص تذييل fastfetch"
+
+msgid "All apps"
+msgstr "كل التطبيقات"
+
+msgid "Other"
+msgstr "أخرى"

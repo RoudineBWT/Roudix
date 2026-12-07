@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import threading
+from concurrent.futures import ThreadPoolExecutor
 import traceback
 import urllib.error
 import urllib.request
@@ -23,7 +24,7 @@ from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, GObject, Gtk, Pango
 
 from .appstream_catalog import AppStreamCatalog, AppStreamUnavailable
 from .nix_backend import NixBackend, NixUnavailable
-from . import localnix
+from . import localnix, remotes
 from . import update_output
 from . import launcher
 from . import flatpak_support
@@ -196,6 +197,7 @@ class QueueItem:
 CATEGORY_GROUPS = {
     "system": {
         "home": tr("Home"),
+        "all": tr("All apps"),
         "installed": tr("Installed"),
         "queue": tr("Queue"),
     },
@@ -210,12 +212,14 @@ CATEGORY_GROUPS = {
         "science": tr("Science"),
         "system": tr("System"),
         "utility": tr("Utilities"),
+        "other": tr("Other"),
     },
 }
 
 CATEGORY_ICONS = {
     "system": {
         "home": "go-home-symbolic",
+        "all": "view-grid-symbolic",
         "installed": "emblem-default-symbolic",
         "queue": "view-list-symbolic",
     },
@@ -230,6 +234,7 @@ CATEGORY_ICONS = {
         "science": "applications-science-symbolic",
         "system": "applications-system-symbolic",
         "utility": "applications-utilities-symbolic",
+        "other": "applications-other-symbolic",
     },
 }
 
@@ -337,200 +342,15 @@ SUBCATEGORY_GROUPS = {
     },
 }
 
-CSS = b"""
-window {
-  background: @window_bg_color;
-}
-windowhandle > box.top-bar {
-  padding: 10px 12px;
-  border-bottom: 1px solid alpha(currentColor, 0.12);
-  background: mix(@window_bg_color, @headerbar_bg_color, 0.8);
-}
-.sidebar {
-  margin: 0;
-  padding: 12px 6px 8px 12px;
-  background: transparent;
-  border: 0;
-}
-.sidebar-section {
-  margin: 0;
-  font-weight: 400;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  color: alpha(currentColor, 0.5);
-}
-.sidebar-section-box {
-  margin: 0;
-  padding: 10px 8px 2px 8px;
-}
-.sidebar-section-box image {
-  color: @window_fg_color;
-  -gtk-icon-style: symbolic;
-}
-.nav-button {
-  border: 0;
-  padding: 0;
-  margin: 0;
-  background: none;
-  box-shadow: none;
-  min-height: 0;
-}
-.nav-button > box {
-  border-radius: 4px;
-  padding: 12px 8px;
-  transition: margin-left 0.2s cubic-bezier(0.040, 0.455, 0.215, 0.995), padding 0.2s cubic-bezier(0.040, 0.455, 0.215, 0.995);
-}
-.nav-button .nav-label {
-  font-weight: 400;
-}
-.nav-button .nav-arrow {
-  color: #3584e4;
-  font-weight: 700;
-}
-.nav-button.active > box {
-  background: transparent;
-  margin-left: 0;
-  padding: 12px 8px;
-}
-.nav-button.active .nav-label {
-  font-weight: bold;
-}
-.content-box {
-  margin: 12px 12px 12px 0;
-}
-.queue-bottom-bar {
-  padding: 8px 12px;
-  border-top: 1px solid alpha(currentColor, 0.12);
-  background: mix(@window_bg_color, @headerbar_bg_color, 0.85);
-}
-.queue-bottom-status {
-  min-width: 180px;
-}
-.content-header {
-  margin: 8px 4px 10px 4px;
-  min-width: 0;
-}
+def _load_css() -> bytes:
+    """The stylesheet next to this file (style.css); no stylesheet just means the stock libadwaita look."""
+    try:
+        return (Path(__file__).with_name("style.css")).read_bytes()
+    except OSError:
+        return b""
 
-.updates-action-bar {
-  margin: 8px 0 4px 0;
-}
-.update-check {
-  margin-right: 6px;
-}
-.subcat-strip {
-  padding: 4px 0 10px 0;
-  min-width: 0;
-}
-.subcat-strip > box {
-  min-width: 0;
-}
-.subcat-strip-frame {
-  margin: 2px;
-  padding: 0;
-  background: @sidebar_backdrop_color;
-  border-radius: 4px;
-  min-width: 0;
-}
-.subcat-page {
-  padding: 2px 6px;
-}
-.pan-button {
-  border: 0px;
-  padding: 6px;
-  margin: 0;
-  background: none;
-  box-shadow: none;
-  color: alpha(currentColor, 0.45);
-}
-.pan-button.available {
-  color: #3584e4;
-}
-.subcategory-chip {
-  margin: 4px 0;
-  padding: 8px 14px;
-  border-radius: 4px;
-  background: transparent;
-}
-.subcategory-chip.active {
-  background-color: transparent;
-  padding: 8px 0;
-  border-radius: 0;
-}
-.subcategory-label {
-  font-weight: 400;
-}
-.subcategory-chip.active .subcategory-label {
-  font-weight: 700;
-}
-.app-list {
-  background: transparent;
-}
-.app-list row,
-.app-list row:selected,
-.app-list row:hover {
-  background: transparent;
-  box-shadow: none;
-}
-.app-list-row {
-  margin: 4px 0;
-}
-.app-card {
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: alpha(@card_bg_color, 0.72);
-  border: 1px solid alpha(currentColor, 0.08);
-  box-shadow: none;
-}
-.app-title {
-  font-size: 1.02em;
-  font-weight: 800;
-}
-.app-summary {
-  margin-top: 0;
-  color: alpha(currentColor, 0.78);
-}
-.app-meta {
-  font-size: 0.92em;
-  color: alpha(currentColor, 0.68);
-  margin-top: 4px;
-}
-.detail-hero {
-  padding: 24px 28px;
-  border-radius: 18px;
-  background: alpha(@card_bg_color, 0.75);
-  border: 1px solid alpha(currentColor, 0.08);
-}
-.repo-card {
-  padding: 14px 16px;
-  border-radius: 14px;
-  background: alpha(@card_bg_color, 0.7);
-  border: 1px solid alpha(currentColor, 0.08);
-  margin: 6px 0;
-}
-.news-card {
-  padding: 22px 24px;
-  border-radius: 18px;
-  background: alpha(@card_bg_color, 0.72);
-  border: 1px solid alpha(currentColor, 0.08);
-}
-.news-heading {
-  font-size: 1.18em;
-  font-weight: 800;
-}
-.news-body {
-  font-size: 1.02em;
-  line-height: 1.45;
-}
-.news-panel {
-  background: alpha(@window_bg_color, 0.5);
-  border-left: 1px solid alpha(currentColor, 0.1);
-}
-button.home-category {
-  padding: 14px 10px;
-  border-radius: 12px;
-}
 
-"""
+CSS = _load_css()
 
 
 
@@ -578,7 +398,9 @@ def _ensure_local_media(ref: str | None) -> str | None:
         try:
             with urllib.request.urlopen(ref, timeout=20) as response:
                 data = response.read()
-            target.write_bytes(data)
+            tmp = target.with_name(f"{target.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+            tmp.write_bytes(data)
+            os.replace(tmp, target)  # never a half-written image for a reader on another thread
             return str(target)
         except (OSError, urllib.error.URLError, TimeoutError):
             return None
@@ -655,6 +477,12 @@ def _image_from_ref(ref: str | None, size: int, *, crop_transparency: bool = Tru
     try:
         pixbuf = GdkPixbuf.Pixbuf.new_from_file(local_path)
         if crop_transparency:
+            big = max(pixbuf.get_width(), pixbuf.get_height())
+            if big > 256:  # the border scan is a Python loop over every pixel: scan a small copy
+                ratio = 256 / big
+                pixbuf = pixbuf.scale_simple(max(1, int(pixbuf.get_width() * ratio)),
+                                             max(1, int(pixbuf.get_height() * ratio)),
+                                             GdkPixbuf.InterpType.BILINEAR)
             pixbuf = _crop_transparent_borders(pixbuf)
         width = pixbuf.get_width()
         height = pixbuf.get_height()
@@ -994,8 +822,7 @@ class AppCardRow(Gtk.ListBoxRow):
         outer.append(button_box)
 
         self.action_button = Gtk.Button()
-        self.action_button.set_size_request(24, 24)
-        self.action_button.add_css_class("flat")
+        self.action_button.add_css_class("app-action")
         self.action_button.connect("clicked", lambda *_: self._action_cb(self.app))
         button_box.append(self.action_button)
 
@@ -1051,7 +878,7 @@ class AppCardTile(Gtk.Box):
         self.set_margin_start(4)
         self.set_margin_end(4)
         self.set_hexpand(True)
-        self.set_size_request(300, 92)
+        self.set_size_request(0, 88)
         self.set_valign(Gtk.Align.FILL)
 
         if self._page_mode == "updates":
@@ -1064,20 +891,30 @@ class AppCardTile(Gtk.Box):
         else:
             self.update_check = None
 
-        self.append(IconWidget(app, 64))
+        plate = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
+        plate.add_css_class("app-icon-plate")
+        plate.set_valign(Gtk.Align.CENTER)
+        plate.append(IconWidget(app, 56))
+        self.append(plate)
 
         text_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         text_col.set_hexpand(True)
         text_col.set_valign(Gtk.Align.CENTER)
         self.append(text_col)
 
+        title_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         self.title_label = Gtk.Label(xalign=0)
         self.title_label.add_css_class("app-title")
         self.title_label.set_wrap(False)
         self.title_label.set_single_line_mode(True)
         self.title_label.set_ellipsize(Pango.EllipsizeMode.END)
         self.title_label.set_text(app.name)
-        text_col.append(self.title_label)
+        title_row.append(self.title_label)
+        self.installed_badge = Gtk.Label(label=tr("Installed"))
+        self.installed_badge.add_css_class("installed-badge")
+        self.installed_badge.set_valign(Gtk.Align.CENTER)
+        title_row.append(self.installed_badge)
+        text_col.append(title_row)
 
         self.summary_label = Gtk.Label(xalign=0)
         self.summary_label.add_css_class("app-summary")
@@ -1095,8 +932,8 @@ class AppCardTile(Gtk.Box):
         self.append(button_box)
 
         self.action_button = Gtk.Button()
-        self.action_button.set_size_request(24, 24)
-        self.action_button.add_css_class("flat")
+        self.action_button.add_css_class("app-action")
+        self.action_button.set_valign(Gtk.Align.CENTER)
         self.action_button.connect("clicked", lambda *_: self._action_cb(self.app))
         button_box.append(self.action_button)
 
@@ -1106,6 +943,7 @@ class AppCardTile(Gtk.Box):
         self.refresh()
 
     def refresh(self) -> None:
+        self.installed_badge.set_visible(bool(self.app.installed) and self._page_mode != "updates")
         queue_state = self._queue_state_cb(self.app)
         if queue_state is not None:
             self.action_button.set_icon_name("emblem-synchronizing-symbolic")
@@ -1136,6 +974,9 @@ class MainWindow(Adw.ApplicationWindow):
         super().__init__(application=app)
         self.set_title("Roudix Store")
         self.set_default_size(1280, 800)
+        # the number of tile columns follows the window width (see _update_columns)
+        for prop in ("default-width", "maximized", "fullscreened"):
+            self.connect(f"notify::{prop}", lambda *_: self._schedule_columns())
 
         self.catalog: AppStreamCatalog | None = None
         self.backend: NixBackend | None = None
@@ -1165,11 +1006,18 @@ class MainWindow(Adw.ApplicationWindow):
         self.subcategory_pages: list[list[tuple[str, str]]] = []
         self.current_subcategory_page = 0
         self._page_items_cache: dict[tuple, list[AppEntry]] = {}
+        self._mains_cache: dict[int, frozenset[str]] = {}
         self._data_revision = 0
         self.view_mode = "grid"  # Can be "grid" or "list"
         self._updating_view_buttons = False  # Flag to prevent toggle recursion
         self._listbox_gen = 0
-        self._is_loading = False
+        self._is_loading = True
+        self._syncing = False
+        self._resync = False
+        self._grid_cols = 3
+        self._shots_gen = 0
+        self._cols_timer = 0
+        self._load_gen = 0
 
         provider = Gtk.CssProvider()
         provider.load_from_bytes(GLib.Bytes.new(CSS))
@@ -1195,8 +1043,8 @@ class MainWindow(Adw.ApplicationWindow):
 
         sidebar_scroll = Gtk.ScrolledWindow()
         sidebar_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-        sidebar_scroll.set_min_content_width(308)
-        sidebar_scroll.set_size_request(308, -1)
+        sidebar_scroll.set_min_content_width(236)
+        sidebar_scroll.set_size_request(236, -1)
         sidebar_scroll.set_vexpand(True)
         body.append(sidebar_scroll)
 
@@ -1235,7 +1083,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.category_filter_entry.set_hexpand(False)
         self.category_filter_entry.set_halign(Gtk.Align.END)
         self.category_filter_entry.set_valign(Gtk.Align.CENTER)
-        self.category_filter_entry.set_size_request(280, -1)
+        self.category_filter_entry.set_size_request(180, -1)
         self.category_filter_entry.set_visible(False)
         self.category_filter_entry.connect("activate", self._on_category_filter_changed)
         self.title_row.append(self.category_filter_entry)
@@ -1383,8 +1231,8 @@ class MainWindow(Adw.ApplicationWindow):
         self._build_detail_page()
 
         self._refresh_news_page()
-        self._show_loading_page(tr("Loading AppStream metadata and the nixpkgs index…"))
-        self._load_async(force=True)
+        self._show_loading_page(tr("Loading the app catalog…"))
+        self._load_async()
 
     def _setup_rpm_drop_target(self) -> None:
         try:
@@ -1472,7 +1320,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.search_entry = Gtk.SearchEntry()
         self.search_entry.set_placeholder_text(tr("Search applications…"))
         self.search_entry.set_hexpand(False)
-        self.search_entry.set_size_request(280, -1)
+        self.search_entry.set_size_request(220, -1)
         self.search_entry.connect("activate", self._on_search_changed)
         bar.append(self.search_entry)
 
@@ -1488,7 +1336,18 @@ class MainWindow(Adw.ApplicationWindow):
         spacer.set_hexpand(True)
         bar.append(spacer)
 
+        self.sync_chip = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        self.sync_chip.add_css_class("sync-chip")
+        self.sync_chip.set_valign(Gtk.Align.CENTER)
+        self.sync_chip.set_visible(False)
+        self.sync_spinner = Gtk.Spinner()
+        self.sync_chip.append(self.sync_spinner)
+        self.sync_chip.append(Gtk.Label(label=tr("Updating catalog…")))
+        bar.append(self.sync_chip)
+
         refresh_button = Gtk.Button.new_from_icon_name("view-refresh-symbolic")
+        refresh_button.set_tooltip_text(tr("Check for a newer catalog"))
+        refresh_button.add_css_class("flat")
         refresh_button.connect("clicked", lambda *_: self._load_async(force=True))
         bar.append(refresh_button)
 
@@ -1588,43 +1447,35 @@ class MainWindow(Adw.ApplicationWindow):
         if not flatpak_support.available():
             self.source = "nix"
             self.source_buttons = {}
-            card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-            card.add_css_class("card")
-            card.set_margin_top(10)
-            card.set_margin_bottom(8)
-            card.set_margin_start(10)
-            card.set_margin_end(10)
-            head = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-            head.set_margin_top(12)
-            head.set_margin_start(12)
-            head.set_margin_end(12)
-            icon = Gtk.Image.new_from_icon_name("system-software-install-symbolic")
-            icon.set_pixel_size(24)
-            icon.set_valign(Gtk.Align.START)
-            head.append(icon)
-            texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+            expander = Gtk.Expander()
+            expander.add_css_class("flatpak-expander")
+            expander.set_margin_top(8)
+            expander.set_margin_bottom(6)
+            expander.set_margin_start(10)
+            expander.set_margin_end(10)
+            head = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            head.append(Gtk.Image.new_from_icon_name("system-software-install-symbolic"))
             title = Gtk.Label(label=tr("Flatpak is not enabled"), xalign=0)
             title.add_css_class("heading")
-            title.set_wrap(True)
+            title.set_ellipsize(Pango.EllipsizeMode.END)
+            title.set_hexpand(True)
+            head.append(title)
+            expander.set_label_widget(head)
+            body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+            body.add_css_class("flatpak-expander-body")
             desc = Gtk.Label(label=tr("Turn it on to install apps from Flathub."), xalign=0)
             desc.add_css_class("dim-label")
             desc.add_css_class("caption")
             desc.set_wrap(True)
-            texts.append(title)
-            texts.append(desc)
-            texts.set_hexpand(True)
-            head.append(texts)
-            card.append(head)
+            body.append(desc)
             button = Gtk.Button(label=tr("Enable Flatpak"))
             button.add_css_class("suggested-action")
             button.add_css_class("pill")
-            button.set_margin_start(12)
-            button.set_margin_end(12)
-            button.set_margin_bottom(12)
             button.set_tooltip_text(tr("Turns on roudix.flatpak.enable, then rebuilds the system."))
             button.connect("clicked", lambda _b: self._prompt_enable_flatpak())
-            card.append(button)
-            return card
+            body.append(button)
+            expander.set_child(body)
+            return expander
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
         box.add_css_class("linked")
         box.set_margin_top(8)
@@ -1810,7 +1661,7 @@ class MainWindow(Adw.ApplicationWindow):
 
         news_panel_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         news_panel_box.add_css_class("news-panel")
-        news_panel_box.set_size_request(350, -1)
+        news_panel_box.set_size_request(300, -1)
         self.news_panel_revealer.set_child(news_panel_box)
 
         self.news_panel_scroll = Gtk.ScrolledWindow()
@@ -1862,13 +1713,34 @@ class MainWindow(Adw.ApplicationWindow):
             if app.source == self.source:
                 for key in (*app.pkg_names, *app.flake_refs):
                     by_key.setdefault(key, app)
+        popular = self._popular_keys(by_key)
         out: list[AppEntry] = []
         # a few more keys than tiles: two keys can lead to the same app
-        for key in featured.select(self.source, by_key.__contains__, limit=featured.MAX_FEATURED + 6):
+        for key in featured.select(self.source, by_key.__contains__, limit=featured.MAX_FEATURED + 6, popular=popular):
             app = by_key[key]
             if app not in out:
                 out.append(app)
         return out[:featured.MAX_FEATURED]
+
+    def _popular_keys(self, by_key: dict[str, AppEntry]) -> list[str]:
+        """Flathub's most installed apps, as keys of the active catalog. Flatpak: the ids themselves.
+        Nix has no download statistics: an app counts when Flathub ranks the same application
+        (same AppStream id, or same name as the Flathub id's last part: org.videolan.VLC ~ vlc)."""
+        ids = featured.popular_ids()
+        if self.source != "nix":
+            return ids
+        by_appid: dict[str, AppEntry] = {}
+        for app in self.apps:
+            if app.source == "nix":
+                by_appid.setdefault(app.appstream_id.removesuffix(".desktop").casefold(), app)
+        by_name = {key.casefold(): key for key in by_key}
+        keys: list[str] = []
+        for app_id in ids:
+            app = by_appid.get(app_id.casefold())
+            key = (app.pkg_names[0] if app and app.pkg_names else None) or by_name.get(app_id.rsplit(".", 1)[-1].casefold())
+            if key and key not in keys:
+                keys.append(key)
+        return keys
 
     def _maybe_refresh_featured(self) -> None:
         """Once per run: look for a newer remote featured list in the background."""
@@ -1876,6 +1748,7 @@ class MainWindow(Adw.ApplicationWindow):
             return
         self._featured_checked = True
         featured.refresh_async(lambda: GLib.idle_add(self._featured_changed))
+        featured.refresh_popular_async(lambda: GLib.idle_add(self._featured_changed))
 
     def _featured_changed(self) -> bool:
         if (not self.current_search_text and self.current_group == "system" and self.current_page == "home"
@@ -1885,9 +1758,32 @@ class MainWindow(Adw.ApplicationWindow):
 
     def _home_heading(self, text: str) -> Gtk.Widget:
         label = Gtk.Label(label=text, xalign=0)
-        label.add_css_class("title-3")
-        label.set_margin_top(6)
+        label.add_css_class("home-heading")
         return label
+
+    def _home_hero(self) -> Gtk.Widget:
+        hero = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        hero.add_css_class("home-hero")
+        title = Gtk.Label(label=tr("Welcome to Roudix Store"), xalign=0)
+        title.add_css_class("hero-title")
+        hero.append(title)
+        sub = Gtk.Label(label=tr("Pick a featured app, browse a category, or use the search bar above."), xalign=0)
+        sub.add_css_class("hero-sub")
+        sub.set_wrap(True)
+        hero.append(sub)
+        stats = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        stats.set_margin_top(6)
+        n_nix = sum(a.source == "nix" for a in self.apps)
+        n_flatpak = sum(a.source == "flatpak" for a in self.apps)
+        chips = [tr("{n} Nix apps").format(n=n_nix)]
+        if n_flatpak:
+            chips.append(tr("{n} Flatpak apps").format(n=n_flatpak))
+        for text in chips:
+            chip = Gtk.Label(label=text)
+            chip.add_css_class("hero-stat")
+            stats.append(chip)
+        hero.append(stats)
+        return hero
 
     def _home_tiles(self, apps: list[AppEntry], cols: int = 3) -> Gtk.Widget:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
@@ -1916,7 +1812,7 @@ class MainWindow(Adw.ApplicationWindow):
         for key, title in CATEGORY_GROUPS["categories"].items():
             inner = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
             icon = Gtk.Image.new_from_icon_name(CATEGORY_ICONS["categories"].get(key, "applications-other-symbolic"))
-            icon.set_pixel_size(32)
+            icon.set_pixel_size(28)
             inner.append(icon)
             label = Gtk.Label(label=title)
             label.set_wrap(True)
@@ -1935,10 +1831,11 @@ class MainWindow(Adw.ApplicationWindow):
             next_child = child.get_next_sibling()
             self.home_box.remove(child)
             child = next_child
+        self.home_box.append(self._home_hero())
         apps = self._featured_apps()
         if apps:
             self.home_box.append(self._home_heading(tr("Featured apps")))
-            self.home_box.append(self._home_tiles(apps))
+            self.home_box.append(self._home_tiles(apps, self._grid_cols))
         self.home_box.append(self._home_heading(tr("Browse by category")))
         self.home_box.append(self._home_categories())
 
@@ -2122,6 +2019,7 @@ class MainWindow(Adw.ApplicationWindow):
     def _invalidate_page_caches(self) -> None:
         self._data_revision += 1
         self._page_items_cache.clear()
+        self._mains_cache.clear()
 
     def _page_cache_key(self) -> tuple:
         return (
@@ -2144,71 +2042,159 @@ class MainWindow(Adw.ApplicationWindow):
         self.news_panel_revealer.set_reveal_child(False)
         self._clear_listbox()
         row = Gtk.ListBoxRow()
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        box.set_margin_top(64)
-        box.set_margin_bottom(64)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        box.set_margin_top(24)
+        box.set_margin_bottom(24)
         box.set_margin_start(12)
         box.set_margin_end(12)
-        box.set_halign(Gtk.Align.CENTER)
-        box.append(spinner)
-        label = Gtk.Label(label=message)
-        box.append(label)
+        head = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        head.set_margin_bottom(8)
+        head.append(spinner)
+        label = Gtk.Label(label=message, xalign=0)
+        label.add_css_class("loading-title")
+        head.append(label)
+        box.append(head)
+        hint = Gtk.Label(label=tr("The catalog is remembered: this only takes a while the very first time."), xalign=0)
+        hint.add_css_class("dim-label")
+        box.append(hint)
+        for _ in range(6):  # placeholder cards
+            card = Gtk.Box()
+            card.add_css_class("skeleton-card")
+            box.append(card)
         row.set_child(box)
         self.listbox.append(row)
         self.stack.set_visible_child_name("list")
 
     def _load_async(self, force: bool = False) -> None:
+        """Start (or restart) the load: what is cached is shown at once, then checked in the background.
+
+        Phase 1 (milliseconds): last catalog + last known installed state, straight from disk.
+        Phase 2 (background): the real state (flatpak/nix) and, per source, whether the catalog is still
+        current. The window is only touched again if something changed. Only a first start, with nothing
+        cached yet, waits behind a loading page. `force` also re-checks the nixpkgs index."""
+        if self._syncing:
+            self._resync = True  # run again as soon as the current one ends (the state may have moved)
+            if force:
+                self._show_toast(tr("Already updating…"))
+            return
         if force:
             self._invalidate_page_caches()
-        self._is_loading = True
-        self._show_loading_page(tr("Loading AppStream metadata and the nixpkgs index…"))
+        self._syncing = True
+        self._resync = False
+        self._load_gen += 1
+        gen = self._load_gen
+        self._set_sync_chip(True)
 
         def worker() -> None:
             try:
-                backend = NixBackend()
-                if force:
-                    backend.reload_state(force_refresh=True)
                 catalog = AppStreamCatalog()
-                apps = catalog.load()
-                backend.enrich_apps(apps)
-                repos = backend.get_repositories()
-                news_text = self._fetch_news_text()
+                shown = self.backend  # a refresh: the window already shows something
+                probe = shown
+                if shown is None:
+                    snapshot = catalog.load_snapshot()
+                    probe = NixBackend(lazy=True)  # last known installed state, from disk
+                    if snapshot is not None:
+                        probe.enrich_apps(snapshot)
+                        GLib.idle_add(self._adopt, gen, catalog, probe, snapshot, True)
+                known_state = probe.current_state() if (shown is not None or snapshot is not None) else None
+                state = probe.collect_state()
+                apps, changed = catalog.revalidate()
+                if force:
+                    probe.refresh_index()
+                if known_state is None or state != known_state:
+                    NixBackend.save_state_snapshot(state)
+                if known_state is not None and state == known_state and not changed:
+                    GLib.idle_add(self._sync_finished, gen)  # the common case: nothing to redraw
+                    return
+                fresh = NixBackend(lazy=True, state=state, index=probe._index)
+                fresh.enrich_apps(apps)
+                GLib.idle_add(self._adopt, gen, catalog, fresh, apps, False, fresh.get_repositories())
             except (AppStreamUnavailable, NixUnavailable, Exception) as exc:
-                GLib.idle_add(self._load_failed, exc, traceback.format_exc())
-                return
-            GLib.idle_add(self._load_succeeded, catalog, backend, apps, repos, news_text)
+                GLib.idle_add(self._load_failed, gen, exc, traceback.format_exc())
 
         threading.Thread(target=worker, daemon=True).start()
 
-    def _load_succeeded(self, catalog: AppStreamCatalog, backend: NixBackend, apps: list[AppEntry], repos: list[dict[str, str]], news_text: str) -> bool:
+    def _adopt(self, gen: int, catalog: AppStreamCatalog, backend: NixBackend, apps: list[AppEntry],
+               from_cache: bool, repos: list | None = None) -> bool:
+        """Make `apps` / `backend` the ones the window uses (cheap: nothing is parsed here)."""
+        if gen != self._load_gen:
+            return False  # a newer load superseded this one
         if self.queue_worker_running:
-            # An apply is in flight: this load read local.nix / `flatpak list` before it finished,
-            # so adopting it now would bring back a stale state. Try again shortly.
-            GLib.timeout_add(500, self._load_succeeded, catalog, backend, apps, repos, news_text)
+            # An apply is in flight: this state was read before it finished. Try again shortly.
+            GLib.timeout_add(500, self._adopt, gen, catalog, backend, apps, from_cache, repos)
             return False
-        if self.backend is not None:
-            # Actions may have completed since the background thread read its state: re-read it.
-            backend.reload_state()
-            backend.enrich_apps(apps)
+        first = self.backend is None
+        current_id = (self.current_app.appstream_id, self.current_app.source) if self.current_app else None
         self._is_loading = False
         self.catalog = catalog
         self.backend = backend
         self.apps = apps
+        if current_id is not None:  # the details page keeps pointing at the same app, in the new data
+            self.current_app = next((a for a in apps if (a.appstream_id, a.source) == current_id), self.current_app)
         self._appstream_pkg_names = {pkg for app in apps for pkg in app.pkg_names}
-        self.repos = repos
-        self.news_text = news_text
+        self.repos = repos if repos is not None else getattr(self, "repos", [])
+        backend.when_index_ready(lambda: GLib.idle_add(self._index_ready, gen))
         self._invalidate_page_caches()
-        self._refresh_news_page()
         n_nix = sum(a.source == 'nix' for a in apps)
         n_flatpak = sum(a.source == 'flatpak' for a in apps)
         self.status_label.set_text(tr("Loaded {len} applications ({n_nix} nixpkgs, {n_flatpak} Flatpak).").format(len=len(apps), n_nix=n_nix, n_flatpak=n_flatpak))
-        self._rebuild_repo_page()
-        self._populate_repo_filter_dropdown()
-        self._switch_page(self.current_group, self.current_page)
+        if first:
+            self._refresh_news_page()
+            self._rebuild_repo_page()
+            self._populate_repo_filter_dropdown()
+            self._switch_page(self.current_group, self.current_page)
+        else:
+            self._rebuild_repo_page()
+            self._refresh_main_page(preserve_scroll=True)
+            if self.current_app is not None and self.stack.get_visible_child_name() == "details":
+                self._open_details(self.current_app)
         self._refresh_queue_page()
-        self._maybe_first_appstream_update()
         self._maybe_refresh_featured()
+        if not from_cache:
+            self._sync_finished(gen)
         return False
+
+    def _schedule_columns(self) -> None:
+        if self._cols_timer:
+            GLib.source_remove(self._cols_timer)
+        self._cols_timer = GLib.timeout_add(180, self._update_columns)
+
+    def _update_columns(self) -> bool:
+        self._cols_timer = 0
+        width = self.stack.get_width() if hasattr(self, "stack") else 0
+        if width <= 0:
+            return False
+        cols = max(1, min(3, width // 300))
+        if cols != self._grid_cols:
+            self._grid_cols = cols
+            if self.backend is not None and not self._is_loading:
+                self._invalidate_page_caches()
+                self._refresh_main_page(preserve_scroll=True)
+                if self.stack.get_visible_child_name() == "home":
+                    self._refresh_home_page()
+        return False
+
+    def _index_ready(self, gen: int) -> bool:
+        if gen == self._load_gen and self.backend is not None:
+            self.backend.fill_versions(self.apps)
+        return False
+
+    def _sync_finished(self, gen: int) -> bool:
+        if gen == self._load_gen:
+            self._syncing = False
+            self._set_sync_chip(False)
+            self._maybe_first_appstream_update()
+            if self._resync and not self.queue_worker_running:
+                self._load_async()
+        return False
+
+    def _set_sync_chip(self, active: bool) -> None:
+        if hasattr(self, "sync_chip"):
+            self.sync_chip.set_visible(active)
+            if active:
+                self.sync_spinner.start()
+            else:
+                self.sync_spinner.stop()
 
     def _fetch_news_text(self) -> str:
         return ""
@@ -2249,7 +2235,14 @@ class MainWindow(Adw.ApplicationWindow):
             label.connect("activate-link", lambda _label, uri: (Gtk.show_uri(None, uri, Gdk.CURRENT_TIME), True)[1])
             self.news_panel_content_box.append(label)
 
-    def _load_failed(self, exc: Exception, tb: str) -> bool:
+    def _load_failed(self, gen: int, exc: Exception, tb: str) -> bool:
+        if gen != self._load_gen:
+            return False
+        self._syncing = False
+        self._set_sync_chip(False)
+        if self.backend is not None:  # a background check failed: the window keeps what it shows
+            self._show_toast(tr("Could not refresh the catalog: {exc}").format(exc=exc))
+            return False
         self._is_loading = False
         self.status_label.set_text(tr("Failed to load metadata."))
         self._show_toast(str(exc))
@@ -2281,7 +2274,7 @@ class MainWindow(Adw.ApplicationWindow):
         self._update_nav_buttons()
         self._rebuild_subcategories()
         if self._is_loading:
-            self._show_loading_page(tr("Loading AppStream metadata and the nixpkgs index…"))
+            self._show_loading_page(tr("Loading the app catalog…"))
             return
         self._refresh_main_page(preserve_scroll=False)
 
@@ -2603,7 +2596,7 @@ class MainWindow(Adw.ApplicationWindow):
                 GLib.idle_add(self._scroll_visible_page_to_top)
             return
 
-        show_local_filter = (not in_search_mode and ((self.current_group == "categories") or (self.current_group == "system" and self.current_page in {"installed", "updates"})))
+        show_local_filter = (not in_search_mode and ((self.current_group == "categories") or (self.current_group == "system" and self.current_page in {"all", "installed", "updates"})))
         self.category_filter_entry.set_visible(show_local_filter)
         self.view_toggle_box.set_visible(show_local_filter)
 
@@ -2659,7 +2652,7 @@ class MainWindow(Adw.ApplicationWindow):
         needle = self.current_search_text.casefold()
         if not needle and self.current_group == "system" and self.current_page == "home":
             return []  # the welcome page has its own widgets, no list to build
-        show_local_filter = ((self.current_group == "categories") or (self.current_group == "system" and self.current_page in {"installed", "updates"})) and not bool(needle)
+        show_local_filter = ((self.current_group == "categories") or (self.current_group == "system" and self.current_page in {"all", "installed", "updates"})) and not bool(needle)
 
         if needle:
             merged = self._global_search(needle)
@@ -2667,7 +2660,9 @@ class MainWindow(Adw.ApplicationWindow):
             return list(merged)
         else:
             if self.current_group == "system":
-                if self.current_page == "installed":
+                if self.current_page == "all":
+                    items = [app for app in items if (app.launchables or app.kind != "PACKAGE") or not should_hide_from_standard_catalog(app)]
+                elif self.current_page == "installed":
                     items = [app for app in items if app.installed]
                     seen_pkgs = {pkg for app in items for pkg in app.pkg_names}
                     if self.backend is not None and self.source == "nix":
@@ -2754,7 +2749,7 @@ class MainWindow(Adw.ApplicationWindow):
         that the category list doesn't have because they carry no category of their own (nixpkgs
         packages from the index, flake packages). Apps filed under another category stay out."""
         page = self.current_page.casefold()
-        others = [key for key in CATEGORY_GROUPS["categories"] if key != page]
+        others = [key for key in CATEGORY_GROUPS["categories"] if key not in (page, "other")]
         seen = {pkg for app in items for pkg in app.pkg_names}
         extras: list[AppEntry] = []
         for app in self._global_search(needle):
@@ -2809,22 +2804,37 @@ class MainWindow(Adw.ApplicationWindow):
         shortest_prefix_len = min((len(pkg) for pkg in pkg_names if pkg.startswith(needle)), default=9999)
         return (rank, best_pos, shortest_prefix_len, app.name.casefold())
 
-    def _has_category(self, app: AppEntry, category: str) -> bool:
+    _MAIN_ALIASES = {
+        "office": {"office", "productivity"},
+        "graphics": {"graphics", "photography"},
+        "audiovideo": {"audio", "video", "audiovideo"},
+        "network": {"network", "networking", "internet"},
+        "development": {"development", "developer tools", "devel", "programming"},
+        "game": {"game", "games"},
+        "utility": {"utility", "utilities"},
+        "system": {"system"},
+        "science": {"science"},
+        "education": {"education"},
+    }
+
+    def _main_keys(self, app: AppEntry) -> frozenset[str]:
+        """Main categories of `app`. An app with no recognised main category is placed from its
+        subcategories (WebBrowser -> Networking, TextEditor -> Utilities…); what is still left goes to "other"."""
+        hit = self._mains_cache.get(id(app))
+        if hit is not None:
+            return hit
         categories = {item.casefold() for item in app.categories}
-        aliases = {
-            "office": {"office", "productivity"},
-            "graphics": {"graphics", "photography"},
-            "audiovideo": {"audio", "video", "audiovideo"},
-            "network": {"network", "networking", "internet"},
-            "development": {"development", "developer tools", "devel", "programming"},
-            "game": {"game", "games"},
-            "utility": {"utility", "utilities"},
-            "system": {"system"},
-            "science": {"science"},
-            "education": {"education"},
-        }
-        wanted = aliases.get(category, {category})
-        return bool(categories & wanted) or category in categories
+        mains = {key for key, names in self._MAIN_ALIASES.items() if categories & names or key in categories}
+        if not mains:
+            mains = {key for key, subs in SUBCATEGORY_GROUPS.items() if categories & set(subs)}
+        result = frozenset(mains or {"other"})
+        self._mains_cache[id(app)] = result
+        return result
+
+    def _has_category(self, app: AppEntry, category: str) -> bool:
+        if category in self._MAIN_ALIASES or category == "other":
+            return category in self._main_keys(app)
+        return category in {item.casefold() for item in app.categories}
 
     def _page_title(self) -> str:
         if self.current_search_text:
@@ -2848,9 +2858,9 @@ class MainWindow(Adw.ApplicationWindow):
 
         update_mode = self.current_group == "system" and self.current_page == "updates" and not self.current_search_text
         compact_grid = (self.view_mode == "grid")
-        cols = 3
+        cols = self._grid_cols
         # Chunk size must be a multiple of cols so grid rows are never split across batches
-        chunk_size = 30
+        chunk_size = 10 * cols
 
         def make_row(app: AppEntry) -> AppCardRow:
             return AppCardRow(
@@ -3097,7 +3107,10 @@ class MainWindow(Adw.ApplicationWindow):
             if installed:
                 return installed[0]
         if app.source == "flatpak":
-            return (app.repo_ids[0] if app.repo_ids else "flathub", "system")
+            remote = app.repo_ids[0] if app.repo_ids else "flathub"
+            # a remote only the user has (flatpak remote-add --user) is installed from the user installation
+            scopes = remotes.scopes_for(remote) if remote not in remotes.BUILTIN else []
+            return (remote, "user" if scopes and "system" not in scopes else "system")
         quick = bool(self.backend) and self.backend.profile_available()
         return (self.backend.nix_remotes(app)[0] if self.backend else "nixpkgs", "profile" if quick else "user")
 
@@ -3155,6 +3168,7 @@ class MainWindow(Adw.ApplicationWindow):
             self.detail_links.append(button)
 
     def _rebuild_detail_screenshots(self, app: AppEntry) -> None:
+        self._shots_gen += 1  # drops the screenshots still arriving for the previous app
         child = self.detail_screenshots.get_first_child()
         while child is not None:
             next_child = child.get_next_sibling()
@@ -3175,24 +3189,56 @@ class MainWindow(Adw.ApplicationWindow):
         flow.set_min_children_per_line(1)
         self.detail_screenshots.append(flow)
 
-        added_any = False
-        for ref in app.screenshots[:6]:
-            picture = _picture_from_ref(ref, 560, 315)
+        # Opening the page must not wait for the network: placeholders now, each screenshot is
+        # downloaded in the background and put in its place when it is there.
+        refs = list(app.screenshots[:6])
+        gen = self._shots_gen
+        slots: list[Gtk.Box] = []
+        for _ref in refs:
             child_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
             child_box.set_margin_bottom(6)
+            spinner = Gtk.Spinner()
+            spinner.set_size_request(-1, 120)
+            spinner.start()
+            child_box.append(spinner)
+            flow.insert(child_box, -1)
+            slots.append(child_box)
+        progress = {"done": 0, "ok": 0}
+
+        def place(index: int, local: str | None) -> bool:
+            if gen != self._shots_gen:
+                return False  # another app was opened meanwhile
+            box = slots[index]
+            child = box.get_first_child()
+            while child is not None:
+                nxt = child.get_next_sibling()
+                box.remove(child)
+                child = nxt
+            picture = _picture_from_ref(local, 560, 315) if local else None  # cached: no network here
             if picture is not None:
                 frame = Gtk.Frame()
                 frame.set_child(picture)
-                child_box.append(frame)
-                added_any = True
+                box.append(frame)
+                progress["ok"] += 1
             else:
-                child_box.append(Gtk.LinkButton.new_with_label(ref, ref))
-            flow.insert(child_box, -1)
+                box.append(Gtk.LinkButton.new_with_label(refs[index], refs[index]))
+            progress["done"] += 1
+            if progress["done"] == len(refs) and not progress["ok"]:
+                note = Gtk.Label(label=tr("Screenshots could not be loaded locally."), xalign=0)
+                note.add_css_class("dim-label")
+                self.detail_screenshots.append(note)
+            return False
 
-        if not added_any:
-            note = Gtk.Label(label=tr("Screenshots could not be loaded locally."), xalign=0)
-            note.add_css_class("dim-label")
-            self.detail_screenshots.append(note)
+        def fetch(index: int, ref: str) -> None:
+            local = _ensure_local_media(ref)
+            GLib.idle_add(place, index, local)
+
+        def worker() -> None:
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                for index, ref in enumerate(refs):
+                    pool.submit(fetch, index, ref)
+
+        threading.Thread(target=worker, daemon=True).start()
 
     def _source_queue_key(self, app: AppEntry) -> str:
         remote, scope = self._source_target(app)
@@ -3568,7 +3614,7 @@ class MainWindow(Adw.ApplicationWindow):
 
         # Refresh updates after queue completes
         if had_items and done_count:
-            self._load_async(force=True)
+            self._load_async()  # re-check what is installed, in the background
 
         return False
 

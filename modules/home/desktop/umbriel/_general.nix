@@ -52,6 +52,7 @@
     QT_QPA_PLATFORMTHEME = "qt6ct";
     QT_QPA_PLATFORMTHEME_QT6 = "qt6ct";
     GTK_IM_MODULE = "simple";
+    SDL_VIDEODRIVER = "wayland";
   };
 
   workspaces.back_and_forth = true; # niri: workspace-auto-back-and-forth

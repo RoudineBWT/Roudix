@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import gi
+import json
 import os
 import re
 import socket
@@ -428,6 +429,21 @@ FILE_MANAGER_LUCIOLE = [
 def file_managers_for_shell(shell_id: str) -> list:
     """Return the file manager list appropriate for the given graphical shell."""
     return FILE_MANAGERS + (FILE_MANAGER_LUCIOLE if shell_id == "noctalia" else [])
+
+# ── Default apps (xdg mime associations) ──────────────────────────────────────
+# roudix.defaultApps.* (modules/system/apps/default-apps.nix). Only meaningful on
+# the bare compositors: GNOME / KDE / Cinnamon / COSMIC have their own
+# "Default applications" panel. The file manager, video player, mail and torrent
+# clients are not repeated here: they follow the choice of their own page.
+DEFAULT_APPS_SUPPORTED_DE = FILE_MANAGER_SUPPORTED_DE
+DEFAULT_APP_AUTO = "auto"   # written as `null`
+
+DEFAULT_TEXT_EDITORS = [
+    {"id": "text-editor", "name": tr("Text editor"),
+     "subtitle": tr("GNOME Text Editor (Kate with the KDE integration)")},
+    {"id": "code-editor", "name": tr("Code editor"),
+     "subtitle": tr("The editor picked on the Editor page")},
+]
 
 MATRIX_CLIENTS = [
     {"id": "element", "name": "Element", "subtitle": tr("Full-featured Matrix client"),      "icon": "element.svg"},
@@ -1092,12 +1108,9 @@ SYSTEM_TOGGLES = [
     # xgettext:no-python-format
     {"id": "laptopThinkpad", "name": tr("ThinkPad — 40/80% charge thresholds"), "key": "roudix.laptop.thinkpad", "default": False},
     {"id": "undervoltAmd",   "name": tr("AMD GPU undervolt (LACT)"),         "key": "roudix.undervolt.only-amd.enable", "default": False},
-    # "file": roudix.fastfetch.useNix is a Home Manager option (defined in
-    # modules/home/shell/fastfetch.nix), not a system option — so it must be
-    # written to HOME_CONFIG_FILE, not CONFIG_FILE.
-    {"id": "fastfetchNix",   "name": tr("Roudix fastfetch config"),          "key": "roudix.fastfetch.useNix",       "default": True, "file": HOME_CONFIG_FILE},
     # roudix.welcome.enable (modules/home/roudix-welcome.nix) is a Home
-    # Manager option too: same story as fastfetch above.
+    # Manager option: it must be written to HOME_CONFIG_FILE ("file"), not
+    # CONFIG_FILE. The fastfetch options have their own page (FASTFETCH_*).
     {"id": "welcome",        "name": tr("Roudix Welcome (shown at session start)"), "key": "roudix.welcome.enable", "default": True, "file": HOME_CONFIG_FILE},
     {"id": "fstrim",         "name": tr("Fstrim (automatic TRIM for SSD/NVMe)"), "key": "roudix.fstrim.enable",          "default": True},
     {"id": "btrfsScrub",     "name": tr("Monthly btrfs scrub"),               "key": "roudix.btrfs.autoScrub",        "default": True},
@@ -1110,6 +1123,85 @@ SYSTEM_TOGGLES = [
     {"id": "vmGuest",        "name": tr("VM guest (QEMU/Spice agent)"),     "key": "roudix.vmGuest.enable",         "default": False},
     {"id": "podman",         "name": "Podman",                          "key": "roudix.podman.enable",          "default": False},
     {"id": "distrobox",      "name": "Distrobox",                       "key": "roudix.distrobox.enable",       "default": False},
+]
+
+
+# ── Fastfetch page (modules/home/shell/fastfetch.nix) ────────────────────────
+# Every roudix.fastfetch.* option is a Home Manager option: it is read from and
+# written to HOME_CONFIG_FILE (the "file" key of the toggles / selectors below).
+# Logo thumbnails come from the user's checkout, i.e. the very files the module
+# installs, so a logo added to the repo shows up here without repackaging.
+FASTFETCH_DIR = os.path.join(NH_FLAKE, "dotfiles", "fastfetch")
+
+FASTFETCH_MAIN_TOGGLES = [
+    {"id": "fastfetchNix", "name": tr("Roudix fastfetch config"), "key": "roudix.fastfetch.useNix",
+     "default": True, "file": HOME_CONFIG_FILE},
+]
+
+# Default of roudix.fastfetch.footer.text in fastfetch.nix.
+FASTFETCH_FOOTER_TEXT_KEY = "roudix.fastfetch.footer.text"
+FASTFETCH_FOOTER_TEXT_DEFAULT = "Romeo, Oscar, Uniform, Delta, India, X-ray!"
+
+FASTFETCH_FOOTER_TOGGLES = [
+    {"id": "footer", "name": tr("Footer line (separator + text)"), "key": "roudix.fastfetch.footer.enable",
+     "default": True, "file": HOME_CONFIG_FILE},
+]
+
+# Whole fastfetch layouts (modules + style). Mirrors `presets` in fastfetch.nix:
+# add the entry here when a preset is added there.
+FASTFETCH_PRESETS = [
+    {"id": "roudix", "name": "Roudix", "subtitle": tr("System, Hardware and Software sections")},
+    {"id": "panda-head", "name": tr("Panda (head)"),
+     "subtitle": tr("Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo")},
+]
+
+FASTFETCH_TRACKERS = [
+    {"id": "challenge", "name": tr("Challenge"), "subtitle": tr("730-day challenge with a progress bar")},
+    {"id": "osAge",     "name": tr("OS Age"),    "subtitle": tr("Days since the system was installed")},
+    {"id": "none",      "name": tr("None"),      "subtitle": tr("No install-age line")},
+]
+
+FASTFETCH_LOGO_TYPES = [
+    {"id": "ascii", "name": "ASCII", "subtitle": tr("Text logo, coloured with the Roudix colour")},
+    {"id": "png",   "name": "PNG",   "subtitle": tr("Image logo (needs a terminal that can display images)")},
+]
+
+# Mirror `asciiLogos` / `pngLogos` in fastfetch.nix.
+# "ascii_preview": the .txt shipped in dotfiles/fastfetch/, drawn as a small
+# coloured thumbnail. `$1` is the Roudix colour; "ascii_colors" gives the
+# other `$N` colours (the panda palette comes from the panda-head preset).
+FASTFETCH_PANDA_COLORS = {
+    "1": "#2F0301", "2": "#951A08", "3": "#C33714", "4": "#F45F20",
+    "5": "#F8A061", "6": "#FCD89F", "7": "#FCE7B4",
+}
+
+FASTFETCH_ASCII_LOGOS = [
+    {"id": "roudix", "name": "Roudix", "subtitle": tr("Roudix emblem"),
+     "ascii_preview": "roudix-ascii.txt", "preview_dir": FASTFETCH_DIR},
+    {"id": "panda-head", "name": tr("Panda (head)"),
+     "subtitle": tr("Red panda head, multi-colour (use it with the Panda preset)"),
+     "ascii_preview": "panda-head.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_PANDA_COLORS},
+]
+
+FASTFETCH_PNG_LOGOS = [
+    {"id": "roudix",       "name": "Roudix",           "subtitle": tr("Roudix emblem"),
+     "preview": "roudix-logo.png",   "preview_dir": FASTFETCH_DIR, "preview_contain": True},
+    {"id": "panda-hoodie", "name": tr("Panda (hoodie)"),   "subtitle": tr("Red panda wearing the Roudix hoodie"),
+     "preview": "panda-hoodie.png",  "preview_dir": FASTFETCH_DIR, "preview_contain": True},
+    {"id": "panda-head",   "name": tr("Panda (head)"),     "subtitle": tr("Red panda, head only"),
+     "preview": "panda-head.png",    "preview_dir": FASTFETCH_DIR, "preview_contain": True},
+    {"id": "panda-ascii",  "name": tr("Panda (ASCII art)"), "subtitle": tr("Red panda head, ASCII-art style"),
+     "preview": "panda-ascii.png",   "preview_dir": FASTFETCH_DIR, "preview_contain": True},
+]
+
+FASTFETCH_IMAGE_PROTOCOLS = [
+    {"id": "kitty-direct", "name": "Kitty (direct)", "subtitle": tr("Kitty graphics protocol: kitty, ghostty")},
+    {"id": "kitty",        "name": "Kitty",          "subtitle": tr("Kitty graphics protocol, alternative mode")},
+    {"id": "sixel",        "name": "Sixel",          "subtitle": tr("Sixel graphics: foot, WezTerm, xterm...")},
+    {"id": "iterm",        "name": "iTerm2",         "subtitle": tr("iTerm2 graphics protocol")},
+    {"id": "chafa",        "name": "Chafa",          "subtitle": tr("Rendered by chafa (symbols or pixels, depending on the terminal)")},
+    {"id": "auto",         "name": tr("Automatic"),  "subtitle": tr("Let fastfetch pick")},
 ]
 
 
@@ -1280,6 +1372,66 @@ def set_active_string_option(key: str, value, path: str = None):
             content = f.read()
         literal = "null" if value is None else f'"{value}"'
         pattern = re.compile(r'^([ \t]*)' + re.escape(key) + r'\s*=\s*(?:null|"[^"]*")', re.MULTILINE)
+        if pattern.search(content):
+            new = pattern.sub(lambda m: f'{m.group(1)}{key} = {literal}', content)
+        else:
+            new = _insert_before_closing_brace(content, f'{key} = {literal};')
+        with open(path, "w") as f:
+            f.write(new)
+        log.info("Configuration updated: %s set to %s.", key, literal)
+        return True
+    except Exception as e:
+        log.error("Failed to write configuration: %s", e)
+        return str(e)
+
+
+# Free-text options (fastfetch footer text...): unlike the id-like values above,
+# the user can type anything, so the value goes through Nix string escaping on
+# the way out and is un-escaped on the way back in.
+_NIX_STR_BODY = r'((?:[^"\\]|\\.)*)'
+
+
+def _nix_str_escape(value: str) -> str:
+    """Escape a value for a Nix "..." literal: backslash, double quote, the
+    ${ interpolation opener and control characters."""
+    value = value.replace("\r", "").replace("\n", " ")
+    return (value.replace("\\", "\\\\").replace('"', '\\"')
+                 .replace("${", "\\${").replace("\t", "\\t"))
+
+
+def _nix_str_unescape(body: str) -> str:
+    return re.sub(
+        r"\\(.)",
+        lambda m: {"n": "\n", "t": "\t", "r": "\r"}.get(m.group(1), m.group(1)),
+        body,
+    )
+
+
+def get_active_text_option(key: str, default: str, path: str = None) -> str:
+    """Read an ACTIVE `key = "free text";` line (commented-out lines ignored),
+    handling escaped quotes / backslashes inside the string."""
+    try:
+        with open(path or CONFIG_FILE) as f:
+            for line in f:
+                if line.lstrip().startswith("#"):
+                    continue
+                m = re.search(r"(?<![\w.\-])" + re.escape(key) + r'\s*=\s*"' + _NIX_STR_BODY + '"', line)
+                if m:
+                    return _nix_str_unescape(m.group(1))
+    except Exception:
+        pass
+    return default
+
+
+def set_active_text_option(key: str, value: str, path: str = None):
+    """Write `key = "free text";` (value escaped for Nix), updating an active
+    line in place or adding one; a commented-out example is left alone."""
+    path = path or CONFIG_FILE
+    try:
+        with open(path) as f:
+            content = f.read()
+        literal = f'"{_nix_str_escape(value)}"'
+        pattern = re.compile(r'^([ \t]*)' + re.escape(key) + r'\s*=\s*"' + _NIX_STR_BODY + '"', re.MULTILINE)
         if pattern.search(content):
             new = pattern.sub(lambda m: f'{m.group(1)}{key} = {literal}', content)
         else:
@@ -1883,6 +2035,83 @@ def _switch_row(title, active=False, subtitle=None):
     return group, row, sw
 
 
+# ── ASCII logo thumbnails (fastfetch page) ───────────────────────────────────
+
+def roudix_primary_color() -> str:
+    """Primary colour fastfetch paints the ASCII logo with (dark palette)."""
+    for pal in (os.path.expanduser("~/.config/roudix/palette.json"),
+                os.path.join(NH_FLAKE, "assets", "palette", "Roudix.json")):
+        try:
+            with open(pal) as f:
+                col = json.load(f)["dark"]["mPrimary"]
+            if re.fullmatch(r"#[0-9a-fA-F]{6}", col):
+                return col
+        except Exception:
+            continue
+    return "#FF8C42"
+
+
+def ascii_preview_markup(path: str, colors: dict = None):
+    """Pango markup for a fastfetch ASCII logo file: `$N` switches to colour N
+    (`$$` is a literal dollar), like fastfetch does. None if unreadable."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = f.read().rstrip("\n")
+    except OSError:
+        return None
+    palette = {"1": roudix_primary_color()}
+    palette.update(colors or {})
+    out, span_open = [], False
+    for tok in re.split(r"(\$[0-9$])", text):
+        if not tok:
+            continue
+        m = re.fullmatch(r"\$([0-9])", tok)
+        if m:
+            if span_open:
+                out.append("</span>")
+                span_open = False
+            col = palette.get(m.group(1))
+            if col:
+                out.append(f'<span foreground="{col}">')
+                span_open = True
+            continue
+        out.append(GLib.markup_escape_text("$" if tok == "$$" else tok))
+    if span_open:
+        out.append("</span>")
+    return "".join(out)
+
+
+_ascii_preview_css_loaded = False
+
+
+def ascii_preview_widget(path: str, colors: dict = None):
+    """Small monospace thumbnail of an ASCII logo on a terminal-dark card
+    (the logo colours were made for a dark terminal)."""
+    global _ascii_preview_css_loaded
+    markup = ascii_preview_markup(path, colors)
+    if markup is None:
+        return None
+    if not _ascii_preview_css_loaded:
+        css = Gtk.CssProvider()
+        css.load_from_data(
+            b".roudix-ascii-preview { background-color: #1e1e2e; border-radius: 8px; padding: 6px 8px; }"
+        )
+        Gtk.StyleContext.add_provider_for_display(
+            Gdk.Display.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
+        )
+        _ascii_preview_css_loaded = True
+    lbl = Gtk.Label()
+    lbl.set_use_markup(True)
+    lbl.set_markup(f'<span font_family="monospace" font_size="2560" line_height="1.0">{markup}</span>')
+    lbl.set_xalign(0.0)
+    lbl.set_selectable(False)
+    lbl.add_css_class("roudix-ascii-preview")
+    lbl.set_margin_top(6)
+    lbl.set_margin_bottom(6)
+    lbl.set_valign(Gtk.Align.CENTER)
+    return lbl
+
+
 # ── Reusable selector widget ──────────────────────────────────────────────────
 
 class SelectorGroup(Gtk.Box):
@@ -1932,13 +2161,26 @@ class SelectorGroup(Gtk.Box):
             ppath = os.path.join(item.get("preview_dir", PLYMOUTH_PREVIEW_DIR), item["preview"])
             if os.path.isfile(ppath):
                 pic = Gtk.Picture.new_for_filename(ppath)
-                pic.set_size_request(128, 72)
+                # "preview_contain": logos are shown whole in a square, not
+                # cropped to fill a 16:9 thumbnail like the wallpapers.
+                contain = item.get("preview_contain", False)
+                pic.set_size_request(72 if contain else 128, 72)
                 pic.set_can_shrink(True)
-                pic.set_content_fit(Gtk.ContentFit.COVER)
+                pic.set_content_fit(Gtk.ContentFit.CONTAIN if contain else Gtk.ContentFit.COVER)
                 pic.set_margin_top(6)
                 pic.set_margin_bottom(6)
                 pic.set_valign(Gtk.Align.CENTER)
                 row.add_prefix(pic)
+
+        # "ascii_preview" (optional): a fastfetch ASCII logo file name inside
+        # item["preview_dir"], drawn as a coloured text thumbnail.
+        if item.get("ascii_preview"):
+            apic = ascii_preview_widget(
+                os.path.join(item.get("preview_dir", FASTFETCH_DIR), item["ascii_preview"]),
+                item.get("ascii_colors"),
+            )
+            if apic is not None:
+                row.add_prefix(apic)
 
         if item.get("disabled"):
             row.set_sensitive(False)
@@ -2161,9 +2403,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             ("content_creation", tr("Content Creation"), ["camera-video-symbolic", "applications-multimedia-symbolic"]),
             ("editor",      tr("Editor"),           ["text-editor-symbolic", "accessories-text-editor-symbolic"]),
             ("terminal",    "Terminal",             ["utilities-terminal-symbolic"]),
+            ("fastfetch",   "Fastfetch",            ["computer-symbolic", "image-x-generic-symbolic"]),
             ("browser",     tr("Browser"),          ["web-browser-symbolic", "network-workgroup-symbolic"]),
             ("login_shell", tr("Login Shell"),      ["system-run-symbolic", "utilities-terminal-symbolic"]),
             ("filemanager", tr("File Manager"),     ["folder-symbolic", "system-file-manager-symbolic"]),
+            ("default_apps", tr("Default Apps"),    ["preferences-desktop-default-applications-symbolic", "emblem-default-symbolic", "starred-symbolic"]),
             ("chat",        tr("Chat Client"),      ["chat-bubble-text-symbolic", "mail-message-new-symbolic"]),
             ("apps",        tr("Apps"),             ["view-app-grid-symbolic", "view-grid-symbolic", "applications-system-symbolic"]),
             ("drivers",     tr("Drivers"),          ["video-card-symbolic", "drive-harddisk-symbolic"]),
@@ -2643,6 +2887,44 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         self.content_stack.add_named(filemanager_page, "filemanager")
 
+        # ── "Default apps" page (niri/hyprland/mangowc/umbriel only) ───────
+        default_apps_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        default_apps_page.set_margin_top(4)
+        default_apps_page.set_margin_start(16)
+        default_apps_page.set_margin_end(16)
+        default_apps_page.set_margin_bottom(16)
+
+        self.default_apps_note = Gtk.Label(
+            label=tr("Which app opens links, folders, text files, images and videos. "
+                     "The file manager, video player, mail client and torrent client "
+                     "follow the choice made on their own page."),
+            halign=Gtk.Align.START,
+        )
+        self.default_apps_note.add_css_class("dim-label")
+        self.default_apps_note.set_wrap(True)
+        default_apps_page.append(self.default_apps_note)
+
+        initial_default_browsers = self._default_browser_items()
+        current_default_browser = get_active_string_option("roudix.defaultApps.browser", DEFAULT_APP_AUTO)
+        if current_default_browser not in {b["id"] for b in initial_default_browsers}:
+            current_default_browser = DEFAULT_APP_AUTO   # browser no longer installed
+        self.default_browser_selector = SelectorGroup(
+            tr("Browser for links"), initial_default_browsers, current_default_browser, dark)
+        default_apps_page.append(self.default_browser_selector)
+        # The choices follow the browsers ticked on the Browser page (and Zen).
+        for _sw in self.browser_group.switches.values():
+            _sw.connect("notify::active", self._sync_default_browser_items)
+        self.zen_switch.connect("notify::active", self._sync_default_browser_items)
+
+        current_default_text = get_active_string_option("roudix.defaultApps.textEditor", "text-editor")
+        if current_default_text not in {e["id"] for e in DEFAULT_TEXT_EDITORS}:
+            current_default_text = "text-editor"
+        self.default_texteditor_selector = SelectorGroup(
+            tr("Text files"), DEFAULT_TEXT_EDITORS, current_default_text, dark)
+        default_apps_page.append(self.default_texteditor_selector)
+
+        self.content_stack.add_named(default_apps_page, "default_apps")
+
         # ── "Chat Client" page ──────────────────────────────────────────────
         chat_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         chat_page.set_margin_top(4)
@@ -3082,6 +3364,100 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         self.content_stack.add_named(icon_theme_page, "icon_theme")
 
+        # ── "Fastfetch" page: roudix.fastfetch.* (Home Manager options) ─────
+        fastfetch_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        fastfetch_page.set_margin_top(4)
+        fastfetch_page.set_margin_start(16)
+        fastfetch_page.set_margin_end(16)
+        fastfetch_page.set_margin_bottom(16)
+
+        self.fastfetch_main_toggles = host_filter_items(FASTFETCH_MAIN_TOGGLES)
+        self.fastfetch_main_group = ToggleListGroup(
+            tr("Fastfetch"), self.fastfetch_main_toggles,
+            {t["id"]: get_bool_option(t["key"], t["default"], path=t["file"])
+             for t in self.fastfetch_main_toggles},
+        )
+        fastfetch_page.append(self.fastfetch_main_group)
+
+        self.fastfetch_note = Gtk.Label(
+            label=tr("Turn it off to keep your own ~/.config/fastfetch/config.jsonc: "
+                     "Roudix then only installs fastfetch."),
+        )
+        self.fastfetch_note.add_css_class("dim-label")
+        self.fastfetch_note.set_wrap(True)
+        self.fastfetch_note.set_halign(Gtk.Align.START)
+        fastfetch_page.append(self.fastfetch_note)
+
+        def _ff_selector(title, items, key, default):
+            return SelectorGroup(
+                title, items, get_active_string_option(key, default, path=HOME_CONFIG_FILE), dark,
+            )
+
+        self.fastfetch_preset_selector = _ff_selector(
+            tr("Layout preset"), FASTFETCH_PRESETS, "roudix.fastfetch.preset", "roudix")
+        fastfetch_page.append(self.fastfetch_preset_selector)
+
+        self.fastfetch_tracker_selector = _ff_selector(
+            tr("Install age"), FASTFETCH_TRACKERS, "roudix.fastfetch.tracker", "challenge")
+        fastfetch_page.append(self.fastfetch_tracker_selector)
+
+        self.fastfetch_footer_toggles = host_filter_items(FASTFETCH_FOOTER_TOGGLES)
+        self.fastfetch_footer_group = ToggleListGroup(
+            tr("Footer"), self.fastfetch_footer_toggles,
+            {t["id"]: get_bool_option(t["key"], t["default"], path=t["file"])
+             for t in self.fastfetch_footer_toggles},
+        )
+        fastfetch_page.append(self.fastfetch_footer_group)
+
+        # Custom footer text (roudix.fastfetch.footer.text): free text, so it
+        # has its own group + entry instead of a selector.
+        self.fastfetch_footer_text_group = Adw.PreferencesGroup()
+        self.fastfetch_footer_text_group.set_title(GLib.markup_escape_text(tr("Footer text")))
+        self.fastfetch_footer_text_group.set_description(GLib.markup_escape_text(
+            tr("Your own text on the last line of fastfetch. Leave it empty for a blank line.")))
+        self.fastfetch_footer_text_row = Adw.EntryRow()
+        self.fastfetch_footer_text_row.set_title(tr("Text"))
+        self.fastfetch_footer_text_row.set_text(
+            get_active_text_option(FASTFETCH_FOOTER_TEXT_KEY, FASTFETCH_FOOTER_TEXT_DEFAULT, path=HOME_CONFIG_FILE))
+        _ff_text_reset = Gtk.Button.new_from_icon_name("edit-undo-symbolic")
+        _ff_text_reset.add_css_class("flat")
+        _ff_text_reset.set_valign(Gtk.Align.CENTER)
+        _ff_text_reset.set_tooltip_text(tr("Reset to default text"))
+        _ff_text_reset.connect(
+            "clicked", lambda _b: self.fastfetch_footer_text_row.set_text(FASTFETCH_FOOTER_TEXT_DEFAULT))
+        self.fastfetch_footer_text_row.add_suffix(_ff_text_reset)
+        self.fastfetch_footer_text_group.add(self.fastfetch_footer_text_row)
+        fastfetch_page.append(self.fastfetch_footer_text_group)
+
+        self.fastfetch_logo_type_selector = _ff_selector(
+            tr("Logo type"), FASTFETCH_LOGO_TYPES, "roudix.fastfetch.logo.type", "ascii")
+        fastfetch_page.append(self.fastfetch_logo_type_selector)
+
+        self.fastfetch_ascii_selector = _ff_selector(
+            tr("ASCII logo"), FASTFETCH_ASCII_LOGOS, "roudix.fastfetch.logo.ascii", "roudix")
+        fastfetch_page.append(self.fastfetch_ascii_selector)
+
+        self.fastfetch_png_selector = _ff_selector(
+            tr("PNG logo"), FASTFETCH_PNG_LOGOS, "roudix.fastfetch.logo.png", "roudix")
+        fastfetch_page.append(self.fastfetch_png_selector)
+
+        self.fastfetch_protocol_selector = _ff_selector(
+            tr("Image protocol"), FASTFETCH_IMAGE_PROTOCOLS, "roudix.fastfetch.logo.imageProtocol", "kitty-direct")
+        fastfetch_page.append(self.fastfetch_protocol_selector)
+
+        # The options below only mean something while the Roudix config is on,
+        # and the ASCII / PNG choices only for their own logo type.
+        ff_switch = self.fastfetch_main_group.switches.get("fastfetchNix")
+        if ff_switch is not None:
+            ff_switch.connect("notify::active", lambda *_: self._update_fastfetch_visibility())
+        ff_footer_switch = self.fastfetch_footer_group.switches.get("footer")
+        if ff_footer_switch is not None:
+            ff_footer_switch.connect("notify::active", lambda *_: self._update_fastfetch_visibility())
+        self.fastfetch_logo_type_selector.on_selected = lambda _id: self._update_fastfetch_visibility()
+        self._update_fastfetch_visibility()
+
+        self.content_stack.add_named(fastfetch_page, "fastfetch")
+
         # Uniform GNOME-style rhythm: groups 24px apart, notes hugging the
         # group they follow. (The pages above were written with their own
         # ad-hoc margins/spacing.)
@@ -3117,6 +3493,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self._update_gaming_counter()
         self._update_integration_visibility(current_de)
         self._update_filemanager_visibility(current_de)
+        self._update_default_apps_visibility(current_de)
         self._update_icon_theme_visibility(current_de)
 
         # Options added after the original pages, handled by generic loops in
@@ -3128,6 +3505,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.extra_selectors = [
             {"widget": self.umbriel_effects_selector,     "key": "roudix.umbriel.effects",     "default": "roudix",
              "label": tr("Umbriel effects"),              "relevant": lambda de: de == "umbriel"},
+            {"widget": self.default_browser_selector,     "key": "roudix.defaultApps.browser", "default": DEFAULT_APP_AUTO,
+             "label": tr("Default browser"),              "relevant": lambda de: de in DEFAULT_APPS_SUPPORTED_DE,
+             "null_value": DEFAULT_APP_AUTO},
+            {"widget": self.default_texteditor_selector,  "key": "roudix.defaultApps.textEditor", "default": "text-editor",
+             "label": tr("Default app for text files"),   "relevant": lambda de: de in DEFAULT_APPS_SUPPORTED_DE},
             {"widget": self.password_manager_selector,    "key": "roudix.passwordManager",     "default": "none",
              "label": tr("Password manager"),             "relevant": lambda de: True},
             {"widget": self.office_selector,              "key": "roudix.office",              "default": "none",
@@ -3162,6 +3544,38 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             {"widget": self.firefox_profile_selector,     "key": "roudix.firefox.tweaks.profile", "default": PROFILE_AUTO,
              "label": tr("Firefox profile (tweaks)"),     "relevant": lambda de: self.browser_group.switches["firefox"].get_active(),
              "null_value": PROFILE_AUTO},
+            # Fastfetch (Home Manager options, hence "file"): only compared
+            # while the Roudix config is on; the logo choices follow the type.
+            {"widget": self.fastfetch_preset_selector,    "key": "roudix.fastfetch.preset",   "default": "roudix",
+             "label": tr("Fastfetch layout preset"),      "relevant": lambda de: self._fastfetch_nix_on(),
+             "file": HOME_CONFIG_FILE},
+            {"widget": self.fastfetch_tracker_selector,   "key": "roudix.fastfetch.tracker",  "default": "challenge",
+             "label": tr("Fastfetch install age"),        "relevant": lambda de: self._fastfetch_nix_on(),
+             "file": HOME_CONFIG_FILE},
+            {"widget": self.fastfetch_logo_type_selector, "key": "roudix.fastfetch.logo.type", "default": "ascii",
+             "label": tr("Fastfetch logo type"),          "relevant": lambda de: self._fastfetch_nix_on(),
+             "file": HOME_CONFIG_FILE},
+            {"widget": self.fastfetch_ascii_selector,     "key": "roudix.fastfetch.logo.ascii", "default": "roudix",
+             "label": tr("Fastfetch ASCII logo"),
+             "relevant": lambda de: self._fastfetch_nix_on() and self.fastfetch_logo_type_selector.selected_id == "ascii",
+             "file": HOME_CONFIG_FILE},
+            {"widget": self.fastfetch_png_selector,       "key": "roudix.fastfetch.logo.png", "default": "roudix",
+             "label": tr("Fastfetch PNG logo"),
+             "relevant": lambda de: self._fastfetch_nix_on() and self.fastfetch_logo_type_selector.selected_id == "png",
+             "file": HOME_CONFIG_FILE},
+            {"widget": self.fastfetch_protocol_selector,  "key": "roudix.fastfetch.logo.imageProtocol", "default": "kitty-direct",
+             "label": tr("Fastfetch image protocol"),
+             "relevant": lambda de: self._fastfetch_nix_on() and self.fastfetch_logo_type_selector.selected_id == "png",
+             "file": HOME_CONFIG_FILE},
+        ]
+
+        # Free-text entries (fastfetch footer text): compared and written like
+        # the selectors, but through the Nix-escaping text helpers.
+        self.extra_text_entries = [
+            {"widget": self.fastfetch_footer_text_row, "key": FASTFETCH_FOOTER_TEXT_KEY,
+             "default": FASTFETCH_FOOTER_TEXT_DEFAULT, "label": tr("Fastfetch footer text"),
+             "relevant": lambda de: self._fastfetch_nix_on() and self._fastfetch_footer_on(),
+             "file": HOME_CONFIG_FILE},
         ]
 
         # (tag, items, group, relevant) — independent booleans. The tag keeps
@@ -3177,6 +3591,8 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             ("tune0", self.tuning_master_items, self.tuning_master_group,   lambda de: True),
             ("tune",  self.tuning_items,        self.tuning_group,          lambda de: self._tuning_master_on()),
             ("spice", self.spicetify_toggles,   self.spicetify_group,       lambda de: self.music_player_selector.selected_id == "spotify"),
+            ("ffmain", self.fastfetch_main_toggles,   self.fastfetch_main_group,   lambda de: True),
+            ("fffoot", self.fastfetch_footer_toggles, self.fastfetch_footer_group, lambda de: self._fastfetch_nix_on()),
         ]
 
         # List options shown as one checkbox per allowed value.
@@ -3414,6 +3830,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             ],
             "login_shell": [(self.login_shell_selector, host_lists("roudix.shell"))],
             "filemanager": [(self.filemanager_selector, host_lists("roudix.fileManager"))],
+            "default_apps": [
+                (self.default_apps_note,           host_lists("roudix.defaultApps.browser", "roudix.defaultApps.textEditor")),
+                (self.default_browser_selector,    host_lists("roudix.defaultApps.browser")),
+                (self.default_texteditor_selector, host_lists("roudix.defaultApps.textEditor")),
+            ],
             "chat": [
                 (self.matrix_selector,   host_lists("roudix.matrixClient")),
                 (self.discord_selector,  host_lists("roudix.discord")),
@@ -3528,6 +3949,33 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         if not supported and self.category_list.get_selected_row() is row:
             self.category_list.select_row(self._category_rows["desktop"])
 
+    def _default_browser_items(self) -> list:
+        """Choices for the default browser: "automatic" plus the browsers
+        currently ticked on the Browser page (and Zen when it is on)."""
+        items = [{"id": DEFAULT_APP_AUTO, "name": tr("Automatic"),
+                  "subtitle": tr("The first browser ticked on the Browser page (or Zen if it is the only one)")}]
+        states = self.browser_group.get_states()
+        items += [{"id": b["id"], "name": b["name"], "subtitle": ""}
+                  for b in BROWSERS if states.get(b["id"])]
+        if self.zen_switch.get_active():
+            items.append({"id": "zen", "name": "Zen Browser", "subtitle": ""})
+        return items
+
+    def _sync_default_browser_items(self, *_args):
+        """A browser was ticked/unticked (or Zen toggled): reconcile the list.
+        A browser that disappears while selected falls back to "automatic"."""
+        self.default_browser_selector.sync_items(self._default_browser_items())
+
+    def _update_default_apps_visibility(self, de_id: str):
+        """Cache la page Default Apps pour gnome/kde/cinnamon/cosmic (leur
+        panneau natif s'en charge) et retombe sur Desktop si elle était
+        sélectionnée."""
+        supported = de_id in DEFAULT_APPS_SUPPORTED_DE
+        row = self._category_rows["default_apps"]
+        row.set_visible(supported)
+        if not supported and self.category_list.get_selected_row() is row:
+            self.category_list.select_row(self._category_rows["desktop"])
+
     def _update_filemanager_visibility(self, de_id: str):
         """Cache la page File Manager pour gnome/kde (sans effet dessus) et
         retombe sur Desktop si elle était sélectionnée."""
@@ -3633,6 +4081,28 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         """TLP vs tuned only means something on a laptop."""
         self.laptop_backend_selector.set_visible(self._laptop_enabled())
 
+    def _fastfetch_nix_on(self) -> bool:
+        sw = self.fastfetch_main_group.switches.get("fastfetchNix")
+        return True if sw is None else sw.get_active()
+
+    def _fastfetch_footer_on(self) -> bool:
+        sw = self.fastfetch_footer_group.switches.get("footer")
+        return True if sw is None else sw.get_active()
+
+    def _update_fastfetch_visibility(self):
+        """With the Roudix config off, fastfetch keeps the user's own file and
+        none of the options apply; the ASCII / PNG choices follow the logo type."""
+        on = self._fastfetch_nix_on()
+        png = self.fastfetch_logo_type_selector.selected_id == "png"
+        self.fastfetch_preset_selector.set_visible(on)
+        self.fastfetch_tracker_selector.set_visible(on)
+        self.fastfetch_footer_group.set_visible(on)
+        self.fastfetch_footer_text_group.set_visible(on and self._fastfetch_footer_on())
+        self.fastfetch_logo_type_selector.set_visible(on)
+        self.fastfetch_ascii_selector.set_visible(on and not png)
+        self.fastfetch_png_selector.set_visible(on and png)
+        self.fastfetch_protocol_selector.set_visible(on and png)
+
     def _update_plymouth_cascade(self):
         """The theme and the quiet switch only act while the splash is on."""
         sw = self.plymouth_group.switches.get("enable")
@@ -3732,6 +4202,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.shell_selector.set_visible(visible)
         self._update_integration_visibility(new_de)
         self._update_filemanager_visibility(new_de)
+        self._update_default_apps_visibility(new_de)
         self._update_icon_theme_visibility(new_de)
 
         scratchpad_visible = new_de in SCRATCHPAD_SUPPORTED_DE
@@ -3998,6 +4469,16 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             if set(new_list) != set(cur_list):
                 extra_list_changes[ex["key"]] = (new_list, ex["label"])
 
+        # Free-text extras (fastfetch footer text)
+        extra_text_changes = {}
+        for ex in self.extra_text_entries:
+            if not ex["relevant"](new_de):
+                continue
+            cur_val = get_active_text_option(ex["key"], ex["default"], path=ex.get("file"))
+            new_val = ex["widget"].get_text().strip()
+            if new_val != cur_val:
+                extra_text_changes[ex["key"]] = (new_val, ex["label"], cur_val, ex.get("file"))
+
         if not any([de_changed, shell_changed, integration_changed, editor_changed,
                     terminal_changed, browsers_changed, zen_changed, zen_variant_changed, sine_changed,
                     zen_mods_changed, scratchpad_changed,
@@ -4011,7 +4492,8 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                     icon_theme_changed,
                     gaming_changes, gaming_extras_changes, gaming_master_changed,
                     cc_master_changed, cc_changes, obs_plugins_changes, video_editor_changed,
-                    extra_bool_changes, extra_sel_changes, extra_list_changes]):
+                    extra_bool_changes, extra_sel_changes, extra_list_changes,
+                    extra_text_changes]):
             log.info("No changes detected — nothing to do.")
             self.status.set_markup(
                 tr("<span color='gray'>No changes detected — nothing to do.</span>")
@@ -4101,6 +4583,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             )
         for _new_list, _label in extra_list_changes.values():
             changes.append(f"{_label}: <b>{', '.join(_new_list) or _none}</b>")
+        for _new, _label, _cur, _file in extra_text_changes.values():
+            changes.append(
+                f"{_label}: <b>{GLib.markup_escape_text(_cur) or _none}</b> → "
+                f"<b>{GLib.markup_escape_text(_new) or _none}</b>"
+            )
         body_changes = "\n".join(changes)
 
         pending = {
@@ -4141,6 +4628,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             "extra_bool_changes": extra_bool_changes,
             "extra_sel_changes": extra_sel_changes,
             "extra_list_changes": extra_list_changes,
+            "extra_text_changes": extra_text_changes,
         }
 
         dialog = Adw.AlertDialog()
@@ -4472,6 +4960,15 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         for key, (new_val, label, _cur, null_value, file) in pending["extra_sel_changes"].items():
             result = set_active_string_option(key, None if new_val == null_value else new_val, path=file)
+            if result is not True:
+                self.status.set_markup(
+                    tr("<span color='red'>Error writing {name} config: "
+                            "{markup_escape_text}</span>").format(name=label, markup_escape_text=GLib.markup_escape_text(result))
+                )
+                return
+
+        for key, (new_val, label, _cur, file) in pending["extra_text_changes"].items():
+            result = set_active_text_option(key, new_val, path=file)
             if result is not True:
                 self.status.set_markup(
                     tr("<span color='red'>Error writing {name} config: "

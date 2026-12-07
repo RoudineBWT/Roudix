@@ -7,6 +7,7 @@
   # osConfig.roudix.* holds.
   imports = [
     ./common-apps.nix
+    ./default-apps.nix
     ./browser
     ./communication
     ./media
