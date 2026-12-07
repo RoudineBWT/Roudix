@@ -128,7 +128,7 @@ roudix/
     └── home/                        # Modules Home Manager au niveau utilisateur
         ├── common.nix               # Config home partagée
         ├── local.nix                # ignoré par git
-        ├── niri-custom.nix / umbriel-custom.nix / mango-custom.nix  # ignoré par git (surcharges personnelles du compositeur)
+        ├── niri-custom.nix / umbriel-custom.nix / mango-custom.nix / hyprland-custom.nix  # ignoré par git (surcharges personnelles du compositeur)
         ├── shell/                   # bash/fish/fastfetch + roudix-switch / -kernel-switch / -shell-switch
         ├── dev/                     # git, ssh, gitwatch (git.nix / ssh.nix sont ignorés par git — copiez le .example)
         ├── apps/                    # Config des apps côté home (browser/zen, media/spicetify, store…)

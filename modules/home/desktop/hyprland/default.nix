@@ -1,7 +1,6 @@
 { pkgs, inputs, config, lib, osConfig, dotfiles, ... }:
 let
   shellType = osConfig.roudix.desktop.shell or "noctalia";
-  isNoctalia = shellType == "noctalia";
   dp = import ../../../desktop-pkgs.nix {
     inherit pkgs inputs;
     latest = osConfig.roudix.desktop.latest;
@@ -43,6 +42,17 @@ let
   browserList    = osConfig.roudix.browser.commands or [ ];
   extraBrowsers  = lib.filter (b: b.name != browserDefault) browserList;
 
+  # roudix.videoPlayer (modules/system/apps/media/video-player.nix) → binary
+  # launched by Mod+M. null = "none": nix-apps.lua sets MEDIA_PLAYER = nil and
+  # the bind is simply not registered.
+  mediaPlayerCmd = {
+    vlc       = "vlc";
+    clapper   = "clapper";
+    mpv       = "mpv";
+    celluloid = "celluloid";
+    none      = null;
+  }.${osConfig.roudix.videoPlayer or "vlc"};
+
   # Noctalia's keybind-cheatsheet uses hyprctl binds -j as the live source of
   # truth, then scans a Lua file for categories/descriptions. Scanning our full
   # hyprland.lua tree is unnecessarily expensive (and can hit Noctalia's Luau
@@ -65,13 +75,12 @@ let
   integrationApps = import ../_integration-apps.nix { inherit pkgs osConfig; };
 in
 {
+  # papirus-icon.nix (Noctalia-synced folder recolor) like niri / umbriel /
+  # mangowc — papirus-folders.nix is the static copy kept for GNOME / KDE.
   imports = [
     ../../theming/mangohud.nix
-    ../../theming/papirus-folders.nix
+    ../../theming/papirus-icon.nix
     ../../theming/tela-icon.nix
-  ]
-  ++ lib.optionals (osConfig.roudix.desktop.type == "hyprland" && isNoctalia) [
-    ./_include-noctalia.nix
   ];
 
   config = lib.mkIf (osConfig.roudix.desktop.type == "hyprland") {
@@ -146,6 +155,7 @@ in
           TERMINAL = "${terminalCmd}"
           FILE_MANAGER = "${fileManagerCmd}"
           ${lib.optionalString (browserCmd != null) ''BROWSER = "${browserCmd}"''}
+          MEDIA_PLAYER = ${if mediaPlayerCmd != null then ''"${mediaPlayerCmd}"'' else "nil"}
           EXTRA_BROWSERS = {
           ${lib.concatMapStringsSep "\n" (b: ''    { name = "${b.name}", command = "${b.command}" },'') extraBrowsers}
           }
@@ -184,6 +194,7 @@ in
     home.sessionVariables = {
       ROUDIX_HYPR_SHELL = shellType;
       ROUDIX_HYPR_START_DISCORD = if osConfig.roudix.discord != "none" then "1" else "0";
+      ROUDIX_HYPR_START_OPENRGB = if osConfig.roudix.rgb == "openrgb" then "1" else "0";
     };
 
     # ── Packages ─────────────────────────────────────────────────────────────

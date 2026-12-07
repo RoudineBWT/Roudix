@@ -128,7 +128,7 @@ roudix/
     └── home/                        # Home Manager user-level modules
         ├── common.nix               # Shared home config
         ├── local.nix                # gitignored
-        ├── niri-custom.nix / umbriel-custom.nix / mango-custom.nix  # gitignored (personal compositor overrides)
+        ├── niri-custom.nix / umbriel-custom.nix / mango-custom.nix / hyprland-custom.nix  # gitignored (personal compositor overrides)
         ├── shell/                   # bash/fish/fastfetch + roudix-switch / -kernel-switch / -shell-switch
         ├── dev/                     # git, ssh, gitwatch (git.nix / ssh.nix are gitignored — copy the .example)
         ├── apps/                    # Home-side app config (browser/zen, media/spicetify, store…)

@@ -10,5 +10,8 @@ hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+-- Comme niri/_general.nix : les wrappers nixpkgs (Chromium, Brave, Helium, Discord...)
+-- cherchent précisément cette variable pour passer en Wayland natif.
+hl.env("NIXOS_OZONE_WL", "1")
 hl.env("TZDIR", "/etc/zoneinfo")
 hl.env("AMD_DEBUG", "nodcc")

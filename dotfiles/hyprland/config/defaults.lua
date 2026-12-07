@@ -7,7 +7,9 @@ BROWSER       = "brave-origin-beta" -- MOD+B dans ton niri
 BROWSER_ALT   = "zen-twilight"      -- MOD+SHIFT+B dans ton niri
 EDITOR        = "gnome-text-editor --new-window"
 CALCULATOR    = "gnome-calculator"
-MEDIA_PLAYER  = "clapper"           -- remplace mpv/haruna comme lecteur par défaut
+-- Repli seulement : config/nix-apps.lua (généré depuis roudix.videoPlayer) le réassigne,
+-- y compris à nil quand roudix.videoPlayer = "none".
+MEDIA_PLAYER  = "vlc"               -- défaut de roudix.videoPlayer
 
 -- Si tu n'utilises pas UWSM pour Hyprland, mets launchPrefix = "" dans keybinds.lua
 

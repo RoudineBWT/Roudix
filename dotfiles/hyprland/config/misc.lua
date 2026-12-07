@@ -11,13 +11,20 @@ hl.config({
         middle_click_paste = false,
         enable_swallow = true,
         swallow_regex = "(ghostty|kitty|com\\.mitchellh\\.ghostty)",
-        -- niri gère la VRR par sortie ("on-demand" sur ton Legion 27Q-10).
-        -- Valeur globale par défaut ; chaque hl.monitor() peut la surcharger via `vrr`
-        -- (-1 = suivre ce global, 0 off, 1 on, 2 plein écran, 3 plein écran vidéo/jeu
-        -- uniquement — voir monitors.lua). vrr = 2 = "activé seulement en plein écran",
-        -- le plus proche du comportement on-demand. Vu que le VRR est un suspect secondaire
-        -- dans tes crashs Star Wars Outlaws, teste aussi vrr = 0 (désactivé) pour comparer.
+        -- niri gère la VRR par sortie ("on-demand" sur le Legion 27Q-10 seulement).
+        -- Valeur globale par défaut (écrans inconnus / portables) ; monitors.lua la
+        -- surcharge par sortie via `vrr` (-1 = suivre ce global, 0 off, 1 on,
+        -- 2 plein écran, 3 plein écran vidéo/jeu uniquement). vrr = 2 = "activé
+        -- seulement en plein écran", le plus proche du comportement on-demand.
         vrr = 2,
+        -- Pas de fond d'écran / logo Hyprland par défaut : le fond est géré par le
+        -- shell (Noctalia/DMS/Caelestia), sinon le fond Hyprland clignote au démarrage.
+        force_default_wallpaper = 0,
+        disable_hyprland_logo = true,
+        -- Mod+Shift+P éteint les écrans (DPMS) : sans ces deux options, rien ne les
+        -- rallume (niri, lui, les réveille au moindre input).
+        mouse_move_enables_dpms = true,
+        key_press_enables_dpms = true,
     },
     -- direct_scanout=2 (repris de CachyOS) : laisse le compositeur bypasser le compositing
     -- pour les surfaces plein écran quand possible -> moins de latence en jeu/vidéo.

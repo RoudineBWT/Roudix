@@ -4,7 +4,7 @@
 
 Quand `roudix.autoupdate.enable = true`, le système vérifie GitHub toutes les heures (et 5 min après le démarrage).
 Si de nouveaux commits sont détectés sur la branche suivie (`main` par défaut), il fait un pull et lance `nixos-rebuild boot --flake path:...` (en root, sans `nh`) — la nouvelle config s'applique au prochain redémarrage.
-Vos fichiers `local.nix`, `username.nix`, `hardware-configuration.nix`, les fichiers optionnels `modules/home/niri-custom.nix` / `modules/home/umbriel-custom.nix` / `modules/home/mango-custom.nix` et tout ce qui se trouve sous `dotfiles/perso/` sont ignorés par git et jamais touchés par le pull.
+Vos fichiers `local.nix`, `username.nix`, `hardware-configuration.nix`, les fichiers optionnels `modules/home/niri-custom.nix` / `modules/home/umbriel-custom.nix` / `modules/home/mango-custom.nix` / `modules/home/hyprland-custom.nix` et tout ce qui se trouve sous `dotfiles/perso/` sont ignorés par git et jamais touchés par le pull.
 
 Pour configurer l'intervalle ou la branche, surchargez dans `local.nix` :
 
