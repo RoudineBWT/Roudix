@@ -1152,7 +1152,7 @@ FASTFETCH_FOOTER_TOGGLES = [
 FASTFETCH_PRESETS = [
     {"id": "roudix", "name": "Roudix", "subtitle": tr("System, Hardware and Software sections")},
     {"id": "panda-head", "name": tr("Panda (head)"),
-     "subtitle": tr("Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo")},
+     "subtitle": tr("Same layout, with nix + flatpak package counts")},
 ]
 
 FASTFETCH_TRACKERS = [
@@ -1169,17 +1169,22 @@ FASTFETCH_LOGO_TYPES = [
 # Mirror `asciiLogos` / `pngLogos` in fastfetch.nix.
 # "ascii_preview": the .txt shipped in dotfiles/fastfetch/, drawn as a small
 # coloured thumbnail. `$1` is the Roudix colour; "ascii_colors" gives the
-# other `$N` colours (the panda palette comes from the panda-head preset).
+# other `$N` colours. A logo's colours belong to the logo, not to the layout
+# preset: these tables mirror `asciiLogos` in fastfetch.nix (keep both in sync).
 FASTFETCH_PANDA_COLORS = {
     "1": "#2F0301", "2": "#951A08", "3": "#C33714", "4": "#F45F20",
     "5": "#F8A061", "6": "#FCD89F", "7": "#FCE7B4",
 }
 
+# roudix-ascii.txt is multi-colour: $1 is the Roudix primary, $2-$5 below.
+FASTFETCH_ROUDIX_COLORS = {"2": "#ffc878", "3": "#f2b05e", "4": "#f5ebdd", "5": "#5c2a12"}
+
 FASTFETCH_ASCII_LOGOS = [
     {"id": "roudix", "name": "Roudix", "subtitle": tr("Roudix emblem"),
-     "ascii_preview": "roudix-ascii.txt", "preview_dir": FASTFETCH_DIR},
+     "ascii_preview": "roudix-ascii.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_ROUDIX_COLORS},
     {"id": "panda-head", "name": tr("Panda (head)"),
-     "subtitle": tr("Red panda head, multi-colour (use it with the Panda preset)"),
+     "subtitle": tr("Red panda head, multi-colour"),
      "ascii_preview": "panda-head.txt", "preview_dir": FASTFETCH_DIR,
      "ascii_colors": FASTFETCH_PANDA_COLORS},
 ]
