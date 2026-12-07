@@ -507,3 +507,9 @@ msgstr "Position x,y (pixels logiques, depuis le coin supérieur gauche)"
 
 msgid "e edit (resolution, scale, rotation, position{names}) · r back to the output's defaults"
 msgstr "e modifier (résolution, échelle, rotation, position{names}) · r revenir aux valeurs par défaut de la sortie"
+
+msgid "All apps"
+msgstr "Toutes les applications"
+
+msgid "Other"
+msgstr "Autres"

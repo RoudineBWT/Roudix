@@ -575,3 +575,141 @@ msgstr "Обновление уже идёт…"
 
 msgid "Could not refresh the catalog: {exc}"
 msgstr "Не удалось обновить каталог: {exc}"
+
+msgid "Footer line (separator + text)"
+msgstr "Нижняя строка (разделитель + текст)"
+
+msgid "System, Hardware and Software sections"
+msgstr "Разделы «Система», «Оборудование» и «Программы»"
+
+msgid "Panda (head)"
+msgstr "Панда (голова)"
+
+msgid "Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo"
+msgstr "Та же раскладка, с числом пакетов nix + flatpak. Сочетайте с ASCII-логотипом Panda"
+
+msgid "730-day challenge with a progress bar"
+msgstr "Челлендж на 730 дней с индикатором прогресса"
+
+msgid "Challenge"
+msgstr "Челлендж"
+
+msgid "Days since the system was installed"
+msgstr "Дни с момента установки системы"
+
+msgid "OS Age"
+msgstr "Возраст ОС"
+
+msgid "No install-age line"
+msgstr "Без строки возраста установки"
+
+msgid "Text logo, coloured with the Roudix colour"
+msgstr "Текстовый логотип цвета Roudix"
+
+msgid "Image logo (needs a terminal that can display images)"
+msgstr "Логотип-изображение (нужен терминал с поддержкой изображений)"
+
+msgid "Roudix emblem"
+msgstr "Эмблема Roudix"
+
+msgid "Red panda head, multi-colour (use it with the Panda preset)"
+msgstr "Голова красной панды, многоцветная (используйте с пресетом Panda)"
+
+msgid "Panda (hoodie)"
+msgstr "Панда (худи)"
+
+msgid "Red panda wearing the Roudix hoodie"
+msgstr "Красная панда в худи Roudix"
+
+msgid "Red panda, head only"
+msgstr "Красная панда, только голова"
+
+msgid "Panda (ASCII art)"
+msgstr "Панда (ASCII-арт)"
+
+msgid "Red panda head, ASCII-art style"
+msgstr "Голова красной панды в стиле ASCII-арт"
+
+msgid "Kitty graphics protocol: kitty, ghostty"
+msgstr "Графический протокол Kitty: kitty, ghostty"
+
+msgid "Kitty graphics protocol, alternative mode"
+msgstr "Графический протокол Kitty, альтернативный режим"
+
+msgid "Sixel graphics: foot, WezTerm, xterm..."
+msgstr "Графика Sixel: foot, WezTerm, xterm..."
+
+msgid "iTerm2 graphics protocol"
+msgstr "Графический протокол iTerm2"
+
+msgid "Rendered by chafa (symbols or pixels, depending on the terminal)"
+msgstr "Отрисовка через chafa (символы или пиксели, в зависимости от терминала)"
+
+msgid "Let fastfetch pick"
+msgstr "Пусть fastfetch выберет сам"
+
+msgid "Fastfetch"
+msgstr "Fastfetch"
+
+msgid "Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then only installs fastfetch."
+msgstr "Отключите, чтобы сохранить свой ~/.config/fastfetch/config.jsonc: тогда Roudix только установит fastfetch."
+
+msgid "Layout preset"
+msgstr "Пресет раскладки"
+
+msgid "Install age"
+msgstr "Возраст установки"
+
+msgid "Footer"
+msgstr "Нижний колонтитул"
+
+msgid "Footer text"
+msgstr "Текст нижней строки"
+
+msgid "Your own text on the last line of fastfetch. Leave it empty for a blank line."
+msgstr "Ваш собственный текст в последней строке fastfetch. Оставьте пустым для пустой строки."
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Reset to default text"
+msgstr "Вернуть текст по умолчанию"
+
+msgid "Logo type"
+msgstr "Тип логотипа"
+
+msgid "ASCII logo"
+msgstr "ASCII-логотип"
+
+msgid "PNG logo"
+msgstr "PNG-логотип"
+
+msgid "Image protocol"
+msgstr "Протокол изображений"
+
+msgid "Fastfetch layout preset"
+msgstr "Пресет раскладки fastfetch"
+
+msgid "Fastfetch install age"
+msgstr "Возраст установки в fastfetch"
+
+msgid "Fastfetch logo type"
+msgstr "Тип логотипа fastfetch"
+
+msgid "Fastfetch ASCII logo"
+msgstr "ASCII-логотип fastfetch"
+
+msgid "Fastfetch PNG logo"
+msgstr "PNG-логотип fastfetch"
+
+msgid "Fastfetch image protocol"
+msgstr "Протокол изображений fastfetch"
+
+msgid "Fastfetch footer text"
+msgstr "Текст нижней строки fastfetch"
+
+msgid "All apps"
+msgstr "Все приложения"
+
+msgid "Other"
+msgstr "Прочее"

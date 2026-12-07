@@ -575,3 +575,141 @@ msgstr "التحديث جارٍ بالفعل…"
 
 msgid "Could not refresh the catalog: {exc}"
 msgstr "تعذّر تحديث الفهرس: {exc}"
+
+msgid "Footer line (separator + text)"
+msgstr "السطر الأخير (فاصل + نص)"
+
+msgid "System, Hardware and Software sections"
+msgstr "أقسام النظام والعتاد والبرمجيات"
+
+msgid "Panda (head)"
+msgstr "باندا (الرأس)"
+
+msgid "Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo"
+msgstr "نفس التخطيط، مع عدد حزم nix + flatpak. يُستحسن استخدامه مع شعار Panda بنمط ASCII"
+
+msgid "730-day challenge with a progress bar"
+msgstr "تحدي 730 يومًا مع شريط تقدم"
+
+msgid "Challenge"
+msgstr "التحدي"
+
+msgid "Days since the system was installed"
+msgstr "الأيام منذ تثبيت النظام"
+
+msgid "OS Age"
+msgstr "عمر النظام"
+
+msgid "No install-age line"
+msgstr "بدون سطر عمر التثبيت"
+
+msgid "Text logo, coloured with the Roudix colour"
+msgstr "شعار نصي بلون Roudix"
+
+msgid "Image logo (needs a terminal that can display images)"
+msgstr "شعار صورة (يتطلب طرفية تعرض الصور)"
+
+msgid "Roudix emblem"
+msgstr "شعار Roudix"
+
+msgid "Red panda head, multi-colour (use it with the Panda preset)"
+msgstr "رأس باندا حمراء متعدد الألوان (استخدمه مع إعداد Panda)"
+
+msgid "Panda (hoodie)"
+msgstr "باندا (هودي)"
+
+msgid "Red panda wearing the Roudix hoodie"
+msgstr "باندا حمراء ترتدي هودي Roudix"
+
+msgid "Red panda, head only"
+msgstr "باندا حمراء، الرأس فقط"
+
+msgid "Panda (ASCII art)"
+msgstr "باندا (فن ASCII)"
+
+msgid "Red panda head, ASCII-art style"
+msgstr "رأس باندا حمراء بأسلوب فن ASCII"
+
+msgid "Kitty graphics protocol: kitty, ghostty"
+msgstr "بروتوكول Kitty الرسومي: kitty, ghostty"
+
+msgid "Kitty graphics protocol, alternative mode"
+msgstr "بروتوكول Kitty الرسومي، وضع بديل"
+
+msgid "Sixel graphics: foot, WezTerm, xterm..."
+msgstr "رسوميات Sixel: foot, WezTerm, xterm..."
+
+msgid "iTerm2 graphics protocol"
+msgstr "بروتوكول iTerm2 الرسومي"
+
+msgid "Rendered by chafa (symbols or pixels, depending on the terminal)"
+msgstr "يُعرض بواسطة chafa (رموز أو بكسلات حسب الطرفية)"
+
+msgid "Let fastfetch pick"
+msgstr "دع fastfetch يختار"
+
+msgid "Fastfetch"
+msgstr "Fastfetch"
+
+msgid "Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then only installs fastfetch."
+msgstr "عطّله للاحتفاظ بملفك ~/.config/fastfetch/config.jsonc: عندها يكتفي Roudix بتثبيت fastfetch."
+
+msgid "Layout preset"
+msgstr "إعداد التخطيط"
+
+msgid "Install age"
+msgstr "عمر التثبيت"
+
+msgid "Footer"
+msgstr "التذييل"
+
+msgid "Footer text"
+msgstr "نص التذييل"
+
+msgid "Your own text on the last line of fastfetch. Leave it empty for a blank line."
+msgstr "نصك الخاص في آخر سطر من fastfetch. اتركه فارغًا للحصول على سطر فارغ."
+
+msgid "Text"
+msgstr "النص"
+
+msgid "Reset to default text"
+msgstr "إعادة النص الافتراضي"
+
+msgid "Logo type"
+msgstr "نوع الشعار"
+
+msgid "ASCII logo"
+msgstr "شعار ASCII"
+
+msgid "PNG logo"
+msgstr "شعار PNG"
+
+msgid "Image protocol"
+msgstr "بروتوكول الصور"
+
+msgid "Fastfetch layout preset"
+msgstr "إعداد تخطيط fastfetch"
+
+msgid "Fastfetch install age"
+msgstr "عمر التثبيت في fastfetch"
+
+msgid "Fastfetch logo type"
+msgstr "نوع شعار fastfetch"
+
+msgid "Fastfetch ASCII logo"
+msgstr "شعار ASCII لـ fastfetch"
+
+msgid "Fastfetch PNG logo"
+msgstr "شعار PNG لـ fastfetch"
+
+msgid "Fastfetch image protocol"
+msgstr "بروتوكول صور fastfetch"
+
+msgid "Fastfetch footer text"
+msgstr "نص تذييل fastfetch"
+
+msgid "All apps"
+msgstr "كل التطبيقات"
+
+msgid "Other"
+msgstr "أخرى"

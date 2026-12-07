@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import threading
+from concurrent.futures import ThreadPoolExecutor
 import traceback
 import urllib.error
 import urllib.request
@@ -23,7 +24,7 @@ from gi.repository import Adw, Gdk, GdkPixbuf, Gio, GLib, GObject, Gtk, Pango
 
 from .appstream_catalog import AppStreamCatalog, AppStreamUnavailable
 from .nix_backend import NixBackend, NixUnavailable
-from . import localnix
+from . import localnix, remotes
 from . import update_output
 from . import launcher
 from . import flatpak_support
@@ -196,6 +197,7 @@ class QueueItem:
 CATEGORY_GROUPS = {
     "system": {
         "home": tr("Home"),
+        "all": tr("All apps"),
         "installed": tr("Installed"),
         "queue": tr("Queue"),
     },
@@ -210,12 +212,14 @@ CATEGORY_GROUPS = {
         "science": tr("Science"),
         "system": tr("System"),
         "utility": tr("Utilities"),
+        "other": tr("Other"),
     },
 }
 
 CATEGORY_ICONS = {
     "system": {
         "home": "go-home-symbolic",
+        "all": "view-grid-symbolic",
         "installed": "emblem-default-symbolic",
         "queue": "view-list-symbolic",
     },
@@ -230,6 +234,7 @@ CATEGORY_ICONS = {
         "science": "applications-science-symbolic",
         "system": "applications-system-symbolic",
         "utility": "applications-utilities-symbolic",
+        "other": "applications-other-symbolic",
     },
 }
 
@@ -393,7 +398,9 @@ def _ensure_local_media(ref: str | None) -> str | None:
         try:
             with urllib.request.urlopen(ref, timeout=20) as response:
                 data = response.read()
-            target.write_bytes(data)
+            tmp = target.with_name(f"{target.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+            tmp.write_bytes(data)
+            os.replace(tmp, target)  # never a half-written image for a reader on another thread
             return str(target)
         except (OSError, urllib.error.URLError, TimeoutError):
             return None
@@ -470,6 +477,12 @@ def _image_from_ref(ref: str | None, size: int, *, crop_transparency: bool = Tru
     try:
         pixbuf = GdkPixbuf.Pixbuf.new_from_file(local_path)
         if crop_transparency:
+            big = max(pixbuf.get_width(), pixbuf.get_height())
+            if big > 256:  # the border scan is a Python loop over every pixel: scan a small copy
+                ratio = 256 / big
+                pixbuf = pixbuf.scale_simple(max(1, int(pixbuf.get_width() * ratio)),
+                                             max(1, int(pixbuf.get_height() * ratio)),
+                                             GdkPixbuf.InterpType.BILINEAR)
             pixbuf = _crop_transparent_borders(pixbuf)
         width = pixbuf.get_width()
         height = pixbuf.get_height()
@@ -993,6 +1006,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.subcategory_pages: list[list[tuple[str, str]]] = []
         self.current_subcategory_page = 0
         self._page_items_cache: dict[tuple, list[AppEntry]] = {}
+        self._mains_cache: dict[int, frozenset[str]] = {}
         self._data_revision = 0
         self.view_mode = "grid"  # Can be "grid" or "list"
         self._updating_view_buttons = False  # Flag to prevent toggle recursion
@@ -1001,6 +1015,7 @@ class MainWindow(Adw.ApplicationWindow):
         self._syncing = False
         self._resync = False
         self._grid_cols = 3
+        self._shots_gen = 0
         self._cols_timer = 0
         self._load_gen = 0
 
@@ -1698,13 +1713,34 @@ class MainWindow(Adw.ApplicationWindow):
             if app.source == self.source:
                 for key in (*app.pkg_names, *app.flake_refs):
                     by_key.setdefault(key, app)
+        popular = self._popular_keys(by_key)
         out: list[AppEntry] = []
         # a few more keys than tiles: two keys can lead to the same app
-        for key in featured.select(self.source, by_key.__contains__, limit=featured.MAX_FEATURED + 6):
+        for key in featured.select(self.source, by_key.__contains__, limit=featured.MAX_FEATURED + 6, popular=popular):
             app = by_key[key]
             if app not in out:
                 out.append(app)
         return out[:featured.MAX_FEATURED]
+
+    def _popular_keys(self, by_key: dict[str, AppEntry]) -> list[str]:
+        """Flathub's most installed apps, as keys of the active catalog. Flatpak: the ids themselves.
+        Nix has no download statistics: an app counts when Flathub ranks the same application
+        (same AppStream id, or same name as the Flathub id's last part: org.videolan.VLC ~ vlc)."""
+        ids = featured.popular_ids()
+        if self.source != "nix":
+            return ids
+        by_appid: dict[str, AppEntry] = {}
+        for app in self.apps:
+            if app.source == "nix":
+                by_appid.setdefault(app.appstream_id.removesuffix(".desktop").casefold(), app)
+        by_name = {key.casefold(): key for key in by_key}
+        keys: list[str] = []
+        for app_id in ids:
+            app = by_appid.get(app_id.casefold())
+            key = (app.pkg_names[0] if app and app.pkg_names else None) or by_name.get(app_id.rsplit(".", 1)[-1].casefold())
+            if key and key not in keys:
+                keys.append(key)
+        return keys
 
     def _maybe_refresh_featured(self) -> None:
         """Once per run: look for a newer remote featured list in the background."""
@@ -1712,6 +1748,7 @@ class MainWindow(Adw.ApplicationWindow):
             return
         self._featured_checked = True
         featured.refresh_async(lambda: GLib.idle_add(self._featured_changed))
+        featured.refresh_popular_async(lambda: GLib.idle_add(self._featured_changed))
 
     def _featured_changed(self) -> bool:
         if (not self.current_search_text and self.current_group == "system" and self.current_page == "home"
@@ -1982,6 +2019,7 @@ class MainWindow(Adw.ApplicationWindow):
     def _invalidate_page_caches(self) -> None:
         self._data_revision += 1
         self._page_items_cache.clear()
+        self._mains_cache.clear()
 
     def _page_cache_key(self) -> tuple:
         return (
@@ -2558,7 +2596,7 @@ class MainWindow(Adw.ApplicationWindow):
                 GLib.idle_add(self._scroll_visible_page_to_top)
             return
 
-        show_local_filter = (not in_search_mode and ((self.current_group == "categories") or (self.current_group == "system" and self.current_page in {"installed", "updates"})))
+        show_local_filter = (not in_search_mode and ((self.current_group == "categories") or (self.current_group == "system" and self.current_page in {"all", "installed", "updates"})))
         self.category_filter_entry.set_visible(show_local_filter)
         self.view_toggle_box.set_visible(show_local_filter)
 
@@ -2614,7 +2652,7 @@ class MainWindow(Adw.ApplicationWindow):
         needle = self.current_search_text.casefold()
         if not needle and self.current_group == "system" and self.current_page == "home":
             return []  # the welcome page has its own widgets, no list to build
-        show_local_filter = ((self.current_group == "categories") or (self.current_group == "system" and self.current_page in {"installed", "updates"})) and not bool(needle)
+        show_local_filter = ((self.current_group == "categories") or (self.current_group == "system" and self.current_page in {"all", "installed", "updates"})) and not bool(needle)
 
         if needle:
             merged = self._global_search(needle)
@@ -2622,7 +2660,9 @@ class MainWindow(Adw.ApplicationWindow):
             return list(merged)
         else:
             if self.current_group == "system":
-                if self.current_page == "installed":
+                if self.current_page == "all":
+                    items = [app for app in items if (app.launchables or app.kind != "PACKAGE") or not should_hide_from_standard_catalog(app)]
+                elif self.current_page == "installed":
                     items = [app for app in items if app.installed]
                     seen_pkgs = {pkg for app in items for pkg in app.pkg_names}
                     if self.backend is not None and self.source == "nix":
@@ -2709,7 +2749,7 @@ class MainWindow(Adw.ApplicationWindow):
         that the category list doesn't have because they carry no category of their own (nixpkgs
         packages from the index, flake packages). Apps filed under another category stay out."""
         page = self.current_page.casefold()
-        others = [key for key in CATEGORY_GROUPS["categories"] if key != page]
+        others = [key for key in CATEGORY_GROUPS["categories"] if key not in (page, "other")]
         seen = {pkg for app in items for pkg in app.pkg_names}
         extras: list[AppEntry] = []
         for app in self._global_search(needle):
@@ -2764,22 +2804,37 @@ class MainWindow(Adw.ApplicationWindow):
         shortest_prefix_len = min((len(pkg) for pkg in pkg_names if pkg.startswith(needle)), default=9999)
         return (rank, best_pos, shortest_prefix_len, app.name.casefold())
 
-    def _has_category(self, app: AppEntry, category: str) -> bool:
+    _MAIN_ALIASES = {
+        "office": {"office", "productivity"},
+        "graphics": {"graphics", "photography"},
+        "audiovideo": {"audio", "video", "audiovideo"},
+        "network": {"network", "networking", "internet"},
+        "development": {"development", "developer tools", "devel", "programming"},
+        "game": {"game", "games"},
+        "utility": {"utility", "utilities"},
+        "system": {"system"},
+        "science": {"science"},
+        "education": {"education"},
+    }
+
+    def _main_keys(self, app: AppEntry) -> frozenset[str]:
+        """Main categories of `app`. An app with no recognised main category is placed from its
+        subcategories (WebBrowser -> Networking, TextEditor -> Utilities…); what is still left goes to "other"."""
+        hit = self._mains_cache.get(id(app))
+        if hit is not None:
+            return hit
         categories = {item.casefold() for item in app.categories}
-        aliases = {
-            "office": {"office", "productivity"},
-            "graphics": {"graphics", "photography"},
-            "audiovideo": {"audio", "video", "audiovideo"},
-            "network": {"network", "networking", "internet"},
-            "development": {"development", "developer tools", "devel", "programming"},
-            "game": {"game", "games"},
-            "utility": {"utility", "utilities"},
-            "system": {"system"},
-            "science": {"science"},
-            "education": {"education"},
-        }
-        wanted = aliases.get(category, {category})
-        return bool(categories & wanted) or category in categories
+        mains = {key for key, names in self._MAIN_ALIASES.items() if categories & names or key in categories}
+        if not mains:
+            mains = {key for key, subs in SUBCATEGORY_GROUPS.items() if categories & set(subs)}
+        result = frozenset(mains or {"other"})
+        self._mains_cache[id(app)] = result
+        return result
+
+    def _has_category(self, app: AppEntry, category: str) -> bool:
+        if category in self._MAIN_ALIASES or category == "other":
+            return category in self._main_keys(app)
+        return category in {item.casefold() for item in app.categories}
 
     def _page_title(self) -> str:
         if self.current_search_text:
@@ -3052,7 +3107,10 @@ class MainWindow(Adw.ApplicationWindow):
             if installed:
                 return installed[0]
         if app.source == "flatpak":
-            return (app.repo_ids[0] if app.repo_ids else "flathub", "system")
+            remote = app.repo_ids[0] if app.repo_ids else "flathub"
+            # a remote only the user has (flatpak remote-add --user) is installed from the user installation
+            scopes = remotes.scopes_for(remote) if remote not in remotes.BUILTIN else []
+            return (remote, "user" if scopes and "system" not in scopes else "system")
         quick = bool(self.backend) and self.backend.profile_available()
         return (self.backend.nix_remotes(app)[0] if self.backend else "nixpkgs", "profile" if quick else "user")
 
@@ -3110,6 +3168,7 @@ class MainWindow(Adw.ApplicationWindow):
             self.detail_links.append(button)
 
     def _rebuild_detail_screenshots(self, app: AppEntry) -> None:
+        self._shots_gen += 1  # drops the screenshots still arriving for the previous app
         child = self.detail_screenshots.get_first_child()
         while child is not None:
             next_child = child.get_next_sibling()
@@ -3130,24 +3189,56 @@ class MainWindow(Adw.ApplicationWindow):
         flow.set_min_children_per_line(1)
         self.detail_screenshots.append(flow)
 
-        added_any = False
-        for ref in app.screenshots[:6]:
-            picture = _picture_from_ref(ref, 560, 315)
+        # Opening the page must not wait for the network: placeholders now, each screenshot is
+        # downloaded in the background and put in its place when it is there.
+        refs = list(app.screenshots[:6])
+        gen = self._shots_gen
+        slots: list[Gtk.Box] = []
+        for _ref in refs:
             child_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
             child_box.set_margin_bottom(6)
+            spinner = Gtk.Spinner()
+            spinner.set_size_request(-1, 120)
+            spinner.start()
+            child_box.append(spinner)
+            flow.insert(child_box, -1)
+            slots.append(child_box)
+        progress = {"done": 0, "ok": 0}
+
+        def place(index: int, local: str | None) -> bool:
+            if gen != self._shots_gen:
+                return False  # another app was opened meanwhile
+            box = slots[index]
+            child = box.get_first_child()
+            while child is not None:
+                nxt = child.get_next_sibling()
+                box.remove(child)
+                child = nxt
+            picture = _picture_from_ref(local, 560, 315) if local else None  # cached: no network here
             if picture is not None:
                 frame = Gtk.Frame()
                 frame.set_child(picture)
-                child_box.append(frame)
-                added_any = True
+                box.append(frame)
+                progress["ok"] += 1
             else:
-                child_box.append(Gtk.LinkButton.new_with_label(ref, ref))
-            flow.insert(child_box, -1)
+                box.append(Gtk.LinkButton.new_with_label(refs[index], refs[index]))
+            progress["done"] += 1
+            if progress["done"] == len(refs) and not progress["ok"]:
+                note = Gtk.Label(label=tr("Screenshots could not be loaded locally."), xalign=0)
+                note.add_css_class("dim-label")
+                self.detail_screenshots.append(note)
+            return False
 
-        if not added_any:
-            note = Gtk.Label(label=tr("Screenshots could not be loaded locally."), xalign=0)
-            note.add_css_class("dim-label")
-            self.detail_screenshots.append(note)
+        def fetch(index: int, ref: str) -> None:
+            local = _ensure_local_media(ref)
+            GLib.idle_add(place, index, local)
+
+        def worker() -> None:
+            with ThreadPoolExecutor(max_workers=3) as pool:
+                for index, ref in enumerate(refs):
+                    pool.submit(fetch, index, ref)
+
+        threading.Thread(target=worker, daemon=True).start()
 
     def _source_queue_key(self, app: AppEntry) -> str:
         remote, scope = self._source_target(app)

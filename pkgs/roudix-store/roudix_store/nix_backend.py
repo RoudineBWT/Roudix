@@ -26,7 +26,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from typing import Callable, Iterable
 
-from . import cache, localnix
+from . import cache, localnix, remotes
 from .models import AppEntry
 from .i18n import desktop_locales, tr
 
@@ -66,6 +66,7 @@ def _reduce_index(raw: dict) -> dict:
 
 class NixBackend:
     def __init__(self, lazy: bool = False, state: dict | None = None, index: dict | None = None) -> None:
+        remotes.register()  # extra Flatpak remotes (declared in the config, or added by the user)
         self._index: dict[str, dict] | None = None
         self._index_lock = threading.Lock()
         self._index_load_lock = threading.Lock()  # one (re)load at a time
@@ -628,7 +629,7 @@ class NixBackend:
     def flatpak_installed_sources(self, app: AppEntry) -> list[tuple[str, str]]:
         """[(remote, scope)] where `app` is installed or declared; store-managed ones first."""
         found = []
-        for remote in localnix.FLATPAK_REMOTE_LABELS:
+        for remote in list(localnix.FLATPAK_REMOTE_LABELS):
             for scope in ("system", "user"):
                 state = self.flatpak_state(app, remote, scope)
                 if state:
@@ -872,6 +873,8 @@ class NixBackend:
     @staticmethod
     def _apply_one(state: dict[str, set[str]], action: str, pkg: str, scope: str) -> str | None:
         """Apply one change to a {scope: names} state; returns an error text or None."""
+        if scope in localnix.FLATPAK_SCOPE_INFO:
+            state.setdefault(scope, set())  # extra remotes are not in local.nix: no entry until now
         scope = scope if scope in state else "home"
         if action == "install":
             state[scope].add(pkg)
@@ -929,10 +932,10 @@ class NixBackend:
             localnix.restore_files(saved)
             return False, tr("Could not write local.nix: {res}").format(res=res)
         for scope in new:
-            if new[scope] != self.installed[scope]:
-                changed = ', '.join(sorted(new[scope] ^ self.installed[scope]))
+            if new[scope] != self.installed.get(scope, set()):
+                changed = ', '.join(sorted(new[scope] ^ self.installed.get(scope, set())))
                 say(tr("local.nix updated ({scope}): {changed}").format(scope=scope, changed=changed))
-        if any(new[k] != self.installed[k] for k in localnix.FLATPAK_SCOPE_INFO):
+        if any(new.get(k, set()) != self.installed.get(k, set()) for k in localnix.FLATPAK_SCOPE_INFO):
             say(tr("Flatpak apps are installed/removed by nix-flatpak during the switch — this can take a while."))
 
         cmd = ["nh", "os", "switch", "--elevation-strategy", "pkexec",
@@ -988,6 +991,24 @@ class NixBackend:
                 return parts[2]
         return None
 
+    @staticmethod
+    def _flatpak_ref(pkg: str, remote: str) -> str:
+        return f"{pkg}//beta" if remote == "flathub-beta" else pkg
+
+    @staticmethod
+    def _flatpak_remote_url(flatpak: str, remote: str) -> str:
+        """URL of a remote that exists in the *other* installation (a user remote asked for in system)."""
+        try:
+            out = subprocess.run([flatpak, "remotes", "--columns=name,url"],
+                                 capture_output=True, text=True, timeout=15).stdout
+        except (OSError, subprocess.SubprocessError):
+            return ""
+        for line in out.splitlines():
+            parts = [p.strip() for p in line.split("\t")]
+            if len(parts) >= 2 and parts[0] == remote:
+                return parts[1]
+        return ""
+
     def _ensure_flatpak_remote(self, flatpak: str, remote: str, scope: str, say: Callable[[str], None]) -> bool:
         try:
             out = subprocess.run([flatpak, "remotes", f"--{scope}", "--columns=name"],
@@ -996,7 +1017,7 @@ class NixBackend:
             out = ""
         if remote in {line.strip() for line in out.splitlines()}:
             return True
-        url = localnix.FLATPAK_REMOTE_URLS.get(remote)
+        url = localnix.FLATPAK_REMOTE_URLS.get(remote) or self._flatpak_remote_url(flatpak, remote)
         if not url:
             say(tr("Unknown Flatpak remote '{remote}'.").format(remote=remote))
             return False
@@ -1025,13 +1046,14 @@ class NixBackend:
                     if not self._ensure_flatpak_remote(flatpak, remote, scope, say):
                         failures.append(tr("{pkg}: remote {remote} unavailable").format(pkg=pkg, remote=remote))
                         continue
-                    ref = f"{pkg}//beta" if remote == "flathub-beta" else pkg
+                    ref = self._flatpak_ref(pkg, remote)
                     code = self._run_flatpak(flatpak, ["install", "--noninteractive", "-y", f"--{scope}", remote, ref], say)
                     if code != 0:
                         hint = tr(" (system installs ask for authorization through polkit)") if scope == "system" else ""
                         failures.append(tr("{pkg}: flatpak install failed{hint}").format(pkg=pkg, hint=hint))
                         continue
-                final[key].add(pkg)
+                if key in final:  # extra remotes are not recorded in local.nix
+                    final[key].add(pkg)
             else:  # remove
                 if present:
                     branch = self._flatpak_branch(flatpak, pkg, remote, scope)
@@ -1043,7 +1065,8 @@ class NixBackend:
                     cleanup.add(scope)
                 else:
                     say(tr("{pkg} is not installed ({where}) — only dropping it from local.nix.").format(pkg=pkg, where=where))
-                final[key].discard(pkg)
+                if key in final:
+                    final[key].discard(pkg)
         for scope in sorted(cleanup):
             say(tr("Cleaning unused runtimes ({scope})…").format(scope=scope))
             self._run_flatpak(flatpak, ["uninstall", "--unused", "--noninteractive", "-y", f"--{scope}"], say)
@@ -1055,7 +1078,7 @@ class NixBackend:
                 localnix.restore_files(saved)
                 return False, tr("Flatpak changes were applied but local.nix could not be written: {res}").format(res=res)
             for key in localnix.FLATPAK_SCOPE_INFO:
-                if final[key] != self.installed[key]:
+                if key in final and final[key] != self.installed.get(key):
                     changed = ', '.join(sorted(final[key] ^ self.installed[key]))
                     say(tr("local.nix updated ({key}): {changed}").format(key=key, changed=changed))
             self.installed = final

@@ -1095,10 +1095,6 @@ msgid "AMD GPU undervolt (LACT)"
 msgstr "Андервольтинг GPU AMD (LACT)"
 
 #: roudix-switcher.py
-msgid "Roudix fastfetch config"
-msgstr "Конфигурация fastfetch для Roudix"
-
-#: roudix-switcher.py
 msgid "Roudix Welcome (shown at session start)"
 msgstr "Roudix Welcome (показывается при входе в сеанс)"
 
@@ -1133,6 +1129,107 @@ msgstr "Гибернация (нужен swap, по умолчанию откл�
 #: roudix-switcher.py
 msgid "VM guest (QEMU/Spice agent)"
 msgstr "Гостевая ВМ (агент QEMU/Spice)"
+
+#: roudix-switcher.py
+msgid "Roudix fastfetch config"
+msgstr "Конфигурация fastfetch для Roudix"
+
+#: roudix-switcher.py
+msgid "Footer line (separator + text)"
+msgstr "Нижняя строка (разделитель + текст)"
+
+#: roudix-switcher.py
+msgid "System, Hardware and Software sections"
+msgstr "Разделы «Система», «Оборудование» и «Программы»"
+
+#: roudix-switcher.py
+msgid "Panda (head)"
+msgstr "Панда (голова)"
+
+#: roudix-switcher.py
+msgid ""
+"Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo"
+msgstr "Та же раскладка, с числом пакетов nix + flatpak. Сочетайте с ASCII-логотипом Panda"
+
+#: roudix-switcher.py
+msgid "730-day challenge with a progress bar"
+msgstr "Челлендж на 730 дней с индикатором прогресса"
+
+#: roudix-switcher.py
+msgid "Challenge"
+msgstr "Челлендж"
+
+#: roudix-switcher.py
+msgid "Days since the system was installed"
+msgstr "Дни с момента установки системы"
+
+#: roudix-switcher.py
+msgid "OS Age"
+msgstr "Возраст ОС"
+
+#: roudix-switcher.py
+msgid "No install-age line"
+msgstr "Без строки возраста установки"
+
+#: roudix-switcher.py
+msgid "Text logo, coloured with the Roudix colour"
+msgstr "Текстовый логотип цвета Roudix"
+
+#: roudix-switcher.py
+msgid "Image logo (needs a terminal that can display images)"
+msgstr "Логотип-изображение (нужен терминал с поддержкой изображений)"
+
+#: roudix-switcher.py
+msgid "Roudix emblem"
+msgstr "Эмблема Roudix"
+
+#: roudix-switcher.py
+msgid "Red panda head, multi-colour (use it with the Panda preset)"
+msgstr "Голова красной панды, многоцветная (используйте с пресетом Panda)"
+
+#: roudix-switcher.py
+msgid "Panda (hoodie)"
+msgstr "Панда (худи)"
+
+#: roudix-switcher.py
+msgid "Red panda wearing the Roudix hoodie"
+msgstr "Красная панда в худи Roudix"
+
+#: roudix-switcher.py
+msgid "Red panda, head only"
+msgstr "Красная панда, только голова"
+
+#: roudix-switcher.py
+msgid "Panda (ASCII art)"
+msgstr "Панда (ASCII-арт)"
+
+#: roudix-switcher.py
+msgid "Red panda head, ASCII-art style"
+msgstr "Голова красной панды в стиле ASCII-арт"
+
+#: roudix-switcher.py
+msgid "Kitty graphics protocol: kitty, ghostty"
+msgstr "Графический протокол Kitty: kitty, ghostty"
+
+#: roudix-switcher.py
+msgid "Kitty graphics protocol, alternative mode"
+msgstr "Графический протокол Kitty, альтернативный режим"
+
+#: roudix-switcher.py
+msgid "Sixel graphics: foot, WezTerm, xterm..."
+msgstr "Графика Sixel: foot, WezTerm, xterm..."
+
+#: roudix-switcher.py
+msgid "iTerm2 graphics protocol"
+msgstr "Графический протокол iTerm2"
+
+#: roudix-switcher.py
+msgid "Rendered by chafa (symbols or pixels, depending on the terminal)"
+msgstr "Отрисовка через chafa (символы или пиксели, в зависимости от терминала)"
+
+#: roudix-switcher.py
+msgid "Let fastfetch pick"
+msgstr "Пусть fastfetch выберет сам"
 
 #: roudix-switcher.py
 msgid "Roudix — Customizer"
@@ -1349,7 +1446,10 @@ msgid ""
 "Which app opens links, folders, text files, images and videos. The file "
 "manager, video player, mail client and torrent client follow the choice made "
 "on their own page."
-msgstr "Какое приложение открывает ссылки, папки, текстовые файлы, изображения и видео. Файловый менеджер, видеоплеер, почтовый клиент и торрент-клиент следуют выбору, сделанному на их собственной странице."
+msgstr ""
+"Какое приложение открывает ссылки, папки, текстовые файлы, изображения и "
+"видео. Файловый менеджер, видеоплеер, почтовый клиент и торрент-клиент "
+"следуют выбору, сделанному на их собственной странице."
 
 #: roudix-switcher.py
 msgid "Browser for links"
@@ -1577,6 +1677,61 @@ msgstr ""
 "произойдёт при следующей смене темы/акцента Noctalia."
 
 #: roudix-switcher.py
+msgid "Fastfetch"
+msgstr "Fastfetch"
+
+#: roudix-switcher.py
+msgid ""
+"Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then "
+"only installs fastfetch."
+msgstr "Отключите, чтобы сохранить свой ~/.config/fastfetch/config.jsonc: тогда Roudix только установит fastfetch."
+
+#: roudix-switcher.py
+msgid "Layout preset"
+msgstr "Пресет раскладки"
+
+#: roudix-switcher.py
+msgid "Install age"
+msgstr "Возраст установки"
+
+#: roudix-switcher.py
+msgid "Footer"
+msgstr "Нижний колонтитул"
+
+#: roudix-switcher.py
+msgid "Footer text"
+msgstr "Текст нижней строки"
+
+#: roudix-switcher.py
+msgid ""
+"Your own text on the last line of fastfetch. Leave it empty for a blank line."
+msgstr "Ваш собственный текст в последней строке fastfetch. Оставьте пустым для пустой строки."
+
+#: roudix-switcher.py
+msgid "Text"
+msgstr "Текст"
+
+#: roudix-switcher.py
+msgid "Reset to default text"
+msgstr "Вернуть текст по умолчанию"
+
+#: roudix-switcher.py
+msgid "Logo type"
+msgstr "Тип логотипа"
+
+#: roudix-switcher.py
+msgid "ASCII logo"
+msgstr "ASCII-логотип"
+
+#: roudix-switcher.py
+msgid "PNG logo"
+msgstr "PNG-логотип"
+
+#: roudix-switcher.py
+msgid "Image protocol"
+msgstr "Протокол изображений"
+
+#: roudix-switcher.py
 msgid "Default browser"
 msgstr "Браузер по умолчанию"
 
@@ -1609,6 +1764,34 @@ msgid "Firefox profile (tweaks)"
 msgstr "Профиль Firefox (настройки)"
 
 #: roudix-switcher.py
+msgid "Fastfetch layout preset"
+msgstr "Пресет раскладки fastfetch"
+
+#: roudix-switcher.py
+msgid "Fastfetch install age"
+msgstr "Возраст установки в fastfetch"
+
+#: roudix-switcher.py
+msgid "Fastfetch logo type"
+msgstr "Тип логотипа fastfetch"
+
+#: roudix-switcher.py
+msgid "Fastfetch ASCII logo"
+msgstr "ASCII-логотип fastfetch"
+
+#: roudix-switcher.py
+msgid "Fastfetch PNG logo"
+msgstr "PNG-логотип fastfetch"
+
+#: roudix-switcher.py
+msgid "Fastfetch image protocol"
+msgstr "Протокол изображений fastfetch"
+
+#: roudix-switcher.py
+msgid "Fastfetch footer text"
+msgstr "Текст нижней строки fastfetch"
+
+#: roudix-switcher.py
 msgid "Umbriel — disabled effects"
 msgstr "Umbriel — отключённые эффекты"
 
@@ -1632,7 +1815,9 @@ msgstr "Включено игровых приложений: {enabled}/{len}"
 #: roudix-switcher.py
 msgid ""
 "The first browser ticked on the Browser page (or Zen if it is the only one)"
-msgstr "Первый браузер, отмеченный на странице «Браузер» (или Zen, если он единственный)"
+msgstr ""
+"Первый браузер, отмеченный на странице «Браузер» (или Zen, если он "
+"единственный)"
 
 #: roudix-switcher.py
 msgid "<span color='gray'>No changes detected — nothing to do.</span>"

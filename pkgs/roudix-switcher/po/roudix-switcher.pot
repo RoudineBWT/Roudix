@@ -1039,10 +1039,6 @@ msgid "AMD GPU undervolt (LACT)"
 msgstr ""
 
 #: roudix-switcher.py
-msgid "Roudix fastfetch config"
-msgstr ""
-
-#: roudix-switcher.py
 msgid "Roudix Welcome (shown at session start)"
 msgstr ""
 
@@ -1074,6 +1070,107 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "VM guest (QEMU/Spice agent)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Roudix fastfetch config"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Footer line (separator + text)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "System, Hardware and Software sections"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Panda (head)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
+"Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "730-day challenge with a progress bar"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Challenge"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Days since the system was installed"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "OS Age"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "No install-age line"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Text logo, coloured with the Roudix colour"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Image logo (needs a terminal that can display images)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Roudix emblem"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Red panda head, multi-colour (use it with the Panda preset)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Panda (hoodie)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Red panda wearing the Roudix hoodie"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Red panda, head only"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Panda (ASCII art)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Red panda head, ASCII-art style"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Kitty graphics protocol: kitty, ghostty"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Kitty graphics protocol, alternative mode"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Sixel graphics: foot, WezTerm, xterm..."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "iTerm2 graphics protocol"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Rendered by chafa (symbols or pixels, depending on the terminal)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Let fastfetch pick"
 msgstr ""
 
 #: roudix-switcher.py
@@ -1475,6 +1572,61 @@ msgid ""
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Fastfetch"
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
+"Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then "
+"only installs fastfetch."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Layout preset"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Install age"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Footer"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Footer text"
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
+"Your own text on the last line of fastfetch. Leave it empty for a blank line."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Text"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Reset to default text"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Logo type"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "ASCII logo"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "PNG logo"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Image protocol"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Default browser"
 msgstr ""
 
@@ -1504,6 +1656,34 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "Firefox profile (tweaks)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Fastfetch layout preset"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Fastfetch install age"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Fastfetch logo type"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Fastfetch ASCII logo"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Fastfetch PNG logo"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Fastfetch image protocol"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Fastfetch footer text"
 msgstr ""
 
 #: roudix-switcher.py

@@ -335,6 +335,10 @@ msgid "Home"
 msgstr "主页"
 
 #: roudix_store/ui.py
+msgid "All apps"
+msgstr "全部应用"
+
+#: roudix_store/ui.py
 msgid "Installed"
 msgstr "已安装"
 
@@ -377,6 +381,10 @@ msgstr "科学"
 #: roudix_store/ui.py
 msgid "Utilities"
 msgstr "实用工具"
+
+#: roudix_store/ui.py
+msgid "Other"
+msgstr "其他"
 
 #: roudix_store/ui.py
 msgid "Audio & Video Editing"
@@ -930,13 +938,13 @@ msgstr "选择一款精选应用、浏览某个类别，或使用上方的搜索
 
 #: roudix_store/ui.py
 #, python-brace-format
-msgid "{n} Flatpak apps"
-msgstr "{n} 个 Flatpak 应用"
+msgid "{n} Nix apps"
+msgstr "{n} 个 Nix 应用"
 
 #: roudix_store/ui.py
 #, python-brace-format
-msgid "{n} Nix apps"
-msgstr "{n} 个 Nix 应用"
+msgid "{n} Flatpak apps"
+msgstr "{n} 个 Flatpak 应用"
 
 #: roudix_store/ui.py
 msgid "Featured apps"

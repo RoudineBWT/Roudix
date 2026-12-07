@@ -53,6 +53,25 @@ FLATPAK_REMOTE_URLS = {
     "flathub-beta": "https://flathub.org/beta-repo/flathub-beta.flatpakrepo",
 }
 FLATPAK_SCOPE_INFO = {key: (remote, "system" if system else "user") for (remote, system), key in FLATPAK_SCOPES.items()}
+
+
+def register_remote(name: str, url: str = "", label: str = "") -> None:
+    """Teach the store an extra Flatpak remote (declared in the NixOS config or added by the user).
+
+    Its scope keys ("flatpak-x:<remote>" system, "flatpak-x-user:<remote>" user) are not in `SCOPES`:
+    nothing is written to local.nix for them, they are installed with `flatpak` directly and read
+    back from what is really installed."""
+    if not NAME_RE.match(name):
+        return
+    for system in (True, False):
+        key = f"flatpak-x:{name}" if system else f"flatpak-x-user:{name}"
+        FLATPAK_SCOPES[(name, system)] = key
+        FLATPAK_SCOPE_INFO[key] = (name, "system" if system else "user")
+    FLATPAK_REMOTE_LABELS.setdefault(name, label or name)
+    if label:
+        FLATPAK_REMOTE_LABELS[name] = label
+    if url:
+        FLATPAK_REMOTE_URLS.setdefault(name, url)
 BACKUP_DIR = os.path.expanduser("~/.cache/roudix-store")
 NAME_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.+-]*$")
 FLAKE_REF_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.+-]*#[A-Za-z0-9_][A-Za-z0-9_.+-]*$")

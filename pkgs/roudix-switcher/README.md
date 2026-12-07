@@ -27,6 +27,7 @@ and system tweaks, hit apply, and it rebuilds the system for you.
 | Gaming | Launchers and tools (Lutris, Heroic, Faugus, Prism, MangoHud...), Ananicy, Decky, gamescope session (and its HDR switch)... |
 | Content Creation | OBS Studio, its plugins, virtual camera, video editor |
 | Editor / Terminal / Browser / Login Shell / File Manager | Default app of each kind (Browser also has the Zen and Firefox tweaks, each applied to a profile you pick) |
+| Fastfetch | Roudix config on/off (off = fastfetch keeps your own `~/.config/fastfetch/config.jsonc`), layout preset, install-age line (challenge / OS age / none), footer line (with your own custom text), logo (ASCII or PNG, both with thumbnails) and image protocol. Home Manager options: written to `modules/home/local.nix` through `roudix.fastfetch.*` |
 | Default Apps | Niri / Hyprland / MangoWC / Umbriel only: which browser opens links (among the ticked ones, or Zen) and which app opens text files. The file manager, video player, mail and torrent clients follow their own page. Written to `mimeapps.list` through `roudix.defaultApps.*` |
 | Chat Client | Matrix, Discord, Telegram clients |
 | Apps | Optional apps (GIMP, Inkscape, EasyEffects, Signal, ZapZap, Fluxer, Cressida...), media players, mail, torrent, password manager |

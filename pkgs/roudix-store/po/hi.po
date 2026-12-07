@@ -336,6 +336,10 @@ msgid "Home"
 msgstr "होम"
 
 #: roudix_store/ui.py
+msgid "All apps"
+msgstr "सभी ऐप्स"
+
+#: roudix_store/ui.py
 msgid "Installed"
 msgstr "इंस्टॉल किए गए"
 
@@ -378,6 +382,10 @@ msgstr "विज्ञान"
 #: roudix_store/ui.py
 msgid "Utilities"
 msgstr "यूटिलिटीज़"
+
+#: roudix_store/ui.py
+msgid "Other"
+msgstr "अन्य"
 
 #: roudix_store/ui.py
 msgid "Audio & Video Editing"
@@ -932,13 +940,13 @@ msgstr "कोई विशेष ऐप चुनें, किसी श्र
 
 #: roudix_store/ui.py
 #, python-brace-format
-msgid "{n} Flatpak apps"
-msgstr "{n} Flatpak ऐप"
+msgid "{n} Nix apps"
+msgstr "{n} Nix ऐप"
 
 #: roudix_store/ui.py
 #, python-brace-format
-msgid "{n} Nix apps"
-msgstr "{n} Nix ऐप"
+msgid "{n} Flatpak apps"
+msgstr "{n} Flatpak ऐप"
 
 #: roudix_store/ui.py
 msgid "Featured apps"

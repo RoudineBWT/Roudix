@@ -575,3 +575,141 @@ msgstr "正在更新中…"
 
 msgid "Could not refresh the catalog: {exc}"
 msgstr "无法刷新目录:{exc}"
+
+msgid "Footer line (separator + text)"
+msgstr "底部行(分隔线 + 文字)"
+
+msgid "System, Hardware and Software sections"
+msgstr "系统、硬件和软件三个部分"
+
+msgid "Panda (head)"
+msgstr "熊猫(头部)"
+
+msgid "Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo"
+msgstr "相同布局,显示 nix + flatpak 软件包数量。可搭配 Panda ASCII 标志使用"
+
+msgid "730-day challenge with a progress bar"
+msgstr "730 天挑战,带进度条"
+
+msgid "Challenge"
+msgstr "挑战"
+
+msgid "Days since the system was installed"
+msgstr "系统安装以来的天数"
+
+msgid "OS Age"
+msgstr "系统年龄"
+
+msgid "No install-age line"
+msgstr "不显示安装时长行"
+
+msgid "Text logo, coloured with the Roudix colour"
+msgstr "文字标志,使用 Roudix 颜色"
+
+msgid "Image logo (needs a terminal that can display images)"
+msgstr "图片标志(需要支持显示图片的终端)"
+
+msgid "Roudix emblem"
+msgstr "Roudix 徽标"
+
+msgid "Red panda head, multi-colour (use it with the Panda preset)"
+msgstr "小熊猫头部,多色(配合 Panda 预设使用)"
+
+msgid "Panda (hoodie)"
+msgstr "熊猫(连帽衫)"
+
+msgid "Red panda wearing the Roudix hoodie"
+msgstr "穿着 Roudix 连帽衫的小熊猫"
+
+msgid "Red panda, head only"
+msgstr "小熊猫,仅头部"
+
+msgid "Panda (ASCII art)"
+msgstr "熊猫(ASCII 艺术)"
+
+msgid "Red panda head, ASCII-art style"
+msgstr "小熊猫头部,ASCII 艺术风格"
+
+msgid "Kitty graphics protocol: kitty, ghostty"
+msgstr "Kitty 图形协议:kitty、ghostty"
+
+msgid "Kitty graphics protocol, alternative mode"
+msgstr "Kitty 图形协议,备用模式"
+
+msgid "Sixel graphics: foot, WezTerm, xterm..."
+msgstr "Sixel 图形:foot、WezTerm、xterm..."
+
+msgid "iTerm2 graphics protocol"
+msgstr "iTerm2 图形协议"
+
+msgid "Rendered by chafa (symbols or pixels, depending on the terminal)"
+msgstr "由 chafa 渲染(根据终端使用符号或像素)"
+
+msgid "Let fastfetch pick"
+msgstr "让 fastfetch 自行选择"
+
+msgid "Fastfetch"
+msgstr "Fastfetch"
+
+msgid "Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then only installs fastfetch."
+msgstr "关闭后可保留你自己的 ~/.config/fastfetch/config.jsonc:此时 Roudix 只会安装 fastfetch。"
+
+msgid "Layout preset"
+msgstr "布局预设"
+
+msgid "Install age"
+msgstr "安装时长"
+
+msgid "Footer"
+msgstr "页脚"
+
+msgid "Footer text"
+msgstr "页脚文字"
+
+msgid "Your own text on the last line of fastfetch. Leave it empty for a blank line."
+msgstr "fastfetch 最后一行显示你自己的文字。留空则为空行。"
+
+msgid "Text"
+msgstr "文字"
+
+msgid "Reset to default text"
+msgstr "恢复默认文字"
+
+msgid "Logo type"
+msgstr "标志类型"
+
+msgid "ASCII logo"
+msgstr "ASCII 标志"
+
+msgid "PNG logo"
+msgstr "PNG 标志"
+
+msgid "Image protocol"
+msgstr "图像协议"
+
+msgid "Fastfetch layout preset"
+msgstr "fastfetch 布局预设"
+
+msgid "Fastfetch install age"
+msgstr "fastfetch 安装时长"
+
+msgid "Fastfetch logo type"
+msgstr "fastfetch 标志类型"
+
+msgid "Fastfetch ASCII logo"
+msgstr "fastfetch ASCII 标志"
+
+msgid "Fastfetch PNG logo"
+msgstr "fastfetch PNG 标志"
+
+msgid "Fastfetch image protocol"
+msgstr "fastfetch 图像协议"
+
+msgid "Fastfetch footer text"
+msgstr "fastfetch 页脚文字"
+
+msgid "All apps"
+msgstr "全部应用"
+
+msgid "Other"
+msgstr "其他"

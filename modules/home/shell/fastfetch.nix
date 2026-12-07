@@ -9,9 +9,13 @@ let
   # the options logo.ascii / logo.png pick up the new name automatically.
   asciiLogos = {
     roudix = "${dotfiles}/fastfetch/roudix-ascii.txt";
+    panda-head = "${dotfiles}/fastfetch/panda-head.txt"; # red panda head, multi-colour (see preset panda-head)
   };
   pngLogos = {
     roudix = "${dotfiles}/fastfetch/roudix-logo.png";
+    panda-hoodie = "${dotfiles}/fastfetch/panda-hoodie.png"; # panda with the Roudix hoodie
+    panda-head = "${dotfiles}/fastfetch/panda-head.png"; # head only
+    panda-ascii = "${dotfiles}/fastfetch/panda-ascii.png"; # head, ASCII-art style
   };
 
   logo =
@@ -28,7 +32,9 @@ let
         source = asciiLogos.${cfg.logo.ascii};
         width = cfg.logo.width;
         color."1" = primary;
-      };
+      }
+      # A preset may override the ASCII logo colours / padding (key "asciiLogo").
+      // (selected.asciiLogo or { });
 
   # ── Modules ──────────────────────────────────────────────────────────────
   # Days since the root filesystem was created.
@@ -92,7 +98,9 @@ let
   # footer) so it can place them where it wants. The logo is chosen separately.
   # To add a preset: add an entry here, the option roudix.fastfetch.preset
   # picks up the new name automatically.
-  presets = {
+  # A preset may also return an optional "asciiLogo" attrset (colour / padding
+  # overrides applied to the ASCII logo only).
+  presets = rec {
     roudix =
       { primary, extras }:
       {
@@ -191,6 +199,34 @@ let
           ++ extras.challenge
           ++ extras.footer
           ++ [ { type = "break"; } ];
+      };
+
+    # Same layout as "roudix", with the multi-colour red panda head palette and
+    # a Packages line showing nix + flatpak counts.
+    # Pair it with logo.type = "ascii" and logo.ascii = "panda-head".
+    panda-head =
+      args:
+      let
+        base = roudix args;
+      in
+      base
+      // {
+        modules = map (
+          m: if m.type == "packages" then m // { format = "{nix-system} (nix), {flatpak-system} (flatpak)"; } else m
+        ) base.modules;
+
+        asciiLogo = {
+          color = {
+            "1" = "38;2;47;3;1";
+            "2" = "38;2;149;26;8";
+            "3" = "38;2;195;55;20";
+            "4" = "38;2;244;95;32";
+            "5" = "38;2;248;160;97";
+            "6" = "38;2;252;216;159";
+            "7" = "38;2;252;231;180";
+          };
+          padding.right = 3;
+        };
       };
   };
 

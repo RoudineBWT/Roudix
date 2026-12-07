@@ -110,10 +110,32 @@ more entry in that app's *Source* chooser. The others are apps of their own, fou
 Installing one records `"<flake>#<attr>"` in `roudix.store.flakePackages` (user) or
 `roudix.store.systemFlakePackages` (system), resolved from `inputs.<flake>.packages.<system>`.
 
+**Automatic discovery.** Every flake input that exports `packages.<system>` is offered, even if it is
+not in `flakeSources` (label = the input name): add a repo to `flake.nix`, switch, and its apps are
+in the store. Inputs that are not apps (shells, kernels, nixpkgs variants…) are skipped through
+`roudix.store.ignoreInputs` (Roudix ships a default list); `roudix.store.autoDiscoverInputs = false`
+turns it off. `flakeSources.<input>` still tunes one (label, `only`, `exclude`, aliases).
+
 ```nix
 # in hosts/<host>/local.nix: offer another input, or tune one (a field you set replaces Roudix's default for it)
 roudix.store.flakeSources.my-flake = { label = "My flake"; exclude = [ "internal-tool" ]; aliases = { foo-custom = "foo"; }; };
 ```
+
+## Extra Flatpak remotes
+
+Besides Flathub and Flathub Beta the store shows **every Flatpak remote that has a synced AppStream
+catalog**, so a remote added with `flatpak remote-add` (system or `--user`) appears by itself, after a
+`flatpak update --appstream`. Declare remotes in the config to have them on every machine:
+
+```nix
+roudix.store.flatpakRemotes.my-repo = { url = "https://example.org/my-repo.flatpakrepo"; label = "My repo"; };
+```
+
+A flake offered in `flakeSources` can bring its own repositories by exporting
+`roudixStore.flatpakRemotes` (same shape) next to its packages. The list is written to
+`/etc/roudix-store/flatpak-remotes.json` and the remotes are added through nix-flatpak.
+Apps from these remotes are installed with `flatpak` directly (no rebuild, nothing recorded in
+`local.nix`) and are shown as installed from what `flatpak list` reports.
 
 ## Welcome page: featured apps that change by themselves
 

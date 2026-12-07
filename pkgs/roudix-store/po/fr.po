@@ -344,6 +344,10 @@ msgid "Home"
 msgstr "Accueil"
 
 #: roudix_store/ui.py
+msgid "All apps"
+msgstr "Toutes les applications"
+
+#: roudix_store/ui.py
 msgid "Installed"
 msgstr "Installées"
 
@@ -386,6 +390,10 @@ msgstr "Sciences"
 #: roudix_store/ui.py
 msgid "Utilities"
 msgstr "Utilitaires"
+
+#: roudix_store/ui.py
+msgid "Other"
+msgstr "Autres"
 
 #: roudix_store/ui.py
 msgid "Audio & Video Editing"
@@ -945,13 +953,13 @@ msgstr ""
 
 #: roudix_store/ui.py
 #, python-brace-format
-msgid "{n} Flatpak apps"
-msgstr "{n} apps Flatpak"
+msgid "{n} Nix apps"
+msgstr "{n} apps Nix"
 
 #: roudix_store/ui.py
 #, python-brace-format
-msgid "{n} Nix apps"
-msgstr "{n} apps Nix"
+msgid "{n} Flatpak apps"
+msgstr "{n} apps Flatpak"
 
 #: roudix_store/ui.py
 msgid "Featured apps"

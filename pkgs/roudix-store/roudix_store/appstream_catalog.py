@@ -13,7 +13,7 @@ from typing import Any, Callable
 
 from dataclasses import asdict, dataclass
 
-from . import cache
+from . import cache, remotes
 from .models import AppEntry
 
 
@@ -78,18 +78,15 @@ class _HTMLToTextParser(HTMLParser):
         return text.strip()
 
 
-FLATPAK_APPSTREAM = "/var/lib/flatpak/appstream"
+FLATPAK_APPSTREAM = remotes.FLATPAK_APPSTREAM
 # Remotes the store knows about, in display order. libappstream's pool can't be
 # used for them: every Flatpak remote reports origin="flatpak", a stable/beta pair
 # of the same app collapses into ONE pool component, and a user remote named like
 # a system one replaces it. So each remote's appstream.xml.gz is parsed on its own.
-FLATPAK_REMOTES = ("flathub", "flathub-beta")
 
 
 def _flatpak_roots() -> list[Path]:
-    """appstream dirs of the system installation, then of the user installation."""
-    data_home = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local" / "share")
-    return [Path(FLATPAK_APPSTREAM), Path(data_home) / "flatpak" / "appstream"]
+    return remotes.appstream_roots()
 
 
 def _flatpak_icon_by_id(active: Path, app_id: str) -> str | None:
@@ -158,10 +155,11 @@ class AppStreamCatalog:
             nix_meta["day"] = int(time.time() // 86400)  # OS catalog: no way to tell, re-read daily
         specs = [_Shard("nix", {"meta": nix_meta, "files": {}}, self._parse_nix)]
         arch = platform.machine()
+        remote_names = remotes.names()
         for scope, fp_root in zip(FLATPAK_SCOPES, _flatpak_roots()):
             if not fp_root.is_dir():
                 continue
-            for remote in FLATPAK_REMOTES:
+            for remote in remote_names:
                 active = next(iter(sorted(fp_root.glob(f"{remote}/{arch}/active"))), None)
                 if active is None:
                     continue
@@ -199,15 +197,15 @@ class AppStreamCatalog:
             return None  # written by another version of the store: build it again
 
     @staticmethod
-    def _merge(order: list[str], remotes: dict[str, str | None], shards: dict[str, list[AppEntry]]) -> list[AppEntry]:
+    def _merge(order: list[str], shard_remote: dict[str, str | None], shards: dict[str, list[AppEntry]]) -> list[AppEntry]:
         """nixpkgs apps + one entry per Flatpak app id. `repo_ids` lists the remotes that carry it
-        (flathub first, then flathub-beta); the stable metadata wins when both exist. The system and user
+        (flathub first, then flathub-beta, the declared remotes, the user's own); the stable metadata wins when both exist. The system and user
         copies of a remote are merged (system first): where to install is picked on the details page."""
         nix_apps: list[AppEntry] = []
         by_id: dict[str, dict[str, AppEntry]] = {}
         for key in order:
             entries = shards.get(key) or []
-            remote = remotes.get(key)
+            remote = shard_remote.get(key)
             if remote is None:
                 nix_apps.extend(entries)
                 continue
@@ -215,7 +213,7 @@ class AppStreamCatalog:
                 by_id.setdefault(entry.appstream_id, {}).setdefault(remote, entry)
         flatpak_apps: list[AppEntry] = []
         for by_remote in by_id.values():
-            present = [r for r in FLATPAK_REMOTES if r in by_remote]
+            present = sorted(by_remote, key=remotes.rank)
             entry = by_remote[present[0]]
             entry.repo_ids = present
             flatpak_apps.append(entry)
