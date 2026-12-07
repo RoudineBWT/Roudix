@@ -1147,11 +1147,8 @@ msgid "Panda (head)"
 msgstr "Panda (tête)"
 
 #: roudix-switcher.py
-msgid ""
-"Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo"
-msgstr ""
-"Même disposition, avec le nombre de paquets nix + flatpak. À associer au "
-"logo ASCII Panda"
+msgid "Same layout, with nix + flatpak package counts"
+msgstr "Même disposition, avec le nombre de paquets nix + flatpak"
 
 #: roudix-switcher.py
 msgid "730-day challenge with a progress bar"
@@ -1186,8 +1183,8 @@ msgid "Roudix emblem"
 msgstr "Emblème Roudix"
 
 #: roudix-switcher.py
-msgid "Red panda head, multi-colour (use it with the Panda preset)"
-msgstr "Tête de panda roux, multicolore (à utiliser avec le préréglage Panda)"
+msgid "Red panda head, multi-colour"
+msgstr "Tête de panda roux, multicolore"
 
 #: roudix-switcher.py
 msgid "Panda (hoodie)"
@@ -2216,6 +2213,10 @@ msgstr "✗ Erreur inattendue : {e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Erreur inattendue : {markup_escape_text}</span>"
+
+#~ msgid "Red panda head, multi-colour (use it with the Panda preset)"
+#~ msgstr ""
+#~ "Tête de panda roux, multicolore (à utiliser avec le préréglage Panda)"
 
 #~ msgid "Fedora kernel — nothing to enroll"
 #~ msgstr "Kernel Fedora — rien à enregistrer"

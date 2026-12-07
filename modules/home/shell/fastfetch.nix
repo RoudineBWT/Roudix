@@ -7,9 +7,38 @@ let
   # Registries of available logos, independent from the presets.
   # To add one: drop the file in dotfiles/fastfetch/ and add an entry here;
   # the options logo.ascii / logo.png pick up the new name automatically.
+  #
+  # An ASCII logo carries its own colours (and padding): "color" maps the $N
+  # markers of the .txt file to a colour, so a logo looks the same whatever
+  # layout preset is selected. roudix-switcher keeps a copy of these colours
+  # for its thumbnails (FASTFETCH_*_COLORS): update both together.
   asciiLogos = {
-    roudix = "${dotfiles}/fastfetch/roudix-ascii.txt";
-    panda-head = "${dotfiles}/fastfetch/panda-head.txt"; # red panda head, multi-colour (see preset panda-head)
+    # $1 arms (primary), $2 tips, $3 chevrons / inner ring, $4 outer ring,
+    # $5 brown ring (palette taken from roudix-logo.png).
+    roudix = {
+      source = "${dotfiles}/fastfetch/roudix-ascii.txt";
+      color = {
+        "1" = primary;
+        "2" = "#ffc878";
+        "3" = "#f2b05e";
+        "4" = "#f5ebdd";
+        "5" = "#5c2a12";
+      };
+    };
+    # Red panda head, multi-colour.
+    panda-head = {
+      source = "${dotfiles}/fastfetch/panda-head.txt";
+      color = {
+        "1" = "38;2;47;3;1";
+        "2" = "38;2;149;26;8";
+        "3" = "38;2;195;55;20";
+        "4" = "38;2;244;95;32";
+        "5" = "38;2;248;160;97";
+        "6" = "38;2;252;216;159";
+        "7" = "38;2;252;231;180";
+      };
+      padding.right = 3;
+    };
   };
   pngLogos = {
     roudix = "${dotfiles}/fastfetch/roudix-logo.png";
@@ -17,6 +46,8 @@ let
     panda-head = "${dotfiles}/fastfetch/panda-head.png"; # head only
     panda-ascii = "${dotfiles}/fastfetch/panda-ascii.png"; # head, ASCII-art style
   };
+
+  asciiLogo = asciiLogos.${cfg.logo.ascii};
 
   logo =
     if cfg.logo.type == "png" then
@@ -29,12 +60,11 @@ let
     else
       {
         type = "auto";
-        source = asciiLogos.${cfg.logo.ascii};
+        source = asciiLogo.source;
         width = cfg.logo.width;
-        color."1" = primary;
+        inherit (asciiLogo) color;
       }
-      # A preset may override the ASCII logo colours / padding (key "asciiLogo").
-      // (selected.asciiLogo or { });
+      // lib.optionalAttrs (asciiLogo ? padding) { inherit (asciiLogo) padding; };
 
   # ── Modules ──────────────────────────────────────────────────────────────
   # Days since the root filesystem was created.
@@ -95,11 +125,10 @@ let
   # ── Presets ──────────────────────────────────────────────────────────────
   # A preset is the whole fastfetch layout (modules + display). Each one is a
   # function receiving the colour and the optional blocks (osAge / challenge /
-  # footer) so it can place them where it wants. The logo is chosen separately.
+  # footer) so it can place them where it wants. The logo (and its colours) is
+  # chosen separately, see asciiLogos above.
   # To add a preset: add an entry here, the option roudix.fastfetch.preset
   # picks up the new name automatically.
-  # A preset may also return an optional "asciiLogo" attrset (colour / padding
-  # overrides applied to the ASCII logo only).
   presets = rec {
     roudix =
       { primary, extras }:
@@ -201,9 +230,7 @@ let
           ++ [ { type = "break"; } ];
       };
 
-    # Same layout as "roudix", with the multi-colour red panda head palette and
-    # a Packages line showing nix + flatpak counts.
-    # Pair it with logo.type = "ascii" and logo.ascii = "panda-head".
+    # Same layout as "roudix", with a Packages line showing nix + flatpak counts.
     panda-head =
       args:
       let
@@ -214,19 +241,6 @@ let
         modules = map (
           m: if m.type == "packages" then m // { format = "{nix-system} (nix), {flatpak-system} (flatpak)"; } else m
         ) base.modules;
-
-        asciiLogo = {
-          color = {
-            "1" = "38;2;47;3;1";
-            "2" = "38;2;149;26;8";
-            "3" = "38;2;195;55;20";
-            "4" = "38;2;244;95;32";
-            "5" = "38;2;248;160;97";
-            "6" = "38;2;252;216;159";
-            "7" = "38;2;252;231;180";
-          };
-          padding.right = 3;
-        };
       };
   };
 
@@ -278,7 +292,7 @@ in
         type = lib.types.enum [ "ascii" "png" ];
         default = "ascii";
         description = ''
-          "ascii": text logo, coloured with the Roudix primary colour;
+          "ascii": text logo, drawn with the colours of the chosen logo (logo.ascii);
           "png"  : image logo (needs a terminal that supports images, see imageProtocol).
         '';
       };
@@ -322,7 +336,7 @@ in
 
     # Roudix branding file used by the Nix-managed Fastfetch configuration.
     xdg.configFile."fastfetch/roudix-ascii.txt" = lib.mkIf cfg.useNix {
-      source = asciiLogos.roudix;
+      source = asciiLogos.roudix.source;
     };
 
     # Runs Fastfetch in every interactive Fish shell.
