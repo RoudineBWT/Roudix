@@ -713,3 +713,9 @@ msgstr "Todos os aplicativos"
 
 msgid "Other"
 msgstr "Outros"
+
+msgid "Same layout, with nix + flatpak package counts"
+msgstr "Mesmo layout, com a contagem de pacotes nix + flatpak"
+
+msgid "Red panda head, multi-colour"
+msgstr "Cabeça de panda-vermelho, multicolorida"

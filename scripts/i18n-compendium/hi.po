@@ -713,3 +713,9 @@ msgstr "सभी ऐप्स"
 
 msgid "Other"
 msgstr "अन्य"
+
+msgid "Same layout, with nix + flatpak package counts"
+msgstr "वही लेआउट, nix + flatpak पैकेज की गिनती के साथ"
+
+msgid "Red panda head, multi-colour"
+msgstr "रेड पांडा का सिर, बहुरंगी"

@@ -1107,9 +1107,8 @@ msgid "Panda (head)"
 msgstr "熊猫(头部)"
 
 #: roudix-switcher.py
-msgid ""
-"Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo"
-msgstr "相同布局,显示 nix + flatpak 软件包数量。可搭配 Panda ASCII 标志使用"
+msgid "Same layout, with nix + flatpak package counts"
+msgstr "相同布局,显示 nix + flatpak 软件包数量"
 
 #: roudix-switcher.py
 msgid "730-day challenge with a progress bar"
@@ -1144,8 +1143,8 @@ msgid "Roudix emblem"
 msgstr "Roudix 徽标"
 
 #: roudix-switcher.py
-msgid "Red panda head, multi-colour (use it with the Panda preset)"
-msgstr "小熊猫头部,多色(配合 Panda 预设使用)"
+msgid "Red panda head, multi-colour"
+msgstr "小熊猫头部,多色"
 
 #: roudix-switcher.py
 msgid "Panda (hoodie)"
@@ -1627,7 +1626,9 @@ msgstr "Fastfetch"
 msgid ""
 "Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then "
 "only installs fastfetch."
-msgstr "关闭后可保留你自己的 ~/.config/fastfetch/config.jsonc:此时 Roudix 只会安装 fastfetch。"
+msgstr ""
+"关闭后可保留你自己的 ~/.config/fastfetch/config.jsonc:此时 Roudix 只会安装 "
+"fastfetch。"
 
 #: roudix-switcher.py
 msgid "Layout preset"
@@ -2106,6 +2107,9 @@ msgstr "✗ 意外错误：{e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ 意外错误：{markup_escape_text}</span>"
+
+#~ msgid "Red panda head, multi-colour (use it with the Panda preset)"
+#~ msgstr "小熊猫头部,多色(配合 Panda 预设使用)"
 
 #~ msgid "Fedora kernel — nothing to enroll"
 #~ msgstr "Fedora 内核 — 无需注册密钥"

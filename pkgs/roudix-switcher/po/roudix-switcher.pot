@@ -1089,8 +1089,7 @@ msgid "Panda (head)"
 msgstr ""
 
 #: roudix-switcher.py
-msgid ""
-"Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo"
+msgid "Same layout, with nix + flatpak package counts"
 msgstr ""
 
 #: roudix-switcher.py
@@ -1126,7 +1125,7 @@ msgid "Roudix emblem"
 msgstr ""
 
 #: roudix-switcher.py
-msgid "Red panda head, multi-colour (use it with the Panda preset)"
+msgid "Red panda head, multi-colour"
 msgstr ""
 
 #: roudix-switcher.py

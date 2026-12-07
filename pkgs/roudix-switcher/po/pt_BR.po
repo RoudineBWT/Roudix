@@ -1147,9 +1147,8 @@ msgid "Panda (head)"
 msgstr "Panda (cabeça)"
 
 #: roudix-switcher.py
-msgid ""
-"Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo"
-msgstr "Mesmo layout, com a contagem de pacotes nix + flatpak. Combine com o logo ASCII do Panda"
+msgid "Same layout, with nix + flatpak package counts"
+msgstr "Mesmo layout, com a contagem de pacotes nix + flatpak"
 
 #: roudix-switcher.py
 msgid "730-day challenge with a progress bar"
@@ -1184,8 +1183,8 @@ msgid "Roudix emblem"
 msgstr "Emblema do Roudix"
 
 #: roudix-switcher.py
-msgid "Red panda head, multi-colour (use it with the Panda preset)"
-msgstr "Cabeça de panda-vermelho, multicolorida (use com o preset Panda)"
+msgid "Red panda head, multi-colour"
+msgstr "Cabeça de panda-vermelho, multicolorida"
 
 #: roudix-switcher.py
 msgid "Panda (hoodie)"
@@ -1682,7 +1681,9 @@ msgstr "Fastfetch"
 msgid ""
 "Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then "
 "only installs fastfetch."
-msgstr "Desative para manter seu próprio ~/.config/fastfetch/config.jsonc: o Roudix passa a instalar apenas o fastfetch."
+msgstr ""
+"Desative para manter seu próprio ~/.config/fastfetch/config.jsonc: o Roudix "
+"passa a instalar apenas o fastfetch."
 
 #: roudix-switcher.py
 msgid "Layout preset"
@@ -1703,7 +1704,9 @@ msgstr "Texto do rodapé"
 #: roudix-switcher.py
 msgid ""
 "Your own text on the last line of fastfetch. Leave it empty for a blank line."
-msgstr "Seu próprio texto na última linha do fastfetch. Deixe vazio para uma linha em branco."
+msgstr ""
+"Seu próprio texto na última linha do fastfetch. Deixe vazio para uma linha "
+"em branco."
 
 #: roudix-switcher.py
 msgid "Text"
@@ -2208,6 +2211,9 @@ msgstr "✗ Erro inesperado: {e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Erro inesperado: {markup_escape_text}</span>"
+
+#~ msgid "Red panda head, multi-colour (use it with the Panda preset)"
+#~ msgstr "Cabeça de panda-vermelho, multicolorida (use com o preset Panda)"
 
 #~ msgid "Fedora kernel — nothing to enroll"
 #~ msgstr "Kernel do Fedora — nada para registrar"

@@ -713,3 +713,9 @@ msgstr "كل التطبيقات"
 
 msgid "Other"
 msgstr "أخرى"
+
+msgid "Same layout, with nix + flatpak package counts"
+msgstr "نفس التخطيط، مع عدد حزم nix + flatpak"
+
+msgid "Red panda head, multi-colour"
+msgstr "رأس باندا حمراء متعدد الألوان"

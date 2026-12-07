@@ -713,3 +713,9 @@ msgstr "全部应用"
 
 msgid "Other"
 msgstr "其他"
+
+msgid "Same layout, with nix + flatpak package counts"
+msgstr "相同布局,显示 nix + flatpak 软件包数量"
+
+msgid "Red panda head, multi-colour"
+msgstr "小熊猫头部,多色"
