@@ -39,6 +39,8 @@ in
     "is_floating:1,app_id:^firefox$,title:^About Mozilla Firefox$"
 
     "tags:1,monitor:DP-1,app_id:^brave-origin-beta$"
+    # Chromium's PiP window title is "Picture in picture" (lowercase p/i).
+    "is_floating:1,is_global:1,app_id:^(brave-origin-beta|brave-browser)$,title:^Picture in picture$"
     "tags:9,monitor:DP-3,app_id:^brave-browser$"
 
     # Desktop / file / media apps

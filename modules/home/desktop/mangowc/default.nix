@@ -72,7 +72,8 @@ in
 
       autostart_sh = lib.concatStringsSep "\n" (
         lib.optional isNoctalia "noctalia"
-        ++ [ "discord" "openrgb" ]
+        ++ lib.optional (osConfig.roudix.discord != "none") "discord"
+        ++ lib.optional (osConfig.roudix.rgb == "openrgb") "openrgb"
       );
     };
 
@@ -85,7 +86,8 @@ in
 
     home.packages = integrationApps.desktopApps ++ (with pkgs; [
       awww
-      xwayland-satellite
+      # No xwayland-satellite: mango runs its own native Xwayland and never
+      # spawns the satellite (unlike niri), so it was dead weight here.
       playerctl
       wl-clipboard
       pwvucontrol
