@@ -1,0 +1,78 @@
+name: Update ISO flake.lock
+
+# Refreshes iso/roudix-installer/flake.lock and iso/flake.lock on dev; testing
+# and main get them through the usual syncs. GitHub only runs `schedule` (and
+# shows the manual button) for workflows present on the default branch (main).
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'  # tous les lundis à 04h00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: iso-lock
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@v3
+        with:
+          # Évite de rester bloqué sur un cache en panne
+          extra-conf: |
+            connect-timeout = 5
+            stalled-download-timeout = 30
+            download-attempts = 5
+
+      # The installer first: iso/ takes it as a path input.
+      - name: Update flake inputs
+        run: |
+          nix flake update --flake ./iso/roudix-installer --accept-flake-config
+          nix flake update --flake ./iso --accept-flake-config
+
+      - name: Check whether a lock changed
+        id: lock_status
+        run: |
+          if git diff --quiet -- iso/flake.lock iso/roudix-installer/flake.lock; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "ISO locks already up to date."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Validation gate: nothing is pushed if one of these fails. The ISO is
+      # only evaluated; build-iso.yml remains the full build.
+      - name: Build the installer
+        if: steps.lock_status.outputs.changed == 'true'
+        run: nix build ./iso/roudix-installer --accept-flake-config --no-link -L
+
+      # Same preparation as build-iso.yml: the ISO embeds the main flake.
+      - name: Evaluate the ISO
+        if: steps.lock_status.outputs.changed == 'true'
+        run: |
+          mkdir -p iso/roudix-cfg
+          rsync -a --exclude='iso/' --exclude='.git/' --exclude='result' . iso/roudix-cfg/
+          git add -f iso/roudix-cfg
+          nix eval --raw --accept-flake-config ./iso#packages.x86_64-linux.iso.drvPath
+          git rm -rqf --cached iso/roudix-cfg
+          rm -rf iso/roudix-cfg
+
+      - name: Commit and push
+        if: steps.lock_status.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update ISO flake.lock (auto)" -- iso/flake.lock iso/roudix-installer/flake.lock
+          # dev may have moved while we were building
+          git pull --rebase origin dev
+          git push origin dev
