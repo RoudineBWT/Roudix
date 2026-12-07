@@ -189,7 +189,7 @@ input से लिया जाता है — अभी nixpkgs में �
 ## ब्राउज़र
 
 - `roudix.browsers` विकल्प से कॉन्फ़िगर की जा सकने वाली ब्राउज़र सूची
-- `brave`, `helium` (x13-me/helium-nix के ज़रिए, DRM पैच शामिल — `helium` चुनने पर Widevine प्लेबैक `modules/home/apps/browser/helium-widevine.nix` के ज़रिए अपने-आप जुड़ जाता है), `vivaldi` (ffmpeg कोडेक के साथ), `firefox`, `librewolf`, `chromium`, या कोई भी न चाहिए तो `[]` को सपोर्ट करता है
+- `brave`, `helium` (Roudix-browser के ज़रिए — `helium` चुनने पर Widevine प्लेबैक `modules/home/apps/browser/helium-widevine.nix` के ज़रिए अपने-आप जुड़ जाता है), `vivaldi` (ffmpeg कोडेक के साथ), `firefox`, `librewolf`, `chromium`, या कोई भी न चाहिए तो `[]` को सपोर्ट करता है
 - Zen Browser `roudix.zen.enable = true` से अलग से उपलब्ध (डिफ़ॉल्ट रूप से बंद); चैनल `roudix.zen.variant` से चुना जा सकता है — `"twilight"` (डिफ़ॉल्ट) या `"beta"`
 
 ## अन्य

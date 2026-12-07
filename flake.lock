@@ -428,27 +428,6 @@
         "type": "github"
       }
     },
-    "helium": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796438057,
-        "narHash": "sha256-9Mae3LLBnufK+QZpssaVR1PKdp/oCkP8X83FRqlZrB4=",
-        "owner": "cowingtonpost1",
-        "repo": "helium-nix",
-        "rev": "528d2329ed2b0d6906c00e8ce9fcf398ccbec761",
-        "type": "github"
-      },
-      "original": {
-        "owner": "cowingtonpost1",
-        "ref": "rolling",
-        "repo": "helium-nix",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -1194,7 +1173,6 @@
         "cressida": "cressida",
         "dank-greeter": "dank-greeter",
         "dms": "dms",
-        "helium": "helium",
         "home-manager": "home-manager_2",
         "jovian": "jovian",
         "lanzaboote": "lanzaboote",
@@ -1238,7 +1216,7 @@
         "type": "github"
       },
       "original": {
-        "owner": "roudinebwt",
+        "owner": "RoudineBWT",
         "repo": "Roudix-browser",
         "type": "github"
       }
