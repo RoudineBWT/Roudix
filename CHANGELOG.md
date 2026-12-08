@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+---
+
+## [2026.12.08] - 2026-12-08
+
 ### ✨ Added
 
 - **Hyprland: `modules/home/hyprland-custom.nix`** (copy `hyprland-custom.nix.example`; gitignored and auto-imported by `local.nix` like `niri-custom.nix` / `umbriel-custom.nix` / `mango-custom.nix`). Its Lua block is written to `~/.config/hypr/config/custom.lua` and loaded last by `hyprland.lua`, so personal `hl.config()` / `hl.monitor()` / `hl.bind()` / `hl.window_rule()` no longer require editing the read-only copy of `dotfiles/hyprland/`. A syntax error in it now raises a notification instead of being swallowed.
