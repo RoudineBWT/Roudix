@@ -73,6 +73,8 @@ def _browsers():
         ("none", tr("None")),
         ("brave", "Brave"),
         ("helium", "Helium"),
+        ("ardia", "Ardia"),
+        ("ardia-nightly", "Ardia Nightly"),
         ("vivaldi", "Vivaldi"),
         ("firefox", "Firefox"),
         ("librewolf", "LibreWolf"),

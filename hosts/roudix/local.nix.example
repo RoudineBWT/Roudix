@@ -57,7 +57,7 @@
   roudix.mangowc.scratchpadApps = false;
 
   # ── Browser ───────────────────────────────────────────────────────────────
-  roudix.browsers = [];                  # [] = none. Pick any of: "brave", "brave-beta", "brave-nightly", "brave-origin", "brave-origin-beta", "brave-origin-nightly", "helium", "vivaldi", "firefox", "librewolf", "chromium", "google-chrome", "microsoft-edge", "ungoogled-chromium"
+  roudix.browsers = [];                  # [] = none. Pick any of: "brave", "brave-beta", "brave-nightly", "brave-origin", "brave-origin-beta", "brave-origin-nightly", "helium", "ardia", "ardia-nightly", "vivaldi", "firefox", "librewolf", "chromium", "google-chrome", "microsoft-edge", "ungoogled-chromium"
   roudix.zen.enable      = false;        # install Zen Browser (from zen-browser flake input)
   roudix.zen.variant     = "twilight"; # "twilight" (default) or "beta" — only used when Zen is enabled
   roudix.zen.sine.enable = false;      # true on the machine where you want Sine

@@ -33,6 +33,8 @@ let
     "brave-origin-beta"    = [ "brave-origin-beta.desktop" ];
     "brave-origin-nightly" = [ "brave-origin-nightly.desktop" ];
     "helium"               = [ "helium.desktop" "helium-browser.desktop" ];
+    "ardia"                = [ "ardia.desktop" ];
+    "ardia-nightly"        = [ "ardia.desktop" ];
     "vivaldi"              = [ "vivaldi-stable.desktop" ];
     "chromium"             = [ "chromium-browser.desktop" ];
     "ungoogled-chromium"   = [ "chromium-browser.desktop" ];

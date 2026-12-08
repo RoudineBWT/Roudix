@@ -221,7 +221,7 @@ in
           label = "Roudix Browser";
           exclude = [ "helium" ];  # same build as helium-tarball
           aliases = { brave-stable = "brave"; };
-          names = { helium-tarball = "Helium"; helium-appimage = "Helium (AppImage)"; };
+          names = { helium-tarball = "Helium"; helium-appimage = "Helium (AppImage)"; ardia = "Ardia"; ardia-nightly = "Ardia Nightly"; };
         };
         zen-browser = {
           label = "Zen Browser";

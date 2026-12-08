@@ -392,6 +392,8 @@ BROWSERS = [
     {"id": "brave-origin-beta",     "name": "Brave (Origin) Beta"},
     {"id": "brave-origin-nightly",  "name": "Brave (Origin) Nightly"},
     {"id": "helium",                "name": "Helium"},
+    {"id": "ardia",                 "name": "Ardia"},
+    {"id": "ardia-nightly",         "name": "Ardia Nightly"},
     {"id": "vivaldi",                "name": "Vivaldi"},
     {"id": "chromium",              "name": "Chromium"},
     {"id": "firefox",               "name": "Firefox"},
