@@ -192,17 +192,22 @@
         # Reduces the kernel's tendency to reclaim the VFS cache (dentries/inodes) vs the default (100)
         "vm.vfs_cache_pressure" = 50;
 
-        # Threshold (bytes) above which a process writing to disk starts flushing its own dirty data
-        "vm.dirty_bytes" = 268435456; # 256 MiB
+        # % of available memory that may be dirty before a writing process is
+        # throttled and has to flush its own dirty data (default 20). A ratio
+        # scales with RAM and lets fast NVMe drives absorb write bursts; slow
+        # disks (USB, removable, HDD, SD/eMMC) get a per-device cap instead
+        # (roudix.tuning.writebackLimits, core/tuning.nix).
+        # Do NOT set vm.dirty_bytes / vm.dirty_background_bytes as well: a
+        # non-zero *_bytes value silently overrides the matching ratio.
+        "vm.dirty_ratio" = 10;
 
         # Consecutive pages read at once from swap (default 3); 0 recommended for SSD/ZRAM swap
         "vm.page-cluster" = 0;
 
-        # Threshold (bytes) above which kernel flusher threads start writing in the background
-        "vm.dirty_background_bytes" = 67108864; # 64 MiB
-
-        # Interval (centiseconds) between flusher thread wakeups (default 500)
-        "vm.dirty_writeback_centisecs" = 1500;
+        # % of available memory that may be dirty before the background flusher
+        # threads start writing it out (default 10). CachyOS dropped its
+        # dirty_writeback_centisecs = 1500 at the same time: kernel default (500).
+        "vm.dirty_background_ratio" = 3;
 
         # Disables the NMI watchdog: faster boot/shutdown, slightly lower power draw
         "kernel.nmi_watchdog" = 0;

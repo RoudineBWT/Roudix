@@ -832,15 +832,16 @@ msgstr ""
 "plutôt que de geler)"
 
 #: roudix-switcher.py
-msgid "Per-device I/O schedulers (bfq / mq-deadline / kyber)"
-msgstr "Ordonnanceurs d'E/S par périphérique (bfq / mq-deadline / kyber)"
+msgid "Per-device I/O schedulers (bfq / mq-deadline / none)"
+msgstr "Ordonnanceurs d'E/S par périphérique (bfq / mq-deadline / none)"
 
 #: roudix-switcher.py
-msgid ""
-"Short service timeouts (15 s start / 10 s stop) and higher open-files limit"
-msgstr ""
-"Délais de service courts (15 s au démarrage / 10 s à l'arrêt) et limite de "
-"fichiers ouverts plus haute"
+msgid "Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"
+msgstr "Limiter le cache d'écriture des disques lents (USB, HDD, carte SD) pour les éjecter plus vite"
+
+#: roudix-switcher.py
+msgid "Short service stop timeout (10 s) and higher open-files limit"
+msgstr "Délai d'arrêt court pour les services (10 s) et limite de fichiers ouverts plus haute"
 
 #: roudix-switcher.py
 msgid "Many color schemes, follows Noctalia by default (default)"

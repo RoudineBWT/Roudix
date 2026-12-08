@@ -809,14 +809,16 @@ msgstr ""
 "يراقب systemd-oomd شرائح النظام والمستخدم (يُنهي تطبيقًا بدل تجمّد النظام)"
 
 #: roudix-switcher.py
-msgid "Per-device I/O schedulers (bfq / mq-deadline / kyber)"
-msgstr "جدولة الإدخال/الإخراج لكل جهاز (bfq / mq-deadline / kyber)"
+msgid "Per-device I/O schedulers (bfq / mq-deadline / none)"
+msgstr "جدولة الإدخال/الإخراج لكل جهاز (bfq / mq-deadline / none)"
 
 #: roudix-switcher.py
-msgid ""
-"Short service timeouts (15 s start / 10 s stop) and higher open-files limit"
-msgstr ""
-"مهل خدمات قصيرة (15 ثانية للبدء / 10 للإيقاف) وحد أعلى للملفات المفتوحة"
+msgid "Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"
+msgstr "تقييد ذاكرة الكتابة المؤقتة للأقراص البطيئة (USB، HDD، بطاقة SD) لإخراجها بشكل أسرع"
+
+#: roudix-switcher.py
+msgid "Short service stop timeout (10 s) and higher open-files limit"
+msgstr "مهلة إيقاف قصيرة للخدمات (10 ثوانٍ) وحد أعلى للملفات المفتوحة"
 
 #: roudix-switcher.py
 msgid "Many color schemes, follows Noctalia by default (default)"

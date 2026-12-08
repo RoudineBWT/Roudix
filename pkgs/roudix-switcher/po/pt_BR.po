@@ -830,15 +830,16 @@ msgstr ""
 "vez de travar)"
 
 #: roudix-switcher.py
-msgid "Per-device I/O schedulers (bfq / mq-deadline / kyber)"
-msgstr "Escalonadores de E/S por dispositivo (bfq / mq-deadline / kyber)"
+msgid "Per-device I/O schedulers (bfq / mq-deadline / none)"
+msgstr "Escalonadores de E/S por dispositivo (bfq / mq-deadline / none)"
 
 #: roudix-switcher.py
-msgid ""
-"Short service timeouts (15 s start / 10 s stop) and higher open-files limit"
-msgstr ""
-"Timeouts de serviço curtos (15 s para iniciar / 10 s para parar) e limite "
-"maior de arquivos abertos"
+msgid "Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"
+msgstr "Limitar o cache de gravação de discos lentos (USB, HDD, cartão SD) para ejetar mais rápido"
+
+#: roudix-switcher.py
+msgid "Short service stop timeout (10 s) and higher open-files limit"
+msgstr "Timeout de parada de serviço curto (10 s) e limite maior de arquivos abertos"
 
 #: roudix-switcher.py
 msgid "Many color schemes, follows Noctalia by default (default)"

@@ -808,13 +808,16 @@ msgstr ""
 "बंद करता है)"
 
 #: roudix-switcher.py
-msgid "Per-device I/O schedulers (bfq / mq-deadline / kyber)"
-msgstr "प्रति-डिवाइस I/O शेड्यूलर (bfq / mq-deadline / kyber)"
+msgid "Per-device I/O schedulers (bfq / mq-deadline / none)"
+msgstr "प्रति-डिवाइस I/O शेड्यूलर (bfq / mq-deadline / none)"
 
 #: roudix-switcher.py
-msgid ""
-"Short service timeouts (15 s start / 10 s stop) and higher open-files limit"
-msgstr "छोटे सर्विस टाइमआउट (शुरू 15 s / बंद 10 s) और खुली फ़ाइलों की ऊँची सीमा"
+msgid "Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"
+msgstr "धीमी डिस्क (USB, HDD, SD कार्ड) का राइट कैश सीमित करें ताकि उन्हें जल्दी निकाला जा सके"
+
+#: roudix-switcher.py
+msgid "Short service stop timeout (10 s) and higher open-files limit"
+msgstr "सर्विस बंद होने का छोटा टाइमआउट (10 s) और खुली फ़ाइलों की ऊँची सीमा"
 
 #: roudix-switcher.py
 msgid "Many color schemes, follows Noctalia by default (default)"

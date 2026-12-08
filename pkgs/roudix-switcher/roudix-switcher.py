@@ -888,9 +888,11 @@ TUNING_MASTER = [
 TUNING_TOGGLES = [
     {"id": "oomd",          "name": tr("systemd-oomd watches the system and user slices (kills an app instead of freezing)"),
      "key": "roudix.tuning.oomd.enable",          "default": True},
-    {"id": "ioSchedulers",  "name": tr("Per-device I/O schedulers (bfq / mq-deadline / kyber)"),
+    {"id": "ioSchedulers",  "name": tr("Per-device I/O schedulers (bfq / mq-deadline / none)"),
      "key": "roudix.tuning.ioSchedulers.enable",  "default": True},
-    {"id": "shortTimeouts", "name": tr("Short service timeouts (15 s start / 10 s stop) and higher open-files limit"),
+    {"id": "writebackLimits", "name": tr("Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"),
+     "key": "roudix.tuning.writebackLimits.enable", "default": True},
+    {"id": "shortTimeouts", "name": tr("Short service stop timeout (10 s) and higher open-files limit"),
      "key": "roudix.tuning.shortTimeouts.enable", "default": True},
 ]
 

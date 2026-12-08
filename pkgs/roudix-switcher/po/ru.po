@@ -829,16 +829,17 @@ msgstr ""
 "приложение вместо зависания)"
 
 #: roudix-switcher.py
-msgid "Per-device I/O schedulers (bfq / mq-deadline / kyber)"
+msgid "Per-device I/O schedulers (bfq / mq-deadline / none)"
 msgstr ""
-"Планировщики ввода-вывода для каждого устройства (bfq / mq-deadline / kyber)"
+"Планировщики ввода-вывода для каждого устройства (bfq / mq-deadline / none)"
 
 #: roudix-switcher.py
-msgid ""
-"Short service timeouts (15 s start / 10 s stop) and higher open-files limit"
-msgstr ""
-"Короткие тайм-ауты служб (15 с запуск / 10 с остановка) и больший лимит "
-"открытых файлов"
+msgid "Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"
+msgstr "Ограничить кэш записи медленных дисков (USB, HDD, SD-карта) для быстрого извлечения"
+
+#: roudix-switcher.py
+msgid "Short service stop timeout (10 s) and higher open-files limit"
+msgstr "Короткий тайм-аут остановки служб (10 с) и больший лимит открытых файлов"
 
 #: roudix-switcher.py
 msgid "Many color schemes, follows Noctalia by default (default)"

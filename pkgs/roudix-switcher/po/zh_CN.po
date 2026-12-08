@@ -797,13 +797,16 @@ msgid ""
 msgstr "systemd-oomd 监控系统和用户 slice（结束某个应用而不是卡死）"
 
 #: roudix-switcher.py
-msgid "Per-device I/O schedulers (bfq / mq-deadline / kyber)"
-msgstr "按设备选择 I/O 调度器（bfq / mq-deadline / kyber）"
+msgid "Per-device I/O schedulers (bfq / mq-deadline / none)"
+msgstr "按设备选择 I/O 调度器（bfq / mq-deadline / none）"
 
 #: roudix-switcher.py
-msgid ""
-"Short service timeouts (15 s start / 10 s stop) and higher open-files limit"
-msgstr "缩短服务超时（启动 15 秒 / 停止 10 秒）并提高打开文件数上限"
+msgid "Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"
+msgstr "限制慢速磁盘（USB、机械硬盘、SD 卡）的写入缓存，加快弹出"
+
+#: roudix-switcher.py
+msgid "Short service stop timeout (10 s) and higher open-files limit"
+msgstr "缩短服务停止超时（10 秒）并提高打开文件数上限"
 
 #: roudix-switcher.py
 msgid "Many color schemes, follows Noctalia by default (default)"
