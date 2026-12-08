@@ -719,3 +719,183 @@ msgstr "Та же раскладка, с числом пакетов nix + flatp
 
 msgid "Red panda head, multi-colour"
 msgstr "Голова красной панды, многоцветная"
+
+msgid "UEFI firmware"
+msgstr "Прошивка UEFI"
+
+msgid "This PC started in legacy BIOS mode. Secure Boot and EAC need UEFI."
+msgstr "Этот ПК загрузился в режиме устаревшего BIOS (legacy). Для Secure Boot и EAC нужен UEFI."
+
+msgid "TPM 2.0"
+msgstr "TPM 2.0"
+
+msgid "No TPM 2.0 found. EAC needs one: look for fTPM (AMD) or PTT (Intel) in the firmware setup and turn it on."
+msgstr "TPM 2.0 не найден. Он нужен для EAC: найдите fTPM (AMD) или PTT (Intel) в настройках прошивки и включите его."
+
+msgid "Limine bootloader"
+msgstr "Загрузчик Limine"
+
+msgid "The EAC entry needs the Limine bootloader. Switch to it in the Customizer first."
+msgstr "Для записи EAC нужен загрузчик Limine. Сначала переключитесь на него в «Настройке»."
+
+msgid "Signing keys"
+msgstr "Ключи подписи"
+
+msgid "Create the keys Roudix signs its bootloader with. Back up /var/lib/sbctl afterwards."
+msgstr "Создайте ключи, которыми Roudix подписывает свой загрузчик. После этого сделайте резервную копию /var/lib/sbctl."
+
+msgid "Create keys"
+msgstr "Создать ключи"
+
+msgid "EAC boot entry"
+msgstr "Запись загрузки EAC"
+
+msgid "Turn on the “NixOS EAC” entry and rebuild. This also puts the kernel vendor’s certificate next to your keys, so both can be enrolled in one go."
+msgstr "Включите запись «NixOS EAC» и пересоберите систему. Это также кладёт сертификат поставщика ядра рядом с вашими ключами, чтобы зарегистрировать оба сразу."
+
+msgid "Enable and rebuild"
+msgstr "Включить и пересобрать"
+
+msgid "Keys in the firmware"
+msgstr "Ключи в прошивке"
+
+msgid "The firmware is in Setup Mode: enroll your keys now. Microsoft’s are kept."
+msgstr "Прошивка находится в Setup Mode: зарегистрируйте свои ключи сейчас. Ключи Microsoft сохраняются."
+
+msgid "Enroll keys"
+msgstr "Зарегистрировать ключи"
+
+msgid "The firmware has to be in Setup Mode first. In its setup, clear (do not restore) the Secure Boot keys and leave Secure Boot off. Then start Roudix again and come back here."
+msgstr "Сначала прошивка должна быть в Setup Mode. В её настройках удалите (не восстанавливайте) ключи Secure Boot и оставьте Secure Boot выключенным. Затем снова запустите Roudix и вернитесь сюда."
+
+msgid "Restart into firmware setup"
+msgstr "Перезагрузиться в настройки прошивки"
+
+msgid "Signed bootloader"
+msgstr "Подписанный загрузчик"
+
+msgid "Turn on Secure Boot signing and rebuild, so the bootloader is signed with your keys."
+msgstr "Включите подпись Secure Boot и пересоберите систему, чтобы загрузчик был подписан вашими ключами."
+
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+msgid "Restart once with Secure Boot still off to check that Roudix starts normally. Then turn Secure Boot on in the firmware setup."
+msgstr "Перезагрузитесь один раз, оставив Secure Boot выключенным, и убедитесь, что Roudix запускается нормально. Затем включите Secure Boot в настройках прошивки."
+
+msgid "“NixOS EAC” boot entry"
+msgstr "Запись загрузки «NixOS EAC»"
+
+msgid "The entry is not in the firmware yet. Rebuild, and look for an eacnix warning in the build log."
+msgstr "Записи ещё нет в прошивке. Пересоберите систему и поищите предупреждение eacnix в журнале сборки."
+
+msgid "Rebuild"
+msgstr "Пересобрать"
+
+msgid "EAC service"
+msgstr "Служба EAC"
+
+msgid "Epic installs it the first time a protected game starts. Start the game from a graphical session: it asks for your password."
+msgstr "Epic устанавливает её при первом запуске защищённой игры. Запустите игру из графического сеанса: она запросит ваш пароль."
+
+msgid "Windows is installed: if it uses BitLocker, have its recovery key ready (aka.ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
+msgstr "Windows установлена: если она использует BitLocker, держите наготове ключ восстановления (aka.ms/myrecoverykey). После смены ключей Secure Boot она может его запросить."
+
+msgid "EAC"
+msgstr "EAC"
+
+msgid "Easy Anti-Cheat for Linux (v2) wants Secure Boot, a TPM 2.0 and a kernel signed by a well-known vendor. Roudix adds a separate “NixOS EAC” boot entry for it; your normal system is not touched. Epic has not confirmed yet that this setup is accepted."
+msgstr "Easy Anti-Cheat для Linux (v2) требует Secure Boot, TPM 2.0 и ядро, подписанное известным поставщиком. Для этого Roudix добавляет отдельную запись загрузки «NixOS EAC»; ваша обычная система не затрагивается. Epic пока не подтвердила, что такая конфигурация принимается."
+
+msgid "Kernel for the EAC entry"
+msgstr "Ядро для записи EAC"
+
+msgid "Whose signed kernel the “NixOS EAC” entry boots. Pick it before enabling the entry."
+msgstr "Подписанное ядро, которое загружает запись «NixOS EAC». Выберите его до включения записи."
+
+msgid "Check my setup"
+msgstr "Проверить мою конфигурацию"
+
+msgid "Setup steps"
+msgstr "Шаги настройки"
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid "Restart into EAC"
+msgstr "Перезагрузиться в EAC"
+
+msgid "Restarts once into the “NixOS EAC” entry. The next restart goes back to your normal system."
+msgstr "Один раз перезагружается в запись «NixOS EAC». Следующая перезагрузка вернёт вас в обычную систему."
+
+msgid "Restart"
+msgstr "Перезагрузить"
+
+msgid "Check the requirements"
+msgstr "Проверить требования"
+
+msgid "Run it while the “NixOS EAC” entry is running. It tests that boot against Epic’s published requirements."
+msgstr "Запустите, пока работает запись «NixOS EAC». Проверяет эту загрузку на соответствие требованиям, опубликованным Epic."
+
+msgid "Check the EAC requirements"
+msgstr "Проверка требований EAC"
+
+msgid "Could not run the command"
+msgstr "Не удалось выполнить команду"
+
+msgid "Checking… your password is needed to read the keys."
+msgstr "Проверка… для чтения ключей нужен ваш пароль."
+
+msgid "Timed out."
+msgstr "Время ожидания истекло."
+
+msgid "Authentication cancelled."
+msgstr "Аутентификация отменена."
+
+msgid "Could not read the setup state: {error}"
+msgstr "Не удалось прочитать состояние настройки: {error}"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Comes after the steps above."
+msgstr "Идёт после шагов выше."
+
+msgid "Everything is in place."
+msgstr "Всё на месте."
+
+msgid "This PC cannot use EAC for now (see below)."
+msgstr "Этот ПК пока не может использовать EAC (см. ниже)."
+
+msgid "Next step: {step}"
+msgstr "Следующий шаг: {step}"
+
+msgid "Check again"
+msgstr "Проверить снова"
+
+msgid "Enable the EAC boot entry"
+msgstr "Включить запись загрузки EAC"
+
+msgid "This turns on the “NixOS EAC” boot entry in your configuration and rebuilds the system. Your normal boot entry stays as it is. Continue?"
+msgstr "Это включит запись загрузки «NixOS EAC» в вашей конфигурации и пересоберёт систему. Ваша обычная запись загрузки останется без изменений. Продолжить?"
+
+msgid "Sign the bootloader"
+msgstr "Подписать загрузчик"
+
+msgid "This turns on Secure Boot signing in your configuration and rebuilds, so the bootloader is signed with your keys. Secure Boot stays off in the firmware until you turn it on yourself. Continue?"
+msgstr "Это включит подпись Secure Boot в вашей конфигурации и пересоберёт систему, чтобы загрузчик был подписан вашими ключами. Secure Boot в прошивке остаётся выключенным, пока вы сами его не включите. Продолжить?"
+
+msgid "Save your work first. The computer restarts straight into the firmware setup."
+msgstr "Сначала сохраните свою работу. Компьютер перезагрузится сразу в настройки прошивки."
+
+msgid "Could not update your configuration"
+msgstr "Не удалось обновить вашу конфигурацию"
+
+msgid "EAC restart not available"
+msgstr "Перезагрузка в EAC недоступна"
+
+msgid "roudix-eac-reboot was not found. Run `sudo eac-reboot` in a terminal instead."
+msgstr "roudix-eac-reboot не найден. Вместо этого выполните `sudo eac-reboot` в терминале."
+
+msgid "Save your work first. The computer restarts once into the “NixOS EAC” entry; the next restart goes back to your normal system."
+msgstr "Сначала сохраните свою работу. Компьютер один раз перезагрузится в запись «NixOS EAC»; следующая перезагрузка вернёт вас в обычную систему."

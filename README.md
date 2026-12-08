@@ -128,7 +128,7 @@ roudix/
     └── home/                        # Home Manager user-level modules
         ├── common.nix               # Shared home config
         ├── local.nix                # gitignored
-        ├── niri-custom.nix / umbriel-custom.nix / mango-custom.nix  # gitignored (personal compositor overrides)
+        ├── niri-custom.nix / umbriel-custom.nix / mango-custom.nix / hyprland-custom.nix  # gitignored (personal compositor overrides)
         ├── shell/                   # bash/fish/fastfetch + roudix-switch / -kernel-switch / -shell-switch
         ├── dev/                     # git, ssh, gitwatch (git.nix / ssh.nix are gitignored — copy the .example)
         ├── apps/                    # Home-side app config (browser/zen, media/spicetify, store…)
@@ -158,10 +158,9 @@ roudix/
 | zen-browser | [0xc000022070/zen-browser-flake](https://github.com/0xc000022070/zen-browser-flake) |
 | spicetify-nix | [Gerg-L/spicetify-nix](https://github.com/Gerg-L/spicetify-nix) |
 | millennium | [SteamClientHomebrew/Millennium](https://github.com/SteamClientHomebrew/Millennium) |
-| helium | [x13-me/helium-nix](https://github.com/x13-me/helium-nix) |
 | nix-flatpak | [gmodena/nix-flatpak](https://github.com/gmodena/nix-flatpak) |
 | plasma-manager | [nix-community/plasma-manager](https://github.com/nix-community/plasma-manager) |
-| brave | [roudinebwt/brave-preview](https://github.com/roudinebwt/brave-preview) |
+| roudix-browser | [RoudineBWT/Roudix-browser](https://github.com/RoudineBWT/Roudix-browser) |
 | roudix-caches | [RoudineBWT/Roudix-caches](https://github.com/RoudineBWT/Roudix-caches) |
 | nix-gaming-edge | [powerofthe69/nix-gaming-edge](https://github.com/powerofthe69/nix-gaming-edge) |
 | betterbird-nix | [TheAnachronism/betterbird-nix](https://github.com/TheAnachronism/betterbird-nix) |

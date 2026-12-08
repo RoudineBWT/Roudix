@@ -26,7 +26,10 @@ end
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER), { description = "File manager" })
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }), { description = "Toggle floating" })
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR), { description = "Calculator" })
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(launchPrefix .. MEDIA_PLAYER), { description = "Media player" })
+-- MEDIA_PLAYER vaut nil quand roudix.videoPlayer = "none" (config/nix-apps.lua).
+if MEDIA_PLAYER then
+    hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(launchPrefix .. MEDIA_PLAYER), { description = "Media player" })
+end
 hl.bind(mainMod .. " + Q", hl.dsp.window.close(), { description = "Close window" })
 
 -- 2. Media
@@ -145,4 +148,4 @@ local function toggleGameMode()
     hl.exec_cmd("notify-send 'Roudix' '" .. (gameModeOn and "Mode jeu activé" or "Mode jeu désactivé") .. "'")
 end
 
-hl.bind(mainMod .. " + SHIFT + G", toggleGameMode)
+hl.bind(mainMod .. " + SHIFT + G", toggleGameMode, { description = "Toggle game mode" })

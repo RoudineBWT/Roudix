@@ -190,7 +190,7 @@ Cressida — неофициальный нативный клиент Discord (C
 ## Браузер
 
 - Настраиваемый список браузеров через опцию `roudix.browsers`
-- Поддерживаются `brave`, `helium` (через x13-me/helium-nix, включает патч DRM — воспроизведение Widevine подключается автоматически через `modules/home/apps/browser/helium-widevine.nix` при выборе `helium`), `vivaldi` (с кодеками ffmpeg), `firefox`, `librewolf`, `chromium` или `[]`, если браузеры не нужны
+- Поддерживаются `brave`, `helium` (через Roudix-browser — воспроизведение Widevine подключается автоматически через `modules/home/apps/browser/helium-widevine.nix` при выборе `helium`), `vivaldi` (с кодеками ffmpeg), `firefox`, `librewolf`, `chromium` или `[]`, если браузеры не нужны
 - Zen Browser доступен отдельно через `roudix.zen.enable = true` (по умолчанию отключён); канал выбирается через `roudix.zen.variant` — `"twilight"` (по умолчанию) или `"beta"`
 
 ## Прочее

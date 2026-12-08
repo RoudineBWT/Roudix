@@ -190,7 +190,7 @@ input — 目前还不在 nixpkgs 中）或 `"geary"`（轻量级 GNOME 客户�
 ## 浏览器
 
 - 通过 `roudix.browsers` 选项配置浏览器列表
-- 支持 `brave`、`helium`（通过 x13-me/helium-nix，包含 DRM 补丁 — 选择 `helium` 时会通过 `modules/home/apps/browser/helium-widevine.nix` 自动接入 Widevine 播放）、`vivaldi`（带 ffmpeg 编解码器）、`firefox`、`librewolf`、`chromium`，或 `[]` 表示不安装
+- 支持 `brave`、`helium`（通过 Roudix-browser — 选择 `helium` 时会通过 `modules/home/apps/browser/helium-widevine.nix` 自动接入 Widevine 播放）、`vivaldi`（带 ffmpeg 编解码器）、`firefox`、`librewolf`、`chromium`，或 `[]` 表示不安装
 - Zen Browser 可通过 `roudix.zen.enable = true` 单独启用（默认关闭）；可通过 `roudix.zen.variant` 选择通道 — `"twilight"`（默认）或 `"beta"`
 
 ## 其他

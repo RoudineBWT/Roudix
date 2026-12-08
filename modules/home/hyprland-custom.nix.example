@@ -1,0 +1,41 @@
+{ ... }:
+{
+  # ── Personal Hyprland overrides ─────────────────────────────────────────
+  # Copy this file to hyprland-custom.nix (without .example) next to
+  # local.nix — auto-imported (see `imports` in local.nix), gitignored.
+  #
+  # Unlike niri / Umbriel (typed Nix attrsets), Hyprland is configured in Lua
+  # (dotfiles/hyprland/), so — like mango-custom.nix — the override is a block
+  # of text: the Lua below is written to ~/.config/hypr/config/custom.lua and
+  # loaded LAST by hyprland.lua, i.e. after every Roudix module.
+  #
+  # What that means in practice:
+  #  - hl.config({ ... }) : the last value wins, so this overrides the repo.
+  #  - hl.monitor({ ... }) on an output already set in monitors.lua : same.
+  #  - hl.bind(...) / hl.window_rule(...) : ADDED to the repo's. To replace a
+  #    bind already used by Roudix, unbind the key first (see `hl.unbind` in
+  #    the Hyprland wiki).
+  #  - TERMINAL / BROWSER / ... globals are already consumed by the binds when
+  #    this file runs: use roudix.terminal / roudix.browser.* instead.
+  #
+  # If this file has a syntax error, Hyprland shows a red notification at
+  # startup instead of silently ignoring it. Avoid two single quotes in a row
+  # and the dollar-brace sequence inside the text below (Nix string syntax).
+  xdg.configFile."hypr/config/custom.lua".text = ''
+    -- Example: an extra bind (same launch prefix as the repo's binds)
+    -- hl.bind("SUPER + SHIFT + V", hl.dsp.exec_cmd("uwsm app -- pavucontrol"), { description = "Volume control" })
+
+    -- Example: an extra window rule
+    -- hl.window_rule({ match = { class = "^(mpv)$" }, float = true, center = true })
+
+    -- Example: change a monitor's mode (run `hyprctl monitors` for the names)
+    -- hl.monitor({ output = "DP-1", mode = "3840x2160@144", position = "1920x0", scale = 1 })
+
+    -- Example: tweak a setting set elsewhere (gaps, rounding, opacity...)
+    -- hl.config({ general = { gaps_in = 0, gaps_out = 0 } })
+    -- hl.config({ decoration = { rounding = 8, active_opacity = 1.0, inactive_opacity = 1.0 } })
+
+    -- Example: turn VRR off everywhere (see config/misc.lua and monitors.lua)
+    -- hl.config({ misc = { vrr = 0 } })
+  '';
+}

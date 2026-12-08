@@ -38,7 +38,7 @@ grep -q '^## \[Unreleased\]' "$CHANGELOG" || { echo "release: no [Unreleased] se
 body=$(awk '
   /^## \[Unreleased\]/ { on = 1; next }
   on && /^## \[/       { exit }
-  on                   { print }
+  on && !/^---$/       { print }
 ' "$CHANGELOG" | sed -e '/./,$!d' | sed -e ':a' -e '/^\n*$/{$d;N;ba' -e '}')
 
 FALLBACK=0
@@ -48,7 +48,14 @@ if [ -z "${body//[[:space:]]/}" ]; then
     echo "release: [Unreleased] is empty and there is no previous tag — nothing to release."
     exit 0
   fi
-  body=$(git log --no-merges --format='%s' "$prev..HEAD" | grep -E '^(feat|fix)(\(|:|!)' | sed 's/^/- /' || true)
+  # "feat(scope): text" -> "- **scope** · text", grouped like the curated entries
+  section() {  # <commit type> <heading>
+    local lines
+    lines=$(git log --no-merges --format='%s' "$prev..HEAD" | grep -E "^$1(\(|:|!)" |
+      sed -E -e "s/^$1\(([^)]*)\)!?: */- **\1** · /" -e "s/^$1!?: */- /" || true)
+    [ -z "$lines" ] || printf '### %s\n\n%s\n\n' "$2" "$lines"
+  }
+  body=$(section feat '✨ Added'; section fix '🐛 Fixed')
   if [ -z "$body" ]; then
     echo "release: no [Unreleased] entry and no feat/fix commit since $prev — nothing to release."
     exit 0
@@ -69,8 +76,8 @@ printf '%s\n' "$body" > "$NOTES"
 tmp=$(mktemp)
 awk -v tag="${TAG#v}" -v date="$(date -u +%Y-%m-%d)" -v fb="$FALLBACK" -v notes="$NOTES" '
   !done && /^## \[Unreleased\]/ {
-    print; print ""; print "## [" tag "] - " date; done = 1
-    if (fb) { print ""; print "### Changed"; while ((getline l < notes) > 0) print l }  # commit-derived entries
+    print; print ""; print "---"; print ""; print "## [" tag "] - " date; done = 1
+    if (fb) { print ""; while ((getline l < notes) > 0) print l }  # commit-derived entries
     next
   }
   { print }

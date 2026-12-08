@@ -719,3 +719,183 @@ msgstr "Mesmo layout, com a contagem de pacotes nix + flatpak"
 
 msgid "Red panda head, multi-colour"
 msgstr "Cabeça de panda-vermelho, multicolorida"
+
+msgid "UEFI firmware"
+msgstr "Firmware UEFI"
+
+msgid "This PC started in legacy BIOS mode. Secure Boot and EAC need UEFI."
+msgstr "Este PC iniciou em modo BIOS legado (legacy). O Secure Boot e o EAC precisam de UEFI."
+
+msgid "TPM 2.0"
+msgstr "TPM 2.0"
+
+msgid "No TPM 2.0 found. EAC needs one: look for fTPM (AMD) or PTT (Intel) in the firmware setup and turn it on."
+msgstr "Nenhum TPM 2.0 encontrado. O EAC precisa de um: procure fTPM (AMD) ou PTT (Intel) na configuração do firmware e ative-o."
+
+msgid "Limine bootloader"
+msgstr "Gerenciador de inicialização Limine"
+
+msgid "The EAC entry needs the Limine bootloader. Switch to it in the Customizer first."
+msgstr "A entrada EAC precisa do gerenciador de inicialização Limine. Mude primeiro para ele no Personalizador."
+
+msgid "Signing keys"
+msgstr "Chaves de assinatura"
+
+msgid "Create the keys Roudix signs its bootloader with. Back up /var/lib/sbctl afterwards."
+msgstr "Crie as chaves com as quais o Roudix assina seu gerenciador de inicialização. Depois, faça backup de /var/lib/sbctl."
+
+msgid "Create keys"
+msgstr "Criar chaves"
+
+msgid "EAC boot entry"
+msgstr "Entrada de inicialização EAC"
+
+msgid "Turn on the “NixOS EAC” entry and rebuild. This also puts the kernel vendor’s certificate next to your keys, so both can be enrolled in one go."
+msgstr "Ative a entrada “NixOS EAC” e reconstrua o sistema. Isso também coloca o certificado do fornecedor do kernel junto das suas chaves, para registrar as duas de uma só vez."
+
+msgid "Enable and rebuild"
+msgstr "Ativar e reconstruir"
+
+msgid "Keys in the firmware"
+msgstr "Chaves no firmware"
+
+msgid "The firmware is in Setup Mode: enroll your keys now. Microsoft’s are kept."
+msgstr "O firmware está em Setup Mode: registre suas chaves agora. As da Microsoft são mantidas."
+
+msgid "Enroll keys"
+msgstr "Registrar chaves"
+
+msgid "The firmware has to be in Setup Mode first. In its setup, clear (do not restore) the Secure Boot keys and leave Secure Boot off. Then start Roudix again and come back here."
+msgstr "O firmware precisa estar em Setup Mode primeiro. Na configuração dele, apague (não restaure) as chaves do Secure Boot e deixe o Secure Boot desativado. Depois, inicie o Roudix novamente e volte aqui."
+
+msgid "Restart into firmware setup"
+msgstr "Reiniciar na configuração do firmware"
+
+msgid "Signed bootloader"
+msgstr "Gerenciador de inicialização assinado"
+
+msgid "Turn on Secure Boot signing and rebuild, so the bootloader is signed with your keys."
+msgstr "Ative a assinatura do Secure Boot e reconstrua o sistema, para que o gerenciador de inicialização seja assinado com suas chaves."
+
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+msgid "Restart once with Secure Boot still off to check that Roudix starts normally. Then turn Secure Boot on in the firmware setup."
+msgstr "Reinicie uma vez com o Secure Boot ainda desativado para verificar se o Roudix inicia normalmente. Depois, ative o Secure Boot na configuração do firmware."
+
+msgid "“NixOS EAC” boot entry"
+msgstr "Entrada de inicialização “NixOS EAC”"
+
+msgid "The entry is not in the firmware yet. Rebuild, and look for an eacnix warning in the build log."
+msgstr "A entrada ainda não está no firmware. Reconstrua o sistema e procure um aviso do eacnix no log de build."
+
+msgid "Rebuild"
+msgstr "Reconstruir"
+
+msgid "EAC service"
+msgstr "Serviço EAC"
+
+msgid "Epic installs it the first time a protected game starts. Start the game from a graphical session: it asks for your password."
+msgstr "A Epic o instala na primeira vez que um jogo protegido inicia. Inicie o jogo a partir de uma sessão gráfica: ele pede sua senha."
+
+msgid "Windows is installed: if it uses BitLocker, have its recovery key ready (aka.ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
+msgstr "O Windows está instalado: se ele usa BitLocker, deixe a chave de recuperação à mão (aka.ms/myrecoverykey). Alterar as chaves do Secure Boot pode fazer com que ele peça essa chave."
+
+msgid "EAC"
+msgstr "EAC"
+
+msgid "Easy Anti-Cheat for Linux (v2) wants Secure Boot, a TPM 2.0 and a kernel signed by a well-known vendor. Roudix adds a separate “NixOS EAC” boot entry for it; your normal system is not touched. Epic has not confirmed yet that this setup is accepted."
+msgstr "O Easy Anti-Cheat para Linux (v2) exige Secure Boot, um TPM 2.0 e um kernel assinado por um fornecedor reconhecido. O Roudix adiciona para isso uma entrada de inicialização “NixOS EAC” separada; seu sistema habitual não é alterado. A Epic ainda não confirmou que essa configuração é aceita."
+
+msgid "Kernel for the EAC entry"
+msgstr "Kernel da entrada EAC"
+
+msgid "Whose signed kernel the “NixOS EAC” entry boots. Pick it before enabling the entry."
+msgstr "O kernel assinado que a entrada “NixOS EAC” inicia. Escolha-o antes de ativar a entrada."
+
+msgid "Check my setup"
+msgstr "Verificar minha configuração"
+
+msgid "Setup steps"
+msgstr "Etapas da configuração"
+
+msgid "Ready"
+msgstr "Pronto"
+
+msgid "Restart into EAC"
+msgstr "Reiniciar no EAC"
+
+msgid "Restarts once into the “NixOS EAC” entry. The next restart goes back to your normal system."
+msgstr "Reinicia uma vez na entrada “NixOS EAC”. A reinicialização seguinte volta ao seu sistema habitual."
+
+msgid "Restart"
+msgstr "Reiniciar"
+
+msgid "Check the requirements"
+msgstr "Verificar os requisitos"
+
+msgid "Run it while the “NixOS EAC” entry is running. It tests that boot against Epic’s published requirements."
+msgstr "Execute enquanto a entrada “NixOS EAC” estiver em execução. Ele testa essa inicialização em relação aos requisitos publicados pela Epic."
+
+msgid "Check the EAC requirements"
+msgstr "Verificação dos requisitos do EAC"
+
+msgid "Could not run the command"
+msgstr "Não foi possível executar o comando"
+
+msgid "Checking… your password is needed to read the keys."
+msgstr "Verificando… sua senha é necessária para ler as chaves."
+
+msgid "Timed out."
+msgstr "Tempo esgotado."
+
+msgid "Authentication cancelled."
+msgstr "Autenticação cancelada."
+
+msgid "Could not read the setup state: {error}"
+msgstr "Não foi possível ler o estado da configuração: {error}"
+
+msgid "Done"
+msgstr "Concluído"
+
+msgid "Comes after the steps above."
+msgstr "Vem depois das etapas acima."
+
+msgid "Everything is in place."
+msgstr "Tudo está em ordem."
+
+msgid "This PC cannot use EAC for now (see below)."
+msgstr "Este PC não pode usar o EAC por enquanto (veja abaixo)."
+
+msgid "Next step: {step}"
+msgstr "Próxima etapa: {step}"
+
+msgid "Check again"
+msgstr "Verificar novamente"
+
+msgid "Enable the EAC boot entry"
+msgstr "Ativar a entrada de inicialização EAC"
+
+msgid "This turns on the “NixOS EAC” boot entry in your configuration and rebuilds the system. Your normal boot entry stays as it is. Continue?"
+msgstr "Isso ativa a entrada de inicialização “NixOS EAC” na sua configuração e reconstrói o sistema. Sua entrada de inicialização habitual continua como está. Continuar?"
+
+msgid "Sign the bootloader"
+msgstr "Assinar o gerenciador de inicialização"
+
+msgid "This turns on Secure Boot signing in your configuration and rebuilds, so the bootloader is signed with your keys. Secure Boot stays off in the firmware until you turn it on yourself. Continue?"
+msgstr "Isso ativa a assinatura do Secure Boot na sua configuração e reconstrói o sistema, para que o gerenciador de inicialização seja assinado com suas chaves. O Secure Boot continua desativado no firmware até que você mesmo o ative. Continuar?"
+
+msgid "Save your work first. The computer restarts straight into the firmware setup."
+msgstr "Salve seu trabalho primeiro. O computador reinicia diretamente na configuração do firmware."
+
+msgid "Could not update your configuration"
+msgstr "Não foi possível atualizar sua configuração"
+
+msgid "EAC restart not available"
+msgstr "Reinicialização no EAC indisponível"
+
+msgid "roudix-eac-reboot was not found. Run `sudo eac-reboot` in a terminal instead."
+msgstr "roudix-eac-reboot não foi encontrado. Execute `sudo eac-reboot` em um terminal."
+
+msgid "Save your work first. The computer restarts once into the “NixOS EAC” entry; the next restart goes back to your normal system."
+msgstr "Salve seu trabalho primeiro. O computador reinicia uma vez na entrada “NixOS EAC”; a reinicialização seguinte volta ao seu sistema habitual."

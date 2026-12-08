@@ -135,11 +135,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    helium = {
-      url = "github:cowingtonpost1/helium-nix/rolling";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix-flatpak = {
       url = "github:gmodena/nix-flatpak";
     };
@@ -150,9 +145,10 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    brave ={
-    url = "github:roudinebwt/brave-preview";
-    inputs.nixpkgs.follows = "nixpkgs";
+    # Brave channels (incl. Origin) and Helium
+    roudix-browser = {
+      url = "github:RoudineBWT/Roudix-browser";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     roudix-caches = {

@@ -57,6 +57,8 @@ Commands:
   firmware     Reboot into the firmware setup (to clear keys / turn Secure Boot on)
   verify       Check that the bootloader is signed (Limine, or systemd-boot and its
                kernel images) and point at the EAC check
+  steps        The EAC setup as machine-readable lines (used by roudix-welcome):
+               "<step>TAB<state>TAB<text>", then "nextTAB<step>" (or "ready")
   help         This text
 
   -y, --yes    Don't ask for confirmation
@@ -436,6 +438,111 @@ cmd_verify() {
   fi
 }
 
+# Machine-readable view of the EAC setup, for roudix-welcome's "EAC" page: one
+# "<id>\t<state>\t<text>" line per step, in the order they have to be done, then
+# "next\t<id>", the first step that isn't done ("ready" when all of them are).
+# States: ok, todo (can be done from the app), manual (needs the firmware setup),
+# blocked (this machine can't do EAC), info (nothing to do, never "next").
+# The ids are what the app translates and acts on; the text is English, for logs.
+steps_next=""
+
+step() {
+  printf '%s\t%s\t%s\n' "$1" "$2" "$3"
+  if [ -z "$steps_next" ] && [ "$2" != "ok" ] && [ "$2" != "info" ]; then
+    steps_next="$1"
+  fi
+}
+
+cmd_steps() {
+  local sb setup tpm own=0 ca_ok=1 cert=""
+  steps_next=""
+  sb="$(efi_byte "$efivars/SecureBoot-$global_guid")"
+  setup="$(efi_byte "$efivars/SetupMode-$global_guid")"
+  tpm="$(tpm_version)"
+
+  if ! is_uefi; then
+    step uefi blocked "Legacy BIOS/CSM boot: Secure Boot and EAC need UEFI."
+    printf 'next\t%s\n' "$steps_next"
+    return 0
+  fi
+  step uefi ok "UEFI firmware"
+
+  if [ "$tpm" != "2" ]; then
+    step tpm blocked "No TPM 2.0 found: EAC Linux v2 needs one (look for fTPM / PTT in the firmware setup)."
+    printf 'next\t%s\n' "$steps_next"
+    return 0
+  fi
+  step tpm ok "TPM 2.0"
+
+  if [ "$(current_loader)" != "limine" ]; then
+    step bootloader blocked "The EAC entry needs the Limine bootloader (roudix.boot.bootloader = \"limine\")."
+    printf 'next\t%s\n' "$steps_next"
+    return 0
+  fi
+  step bootloader ok "Limine bootloader"
+
+  if keys_exist; then
+    step keys ok "sbctl keys created"
+  else
+    step keys todo "Create the sbctl signing keys"
+  fi
+
+  # The vendor's CA has to be next to the keys BEFORE they are enrolled
+  # (roudix.boot.eac does that on rebuild), or enrolling again is needed.
+  if vendor_ca; then cert="$custom_db_dir/$ca_file"; fi
+  if [ "$cfg_eac" != "true" ]; then
+    step eac_config todo "Enable roudix.boot.eac and rebuild"
+  elif [ -n "$cert" ] && [ ! -r "$cert" ]; then
+    step eac_config todo "Rebuild: the $ca_label CA isn't next to the keys yet"
+  else
+    step eac_config ok "roudix.boot.eac is on${cfg_eac_vendor:+ ($cfg_eac_vendor)}"
+  fi
+
+  if has_entry 'Windows Boot Manager'; then
+    step windows info "Windows is installed: have its BitLocker recovery key ready."
+  fi
+
+  if own_keys_enrolled; then own=1; fi
+  if [ -n "$cert" ] && ! cert_in_db "$cert"; then ca_ok=0; fi
+  if [ "$own" -eq 1 ] && [ "$ca_ok" -eq 1 ]; then
+    step enroll ok "Your keys${cert:+ and the $ca_label CA} are in the firmware"
+  elif [ "$setup" = "1" ]; then
+    step enroll todo "The firmware is in Setup Mode: enroll the keys"
+  elif [ "$own" -eq 1 ]; then
+    step enroll manual "Your keys are enrolled but the $ca_label CA isn't: Setup Mode again, then enroll"
+  else
+    step enroll manual "Put the firmware in Setup Mode (clear the Secure Boot keys, leave Secure Boot off)"
+  fi
+
+  if [ "$cfg_secureboot" != "true" ]; then
+    step sign todo "Enable roudix.boot.secureBoot and rebuild"
+  elif limine_signed; then
+    step sign ok "Limine is signed"
+  else
+    step sign todo "Limine isn't signed yet: rebuild"
+  fi
+
+  if [ "$sb" = "1" ]; then
+    step secureboot ok "Secure Boot is on"
+  else
+    step secureboot manual "Reboot once with Secure Boot off to check Roudix starts, then turn it on in the firmware"
+  fi
+
+  if has_entry 'NixOS EAC'; then
+    step entry ok "\"NixOS EAC\" boot entry present"
+  else
+    step entry todo "No \"NixOS EAC\" firmware entry: rebuild and read the eacnix warnings"
+  fi
+
+  if [ -x "$eac_bin" ]; then
+    step service ok "EAC service installed"
+  else
+    step service info "Epic's installer adds the EAC service the first time a protected game starts"
+  fi
+
+  printf 'next\t%s\n' "${steps_next:-ready}"
+}
+
 # ── main ────────────────────────────────────────────────────────────────────
 
 args=()
@@ -461,5 +568,6 @@ case "$command_name" in
   enroll)      cmd_enroll ;;
   firmware)    cmd_firmware ;;
   verify)      cmd_verify ;;
+  steps)       cmd_steps ;;
   *)           usage >&2; exit 2 ;;
 esac

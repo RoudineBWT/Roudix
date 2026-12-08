@@ -9,7 +9,7 @@
 #   roudix.store.flatpakRemotes : extra Flatpak remotes (name -> { url; label; }) the store should offer
 #   roudix.store.systemFlakePackages : "<flake>#<attr>" references installed system-wide, taken
 #                                 from the flake inputs' `packages.<system>.<attr>`
-#                                 (e.g. "roudix-caches#faugus", "brave#brave-nightly")
+#                                 (e.g. "roudix-caches#faugus", "roudix-browser#brave-nightly")
 #   roudix.store.flakeSources   : which flake inputs the store offers, and how (see below). The
 #                                 resulting catalog is written to /etc/roudix-store/flake-catalog.json,
 #                                 which roudix-store reads: it never has to evaluate a flake itself.
@@ -30,9 +30,13 @@ let
        else lib.warn "roudix-store: '${name}' not found in nixpkgs, skipped" null;
 
   # "<flake>#<attr>" -> inputs.<flake>.packages.<system>.<attr>
+  # inputs that were merged into another one: refs already written in local.nix keep working
+  renamedInputs = { brave = "roudix-browser"; helium = "roudix-browser"; };
+
   resolveFlake = ref:
     let
-      parts = lib.splitString "#" ref;
+      raw = lib.splitString "#" ref;
+      parts = [ (renamedInputs.${lib.head raw} or (lib.head raw)) ] ++ lib.tail raw;
       r = builtins.tryEval (lib.attrByPath [ (lib.elemAt parts 0) "packages" system (lib.elemAt parts 1) ] null inputs);
     in if lib.length parts == 2 && r.success && r.value != null
        then r.value
@@ -213,18 +217,16 @@ in
           exclude = [ "scxctl" ];  # scxctl backs roudix-scheduler
           aliases = { faugus = "faugus-launcher"; };
         };
-        brave = {
-          label = "Brave Previews";
+        roudix-browser = {
+          label = "Roudix Browser";
+          exclude = [ "helium" ];  # same build as helium-tarball
           aliases = { brave-stable = "brave"; };
+          names = { helium-tarball = "Helium"; helium-appimage = "Helium (AppImage)"; };
         };
         zen-browser = {
           label = "Zen Browser";
           only = [ "beta" "twilight" "twilight-official" ];
           names = { beta = "Zen Browser (beta)"; twilight = "Zen Browser (twilight)"; twilight-official = "Zen Browser (twilight official)"; };
-        };
-        helium = {
-          label = "Helium";
-          names = { helium-tarball = "Helium"; helium-appimage = "Helium (AppImage)"; };
         };
         betterbird-nix = { label = "Betterbird"; };
         millennium = { label = "Millennium"; };

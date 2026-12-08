@@ -100,9 +100,9 @@ Hyprland n'a pas de version flake dans Roudix : il vient toujours de nixpkgs.
 
 Niri et Umbriel sont configurés nativement en Nix (`programs.niri.settings` / `programs.umbriel.settings`) — de vrais attrsets typés, pas un fichier texte généré. Cela veut dire que les surcharges sont juste du Nix : ajouter une clé qui n'existe pas encore se fusionne automatiquement ; toucher une clé déjà définie par le dépôt (même sortie, même raccourci) nécessite `lib.mkForce`, sinon Nix refusera de build avec une erreur de « définitions conflictuelles ».
 
-MangoWC et Hyprland restent basés sur du texte (voir ci-dessous).
+MangoWC et Hyprland restent basés sur du texte (voir ci-dessous) ; tous deux ont un fichier personnel dédié (`mango-custom.nix`, `hyprland-custom.nix`).
 
-Vous pouvez mettre les surcharges directement dans `modules/home/local.nix`, mais si vous personnalisez beaucoup un compositeur, un fichier dédié garde les choses plus propres — `modules/home/local.nix` importe automatiquement `modules/home/niri-custom.nix`, `modules/home/umbriel-custom.nix` et `modules/home/mango-custom.nix` s'ils existent (copiez le fichier `*.example` correspondant pour démarrer ; ils sont ignorés par git comme `local.nix`).
+Vous pouvez mettre les surcharges directement dans `modules/home/local.nix`, mais si vous personnalisez beaucoup un compositeur, un fichier dédié garde les choses plus propres — `modules/home/local.nix` importe automatiquement `modules/home/niri-custom.nix`, `modules/home/umbriel-custom.nix`, `modules/home/mango-custom.nix` et `modules/home/hyprland-custom.nix` s'ils existent (copiez le fichier `*.example` correspondant pour démarrer ; ils sont ignorés par git comme `local.nix`).
 
 **Niri**
 
@@ -157,7 +157,7 @@ xdg.configFile."mango/user.conf".text = lib.mkForce ''
 
 Comme c'est un gros bloc de texte plutôt que quelques lignes Nix, ça a plus sa place dans son propre fichier — voir `modules/home/mango-custom.nix.example`.
 
-**Hyprland utilise maintenant une configuration Lua modulaire fournie dans `dotfiles/hyprland/`.** Le fichier d'entrée est `dotfiles/hyprland/hyprland.lua`, qui charge les modules `config/` pour les écrans, layouts, animations, binds, règles de fenêtres et intégrations shell. Nix copie cet arbre tel quel dans `~/.config/hypr/`.
+**Hyprland utilise maintenant une configuration Lua modulaire fournie dans `dotfiles/hyprland/`.** Le fichier d'entrée est `dotfiles/hyprland/hyprland.lua`, qui charge les modules `config/` pour les écrans, layouts, animations, binds, règles de fenêtres et intégrations shell. Nix copie cet arbre tel quel dans `~/.config/hypr/` (ce sont des liens en lecture seule vers le store : les changements personnels passent par `hyprland-custom.nix`, voir plus bas).
 
 La configuration actuelle cible Hyprland 0.55+ et utilise les layouts natifs `dwindle`, `master` et `scrolling`. Le module Nix génère un petit chargeur `config/nix-plugins.lua` avant le point d'entrée ; `borders-plus-plus` est inclus dans la configuration Roudix. Le bloc `dynamic_cursors` reste optionnel et ne s'applique que si le plugin est présent.
 
@@ -165,11 +165,13 @@ La configuration actuelle cible Hyprland 0.55+ et utilise les layouts natifs `dw
 
 Les valeurs propres à la machine (sorties `DP-1`/`DP-3`, écran principal, applications par défaut, clavier, etc.) se trouvent dans `dotfiles/hyprland/config/`. Modifiez-les directement si vous versionnez votre configuration avec Roudix.
 
-Pour une surcharge personnelle sans modifier les fichiers suivis par git, utilisez `modules/home/local.nix` avec `xdg.configFile."hypr/..."` et `lib.mkForce`.
+Pour une surcharge personnelle sans modifier les fichiers suivis par git, copiez `modules/home/hyprland-custom.nix.example` en `modules/home/hyprland-custom.nix` (ignoré par git, importé automatiquement par `local.nix`, comme ceux de niri / Umbriel / MangoWC). Son bloc Lua est écrit dans `~/.config/hypr/config/custom.lua` et chargé **en dernier** par `hyprland.lua` : `hl.config()` / `hl.monitor()` y remplacent les valeurs du dépôt, `hl.bind()` / `hl.window_rule()` s'ajoutent aux leurs. Une erreur de syntaxe dans ce fichier affiche une notification rouge au démarrage.
+
+Le terminal, le gestionnaire de fichiers, les navigateurs et le lecteur vidéo suivent `roudix.terminal`, `roudix.fileManager`, `roudix.browser.*` et `roudix.videoPlayer` (fichier généré `config/nix-apps.lua`) : modifiez ces options plutôt que les binds.
 
 > Après une modification de la configuration Lua, utilisez `rebuild`. Un redémarrage de session peut être nécessaire pour les changements de shell ou d'environnement.
 
-> Voir `modules/home/niri-custom.nix.example`, `modules/home/umbriel-custom.nix.example`, `modules/home/mango-custom.nix.example` et `modules/home/local.nix.example` pour la liste complète des exemples.
+> Voir `modules/home/niri-custom.nix.example`, `modules/home/umbriel-custom.nix.example`, `modules/home/mango-custom.nix.example`, `modules/home/hyprland-custom.nix.example` et `modules/home/local.nix.example` pour la liste complète des exemples.
 
 ---
 

@@ -14,4 +14,9 @@ hl.on("hyprland.start", function()
     if os.getenv("ROUDIX_HYPR_START_DISCORD") == "1" then
         hl.exec_cmd("discord")
     end
+
+    -- roudix.rgb = "openrgb" (comme mangowc/default.nix)
+    if os.getenv("ROUDIX_HYPR_START_OPENRGB") == "1" then
+        hl.exec_cmd("openrgb")
+    end
 end)

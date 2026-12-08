@@ -5,6 +5,10 @@ let
   integrationApps = import ../_integration-apps.nix { inherit pkgs osConfig; };
   shellType = osConfig.roudix.desktop.shell or "noctalia";
   isNoctalia = shellType == "noctalia";
+  terminalCmd = osConfig.roudix.terminal or "ghostty";
+  # Discord is only installed when roudix.discord != "none"
+  # (modules/home/apps/communication/discord.nix).
+  startDiscord = (osConfig.roudix.discord or "vencord") != "none";
 in
 {
   programs.niri.settings = {
@@ -13,8 +17,7 @@ in
     hotkey-overlay.skip-at-startup = true;
 
     # Lets Noctalia notification actions / window activation work
-    # (docs.noctalia.dev compositor-settings/niri). Check the exact option
-    # shape against the niri-flake schema.
+    # (docs.noctalia.dev compositor-settings/niri).
     debug.honor-xdg-activation-with-invalid-serial = [ ];
 
     # Hot corner (top-left toggles the overview) — niri's equivalent of
@@ -30,18 +33,17 @@ in
 
     environment = {
       LD_PRELOAD = "";
-      MOZ_ENABLE_WAYLAND = "1";
       XDG_SESSION_TYPE = "wayland";
       XDG_CURRENT_DESKTOP = "niri";
       XDG_SESSION_DESKTOP = "niri";
       MOZ_DBUS_REMOTE = "1";
-      GDK_BACKEND = "wayland";
       QT_AUTO_SCREEN_SCALE_FACTOR = "1";
       QT_WAYLAND_FORCE_DPI = "physical";
-      EGL_PLATFORM = "wayland";
-      CLUTTER_BACKEND = "wayland";
-      TERM = "ghostty";
-      TERMINAL = "ghostty";
+      # No EGL_PLATFORM / GDK_BACKEND / CLUTTER_BACKEND / MOZ_ENABLE_WAYLAND
+      # here: forcing them session-wide breaks X11 (XWayland) apps that use
+      # EGL (Steam, Proton...), and GTK / Qt / Firefox / Electron already pick
+      # Wayland on their own. TERM is set by the terminal itself.
+      TERMINAL = terminalCmd;
       _JAVA_AWT_WM_NONREPARENTING = "1";
       ELECTRON_OZONE_PLATFORM_HINT = "auto";
       # Recommended by epireyn/niri-flake for Electron apps (VS Code,
@@ -68,8 +70,8 @@ in
       [
         # xwayland-satellite is NOT spawned here: niri >= 25.08 starts it on
         # demand when it's in PATH (home.packages, default.nix).
-        { command = [ "discord" ]; }
       ]
+      ++ lib.optional startDiscord { command = [ "discord" ]; }
       ++ (if isNoctalia then [
         { command = [ "noctalia" ]; }
       ] else [

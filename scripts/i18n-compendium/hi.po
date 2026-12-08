@@ -719,3 +719,183 @@ msgstr "वही लेआउट, nix + flatpak पैकेज की गि�
 
 msgid "Red panda head, multi-colour"
 msgstr "रेड पांडा का सिर, बहुरंगी"
+
+msgid "UEFI firmware"
+msgstr "UEFI फ़र्मवेयर"
+
+msgid "This PC started in legacy BIOS mode. Secure Boot and EAC need UEFI."
+msgstr "यह PC लेगेसी BIOS मोड में चालू हुआ। Secure Boot और EAC के लिए UEFI ज़रूरी है।"
+
+msgid "TPM 2.0"
+msgstr "TPM 2.0"
+
+msgid "No TPM 2.0 found. EAC needs one: look for fTPM (AMD) or PTT (Intel) in the firmware setup and turn it on."
+msgstr "कोई TPM 2.0 नहीं मिला। EAC को इसकी ज़रूरत है: फ़र्मवेयर सेटअप में fTPM (AMD) या PTT (Intel) खोजें और उसे चालू करें।"
+
+msgid "Limine bootloader"
+msgstr "Limine बूटलोडर"
+
+msgid "The EAC entry needs the Limine bootloader. Switch to it in the Customizer first."
+msgstr "EAC एंट्री के लिए Limine बूटलोडर चाहिए। पहले कस्टमाइज़र में उस पर स्विच करें।"
+
+msgid "Signing keys"
+msgstr "साइनिंग कीज़"
+
+msgid "Create the keys Roudix signs its bootloader with. Back up /var/lib/sbctl afterwards."
+msgstr "वे कीज़ बनाएँ जिनसे Roudix अपने बूटलोडर को साइन करता है। फिर /var/lib/sbctl का बैकअप लें।"
+
+msgid "Create keys"
+msgstr "कीज़ बनाएँ"
+
+msgid "EAC boot entry"
+msgstr "EAC बूट एंट्री"
+
+msgid "Turn on the “NixOS EAC” entry and rebuild. This also puts the kernel vendor’s certificate next to your keys, so both can be enrolled in one go."
+msgstr "“NixOS EAC” एंट्री चालू करें और सिस्टम को रीबिल्ड करें। इससे कर्नेल वेंडर का सर्टिफ़िकेट भी आपकी कीज़ के साथ रखा जाता है, ताकि दोनों एक साथ एनरोल किए जा सकें।"
+
+msgid "Enable and rebuild"
+msgstr "चालू करें और रीबिल्ड करें"
+
+msgid "Keys in the firmware"
+msgstr "फ़र्मवेयर में कीज़"
+
+msgid "The firmware is in Setup Mode: enroll your keys now. Microsoft’s are kept."
+msgstr "फ़र्मवेयर Setup Mode में है: अभी अपनी कीज़ एनरोल करें। Microsoft की कीज़ बनी रहती हैं।"
+
+msgid "Enroll keys"
+msgstr "कीज़ एनरोल करें"
+
+msgid "The firmware has to be in Setup Mode first. In its setup, clear (do not restore) the Secure Boot keys and leave Secure Boot off. Then start Roudix again and come back here."
+msgstr "पहले फ़र्मवेयर का Setup Mode में होना ज़रूरी है। उसके सेटअप में Secure Boot की कीज़ मिटाएँ (रीस्टोर न करें) और Secure Boot बंद रखें। फिर Roudix दोबारा शुरू करें और यहाँ लौट आएँ।"
+
+msgid "Restart into firmware setup"
+msgstr "फ़र्मवेयर सेटअप में रीस्टार्ट करें"
+
+msgid "Signed bootloader"
+msgstr "साइन किया हुआ बूटलोडर"
+
+msgid "Turn on Secure Boot signing and rebuild, so the bootloader is signed with your keys."
+msgstr "Secure Boot साइनिंग चालू करें और रीबिल्ड करें, ताकि बूटलोडर आपकी कीज़ से साइन हो।"
+
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+msgid "Restart once with Secure Boot still off to check that Roudix starts normally. Then turn Secure Boot on in the firmware setup."
+msgstr "Secure Boot बंद रखकर एक बार रीस्टार्ट करें, यह जाँचने के लिए कि Roudix सामान्य रूप से शुरू होता है। फिर फ़र्मवेयर सेटअप में Secure Boot चालू करें।"
+
+msgid "“NixOS EAC” boot entry"
+msgstr "“NixOS EAC” बूट एंट्री"
+
+msgid "The entry is not in the firmware yet. Rebuild, and look for an eacnix warning in the build log."
+msgstr "यह एंट्री अभी फ़र्मवेयर में नहीं है। रीबिल्ड करें और बिल्ड लॉग में eacnix की चेतावनी देखें।"
+
+msgid "Rebuild"
+msgstr "रीबिल्ड करें"
+
+msgid "EAC service"
+msgstr "EAC सेवा"
+
+msgid "Epic installs it the first time a protected game starts. Start the game from a graphical session: it asks for your password."
+msgstr "Epic इसे तब इंस्टॉल करता है जब पहली बार कोई सुरक्षित गेम शुरू होता है। गेम को ग्राफ़िकल सेशन से शुरू करें: वह आपका पासवर्ड माँगेगा।"
+
+msgid "Windows is installed: if it uses BitLocker, have its recovery key ready (aka.ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
+msgstr "Windows इंस्टॉल है: अगर वह BitLocker इस्तेमाल करता है, तो उसकी रिकवरी कुंजी तैयार रखें (aka.ms/myrecoverykey)। Secure Boot की कीज़ बदलने पर वह इसे माँग सकता है।"
+
+msgid "EAC"
+msgstr "EAC"
+
+msgid "Easy Anti-Cheat for Linux (v2) wants Secure Boot, a TPM 2.0 and a kernel signed by a well-known vendor. Roudix adds a separate “NixOS EAC” boot entry for it; your normal system is not touched. Epic has not confirmed yet that this setup is accepted."
+msgstr "Linux के लिए Easy Anti-Cheat (v2) को Secure Boot, TPM 2.0 और किसी जाने-माने वेंडर द्वारा साइन किया गया कर्नेल चाहिए। इसके लिए Roudix एक अलग “NixOS EAC” बूट एंट्री जोड़ता है; आपका सामान्य सिस्टम नहीं छुआ जाता। Epic ने अभी तक पुष्टि नहीं की है कि यह सेटअप स्वीकार किया जाता है।"
+
+msgid "Kernel for the EAC entry"
+msgstr "EAC एंट्री के लिए कर्नेल"
+
+msgid "Whose signed kernel the “NixOS EAC” entry boots. Pick it before enabling the entry."
+msgstr "किसका साइन किया हुआ कर्नेल “NixOS EAC” एंट्री बूट करती है। एंट्री चालू करने से पहले इसे चुनें।"
+
+msgid "Check my setup"
+msgstr "मेरा सेटअप जाँचें"
+
+msgid "Setup steps"
+msgstr "सेटअप के चरण"
+
+msgid "Ready"
+msgstr "तैयार"
+
+msgid "Restart into EAC"
+msgstr "EAC में रीस्टार्ट करें"
+
+msgid "Restarts once into the “NixOS EAC” entry. The next restart goes back to your normal system."
+msgstr "एक बार “NixOS EAC” एंट्री में रीस्टार्ट होता है। अगला रीस्टार्ट आपके सामान्य सिस्टम में लौट जाता है।"
+
+msgid "Restart"
+msgstr "रीस्टार्ट करें"
+
+msgid "Check the requirements"
+msgstr "ज़रूरतें जाँचें"
+
+msgid "Run it while the “NixOS EAC” entry is running. It tests that boot against Epic’s published requirements."
+msgstr "इसे तब चलाएँ जब “NixOS EAC” एंट्री चल रही हो। यह उस बूट को Epic की प्रकाशित ज़रूरतों के हिसाब से परखता है।"
+
+msgid "Check the EAC requirements"
+msgstr "EAC की ज़रूरतों की जाँच"
+
+msgid "Could not run the command"
+msgstr "कमांड नहीं चल सका"
+
+msgid "Checking… your password is needed to read the keys."
+msgstr "जाँच हो रही है… कीज़ पढ़ने के लिए आपका पासवर्ड चाहिए।"
+
+msgid "Timed out."
+msgstr "समय समाप्त हो गया।"
+
+msgid "Authentication cancelled."
+msgstr "प्रमाणीकरण रद्द किया गया।"
+
+msgid "Could not read the setup state: {error}"
+msgstr "सेटअप की स्थिति नहीं पढ़ी जा सकी: {error}"
+
+msgid "Done"
+msgstr "हो गया"
+
+msgid "Comes after the steps above."
+msgstr "यह ऊपर के चरणों के बाद आता है।"
+
+msgid "Everything is in place."
+msgstr "सब कुछ तैयार है।"
+
+msgid "This PC cannot use EAC for now (see below)."
+msgstr "यह PC फ़िलहाल EAC इस्तेमाल नहीं कर सकता (नीचे देखें)।"
+
+msgid "Next step: {step}"
+msgstr "अगला चरण: {step}"
+
+msgid "Check again"
+msgstr "फिर से जाँचें"
+
+msgid "Enable the EAC boot entry"
+msgstr "EAC बूट एंट्री चालू करें"
+
+msgid "This turns on the “NixOS EAC” boot entry in your configuration and rebuilds the system. Your normal boot entry stays as it is. Continue?"
+msgstr "इससे आपकी कॉन्फ़िगरेशन में “NixOS EAC” बूट एंट्री चालू होती है और सिस्टम रीबिल्ड होता है। आपकी सामान्य बूट एंट्री जैसी है वैसी ही रहती है। जारी रखें?"
+
+msgid "Sign the bootloader"
+msgstr "बूटलोडर साइन करें"
+
+msgid "This turns on Secure Boot signing in your configuration and rebuilds, so the bootloader is signed with your keys. Secure Boot stays off in the firmware until you turn it on yourself. Continue?"
+msgstr "इससे आपकी कॉन्फ़िगरेशन में Secure Boot साइनिंग चालू होती है और सिस्टम रीबिल्ड होता है, ताकि बूटलोडर आपकी कीज़ से साइन हो। जब तक आप खुद चालू नहीं करते, फ़र्मवेयर में Secure Boot बंद रहता है। जारी रखें?"
+
+msgid "Save your work first. The computer restarts straight into the firmware setup."
+msgstr "पहले अपना काम सेव करें। कंप्यूटर सीधे फ़र्मवेयर सेटअप में रीस्टार्ट होता है।"
+
+msgid "Could not update your configuration"
+msgstr "आपकी कॉन्फ़िगरेशन अपडेट नहीं हो सकी"
+
+msgid "EAC restart not available"
+msgstr "EAC में रीस्टार्ट उपलब्ध नहीं"
+
+msgid "roudix-eac-reboot was not found. Run `sudo eac-reboot` in a terminal instead."
+msgstr "roudix-eac-reboot नहीं मिला। इसके बजाय टर्मिनल में `sudo eac-reboot` चलाएँ।"
+
+msgid "Save your work first. The computer restarts once into the “NixOS EAC” entry; the next restart goes back to your normal system."
+msgstr "पहले अपना काम सेव करें। कंप्यूटर एक बार “NixOS EAC” एंट्री में रीस्टार्ट होता है; अगला रीस्टार्ट आपके सामान्य सिस्टम में लौट जाता है।"

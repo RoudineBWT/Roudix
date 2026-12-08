@@ -78,6 +78,10 @@ in
 
       "SUPER,Tab,view,-1"
       "SUPER,O,toggleoverview"
+      "SUPER+SHIFT,O,togglejump"             # overview with label-based jump mode (mango >= 0.15)
+      # Since mango 0.16.3 cycling windows inside the overview is the
+      # `overcircle` dispatch (the old ov_tab_mode option is gone).
+      "SUPER+SHIFT,Tab,overcircle,next"
       "SUPER+SHIFT,G,togglegaps"
       "SUPER+ALT,minus,incgaps,-5"
       "SUPER+ALT,equal,incgaps,5"
