@@ -336,7 +336,7 @@ msgid "EAC"
 msgstr ""
 
 #: roudix-welcome.py
-msgid "Your NixOS, your way — shared with the people you care about."
+msgid "NixOS, made simple. Made yours."
 msgstr ""
 
 #: roudix-welcome.py
