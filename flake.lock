@@ -1150,11 +1150,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796717069,
-        "narHash": "sha256-Xrdfhv2WekqHuJFPd8ts0Yva7efpjAManIzSyX/AKMo=",
+        "lastModified": 1796730767,
+        "narHash": "sha256-kT7xIRQhTQTTHecpyXI5XPQJMaQ2BjFDytRwsHBsviw=",
         "owner": "RoudineBWT",
         "repo": "Roudix-browser",
-        "rev": "278131d014b8937c2394ba1f7459fb6c78cfa234",
+        "rev": "43668e6ba7415868d47367cb56de21f8596287b2",
         "type": "github"
       },
       "original": {
