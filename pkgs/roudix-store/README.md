@@ -78,13 +78,27 @@ unchanged index costs one tiny `304`, and when you're offline the cached copy ke
 (the next attempt waits an hour). The refresh button forces a check; delete the cache
 directory to start from scratch.
 
-## Catalog cache
+## Catalog cache and startup
 
-The parsed AppStream catalog (nixpkgs + the Flatpak remotes) is cached in
-`~/.cache/roudix-store/catalog.json`, so only the very first start waits for the parsing. The cache
-remembers what it was built from (the nixos-appstream-data store path, each Flatpak remote's
-`appstream.xml.gz`, the language): when a new package arrives — a flake update, a refreshed
-Flathub — it is rebuilt automatically on the next start.
+The store starts from what it remembers, then checks in the background — it never makes you wait for
+a catalog it already has:
+
+1. **Instantly** (milliseconds): the last parsed catalog and the last known *installed* state are read
+   from `~/.cache/roudix-store/` and the window is usable straight away.
+2. **In the background** (a small "Updating catalog…" chip shows in the top bar): the real installed
+   state (`flatpak list`, `nix profile list`, profiles — run side by side) and, source by source,
+   whether the catalog is still current. The window is only redrawn if something actually changed.
+
+Only the very first start, with nothing cached yet, waits behind a loading page.
+
+The catalog is stored in independent **shards** (`catalog/`): nixpkgs, and each Flatpak remote of
+each installation. A shard is rebuilt only when *its* sources change — a flake update re-parses
+nixpkgs only, a refreshed Flathub re-parses Flathub only — and the previous catalog stays on screen
+meanwhile. Sources are compared by **content** (hash of `appstream.xml.gz`, store path of
+nixos-appstream-data), so a touched file, a different terminal, or `LANGUAGE` being set or not no
+longer invalidates anything. Delete `~/.cache/roudix-store` to start from scratch.
+
+Tests (no GTK needed): `python3 -I -m unittest discover -s pkgs/roudix-store/tests`.
 
 ## Packages from your flakes
 
@@ -96,10 +110,32 @@ more entry in that app's *Source* chooser. The others are apps of their own, fou
 Installing one records `"<flake>#<attr>"` in `roudix.store.flakePackages` (user) or
 `roudix.store.systemFlakePackages` (system), resolved from `inputs.<flake>.packages.<system>`.
 
+**Automatic discovery.** Every flake input that exports `packages.<system>` is offered, even if it is
+not in `flakeSources` (label = the input name): add a repo to `flake.nix`, switch, and its apps are
+in the store. Inputs that are not apps (shells, kernels, nixpkgs variants…) are skipped through
+`roudix.store.ignoreInputs` (Roudix ships a default list); `roudix.store.autoDiscoverInputs = false`
+turns it off. `flakeSources.<input>` still tunes one (label, `only`, `exclude`, aliases).
+
 ```nix
 # in hosts/<host>/local.nix: offer another input, or tune one (a field you set replaces Roudix's default for it)
 roudix.store.flakeSources.my-flake = { label = "My flake"; exclude = [ "internal-tool" ]; aliases = { foo-custom = "foo"; }; };
 ```
+
+## Extra Flatpak remotes
+
+Besides Flathub and Flathub Beta the store shows **every Flatpak remote that has a synced AppStream
+catalog**, so a remote added with `flatpak remote-add` (system or `--user`) appears by itself, after a
+`flatpak update --appstream`. Declare remotes in the config to have them on every machine:
+
+```nix
+roudix.store.flatpakRemotes.my-repo = { url = "https://example.org/my-repo.flatpakrepo"; label = "My repo"; };
+```
+
+A flake offered in `flakeSources` can bring its own repositories by exporting
+`roudixStore.flatpakRemotes` (same shape) next to its packages. The list is written to
+`/etc/roudix-store/flatpak-remotes.json` and the remotes are added through nix-flatpak.
+Apps from these remotes are installed with `flatpak` directly (no rebuild, nothing recorded in
+`local.nix`) and are shown as installed from what `flatpak list` reports.
 
 ## Welcome page: featured apps that change by themselves
 

@@ -29,7 +29,19 @@ require("config.shell")
 -- unless that literal string is already present anywhere in this file. The
 -- theme is loaded by config.nix-noctalia below, so this comment is only there
 -- to keep the hook from editing this file: require("noctalia")
--- Couleurs Noctalia (matugen) live — voir _include-noctalia.nix. pcall :
--- no-op si le shell actif n'est pas Noctalia (fichier jamais généré) ou si
--- Noctalia n'a pas encore tourné une première fois.
+-- Couleurs Noctalia (matugen) live, écrites par Noctalia dans
+-- ~/.config/hypr/noctalia.lua. pcall : no-op si le shell actif n'est pas
+-- Noctalia (fichier jamais généré) ou si Noctalia n'a pas encore tourné.
 pcall(require, "config.nix-noctalia")
+
+-- Surcharges personnelles (équivalent Hyprland de niri-custom.nix / umbriel-custom.nix /
+-- mango-custom.nix) : ~/.config/hypr/config/custom.lua est écrit par
+-- modules/home/hyprland-custom.nix (copie de hyprland-custom.nix.example, ignoré par git).
+-- Chargé EN DERNIER : un hl.config() / hl.monitor() / hl.window_rule() ici passe après
+-- ceux du dépôt. Le fichier est optionnel ; mais s'il existe et qu'il plante, on le
+-- signale au lieu de l'avaler en silence comme le ferait un simple pcall.
+local ok, err = pcall(require, "config.custom")
+if not ok and not tostring(err):find("module 'config.custom' not found", 1, true) then
+    local msg = tostring(err):gsub("[%c']", " "):sub(1, 220)
+    hl.exec_cmd("hyprctl notify 3 10000 'rgb(ff5555)' 'config/custom.lua : " .. msg .. "'")
+end

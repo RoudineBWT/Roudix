@@ -88,38 +88,85 @@ msgstr "لقطات الشاشة والتسجيلات"
 msgid "Opacity: a number between 0 and 1"
 msgstr "الشفافية: رقم بين 0 و1"
 
-#: roudix-config-gui.py roudix-config.py
-msgid "Output"
-msgstr "المخرج"
+#: roudix-config-gui.py
+msgid ""
+"Drag a screen to arrange them (they snap to each other's edges). Changes are "
+"applied by “Save” then “Rebuild”."
+msgstr "اسحب الشاشات لترتيبها (تلتصق بحواف بعضها). تُطبَّق التغييرات بـ «حفظ» ثم «Rebuild»."
+
+#: roudix-config-gui.py
+msgid "Unsaved changes"
+msgstr "تغييرات غير محفوظة"
+
+#: roudix-config-gui.py
+msgid "Discard"
+msgstr "تجاهل التغييرات"
 
 #: roudix-config-gui.py
 msgid "Display"
 msgstr "العرض"
 
 #: roudix-config-gui.py
-#, python-brace-format
-msgid "The mode format is {example}"
-msgstr "صيغة الوضع هي {example}"
+msgid "Resolution"
+msgstr "الدقة"
 
 #: roudix-config-gui.py
-msgid "Detected modes (the compositor must be running)"
-msgstr "الأوضاع المكتشفة (يجب أن يكون المُركِّب قيد التشغيل)"
+msgid "Refresh rate"
+msgstr "معدل التحديث"
 
 #: roudix-config-gui.py
-msgid "(pick one)"
-msgstr "(اختر واحدًا)"
+msgid "Custom mode (2560x1440@144)"
+msgstr "وضع مخصص (2560x1440@144)"
 
 #: roudix-config-gui.py
-msgid "Resolution / refresh rate"
-msgstr "الدقة / معدل التحديث"
+msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
+msgstr "1× = بدون تكبير. القيم الكسرية (1.25، 1.5…) مدعومة."
+
+#: roudix-config-gui.py
+msgid "Scale"
+msgstr "المقياس"
+
+#: roudix-config-gui.py
+msgid "Orientation"
+msgstr "الاتجاه"
+
+#: roudix-config-gui.py
+msgid "Flip"
+msgstr "قلب"
+
+#: roudix-config-gui.py
+msgid "Mirror the image horizontally"
+msgstr "يعكس الصورة أفقيًا"
+
+#: roudix-config-gui.py
+msgid "Fullscreen only"
+msgstr "في وضع ملء الشاشة فقط"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "Off"
+msgstr "متوقف"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "On"
+msgstr "قيد التشغيل"
 
 #: roudix-config-gui.py roudix-config.py
-msgid "Scale (0.25 to 4)"
-msgstr "المقياس (من 0.25 إلى 4)"
+msgid "Variable refresh rate"
+msgstr "معدل التحديث المتغير (VRR)"
 
-#: roudix-config-gui.py roudix-config.py
-msgid "Rotation"
-msgstr "التدوير"
+#: roudix-config-gui.py
+msgid "FreeSync / G-Sync (the monitor must support it)"
+msgstr "FreeSync / G-Sync (يجب أن تدعمه الشاشة)"
+
+#: roudix-config-gui.py
+msgid ""
+"In logical pixels, from the top-left corner. Drag the screens above, or type "
+"exact values here."
+msgstr "بالبكسل المنطقي، من الزاوية العلوية اليسرى. اسحب الشاشات أعلاه أو اكتب قيمًا دقيقة هنا."
+
+#: roudix-config-gui.py
+msgid "Position"
+msgstr "الموضع"
 
 #: roudix-config-gui.py
 msgid "Workspaces"
@@ -138,29 +185,32 @@ msgstr ""
 msgid "This screen's workspace names"
 msgstr "أسماء workspace لهذه الشاشة"
 
+#: roudix-config-gui.py
+msgid "Restore this screen's default values"
+msgstr "استعادة القيم الافتراضية لهذه الشاشة"
+
+#: roudix-config-gui.py
+msgid "Default"
+msgstr "الافتراضي"
+
+#: roudix-config-gui.py
+msgid ""
+"Not detected — the compositor must be running. Use the custom mode below."
+msgstr "لم يتم الكشف — يجب أن يكون المُركِّب (compositor) قيد التشغيل. استخدم الوضع المخصص أدناه."
+
 #: roudix-config-gui.py roudix-config.py
-msgid " (current)"
-msgstr " (الحالية)"
+#, python-brace-format
+msgid "{n} saved — rebuild required."
+msgstr "تم حفظ {n} — يلزم rebuild."
 
 #: roudix-config-gui.py
-msgid "Pick a screen"
-msgstr "اختر شاشة"
-
-#: roudix-config-gui.py roudix_config_backends.py
-msgid "Mode: use 2560x1440 or 2560x1440@240"
-msgstr "الوضع: استخدم 2560x1440 أو 2560x1440@240"
+#, python-brace-format
+msgid "{name} reset — rebuild required."
+msgstr "أُعيد تعيين {name} — يلزم rebuild."
 
 #: roudix-config-gui.py
-msgid "Scale: a number"
-msgstr "المقياس: رقم"
-
-#: roudix-config-gui.py
-msgid "Scale between 0.25 and 4"
-msgstr "المقياس بين 0.25 و4"
-
-#: roudix-config-gui.py
-msgid "Nothing to save"
-msgstr "لا شيء للحفظ"
+msgid "Screens reset — rebuild required."
+msgstr "أُعيد تعيين الشاشات — يلزم rebuild."
 
 #: roudix-config-gui.py
 msgid "Shortcut"
@@ -329,31 +379,6 @@ msgstr "أضف واحدة بزر +"
 msgid "  ·  title: {m}"
 msgstr "  ·  العنوان: {m}"
 
-#: roudix-config-gui.py
-#, python-brace-format
-msgid "{get} · scale {get2} · rotation {get3}"
-msgstr "{get} · المقياس {get2} · التدوير {get3}"
-
-#: roudix-config-gui.py roudix-config.py
-msgid "dynamic"
-msgstr "ديناميكية"
-
-#: roudix-config-gui.py
-msgid ""
-"\n"
-"workspaces: "
-msgstr ""
-"\n"
-"workspaces: "
-
-#: roudix-config-gui.py
-msgid "Default"
-msgstr "الافتراضي"
-
-#: roudix-config-gui.py
-msgid "Restore this screen's default values"
-msgstr "استعادة القيم الافتراضية لهذه الشاشة"
-
 #: roudix-config-gui.py roudix-config.py
 msgid "Shortcuts reset — rebuild required."
 msgstr "أُعيد تعيين الاختصارات — يلزم rebuild."
@@ -374,16 +399,6 @@ msgstr "تم حفظ القاعدة — يلزم rebuild."
 #: roudix-config-gui.py roudix-config.py
 msgid "Rule deleted — rebuild required."
 msgstr "تم حذف القاعدة — يلزم rebuild."
-
-#: roudix-config-gui.py roudix-config.py
-#, python-brace-format
-msgid "{n} saved — rebuild required."
-msgstr "تم حفظ {n} — يلزم rebuild."
-
-#: roudix-config-gui.py
-#, python-brace-format
-msgid "{name} reset — rebuild required."
-msgstr "أُعيد تعيين {name} — يلزم rebuild."
 
 #: roudix-config-gui.py roudix-config.py
 #, python-brace-format
@@ -429,12 +444,28 @@ msgid "Screen — Ctrl+S save · Esc cancel"
 msgstr "الشاشة — Ctrl+S حفظ · Esc إلغاء"
 
 #: roudix-config.py
+msgid "Output"
+msgstr "المخرج"
+
+#: roudix-config.py
 msgid "Resolution / refresh rate (detected modes when the compositor runs)"
 msgstr "الدقة / معدل التحديث (الأوضاع المكتشفة عند تشغيل المُركِّب)"
 
 #: roudix-config.py
 msgid "(pick a mode)"
 msgstr "(اختر وضعًا)"
+
+#: roudix-config.py
+msgid "Scale (0.25 to 4)"
+msgstr "المقياس (من 0.25 إلى 4)"
+
+#: roudix-config.py
+msgid "Rotation"
+msgstr "التدوير"
+
+#: roudix-config.py
+msgid "Position x,y (logical pixels, from the top-left corner)"
+msgstr "الموضع x,y (بكسل منطقي، من الزاوية العلوية اليسرى)"
 
 #: roudix-config.py
 msgid "This screen's workspace names, separated by spaces"
@@ -453,6 +484,10 @@ msgstr ""
 "وسيقفز Mod+N دائمًا إلى تلك الشاشة."
 
 #: roudix-config.py
+msgid " (current)"
+msgstr " (الحالية)"
+
+#: roudix-config.py
 msgid "pick an output"
 msgstr "اختر مخرجًا"
 
@@ -467,6 +502,10 @@ msgstr "المقياس: رقم"
 #: roudix-config.py
 msgid "scale between 0.25 and 4"
 msgstr "المقياس بين 0.25 و4"
+
+#: roudix-config.py
+msgid "position: use x,y (e.g. 1920,0)"
+msgstr "الموضع: استخدم x,y (مثل 1920,0)"
 
 #: roudix-config.py
 msgid "nothing to save"
@@ -552,10 +591,9 @@ msgstr "، أسماء workspace"
 #: roudix-config.py
 #, python-brace-format
 msgid ""
-"e edit (resolution, scale, rotation{names}) · r back to the output's defaults"
-msgstr ""
-"e تعديل (الدقة، المقياس، التدوير{names}) · r العودة إلى القيم الافتراضية "
-"للمخرج"
+"e edit (resolution, scale, rotation, position{names}) · r back to the "
+"output's defaults"
+msgstr "e تعديل (الدقة، المقياس، التدوير، الموضع{names}) · r العودة إلى القيم الافتراضية للمخرج"
 
 #: roudix-config.py
 #, python-brace-format
@@ -603,6 +641,10 @@ msgid "output"
 msgstr "المخرج"
 
 #: roudix-config.py
+msgid "position"
+msgstr "الموضع"
+
+#: roudix-config.py
 msgid "rotation"
 msgstr "التدوير"
 
@@ -625,6 +667,10 @@ msgstr "الإعداد"
 #: roudix-config.py
 msgid "value"
 msgstr "القيمة"
+
+#: roudix-config.py
+msgid "dynamic"
+msgstr "ديناميكية"
 
 #: roudix-config.py
 #, python-brace-format
@@ -881,6 +927,10 @@ msgid "Hide the shortcut overlay at startup"
 msgstr "إخفاء طبقة الاختصارات عند البدء"
 
 #: roudix_config_backends.py
+msgid "Mode: use 2560x1440 or 2560x1440@240"
+msgstr "الوضع: استخدم 2560x1440 أو 2560x1440@240"
+
+#: roudix_config_backends.py
 msgid "e.g. Mod+Q, Mod+Shift+Return, XF86AudioMute"
 msgstr "مثال: Mod+Q, Mod+Shift+Return, XF86AudioMute"
 
@@ -995,14 +1045,6 @@ msgid "Fullscreen"
 msgstr "ملء الشاشة"
 
 #: roudix_config_core.py
-msgid "Off"
-msgstr "متوقف"
-
-#: roudix_config_core.py
-msgid "On"
-msgstr "قيد التشغيل"
-
-#: roudix_config_core.py
 msgid "Hidden from captures"
 msgstr "مخفية من اللقطات"
 
@@ -1079,3 +1121,33 @@ msgstr "بناء جملة Nix صالح"
 #: roudix_config_core.py
 msgid "syntax error"
 msgstr "خطأ في بناء الجملة"
+
+#, python-brace-format
+#~ msgid "The mode format is {example}"
+#~ msgstr "صيغة الوضع هي {example}"
+
+#~ msgid "(pick one)"
+#~ msgstr "(اختر واحدًا)"
+
+#~ msgid "Pick a screen"
+#~ msgstr "اختر شاشة"
+
+#~ msgid "Scale: a number"
+#~ msgstr "المقياس: رقم"
+
+#~ msgid "Scale between 0.25 and 4"
+#~ msgstr "المقياس بين 0.25 و4"
+
+#~ msgid "Nothing to save"
+#~ msgstr "لا شيء للحفظ"
+
+#, python-brace-format
+#~ msgid "{get} · scale {get2} · rotation {get3}"
+#~ msgstr "{get} · المقياس {get2} · التدوير {get3}"
+
+#~ msgid ""
+#~ "\n"
+#~ "workspaces: "
+#~ msgstr ""
+#~ "\n"
+#~ "workspaces: "

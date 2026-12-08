@@ -6,11 +6,13 @@
   # the matching file next to local.nix and it will be imported
   # automatically if it exists — nothing to enable by hand. See
   # niri-custom.nix.example / umbriel-custom.nix.example /
-  # mango-custom.nix.example for concrete copy-paste examples.
+  # mango-custom.nix.example / hyprland-custom.nix.example for concrete
+  # copy-paste examples.
   imports =
     lib.optional (builtins.pathExists ./niri-custom.nix) ./niri-custom.nix
     ++ lib.optional (builtins.pathExists ./umbriel-custom.nix) ./umbriel-custom.nix
-    ++ lib.optional (builtins.pathExists ./mango-custom.nix) ./mango-custom.nix;
+    ++ lib.optional (builtins.pathExists ./mango-custom.nix) ./mango-custom.nix
+    ++ lib.optional (builtins.pathExists ./hyprland-custom.nix) ./hyprland-custom.nix;
 
   # ── Personal Home Manager overrides ─────────────────────────────────────
   # This file is gitignored and never touched by git pull.
@@ -38,7 +40,8 @@
   # ── Niri / Umbriel / MangoWC overrides ──────────────────────────────────
   # For short overrides (2-3 lines), you can paste them directly here. For
   # a real per-compositor personal file, see niri-custom.nix.example /
-  # umbriel-custom.nix.example / mango-custom.nix.example — they're
+  # umbriel-custom.nix.example / mango-custom.nix.example /
+  # hyprland-custom.nix.example — they're
   # auto-imported (see `imports` above) as soon as you copy them without
   # the `.example` suffix.
   # ── Add personal packages ────────────────────────────────────────────────
@@ -55,6 +58,17 @@
   # ── Fastfetch ────────────────────────────────────────────────────────────
 
   # roudix.fastfetch.useNix = false;  # false = your fastfetch config in ~/.config/fastfetch
+
+  # Options of the Nix-managed config (only used when useNix = true):
+  # roudix.fastfetch.preset = "roudix";       # layout preset (more coming)
+  # roudix.fastfetch.tracker = "challenge";   # "osAge" | "challenge" | "none"
+  # roudix.fastfetch.footer.enable = true;    # separator + text line below the modules
+  # roudix.fastfetch.footer.text = "Romeo, Oscar, Uniform, Delta, India, X-ray!";
+  # roudix.fastfetch.logo.type = "ascii";     # "ascii" | "png"
+  # roudix.fastfetch.logo.ascii = "roudix";   # which ASCII logo (more coming)
+  # roudix.fastfetch.logo.png = "roudix";     # which PNG logo: roudix | panda-hoodie | panda-head | panda-ascii
+  # roudix.fastfetch.logo.imageProtocol = "kitty-direct";  # png only: kitty-direct | kitty | sixel | iterm | chafa | auto
+  # roudix.fastfetch.logo.width = 38;
 
   # Override logo with a custom image (kitty terminal required)
   # programs.fastfetch.settings.logo = {

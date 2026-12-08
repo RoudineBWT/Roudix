@@ -452,3 +452,450 @@ msgstr "यह GPU Wayland कंपोज़िटर ठीक से नह�
 
 msgid "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used whatever roudix.desktop.type says (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr "नोट: यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता: roudix.desktop.type में जो भी हो, Cinnamon (X11) इस्तेमाल होता है (इसे बंद करने के लिए roudix.desktop.forceCinnamonOnLegacyGpu = false)"
+
+msgid "Resolution"
+msgstr "रिज़ॉल्यूशन"
+
+msgid "Refresh rate"
+msgstr "रिफ़्रेश रेट"
+
+msgid "Screens reset — rebuild required."
+msgstr "स्क्रीन रीसेट हुईं — rebuild आवश्यक है।"
+
+msgid "Drag a screen to arrange them (they snap to each other's edges). Changes are applied by “Save” then “Rebuild”."
+msgstr "स्क्रीन को व्यवस्थित करने के लिए खींचें (वे एक-दूसरे के किनारों से जुड़ जाती हैं)। बदलाव “सहेजें” और फिर “Rebuild” से लागू होते हैं।"
+
+msgid "Unsaved changes"
+msgstr "अनसहेजे बदलाव"
+
+msgid "Discard"
+msgstr "बदलाव रद्द करें"
+
+msgid "Custom mode (2560x1440@144)"
+msgstr "कस्टम मोड (2560x1440@144)"
+
+msgid "Scale"
+msgstr "स्केल"
+
+msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
+msgstr "1× = कोई ज़ूम नहीं। भिन्नात्मक मान (1.25, 1.5…) समर्थित हैं।"
+
+msgid "Orientation"
+msgstr "ओरिएंटेशन"
+
+msgid "Flip"
+msgstr "मिरर"
+
+msgid "Mirror the image horizontally"
+msgstr "छवि को क्षैतिज रूप से उलटता है"
+
+msgid "Fullscreen only"
+msgstr "केवल फ़ुलस्क्रीन में"
+
+msgid "Variable refresh rate"
+msgstr "वेरिएबल रिफ़्रेश रेट (VRR)"
+
+msgid "FreeSync / G-Sync (the monitor must support it)"
+msgstr "FreeSync / G-Sync (मॉनिटर में इसका समर्थन होना चाहिए)"
+
+msgid "Position"
+msgstr "स्थिति"
+
+msgid "In logical pixels, from the top-left corner. Drag the screens above, or type exact values here."
+msgstr "लॉजिकल पिक्सेल में, ऊपर-बाएँ कोने से। ऊपर स्क्रीन खींचें, या यहाँ सटीक मान लिखें।"
+
+msgid "Not detected — the compositor must be running. Use the custom mode below."
+msgstr "नहीं मिला — कंपोज़िटर चल रहा होना चाहिए। नीचे कस्टम मोड का उपयोग करें।"
+
+msgid "position"
+msgstr "स्थिति"
+
+msgid "position: use x,y (e.g. 1920,0)"
+msgstr "स्थिति: x,y का उपयोग करें (उदा. 1920,0)"
+
+msgid "Position x,y (logical pixels, from the top-left corner)"
+msgstr "स्थिति x,y (लॉजिकल पिक्सेल, ऊपर-बाएँ कोने से)"
+
+msgid "e edit (resolution, scale, rotation, position{names}) · r back to the output's defaults"
+msgstr "e संपादित करें (रिज़ॉल्यूशन, स्केल, रोटेशन, स्थिति{names}) · r आउटपुट के डिफ़ॉल्ट पर लौटें"
+
+msgid "Text editor"
+msgstr "टेक्स्ट एडिटर"
+
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr "GNOME टेक्स्ट एडिटर (KDE इंटीग्रेशन वाला Kate)"
+
+msgid "Code editor"
+msgstr "कोड एडिटर"
+
+msgid "The editor picked on the Editor page"
+msgstr "एडिटर पेज पर चुना गया एडिटर"
+
+msgid "Default Apps"
+msgstr "डिफ़ॉल्ट ऐप्स"
+
+msgid "Browser for links"
+msgstr "लिंक के लिए ब्राउज़र"
+
+msgid "Text files"
+msgstr "टेक्स्ट फ़ाइलें"
+
+msgid "Default browser"
+msgstr "डिफ़ॉल्ट ब्राउज़र"
+
+msgid "Default app for text files"
+msgstr "टेक्स्ट फ़ाइलों के लिए डिफ़ॉल्ट ऐप"
+
+msgid "Which app opens links, folders, text files, images and videos. The file manager, video player, mail client and torrent client follow the choice made on their own page."
+msgstr "कौन-सा ऐप लिंक, फ़ोल्डर, टेक्स्ट फ़ाइलें, चित्र और वीडियो खोलता है। फ़ाइल मैनेजर, वीडियो प्लेयर, मेल क्लाइंट और टोरेंट क्लाइंट अपने-अपने पेज पर किए गए चुनाव का पालन करते हैं।"
+
+msgid "The first browser ticked on the Browser page (or Zen if it is the only one)"
+msgstr "ब्राउज़र पेज पर चुना गया पहला ब्राउज़र (या Zen, अगर वही अकेला है)"
+
+msgid "Loading the app catalog…"
+msgstr "ऐप कैटलॉग लोड हो रहा है…"
+
+msgid "Updating catalog…"
+msgstr "कैटलॉग अपडेट हो रहा है…"
+
+msgid "Check for a newer catalog"
+msgstr "नए कैटलॉग की जाँच करें"
+
+msgid "{n} Flatpak apps"
+msgstr "{n} Flatpak ऐप"
+
+msgid "{n} Nix apps"
+msgstr "{n} Nix ऐप"
+
+msgid "The catalog is remembered: this only takes a while the very first time."
+msgstr "कैटलॉग याद रखा जाता है: इसमें सिर्फ़ पहली बार समय लगता है।"
+
+msgid "Already updating…"
+msgstr "अपडेट पहले से चल रहा है…"
+
+msgid "Could not refresh the catalog: {exc}"
+msgstr "कैटलॉग रीफ़्रेश नहीं हो सका: {exc}"
+
+msgid "Footer line (separator + text)"
+msgstr "अंतिम पंक्ति (विभाजक + टेक्स्ट)"
+
+msgid "System, Hardware and Software sections"
+msgstr "सिस्टम, हार्डवेयर और सॉफ़्टवेयर सेक्शन"
+
+msgid "Panda (head)"
+msgstr "पांडा (सिर)"
+
+msgid "Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo"
+msgstr "वही लेआउट, nix + flatpak पैकेज की गिनती के साथ। इसे Panda ASCII लोगो के साथ इस्तेमाल करें"
+
+msgid "730-day challenge with a progress bar"
+msgstr "प्रगति बार के साथ 730 दिन की चुनौती"
+
+msgid "Challenge"
+msgstr "चुनौती"
+
+msgid "Days since the system was installed"
+msgstr "सिस्टम इंस्टॉल होने के बाद के दिन"
+
+msgid "OS Age"
+msgstr "OS की उम्र"
+
+msgid "No install-age line"
+msgstr "इंस्टॉल-आयु वाली पंक्ति नहीं"
+
+msgid "Text logo, coloured with the Roudix colour"
+msgstr "टेक्स्ट लोगो, Roudix के रंग में"
+
+msgid "Image logo (needs a terminal that can display images)"
+msgstr "इमेज लोगो (इमेज दिखा सकने वाला टर्मिनल चाहिए)"
+
+msgid "Roudix emblem"
+msgstr "Roudix प्रतीक"
+
+msgid "Red panda head, multi-colour (use it with the Panda preset)"
+msgstr "रेड पांडा का सिर, बहुरंगी (Panda प्रीसेट के साथ इस्तेमाल करें)"
+
+msgid "Panda (hoodie)"
+msgstr "पांडा (हुडी)"
+
+msgid "Red panda wearing the Roudix hoodie"
+msgstr "Roudix की हुडी पहने रेड पांडा"
+
+msgid "Red panda, head only"
+msgstr "रेड पांडा, सिर्फ़ सिर"
+
+msgid "Panda (ASCII art)"
+msgstr "पांडा (ASCII आर्ट)"
+
+msgid "Red panda head, ASCII-art style"
+msgstr "रेड पांडा का सिर, ASCII आर्ट शैली में"
+
+msgid "Kitty graphics protocol: kitty, ghostty"
+msgstr "Kitty ग्राफ़िक्स प्रोटोकॉल: kitty, ghostty"
+
+msgid "Kitty graphics protocol, alternative mode"
+msgstr "Kitty ग्राफ़िक्स प्रोटोकॉल, वैकल्पिक मोड"
+
+msgid "Sixel graphics: foot, WezTerm, xterm..."
+msgstr "Sixel ग्राफ़िक्स: foot, WezTerm, xterm..."
+
+msgid "iTerm2 graphics protocol"
+msgstr "iTerm2 ग्राफ़िक्स प्रोटोकॉल"
+
+msgid "Rendered by chafa (symbols or pixels, depending on the terminal)"
+msgstr "chafa द्वारा रेंडर किया गया (टर्मिनल के अनुसार सिंबल या पिक्सेल)"
+
+msgid "Let fastfetch pick"
+msgstr "fastfetch को चुनने दें"
+
+msgid "Fastfetch"
+msgstr "Fastfetch"
+
+msgid "Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then only installs fastfetch."
+msgstr "अपनी ~/.config/fastfetch/config.jsonc रखने के लिए इसे बंद करें: तब Roudix सिर्फ़ fastfetch इंस्टॉल करेगा।"
+
+msgid "Layout preset"
+msgstr "लेआउट प्रीसेट"
+
+msgid "Install age"
+msgstr "इंस्टॉल की आयु"
+
+msgid "Footer"
+msgstr "फ़ुटर"
+
+msgid "Footer text"
+msgstr "फ़ुटर टेक्स्ट"
+
+msgid "Your own text on the last line of fastfetch. Leave it empty for a blank line."
+msgstr "fastfetch की आख़िरी पंक्ति पर आपका अपना टेक्स्ट। खाली पंक्ति के लिए इसे खाली छोड़ें।"
+
+msgid "Text"
+msgstr "टेक्स्ट"
+
+msgid "Reset to default text"
+msgstr "डिफ़ॉल्ट टेक्स्ट पर लौटाएँ"
+
+msgid "Logo type"
+msgstr "लोगो का प्रकार"
+
+msgid "ASCII logo"
+msgstr "ASCII लोगो"
+
+msgid "PNG logo"
+msgstr "PNG लोगो"
+
+msgid "Image protocol"
+msgstr "इमेज प्रोटोकॉल"
+
+msgid "Fastfetch layout preset"
+msgstr "fastfetch लेआउट प्रीसेट"
+
+msgid "Fastfetch install age"
+msgstr "fastfetch इंस्टॉल की आयु"
+
+msgid "Fastfetch logo type"
+msgstr "fastfetch लोगो का प्रकार"
+
+msgid "Fastfetch ASCII logo"
+msgstr "fastfetch ASCII लोगो"
+
+msgid "Fastfetch PNG logo"
+msgstr "fastfetch PNG लोगो"
+
+msgid "Fastfetch image protocol"
+msgstr "fastfetch इमेज प्रोटोकॉल"
+
+msgid "Fastfetch footer text"
+msgstr "fastfetch फ़ुटर टेक्स्ट"
+
+msgid "All apps"
+msgstr "सभी ऐप्स"
+
+msgid "Other"
+msgstr "अन्य"
+
+msgid "Same layout, with nix + flatpak package counts"
+msgstr "वही लेआउट, nix + flatpak पैकेज की गिनती के साथ"
+
+msgid "Red panda head, multi-colour"
+msgstr "रेड पांडा का सिर, बहुरंगी"
+
+msgid "UEFI firmware"
+msgstr "UEFI फ़र्मवेयर"
+
+msgid "This PC started in legacy BIOS mode. Secure Boot and EAC need UEFI."
+msgstr "यह PC लेगेसी BIOS मोड में चालू हुआ। Secure Boot और EAC के लिए UEFI ज़रूरी है।"
+
+msgid "TPM 2.0"
+msgstr "TPM 2.0"
+
+msgid "No TPM 2.0 found. EAC needs one: look for fTPM (AMD) or PTT (Intel) in the firmware setup and turn it on."
+msgstr "कोई TPM 2.0 नहीं मिला। EAC को इसकी ज़रूरत है: फ़र्मवेयर सेटअप में fTPM (AMD) या PTT (Intel) खोजें और उसे चालू करें।"
+
+msgid "Limine bootloader"
+msgstr "Limine बूटलोडर"
+
+msgid "The EAC entry needs the Limine bootloader. Switch to it in the Customizer first."
+msgstr "EAC एंट्री के लिए Limine बूटलोडर चाहिए। पहले कस्टमाइज़र में उस पर स्विच करें।"
+
+msgid "Signing keys"
+msgstr "साइनिंग कीज़"
+
+msgid "Create the keys Roudix signs its bootloader with. Back up /var/lib/sbctl afterwards."
+msgstr "वे कीज़ बनाएँ जिनसे Roudix अपने बूटलोडर को साइन करता है। फिर /var/lib/sbctl का बैकअप लें।"
+
+msgid "Create keys"
+msgstr "कीज़ बनाएँ"
+
+msgid "EAC boot entry"
+msgstr "EAC बूट एंट्री"
+
+msgid "Turn on the “NixOS EAC” entry and rebuild. This also puts the kernel vendor’s certificate next to your keys, so both can be enrolled in one go."
+msgstr "“NixOS EAC” एंट्री चालू करें और सिस्टम को रीबिल्ड करें। इससे कर्नेल वेंडर का सर्टिफ़िकेट भी आपकी कीज़ के साथ रखा जाता है, ताकि दोनों एक साथ एनरोल किए जा सकें।"
+
+msgid "Enable and rebuild"
+msgstr "चालू करें और रीबिल्ड करें"
+
+msgid "Keys in the firmware"
+msgstr "फ़र्मवेयर में कीज़"
+
+msgid "The firmware is in Setup Mode: enroll your keys now. Microsoft’s are kept."
+msgstr "फ़र्मवेयर Setup Mode में है: अभी अपनी कीज़ एनरोल करें। Microsoft की कीज़ बनी रहती हैं।"
+
+msgid "Enroll keys"
+msgstr "कीज़ एनरोल करें"
+
+msgid "The firmware has to be in Setup Mode first. In its setup, clear (do not restore) the Secure Boot keys and leave Secure Boot off. Then start Roudix again and come back here."
+msgstr "पहले फ़र्मवेयर का Setup Mode में होना ज़रूरी है। उसके सेटअप में Secure Boot की कीज़ मिटाएँ (रीस्टोर न करें) और Secure Boot बंद रखें। फिर Roudix दोबारा शुरू करें और यहाँ लौट आएँ।"
+
+msgid "Restart into firmware setup"
+msgstr "फ़र्मवेयर सेटअप में रीस्टार्ट करें"
+
+msgid "Signed bootloader"
+msgstr "साइन किया हुआ बूटलोडर"
+
+msgid "Turn on Secure Boot signing and rebuild, so the bootloader is signed with your keys."
+msgstr "Secure Boot साइनिंग चालू करें और रीबिल्ड करें, ताकि बूटलोडर आपकी कीज़ से साइन हो।"
+
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+msgid "Restart once with Secure Boot still off to check that Roudix starts normally. Then turn Secure Boot on in the firmware setup."
+msgstr "Secure Boot बंद रखकर एक बार रीस्टार्ट करें, यह जाँचने के लिए कि Roudix सामान्य रूप से शुरू होता है। फिर फ़र्मवेयर सेटअप में Secure Boot चालू करें।"
+
+msgid "“NixOS EAC” boot entry"
+msgstr "“NixOS EAC” बूट एंट्री"
+
+msgid "The entry is not in the firmware yet. Rebuild, and look for an eacnix warning in the build log."
+msgstr "यह एंट्री अभी फ़र्मवेयर में नहीं है। रीबिल्ड करें और बिल्ड लॉग में eacnix की चेतावनी देखें।"
+
+msgid "Rebuild"
+msgstr "रीबिल्ड करें"
+
+msgid "EAC service"
+msgstr "EAC सेवा"
+
+msgid "Epic installs it the first time a protected game starts. Start the game from a graphical session: it asks for your password."
+msgstr "Epic इसे तब इंस्टॉल करता है जब पहली बार कोई सुरक्षित गेम शुरू होता है। गेम को ग्राफ़िकल सेशन से शुरू करें: वह आपका पासवर्ड माँगेगा।"
+
+msgid "Windows is installed: if it uses BitLocker, have its recovery key ready (aka.ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
+msgstr "Windows इंस्टॉल है: अगर वह BitLocker इस्तेमाल करता है, तो उसकी रिकवरी कुंजी तैयार रखें (aka.ms/myrecoverykey)। Secure Boot की कीज़ बदलने पर वह इसे माँग सकता है।"
+
+msgid "EAC"
+msgstr "EAC"
+
+msgid "Easy Anti-Cheat for Linux (v2) wants Secure Boot, a TPM 2.0 and a kernel signed by a well-known vendor. Roudix adds a separate “NixOS EAC” boot entry for it; your normal system is not touched. Epic has not confirmed yet that this setup is accepted."
+msgstr "Linux के लिए Easy Anti-Cheat (v2) को Secure Boot, TPM 2.0 और किसी जाने-माने वेंडर द्वारा साइन किया गया कर्नेल चाहिए। इसके लिए Roudix एक अलग “NixOS EAC” बूट एंट्री जोड़ता है; आपका सामान्य सिस्टम नहीं छुआ जाता। Epic ने अभी तक पुष्टि नहीं की है कि यह सेटअप स्वीकार किया जाता है।"
+
+msgid "Kernel for the EAC entry"
+msgstr "EAC एंट्री के लिए कर्नेल"
+
+msgid "Whose signed kernel the “NixOS EAC” entry boots. Pick it before enabling the entry."
+msgstr "किसका साइन किया हुआ कर्नेल “NixOS EAC” एंट्री बूट करती है। एंट्री चालू करने से पहले इसे चुनें।"
+
+msgid "Check my setup"
+msgstr "मेरा सेटअप जाँचें"
+
+msgid "Setup steps"
+msgstr "सेटअप के चरण"
+
+msgid "Ready"
+msgstr "तैयार"
+
+msgid "Restart into EAC"
+msgstr "EAC में रीस्टार्ट करें"
+
+msgid "Restarts once into the “NixOS EAC” entry. The next restart goes back to your normal system."
+msgstr "एक बार “NixOS EAC” एंट्री में रीस्टार्ट होता है। अगला रीस्टार्ट आपके सामान्य सिस्टम में लौट जाता है।"
+
+msgid "Restart"
+msgstr "रीस्टार्ट करें"
+
+msgid "Check the requirements"
+msgstr "ज़रूरतें जाँचें"
+
+msgid "Run it while the “NixOS EAC” entry is running. It tests that boot against Epic’s published requirements."
+msgstr "इसे तब चलाएँ जब “NixOS EAC” एंट्री चल रही हो। यह उस बूट को Epic की प्रकाशित ज़रूरतों के हिसाब से परखता है।"
+
+msgid "Check the EAC requirements"
+msgstr "EAC की ज़रूरतों की जाँच"
+
+msgid "Could not run the command"
+msgstr "कमांड नहीं चल सका"
+
+msgid "Checking… your password is needed to read the keys."
+msgstr "जाँच हो रही है… कीज़ पढ़ने के लिए आपका पासवर्ड चाहिए।"
+
+msgid "Timed out."
+msgstr "समय समाप्त हो गया।"
+
+msgid "Authentication cancelled."
+msgstr "प्रमाणीकरण रद्द किया गया।"
+
+msgid "Could not read the setup state: {error}"
+msgstr "सेटअप की स्थिति नहीं पढ़ी जा सकी: {error}"
+
+msgid "Done"
+msgstr "हो गया"
+
+msgid "Comes after the steps above."
+msgstr "यह ऊपर के चरणों के बाद आता है।"
+
+msgid "Everything is in place."
+msgstr "सब कुछ तैयार है।"
+
+msgid "This PC cannot use EAC for now (see below)."
+msgstr "यह PC फ़िलहाल EAC इस्तेमाल नहीं कर सकता (नीचे देखें)।"
+
+msgid "Next step: {step}"
+msgstr "अगला चरण: {step}"
+
+msgid "Check again"
+msgstr "फिर से जाँचें"
+
+msgid "Enable the EAC boot entry"
+msgstr "EAC बूट एंट्री चालू करें"
+
+msgid "This turns on the “NixOS EAC” boot entry in your configuration and rebuilds the system. Your normal boot entry stays as it is. Continue?"
+msgstr "इससे आपकी कॉन्फ़िगरेशन में “NixOS EAC” बूट एंट्री चालू होती है और सिस्टम रीबिल्ड होता है। आपकी सामान्य बूट एंट्री जैसी है वैसी ही रहती है। जारी रखें?"
+
+msgid "Sign the bootloader"
+msgstr "बूटलोडर साइन करें"
+
+msgid "This turns on Secure Boot signing in your configuration and rebuilds, so the bootloader is signed with your keys. Secure Boot stays off in the firmware until you turn it on yourself. Continue?"
+msgstr "इससे आपकी कॉन्फ़िगरेशन में Secure Boot साइनिंग चालू होती है और सिस्टम रीबिल्ड होता है, ताकि बूटलोडर आपकी कीज़ से साइन हो। जब तक आप खुद चालू नहीं करते, फ़र्मवेयर में Secure Boot बंद रहता है। जारी रखें?"
+
+msgid "Save your work first. The computer restarts straight into the firmware setup."
+msgstr "पहले अपना काम सेव करें। कंप्यूटर सीधे फ़र्मवेयर सेटअप में रीस्टार्ट होता है।"
+
+msgid "Could not update your configuration"
+msgstr "आपकी कॉन्फ़िगरेशन अपडेट नहीं हो सकी"
+
+msgid "EAC restart not available"
+msgstr "EAC में रीस्टार्ट उपलब्ध नहीं"
+
+msgid "roudix-eac-reboot was not found. Run `sudo eac-reboot` in a terminal instead."
+msgstr "roudix-eac-reboot नहीं मिला। इसके बजाय टर्मिनल में `sudo eac-reboot` चलाएँ।"
+
+msgid "Save your work first. The computer restarts once into the “NixOS EAC” entry; the next restart goes back to your normal system."
+msgstr "पहले अपना काम सेव करें। कंप्यूटर एक बार “NixOS EAC” एंट्री में रीस्टार्ट होता है; अगला रीस्टार्ट आपके सामान्य सिस्टम में लौट जाता है।"

@@ -101,48 +101,48 @@ in
     "Mod+Ctrl+Shift+WheelUp" = "column-move-left";
 
     # ─── Workspaces (Mod+1..9) ───
-    # Relative to the focused monitor (like niri), not an absolute jump to
-    # an exact name: per the Actions doc, a unique numeric name resolves
-    # globally, but when no exact name matches, the number selects that
-    # 1-based position on the focused output.
+    # Relative to the focused monitor (like niri). Newer Umbriel treats a
+    # bare number as a workspace NAME, never a position (Actions doc), so the
+    # position on the focused output must be selected with `--index N`;
+    # without it, `workspace-switch 1` fails with "unknown workspace: 1".
     # ⚠ Workspace names in _output.nix are chosen so no name is an exact
     # number ("L6".."L9" / "H4".."H9" etc.) — a literal numeric name that's
     # unique to one output would otherwise always jump to that output,
     # ignoring which monitor has focus. Current layout:
     # Legion (DP-1) → 1 web, 2 zed, 3 term, 4 games, 5 files, 6-9 empty.
     # HKC (DP-3)    → 1 chat, 2 music, 3 web (brave), 4-9 empty.
-    "Mod+1" = "workspace-switch 1"; # Legion: web · HKC: chat
-    "Mod+2" = "workspace-switch 2"; # Legion: zed · HKC: music
-    "Mod+3" = "workspace-switch 3"; # Legion: term · HKC: web (brave)
-    "Mod+4" = "workspace-switch 4"; # Legion: games · HKC: empty (H4)
-    "Mod+5" = "workspace-switch 5"; # Legion: files · HKC: empty (H5)
-    "Mod+6" = "workspace-switch 6"; # empty on both sides (L6 / H6)
-    "Mod+7" = "workspace-switch 7"; # empty on both sides (L7 / H7)
-    "Mod+8" = "workspace-switch 8"; # empty on both sides (L8 / H8)
-    "Mod+9" = "workspace-switch 9"; # empty on both sides (L9 / H9)
+    "Mod+1" = "workspace-switch --index 1"; # Legion: web · HKC: chat
+    "Mod+2" = "workspace-switch --index 2"; # Legion: zed · HKC: music
+    "Mod+3" = "workspace-switch --index 3"; # Legion: term · HKC: web (brave)
+    "Mod+4" = "workspace-switch --index 4"; # Legion: games · HKC: empty (H4)
+    "Mod+5" = "workspace-switch --index 5"; # Legion: files · HKC: empty (H5)
+    "Mod+6" = "workspace-switch --index 6"; # empty on both sides (L6 / H6)
+    "Mod+7" = "workspace-switch --index 7"; # empty on both sides (L7 / H7)
+    "Mod+8" = "workspace-switch --index 8"; # empty on both sides (L8 / H8)
+    "Mod+9" = "workspace-switch --index 9"; # empty on both sides (L9 / H9)
 
-    "Mod+Ctrl+1" = "window-move-to-workspace 1";
-    "Mod+Ctrl+2" = "window-move-to-workspace 2";
-    "Mod+Ctrl+3" = "window-move-to-workspace 3";
-    "Mod+Ctrl+4" = "window-move-to-workspace 4";
-    "Mod+Ctrl+5" = "window-move-to-workspace 5";
-    "Mod+Ctrl+6" = "window-move-to-workspace 6";
-    "Mod+Ctrl+7" = "window-move-to-workspace 7";
-    "Mod+Ctrl+8" = "window-move-to-workspace 8";
-    "Mod+Ctrl+9" = "window-move-to-workspace 9";
+    "Mod+Ctrl+1" = "window-move-to-workspace --index 1";
+    "Mod+Ctrl+2" = "window-move-to-workspace --index 2";
+    "Mod+Ctrl+3" = "window-move-to-workspace --index 3";
+    "Mod+Ctrl+4" = "window-move-to-workspace --index 4";
+    "Mod+Ctrl+5" = "window-move-to-workspace --index 5";
+    "Mod+Ctrl+6" = "window-move-to-workspace --index 6";
+    "Mod+Ctrl+7" = "window-move-to-workspace --index 7";
+    "Mod+Ctrl+8" = "window-move-to-workspace --index 8";
+    "Mod+Ctrl+9" = "window-move-to-workspace --index 9";
 
     # Silent moves (umbriel #273): send the focused window to a workspace
     # WITHOUT following it (focus and view stay on the current workspace).
-    # Same 1..9 numbering rules as above (position on the focused output).
-    "Mod+Alt+1" = "window-move-to-workspace-silent 1";
-    "Mod+Alt+2" = "window-move-to-workspace-silent 2";
-    "Mod+Alt+3" = "window-move-to-workspace-silent 3";
-    "Mod+Alt+4" = "window-move-to-workspace-silent 4";
-    "Mod+Alt+5" = "window-move-to-workspace-silent 5";
-    "Mod+Alt+6" = "window-move-to-workspace-silent 6";
-    "Mod+Alt+7" = "window-move-to-workspace-silent 7";
-    "Mod+Alt+8" = "window-move-to-workspace-silent 8";
-    "Mod+Alt+9" = "window-move-to-workspace-silent 9";
+    # Same `--index` rules as above (position on the focused output).
+    "Mod+Alt+1" = "window-move-to-workspace-silent --index 1";
+    "Mod+Alt+2" = "window-move-to-workspace-silent --index 2";
+    "Mod+Alt+3" = "window-move-to-workspace-silent --index 3";
+    "Mod+Alt+4" = "window-move-to-workspace-silent --index 4";
+    "Mod+Alt+5" = "window-move-to-workspace-silent --index 5";
+    "Mod+Alt+6" = "window-move-to-workspace-silent --index 6";
+    "Mod+Alt+7" = "window-move-to-workspace-silent --index 7";
+    "Mod+Alt+8" = "window-move-to-workspace-silent --index 8";
+    "Mod+Alt+9" = "window-move-to-workspace-silent --index 9";
 
     # ⚠ workspace-previous is positional (no wrap, no "last active" like
     # niri's MRU) — always an approximation.
@@ -156,6 +156,17 @@ in
     # maximize-to-edges: true edge-to-edge fullscreen, ignoring the
     # workspace gap.
     "Mod+Shift+F" = "window-toggle-maximize-to-edges";
+    # Fullscreen kept inside the window's own box (umbriel 01f0d6c).
+    "Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen"; repeat = false; };
+    # Magnify the output under the pointer.
+    "Mod+Ctrl+WheelUp" = "zoom-in";
+    "Mod+Ctrl+WheelDown" = "zoom-out";
+    # Move the whole workspace to the other monitor.
+    "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next";
+    "Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous";
+    # Cycle through layout.extent_presets (_layout.nix).
+    "Mod+R" = "window-cycle-primary-extent";
+    "Mod+Ctrl+R" = "window-cycle-primary-extent-back";
     # window-modify-primary-extent replaces the old generic
     # window-modify-width action (removed from Umbriel in favor of an
     # "extent" vocabulary shared across the 3 layouts — scrolling/dwindle/

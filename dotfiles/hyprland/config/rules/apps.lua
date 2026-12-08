@@ -21,12 +21,14 @@ hl.window_rule({ match = { class = "^(com\\.github\\.rafostar\\.Clapper|io\\.git
 hl.window_rule({ match = { class = "^(vesktop|discord)$" }, workspace = tostring(ws.comm.id) })
 hl.window_rule({ match = { class = "^(Element)$" }, workspace = tostring(ws.comm.id) })
 hl.window_rule({ match = { class = "^(org\\.telegram\\.desktop)$" }, workspace = tostring(ws.chat.id) })
-hl.window_rule({ match = { class = "^(Spotify)$" }, workspace = tostring(ws.music.id) })
-hl.window_rule({ match = { class = "^(org\\.kde\\.easyeffects)$" }, workspace = tostring(ws.music.id) })
+hl.window_rule({ match = { class = "^([Ss]potify)$" }, workspace = tostring(ws.music.id) })
+-- EasyEffects a changé d'app-id (com.github.wwmm.* -> org.kde.*) : on couvre les deux.
+hl.window_rule({ match = { class = "^(org\\.kde\\.easyeffects|com\\.github\\.wwmm\\.easyeffects)$" }, workspace = tostring(ws.music.id) })
 
 -- Browsers. Exclude PIP so the common PIP rule remains effective.
 local pipTitleExclude = "negative:^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$"
-local browserClasses = "^(firefox|zen|zen-twilight|brave-origin-beta|brave-browser)$"
+-- Couvre les navigateurs proposés par roudix.browser.* (modules/system/apps/browser/browser.nix).
+local browserClasses = "^(firefox|librewolf|zen(-twilight|-beta)?|brave(-[a-z]+)*|helium|vivaldi(-stable)?|[Cc]hromium(-browser)?|google-chrome|microsoft-edge)$"
 hl.window_rule({ match = { class = browserClasses, title = pipTitleExclude }, workspace = tostring(ws.web.id), size = "monitor_w monitor_h" })
 hl.window_rule({ match = { class = browserClasses }, opacity = "0.9 override" })
 
@@ -50,7 +52,7 @@ for _, m in ipairs(floatApps) do hl.window_rule({ match = m, float = true }) end
 -- Browser/terminal/media opacity.
 local terminals = "^(ghostty|kitty|com\\.mitchellh\\.ghostty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)$"
 hl.window_rule({ match = { class = terminals }, opacity = "1.0 override" })
-hl.window_rule({ match = { class = "^(mpv|org\\.kde\\.haruna|.*plex.*|org\\.kde\\.gwenview|.*vlc.*)$" }, opacity = "1.0 override" })
+hl.window_rule({ match = { class = "^(mpv|org\\.kde\\.haruna|.*plex.*|org\\.kde\\.gwenview|.*vlc.*|io\\.github\\.celluloid_player\\.Celluloid)$" }, opacity = "1.0 override" })
 
 -- Keep the gaming workspace available for utility apps that belong there.
 hl.window_rule({ match = { class = "^(openrgb)$" }, workspace = gamingWorkspace })

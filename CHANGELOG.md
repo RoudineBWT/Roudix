@@ -1,106 +1,188 @@
-# Changelog
+<div align="center">
 
-All notable changes to Roudix are listed here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by
-**Added / Changed / Fixed / Removed**. Changes land on `dev`, move to `testing`
-once they build, then to `main` — so an entry shows up here when it reaches `main`.
+<img src="assets/logo/roudix-logo.png" width="140" alt="Roudix"/>
+
+# 📜 Changelog
+
+**Everything that changes in Roudix, release by release.**
+
+![Releases](https://img.shields.io/badge/releases-1st%20%26%2015th-FF7A18?style=for-the-badge)
+![Format](https://img.shields.io/badge/format-Keep%20a%20Changelog-5277C3?style=for-the-badge)
+
+`✨ Added` · `🔄 Changed` · `🐛 Fixed` · `🗑️ Removed`
+
+</div>
+
+> Changes land on `dev`, move to `testing` once they build, then to `main`. An entry gets a date when it reaches `main`.
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **Hyprland: `modules/home/hyprland-custom.nix`** (copy `hyprland-custom.nix.example`; gitignored and auto-imported by `local.nix` like `niri-custom.nix` / `umbriel-custom.nix` / `mango-custom.nix`). Its Lua block is written to `~/.config/hypr/config/custom.lua` and loaded last by `hyprland.lua`, so personal `hl.config()` / `hl.monitor()` / `hl.bind()` / `hl.window_rule()` no longer require editing the read-only copy of `dotfiles/hyprland/`. A syntax error in it now raises a notification instead of being swallowed.
+- Hyprland autostarts `openrgb` when `roudix.rgb = "openrgb"` (same as MangoWC).
+- **Default apps on the tiling compositors** (niri, Hyprland, MangoWC, Umbriel): new `roudix.defaultApps.*` options write `~/.config/mimeapps.list` (home-manager `xdg.mimeApps`, in `modules/home/apps/default-apps.nix`), so links, folders, text files, images, videos / audio, `mailto:` and magnet links open in the apps you picked instead of whatever the system found first. The file manager, video player, mail client and torrent client simply follow `roudix.fileManager` / `roudix.videoPlayer` / `roudix.mailClient` / `roudix.torrentClient`, the image viewer follows `roudix.desktopIntegration` (Loupe or Gwenview). Two real choices: `roudix.defaultApps.browser` (one of `roudix.browsers`, or `"zen"`; `null` = `roudix.browser.default`) and `roudix.defaultApps.textEditor` (`"text-editor"` or `"code-editor"` = `roudix.editor`). Off on GNOME / KDE / Cinnamon / COSMIC (their own settings panel does it); `roudix.defaultApps.enable = false` keeps `mimeapps.list` yours. A user's own `xdg.mimeApps.defaultApplications` overrides ours. `roudix-switcher` gets a "Default Apps" page (hidden on the full desktop environments) whose browser list follows the browsers ticked on the Browser page.
+- **Roudix Config: new “Screens” page** (GUI and TUI; Umbriel, Niri and MangoWC). The GUI draws the screens to scale on a canvas: drag one to arrange them (it snaps to the edges of the others, never overlaps, and the layout stays in the positive quadrant), then per screen: resolution and refresh rate as two lists built from the detected modes (plus a custom `WxH@Hz` field), scale slider (0.5× to 4×), rotation and flip, variable refresh rate (`vrr`: Umbriel `off` / `on` / `fullscreen`, Niri `variable-refresh-rate` `false` / `true` / `"on-demand"`, Mango `vrr:0|1`) and exact X / Y position. The position is new in the stored overrides (`overrides.output.<name>.position`, written as Umbriel `position = [x y]`, Niri `position { x; y }` and Mango `x:` / `y:` in the `monitor_rule`). Edits are kept until "Save", then "Rebuild". The TUI form gets the same position and VRR fields so editing a screen there never drops them. `pycairo` joins the app's Python environment for the canvas.
+
+### 🔄 Changed
+
+- Brave channels and Helium now both come from the `roudix-browser` flake input, which replaces the `brave` and `helium` inputs. `roudix.store.systemFlakePackages` entries starting with `brave#` or `helium#` keep working.
+- **Hyprland** · the media player bind (`Mod+M`) follows `roudix.videoPlayer` (`vlc`, `clapper`, `mpv`, `celluloid`; not registered with `"none"`) instead of a hardcoded Clapper, which is not installed with the default `vlc`.
+- **Hyprland** · `papirus-icon.nix` (Noctalia-synced folder recolor) replaces the static `papirus-folders.nix`, like niri / Umbriel / MangoWC.
+- **Hyprland** · VRR is set per output like niri (Legion `DP-1` fullscreen-only, HKC `DP-3` off); touchpad natural scroll and `workspace_back_and_forth` match niri; `NIXOS_OZONE_WL=1` is exported (native Wayland for the nixpkgs Chromium/Brave/Helium wrappers); the browser, Spotify and EasyEffects window rules cover every `roudix.browser.*` choice and both EasyEffects app ids.
+
+### 🐛 Fixed
+
+- Host configurations no longer import the removed `brave` input, and the browser module no longer asks for the undefined `brave-previews` argument (both stopped the system from evaluating).
+- **Hyprland** · `Mod+Shift+P` (monitors off) could not be undone by moving the mouse or pressing a key (`mouse_move_enables_dpms` / `key_press_enables_dpms` were left at their `false` default). Also disables Hyprland's default wallpaper and logo, which flashed behind the shell's wallpaper at login.
+- **Roudix icon theme** · the Papirus fallback no longer leaks through. Every place, device and file-type name that Papirus-Dark has and Roudix lacked is now drawn in the Roudix palette — 42 folders (`folder-projects`, which showed up in Catppuccin / Papirus blue, `folder-code`, `folder-applications`, `folder-books`, `folder-backup`, `folder-github`, `folder-gitlab`, `folder-steam`, `folder-wine`, `folder-torrent`, `folder-linux`…, plus the `-open` variants and `user-home-open`), 17 devices (`blockdevice`, `bus-usb`, `soundcard`…), ~240 file types (game ROMs and retro disks, VirtualBox / VMware images, KiCad, Wolfram, Typst, Zig, Vue…, aliased to an existing Roudix page or given a glyph page) and 4 small apps. New `pkgs/roudix-icon-theme/tools/extras_missing.py` (with a `--check` mode), run after `extras_complete.py`; the theme now reports 0 missing places / devices / file types against Papirus-Dark.
+
+### 🗑️ Removed
+
+- **Hyprland** · the dead `dotfiles/hyprland/config/colors.lua` (never copied: the palette comes from the generated `config/colors.lua`) and the empty `modules/home/desktop/hyprland/_include-noctalia.nix`.
+
+---
+
 ## [2026.12.05] - 2026-12-05
 
-### Changed
-- fix: add Velocitty palette and drop unused binding i18n: translate legacy GPU and Velocitty strings
-- feat(plymouth,switcher): add new Plymouth themes and CachyOS icons
+### ✨ Added
+
+- **plymouth,switcher** · Add new Plymouth themes and CachyOS icons
+
+### 🐛 Fixed
+
+- Add Velocitty palette and drop unused binding i18n: translate legacy GPU and Velocitty strings
+
+---
 
 ## [2026.12.04] - 2026-12-04
 
-### Changed
-- fix(flake): update helium-nix URL because another one does not get update anymore
-- feat(gaming): add Minecraft Bedrock as an opt-in gaming app
+### ✨ Added
+
+- **gaming** · Add Minecraft Bedrock as an opt-in gaming app
+
+### 🐛 Fixed
+
+- **flake** · Update helium-nix URL because another one does not get update anymore
+
+---
 
 ## [2026.12.01] - 2026-12-01
 
-### Changed
-- feat(icon-theme): add symbolic icons and update index.theme
-- feat(cosmic): add Polkit agent for GUI authentication prompts
-- feat(roudix-icon-theme): add Roudix and Roudix-Light icon themes
-- fix(hosts): correct typo in console keyMap
+### ✨ Added
+
+- **icon-theme** · Add symbolic icons and update index.theme
+- **cosmic** · Add Polkit agent for GUI authentication prompts
+- **roudix-icon-theme** · Add Roudix and Roudix-Light icon themes
+
+### 🐛 Fixed
+
+- **hosts** · Correct typo in console keyMap
+
+---
 
 ## [2026.11.21] - 2026-11-21
 
-### Changed
-- feat(roudix-store): add dynamic featured app list
-- feat(roudix-store): add featured app support
-- feat(pipewire): add Elgato Wave:3 microphone fix
-- feat(roudix): add Luciole as a file manager choice
-- feat(roudix-cursor): add cursor theme and live recolouring support
-- fix(roudix-installer): add a temporary zram/swap file for nixos-install on low-memory machines
-- fix(roudix-installer): re-run through the Nix wrapper when restarting as root
-- fix(roudix-installer): restart as root on installer images before installing feat(roudix-installer): pick list entries with the arrow keys in the TUI
-- fix(roudix-installer): detect stock NixOS live ISOs so the disk and user steps show up
-- fix(roudix-installer): fix nix build, add UI choice, fill missing translations
+### ✨ Added
+
+- **roudix-store** · Add dynamic featured app list
+- **roudix-store** · Add featured app support
+- **pipewire** · Add Elgato Wave:3 microphone fix
+- **roudix** · Add Luciole as a file manager choice
+- **roudix-cursor** · Add cursor theme and live recolouring support
+
+### 🐛 Fixed
+
+- **roudix-installer** · Add a temporary zram/swap file for nixos-install on low-memory machines
+- **roudix-installer** · Re-run through the Nix wrapper when restarting as root
+- **roudix-installer** · Restart as root on installer images before installing feat(roudix-installer): pick list entries with the arrow keys in the TUI
+- **roudix-installer** · Detect stock NixOS live ISOs so the disk and user steps show up
+- **roudix-installer** · Fix nix build, add UI choice, fill missing translations
+
+---
 
 ## [2026.11.15] - 2026-11-15
 
-### Changed
-- feat(office): add ONLYOFFICE Desktop Editors as a second office suite
-- feat(roudix): add new features and translations for Roudix modules
-- feat(roudix): add optional office suite, scanners, and OpenVPN support
+### ✨ Added
+
+- **office** · Add ONLYOFFICE Desktop Editors as a second office suite
+- **roudix** · Add new features and translations for Roudix modules
+- **roudix** · Add optional office suite, scanners, and OpenVPN support
+
+---
 
 ## [2026.11.12] - 2026-11-12
 
-### Changed
-- fix(roudix-switcher): update icon for Vesktop option
+### 🐛 Fixed
+
+- **roudix-switcher** · Update icon for Vesktop option
+
+---
 
 ## [2026.11.11] - 2026-11-11
 
-### Changed
-- feat(roudix): add options for Mesa-git and Nvidia driver sources
-- feat(roudix-mono-font): add RoudixMono and RoudixSans Nerd Fonts
-- feat(system/gaming): add MangoHud preset management
-- fix(umbriel): update documentation and blur settings
-- feat(roudix-installer): add support for hybrid-graphics laptops
+### ✨ Added
+
+- **roudix** · Add options for Mesa-git and Nvidia driver sources
+- **roudix-mono-font** · Add RoudixMono and RoudixSans Nerd Fonts
+- **system/gaming** · Add MangoHud preset management
+- **roudix-installer** · Add support for hybrid-graphics laptops
+
+### 🐛 Fixed
+
+- **umbriel** · Update documentation and blur settings
+
+---
 
 ## [2026.11.05] - 2026-11-05
 
-### Changed
-- feat(roudix-plymouth): add "roudix-ember" theme
-- feat(boot): add Roudix Plymouth boot splash first take
+### ✨ Added
+
+- **roudix-plymouth** · Add "roudix-ember" theme
+- **boot** · Add Roudix Plymouth boot splash first take
+
+---
 
 ## [2026.11.04] - 2026-11-04
 
-### Changed
-- feat(boot): Secure Boot for systemd-boot, hidden on legacy BIOS + fix(iso): brand the BIOS (syslinux) boot menu
-- feat(secure-boot): add guided Secure Boot setup script
-- feat(roudix): add printing module and disable it by default
-- feat(roudix): add Cressida as an optional app
-- fix(gaming): correct typo in gamescope-session.nix
+### ✨ Added
+
+- **boot** · Secure Boot for systemd-boot, hidden on legacy BIOS + fix(iso): brand the BIOS (syslinux) boot menu
+- **secure-boot** · Add guided Secure Boot setup script
+- **roudix** · Add printing module and disable it by default
+- **roudix** · Add Cressida as an optional app
+
+### 🐛 Fixed
+
+- **gaming** · Correct typo in gamescope-session.nix
+
+---
 
 ## [2026.10.30] - 2026-10-30
 
-### Added
+### ✨ Added
+
 - **Cinnamon: the new XApps of Linux Mint 27 "Adrien" (Cinnamon 6.8)** are installed: `superlight` (system monitor), `unfold` (archive manager), `clockenstein` (calendar), `xepub` (ePub reader) and `velocitty` (terminal), all packaged in nixpkgs. `gnome-system-monitor` and `gnome-calendar` are added to `environment.cinnamon.excludePackages` since Superlight and Clockenstein replace them. `file-roller` is kept as the backend of Nemo's "Extract here" (nemo-fileroller); `roudix.terminal` stays the default terminal.
-- `roudix.terminal = "velocitty"`: Velocitty (the XApp terminal of Linux Mint 27, `pkgs.velocitty`) as a terminal choice, also in `roudix-switcher`, the panel / dash pins on GNOME, KDE and COSMIC (`org.x.velocitty`), `roudix-welcome` and the rebuild window of `roudix-config` (`velocitty -e`). It has no Roudix colour palette yet and no window rules in the tiling compositors (like Foot, Alacritty and WezTerm). Not offered in the installers (like Ptyxis and Konsole).
+- **`roudix.terminal = "velocitty"`** · Velocitty (the XApp terminal of Linux Mint 27, `pkgs.velocitty`) as a terminal choice, also in `roudix-switcher`, the panel / dash pins on GNOME, KDE and COSMIC (`org.x.velocitty`), `roudix-welcome` and the rebuild window of `roudix-config` (`velocitty -e`). It has no Roudix colour palette yet and no window rules in the tiling compositors (like Foot, Alacritty and WezTerm). Not offered in the installers (like Ptyxis and Konsole).
 - **Cinnamon (X11) is forced on the old GPUs that run Wayland poorly or not at all**: `hardware.myGpu = "amd-terascale"` or `"nouveau"`, and NVIDIA with `hardware.nvidiaLegacy` on the `470` (Kepler) or `390` (Fermi) branch. Every other desktop of Roudix is a Wayland session, which those cards cannot carry (OpenGL only and no Vulkan on TeraScale, no Vulkan and unstable compositors on nouveau for Fermi and older, limited / no Wayland on the 470 / 390 drivers). The new `modules/system/desktop/legacy-gpu.nix` overrides `roudix.desktop.type` with `"cinnamon"` (so it also holds when a `local.nix` still says `niri` after `roudix-hw-sync` changed the GPU); `roudix.desktop.forceCinnamonOnLegacyGpu = false` opts out. Maxwell / Pascal / Volta (legacy 580), `amd-legacy`, Intel and recent GPUs keep the free choice. The installers (GTK and `--tui`) do not ask for the desktop on those GPUs, the GTK row is locked on Cinnamon with an explanation (and gets the previous choice back when the GPU changes), `roudix-switcher` greys out the other desktops, and `roudix-hw-sync` prints a note.
 - GPU profiles for the older cards that had none (all available on nixos-unstable): **`hardware.myGpu = "amd-terascale"`** (Radeon HD 2xxx–6xxx, X1xxx and the pre-Kaveri APUs: Llano / Trinity / Richland; `radeon` + Mesa r600 / r300, OpenGL only, no Vulkan; before, `roudix-hw-sync` only warned that "no profile fits"), **`hardware.myGpu = "nouveau"`** (NVIDIA open-source driver, for Fermi and older: GeForce 8/9, GT 1xx–3xx, GeForce 4xx/5xx, where no proprietary branch builds on a recent kernel; also an opt-in alternative on Kepler and newer; an Optimus laptop with `hardware.nvidiaLaptop` still gets its Intel / AMD iGPU stack) and **`hardware.nvidiaLegacyBranch`** (`"580"` Maxwell / Pascal / Volta as before, `"470"` Kepler GeForce 6xx/7xx → `nvidiaPackages.legacy_470`, `"390"` Fermi → `nvidiaPackages.legacy_390`), used with `hardware.nvidiaLegacy`. `legacy_390` has no PRIME offload nor driver power management (hybrid laptops fall back to PRIME sync) and is refused by an assertion on kernel >= 7.2, where nixpkgs marks it broken; the 470 / 390 branches also skip Dynamic Boost, accept NVIDIA's legacy licence automatically and do not install `nvidia-settings` (its GTK2 build is broken in nixpkgs). `legacy_340` (Tesla) is broken on kernel >= 6.19 in nixpkgs, so those cards go to `nouveau`. `roudix-hw-sync` (app and terminal; new `--nvidia-branch`, `--gpu amd-terascale|nouveau`) and the installers (GTK and `--tui`) pick the profile and branch from the card's PCI ID (new Fermi / Kepler table generated by `scripts/gen-nvidia-gpu-ids.py`, like the AMD one), and `roudix-switcher` gets a legacy branch selector. In the installer and the switcher the legacy driver and the open kernel modules now exclude each other: legacy on greys out "Open kernel modules" and the beta driver, open modules on greys out "legacy". A legacy driver is always built locally from nixpkgs, so with it the installer (GTK and `--tui`) forces the driver source to `nixpkgs` and the kernel source to `xddxdd` with `nixpkgs-lts` as the proposed kernel (plain gcc LTS: the CachyOS / clang-LTO kernels of Chaotic-Nyx are what breaks old modules), the switcher greys out the driver source, and `roudix-hw-sync` writes the same sources and moves a cachyos `hardware.myKernel` to `nixpkgs-lts`. The `nouveau` GPU choice is labelled "Nouveau (NVIDIA open source)" in the installers and `roudix-hw-sync`.
 - Two more wallpapers, **Roudix Ember Halo** (`roudix-ember-halo.png`, the red panda in a glowing emblem ring above a misty autumn lake) and **Roudix Amber Repose** (`roudix-amber-repose.png`, the red panda resting by a torii under the Roudix emblem sun), in the GNOME picker and as KDE wallpapers (`RoudixEmberHalo`, `RoudixAmberRepose`). Same dark orange palette as Ember Cove.
-- Default wallpaper: **Roudix Amber Repose** () replaces Roudix Kaede Shrine on GNOME, KDE (desktop and Plasma login), COSMIC, Cinnamon/LightDM and the live ISO. Kaede Shrine stays available in the picker. Only fresh installs and  pick up the new default; an existing wallpaper choice is never overwritten.
+- **Default wallpaper** · **Roudix Amber Repose** () replaces Roudix Kaede Shrine on GNOME, KDE (desktop and Plasma login), COSMIC, Cinnamon/LightDM and the live ISO. Kaede Shrine stays available in the picker. Only fresh installs and  pick up the new default; an existing wallpaper choice is never overwritten.
 - Two more wallpapers, **Roudix Kaede Shrine** (`roudix-kaede-shrine.png`, a maple tree, a torii and a pagoda over a misty lake) and **Roudix Solstice** (`roudix-solstice.png`, the Roudix emblem as a sun above ember mountains), in the GNOME picker and as KDE wallpapers (`RoudixKaedeShrine`, `RoudixSolstice`). Same dark orange palette as Ember Cove.
 - Four more boot splashes (`roudix.boot.plymouth.theme`): `"roudix-dots"` (logo with five bouncing dots), `"roudix-orbit"` (logo inside a ring of dots, a comet running around it), `"roudix-sonar"` (rings spreading from the logo, thin progress bar) and `"roudix-light"` (cream background, progress line along the bottom of the screen, dark prompt text). Previews in `roudix-switcher`, listed in the GTK / terminal installers. They share their password prompt and message code (`pkgs/roudix-plymouth/prompt.script`, appended to each theme's script at build time).
 - Minecraft Bedrock as an opt-in gaming app (`roudix.gaming.apps.bedrock.enable`, off by default) through [BedrockOnLinux](https://github.com/Wyze3306/BedrockOnLinux) (Minecraft Bedrock for Windows run with WineGDK: Xbox sign-in, Friends, servers and Realms), from the new `bedrock-on-linux` flake input (follows our `nixpkgs`, as its README recommends). The package is only the launcher: the Wine engine and the game itself are downloaded at first launch, under your own Microsoft account, so you must own Minecraft. Listed next to the other launchers in the GTK installer and `roudix-switcher`, and in `docs/features*.md` / `docs/installation*.md`. `nix flake lock` is needed once to record the new input.
 - `Roudix` / `Roudix-Light` icon themes (`pkgs/roudix-icon-theme`, `nix build .#roudix-icon-theme`), a complete theme drawn for Roudix next to Papirus-Roudix / Tela-Roudix, which stay as they are. Dark (or cream) tiles with orange glyphs in the style of the Roudix Store icon; ~220 brand logos (Simple Icons, recentred and recoloured; Word / Excel / PowerPoint / Outlook / OneNote / Office / Teams / Skype / Messenger / VS Code / Slack / Edge / Chromium redrawn by hand), ~700 more app icons converted from Tela / Papirus into the Roudix palette, Roudix folders, file-type pages, device and category icons, and the Roudix logo as `start-here`. Pick it with `roudix.iconTheme = "roudix"` / `"roudix-light"` (also on the `roudix-switcher` "Icon Theme" page); the default stays `"papirus"`. Symbolic UI icons and anything not drawn fall back to Papirus-Dark / Papirus-Light, which is installed with it. The icons converted from Tela / Papirus are GPL-3.0 (see `THIRD_PARTY.md`); `ROUDIX_NO_IMPORT=1 python3 pkgs/roudix-icon-theme/tools/build_roudix.py …` regenerates a fully permissive build. The ISO's `iso/flake.nix` passes the new package to `icon-theme.nix`.
 - Luciole (`github:noctalia-dev/luciole`, Noctalia's native Wayland file manager) as a `roudix.fileManager` choice (`"luciole"`), from the new `luciole` flake input (no `nixpkgs.follows`: its package pins its own glycin / gdk-pixbuf). Only available with `roudix.desktop.shell = "noctalia"`: the NixOS module asserts it, `roudix-switcher` and the GTK / terminal installers only list it while Noctalia is the selected shell (and fall back to Nautilus when the shell changes), and the installer never writes the invalid pair. Not the default. `nix flake lock` is needed once to record the new input.
-- `roudix-installer --tui`: the terminal wizard, now part of the Python installer and replacing `roudix-installer.sh` (same screens as the GTK one: language, profile, disk, user, options, summary, *Simulate* / *Edit the options*, install; standard library only, no GTK needed). `roudix-installer` alone picks the GTK wizard when a display is available and the terminal one otherwise; `--gui`, `--tui`, `--dry-run` and `--lang` are available. The old script's extras came along: other systems in the EFI NVRAM offered as Limine entries (written to `boot.local.nix`, also in the GTK wizard), VM detection pre-enabling `roudix.vmGuest`, and the RAM SMBus / part number detection. Free text typed in the wizard is refused when it could break out of the Nix string it is written into.
-- `roudix.office = "onlyoffice"`: ONLYOFFICE Desktop Editors (`onlyoffice-desktopeditors`) as a second office suite beside LibreOffice, in the GTK installer, `roudix-installer.sh` and `roudix-switcher`. The switcher's office selector now shows LibreOffice / ONLYOFFICE icons.
+- **`roudix-installer --tui`** · the terminal wizard, now part of the Python installer and replacing `roudix-installer.sh` (same screens as the GTK one: language, profile, disk, user, options, summary, *Simulate* / *Edit the options*, install; standard library only, no GTK needed). `roudix-installer` alone picks the GTK wizard when a display is available and the terminal one otherwise; `--gui`, `--tui`, `--dry-run` and `--lang` are available. The old script's extras came along: other systems in the EFI NVRAM offered as Limine entries (written to `boot.local.nix`, also in the GTK wizard), VM detection pre-enabling `roudix.vmGuest`, and the RAM SMBus / part number detection. Free text typed in the wizard is refused when it could break out of the Nix string it is written into.
+- **`roudix.office = "onlyoffice"`** · ONLYOFFICE Desktop Editors (`onlyoffice-desktopeditors`) as a second office suite beside LibreOffice, in the GTK installer, `roudix-installer.sh` and `roudix-switcher`. The switcher's office selector now shows LibreOffice / ONLYOFFICE icons.
 - Scanners, office suite and OpenVPN, all opt-in and off by default: `roudix.printing.scanners.enable` (SANE with `sane-airscan` + HPLIP, adds the user to `scanner` / `lp`), `roudix.office = "libreoffice"` with `roudix.officeDictionaries` (`"en"`, `"fr"`, `"es"`, `"de"`, `"it"`, `"pt"`), and `roudix.vpn.openvpn.enable` (NetworkManager OpenVPN plugin; WireGuard already worked). Available in the GTK installer, `roudix-installer.sh`, `roudix-switcher` and `docs/features*.md`.
-- `roudix-secureboot`: guided Secure Boot setup, installed on every system (Limine and systemd-boot). It shows the keys, firmware mode, Secure Boot state, the bootloader's signature (Limine, or systemd-boot and its signed kernel images) and the EAC entry (Limine), runs `create-keys` and `enroll` (refusing outside Setup Mode, with a BitLocker reminder) and tells you the next step. Covered by an offline test (`scripts/test-roudix-secureboot.sh`). On Limine, from the EAC entry, it also reports MOKs that aren't well-known (through `eacnix-check`) and what to do about them ("Third-party keys" in `docs/secure-boot-eac.md`, e.g. Ventoy).
+- **`roudix-secureboot`** · guided Secure Boot setup, installed on every system (Limine and systemd-boot). It shows the keys, firmware mode, Secure Boot state, the bootloader's signature (Limine, or systemd-boot and its signed kernel images) and the EAC entry (Limine), runs `create-keys` and `enroll` (refusing outside Setup Mode, with a BitLocker reminder) and tells you the next step. Covered by an offline test (`scripts/test-roudix-secureboot.sh`). On Limine, from the EAC entry, it also reports MOKs that aren't well-known (through `eacnix-check`) and what to do about them ("Third-party keys" in `docs/secure-boot-eac.md`, e.g. Ventoy).
 - Secure Boot with `roudix.boot.bootloader = "systemd-boot"`: `roudix.boot.secureBoot.enable` now signs it through lanzaboote (new pinned `lanzaboote` flake input; same sbctl keys as Limine), at parity with Limine: `roudix-secureboot` (status/verify check systemd-boot and the kernel images in `EFI/Linux`), the GTK installer, `roudix-installer.sh` and `roudix-switcher` now offer the Secure Boot switch with systemd-boot too ("Secure Boot (sign the bootloader)", translated into all supported languages). `roudix.boot.eac` stays Limine-only when Secure Boot is on. The Secure Boot and EAC options are hidden in the installers and `roudix-switcher` on a legacy BIOS machine (UEFI only).
 - `roudix.apps.fluxer.channel` (`"stable"` by default, or `"canary"`) picks which Fluxer build is installed (`fluxer-desktop` / `fluxer-desktop-canary` from nix-gaming-edge; canary has its own app id, so it never overwrites stable). Also in the GTK installer and `roudix-switcher`, translated into all supported languages.
 - Cressida, an unofficial native (C++ / Wayland) Discord client, as an opt-in app (`roudix.apps.cressida.enable`, off by default) from the new `cressida` flake input, next to Fluxer: also in the GTK installer and `roudix-switcher`, translated into all supported languages. Early development, Wayland only; like any third-party Discord client it can get an account flagged.
 - Umbriel (synced with upstream up to `e0da106`, see the next entry for what is new after `55655e4`): `Mod+Ctrl+Alt+Left/Right/Up/Down` place the focused stacking window in a half of the screen and `Mod+Ctrl+Alt+C` restores it (`window-set-region` / `window-clear-region`, which replace `window-snap`); `virt-manager`, `virt-viewer` and `remote-viewer` no longer grab compositor shortcuts (`allow_shortcuts_inhibit = false`). `modules/home/umbriel-custom.nix.example` and `_general.nix` document `xwayland_primary_output`, `nvidia_sync_workaround` and scrolling columns wider than the output (extents up to `4.0`).
 - Umbriel upstream changes `55655e4..e0da106` (nothing to migrate in Roudix; documented in `modules/home/umbriel-custom.nix.example`): `block_capture` window rule (hides a window from screenshots and screen shares, and raw export-dmabuf is no longer advertised), `effects.screen_cast` / `output.<name>.screen_cast_effect` (screen effect only while an output is shared), `workspace-move-to-output-*` now moves the whole workspace (new `-next` / `-previous` variants and `workspace-move-to-output <dest> [ws] [--output o]`), `proportional_size` on named scratchpads, `[animation.windows_opacity]` (window-rule opacity / blur now fades on focus change, on by default), title bar `button_glyph = "always" | "hover" | "never"` (replaces `button_icons` / `button_icons_on_hover`), DRM leasing of non-desktop (VR) displays, `umbriel config validate --json`. Many tab-group, workspace and xwayland-focus fixes.
-- Roudix Config (Umbriel): window rules get a "Screenshots and recordings" choice (`block_capture`, hidden from captures and screen shares; GUI and TUI, Umbriel only), the Settings tab gets "Fade window opacity and blur on focus change" (`animation.windows_opacity.enabled`, on upstream so it now shows as on even when the key is absent from `config.toml`) and "Title bar button symbols" (`button_glyph`), and the default layout choice now offers `stacking`. Translated into all supported languages.
+- **Roudix Config (Umbriel)** · window rules get a "Screenshots and recordings" choice (`block_capture`, hidden from captures and screen shares; GUI and TUI, Umbriel only), the Settings tab gets "Fade window opacity and blur on focus change" (`animation.windows_opacity.enabled`, on upstream so it now shows as on even when the key is absent from `config.toml`) and "Title bar button symbols" (`button_glyph`), and the default layout choice now offers `stacking`. Translated into all supported languages.
 - Secure Boot / EAC options in the GTK installer, `roudix-installer.sh` and `roudix-switcher` (off by default; the EAC entry is Limine only; the installer creates the sbctl keys, enrolling them in the firmware stays manual), translated into all supported languages.
 - Opt-in Secure Boot and EAC Linux v2 boot path (`modules/system/boot/secure-boot.nix`, `docs/secure-boot-eac.md`), everything **off by default**. `roudix.boot.secureBoot.enable` signs Limine with sbctl (the Limine wallpaper and your kernel stay, no bootloader change); `roudix.boot.eac.enable` adds a separate "NixOS EAC" boot entry through the new `eacnix` flake input (pinned to an audited commit): NixOS on Fedora's or Bazzite's signed kernel behind Fedora's Microsoft-signed shim, with `vendor`, `addToBootOrder` and `generations` options. Epic has not confirmed that EAC accepts this setup yet; the doc covers the limits and the order of steps to enable it on an existing install. `nix flake lock` is needed once to record the new input.
 - Umbriel (synced with upstream up to `76477c2`): `Mod+M` minimizes the focused floating window, `Mod+Shift+M` restores the latest minimized one and `Mod+Shift+D` minimizes/restores every floating window of the workspace. `modules/home/umbriel-custom.nix.example` documents the new server-side title bar (`appearance.title_bar`, `title_bar` window rule), `is_maximized_to_edges` / `is_cast_target` matches and the `windows_drag` physics tuning keys.
@@ -118,7 +200,7 @@ once they build, then to `main` — so an entry shows up here when it reaches `m
   environment variable): generates the config in a temp dir, verifies every written
   option (as `roudix-installer.sh` did, the Python installer did not) and, on an
   installed NixOS, makes Nix evaluate the whole system.
-- Releases: `scripts/release.sh` promotes `[Unreleased]` to a dated release
+- **Releases** · `scripts/release.sh` promotes `[Unreleased]` to a dated release
   (`v<YYYY.MM.DD>`) when `sync-main.yml` merges testing into main, then tags it and
   publishes a GitHub Release with those notes (feat/fix commit subjects as fallback
   if `[Unreleased]` is empty).
@@ -134,32 +216,6 @@ once they build, then to `main` — so an entry shows up here when it reaches `m
 - `roudix-kernel-switcher` is translated the same way (same seven languages, `.desktop` comment
   included): kernel descriptions, group headings and every message of the app. Kernel names
   (`cachyos-lto-v3`, …) and the log file stay in English.
-
-### Changed
-- Default wallpaper: **Roudix Kaede Shrine** (`roudix-kaede-shrine.png`) replaces Roudix Ember Cove on GNOME, KDE (desktop and Plasma login), COSMIC, Cinnamon/LightDM and the live ISO (KDE package `RoudixEmberCove` → `RoudixKaedeShrine`; `roudix-lightdm-wallpaper --reset` now restores Kaede Shrine). Ember Cove stays available as an extra wallpaper in the GNOME picker and as the KDE `RoudixEmberCove` package. Docs updated.
-- GPU detection in `roudix-hw-sync` (app and terminal) and the GTK / terminal installer now picks the right `hardware.myGpu` for AMD too, not only the NVIDIA generation: from the card's PCI device ID, a discrete RDNA / GCN 3+ card is `amd`, an APU (Ryzen, Carrizo, Steam Deck…) is `amd-igpu` and a GCN 1.x/2.x card (HD 7xxx, R7/R9 2xx, Kaveri) is `amd-legacy`; with several AMD GPUs the discrete modern one wins (an APU next to an RX card stays `amd`). TeraScale cards (HD 5xxx/6xxx, Trinity) and AMD IDs missing from the table get a warning instead of a guess (`roudix-hw-sync` keeps an `amd-igpu` / `amd-legacy` already chosen for an unknown ID). `roudix-hw-sync` also detects virtual GPUs (virtio-gpu, QXL, VMware SVGA, Bochs, VirtualBox, Hyper-V) as `hardware.myGpu = "vm"` (`--gpu vm` too), and its app shows the detected PCI IDs. The ID table is generated from the kernel's amdgpu / radeon lists by `scripts/gen-amd-gpu-ids.py`. New strings translated into all supported languages (the Arabic and Hindi ones would benefit from a native review).
-- File picker (xdg-desktop-portal `FileChooser`) now follows `roudix.fileManager` on niri / hyprland / mangowc / umbriel: Nautilus → GNOME portal, Dolphin → KDE portal, Luciole → its own picker, pcmanfm-qt → LXQt portal, Nemo / Thunar → GTK. GTK stays as a fallback. Computed once in `filemanager.nix` (`roudix.filePicker`, internal) and read by the compositor modules; `config.hyprland` is now always defined so the packaged `hyprland-portals.conf` no longer overrides it. `roudix.desktopIntegration` still decides the rest of the portal stack (Settings, keyring, polkit).
-- `roudix-installer` on a live ISO, including the stock minimal NixOS ISO: it is now detected as a live system (`/nix/.ro-store`, `/iso`), so the disk and user steps show up instead of the "already runs NixOS" mode, and a real install restarts itself as root through the Nix wrapper. `nixos-install` gets a temporary zram device and swap file on machines with less than ~15 GiB of RAM + swap, so the build is no longer OOM-killed. The TUI lists can be driven with the arrow keys (a number or text still works), `roudix-installer` run by hand from a terminal on a desktop asks for the graphical or terminal wizard, prompts no longer show stray characters (readline), the terminal wizard is translated into all supported languages, and `nix build` works again with recent nixpkgs (`makeWrapperArgs` as separate arguments). `scripts/i18n.sh fix` runs `update` then `check`.
-- `docs/installation*.md`: the command to run the installer without the experimental features enabled (`nix --extra-experimental-features 'nix-command flakes' run …`, default branch, no `ref=`), and how to enable them permanently, in all supported languages.
-- Installer code shared by both front-ends: the install steps are in `runner.py` (no GTK), the option lists in `choices.py`, the summary in `summary_rows.py`, the disk listing in `disks.py`; `main.py` is now the entry point choosing GTK or terminal (the GTK window moved to `gui.py`). `zram` devices are no longer offered as install disks. Terminal sessions use `sudo` (credentials cached once at the start) instead of polkit, and `sudo` now keeps the wrapper's `PATH`.
-- MangoWC with the DMS or Caelestia shell now logs in through `dms-greeter` (`compositor.name = "mango"`), like niri and Hyprland, instead of ly. On Hyprland and MangoWC the keyring is wired to the `greetd` PAM service for both greeters.
-- Default wallpaper: the red panda **Roudix Ember Cove** (`roudix-ember-cove.png`) replaces Roudix Kitsune on GNOME, KDE, COSMIC, Cinnamon/LightDM and the live ISO (KDE package `RoudixKitsune` → `RoudixEmberCove`). Dark `#14100D` surface and the Roudix orange logo, so it stays on the palette. New extra wallpaper **Roudix Bamboo Dusk** (`roudix-bamboo-dusk.png`, GNOME picker + KDE `RoudixBambooDusk`), a misty bamboo forest with the sleeping Pandoudix; it is a scenic picture, not palette-built, so it is not the default.
-- Umbriel config follows the upstream action syntax change (`e8ab5b0`): actions with an argument now use a space instead of a colon (`spawn ghostty`, `workspace-switch 1`, `scratchpad-toggle music`). With the old `spawn:...` form every such keybind was rejected and the whole config was reported invalid. `input.window_snapping` (removed) is replaced by `layout.stacking.drop_zones = false`, and the `floating` layout is now called `stacking`.
-- Umbriel: `input.focus.hover_raises = false` (hovering focuses without raising, so a floating ghostty/chat window is no longer buried by sweeping the pointer over the window below) and `input.window_snapping = false` is pinned — upstream now enables edge/corner snapping by default, Roudix keeps drops exactly where released.
-- Roudix identity moved from Catppuccin Mocha Peach to the Roudix palette: logo
-  (SVG + PNG), all app icons (switcher, store, config, hw-sync, kernel/scheduler
-  switchers, installer), wallpapers SVG, installer CSS, ISO GRUB theme, fastfetch,
-  `roudix-kitsune.png` (hue-remapped), the `*-mocha` / `sakura-roudix` Umbriel
-  presets (names kept, colours now Roudix), Hyprland `colors.lua` and GTK (adw-gtk3) accent/surfaces now follow
-  `assets/palette/Roudix.json`.
-- README preview is now a slideshow (animated WebP: Umbriel, GNOME, KDE Plasma)
-  built by `scripts/gen-preview-slideshow.py`; `assets/screenshot/preview.png` is
-  now the Umbriel screenshot. The READMEs also state that compositor customization
-  is left to the user (Roudix only ships the default Noctalia / DMS / Caelestia configs).
-- Shell packages follow the nixpkgs Dux Labs rename: `pkgs.dux-shell` / `pkgs.dux-greeter` replace the `dms-shell` / `dms-greeter` aliases (evaluation warning). Flake module and option names (`programs.dank-material-shell`, `programs.dms-greeter`) are unchanged upstream.
-- Caelestia on Hyprland: volume, mute and mic-mute keys use `wpctl`; the `caelestia:volumeUp` / `volumeDown` / `mute` global shortcuts never existed, so those keys did nothing.
-
-### Added
 - GNOME Shell themes `Roudix-Dark` / `Roudix-Light`, generated from
   `assets/palette/Roudix.json` by `scripts/gen-gnome-shell-theme.py` (gnome-shell's
   own stylesheet recoloured, so layout tracks upstream) and shipped by
@@ -171,7 +227,7 @@ once they build, then to `main` — so an entry shows up here when it reaches `m
   `roudix-branding` (`share/color-schemes/`). `RoudixDark` is now the default
   colour scheme on KDE (first login, and once for existing users still on the stock
   BreezeDark); `RoudixLight` is selectable in System Settings.
-- Terminal colour schemes from the same palette: Konsole (`RoudixDark` /
+- **Terminal colour schemes from the same palette** · Konsole (`RoudixDark` /
   `RoudixLight` + default `Roudix` profile, always on KDE or when
   `roudix.terminal = "konsole"`), Ptyxis (`Roudix` palette, light + dark), and
   ghostty / kitty / alacritty / foot / wezterm through
@@ -185,16 +241,43 @@ once they build, then to `main` — so an entry shows up here when it reaches `m
   (`~/.config/noctalia/colorschemes/Roudix/Roudix.json`).
 - `Justfile` (`just check`, `just ci`, …) and `scripts/ci-stubs.sh` to evaluate
   every host locally the same way CI does.
-- `check-eval.yml`: every push / PR now evaluates all hosts and runs `ruff`
+- **`check-eval.yml`** · every push / PR now evaluates all hosts and runs `ruff`
   (errors only), before the full build gate of the sync workflows.
 - Issue templates (bug report, feature request).
 
-### Fixed
-- Plymouth themes: the status / error message is now centred under the password box and clamped to the screen (it used to start 150 px left of centre and overlap the LUKS prompt in `roudix`, `roudix-spin`, `roudix-gradient` and `roudix-panda`).
-- Roudix icon theme: the Desktop folder (`user-desktop`) is now a Roudix folder with a monitor glyph like the other places folders (it was a tile); zip and the other compressed archives (tar, gz, 7z, rar…) use a new zipper page icon (`application-zip`) while `.deb`/`.rpm`/`.jar` keep the package box; `.nix` files get a Roudix-coloured NixOS snowflake page (`text-x-nix`) instead of Papirus' blue one; ~50 missing app names are now covered in the Roudix palette (Brave channels, Zen, AyuGram, Chatterino, Cinny, Proton Pass, ZapZap, YTMDesktop, SongRec, LACT, Oversteer, vm-curator, DaVinci Resolve Studio, Betterbird, Ptyxis…) and the Roudix apps (`io.roudix.store`, `config`, `firewall`, `scheduler`, `roudix-installer`) ship in both variants (`tools/extras.py`, `tools/extras_apps.py`). Every remaining icon name drawn by Tela or Papirus is now covered too (`tools/extras_complete.py`): ~3,200 more app icons converted to the Roudix palette (+ ~9,400 alias names), and the missing places (folders, home, trash, network), file types and devices mapped to the matching Roudix icons, so nothing falls back to Papirus' blue/coloured icons any more; the theme grows from ~6 MB to ~28 MB per variant.
+### 🔄 Changed
+
+- **Default wallpaper** · **Roudix Kaede Shrine** (`roudix-kaede-shrine.png`) replaces Roudix Ember Cove on GNOME, KDE (desktop and Plasma login), COSMIC, Cinnamon/LightDM and the live ISO (KDE package `RoudixEmberCove` → `RoudixKaedeShrine`; `roudix-lightdm-wallpaper --reset` now restores Kaede Shrine). Ember Cove stays available as an extra wallpaper in the GNOME picker and as the KDE `RoudixEmberCove` package. Docs updated.
+- GPU detection in `roudix-hw-sync` (app and terminal) and the GTK / terminal installer now picks the right `hardware.myGpu` for AMD too, not only the NVIDIA generation: from the card's PCI device ID, a discrete RDNA / GCN 3+ card is `amd`, an APU (Ryzen, Carrizo, Steam Deck…) is `amd-igpu` and a GCN 1.x/2.x card (HD 7xxx, R7/R9 2xx, Kaveri) is `amd-legacy`; with several AMD GPUs the discrete modern one wins (an APU next to an RX card stays `amd`). TeraScale cards (HD 5xxx/6xxx, Trinity) and AMD IDs missing from the table get a warning instead of a guess (`roudix-hw-sync` keeps an `amd-igpu` / `amd-legacy` already chosen for an unknown ID). `roudix-hw-sync` also detects virtual GPUs (virtio-gpu, QXL, VMware SVGA, Bochs, VirtualBox, Hyper-V) as `hardware.myGpu = "vm"` (`--gpu vm` too), and its app shows the detected PCI IDs. The ID table is generated from the kernel's amdgpu / radeon lists by `scripts/gen-amd-gpu-ids.py`. New strings translated into all supported languages (the Arabic and Hindi ones would benefit from a native review).
+- File picker (xdg-desktop-portal `FileChooser`) now follows `roudix.fileManager` on niri / hyprland / mangowc / umbriel: Nautilus → GNOME portal, Dolphin → KDE portal, Luciole → its own picker, pcmanfm-qt → LXQt portal, Nemo / Thunar → GTK. GTK stays as a fallback. Computed once in `filemanager.nix` (`roudix.filePicker`, internal) and read by the compositor modules; `config.hyprland` is now always defined so the packaged `hyprland-portals.conf` no longer overrides it. `roudix.desktopIntegration` still decides the rest of the portal stack (Settings, keyring, polkit).
+- `roudix-installer` on a live ISO, including the stock minimal NixOS ISO: it is now detected as a live system (`/nix/.ro-store`, `/iso`), so the disk and user steps show up instead of the "already runs NixOS" mode, and a real install restarts itself as root through the Nix wrapper. `nixos-install` gets a temporary zram device and swap file on machines with less than ~15 GiB of RAM + swap, so the build is no longer OOM-killed. The TUI lists can be driven with the arrow keys (a number or text still works), `roudix-installer` run by hand from a terminal on a desktop asks for the graphical or terminal wizard, prompts no longer show stray characters (readline), the terminal wizard is translated into all supported languages, and `nix build` works again with recent nixpkgs (`makeWrapperArgs` as separate arguments). `scripts/i18n.sh fix` runs `update` then `check`.
+- **`docs/installation*.md`** · the command to run the installer without the experimental features enabled (`nix --extra-experimental-features 'nix-command flakes' run …`, default branch, no `ref=`), and how to enable them permanently, in all supported languages.
+- **Installer code shared by both front-ends** · the install steps are in `runner.py` (no GTK), the option lists in `choices.py`, the summary in `summary_rows.py`, the disk listing in `disks.py`; `main.py` is now the entry point choosing GTK or terminal (the GTK window moved to `gui.py`). `zram` devices are no longer offered as install disks. Terminal sessions use `sudo` (credentials cached once at the start) instead of polkit, and `sudo` now keeps the wrapper's `PATH`.
+- MangoWC with the DMS or Caelestia shell now logs in through `dms-greeter` (`compositor.name = "mango"`), like niri and Hyprland, instead of ly. On Hyprland and MangoWC the keyring is wired to the `greetd` PAM service for both greeters.
+- **Default wallpaper** · the red panda **Roudix Ember Cove** (`roudix-ember-cove.png`) replaces Roudix Kitsune on GNOME, KDE, COSMIC, Cinnamon/LightDM and the live ISO (KDE package `RoudixKitsune` → `RoudixEmberCove`). Dark `#14100D` surface and the Roudix orange logo, so it stays on the palette. New extra wallpaper **Roudix Bamboo Dusk** (`roudix-bamboo-dusk.png`, GNOME picker + KDE `RoudixBambooDusk`), a misty bamboo forest with the sleeping Pandoudix; it is a scenic picture, not palette-built, so it is not the default.
+- Umbriel config follows the upstream action syntax change (`e8ab5b0`): actions with an argument now use a space instead of a colon (`spawn ghostty`, `workspace-switch 1`, `scratchpad-toggle music`). With the old `spawn:...` form every such keybind was rejected and the whole config was reported invalid. `input.window_snapping` (removed) is replaced by `layout.stacking.drop_zones = false`, and the `floating` layout is now called `stacking`.
+- **Umbriel** · `input.focus.hover_raises = false` (hovering focuses without raising, so a floating ghostty/chat window is no longer buried by sweeping the pointer over the window below) and `input.window_snapping = false` is pinned — upstream now enables edge/corner snapping by default, Roudix keeps drops exactly where released.
+- Roudix identity moved from Catppuccin Mocha Peach to the Roudix palette: logo
+  (SVG + PNG), all app icons (switcher, store, config, hw-sync, kernel/scheduler
+  switchers, installer), wallpapers SVG, installer CSS, ISO GRUB theme, fastfetch,
+  `roudix-kitsune.png` (hue-remapped), the `*-mocha` / `sakura-roudix` Umbriel
+  presets (names kept, colours now Roudix), Hyprland `colors.lua` and GTK (adw-gtk3) accent/surfaces now follow
+  `assets/palette/Roudix.json`.
+- README preview is now a slideshow (animated WebP: Umbriel, GNOME, KDE Plasma)
+  built by `scripts/gen-preview-slideshow.py`; `assets/screenshot/preview.png` is
+  now the Umbriel screenshot. The READMEs also state that compositor customization
+  is left to the user (Roudix only ships the default Noctalia / DMS / Caelestia configs).
+- Shell packages follow the nixpkgs Dux Labs rename: `pkgs.dux-shell` / `pkgs.dux-greeter` replace the `dms-shell` / `dms-greeter` aliases (evaluation warning). Flake module and option names (`programs.dank-material-shell`, `programs.dms-greeter`) are unchanged upstream.
+- **Caelestia on Hyprland** · volume, mute and mic-mute keys use `wpctl`; the `caelestia:volumeUp` / `volumeDown` / `mute` global shortcuts never existed, so those keys did nothing.
+
+### 🐛 Fixed
+
+- **Plymouth themes** · the status / error message is now centred under the password box and clamped to the screen (it used to start 150 px left of centre and overlap the LUKS prompt in `roudix`, `roudix-spin`, `roudix-gradient` and `roudix-panda`).
+- **Roudix icon theme** · the Desktop folder (`user-desktop`) is now a Roudix folder with a monitor glyph like the other places folders (it was a tile); zip and the other compressed archives (tar, gz, 7z, rar…) use a new zipper page icon (`application-zip`) while `.deb`/`.rpm`/`.jar` keep the package box; `.nix` files get a Roudix-coloured NixOS snowflake page (`text-x-nix`) instead of Papirus' blue one; ~50 missing app names are now covered in the Roudix palette (Brave channels, Zen, AyuGram, Chatterino, Cinny, Proton Pass, ZapZap, YTMDesktop, SongRec, LACT, Oversteer, vm-curator, DaVinci Resolve Studio, Betterbird, Ptyxis…) and the Roudix apps (`io.roudix.store`, `config`, `firewall`, `scheduler`, `roudix-installer`) ship in both variants (`tools/extras.py`, `tools/extras_apps.py`). Every remaining icon name drawn by Tela or Papirus is now covered too (`tools/extras_complete.py`): ~3,200 more app icons converted to the Roudix palette (+ ~9,400 alias names), and the missing places (folders, home, trash, network), file types and devices mapped to the matching Roudix icons, so nothing falls back to Papirus' blue/coloured icons any more; the theme grows from ~6 MB to ~28 MB per variant.
 - French translation of the two `roudix-switcher` icon-theme subtitles (`Made for Roudix…`), in `pkgs/roudix-switcher/po/fr.po` and `scripts/i18n-compendium/fr.po`, so `scripts/i18n.sh check` passes again.
 
-### Removed
-- `roudix-installer.sh`: use `nix run "github:RoudineBWT/Roudix?dir=iso/roudix-installer" -- --tui` (docs updated).
+### 🗑️ Removed
+
+- **`roudix-installer.sh`** · use `nix run "github:RoudineBWT/Roudix?dir=iso/roudix-installer" -- --tui` (docs updated).
 - ly display manager (`modules/system/desktop/ly.nix`): it was enabled on every Hyprland setup next to the Noctalia/DMS greeter (two display managers at once) and pointed to a `hyprland-uwsm-fixed.desktop` session that nothing defines. The UWSM `nixos-fake-graphical-session` override moved to `hyprland.nix`.
 - GRUB as a bootloader choice (`roudix.boot.bootloader = "grub"`, `roudix.boot.grub.*`, `grubExtraEntries`): nixpkgs has no Secure Boot path for it. Keep Limine (themed, Secure Boot) or systemd-boot. The UEFI-only restriction now applies to every remaining bootloader, so legacy BIOS machines are no longer covered.

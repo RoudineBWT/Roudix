@@ -104,7 +104,21 @@ Puis les retouches par-dessus (à relancer après chaque régénération) :
     python3 tools/extras.py                                              # dossier Bureau, zip à fermeture éclair, .nix
     python3 tools/extras_apps.py <simple-icons/package> <lucide-static/package>   # apps manquantes + icônes io.roudix.*
     python3 tools/extras_complete.py <Tela-icon-theme> <Papirus>/64x64/apps       # tous les noms Tela/Papirus restants
+    python3 tools/extras_missing.py <lucide-static/package> <simple-icons/package> <Papirus>/Papirus-Dark   # dossiers, types de fichiers, périphériques encore absents
     python3 tools/add_cosmic.py <dépôt papirus-icon-theme>                        # noms COSMIC (symboliques, emblèmes, alias)
 
 ## Licences
 **Attention : une partie du thème est en GPL-3.0** (icônes converties depuis Tela/Papirus). Détails et option « sans GPL » dans `LICENSES.md`.
+
+## Ne rien laisser tomber sur Papirus
+Roudix hérite de Papirus-Dark / Papirus-Light pour ce qu'il ne dessine pas : une icône absente s'affiche donc aux
+couleurs de Papirus (bleu, ou ce que `papirus-folders` y a mis). `tools/extras_missing.py` couvre tous les **lieux**
+(les 42 dossiers `folder-projects`, `folder-code`, `folder-github`, `folder-steam`, les variantes « ouvert »…), **périphériques**
+et **types de fichiers** de Papirus-Dark que les autres scripts n'avaient pas : dossiers et tuiles aux glyphes Lucide ou aux logos
+simple-icons, types de fichiers en alias vers une page Roudix (images, vidéos, archives, code…) ou en page à glyphe (ROM de jeux,
+machines virtuelles, CAO, bases de données…).
+
+    python3 tools/extras_missing.py --check <lucide-static/package> <simple-icons/package> <Papirus>/Papirus-Dark
+
+liste ce qui manque encore (résultat actuel : **0** lieu, périphérique ou type de fichier ; les apps étaient déjà toutes couvertes).
+Les dossiers `folder-<couleur>-*` de `papirus-folders` ne sont pas repris : personne ne les demande tels quels.

@@ -452,3 +452,450 @@ msgstr "此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因�
 
 msgid "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used whatever roudix.desktop.type says (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr "注意：此 GPU 运行 Wayland 合成器效果很差或完全无法运行：无论 roudix.desktop.type 设置为何，都将使用 Cinnamon（X11）（设置 roudix.desktop.forceCinnamonOnLegacyGpu = false 可停用此行为）"
+
+msgid "Resolution"
+msgstr "分辨率"
+
+msgid "Refresh rate"
+msgstr "刷新率"
+
+msgid "Screens reset — rebuild required."
+msgstr "屏幕已重置 — 需要 rebuild。"
+
+msgid "Drag a screen to arrange them (they snap to each other's edges). Changes are applied by “Save” then “Rebuild”."
+msgstr "拖动屏幕来排列它们（会吸附到其他屏幕的边缘）。先点“保存”，再点“Rebuild”即可应用更改。"
+
+msgid "Unsaved changes"
+msgstr "有未保存的更改"
+
+msgid "Discard"
+msgstr "放弃更改"
+
+msgid "Custom mode (2560x1440@144)"
+msgstr "自定义模式（2560x1440@144）"
+
+msgid "Scale"
+msgstr "缩放"
+
+msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
+msgstr "1× = 不缩放。支持小数值（1.25、1.5…）。"
+
+msgid "Orientation"
+msgstr "方向"
+
+msgid "Flip"
+msgstr "镜像"
+
+msgid "Mirror the image horizontally"
+msgstr "水平镜像显示图像"
+
+msgid "Fullscreen only"
+msgstr "仅全屏时"
+
+msgid "Variable refresh rate"
+msgstr "可变刷新率（VRR）"
+
+msgid "FreeSync / G-Sync (the monitor must support it)"
+msgstr "FreeSync / G-Sync（显示器需支持）"
+
+msgid "Position"
+msgstr "位置"
+
+msgid "In logical pixels, from the top-left corner. Drag the screens above, or type exact values here."
+msgstr "以逻辑像素为单位，从左上角算起。可拖动上方的屏幕，或在此输入精确数值。"
+
+msgid "Not detected — the compositor must be running. Use the custom mode below."
+msgstr "未检测到 — 合成器必须正在运行。请使用下方的自定义模式。"
+
+msgid "position"
+msgstr "位置"
+
+msgid "position: use x,y (e.g. 1920,0)"
+msgstr "位置：请使用 x,y（例如 1920,0）"
+
+msgid "Position x,y (logical pixels, from the top-left corner)"
+msgstr "位置 x,y（逻辑像素，从左上角算起）"
+
+msgid "e edit (resolution, scale, rotation, position{names}) · r back to the output's defaults"
+msgstr "e 编辑（分辨率、缩放、旋转、位置{names}）· r 恢复该输出的默认值"
+
+msgid "Text editor"
+msgstr "文本编辑器"
+
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr "GNOME 文本编辑器(Kate,集成 KDE)"
+
+msgid "Code editor"
+msgstr "代码编辑器"
+
+msgid "The editor picked on the Editor page"
+msgstr "在“编辑器”页面选择的编辑器"
+
+msgid "Default Apps"
+msgstr "默认应用"
+
+msgid "Browser for links"
+msgstr "用于链接的浏览器"
+
+msgid "Text files"
+msgstr "文本文件"
+
+msgid "Default browser"
+msgstr "默认浏览器"
+
+msgid "Default app for text files"
+msgstr "文本文件的默认应用"
+
+msgid "Which app opens links, folders, text files, images and videos. The file manager, video player, mail client and torrent client follow the choice made on their own page."
+msgstr "由哪个应用打开链接、文件夹、文本文件、图片和视频。文件管理器、视频播放器、邮件客户端和种子客户端遵循各自页面中的选择。"
+
+msgid "The first browser ticked on the Browser page (or Zen if it is the only one)"
+msgstr "“浏览器”页面中勾选的第一个浏览器(如果只有 Zen,则为 Zen)"
+
+msgid "Loading the app catalog…"
+msgstr "正在加载应用目录…"
+
+msgid "Updating catalog…"
+msgstr "正在更新目录…"
+
+msgid "Check for a newer catalog"
+msgstr "检查是否有更新的目录"
+
+msgid "{n} Flatpak apps"
+msgstr "{n} 个 Flatpak 应用"
+
+msgid "{n} Nix apps"
+msgstr "{n} 个 Nix 应用"
+
+msgid "The catalog is remembered: this only takes a while the very first time."
+msgstr "目录会被缓存:只有第一次会比较慢。"
+
+msgid "Already updating…"
+msgstr "正在更新中…"
+
+msgid "Could not refresh the catalog: {exc}"
+msgstr "无法刷新目录:{exc}"
+
+msgid "Footer line (separator + text)"
+msgstr "底部行(分隔线 + 文字)"
+
+msgid "System, Hardware and Software sections"
+msgstr "系统、硬件和软件三个部分"
+
+msgid "Panda (head)"
+msgstr "熊猫(头部)"
+
+msgid "Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo"
+msgstr "相同布局,显示 nix + flatpak 软件包数量。可搭配 Panda ASCII 标志使用"
+
+msgid "730-day challenge with a progress bar"
+msgstr "730 天挑战,带进度条"
+
+msgid "Challenge"
+msgstr "挑战"
+
+msgid "Days since the system was installed"
+msgstr "系统安装以来的天数"
+
+msgid "OS Age"
+msgstr "系统年龄"
+
+msgid "No install-age line"
+msgstr "不显示安装时长行"
+
+msgid "Text logo, coloured with the Roudix colour"
+msgstr "文字标志,使用 Roudix 颜色"
+
+msgid "Image logo (needs a terminal that can display images)"
+msgstr "图片标志(需要支持显示图片的终端)"
+
+msgid "Roudix emblem"
+msgstr "Roudix 徽标"
+
+msgid "Red panda head, multi-colour (use it with the Panda preset)"
+msgstr "小熊猫头部,多色(配合 Panda 预设使用)"
+
+msgid "Panda (hoodie)"
+msgstr "熊猫(连帽衫)"
+
+msgid "Red panda wearing the Roudix hoodie"
+msgstr "穿着 Roudix 连帽衫的小熊猫"
+
+msgid "Red panda, head only"
+msgstr "小熊猫,仅头部"
+
+msgid "Panda (ASCII art)"
+msgstr "熊猫(ASCII 艺术)"
+
+msgid "Red panda head, ASCII-art style"
+msgstr "小熊猫头部,ASCII 艺术风格"
+
+msgid "Kitty graphics protocol: kitty, ghostty"
+msgstr "Kitty 图形协议:kitty、ghostty"
+
+msgid "Kitty graphics protocol, alternative mode"
+msgstr "Kitty 图形协议,备用模式"
+
+msgid "Sixel graphics: foot, WezTerm, xterm..."
+msgstr "Sixel 图形:foot、WezTerm、xterm..."
+
+msgid "iTerm2 graphics protocol"
+msgstr "iTerm2 图形协议"
+
+msgid "Rendered by chafa (symbols or pixels, depending on the terminal)"
+msgstr "由 chafa 渲染(根据终端使用符号或像素)"
+
+msgid "Let fastfetch pick"
+msgstr "让 fastfetch 自行选择"
+
+msgid "Fastfetch"
+msgstr "Fastfetch"
+
+msgid "Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then only installs fastfetch."
+msgstr "关闭后可保留你自己的 ~/.config/fastfetch/config.jsonc:此时 Roudix 只会安装 fastfetch。"
+
+msgid "Layout preset"
+msgstr "布局预设"
+
+msgid "Install age"
+msgstr "安装时长"
+
+msgid "Footer"
+msgstr "页脚"
+
+msgid "Footer text"
+msgstr "页脚文字"
+
+msgid "Your own text on the last line of fastfetch. Leave it empty for a blank line."
+msgstr "fastfetch 最后一行显示你自己的文字。留空则为空行。"
+
+msgid "Text"
+msgstr "文字"
+
+msgid "Reset to default text"
+msgstr "恢复默认文字"
+
+msgid "Logo type"
+msgstr "标志类型"
+
+msgid "ASCII logo"
+msgstr "ASCII 标志"
+
+msgid "PNG logo"
+msgstr "PNG 标志"
+
+msgid "Image protocol"
+msgstr "图像协议"
+
+msgid "Fastfetch layout preset"
+msgstr "fastfetch 布局预设"
+
+msgid "Fastfetch install age"
+msgstr "fastfetch 安装时长"
+
+msgid "Fastfetch logo type"
+msgstr "fastfetch 标志类型"
+
+msgid "Fastfetch ASCII logo"
+msgstr "fastfetch ASCII 标志"
+
+msgid "Fastfetch PNG logo"
+msgstr "fastfetch PNG 标志"
+
+msgid "Fastfetch image protocol"
+msgstr "fastfetch 图像协议"
+
+msgid "Fastfetch footer text"
+msgstr "fastfetch 页脚文字"
+
+msgid "All apps"
+msgstr "全部应用"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Same layout, with nix + flatpak package counts"
+msgstr "相同布局,显示 nix + flatpak 软件包数量"
+
+msgid "Red panda head, multi-colour"
+msgstr "小熊猫头部,多色"
+
+msgid "UEFI firmware"
+msgstr "UEFI 固件"
+
+msgid "This PC started in legacy BIOS mode. Secure Boot and EAC need UEFI."
+msgstr "这台电脑以传统 BIOS(legacy)模式启动。Secure Boot 和 EAC 需要 UEFI。"
+
+msgid "TPM 2.0"
+msgstr "TPM 2.0"
+
+msgid "No TPM 2.0 found. EAC needs one: look for fTPM (AMD) or PTT (Intel) in the firmware setup and turn it on."
+msgstr "未找到 TPM 2.0。EAC 需要它:请在固件设置中查找 fTPM(AMD)或 PTT(Intel)并将其开启。"
+
+msgid "Limine bootloader"
+msgstr "Limine 引导加载器"
+
+msgid "The EAC entry needs the Limine bootloader. Switch to it in the Customizer first."
+msgstr "EAC 启动项需要 Limine 引导加载器。请先在定制器中切换到它。"
+
+msgid "Signing keys"
+msgstr "签名密钥"
+
+msgid "Create the keys Roudix signs its bootloader with. Back up /var/lib/sbctl afterwards."
+msgstr "创建 Roudix 用来签名其引导加载器的密钥。之后请备份 /var/lib/sbctl。"
+
+msgid "Create keys"
+msgstr "创建密钥"
+
+msgid "EAC boot entry"
+msgstr "EAC 启动项"
+
+msgid "Turn on the “NixOS EAC” entry and rebuild. This also puts the kernel vendor’s certificate next to your keys, so both can be enrolled in one go."
+msgstr "开启“NixOS EAC”启动项并重新构建系统。这也会把内核供应商的证书放在你的密钥旁边,以便一次性注册两者。"
+
+msgid "Enable and rebuild"
+msgstr "启用并重新构建"
+
+msgid "Keys in the firmware"
+msgstr "固件中的密钥"
+
+msgid "The firmware is in Setup Mode: enroll your keys now. Microsoft’s are kept."
+msgstr "固件处于 Setup Mode:现在请注册你的密钥。Microsoft 的密钥会保留。"
+
+msgid "Enroll keys"
+msgstr "注册密钥"
+
+msgid "The firmware has to be in Setup Mode first. In its setup, clear (do not restore) the Secure Boot keys and leave Secure Boot off. Then start Roudix again and come back here."
+msgstr "固件必须先处于 Setup Mode。请在固件设置中清除(不要恢复)Secure Boot 密钥,并保持 Secure Boot 关闭。然后重新启动 Roudix 并回到这里。"
+
+msgid "Restart into firmware setup"
+msgstr "重启进入固件设置"
+
+msgid "Signed bootloader"
+msgstr "已签名的引导加载器"
+
+msgid "Turn on Secure Boot signing and rebuild, so the bootloader is signed with your keys."
+msgstr "开启 Secure Boot 签名并重新构建,使引导加载器用你的密钥签名。"
+
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+msgid "Restart once with Secure Boot still off to check that Roudix starts normally. Then turn Secure Boot on in the firmware setup."
+msgstr "在 Secure Boot 仍关闭的情况下重启一次,检查 Roudix 能否正常启动。然后在固件设置中开启 Secure Boot。"
+
+msgid "“NixOS EAC” boot entry"
+msgstr "“NixOS EAC”启动项"
+
+msgid "The entry is not in the firmware yet. Rebuild, and look for an eacnix warning in the build log."
+msgstr "该启动项尚未写入固件。请重新构建,并在构建日志中查找 eacnix 警告。"
+
+msgid "Rebuild"
+msgstr "重新构建"
+
+msgid "EAC service"
+msgstr "EAC 服务"
+
+msgid "Epic installs it the first time a protected game starts. Start the game from a graphical session: it asks for your password."
+msgstr "Epic 会在首次启动受保护的游戏时安装它。请从图形会话中启动游戏:它会要求输入你的密码。"
+
+msgid "Windows is installed: if it uses BitLocker, have its recovery key ready (aka.ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
+msgstr "已安装 Windows:如果它使用 BitLocker,请准备好恢复密钥(aka.ms/myrecoverykey)。更改 Secure Boot 密钥可能会让它要求输入该密钥。"
+
+msgid "EAC"
+msgstr "EAC"
+
+msgid "Easy Anti-Cheat for Linux (v2) wants Secure Boot, a TPM 2.0 and a kernel signed by a well-known vendor. Roudix adds a separate “NixOS EAC” boot entry for it; your normal system is not touched. Epic has not confirmed yet that this setup is accepted."
+msgstr "Linux 版 Easy Anti-Cheat(v2)需要 Secure Boot、TPM 2.0 以及由知名供应商签名的内核。为此,Roudix 会添加一个独立的“NixOS EAC”启动项;你的常用系统不会被改动。Epic 尚未确认这种配置会被接受。"
+
+msgid "Kernel for the EAC entry"
+msgstr "EAC 启动项的内核"
+
+msgid "Whose signed kernel the “NixOS EAC” entry boots. Pick it before enabling the entry."
+msgstr "“NixOS EAC”启动项启动的已签名内核。请在启用该启动项之前选择。"
+
+msgid "Check my setup"
+msgstr "检查我的配置"
+
+msgid "Setup steps"
+msgstr "配置步骤"
+
+msgid "Ready"
+msgstr "就绪"
+
+msgid "Restart into EAC"
+msgstr "重启进入 EAC"
+
+msgid "Restarts once into the “NixOS EAC” entry. The next restart goes back to your normal system."
+msgstr "重启一次进入“NixOS EAC”启动项。下一次重启会回到你的常用系统。"
+
+msgid "Restart"
+msgstr "重启"
+
+msgid "Check the requirements"
+msgstr "检查要求"
+
+msgid "Run it while the “NixOS EAC” entry is running. It tests that boot against Epic’s published requirements."
+msgstr "请在“NixOS EAC”启动项运行时执行。它会对照 Epic 发布的要求测试该次启动。"
+
+msgid "Check the EAC requirements"
+msgstr "检查 EAC 要求"
+
+msgid "Could not run the command"
+msgstr "无法运行该命令"
+
+msgid "Checking… your password is needed to read the keys."
+msgstr "正在检查……读取密钥需要你的密码。"
+
+msgid "Timed out."
+msgstr "已超时。"
+
+msgid "Authentication cancelled."
+msgstr "身份验证已取消。"
+
+msgid "Could not read the setup state: {error}"
+msgstr "无法读取配置状态:{error}"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Comes after the steps above."
+msgstr "在上述步骤之后进行。"
+
+msgid "Everything is in place."
+msgstr "一切就绪。"
+
+msgid "This PC cannot use EAC for now (see below)."
+msgstr "这台电脑目前无法使用 EAC(见下文)。"
+
+msgid "Next step: {step}"
+msgstr "下一步:{step}"
+
+msgid "Check again"
+msgstr "重新检查"
+
+msgid "Enable the EAC boot entry"
+msgstr "启用 EAC 启动项"
+
+msgid "This turns on the “NixOS EAC” boot entry in your configuration and rebuilds the system. Your normal boot entry stays as it is. Continue?"
+msgstr "这会在你的配置中开启“NixOS EAC”启动项并重新构建系统。你的常用启动项保持不变。继续吗?"
+
+msgid "Sign the bootloader"
+msgstr "签名引导加载器"
+
+msgid "This turns on Secure Boot signing in your configuration and rebuilds, so the bootloader is signed with your keys. Secure Boot stays off in the firmware until you turn it on yourself. Continue?"
+msgstr "这会在你的配置中开启 Secure Boot 签名并重新构建,使引导加载器用你的密钥签名。在你自己开启之前,固件中的 Secure Boot 仍保持关闭。继续吗?"
+
+msgid "Save your work first. The computer restarts straight into the firmware setup."
+msgstr "请先保存你的工作。电脑将直接重启进入固件设置。"
+
+msgid "Could not update your configuration"
+msgstr "无法更新你的配置"
+
+msgid "EAC restart not available"
+msgstr "无法重启进入 EAC"
+
+msgid "roudix-eac-reboot was not found. Run `sudo eac-reboot` in a terminal instead."
+msgstr "未找到 roudix-eac-reboot。请改为在终端中运行 `sudo eac-reboot`。"
+
+msgid "Save your work first. The computer restarts once into the “NixOS EAC” entry; the next restart goes back to your normal system."
+msgstr "请先保存你的工作。电脑将重启一次进入“NixOS EAC”启动项;下一次重启会回到你的常用系统。"

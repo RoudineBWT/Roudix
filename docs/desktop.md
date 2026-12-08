@@ -100,9 +100,9 @@ Hyprland has no flake version in Roudix: it always comes from nixpkgs.
 
 Niri and Umbriel are configured natively in Nix (`programs.niri.settings` / `programs.umbriel.settings`) — real, typed attrsets, not a generated text file. That means overrides are just Nix: add a key that doesn't exist yet and it merges in automatically; touch a key the repo already sets (same output, same keybind) and you need `lib.mkForce`, or Nix will refuse to build with a "conflicting definitions" error.
 
-MangoWC and Hyprland stay text-based (see below).
+MangoWC and Hyprland stay text-based (see below); both get a dedicated personal file (`mango-custom.nix`, `hyprland-custom.nix`).
 
-You can put overrides directly in `modules/home/local.nix`, but if you're customizing one compositor a lot, a dedicated file keeps things tidier — `modules/home/local.nix` auto-imports `modules/home/niri-custom.nix`, `modules/home/umbriel-custom.nix` and `modules/home/mango-custom.nix` if they exist (copy the matching `*.example` file to get started; they're gitignored like `local.nix`).
+You can put overrides directly in `modules/home/local.nix`, but if you're customizing one compositor a lot, a dedicated file keeps things tidier — `modules/home/local.nix` auto-imports `modules/home/niri-custom.nix`, `modules/home/umbriel-custom.nix`, `modules/home/mango-custom.nix` and `modules/home/hyprland-custom.nix` if they exist (copy the matching `*.example` file to get started; they're gitignored like `local.nix`).
 
 **Niri**
 
@@ -157,7 +157,7 @@ xdg.configFile."mango/user.conf".text = lib.mkForce ''
 
 Since it's one big text blob rather than a few Nix lines, it fits better in its own file — see `modules/home/mango-custom.nix.example`.
 
-**Hyprland now uses the modular Lua configuration in `dotfiles/hyprland/`.** The entry point is `dotfiles/hyprland/hyprland.lua`, which loads the `config/` modules for monitors, layouts, animations, binds, window rules and shell integrations. Nix copies this tree as-is to `~/.config/hypr/`.
+**Hyprland now uses the modular Lua configuration in `dotfiles/hyprland/`.** The entry point is `dotfiles/hyprland/hyprland.lua`, which loads the `config/` modules for monitors, layouts, animations, binds, window rules and shell integrations. Nix copies this tree as-is to `~/.config/hypr/` (the files are read-only store symlinks — personal changes go through `hyprland-custom.nix`, see below).
 
 The current configuration targets Hyprland 0.55+ and uses the native `dwindle`, `master` and `scrolling` layouts. The Nix module generates a small `config/nix-plugins.lua` loader before the entry point; `borders-plus-plus` is included by Roudix. The `dynamic_cursors` block remains optional and only applies when that plugin is present.
 
@@ -165,11 +165,13 @@ The current configuration targets Hyprland 0.55+ and uses the native `dwindle`, 
 
 Machine-specific values (the `DP-1`/`DP-3` outputs, primary monitor, default applications, keyboard, etc.) live under `dotfiles/hyprland/config/`. Edit them directly if you keep your Hyprland setup in the Roudix repository.
 
-For personal overrides without changing tracked files, use `modules/home/local.nix` with `xdg.configFile."hypr/..."` and `lib.mkForce`.
+For personal overrides without changing tracked files, copy `modules/home/hyprland-custom.nix.example` to `modules/home/hyprland-custom.nix` (gitignored, auto-imported by `local.nix`, like the niri / Umbriel / MangoWC ones). Its Lua block is written to `~/.config/hypr/config/custom.lua` and loaded **last** by `hyprland.lua`: `hl.config()` / `hl.monitor()` there override the repo's values, `hl.bind()` / `hl.window_rule()` are added to them. A syntax error in that file shows a red notification at startup.
+
+Terminal, file manager, browsers and media player follow `roudix.terminal`, `roudix.fileManager`, `roudix.browser.*` and `roudix.videoPlayer` (generated `config/nix-apps.lua`); set those options rather than editing the binds.
 
 > After changing the Lua configuration, run `rebuild`. A session restart may be required for shell or environment changes.
 
-> See `modules/home/niri-custom.nix.example`, `modules/home/umbriel-custom.nix.example`, `modules/home/mango-custom.nix.example` and `modules/home/local.nix.example` for the full list of examples.
+> See `modules/home/niri-custom.nix.example`, `modules/home/umbriel-custom.nix.example`, `modules/home/mango-custom.nix.example`, `modules/home/hyprland-custom.nix.example` and `modules/home/local.nix.example` for the full list of examples.
 
 ---
 

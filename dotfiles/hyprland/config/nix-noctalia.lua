@@ -1,6 +1,7 @@
--- nix-noctalia.lua — charge le thème généré par Noctalia (matugen) via le
--- template enregistré par hyprland/_include-noctalia.nix. Ce fichier est un
--- dotfile normal (versionné), pas Nix-généré : c'est ~/.config/hypr/noctalia.lua
+-- nix-noctalia.lua — charge le thème généré par Noctalia (matugen) via son
+-- template Hyprland (activé côté Noctalia, rien à déclarer en Nix : contrairement
+-- à niri/umbriel/mangowc, Hyprland n'a pas de _include-noctalia.nix). Ce fichier est
+-- un dotfile normal (versionné), pas Nix-généré : c'est ~/.config/hypr/noctalia.lua
 -- (écrit par matugen) qui est dynamique et régénéré à chaque changement de
 -- wallpaper.
 --

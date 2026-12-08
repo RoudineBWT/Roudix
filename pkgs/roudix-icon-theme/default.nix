@@ -28,7 +28,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "roudix-icon-theme";
-  version = "1.7";
+  version = "1.8";
 
   src = ./.;
 

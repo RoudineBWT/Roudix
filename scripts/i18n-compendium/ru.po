@@ -452,3 +452,450 @@ msgstr "Эта видеокарта плохо работает с композ�
 
 msgid "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used whatever roudix.desktop.type says (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr "примечание: эта видеокарта плохо работает с композиторами Wayland или не работает вовсе: используется Cinnamon (X11) независимо от значения roudix.desktop.type (roudix.desktop.forceCinnamonOnLegacyGpu = false, чтобы отключить это)"
+
+msgid "Resolution"
+msgstr "Разрешение"
+
+msgid "Refresh rate"
+msgstr "Частота обновления"
+
+msgid "Screens reset — rebuild required."
+msgstr "Экраны сброшены — требуется rebuild."
+
+msgid "Drag a screen to arrange them (they snap to each other's edges). Changes are applied by “Save” then “Rebuild”."
+msgstr "Перетаскивайте экраны, чтобы расположить их (они прилипают к краям друг друга). Изменения применяются кнопкой «Сохранить», затем «Rebuild»."
+
+msgid "Unsaved changes"
+msgstr "Несохранённые изменения"
+
+msgid "Discard"
+msgstr "Отменить изменения"
+
+msgid "Custom mode (2560x1440@144)"
+msgstr "Свой режим (2560x1440@144)"
+
+msgid "Scale"
+msgstr "Масштаб"
+
+msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
+msgstr "1× = без масштабирования. Поддерживаются дробные значения (1,25; 1,5…)."
+
+msgid "Orientation"
+msgstr "Ориентация"
+
+msgid "Flip"
+msgstr "Отражение"
+
+msgid "Mirror the image horizontally"
+msgstr "Отражает изображение по горизонтали"
+
+msgid "Fullscreen only"
+msgstr "Только в полноэкранном режиме"
+
+msgid "Variable refresh rate"
+msgstr "Переменная частота обновления (VRR)"
+
+msgid "FreeSync / G-Sync (the monitor must support it)"
+msgstr "FreeSync / G-Sync (монитор должен это поддерживать)"
+
+msgid "Position"
+msgstr "Положение"
+
+msgid "In logical pixels, from the top-left corner. Drag the screens above, or type exact values here."
+msgstr "В логических пикселях от верхнего левого угла. Перетаскивайте экраны выше или введите точные значения здесь."
+
+msgid "Not detected — the compositor must be running. Use the custom mode below."
+msgstr "Не обнаружено — композитор должен быть запущен. Используйте свой режим ниже."
+
+msgid "position"
+msgstr "положение"
+
+msgid "position: use x,y (e.g. 1920,0)"
+msgstr "положение: используйте x,y (напр. 1920,0)"
+
+msgid "Position x,y (logical pixels, from the top-left corner)"
+msgstr "Положение x,y (логические пиксели от верхнего левого угла)"
+
+msgid "e edit (resolution, scale, rotation, position{names}) · r back to the output's defaults"
+msgstr "e изменить (разрешение, масштаб, поворот, положение{names}) · r вернуть значения выхода по умолчанию"
+
+msgid "Text editor"
+msgstr "Текстовый редактор"
+
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr "Текстовый редактор GNOME (Kate с интеграцией KDE)"
+
+msgid "Code editor"
+msgstr "Редактор кода"
+
+msgid "The editor picked on the Editor page"
+msgstr "Редактор, выбранный на странице «Редактор»"
+
+msgid "Default Apps"
+msgstr "Приложения по умолчанию"
+
+msgid "Browser for links"
+msgstr "Браузер для ссылок"
+
+msgid "Text files"
+msgstr "Текстовые файлы"
+
+msgid "Default browser"
+msgstr "Браузер по умолчанию"
+
+msgid "Default app for text files"
+msgstr "Приложение по умолчанию для текстовых файлов"
+
+msgid "Which app opens links, folders, text files, images and videos. The file manager, video player, mail client and torrent client follow the choice made on their own page."
+msgstr "Какое приложение открывает ссылки, папки, текстовые файлы, изображения и видео. Файловый менеджер, видеоплеер, почтовый клиент и торрент-клиент следуют выбору, сделанному на их собственной странице."
+
+msgid "The first browser ticked on the Browser page (or Zen if it is the only one)"
+msgstr "Первый браузер, отмеченный на странице «Браузер» (или Zen, если он единственный)"
+
+msgid "Loading the app catalog…"
+msgstr "Загрузка каталога приложений…"
+
+msgid "Updating catalog…"
+msgstr "Обновление каталога…"
+
+msgid "Check for a newer catalog"
+msgstr "Проверить наличие более нового каталога"
+
+msgid "{n} Flatpak apps"
+msgstr "Приложений Flatpak: {n}"
+
+msgid "{n} Nix apps"
+msgstr "Приложений Nix: {n}"
+
+msgid "The catalog is remembered: this only takes a while the very first time."
+msgstr "Каталог сохраняется: долго только в самый первый раз."
+
+msgid "Already updating…"
+msgstr "Обновление уже идёт…"
+
+msgid "Could not refresh the catalog: {exc}"
+msgstr "Не удалось обновить каталог: {exc}"
+
+msgid "Footer line (separator + text)"
+msgstr "Нижняя строка (разделитель + текст)"
+
+msgid "System, Hardware and Software sections"
+msgstr "Разделы «Система», «Оборудование» и «Программы»"
+
+msgid "Panda (head)"
+msgstr "Панда (голова)"
+
+msgid "Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo"
+msgstr "Та же раскладка, с числом пакетов nix + flatpak. Сочетайте с ASCII-логотипом Panda"
+
+msgid "730-day challenge with a progress bar"
+msgstr "Челлендж на 730 дней с индикатором прогресса"
+
+msgid "Challenge"
+msgstr "Челлендж"
+
+msgid "Days since the system was installed"
+msgstr "Дни с момента установки системы"
+
+msgid "OS Age"
+msgstr "Возраст ОС"
+
+msgid "No install-age line"
+msgstr "Без строки возраста установки"
+
+msgid "Text logo, coloured with the Roudix colour"
+msgstr "Текстовый логотип цвета Roudix"
+
+msgid "Image logo (needs a terminal that can display images)"
+msgstr "Логотип-изображение (нужен терминал с поддержкой изображений)"
+
+msgid "Roudix emblem"
+msgstr "Эмблема Roudix"
+
+msgid "Red panda head, multi-colour (use it with the Panda preset)"
+msgstr "Голова красной панды, многоцветная (используйте с пресетом Panda)"
+
+msgid "Panda (hoodie)"
+msgstr "Панда (худи)"
+
+msgid "Red panda wearing the Roudix hoodie"
+msgstr "Красная панда в худи Roudix"
+
+msgid "Red panda, head only"
+msgstr "Красная панда, только голова"
+
+msgid "Panda (ASCII art)"
+msgstr "Панда (ASCII-арт)"
+
+msgid "Red panda head, ASCII-art style"
+msgstr "Голова красной панды в стиле ASCII-арт"
+
+msgid "Kitty graphics protocol: kitty, ghostty"
+msgstr "Графический протокол Kitty: kitty, ghostty"
+
+msgid "Kitty graphics protocol, alternative mode"
+msgstr "Графический протокол Kitty, альтернативный режим"
+
+msgid "Sixel graphics: foot, WezTerm, xterm..."
+msgstr "Графика Sixel: foot, WezTerm, xterm..."
+
+msgid "iTerm2 graphics protocol"
+msgstr "Графический протокол iTerm2"
+
+msgid "Rendered by chafa (symbols or pixels, depending on the terminal)"
+msgstr "Отрисовка через chafa (символы или пиксели, в зависимости от терминала)"
+
+msgid "Let fastfetch pick"
+msgstr "Пусть fastfetch выберет сам"
+
+msgid "Fastfetch"
+msgstr "Fastfetch"
+
+msgid "Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then only installs fastfetch."
+msgstr "Отключите, чтобы сохранить свой ~/.config/fastfetch/config.jsonc: тогда Roudix только установит fastfetch."
+
+msgid "Layout preset"
+msgstr "Пресет раскладки"
+
+msgid "Install age"
+msgstr "Возраст установки"
+
+msgid "Footer"
+msgstr "Нижний колонтитул"
+
+msgid "Footer text"
+msgstr "Текст нижней строки"
+
+msgid "Your own text on the last line of fastfetch. Leave it empty for a blank line."
+msgstr "Ваш собственный текст в последней строке fastfetch. Оставьте пустым для пустой строки."
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Reset to default text"
+msgstr "Вернуть текст по умолчанию"
+
+msgid "Logo type"
+msgstr "Тип логотипа"
+
+msgid "ASCII logo"
+msgstr "ASCII-логотип"
+
+msgid "PNG logo"
+msgstr "PNG-логотип"
+
+msgid "Image protocol"
+msgstr "Протокол изображений"
+
+msgid "Fastfetch layout preset"
+msgstr "Пресет раскладки fastfetch"
+
+msgid "Fastfetch install age"
+msgstr "Возраст установки в fastfetch"
+
+msgid "Fastfetch logo type"
+msgstr "Тип логотипа fastfetch"
+
+msgid "Fastfetch ASCII logo"
+msgstr "ASCII-логотип fastfetch"
+
+msgid "Fastfetch PNG logo"
+msgstr "PNG-логотип fastfetch"
+
+msgid "Fastfetch image protocol"
+msgstr "Протокол изображений fastfetch"
+
+msgid "Fastfetch footer text"
+msgstr "Текст нижней строки fastfetch"
+
+msgid "All apps"
+msgstr "Все приложения"
+
+msgid "Other"
+msgstr "Прочее"
+
+msgid "Same layout, with nix + flatpak package counts"
+msgstr "Та же раскладка, с числом пакетов nix + flatpak"
+
+msgid "Red panda head, multi-colour"
+msgstr "Голова красной панды, многоцветная"
+
+msgid "UEFI firmware"
+msgstr "Прошивка UEFI"
+
+msgid "This PC started in legacy BIOS mode. Secure Boot and EAC need UEFI."
+msgstr "Этот ПК загрузился в режиме устаревшего BIOS (legacy). Для Secure Boot и EAC нужен UEFI."
+
+msgid "TPM 2.0"
+msgstr "TPM 2.0"
+
+msgid "No TPM 2.0 found. EAC needs one: look for fTPM (AMD) or PTT (Intel) in the firmware setup and turn it on."
+msgstr "TPM 2.0 не найден. Он нужен для EAC: найдите fTPM (AMD) или PTT (Intel) в настройках прошивки и включите его."
+
+msgid "Limine bootloader"
+msgstr "Загрузчик Limine"
+
+msgid "The EAC entry needs the Limine bootloader. Switch to it in the Customizer first."
+msgstr "Для записи EAC нужен загрузчик Limine. Сначала переключитесь на него в «Настройке»."
+
+msgid "Signing keys"
+msgstr "Ключи подписи"
+
+msgid "Create the keys Roudix signs its bootloader with. Back up /var/lib/sbctl afterwards."
+msgstr "Создайте ключи, которыми Roudix подписывает свой загрузчик. После этого сделайте резервную копию /var/lib/sbctl."
+
+msgid "Create keys"
+msgstr "Создать ключи"
+
+msgid "EAC boot entry"
+msgstr "Запись загрузки EAC"
+
+msgid "Turn on the “NixOS EAC” entry and rebuild. This also puts the kernel vendor’s certificate next to your keys, so both can be enrolled in one go."
+msgstr "Включите запись «NixOS EAC» и пересоберите систему. Это также кладёт сертификат поставщика ядра рядом с вашими ключами, чтобы зарегистрировать оба сразу."
+
+msgid "Enable and rebuild"
+msgstr "Включить и пересобрать"
+
+msgid "Keys in the firmware"
+msgstr "Ключи в прошивке"
+
+msgid "The firmware is in Setup Mode: enroll your keys now. Microsoft’s are kept."
+msgstr "Прошивка находится в Setup Mode: зарегистрируйте свои ключи сейчас. Ключи Microsoft сохраняются."
+
+msgid "Enroll keys"
+msgstr "Зарегистрировать ключи"
+
+msgid "The firmware has to be in Setup Mode first. In its setup, clear (do not restore) the Secure Boot keys and leave Secure Boot off. Then start Roudix again and come back here."
+msgstr "Сначала прошивка должна быть в Setup Mode. В её настройках удалите (не восстанавливайте) ключи Secure Boot и оставьте Secure Boot выключенным. Затем снова запустите Roudix и вернитесь сюда."
+
+msgid "Restart into firmware setup"
+msgstr "Перезагрузиться в настройки прошивки"
+
+msgid "Signed bootloader"
+msgstr "Подписанный загрузчик"
+
+msgid "Turn on Secure Boot signing and rebuild, so the bootloader is signed with your keys."
+msgstr "Включите подпись Secure Boot и пересоберите систему, чтобы загрузчик был подписан вашими ключами."
+
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+msgid "Restart once with Secure Boot still off to check that Roudix starts normally. Then turn Secure Boot on in the firmware setup."
+msgstr "Перезагрузитесь один раз, оставив Secure Boot выключенным, и убедитесь, что Roudix запускается нормально. Затем включите Secure Boot в настройках прошивки."
+
+msgid "“NixOS EAC” boot entry"
+msgstr "Запись загрузки «NixOS EAC»"
+
+msgid "The entry is not in the firmware yet. Rebuild, and look for an eacnix warning in the build log."
+msgstr "Записи ещё нет в прошивке. Пересоберите систему и поищите предупреждение eacnix в журнале сборки."
+
+msgid "Rebuild"
+msgstr "Пересобрать"
+
+msgid "EAC service"
+msgstr "Служба EAC"
+
+msgid "Epic installs it the first time a protected game starts. Start the game from a graphical session: it asks for your password."
+msgstr "Epic устанавливает её при первом запуске защищённой игры. Запустите игру из графического сеанса: она запросит ваш пароль."
+
+msgid "Windows is installed: if it uses BitLocker, have its recovery key ready (aka.ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
+msgstr "Windows установлена: если она использует BitLocker, держите наготове ключ восстановления (aka.ms/myrecoverykey). После смены ключей Secure Boot она может его запросить."
+
+msgid "EAC"
+msgstr "EAC"
+
+msgid "Easy Anti-Cheat for Linux (v2) wants Secure Boot, a TPM 2.0 and a kernel signed by a well-known vendor. Roudix adds a separate “NixOS EAC” boot entry for it; your normal system is not touched. Epic has not confirmed yet that this setup is accepted."
+msgstr "Easy Anti-Cheat для Linux (v2) требует Secure Boot, TPM 2.0 и ядро, подписанное известным поставщиком. Для этого Roudix добавляет отдельную запись загрузки «NixOS EAC»; ваша обычная система не затрагивается. Epic пока не подтвердила, что такая конфигурация принимается."
+
+msgid "Kernel for the EAC entry"
+msgstr "Ядро для записи EAC"
+
+msgid "Whose signed kernel the “NixOS EAC” entry boots. Pick it before enabling the entry."
+msgstr "Подписанное ядро, которое загружает запись «NixOS EAC». Выберите его до включения записи."
+
+msgid "Check my setup"
+msgstr "Проверить мою конфигурацию"
+
+msgid "Setup steps"
+msgstr "Шаги настройки"
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid "Restart into EAC"
+msgstr "Перезагрузиться в EAC"
+
+msgid "Restarts once into the “NixOS EAC” entry. The next restart goes back to your normal system."
+msgstr "Один раз перезагружается в запись «NixOS EAC». Следующая перезагрузка вернёт вас в обычную систему."
+
+msgid "Restart"
+msgstr "Перезагрузить"
+
+msgid "Check the requirements"
+msgstr "Проверить требования"
+
+msgid "Run it while the “NixOS EAC” entry is running. It tests that boot against Epic’s published requirements."
+msgstr "Запустите, пока работает запись «NixOS EAC». Проверяет эту загрузку на соответствие требованиям, опубликованным Epic."
+
+msgid "Check the EAC requirements"
+msgstr "Проверка требований EAC"
+
+msgid "Could not run the command"
+msgstr "Не удалось выполнить команду"
+
+msgid "Checking… your password is needed to read the keys."
+msgstr "Проверка… для чтения ключей нужен ваш пароль."
+
+msgid "Timed out."
+msgstr "Время ожидания истекло."
+
+msgid "Authentication cancelled."
+msgstr "Аутентификация отменена."
+
+msgid "Could not read the setup state: {error}"
+msgstr "Не удалось прочитать состояние настройки: {error}"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Comes after the steps above."
+msgstr "Идёт после шагов выше."
+
+msgid "Everything is in place."
+msgstr "Всё на месте."
+
+msgid "This PC cannot use EAC for now (see below)."
+msgstr "Этот ПК пока не может использовать EAC (см. ниже)."
+
+msgid "Next step: {step}"
+msgstr "Следующий шаг: {step}"
+
+msgid "Check again"
+msgstr "Проверить снова"
+
+msgid "Enable the EAC boot entry"
+msgstr "Включить запись загрузки EAC"
+
+msgid "This turns on the “NixOS EAC” boot entry in your configuration and rebuilds the system. Your normal boot entry stays as it is. Continue?"
+msgstr "Это включит запись загрузки «NixOS EAC» в вашей конфигурации и пересоберёт систему. Ваша обычная запись загрузки останется без изменений. Продолжить?"
+
+msgid "Sign the bootloader"
+msgstr "Подписать загрузчик"
+
+msgid "This turns on Secure Boot signing in your configuration and rebuilds, so the bootloader is signed with your keys. Secure Boot stays off in the firmware until you turn it on yourself. Continue?"
+msgstr "Это включит подпись Secure Boot в вашей конфигурации и пересоберёт систему, чтобы загрузчик был подписан вашими ключами. Secure Boot в прошивке остаётся выключенным, пока вы сами его не включите. Продолжить?"
+
+msgid "Save your work first. The computer restarts straight into the firmware setup."
+msgstr "Сначала сохраните свою работу. Компьютер перезагрузится сразу в настройки прошивки."
+
+msgid "Could not update your configuration"
+msgstr "Не удалось обновить вашу конфигурацию"
+
+msgid "EAC restart not available"
+msgstr "Перезагрузка в EAC недоступна"
+
+msgid "roudix-eac-reboot was not found. Run `sudo eac-reboot` in a terminal instead."
+msgstr "roudix-eac-reboot не найден. Вместо этого выполните `sudo eac-reboot` в терминале."
+
+msgid "Save your work first. The computer restarts once into the “NixOS EAC” entry; the next restart goes back to your normal system."
+msgstr "Сначала сохраните свою работу. Компьютер один раз перезагрузится в запись «NixOS EAC»; следующая перезагрузка вернёт вас в обычную систему."

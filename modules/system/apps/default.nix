@@ -7,6 +7,7 @@
   # app formats/runtimes, not apps themselves).
   imports = [
     ./apps.nix
+    ./default-apps.nix
     ./browser
     ./communication
     ./media

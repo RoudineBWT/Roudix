@@ -165,6 +165,164 @@ msgid "Press Enter to close…"
 msgstr "Appuie sur Entrée pour fermer…"
 
 #: roudix-welcome.py
+msgid "UEFI firmware"
+msgstr "Firmware UEFI"
+
+#: roudix-welcome.py
+msgid "This PC started in legacy BIOS mode. Secure Boot and EAC need UEFI."
+msgstr ""
+"Ce PC a démarré en mode BIOS hérité (legacy). Secure Boot et EAC nécessitent "
+"l'UEFI."
+
+#: roudix-welcome.py
+msgid "TPM 2.0"
+msgstr "TPM 2.0"
+
+#: roudix-welcome.py
+msgid ""
+"No TPM 2.0 found. EAC needs one: look for fTPM (AMD) or PTT (Intel) in the "
+"firmware setup and turn it on."
+msgstr ""
+"Aucun TPM 2.0 trouvé. EAC en a besoin : cherche fTPM (AMD) ou PTT (Intel) "
+"dans le setup du firmware et active-le."
+
+#: roudix-welcome.py
+msgid "Limine bootloader"
+msgstr "Chargeur de démarrage Limine"
+
+#: roudix-welcome.py
+msgid ""
+"The EAC entry needs the Limine bootloader. Switch to it in the Customizer "
+"first."
+msgstr ""
+"L'entrée EAC nécessite le chargeur de démarrage Limine. Passe d'abord dessus "
+"dans la Personnalisation."
+
+#: roudix-welcome.py
+msgid "Signing keys"
+msgstr "Clés de signature"
+
+#: roudix-welcome.py
+msgid ""
+"Create the keys Roudix signs its bootloader with. Back up /var/lib/sbctl "
+"afterwards."
+msgstr ""
+"Crée les clés avec lesquelles Roudix signe son chargeur de démarrage. "
+"Sauvegarde ensuite /var/lib/sbctl."
+
+#: roudix-welcome.py
+msgid "Create keys"
+msgstr "Créer les clés"
+
+#: roudix-welcome.py
+msgid "EAC boot entry"
+msgstr "Entrée de démarrage EAC"
+
+#: roudix-welcome.py
+msgid ""
+"Turn on the “NixOS EAC” entry and rebuild. This also puts the kernel "
+"vendor’s certificate next to your keys, so both can be enrolled in one go."
+msgstr ""
+"Active l'entrée « NixOS EAC » et reconstruis le système. Cela place aussi le "
+"certificat de l'éditeur du kernel à côté de tes clés, pour pouvoir enrôler "
+"les deux d'un coup."
+
+#: roudix-welcome.py
+msgid "Enable and rebuild"
+msgstr "Activer et reconstruire"
+
+#: roudix-welcome.py
+msgid "Keys in the firmware"
+msgstr "Clés dans le firmware"
+
+#: roudix-welcome.py
+msgid ""
+"The firmware is in Setup Mode: enroll your keys now. Microsoft’s are kept."
+msgstr ""
+"Le firmware est en Setup Mode : enrôle tes clés maintenant. Celles de "
+"Microsoft sont conservées."
+
+#: roudix-welcome.py
+msgid "Enroll keys"
+msgstr "Enrôler les clés"
+
+#: roudix-welcome.py
+msgid ""
+"The firmware has to be in Setup Mode first. In its setup, clear (do not "
+"restore) the Secure Boot keys and leave Secure Boot off. Then start Roudix "
+"again and come back here."
+msgstr ""
+"Le firmware doit d'abord être en Setup Mode. Dans son setup, efface (ne "
+"restaure pas) les clés Secure Boot et laisse Secure Boot désactivé. "
+"Redémarre ensuite sur Roudix et reviens ici."
+
+#: roudix-welcome.py
+msgid "Restart into firmware setup"
+msgstr "Redémarrer dans le setup du firmware"
+
+#: roudix-welcome.py
+msgid "Signed bootloader"
+msgstr "Chargeur de démarrage signé"
+
+#: roudix-welcome.py
+msgid ""
+"Turn on Secure Boot signing and rebuild, so the bootloader is signed with "
+"your keys."
+msgstr ""
+"Active la signature Secure Boot et reconstruis le système, pour que le "
+"chargeur de démarrage soit signé avec tes clés."
+
+#: roudix-welcome.py
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+#: roudix-welcome.py
+msgid ""
+"Restart once with Secure Boot still off to check that Roudix starts "
+"normally. Then turn Secure Boot on in the firmware setup."
+msgstr ""
+"Redémarre une fois avec Secure Boot encore désactivé pour vérifier que "
+"Roudix démarre normalement. Active ensuite Secure Boot dans le setup du "
+"firmware."
+
+#: roudix-welcome.py
+msgid "“NixOS EAC” boot entry"
+msgstr "Entrée de démarrage « NixOS EAC »"
+
+#: roudix-welcome.py
+msgid ""
+"The entry is not in the firmware yet. Rebuild, and look for an eacnix "
+"warning in the build log."
+msgstr ""
+"L'entrée n'est pas encore dans le firmware. Reconstruis le système et "
+"cherche un avertissement eacnix dans le journal de build."
+
+#: roudix-welcome.py
+msgid "Rebuild"
+msgstr "Reconstruire"
+
+#: roudix-welcome.py
+msgid "EAC service"
+msgstr "Service EAC"
+
+#: roudix-welcome.py
+msgid ""
+"Epic installs it the first time a protected game starts. Start the game from "
+"a graphical session: it asks for your password."
+msgstr ""
+"Epic l'installe la première fois qu'un jeu protégé démarre. Lance le jeu "
+"depuis une session graphique : il te demande ton mot de passe."
+
+#: roudix-welcome.py
+msgid ""
+"Windows is installed: if it uses BitLocker, have its recovery key ready "
+"(aka.ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
+msgstr ""
+"Windows est installé : s'il utilise BitLocker, aie sa clé de récupération "
+"sous la main (aka.ms/myrecoverykey). Changer les clés Secure Boot peut lui "
+"faire demander cette clé."
+
+#: roudix-welcome.py
 msgid "Close"
 msgstr "Fermer"
 
@@ -202,6 +360,10 @@ msgstr "Bienvenue"
 #: roudix-welcome.py
 msgid "Tweaks"
 msgstr "Réglages"
+
+#: roudix-welcome.py
+msgid "EAC"
+msgstr "EAC"
 
 #: roudix-welcome.py
 msgid "Your NixOS, your way — shared with the people you care about."
@@ -255,6 +417,178 @@ msgstr "Aucun terminal trouvé"
 msgid "Open a terminal yourself and run `update`."
 msgstr "Ouvre un terminal toi-même et lance `update`."
 
+#: roudix-welcome.py
+msgid ""
+"Easy Anti-Cheat for Linux (v2) wants Secure Boot, a TPM 2.0 and a kernel "
+"signed by a well-known vendor. Roudix adds a separate “NixOS EAC” boot entry "
+"for it; your normal system is not touched. Epic has not confirmed yet that "
+"this setup is accepted."
+msgstr ""
+"Easy Anti-Cheat pour Linux (v2) exige Secure Boot, un TPM 2.0 et un kernel "
+"signé par un éditeur reconnu. Roudix ajoute pour cela une entrée de "
+"démarrage « NixOS EAC » séparée ; ton système habituel n'est pas touché. "
+"Epic n'a pas encore confirmé que cette configuration est acceptée."
+
+#: roudix-welcome.py
+msgid "Kernel for the EAC entry"
+msgstr "Kernel de l'entrée EAC"
+
+#: roudix-welcome.py
+msgid ""
+"Whose signed kernel the “NixOS EAC” entry boots. Pick it before enabling the "
+"entry."
+msgstr ""
+"Le kernel signé que l'entrée « NixOS EAC » démarre. Choisis-le avant "
+"d'activer l'entrée."
+
+#: roudix-welcome.py
+msgid "Check my setup"
+msgstr "Vérifier ma configuration"
+
+#: roudix-welcome.py
+msgid "Setup steps"
+msgstr "Étapes de la configuration"
+
+#: roudix-welcome.py
+msgid "Ready"
+msgstr "Prêt"
+
+#: roudix-welcome.py
+msgid "Restart into EAC"
+msgstr "Redémarrer sur EAC"
+
+#: roudix-welcome.py
+msgid ""
+"Restarts once into the “NixOS EAC” entry. The next restart goes back to your "
+"normal system."
+msgstr ""
+"Redémarre une fois sur l'entrée « NixOS EAC ». Le redémarrage suivant "
+"revient sur ton système habituel."
+
+#: roudix-welcome.py
+msgid "Restart"
+msgstr "Redémarrer"
+
+#: roudix-welcome.py
+msgid "Check the requirements"
+msgstr "Vérifier les prérequis"
+
+#: roudix-welcome.py
+msgid ""
+"Run it while the “NixOS EAC” entry is running. It tests that boot against "
+"Epic’s published requirements."
+msgstr ""
+"Lance-le quand l'entrée « NixOS EAC » tourne. Il teste ce démarrage par "
+"rapport aux prérequis publiés par Epic."
+
+#: roudix-welcome.py
+msgid "Check the EAC requirements"
+msgstr "Vérification des prérequis EAC"
+
+#: roudix-welcome.py
+msgid "Could not run the command"
+msgstr "Impossible de lancer la commande"
+
+#: roudix-welcome.py
+msgid "Checking… your password is needed to read the keys."
+msgstr "Vérification… ton mot de passe est nécessaire pour lire les clés."
+
+#: roudix-welcome.py
+msgid "Timed out."
+msgstr "Délai dépassé."
+
+#: roudix-welcome.py
+msgid "Authentication cancelled."
+msgstr "Authentification annulée."
+
+#: roudix-welcome.py
+#, python-brace-format
+msgid "Could not read the setup state: {error}"
+msgstr "Impossible de lire l'état de la configuration : {error}"
+
+#: roudix-welcome.py
+msgid "Done"
+msgstr "Fait"
+
+#: roudix-welcome.py
+msgid "Comes after the steps above."
+msgstr "Vient après les étapes ci-dessus."
+
+#: roudix-welcome.py
+msgid "Everything is in place."
+msgstr "Tout est en place."
+
+#: roudix-welcome.py
+msgid "This PC cannot use EAC for now (see below)."
+msgstr "Ce PC ne peut pas utiliser EAC pour le moment (voir ci-dessous)."
+
+#: roudix-welcome.py
+#, python-brace-format
+msgid "Next step: {step}"
+msgstr "Étape suivante : {step}"
+
+#: roudix-welcome.py
+msgid "Check again"
+msgstr "Revérifier"
+
+#: roudix-welcome.py
+msgid "Enable the EAC boot entry"
+msgstr "Activer l'entrée de démarrage EAC"
+
+#: roudix-welcome.py
+msgid ""
+"This turns on the “NixOS EAC” boot entry in your configuration and rebuilds "
+"the system. Your normal boot entry stays as it is. Continue?"
+msgstr ""
+"Cela active l'entrée de démarrage « NixOS EAC » dans ta configuration et "
+"reconstruit le système. Ton entrée de démarrage habituelle reste telle "
+"quelle. Continuer ?"
+
+#: roudix-welcome.py
+msgid "Sign the bootloader"
+msgstr "Signer le chargeur de démarrage"
+
+#: roudix-welcome.py
+msgid ""
+"This turns on Secure Boot signing in your configuration and rebuilds, so the "
+"bootloader is signed with your keys. Secure Boot stays off in the firmware "
+"until you turn it on yourself. Continue?"
+msgstr ""
+"Cela active la signature Secure Boot dans ta configuration et reconstruit le "
+"système, pour que le chargeur de démarrage soit signé avec tes clés. Secure "
+"Boot reste désactivé dans le firmware tant que tu ne l'actives pas toi-même. "
+"Continuer ?"
+
+#: roudix-welcome.py
+msgid ""
+"Save your work first. The computer restarts straight into the firmware setup."
+msgstr ""
+"Enregistre ton travail d'abord. L'ordinateur redémarre directement dans le "
+"setup du firmware."
+
+#: roudix-welcome.py
+msgid "Could not update your configuration"
+msgstr "Impossible de mettre à jour ta configuration"
+
+#: roudix-welcome.py
+msgid "EAC restart not available"
+msgstr "Redémarrage sur EAC indisponible"
+
+#: roudix-welcome.py
+msgid ""
+"roudix-eac-reboot was not found. Run `sudo eac-reboot` in a terminal instead."
+msgstr ""
+"roudix-eac-reboot est introuvable. Lance plutôt `sudo eac-reboot` dans un "
+"terminal."
+
+#: roudix-welcome.py
+msgid ""
+"Save your work first. The computer restarts once into the “NixOS EAC” entry; "
+"the next restart goes back to your normal system."
+msgstr ""
+"Enregistre ton travail d'abord. L'ordinateur redémarre une fois sur l'entrée "
+"« NixOS EAC » ; le redémarrage suivant revient sur ton système habituel."
+
 #~ msgid ""
 #~ "<span size='small'>Roudix is your personal NixOS distribution: Wayland "
 #~ "compositors (Niri, Hyprland, MangoWC, Umbriel), GNOME and KDE, a CachyOS "
@@ -278,9 +612,6 @@ msgstr "Ouvre un terminal toi-même et lance `update`."
 
 #~ msgid "Source code & documentation"
 #~ msgstr "Code source & documentation"
-
-#~ msgid "Rebuild and switch to the current configuration"
-#~ msgstr "Reconstruit et bascule sur la configuration actuelle"
 
 #~ msgid "Update Flatpak apps"
 #~ msgstr "Mettre à jour les apps Flatpak"

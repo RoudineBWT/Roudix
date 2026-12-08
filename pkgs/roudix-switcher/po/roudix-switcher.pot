@@ -218,6 +218,22 @@ msgid "Noctalia's native Wayland file manager"
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Text editor"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Code editor"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "The editor picked on the Editor page"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Full-featured Matrix client"
 msgstr ""
 
@@ -1023,10 +1039,6 @@ msgid "AMD GPU undervolt (LACT)"
 msgstr ""
 
 #: roudix-switcher.py
-msgid "Roudix fastfetch config"
-msgstr ""
-
-#: roudix-switcher.py
 msgid "Roudix Welcome (shown at session start)"
 msgstr ""
 
@@ -1058,6 +1070,106 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "VM guest (QEMU/Spice agent)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Roudix fastfetch config"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Footer line (separator + text)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "System, Hardware and Software sections"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Panda (head)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Same layout, with nix + flatpak package counts"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "730-day challenge with a progress bar"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Challenge"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Days since the system was installed"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "OS Age"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "No install-age line"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Text logo, coloured with the Roudix colour"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Image logo (needs a terminal that can display images)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Roudix emblem"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Red panda head, multi-colour"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Panda (hoodie)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Red panda wearing the Roudix hoodie"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Red panda, head only"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Panda (ASCII art)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Red panda head, ASCII-art style"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Kitty graphics protocol: kitty, ghostty"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Kitty graphics protocol, alternative mode"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Sixel graphics: foot, WezTerm, xterm..."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "iTerm2 graphics protocol"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Rendered by chafa (symbols or pixels, depending on the terminal)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Let fastfetch pick"
 msgstr ""
 
 #: roudix-switcher.py
@@ -1094,6 +1206,10 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "File Manager"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Default Apps"
 msgstr ""
 
 #: roudix-switcher.py
@@ -1245,6 +1361,21 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "File manager"
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
+"Which app opens links, folders, text files, images and videos. The file "
+"manager, video player, mail client and torrent client follow the choice made "
+"on their own page."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Browser for links"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Text files"
 msgstr ""
 
 #: roudix-switcher.py
@@ -1440,6 +1571,69 @@ msgid ""
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Fastfetch"
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
+"Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then "
+"only installs fastfetch."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Layout preset"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Install age"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Footer"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Footer text"
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
+"Your own text on the last line of fastfetch. Leave it empty for a blank line."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Text"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Reset to default text"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Logo type"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "ASCII logo"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "PNG logo"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Image protocol"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Default browser"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Default app for text files"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Update interval"
 msgstr ""
 
@@ -1464,6 +1658,34 @@ msgid "Firefox profile (tweaks)"
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Fastfetch layout preset"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Fastfetch install age"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Fastfetch logo type"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Fastfetch ASCII logo"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Fastfetch PNG logo"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Fastfetch image protocol"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Fastfetch footer text"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Umbriel — disabled effects"
 msgstr ""
 
@@ -1482,6 +1704,11 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid "{enabled}/{len} gaming apps enabled"
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
+"The first browser ticked on the Browser page (or Zen if it is the only one)"
 msgstr ""
 
 #: roudix-switcher.py

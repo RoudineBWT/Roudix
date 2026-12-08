@@ -14,10 +14,10 @@
     "Mod+Shift+Escape".action.show-hotkey-overlay = { };
 
     # ─── Applications ───
+    # Mod+B / Mod+Ctrl+Alt+N (browsers) are generated in default.nix from
+    # roudix.browser.* — no hardcoded browser bind here.
     "Mod+Return" = { hotkey-overlay.title = "Open Terminal: Ghostty"; action.spawn = [ "ghostty" ]; };
     "Mod+D" = { hotkey-overlay.title = "Open App Launcher: noctalia launcher"; action.spawn-sh = [ "noctalia msg panel-toggle launcher" ]; };
-    "Mod+Shift+B" = { hotkey-overlay.title = "Open Browser: Zen"; action.spawn = [ "zen-twilight" ]; };
-    "Mod+B" = { hotkey-overlay.title = "Open Browser: brave"; action.spawn = [ "brave-origin-beta" ]; };
     "Mod+Alt+L" = { hotkey-overlay.title = "Lock Screen: noctalia lock"; action.spawn-sh = [ "noctalia msg session lock" ]; };
     "Mod+E" = { hotkey-overlay.title = "File Manager: Nautilus"; action.spawn = [ "nautilus" ]; };
     "Mod+Shift+Q".action.spawn-sh = [ "noctalia msg panel-toggle session" ];
@@ -105,9 +105,18 @@
     "Mod+Ctrl+9".action.move-column-to-workspace = [ 9 ];
 
     "Mod+Tab".action.focus-workspace-previous = { };
+    "Mod+Page_Down".action.focus-workspace-down = { };
+    "Mod+Page_Up".action.focus-workspace-up = { };
+    "Mod+Ctrl+Page_Down".action.move-column-to-workspace-down = { };
+    "Mod+Ctrl+Page_Up".action.move-column-to-workspace-up = { };
     "Alt+Tab".action.spawn-sh = [ "noctalia msg window-switcher hold" ];
 
     # ─── Layout ───
+    "Mod+R".action.switch-preset-column-width = { };
+    "Mod+Ctrl+R".action.reset-window-height = { };
+    # Stack / unstack windows in a column.
+    "Mod+BracketLeft".action.consume-or-expel-window-left = { };
+    "Mod+BracketRight".action.consume-or-expel-window-right = { };
     "Mod+Ctrl+F".action.expand-column-to-available-width = { };
     "Mod+C".action.center-column = { };
     "Mod+Ctrl+C".action.center-visible-columns = { };
@@ -130,6 +139,9 @@
     "Ctrl+Shift+1".action.screenshot = { };
     "Ctrl+Shift+2".action.screenshot-screen = { };
     "Ctrl+Shift+3".action.screenshot-window = { };
+    "Print".action.screenshot = { };
+    "Ctrl+Print".action.screenshot-screen = { };
+    "Alt+Print".action.screenshot-window = { };
 
     # ─── Emergency escape ───
     "Mod+Escape" = { allow-inhibiting = false; action.toggle-keyboard-shortcuts-inhibit = { }; };

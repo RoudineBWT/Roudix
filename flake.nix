@@ -15,6 +15,8 @@
       "https://hyprland.cachix.org"
       "https://umbriel.cachix.org"
       "https://sonora.cachix.org"
+      "https://cache.nixos-cuda.org"
+      "https://nix-cache.duxlabs.dev"
     ];
     extra-trusted-public-keys = [
       "niri-epireyn.cachix.org-1:tlVyFN7CtsDT+ZcLPS+ekFWeT1X6X4OqvWqbBMyIzFA="
@@ -28,6 +30,8 @@
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       "umbriel.cachix.org-1:JfNq/2yg2S6D6z4Z2dVSZrZlDPQTKtexB6GAVLD98nw="
       "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q="
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+      "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0="
     ];
   };
 
@@ -48,7 +52,7 @@
     nixpkgs-master.url = "github:NixOS/nixpkgs/master";
     nixpkgs-staging-next.url = "github:NixOS/nixpkgs/staging-next";
 
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
 
@@ -131,11 +135,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    helium = {
-      url = "github:cowingtonpost1/helium-nix/rolling";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix-flatpak = {
       url = "github:gmodena/nix-flatpak";
     };
@@ -146,9 +145,10 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    brave ={
-    url = "github:roudinebwt/brave-preview";
-    inputs.nixpkgs.follows = "nixpkgs";
+    # Brave channels (incl. Origin) and Helium
+    roudix-browser = {
+      url = "github:RoudineBWT/Roudix-browser";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     roudix-caches = {
@@ -185,7 +185,7 @@
     # `nixpkgs.follows` on purpose: its default package is a prebuilt release
     # binary, and its source build pins its own Rust toolchain.
     sonora ={
-      url = "github:sonorahq/sonora";
+      url = "github:sonorahq/sonora/stable";
     };
 
     # BedrockOnLinux — launcher for Minecraft Bedrock (Windows build, via

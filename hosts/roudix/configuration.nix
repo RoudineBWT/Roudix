@@ -14,7 +14,7 @@
     ../../modules/system/power
     ../../modules/system/audio
     ../../modules/system/virtualization
-     inputs.brave.nixosModules.default
+     inputs.roudix-browser.nixosModules.default
   ] ++ lib.optional (builtins.pathExists ./local.nix) ./local.nix
   # Written by roudix-firewall (gitignored, like local.nix): ports, trusted interfaces
   ++ lib.optional (builtins.pathExists ./firewall.local.nix) ./firewall.local.nix

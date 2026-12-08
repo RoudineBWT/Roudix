@@ -53,6 +53,47 @@ let
     };
     text = builtins.readFile ./roudix-secureboot.sh;
   };
+
+  # `eac-reboot` (eacnix) needs root, and calls systemctl by name. This is the
+  # launcher-friendly version, for the menu entry and roudix-welcome: it asks
+  # for the password through polkit, then restarts ONCE into the "NixOS EAC"
+  # firmware entry (BootNext: the next restart is back on the normal entry).
+  #
+  # pkexec MUST be the setuid one in /run/wrappers/bin: /run/current-system/sw/bin
+  # also has a pkexec (polkit's own package), which is not setuid and refuses to
+  # run. So wrappers come first in PATH, and pkexec is called by its full path.
+  # A launcher throws the output away, so a failure is shown as a notification
+  # (and printed, when run from a terminal) instead of doing nothing.
+  roudixEacReboot = pkgs.writeShellScriptBin "roudix-eac-reboot" ''
+    export PATH=/run/wrappers/bin:/run/current-system/sw/bin:$PATH
+    if [ "$(id -u)" -ne 0 ]; then
+      rc=0
+      out="$(/run/wrappers/bin/pkexec "$0" "$@" 2>&1)" || rc=$?
+      # 126: the password dialog was dismissed, nothing to report.
+      if [ "$rc" -ne 0 ] && [ "$rc" -ne 126 ]; then
+        printf '%s\n' "$out" >&2
+        ${pkgs.libnotify}/bin/notify-send -u critical -i dialog-error \
+          "Reboot into EAC failed" "''${out:-pkexec exited with status $rc}" || true
+      fi
+      exit "$rc"
+    fi
+    exec eac-reboot "$@"
+  '';
+
+  eacRebootEntry = pkgs.makeDesktopItem {
+    name = "io.roudix.eac-reboot";
+    desktopName = "Reboot into EAC";
+    comment = "Restart once into the “NixOS EAC” boot entry, for Easy Anti-Cheat Linux v2 games";
+    exec = "roudix-eac-reboot";
+    icon = "system-reboot";
+    terminal = false;
+    categories = [ "System" "X-Roudix" ];
+    keywords = [ "eac" "easy anti-cheat" "reboot" "restart" "boot" "secure boot" ];
+    extraConfig = {
+      "Name[fr]" = "Redémarrer sur EAC";
+      "Comment[fr]" = "Redémarre une fois sur l’entrée de démarrage « NixOS EAC », pour les jeux Easy Anti-Cheat Linux v2";
+    };
+  };
 in
 {
   options.roudix.boot = {
@@ -206,6 +247,10 @@ in
 
     # ── EAC Linux v2 boot entry (eacnix) ──────────────────────────────────
     (lib.mkIf cfg.eac.enable {
+      # `sudo eac-reboot` from a terminal, or the "Reboot into EAC" menu entry /
+      # the button on roudix-welcome's EAC page (they run roudix-eac-reboot).
+      environment.systemPackages = [ roudixEacReboot eacRebootEntry ];
+
       eacnix = {
         enable = true;
         vendor = cfg.eac.vendor;

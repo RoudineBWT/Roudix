@@ -452,3 +452,450 @@ msgstr "Esta GPU ejecuta mal o no ejecuta los compositores Wayland, así que se 
 
 msgid "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used whatever roudix.desktop.type says (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr "nota: esta GPU ejecuta mal o no ejecuta los compositores Wayland: se usa Cinnamon (X11) diga lo que diga roudix.desktop.type (roudix.desktop.forceCinnamonOnLegacyGpu = false para desactivarlo)"
+
+msgid "Resolution"
+msgstr "Resolución"
+
+msgid "Refresh rate"
+msgstr "Frecuencia de actualización"
+
+msgid "Screens reset — rebuild required."
+msgstr "Pantallas restablecidas — rebuild necesario."
+
+msgid "Drag a screen to arrange them (they snap to each other's edges). Changes are applied by “Save” then “Rebuild”."
+msgstr "Arrastra una pantalla para organizarlas (se acoplan a los bordes de las demás). Los cambios se aplican con «Guardar» y luego «Rebuild»."
+
+msgid "Unsaved changes"
+msgstr "Cambios sin guardar"
+
+msgid "Discard"
+msgstr "Descartar"
+
+msgid "Custom mode (2560x1440@144)"
+msgstr "Modo personalizado (2560x1440@144)"
+
+msgid "Scale"
+msgstr "Escala"
+
+msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
+msgstr "1× = sin zoom. Se admiten valores fraccionarios (1,25; 1,5…)."
+
+msgid "Orientation"
+msgstr "Orientación"
+
+msgid "Flip"
+msgstr "Espejo"
+
+msgid "Mirror the image horizontally"
+msgstr "Refleja la imagen horizontalmente"
+
+msgid "Fullscreen only"
+msgstr "Solo en pantalla completa"
+
+msgid "Variable refresh rate"
+msgstr "Frecuencia de actualización variable (VRR)"
+
+msgid "FreeSync / G-Sync (the monitor must support it)"
+msgstr "FreeSync / G-Sync (el monitor debe ser compatible)"
+
+msgid "Position"
+msgstr "Posición"
+
+msgid "In logical pixels, from the top-left corner. Drag the screens above, or type exact values here."
+msgstr "En píxeles lógicos, desde la esquina superior izquierda. Arrastra las pantallas de arriba o escribe valores exactos aquí."
+
+msgid "Not detected — the compositor must be running. Use the custom mode below."
+msgstr "No detectado — el compositor debe estar en ejecución. Usa el modo personalizado de abajo."
+
+msgid "position"
+msgstr "posición"
+
+msgid "position: use x,y (e.g. 1920,0)"
+msgstr "posición: usa x,y (p. ej. 1920,0)"
+
+msgid "Position x,y (logical pixels, from the top-left corner)"
+msgstr "Posición x,y (píxeles lógicos, desde la esquina superior izquierda)"
+
+msgid "e edit (resolution, scale, rotation, position{names}) · r back to the output's defaults"
+msgstr "e editar (resolución, escala, rotación, posición{names}) · r volver a los valores predeterminados de la salida"
+
+msgid "Text editor"
+msgstr "Editor de texto"
+
+msgid "GNOME Text Editor (Kate with the KDE integration)"
+msgstr "Editor de texto de GNOME (Kate con la integración de KDE)"
+
+msgid "Code editor"
+msgstr "Editor de código"
+
+msgid "The editor picked on the Editor page"
+msgstr "El editor elegido en la página Editor"
+
+msgid "Default Apps"
+msgstr "Aplicaciones predeterminadas"
+
+msgid "Browser for links"
+msgstr "Navegador para enlaces"
+
+msgid "Text files"
+msgstr "Archivos de texto"
+
+msgid "Default browser"
+msgstr "Navegador predeterminado"
+
+msgid "Default app for text files"
+msgstr "Aplicación predeterminada para archivos de texto"
+
+msgid "Which app opens links, folders, text files, images and videos. The file manager, video player, mail client and torrent client follow the choice made on their own page."
+msgstr "Qué aplicación abre los enlaces, las carpetas, los archivos de texto, las imágenes y los vídeos. El gestor de archivos, el reproductor de vídeo, el cliente de correo y el cliente de torrents siguen la elección hecha en su propia página."
+
+msgid "The first browser ticked on the Browser page (or Zen if it is the only one)"
+msgstr "El primer navegador marcado en la página Navegador (o Zen si es el único)"
+
+msgid "Loading the app catalog…"
+msgstr "Cargando el catálogo de aplicaciones…"
+
+msgid "Updating catalog…"
+msgstr "Actualizando el catálogo…"
+
+msgid "Check for a newer catalog"
+msgstr "Buscar un catálogo más reciente"
+
+msgid "{n} Flatpak apps"
+msgstr "{n} aplicaciones Flatpak"
+
+msgid "{n} Nix apps"
+msgstr "{n} aplicaciones Nix"
+
+msgid "The catalog is remembered: this only takes a while the very first time."
+msgstr "El catálogo se guarda: solo tarda la primera vez."
+
+msgid "Already updating…"
+msgstr "Ya se está actualizando…"
+
+msgid "Could not refresh the catalog: {exc}"
+msgstr "No se pudo actualizar el catálogo: {exc}"
+
+msgid "Footer line (separator + text)"
+msgstr "Línea final (separador + texto)"
+
+msgid "System, Hardware and Software sections"
+msgstr "Secciones Sistema, Hardware y Software"
+
+msgid "Panda (head)"
+msgstr "Panda (cabeza)"
+
+msgid "Same layout, nix + flatpak package counts. Pair it with the Panda ASCII logo"
+msgstr "Misma disposición, con el número de paquetes nix + flatpak. Combínalo con el logo ASCII de Panda"
+
+msgid "730-day challenge with a progress bar"
+msgstr "Reto de 730 días con barra de progreso"
+
+msgid "Challenge"
+msgstr "Reto"
+
+msgid "Days since the system was installed"
+msgstr "Días desde que se instaló el sistema"
+
+msgid "OS Age"
+msgstr "Edad del SO"
+
+msgid "No install-age line"
+msgstr "Sin línea de antigüedad de instalación"
+
+msgid "Text logo, coloured with the Roudix colour"
+msgstr "Logo de texto, coloreado con el color de Roudix"
+
+msgid "Image logo (needs a terminal that can display images)"
+msgstr "Logo de imagen (requiere un terminal que pueda mostrar imágenes)"
+
+msgid "Roudix emblem"
+msgstr "Emblema de Roudix"
+
+msgid "Red panda head, multi-colour (use it with the Panda preset)"
+msgstr "Cabeza de panda rojo, multicolor (úsala con el preset Panda)"
+
+msgid "Panda (hoodie)"
+msgstr "Panda (sudadera)"
+
+msgid "Red panda wearing the Roudix hoodie"
+msgstr "Panda rojo con la sudadera de Roudix"
+
+msgid "Red panda, head only"
+msgstr "Panda rojo, solo la cabeza"
+
+msgid "Panda (ASCII art)"
+msgstr "Panda (arte ASCII)"
+
+msgid "Red panda head, ASCII-art style"
+msgstr "Cabeza de panda rojo, estilo arte ASCII"
+
+msgid "Kitty graphics protocol: kitty, ghostty"
+msgstr "Protocolo gráfico Kitty: kitty, ghostty"
+
+msgid "Kitty graphics protocol, alternative mode"
+msgstr "Protocolo gráfico Kitty, modo alternativo"
+
+msgid "Sixel graphics: foot, WezTerm, xterm..."
+msgstr "Gráficos Sixel: foot, WezTerm, xterm..."
+
+msgid "iTerm2 graphics protocol"
+msgstr "Protocolo gráfico de iTerm2"
+
+msgid "Rendered by chafa (symbols or pixels, depending on the terminal)"
+msgstr "Renderizado por chafa (símbolos o píxeles, según el terminal)"
+
+msgid "Let fastfetch pick"
+msgstr "Dejar que fastfetch elija"
+
+msgid "Fastfetch"
+msgstr "Fastfetch"
+
+msgid "Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then only installs fastfetch."
+msgstr "Desactívalo para conservar tu propio ~/.config/fastfetch/config.jsonc: Roudix solo instalará fastfetch."
+
+msgid "Layout preset"
+msgstr "Preset de disposición"
+
+msgid "Install age"
+msgstr "Antigüedad de instalación"
+
+msgid "Footer"
+msgstr "Pie de página"
+
+msgid "Footer text"
+msgstr "Texto del pie"
+
+msgid "Your own text on the last line of fastfetch. Leave it empty for a blank line."
+msgstr "Tu propio texto en la última línea de fastfetch. Déjalo vacío para una línea en blanco."
+
+msgid "Text"
+msgstr "Texto"
+
+msgid "Reset to default text"
+msgstr "Restablecer el texto predeterminado"
+
+msgid "Logo type"
+msgstr "Tipo de logo"
+
+msgid "ASCII logo"
+msgstr "Logo ASCII"
+
+msgid "PNG logo"
+msgstr "Logo PNG"
+
+msgid "Image protocol"
+msgstr "Protocolo de imagen"
+
+msgid "Fastfetch layout preset"
+msgstr "Preset de disposición de fastfetch"
+
+msgid "Fastfetch install age"
+msgstr "Antigüedad de instalación de fastfetch"
+
+msgid "Fastfetch logo type"
+msgstr "Tipo de logo de fastfetch"
+
+msgid "Fastfetch ASCII logo"
+msgstr "Logo ASCII de fastfetch"
+
+msgid "Fastfetch PNG logo"
+msgstr "Logo PNG de fastfetch"
+
+msgid "Fastfetch image protocol"
+msgstr "Protocolo de imagen de fastfetch"
+
+msgid "Fastfetch footer text"
+msgstr "Texto del pie de fastfetch"
+
+msgid "All apps"
+msgstr "Todas las aplicaciones"
+
+msgid "Other"
+msgstr "Otros"
+
+msgid "Same layout, with nix + flatpak package counts"
+msgstr "Misma disposición, con el número de paquetes nix + flatpak"
+
+msgid "Red panda head, multi-colour"
+msgstr "Cabeza de panda rojo, multicolor"
+
+msgid "UEFI firmware"
+msgstr "Firmware UEFI"
+
+msgid "This PC started in legacy BIOS mode. Secure Boot and EAC need UEFI."
+msgstr "Este PC arrancó en modo BIOS heredado (legacy). Secure Boot y EAC necesitan UEFI."
+
+msgid "TPM 2.0"
+msgstr "TPM 2.0"
+
+msgid "No TPM 2.0 found. EAC needs one: look for fTPM (AMD) or PTT (Intel) in the firmware setup and turn it on."
+msgstr "No se encontró ningún TPM 2.0. EAC necesita uno: busca fTPM (AMD) o PTT (Intel) en la configuración del firmware y actívalo."
+
+msgid "Limine bootloader"
+msgstr "Gestor de arranque Limine"
+
+msgid "The EAC entry needs the Limine bootloader. Switch to it in the Customizer first."
+msgstr "La entrada EAC necesita el gestor de arranque Limine. Cambia primero a él en el Personalizador."
+
+msgid "Signing keys"
+msgstr "Claves de firma"
+
+msgid "Create the keys Roudix signs its bootloader with. Back up /var/lib/sbctl afterwards."
+msgstr "Crea las claves con las que Roudix firma su gestor de arranque. Después, haz una copia de seguridad de /var/lib/sbctl."
+
+msgid "Create keys"
+msgstr "Crear claves"
+
+msgid "EAC boot entry"
+msgstr "Entrada de arranque EAC"
+
+msgid "Turn on the “NixOS EAC” entry and rebuild. This also puts the kernel vendor’s certificate next to your keys, so both can be enrolled in one go."
+msgstr "Activa la entrada «NixOS EAC» y reconstruye el sistema. Esto también coloca el certificado del proveedor del kernel junto a tus claves, para poder registrar ambos de una vez."
+
+msgid "Enable and rebuild"
+msgstr "Activar y reconstruir"
+
+msgid "Keys in the firmware"
+msgstr "Claves en el firmware"
+
+msgid "The firmware is in Setup Mode: enroll your keys now. Microsoft’s are kept."
+msgstr "El firmware está en Setup Mode: registra tus claves ahora. Las de Microsoft se conservan."
+
+msgid "Enroll keys"
+msgstr "Registrar claves"
+
+msgid "The firmware has to be in Setup Mode first. In its setup, clear (do not restore) the Secure Boot keys and leave Secure Boot off. Then start Roudix again and come back here."
+msgstr "Primero, el firmware tiene que estar en Setup Mode. En su configuración, borra (no restaures) las claves de Secure Boot y deja Secure Boot desactivado. Después, vuelve a iniciar Roudix y regresa aquí."
+
+msgid "Restart into firmware setup"
+msgstr "Reiniciar en la configuración del firmware"
+
+msgid "Signed bootloader"
+msgstr "Gestor de arranque firmado"
+
+msgid "Turn on Secure Boot signing and rebuild, so the bootloader is signed with your keys."
+msgstr "Activa la firma de Secure Boot y reconstruye el sistema, para que el gestor de arranque quede firmado con tus claves."
+
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+msgid "Restart once with Secure Boot still off to check that Roudix starts normally. Then turn Secure Boot on in the firmware setup."
+msgstr "Reinicia una vez con Secure Boot aún desactivado para comprobar que Roudix arranca con normalidad. Después, activa Secure Boot en la configuración del firmware."
+
+msgid "“NixOS EAC” boot entry"
+msgstr "Entrada de arranque «NixOS EAC»"
+
+msgid "The entry is not in the firmware yet. Rebuild, and look for an eacnix warning in the build log."
+msgstr "La entrada aún no está en el firmware. Reconstruye el sistema y busca una advertencia de eacnix en el registro de compilación."
+
+msgid "Rebuild"
+msgstr "Reconstruir"
+
+msgid "EAC service"
+msgstr "Servicio EAC"
+
+msgid "Epic installs it the first time a protected game starts. Start the game from a graphical session: it asks for your password."
+msgstr "Epic lo instala la primera vez que se inicia un juego protegido. Inicia el juego desde una sesión gráfica: te pedirá tu contraseña."
+
+msgid "Windows is installed: if it uses BitLocker, have its recovery key ready (aka.ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
+msgstr "Windows está instalado: si usa BitLocker, ten a mano su clave de recuperación (aka.ms/myrecoverykey). Cambiar las claves de Secure Boot puede hacer que la pida."
+
+msgid "EAC"
+msgstr "EAC"
+
+msgid "Easy Anti-Cheat for Linux (v2) wants Secure Boot, a TPM 2.0 and a kernel signed by a well-known vendor. Roudix adds a separate “NixOS EAC” boot entry for it; your normal system is not touched. Epic has not confirmed yet that this setup is accepted."
+msgstr "Easy Anti-Cheat para Linux (v2) exige Secure Boot, un TPM 2.0 y un kernel firmado por un proveedor reconocido. Roudix añade para ello una entrada de arranque «NixOS EAC» aparte; tu sistema habitual no se toca. Epic aún no ha confirmado que esta configuración sea aceptada."
+
+msgid "Kernel for the EAC entry"
+msgstr "Kernel de la entrada EAC"
+
+msgid "Whose signed kernel the “NixOS EAC” entry boots. Pick it before enabling the entry."
+msgstr "El kernel firmado que arranca la entrada «NixOS EAC». Elígelo antes de activar la entrada."
+
+msgid "Check my setup"
+msgstr "Comprobar mi configuración"
+
+msgid "Setup steps"
+msgstr "Pasos de la configuración"
+
+msgid "Ready"
+msgstr "Listo"
+
+msgid "Restart into EAC"
+msgstr "Reiniciar en EAC"
+
+msgid "Restarts once into the “NixOS EAC” entry. The next restart goes back to your normal system."
+msgstr "Reinicia una vez en la entrada «NixOS EAC». El siguiente reinicio vuelve a tu sistema habitual."
+
+msgid "Restart"
+msgstr "Reiniciar"
+
+msgid "Check the requirements"
+msgstr "Comprobar los requisitos"
+
+msgid "Run it while the “NixOS EAC” entry is running. It tests that boot against Epic’s published requirements."
+msgstr "Ejecútalo mientras la entrada «NixOS EAC» está en marcha. Prueba ese arranque frente a los requisitos publicados por Epic."
+
+msgid "Check the EAC requirements"
+msgstr "Comprobación de los requisitos de EAC"
+
+msgid "Could not run the command"
+msgstr "No se pudo ejecutar el comando"
+
+msgid "Checking… your password is needed to read the keys."
+msgstr "Comprobando… se necesita tu contraseña para leer las claves."
+
+msgid "Timed out."
+msgstr "Tiempo de espera agotado."
+
+msgid "Authentication cancelled."
+msgstr "Autenticación cancelada."
+
+msgid "Could not read the setup state: {error}"
+msgstr "No se pudo leer el estado de la configuración: {error}"
+
+msgid "Done"
+msgstr "Hecho"
+
+msgid "Comes after the steps above."
+msgstr "Viene después de los pasos anteriores."
+
+msgid "Everything is in place."
+msgstr "Todo está en su sitio."
+
+msgid "This PC cannot use EAC for now (see below)."
+msgstr "Este PC no puede usar EAC por ahora (ver abajo)."
+
+msgid "Next step: {step}"
+msgstr "Siguiente paso: {step}"
+
+msgid "Check again"
+msgstr "Comprobar de nuevo"
+
+msgid "Enable the EAC boot entry"
+msgstr "Activar la entrada de arranque EAC"
+
+msgid "This turns on the “NixOS EAC” boot entry in your configuration and rebuilds the system. Your normal boot entry stays as it is. Continue?"
+msgstr "Esto activa la entrada de arranque «NixOS EAC» en tu configuración y reconstruye el sistema. Tu entrada de arranque habitual se queda como está. ¿Continuar?"
+
+msgid "Sign the bootloader"
+msgstr "Firmar el gestor de arranque"
+
+msgid "This turns on Secure Boot signing in your configuration and rebuilds, so the bootloader is signed with your keys. Secure Boot stays off in the firmware until you turn it on yourself. Continue?"
+msgstr "Esto activa la firma de Secure Boot en tu configuración y reconstruye el sistema, para que el gestor de arranque quede firmado con tus claves. Secure Boot sigue desactivado en el firmware hasta que lo actives tú mismo. ¿Continuar?"
+
+msgid "Save your work first. The computer restarts straight into the firmware setup."
+msgstr "Guarda tu trabajo primero. El equipo se reinicia directamente en la configuración del firmware."
+
+msgid "Could not update your configuration"
+msgstr "No se pudo actualizar tu configuración"
+
+msgid "EAC restart not available"
+msgstr "Reinicio en EAC no disponible"
+
+msgid "roudix-eac-reboot was not found. Run `sudo eac-reboot` in a terminal instead."
+msgstr "No se encontró roudix-eac-reboot. Ejecuta `sudo eac-reboot` en una terminal."
+
+msgid "Save your work first. The computer restarts once into the “NixOS EAC” entry; the next restart goes back to your normal system."
+msgstr "Guarda tu trabajo primero. El equipo se reinicia una vez en la entrada «NixOS EAC»; el siguiente reinicio vuelve a tu sistema habitual."
