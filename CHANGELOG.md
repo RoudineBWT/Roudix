@@ -21,6 +21,10 @@
 
 - **Millennium now comes from nixpkgs** (`steamWithMillennium`): upstream removed its Nix flake, so the `millennium` flake input and its overlay are gone. `roudix.gaming.steam.millennium.enable` works as before. At each launch Steam removes the `libXtst.so.6` links left by Millennium (old flake, or after disabling the option). The Millennium entry leaves the store's flake list.
 
+### 🗑️ Removed
+
+- **Umbriel: the `*-mocha` effect variants and `sakura-roudix`** (`roudix-plus-mocha`, `roudix-aurora-mocha`, `roudix-wobbly-mocha`, `roudix-orbit-mocha`, `sakura-roudix`) of `roudix.umbriel.effects`. Use the setup of the same name without the suffix (or `sakura-overdrive`): it follows the Noctalia palette. `roudix-logo`, `roudix-logo-wobbly` and `roudix-full` keep their fixed Roudix palette (the logo needs it); `roudix-full-noctalia` follows Noctalia. A `local.nix` still setting a removed value no longer evaluates.
+
 ---
 
 ## [2026.12.08] - 2026-12-08

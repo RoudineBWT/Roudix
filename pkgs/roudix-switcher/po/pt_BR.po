@@ -470,10 +470,6 @@ msgid "+ accent border, cursor halo, transitions (Noctalia palette)"
 msgstr "+ borda de destaque, halo do cursor, transições (paleta Noctalia)"
 
 #: roudix-switcher.py
-msgid "Same, fixed Roudix palette"
-msgstr "Igual, paleta Roudix fixa"
-
-#: roudix-switcher.py
 msgid "+ flowing light around the border (Noctalia palette)"
 msgstr "+ luz fluindo ao redor da borda (paleta Noctalia)"
 
@@ -504,10 +500,6 @@ msgstr "Como roudix-full, cores do Noctalia"
 #: roudix-switcher.py
 msgid "Ly-sec's sakura suite — Noctalia colors"
 msgstr "Suíte sakura do Ly-sec — cores do Noctalia"
-
-#: roudix-switcher.py
-msgid "Sakura suite, fixed Roudix palette"
-msgstr "Suíte sakura, paleta Roudix fixa"
 
 #: roudix-switcher.py
 msgid "Border (animated border effect)"
@@ -2211,6 +2203,12 @@ msgstr "✗ Erro inesperado: {e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Erro inesperado: {markup_escape_text}</span>"
+
+#~ msgid "Same, fixed Roudix palette"
+#~ msgstr "Igual, paleta Roudix fixa"
+
+#~ msgid "Sakura suite, fixed Roudix palette"
+#~ msgstr "Suíte sakura, paleta Roudix fixa"
 
 #~ msgid "Red panda head, multi-colour (use it with the Panda preset)"
 #~ msgstr "Cabeça de panda-vermelho, multicolorida (use com o preset Panda)"

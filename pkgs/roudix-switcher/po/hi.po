@@ -462,10 +462,6 @@ msgid "+ accent border, cursor halo, transitions (Noctalia palette)"
 msgstr "+ एक्सेंट बॉर्डर, कर्सर हेलो, ट्रांज़िशन (Noctalia पैलेट)"
 
 #: roudix-switcher.py
-msgid "Same, fixed Roudix palette"
-msgstr "वही, स्थिर Roudix पैलेट"
-
-#: roudix-switcher.py
 msgid "+ flowing light around the border (Noctalia palette)"
 msgstr "+ बॉर्डर के चारों ओर बहती रोशनी (Noctalia पैलेट)"
 
@@ -496,10 +492,6 @@ msgstr "roudix-full जैसा, Noctalia रंग"
 #: roudix-switcher.py
 msgid "Ly-sec's sakura suite — Noctalia colors"
 msgstr "Ly-sec का सकुरा सूट — Noctalia रंग"
-
-#: roudix-switcher.py
-msgid "Sakura suite, fixed Roudix palette"
-msgstr "सकुरा सूट, स्थिर Roudix पैलेट"
 
 #: roudix-switcher.py
 msgid "Border (animated border effect)"
@@ -2164,6 +2156,12 @@ msgstr "✗ अप्रत्याशित त्रुटि: {e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ अप्रत्याशित त्रुटि: {markup_escape_text}</span>"
+
+#~ msgid "Same, fixed Roudix palette"
+#~ msgstr "वही, स्थिर Roudix पैलेट"
+
+#~ msgid "Sakura suite, fixed Roudix palette"
+#~ msgstr "सकुरा सूट, स्थिर Roudix पैलेट"
 
 #~ msgid "Red panda head, multi-colour (use it with the Panda preset)"
 #~ msgstr "रेड पांडा का सिर, बहुरंगी (Panda प्रीसेट के साथ इस्तेमाल करें)"

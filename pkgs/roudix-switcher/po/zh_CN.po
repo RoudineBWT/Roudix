@@ -460,10 +460,6 @@ msgid "+ accent border, cursor halo, transitions (Noctalia palette)"
 msgstr "+ 强调色边框、光标光晕、过渡动画（Noctalia 配色）"
 
 #: roudix-switcher.py
-msgid "Same, fixed Roudix palette"
-msgstr "同上，固定使用 Roudix 配色"
-
-#: roudix-switcher.py
 msgid "+ flowing light around the border (Noctalia palette)"
 msgstr "+ 沿边框流动的光效（Noctalia 配色）"
 
@@ -494,10 +490,6 @@ msgstr "同 roudix-full，使用 Noctalia 配色"
 #: roudix-switcher.py
 msgid "Ly-sec's sakura suite — Noctalia colors"
 msgstr "Ly-sec 的樱花套装 — Noctalia 配色"
-
-#: roudix-switcher.py
-msgid "Sakura suite, fixed Roudix palette"
-msgstr "樱花套装，固定 Roudix 配色"
 
 #: roudix-switcher.py
 msgid "Border (animated border effect)"
@@ -2107,6 +2099,12 @@ msgstr "✗ 意外错误：{e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ 意外错误：{markup_escape_text}</span>"
+
+#~ msgid "Same, fixed Roudix palette"
+#~ msgstr "同上，固定使用 Roudix 配色"
+
+#~ msgid "Sakura suite, fixed Roudix palette"
+#~ msgstr "樱花套装，固定 Roudix 配色"
 
 #~ msgid "Red panda head, multi-colour (use it with the Panda preset)"
 #~ msgstr "小熊猫头部,多色(配合 Panda 预设使用)"

@@ -451,10 +451,6 @@ msgid "+ accent border, cursor halo, transitions (Noctalia palette)"
 msgstr ""
 
 #: roudix-switcher.py
-msgid "Same, fixed Roudix palette"
-msgstr ""
-
-#: roudix-switcher.py
 msgid "+ flowing light around the border (Noctalia palette)"
 msgstr ""
 
@@ -484,10 +480,6 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "Ly-sec's sakura suite — Noctalia colors"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Sakura suite, fixed Roudix palette"
 msgstr ""
 
 #: roudix-switcher.py
