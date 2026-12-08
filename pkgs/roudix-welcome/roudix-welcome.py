@@ -6,6 +6,7 @@ import logging
 import re
 import shlex
 import shutil
+import socket
 import subprocess
 import threading
 
@@ -40,6 +41,11 @@ DISCORD_URL = ""   # e.g. "https://discord.gg/xxxx"
 
 # Same default as roudix-kernel-switcher / roudix-scheduler.
 NH_FLAKE = os.environ.get("NH_FLAKE", os.path.expanduser("~/.config/roudix"))
+
+# The machine's own hostname doubles as its hosts/<name>/ directory (same rule as
+# roudix-switcher): that is where the EAC page writes its options.
+ROUDIX_HOST = os.environ.get("ROUDIX_HOST") or socket.gethostname()
+CONFIG_FILE = os.path.join(NH_FLAKE, "hosts", ROUDIX_HOST, "local.nix")
 
 ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 
@@ -201,6 +207,8 @@ LINKS = [
 #   cleanup -> delete system generations +3 + nix-collect-garbage (via pkexec)
 # mode "dialog" streams the output in RunDialog, "terminal" opens a terminal.
 _SW = "/run/current-system/sw/bin"
+REBUILD_ARGV = ["nh", "os", "switch", "--elevation-strategy", "pkexec",
+                "--accept-flake-config", f"path:{NH_FLAKE}"]
 TWEAKS = [
     {
         "icon":     "software-update-available-symbolic",
@@ -224,8 +232,7 @@ TWEAKS = [
         "subtitle": tr("Rebuild and switch now (same as `rebuild`)"),
         "confirm":  tr("Rebuild the system now? This can take a while."),
         "mode":     "dialog",
-        "argv":     ["nh", "os", "switch", "--elevation-strategy", "pkexec",
-                     "--accept-flake-config", f"path:{NH_FLAKE}"],
+        "argv":     REBUILD_ARGV,
     },
     {
         "icon":     "user-trash-symbolic",
@@ -304,6 +311,147 @@ def launch(app_id: str):
         log.exception("Could not find %s on PATH", app_id)
 
 
+# ── EAC Linux v2 setup (roudix.boot.secureBoot / roudix.boot.eac) ─────────────
+# The "EAC" page walks through docs/secure-boot-eac.md. The state comes from
+# `roudix-secureboot steps` (it needs root to read the sbctl keys: pkexec), which
+# prints one "<id>\t<state>\t<text>" line per step and a "next\t<id>" line.
+# The ids are the contract: the texts below are what the page shows for them.
+SB_TOOL    = f"{_SW}/roudix-secureboot"
+EAC_REBOOT = f"{_SW}/roudix-eac-reboot"
+EAC_CHECK  = f"{_SW}/eacnix-check"
+
+# roudix.boot.eac.vendor: (id, name). Names are brands, not translated.
+EAC_VENDORS = [("opensuse", "openSUSE"), ("cachyos", "CachyOS")]
+
+# "todo" = the page can do it, "manual" = needs the firmware setup, "blocked" = this PC
+# can't do EAC, "info" = nothing to do. "action" / "manual_action" label the button.
+EAC_STEPS = {
+    "uefi": {
+        "title":   tr("UEFI firmware"),
+        "blocked": tr("This PC started in legacy BIOS mode. Secure Boot and EAC need UEFI."),
+    },
+    "tpm": {
+        "title":   tr("TPM 2.0"),
+        "blocked": tr("No TPM 2.0 found. EAC needs one: look for fTPM (AMD) or PTT (Intel) in the firmware setup and turn it on."),
+    },
+    "bootloader": {
+        "title":   tr("Limine bootloader"),
+        "blocked": tr("The EAC entry needs the Limine bootloader. Switch to it in the Customizer first."),
+    },
+    "keys": {
+        "title":  tr("Signing keys"),
+        "todo":   tr("Create the keys Roudix signs its bootloader with. Back up /var/lib/sbctl afterwards."),
+        "action": tr("Create keys"),
+    },
+    "eac_config": {
+        "title":  tr("EAC boot entry"),
+        "todo":   tr("Turn on the “NixOS EAC” entry and rebuild. This also puts the kernel vendor’s certificate next to your keys, so both can be enrolled in one go."),
+        "action": tr("Enable and rebuild"),
+    },
+    "enroll": {
+        "title":         tr("Keys in the firmware"),
+        "todo":          tr("The firmware is in Setup Mode: enroll your keys now. Microsoft’s are kept."),
+        "action":        tr("Enroll keys"),
+        "manual":        tr("The firmware has to be in Setup Mode first. In its setup, clear (do not restore) the Secure Boot keys and leave Secure Boot off. Then start Roudix again and come back here."),
+        "manual_action": tr("Restart into firmware setup"),
+    },
+    "sign": {
+        "title":  tr("Signed bootloader"),
+        "todo":   tr("Turn on Secure Boot signing and rebuild, so the bootloader is signed with your keys."),
+        "action": tr("Enable and rebuild"),
+    },
+    "secureboot": {
+        "title":         tr("Secure Boot"),
+        "manual":        tr("Restart once with Secure Boot still off to check that Roudix starts normally. Then turn Secure Boot on in the firmware setup."),
+        "manual_action": tr("Restart into firmware setup"),
+    },
+    "entry": {
+        "title":  tr("“NixOS EAC” boot entry"),
+        "todo":   tr("The entry is not in the firmware yet. Rebuild, and look for an eacnix warning in the build log."),
+        "action": tr("Rebuild"),
+    },
+    "service": {
+        "title": tr("EAC service"),
+        "info":  tr("Epic installs it the first time a protected game starts. Start the game from a graphical session: it asks for your password."),
+    },
+}
+EAC_WINDOWS_NOTE = tr("Windows is installed: if it uses BitLocker, have its recovery key ready (aka.ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it.")
+
+# (icon, css class) per row state
+EAC_STATE_ICONS = {
+    "ok":      ("object-select-symbolic",       "success"),
+    "next":    ("go-next-symbolic",             "accent"),
+    "pending": ("view-more-symbolic",           "dim-label"),
+    "blocked": ("dialog-error-symbolic",        "error"),
+    "info":    ("dialog-information-symbolic",  "dim-label"),
+}
+
+
+def _insert_before_closing_brace(content: str, line: str) -> str:
+    """Append a line just before the final closing brace (or at EOF)."""
+    new = content.rstrip()
+    if new.endswith("}"):
+        return new[:-1] + f"  {line}\n}}"
+    return content + f"\n{line}\n"
+
+
+def read_active_string_option(key: str, default: str) -> str:
+    """Value of an ACTIVE `key = "value";` line in the host's local.nix
+    (commented-out examples are ignored), or `default`."""
+    try:
+        with open(CONFIG_FILE, encoding="utf-8") as f:
+            for line in f:
+                if line.lstrip().startswith("#"):
+                    continue
+                m = re.search(r"(?<![\w.\-])" + re.escape(key) + r'\s*=\s*"([^"]*)"', line)
+                if m:
+                    return m.group(1)
+    except OSError:
+        pass
+    return default
+
+
+def write_local_options(options: dict):
+    """Set `key = true;` / `key = "value";` lines in the host's local.nix, updating
+    an active line in place or adding one (a commented-out example is left alone).
+    Returns None, or an error message."""
+    try:
+        with open(CONFIG_FILE, encoding="utf-8") as f:
+            content = f.read()
+    except OSError as e:
+        return str(e)
+    for key, value in options.items():
+        if isinstance(value, bool):
+            lit = "true" if value else "false"
+            pattern = re.compile(r"^([ \t]*)" + re.escape(key) + r"\s*=\s*(?:true|false)", re.MULTILINE)
+        else:
+            lit = f'"{value}"'
+            pattern = re.compile(r'^([ \t]*)' + re.escape(key) + r'\s*=\s*"[^"]*"', re.MULTILINE)
+        if pattern.search(content):
+            content = pattern.sub(lambda m, k=key, v=lit: f"{m.group(1)}{k} = {v}", content)
+        else:
+            content = _insert_before_closing_brace(content, f"{key} = {lit};")
+        log.info("Configuration updated: %s set to %s.", key, lit)
+    try:
+        with open(CONFIG_FILE, "w", encoding="utf-8") as f:
+            f.write(content)
+    except OSError as e:
+        return str(e)
+    return None
+
+
+def parse_eac_steps(text: str):
+    """Parse `roudix-secureboot steps`: ([(id, state, text), …], next_id)."""
+    steps, nxt = [], ""
+    for line in text.splitlines():
+        parts = line.split("\t")
+        if parts[0] == "next" and len(parts) >= 2:
+            nxt = parts[1]
+        elif len(parts) >= 3:
+            steps.append((parts[0], parts[1], parts[2]))
+    return steps, nxt
+
+
 CSS = """
 .roudix-tile {
     padding: 0;
@@ -341,10 +489,13 @@ def icon_or_fallback(name: str, fallback: str = "application-x-executable-symbol
 class RunDialog(Adw.Dialog):
     """Runs a command and streams its output (nh/flatpak) in a small log view."""
 
-    def __init__(self, title: str, argv: list[str]):
+    def __init__(self, title: str, argv: list[str], on_done=None):
         super().__init__()
         self._argv = argv
         self._running = True
+        self._on_done = on_done            # called with the exit code once closed
+        self.rc = None
+        self.connect("closed", self._on_closed)
         self.set_title(title)
         self.set_content_width(600)
         self.set_content_height(440)
@@ -388,6 +539,10 @@ class RunDialog(Adw.Dialog):
     def start(self):
         threading.Thread(target=self._worker, daemon=True).start()
 
+    def _on_closed(self, _dlg):
+        if self._on_done is not None:
+            self._on_done(self.rc)
+
     def _append(self, line: str):
         self._buf.insert(self._buf.get_end_iter(), line + "\n")
         adj = self._scroll.get_vadjustment()
@@ -421,6 +576,7 @@ class RunDialog(Adw.Dialog):
         GLib.idle_add(self._finish, rc)
 
     def _finish(self, rc: int):
+        self.rc = rc
         self._running = False
         self._spinner.set_spinning(False)
         self._status.set_label(
@@ -454,6 +610,12 @@ class RoudixWelcomeWindow(Adw.ApplicationWindow):
         self.stack.add_titled_with_icon(
             self._wrap(self._build_tweaks_page()), "tweaks",
             tr("Tweaks"), "emblem-system-symbolic")
+
+        # Secure Boot and EAC only exist on UEFI machines.
+        if os.path.isdir("/sys/firmware/efi"):
+            self.stack.add_titled_with_icon(
+                self._wrap(self._build_eac_page()), "eac",
+                tr("EAC"), "applications-games-symbolic")
 
         switcher = Adw.ViewSwitcher()
         switcher.set_stack(self.stack)
@@ -672,6 +834,261 @@ class RoudixWelcomeWindow(Adw.ApplicationWindow):
         dlg = RunDialog(entry["title"], entry["argv"])
         dlg.present(self)
         dlg.start()
+
+    # ── EAC page ─────────────────────────────────────────────────────────────
+    def _build_eac_page(self) -> Gtk.Widget:
+        main = self._page_box()
+        self._eac_rows = []
+
+        intro = Gtk.Label(
+            label=tr("Easy Anti-Cheat for Linux (v2) wants Secure Boot, a TPM 2.0 and a kernel signed by a "
+                     "well-known vendor. Roudix adds a separate “NixOS EAC” boot entry for it; your normal "
+                     "system is not touched. Epic has not confirmed yet that this setup is accepted."),
+            xalign=0)
+        intro.set_wrap(True)
+        intro.add_css_class("dim-label")
+        main.append(intro)
+
+        vendor_group = Adw.PreferencesGroup()
+        self._eac_vendor_row = Adw.ComboRow()
+        self._eac_vendor_row.set_title(tr("Kernel for the EAC entry"))
+        self._eac_vendor_row.set_subtitle(tr("Whose signed kernel the “NixOS EAC” entry boots. Pick it before enabling the entry."))
+        self._eac_vendor_row.set_model(Gtk.StringList.new([name for _id, name in EAC_VENDORS]))
+        ids = [vid for vid, _name in EAC_VENDORS]
+        current = read_active_string_option("roudix.boot.eac.vendor", "opensuse")
+        self._eac_vendor_row.set_selected(ids.index(current) if current in ids else 0)
+        vendor_group.add(self._eac_vendor_row)
+        main.append(vendor_group)
+
+        self._eac_check_btn = Gtk.Button(label=tr("Check my setup"))
+        self._eac_check_btn.add_css_class("suggested-action")
+        self._eac_check_btn.add_css_class("pill")
+        self._eac_check_btn.set_halign(Gtk.Align.CENTER)
+        self._eac_check_btn.connect("clicked", lambda _b: self._eac_refresh())
+        main.append(self._eac_check_btn)
+
+        self._eac_status = Gtk.Label(label="", xalign=0.5)
+        self._eac_status.set_wrap(True)
+        self._eac_status.set_justify(Gtk.Justification.CENTER)
+        self._eac_status.add_css_class("dim-label")
+        self._eac_status.set_visible(False)
+        main.append(self._eac_status)
+
+        self._eac_group = Adw.PreferencesGroup()
+        self._eac_group.set_title(tr("Setup steps"))
+        self._eac_group.set_visible(False)
+        main.append(self._eac_group)
+
+        # Shown once every step is done.
+        self._eac_ready = Adw.PreferencesGroup()
+        self._eac_ready.set_title(tr("Ready"))
+        self._eac_ready.set_visible(False)
+
+        row = Adw.ActionRow()
+        row.set_title(tr("Restart into EAC"))
+        row.set_subtitle(tr("Restarts once into the “NixOS EAC” entry. The next restart goes back to your normal system."))
+        row.add_prefix(Gtk.Image.new_from_icon_name("system-reboot-symbolic"))
+        btn = Gtk.Button(label=tr("Restart"))
+        btn.add_css_class("suggested-action")
+        btn.set_valign(Gtk.Align.CENTER)
+        btn.connect("clicked", lambda _b: self._eac_restart())
+        row.add_suffix(btn)
+        self._eac_ready.add(row)
+
+        row = Adw.ActionRow()
+        row.set_title(tr("Check the requirements"))
+        row.set_subtitle(tr("Run it while the “NixOS EAC” entry is running. It tests that boot against Epic’s published requirements."))
+        row.add_prefix(Gtk.Image.new_from_icon_name("emblem-system-symbolic"))
+        btn = Gtk.Button(label=tr("Run"))
+        btn.set_valign(Gtk.Align.CENTER)
+        btn.connect("clicked", lambda _b: self._run_dialog(
+            tr("Check the EAC requirements"),
+            ["pkexec", f"{_SW}/env", f"PATH={_SW}:/run/wrappers/bin", EAC_CHECK]))
+        row.add_suffix(btn)
+        self._eac_ready.add(row)
+        main.append(self._eac_ready)
+        return main
+
+    # Small dialog helpers (the Tweaks page keeps its own, older, copies).
+    def _confirm(self, heading: str, body: str, label: str, callback):
+        dlg = Adw.AlertDialog(heading=heading, body=body)
+        dlg.add_response("cancel", tr("Cancel"))
+        dlg.add_response("ok", label)
+        dlg.set_response_appearance("ok", Adw.ResponseAppearance.SUGGESTED)
+        dlg.set_default_response("cancel")
+        dlg.set_close_response("cancel")
+        dlg.connect("response", lambda _d, r: callback() if r == "ok" else None)
+        dlg.present(self)
+
+    def _error(self, heading: str, body: str):
+        dlg = Adw.AlertDialog(heading=heading, body=body)
+        dlg.add_response("ok", tr("Close"))
+        dlg.present(self)
+
+    def _run_dialog(self, title: str, argv: list[str], on_done=None):
+        dlg = RunDialog(title, argv, on_done)
+        dlg.present(self)
+        dlg.start()
+
+    def _spawn(self, argv: list[str]):
+        """Start a command detached (a restart: nothing to wait for)."""
+        log.info("Running: %s", " ".join(argv))
+        try:
+            subprocess.Popen(argv, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                             start_new_session=True)
+        except OSError as e:
+            log.exception("Could not run %s", argv[0])
+            self._error(tr("Could not run the command"), f"{argv[0]}: {e}")
+
+    # State: ask roudix-secureboot (root: pkexec), then draw the steps.
+    def _eac_refresh(self):
+        self._eac_check_btn.set_sensitive(False)
+        self._eac_status.set_label(tr("Checking… your password is needed to read the keys."))
+        self._eac_status.set_visible(True)
+        threading.Thread(target=self._eac_worker, daemon=True).start()
+
+    def _eac_worker(self):
+        argv = ["pkexec", SB_TOOL, "steps"]
+        log.info("Running: %s", " ".join(argv))
+        try:
+            res = subprocess.run(argv, capture_output=True, text=True, errors="replace", timeout=600)
+        except FileNotFoundError:
+            GLib.idle_add(self._eac_failed, tr("ERROR: '{cmd}' not found in PATH.").format(cmd="pkexec"))
+            return
+        except subprocess.TimeoutExpired:
+            GLib.idle_add(self._eac_failed, tr("Timed out."))
+            return
+        if res.returncode in (126, 127):
+            GLib.idle_add(self._eac_failed, tr("Authentication cancelled."))
+            return
+        steps, nxt = parse_eac_steps(res.stdout)
+        if res.returncode != 0 or not nxt:
+            err = (res.stderr or res.stdout).strip().splitlines()
+            GLib.idle_add(self._eac_failed,
+                          tr("Could not read the setup state: {error}").format(error=err[-1] if err else res.returncode))
+            return
+        GLib.idle_add(self._eac_render, steps, nxt)
+
+    def _eac_failed(self, message: str):
+        self._eac_status.set_label(message)
+        self._eac_check_btn.set_sensitive(True)
+        return False
+
+    def _eac_render(self, steps: list, nxt: str):
+        for row in self._eac_rows:
+            self._eac_group.remove(row)
+        self._eac_rows = []
+        by_id = {sid: state for sid, state, _text in steps}
+        blocked = any(state == "blocked" for _sid, state, _text in steps)
+        # The kernel vendor can't change once the entry is on: its CA is enrolled with the keys.
+        self._eac_vendor_row.set_sensitive(by_id.get("eac_config") != "ok" and not blocked)
+
+        for sid, state, _text in steps:
+            if sid == "windows":
+                continue                      # a note on the enroll step, not a step
+            meta = EAC_STEPS.get(sid, {})
+            is_next = sid == nxt
+            if state == "ok":
+                kind, sub = "ok", tr("Done")
+            elif state == "blocked":
+                kind, sub = "blocked", meta.get("blocked", "")
+            elif state == "info":
+                kind, sub = "info", meta.get("info", "")
+            elif is_next:
+                kind, sub = "next", meta.get(state, "")
+                if sid == "enroll" and "windows" in by_id:
+                    sub = f"{sub}\n\n{EAC_WINDOWS_NOTE}"
+            else:
+                kind, sub = "pending", tr("Comes after the steps above.")
+
+            row = Adw.ActionRow()
+            row.set_title(GLib.markup_escape_text(meta.get("title", sid)))
+            row.set_subtitle(GLib.markup_escape_text(sub))
+            icon_name, css = EAC_STATE_ICONS[kind]
+            icon = Gtk.Image.new_from_icon_name(icon_name)
+            icon.add_css_class(css)
+            row.add_prefix(icon)
+            label = meta.get("action") if state == "todo" else meta.get("manual_action") if state == "manual" else None
+            if is_next and label:
+                btn = Gtk.Button(label=label)
+                btn.add_css_class("suggested-action")
+                btn.set_valign(Gtk.Align.CENTER)
+                btn.connect("clicked", lambda _b, i=sid, st=state: self._eac_action(i, st))
+                row.add_suffix(btn)
+            self._eac_group.add(row)
+            self._eac_rows.append(row)
+
+        self._eac_group.set_visible(True)
+        self._eac_ready.set_visible(nxt == "ready")
+        if nxt == "ready":
+            self._eac_status.set_label(tr("Everything is in place."))
+        elif blocked:
+            self._eac_status.set_label(tr("This PC cannot use EAC for now (see below)."))
+        else:
+            title = EAC_STEPS.get(nxt, {}).get("title", nxt)
+            self._eac_status.set_label(tr("Next step: {step}").format(step=title))
+        self._eac_status.set_visible(True)
+        self._eac_check_btn.set_label(tr("Check again"))
+        self._eac_check_btn.set_sensitive(True)
+        return False
+
+    # Actions of the "next" step.
+    def _eac_action(self, sid: str, state: str):
+        def refresh(_rc=None):
+            self._eac_refresh()
+
+        if sid == "keys":
+            self._run_dialog(tr("Create keys"), ["pkexec", SB_TOOL, "-y", "create-keys"], refresh)
+        elif sid == "eac_config":
+            vendor = EAC_VENDORS[self._eac_vendor_row.get_selected()][0]
+            self._confirm(
+                tr("Enable the EAC boot entry"),
+                tr("This turns on the “NixOS EAC” boot entry in your configuration and rebuilds the system. "
+                   "Your normal boot entry stays as it is. Continue?"),
+                tr("Enable and rebuild"),
+                lambda: self._eac_apply({"roudix.boot.eac.enable": True,
+                                         "roudix.boot.eac.vendor": vendor}))
+        elif sid == "sign":
+            self._confirm(
+                tr("Sign the bootloader"),
+                tr("This turns on Secure Boot signing in your configuration and rebuilds, so the bootloader is "
+                   "signed with your keys. Secure Boot stays off in the firmware until you turn it on yourself. "
+                   "Continue?"),
+                tr("Enable and rebuild"),
+                lambda: self._eac_apply({"roudix.boot.secureBoot.enable": True}))
+        elif sid == "entry":
+            self._confirm(tr("Apply configuration"), tr("Rebuild the system now? This can take a while."),
+                          tr("Rebuild"), lambda: self._eac_apply({}))
+        elif sid == "enroll" and state == "todo":
+            self._run_dialog(tr("Enroll keys"), ["pkexec", SB_TOOL, "-y", "enroll"], refresh)
+        elif state == "manual":               # enroll / secureboot: the firmware setup
+            self._confirm(
+                tr("Restart into firmware setup"),
+                tr("Save your work first. The computer restarts straight into the firmware setup."),
+                tr("Restart"),
+                lambda: self._spawn(["pkexec", SB_TOOL, "-y", "firmware"]))
+
+    def _eac_apply(self, options: dict):
+        """Write the options to local.nix (if any), rebuild, then look again."""
+        if options:
+            err = write_local_options(options)
+            if err:
+                self._error(tr("Could not update your configuration"), f"{CONFIG_FILE}: {err}")
+                return
+        self._run_dialog(tr("Apply configuration"), REBUILD_ARGV, lambda _rc: self._eac_refresh())
+
+    def _eac_restart(self):
+        def go():
+            if not os.access(EAC_REBOOT, os.X_OK):
+                self._error(tr("EAC restart not available"),
+                            tr("roudix-eac-reboot was not found. Run `sudo eac-reboot` in a terminal instead."))
+                return
+            self._spawn([EAC_REBOOT])
+        self._confirm(
+            tr("Restart into EAC"),
+            tr("Save your work first. The computer restarts once into the “NixOS EAC” entry; "
+               "the next restart goes back to your normal system."),
+            tr("Restart"), go)
 
     def on_startup_toggled(self, row, _pspec):
         show_at_startup = row.get_active()

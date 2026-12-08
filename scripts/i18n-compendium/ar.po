@@ -719,3 +719,183 @@ msgstr "نفس التخطيط، مع عدد حزم nix + flatpak"
 
 msgid "Red panda head, multi-colour"
 msgstr "رأس باندا حمراء متعدد الألوان"
+
+msgid "UEFI firmware"
+msgstr "برنامج UEFI الثابت"
+
+msgid "This PC started in legacy BIOS mode. Secure Boot and EAC need UEFI."
+msgstr "بدأ هذا الحاسوب في وضع BIOS القديم (legacy). يحتاج Secure Boot وEAC إلى UEFI."
+
+msgid "TPM 2.0"
+msgstr "TPM 2.0"
+
+msgid "No TPM 2.0 found. EAC needs one: look for fTPM (AMD) or PTT (Intel) in the firmware setup and turn it on."
+msgstr "لم يتم العثور على TPM 2.0. يحتاج EAC إلى واحد: ابحث عن fTPM (AMD) أو PTT (Intel) في إعدادات البرنامج الثابت وفعّله."
+
+msgid "Limine bootloader"
+msgstr "محمّل الإقلاع Limine"
+
+msgid "The EAC entry needs the Limine bootloader. Switch to it in the Customizer first."
+msgstr "يحتاج إدخال EAC إلى محمّل الإقلاع Limine. انتقل إليه أولًا من أداة التخصيص."
+
+msgid "Signing keys"
+msgstr "مفاتيح التوقيع"
+
+msgid "Create the keys Roudix signs its bootloader with. Back up /var/lib/sbctl afterwards."
+msgstr "أنشئ المفاتيح التي يوقّع بها Roudix محمّل الإقلاع الخاص به. بعد ذلك احتفظ بنسخة احتياطية من /var/lib/sbctl."
+
+msgid "Create keys"
+msgstr "إنشاء المفاتيح"
+
+msgid "EAC boot entry"
+msgstr "إدخال إقلاع EAC"
+
+msgid "Turn on the “NixOS EAC” entry and rebuild. This also puts the kernel vendor’s certificate next to your keys, so both can be enrolled in one go."
+msgstr "فعّل إدخال «NixOS EAC» وأعد بناء النظام. يضع هذا أيضًا شهادة مورّد النواة بجانب مفاتيحك، فيمكن تسجيل الاثنين دفعة واحدة."
+
+msgid "Enable and rebuild"
+msgstr "تفعيل وإعادة البناء"
+
+msgid "Keys in the firmware"
+msgstr "المفاتيح في البرنامج الثابت"
+
+msgid "The firmware is in Setup Mode: enroll your keys now. Microsoft’s are kept."
+msgstr "البرنامج الثابت في Setup Mode: سجّل مفاتيحك الآن. مفاتيح Microsoft تبقى محفوظة."
+
+msgid "Enroll keys"
+msgstr "تسجيل المفاتيح"
+
+msgid "The firmware has to be in Setup Mode first. In its setup, clear (do not restore) the Secure Boot keys and leave Secure Boot off. Then start Roudix again and come back here."
+msgstr "يجب أن يكون البرنامج الثابت في Setup Mode أولًا. من إعداداته، امسح (لا تستعد) مفاتيح Secure Boot واترك Secure Boot معطّلًا. ثم شغّل Roudix مرة أخرى وعد إلى هنا."
+
+msgid "Restart into firmware setup"
+msgstr "إعادة التشغيل إلى إعدادات البرنامج الثابت"
+
+msgid "Signed bootloader"
+msgstr "محمّل إقلاع موقّع"
+
+msgid "Turn on Secure Boot signing and rebuild, so the bootloader is signed with your keys."
+msgstr "فعّل توقيع Secure Boot وأعد بناء النظام، ليُوقَّع محمّل الإقلاع بمفاتيحك."
+
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+msgid "Restart once with Secure Boot still off to check that Roudix starts normally. Then turn Secure Boot on in the firmware setup."
+msgstr "أعد التشغيل مرة واحدة مع بقاء Secure Boot معطّلًا للتأكد من أن Roudix يبدأ بشكل طبيعي. ثم فعّل Secure Boot من إعدادات البرنامج الثابت."
+
+msgid "“NixOS EAC” boot entry"
+msgstr "إدخال الإقلاع «NixOS EAC»"
+
+msgid "The entry is not in the firmware yet. Rebuild, and look for an eacnix warning in the build log."
+msgstr "الإدخال ليس موجودًا في البرنامج الثابت بعد. أعد بناء النظام وابحث عن تحذير eacnix في سجل البناء."
+
+msgid "Rebuild"
+msgstr "إعادة البناء"
+
+msgid "EAC service"
+msgstr "خدمة EAC"
+
+msgid "Epic installs it the first time a protected game starts. Start the game from a graphical session: it asks for your password."
+msgstr "تثبّتها Epic عند تشغيل أول لعبة محمية. شغّل اللعبة من جلسة رسومية: ستطلب كلمة المرور."
+
+msgid "Windows is installed: if it uses BitLocker, have its recovery key ready (aka.ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
+msgstr "Windows مثبّت: إذا كان يستخدم BitLocker فاحتفظ بمفتاح الاسترداد جاهزًا (aka.ms/myrecoverykey). قد يؤدي تغيير مفاتيح Secure Boot إلى أن يطلبه."
+
+msgid "EAC"
+msgstr "EAC"
+
+msgid "Easy Anti-Cheat for Linux (v2) wants Secure Boot, a TPM 2.0 and a kernel signed by a well-known vendor. Roudix adds a separate “NixOS EAC” boot entry for it; your normal system is not touched. Epic has not confirmed yet that this setup is accepted."
+msgstr "يتطلب Easy Anti-Cheat لنظام Linux (الإصدار 2) وجود Secure Boot وTPM 2.0 ونواة موقّعة من مورّد معروف. يضيف Roudix لذلك إدخال إقلاع «NixOS EAC» منفصلًا؛ ولا يتم المساس بنظامك المعتاد. لم تؤكد Epic بعد قبول هذا الإعداد."
+
+msgid "Kernel for the EAC entry"
+msgstr "نواة إدخال EAC"
+
+msgid "Whose signed kernel the “NixOS EAC” entry boots. Pick it before enabling the entry."
+msgstr "النواة الموقّعة التي يقلع بها إدخال «NixOS EAC». اخترها قبل تفعيل الإدخال."
+
+msgid "Check my setup"
+msgstr "فحص إعداداتي"
+
+msgid "Setup steps"
+msgstr "خطوات الإعداد"
+
+msgid "Ready"
+msgstr "جاهز"
+
+msgid "Restart into EAC"
+msgstr "إعادة التشغيل إلى EAC"
+
+msgid "Restarts once into the “NixOS EAC” entry. The next restart goes back to your normal system."
+msgstr "يُعاد التشغيل مرة واحدة إلى إدخال «NixOS EAC». تعود إعادة التشغيل التالية إلى نظامك المعتاد."
+
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+msgid "Check the requirements"
+msgstr "فحص المتطلبات"
+
+msgid "Run it while the “NixOS EAC” entry is running. It tests that boot against Epic’s published requirements."
+msgstr "شغّله أثناء عمل إدخال «NixOS EAC». يختبر هذا الإقلاع وفق المتطلبات التي نشرتها Epic."
+
+msgid "Check the EAC requirements"
+msgstr "فحص متطلبات EAC"
+
+msgid "Could not run the command"
+msgstr "تعذّر تشغيل الأمر"
+
+msgid "Checking… your password is needed to read the keys."
+msgstr "جارٍ الفحص… كلمة المرور مطلوبة لقراءة المفاتيح."
+
+msgid "Timed out."
+msgstr "انتهت المهلة."
+
+msgid "Authentication cancelled."
+msgstr "تم إلغاء المصادقة."
+
+msgid "Could not read the setup state: {error}"
+msgstr "تعذّرت قراءة حالة الإعداد: {error}"
+
+msgid "Done"
+msgstr "تم"
+
+msgid "Comes after the steps above."
+msgstr "يأتي بعد الخطوات أعلاه."
+
+msgid "Everything is in place."
+msgstr "كل شيء في مكانه."
+
+msgid "This PC cannot use EAC for now (see below)."
+msgstr "لا يمكن لهذا الحاسوب استخدام EAC حاليًا (انظر أدناه)."
+
+msgid "Next step: {step}"
+msgstr "الخطوة التالية: {step}"
+
+msgid "Check again"
+msgstr "افحص مرة أخرى"
+
+msgid "Enable the EAC boot entry"
+msgstr "تفعيل إدخال إقلاع EAC"
+
+msgid "This turns on the “NixOS EAC” boot entry in your configuration and rebuilds the system. Your normal boot entry stays as it is. Continue?"
+msgstr "سيؤدي هذا إلى تفعيل إدخال الإقلاع «NixOS EAC» في إعداداتك وإعادة بناء النظام. يبقى إدخال الإقلاع المعتاد كما هو. هل تريد المتابعة؟"
+
+msgid "Sign the bootloader"
+msgstr "توقيع محمّل الإقلاع"
+
+msgid "This turns on Secure Boot signing in your configuration and rebuilds, so the bootloader is signed with your keys. Secure Boot stays off in the firmware until you turn it on yourself. Continue?"
+msgstr "سيؤدي هذا إلى تفعيل توقيع Secure Boot في إعداداتك وإعادة بناء النظام، ليُوقَّع محمّل الإقلاع بمفاتيحك. يبقى Secure Boot معطّلًا في البرنامج الثابت إلى أن تفعّله بنفسك. هل تريد المتابعة؟"
+
+msgid "Save your work first. The computer restarts straight into the firmware setup."
+msgstr "احفظ عملك أولًا. سيُعاد تشغيل الحاسوب مباشرة إلى إعدادات البرنامج الثابت."
+
+msgid "Could not update your configuration"
+msgstr "تعذّر تحديث إعداداتك"
+
+msgid "EAC restart not available"
+msgstr "إعادة التشغيل إلى EAC غير متاحة"
+
+msgid "roudix-eac-reboot was not found. Run `sudo eac-reboot` in a terminal instead."
+msgstr "لم يتم العثور على roudix-eac-reboot. شغّل `sudo eac-reboot` في الطرفية بدلًا من ذلك."
+
+msgid "Save your work first. The computer restarts once into the “NixOS EAC” entry; the next restart goes back to your normal system."
+msgstr "احفظ عملك أولًا. سيُعاد تشغيل الحاسوب مرة واحدة إلى إدخال «NixOS EAC»؛ وتعود إعادة التشغيل التالية إلى نظامك المعتاد."

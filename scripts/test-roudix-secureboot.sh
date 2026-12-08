@@ -301,6 +301,80 @@ world 1 2 1 0 1 0 signed
 run -y firmware >/dev/null
 expect "firmware reboots into setup" "systemctl reboot --firmware-setup" "$(cat "$work/log")"
 
+# steps: the machine-readable view roudix-welcome's EAC page reads
+state_of() { awk -F'\t' -v id="$1" '$1 == id { print $2 }' <<<"$2"; }
+expect_state() {  # expect_state <step> <state> <output>
+  n=$((n + 1))
+  local got; got="$(state_of "$1" "$3")"
+  if [ "$got" = "$2" ]; then echo "ok $n - steps: $1 is $2"
+  else echo "not ok $n - steps: $1 is '$got', expected $2"; printf '%s\n' "${3//$'\n'/$'\n    | '}" | sed '1s/^/    | /'; fails=$((fails + 1)); fi
+}
+
+world 0 - 0 - 0 - absent; out="$(run steps)"
+expect_state uefi blocked "$out"
+expect "steps: legacy BIOS stops at the first step" $'next\tuefi' "$out"
+
+world 1 - 0 - 0 - absent; out="$(run steps)"
+expect_state tpm blocked "$out"
+expect "steps: no TPM stops there" $'next\ttpm' "$out"
+
+world 1 2 0 - 0 - absent; out="$(ROUDIX_BOOTLOADER=systemd-boot run steps)"
+expect_state bootloader blocked "$out"
+
+world 1 2 0 - 0 - absent; out="$(ROUDIX_BOOTLOADER=limine run steps)"
+expect_state keys todo "$out"
+expect "steps: keys come first" $'next\tkeys' "$out"
+
+world 1 2 1 0 0 0 absent; out="$(ROUDIX_BOOTLOADER=limine ROUDIX_EAC_ENABLED=false run steps)"
+expect_state keys ok "$out"
+expect_state eac_config todo "$out"
+expect "steps: then the EAC option" $'next\teac_config' "$out"
+
+world 1 2 1 0 0 0 absent; out="$(ROUDIX_BOOTLOADER=limine ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=opensuse run steps)"
+expect_state eac_config todo "$out"
+expect "steps: option on but CA not staged: rebuild" "isn't next to the keys" "$out"
+
+world 1 2 1 0 0 0 absent 1; ca_cert
+out="$(ROUDIX_BOOTLOADER=limine ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=opensuse run steps)"
+expect_state eac_config ok "$out"
+expect_state windows info "$out"
+expect_state enroll manual "$out"
+expect "steps: user mode: firmware Setup Mode is next" $'next\tenroll' "$out"
+
+world 1 2 1 1 0 0 absent 0; ca_cert
+out="$(ROUDIX_BOOTLOADER=limine ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=opensuse run steps)"
+expect_state enroll todo "$out"
+refute "steps: no Windows, no BitLocker line" $'windows\t' "$out"
+
+world 1 2 1 0 1 0 unsigned; ca_cert; ca_in_db
+out="$(ROUDIX_BOOTLOADER=limine ROUDIX_SB_ENABLED=false ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=opensuse run steps)"
+expect_state enroll ok "$out"
+expect_state sign todo "$out"
+expect "steps: signing comes after enrolling" $'next\tsign' "$out"
+
+world 1 2 1 0 1 0 signed; ca_cert; ca_in_db
+out="$(ROUDIX_BOOTLOADER=limine ROUDIX_SB_ENABLED=true ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=opensuse run steps)"
+expect_state sign ok "$out"
+expect_state secureboot manual "$out"
+expect "steps: Secure Boot in the firmware is next" $'next\tsecureboot' "$out"
+
+world 1 2 1 0 1 1 signed 0 0; ca_cert; ca_in_db
+out="$(ROUDIX_BOOTLOADER=limine ROUDIX_SB_ENABLED=true ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=opensuse run steps)"
+expect_state entry todo "$out"
+expect "steps: no firmware entry yet: rebuild" $'next\tentry' "$out"
+
+world 1 2 1 0 1 1 signed 0 1; ca_cert; ca_in_db
+out="$(ROUDIX_BOOTLOADER=limine ROUDIX_SB_ENABLED=true ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=opensuse ROUDIX_SB_EAC_BIN="$work/none" run steps)"
+expect_state entry ok "$out"
+expect_state service info "$out"
+expect "steps: everything done, the service is only informational" $'next\tready' "$out"
+
+# a CA of the configured vendor that is missing from the db while the own keys are in
+world 1 2 1 0 1 1 signed 0 1; ca_cert
+out="$(ROUDIX_BOOTLOADER=limine ROUDIX_SB_ENABLED=true ROUDIX_EAC_ENABLED=true ROUDIX_EAC_VENDOR=opensuse run steps)"
+expect_state enroll manual "$out"
+expect "steps: own keys in, CA missing: Setup Mode again" "CA isn't" "$out"
+
 # help and unknown command
 out="$("$work/roudix-secureboot" help)"
 expect "help works without root" "Usage: roudix-secureboot" "$out"

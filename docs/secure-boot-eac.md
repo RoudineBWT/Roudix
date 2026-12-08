@@ -158,6 +158,35 @@ it ask for its recovery key: `roudix-secureboot` reminds you before it enrolls.
 The tool also runs without arguments from a normal user (it asks for sudo) and
 `-y` skips its confirmations.
 
+## Shortcut and guided setup (roudix-welcome)
+
+With `roudix.boot.eac.enable` on, two ways to reach the EAC entry without a terminal:
+
+- **"Reboot into EAC"** in the application menu (`roudix-eac-reboot`): asks for your
+  password through polkit, then restarts **once** into the "NixOS EAC" firmware
+  entry (the same as `sudo eac-reboot`; the next restart is back on the normal entry).
+- The **restart button** on the **EAC** page of `roudix-welcome` (UEFI machines only).
+
+The **EAC** page also walks through the whole setup above, one step at a time. It reads the
+state with `roudix-secureboot steps` (it needs root to read the sbctl keys, so it asks for your
+password when you press "Check my setup") and only offers the step that is next:
+
+| Step | What the page does |
+|---|---|
+| Signing keys | `roudix-secureboot create-keys` |
+| EAC boot entry | writes `roudix.boot.eac.enable = true;` and the chosen `vendor` to `hosts/<host>/local.nix`, then rebuilds (this puts the vendor's CA next to the keys, so it is enrolled with them) |
+| Keys in the firmware | firmware in Setup Mode → `roudix-secureboot enroll`; otherwise explains how to get there and offers to restart into the firmware setup |
+| Signed bootloader | writes `roudix.boot.secureBoot.enable = true;`, then rebuilds |
+| Secure Boot | explains the check-once-with-Secure-Boot-off step and offers the firmware setup |
+| "NixOS EAC" boot entry | rebuilds if the firmware entry is missing |
+
+When every step is done it offers the restart into EAC and `eacnix-check` (run that one from the
+EAC entry). If the machine can't do EAC (legacy BIOS, no TPM 2.0, not Limine), the page says why
+and stops. Nothing is changed without a confirmation, and the firmware part (Setup Mode, turning
+Secure Boot on) always stays manual. `roudix-secureboot steps` prints `<step>`, `<state>` and a
+text per line, then `next` and the first step that isn't done (or `ready`): that is the contract
+the page relies on.
+
 ## The EAC service (Epic's installer)
 
 Booting the EAC entry is only half of it: the game also needs Epic's
