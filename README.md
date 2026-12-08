@@ -157,7 +157,6 @@ roudix/
 | chaotic | [chaotic-cx/nyx](https://github.com/chaotic-cx/nyx) |
 | zen-browser | [0xc000022070/zen-browser-flake](https://github.com/0xc000022070/zen-browser-flake) |
 | spicetify-nix | [Gerg-L/spicetify-nix](https://github.com/Gerg-L/spicetify-nix) |
-| millennium | [SteamClientHomebrew/Millennium](https://github.com/SteamClientHomebrew/Millennium) |
 | nix-flatpak | [gmodena/nix-flatpak](https://github.com/gmodena/nix-flatpak) |
 | plasma-manager | [nix-community/plasma-manager](https://github.com/nix-community/plasma-manager) |
 | roudix-browser | [RoudineBWT/Roudix-browser](https://github.com/RoudineBWT/Roudix-browser) |

@@ -81,6 +81,22 @@ let
   steamExtraBwrapArgs = [
     "--ro-bind-try /etc/tuned /etc/tuned"
   ];
+
+  # Millennium hooks into Steam through libXtst.so.6 symlinks in the user's
+  # Steam directory, which outlive the package. Drop ours at each launch:
+  # stock Steam stays stock after disabling the option, and the extra links
+  # made by the former Millennium flake don't linger. steamWithMillennium
+  # recreates the one it needs right after this.
+  millenniumCleanup = ''
+    for dir in ubuntu12_32 ubuntu12_64 steamrt64; do
+      link="$HOME/.local/share/Steam/$dir/libXtst.so.6"
+      if [ -L "$link" ]; then
+        case "$(readlink "$link")" in
+          /nix/store/*millennium*) rm -f "$link" ;;
+        esac
+      fi
+    done
+  '';
 in
 {
   options.roudix.gaming.enable = lib.mkOption {
@@ -202,14 +218,6 @@ in
 
     nixpkgs.overlays = [
       inputs.nix-gaming-edge.overlays.default
-    ] ++ lib.optionals useMillennium [
-      # millennium-steam is built on top of pkgs.steam, so pkgs.steam must
-      # already carry our sandbox tweaks (see steamExtraBwrapArgs) by the
-      # time Millennium's overlay is applied — hence this order.
-      (_final: prev: {
-        steam = prev.steam.override { extraBwrapArgs = steamExtraBwrapArgs; };
-      })
-      inputs.millennium.overlays.default
     ];
   # ── Steam ────────────────────────────────────────────────────────────────
   programs.steam = {
@@ -221,13 +229,14 @@ in
       args = [ "--prefer-output" "DP-1" ];
     };
     extraCompatPackages = steamCompatTools;
-    # Stock Steam, or Millennium's modded client when
+    # Stock Steam, or Millennium's modded client (from nixpkgs) when
     # roudix.gaming.steam.millennium.enable = true. Both get the
-    # /etc/tuned bind-mount (see steamExtraBwrapArgs in the let block).
+    # /etc/tuned bind-mount and the symlink cleanup (see the let block).
     package =
-      if useMillennium
-      then pkgs.millennium-steam
-      else pkgs.steam.override { extraBwrapArgs = steamExtraBwrapArgs; };
+      (if useMillennium then pkgs.steamWithMillennium else pkgs.steam).override {
+        extraBwrapArgs = steamExtraBwrapArgs;
+        extraProfile = millenniumCleanup;
+      };
   };
 
   # ── Gamescope ────────────────────────────────────────────────────────────

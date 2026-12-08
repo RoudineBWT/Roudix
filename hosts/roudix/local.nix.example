@@ -208,7 +208,7 @@
   # roudix.gaming.apps.oversteer.enable     = false; # Oversteer: racing wheel configuration (+ udev rules)
   roudix.gaming.mangohud.defaultPreset    = "compact"; # "off", "fps", "compact", "extended", "full"
   # Steam client: false = stock Steam (default). true = Millennium, a modded
-  # Steam client with theme/plugin support (github:SteamClientHomebrew/Millennium).
+  # Steam client with theme/plugin support (steamWithMillennium from nixpkgs).
   # Only applies if roudix.gaming.enable = true.
   roudix.gaming.steam.millennium.enable = false;
   # Console-like "Steam (Gaming Mode)" session, picked on the login screen:

@@ -229,7 +229,6 @@ in
           names = { beta = "Zen Browser (beta)"; twilight = "Zen Browser (twilight)"; twilight-official = "Zen Browser (twilight official)"; };
         };
         betterbird-nix = { label = "Betterbird"; };
-        millennium = { label = "Millennium"; };
         nix-gaming-edge = {
           label = "nix-gaming-edge";
           # toolchain pieces, not apps (and the heaviest to evaluate); `hytale` is hytale-launcher again

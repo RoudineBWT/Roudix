@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+### 🔄 Changed
+
+- **Millennium now comes from nixpkgs** (`steamWithMillennium`): upstream removed its Nix flake, so the `millennium` flake input and its overlay are gone. `roudix.gaming.steam.millennium.enable` works as before. At each launch Steam removes the `libXtst.so.6` links left by Millennium (old flake, or after disabling the option). The Millennium entry leaves the store's flake list.
+
 ---
 
 ## [2026.12.08] - 2026-12-08
