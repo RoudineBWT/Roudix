@@ -58,13 +58,26 @@ let
   # launcher-friendly version, for the menu entry and roudix-welcome: it asks
   # for the password through polkit, then restarts ONCE into the "NixOS EAC"
   # firmware entry (BootNext: the next restart is back on the normal entry).
+  #
+  # pkexec MUST be the setuid one in /run/wrappers/bin: /run/current-system/sw/bin
+  # also has a pkexec (polkit's own package), which is not setuid and refuses to
+  # run. So wrappers come first in PATH, and pkexec is called by its full path.
+  # A launcher throws the output away, so a failure is shown as a notification
+  # (and printed, when run from a terminal) instead of doing nothing.
   roudixEacReboot = pkgs.writeShellScriptBin "roudix-eac-reboot" ''
-    # pkexec starts the program with a minimal PATH.
-    export PATH=/run/current-system/sw/bin:/run/wrappers/bin:$PATH
+    export PATH=/run/wrappers/bin:/run/current-system/sw/bin:$PATH
     if [ "$(id -u)" -ne 0 ]; then
-      exec pkexec "$0" "$@"
+      rc=0
+      out="$(/run/wrappers/bin/pkexec "$0" "$@" 2>&1)" || rc=$?
+      # 126: the password dialog was dismissed, nothing to report.
+      if [ "$rc" -ne 0 ] && [ "$rc" -ne 126 ]; then
+        printf '%s\n' "$out" >&2
+        ${pkgs.libnotify}/bin/notify-send -u critical -i dialog-error \
+          "Reboot into EAC failed" "''${out:-pkexec exited with status $rc}" || true
+      fi
+      exit "$rc"
     fi
-    exec eac-reboot
+    exec eac-reboot "$@"
   '';
 
   eacRebootEntry = pkgs.makeDesktopItem {
