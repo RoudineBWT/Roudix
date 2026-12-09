@@ -2,8 +2,8 @@
 // slowly between accent_primary and accent_secondary, plus a faint outer glow.
 // Original work for Roudix (no third-party code).
 //
-// Palette: reads Umbriel's [colors] (Noctalia/matugen, or Mocha in the
-// "roudix-plus-mocha" setup). Falls back to Peach/Maroon without a palette.
+// Palette: reads Umbriel's [colors] (Noctalia/matugen). Falls back to
+// Peach/Maroon without a palette.
 // Cost: one atan + one exp per border pixel; animated, so it asks for frames
 // (cap with [effects] max_fps, or set `animated = false` in effect.toml for a
 // static gradient — time is then frozen at 0).

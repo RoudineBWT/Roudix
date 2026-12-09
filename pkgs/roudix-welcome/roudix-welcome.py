@@ -225,6 +225,7 @@ TWEAKS = [
         "confirm":  tr("Open a terminal and run the update? You will be asked for your password."),
         "mode":     "terminal",
         "argv":     ["roudix-update"],
+        "style":    "suggested-action",
     },
     {
         "icon":     "view-refresh-symbolic",
@@ -244,6 +245,7 @@ TWEAKS = [
                      f"{_SW}/nix-env --delete-generations +3 "
                      f"--profile /nix/var/nix/profiles/system && "
                      f"{_SW}/nix-collect-garbage"],
+        "style":    "destructive-action",
     },
     {
         "icon":     "text-x-generic-symbolic",
@@ -453,25 +455,41 @@ def parse_eac_steps(text: str):
 
 
 CSS = """
-.roudix-tile {
-    padding: 0;
-    border-radius: 16px;
-    transition: all 150ms ease;
+/* Hero: soft accent gradient card behind the logo and title */
+.roudix-hero {
+    padding: 28px 20px 24px 20px;
+    border-radius: 24px;
+    background-image: linear-gradient(160deg,
+        alpha(@accent_bg_color, 0.22),
+        alpha(@accent_bg_color, 0.04));
 }
-.roudix-tile:hover {
-    background-color: alpha(@accent_bg_color, 0.12);
+.roudix-hero-title {
+    font-size: 24pt;
+    font-weight: 800;
 }
 .roudix-version-pill {
-    padding: 2px 12px;
+    padding: 3px 14px;
     border-radius: 999px;
     background-color: alpha(@accent_bg_color, 0.18);
     color: @accent_color;
     font-weight: bold;
 }
-.roudix-hero-title {
-    font-size: 28pt;
-    font-weight: 800;
+
+/* Launcher tiles */
+.roudix-tile {
+    padding: 0;
+    border-radius: 14px;
+    transition: background-color 150ms ease;
 }
+.roudix-tile:hover {
+    background-color: alpha(@accent_bg_color, 0.12);
+}
+.roudix-tile-icon {
+    padding: 6px;
+    border-radius: 10px;
+    background-color: alpha(@window_fg_color, 0.06);
+}
+
 .roudix-term {
     font-family: monospace;
     font-size: 10pt;
@@ -591,7 +609,7 @@ class RoudixWelcomeWindow(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app)
         self.set_title(tr("Welcome to Roudix"))
-        self.set_default_size(620, 760)
+        self.set_default_size(680, 760)
         self.set_size_request(360, 480)
         self.set_resizable(True)
 
@@ -646,70 +664,89 @@ class RoudixWelcomeWindow(Adw.ApplicationWindow):
         scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         scroll.set_vexpand(True)
         clamp = Adw.Clamp()
-        clamp.set_maximum_size(540)
+        clamp.set_maximum_size(600)
+        clamp.set_tightening_threshold(480)
         clamp.set_child(child)
         scroll.set_child(clamp)
         return scroll
 
     @staticmethod
     def _page_box() -> Gtk.Box:
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=20)
-        box.set_margin_top(12)
-        box.set_margin_bottom(24)
-        box.set_margin_start(16)
-        box.set_margin_end(16)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24)
+        box.set_margin_top(18)
+        box.set_margin_bottom(28)
+        box.set_margin_start(20)
+        box.set_margin_end(20)
         return box
 
     def _make_tile(self, entry: dict) -> Gtk.Button:
+        """Horizontal tile: icon in a soft rounded square, then title + subtitle,
+        everything left-aligned so rows of tiles read like a clean list."""
         btn = Gtk.Button()
         btn.add_css_class("card")
         btn.add_css_class("roudix-tile")
+        btn.set_size_request(210, -1)          # below this the grid drops to 1 column
         btn.connect("clicked", lambda _b, aid=entry["id"]: launch(aid))
 
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        box.set_margin_top(18)
-        box.set_margin_bottom(18)
-        box.set_margin_start(12)
-        box.set_margin_end(12)
+        row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        row.set_margin_top(9)
+        row.set_margin_bottom(9)
+        row.set_margin_start(10)
+        row.set_margin_end(10)
 
+        holder = Gtk.Box()
+        holder.add_css_class("roudix-tile-icon")
+        holder.set_valign(Gtk.Align.CENTER)
         img = Gtk.Image.new_from_icon_name(icon_or_fallback(entry["icon"]))
-        img.set_pixel_size(48)
-        box.append(img)
+        img.set_pixel_size(28)
+        holder.append(img)
+        row.append(holder)
 
-        title = Gtk.Label(label=entry["title"])
+        text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        text.set_valign(Gtk.Align.CENTER)
+        text.set_hexpand(True)
+
+        title = Gtk.Label(label=entry["title"], xalign=0)
         title.add_css_class("heading")
         title.set_wrap(True)
-        title.set_justify(Gtk.Justification.CENTER)
-        box.append(title)
+        text.append(title)
 
-        sub = Gtk.Label(label=entry["subtitle"])
+        sub = Gtk.Label(label=entry["subtitle"], xalign=0)
         sub.add_css_class("dim-label")
         sub.add_css_class("caption")
         sub.set_wrap(True)
-        sub.set_justify(Gtk.Justification.CENTER)
-        sub.set_max_width_chars(24)
-        box.append(sub)
+        text.append(sub)
 
-        btn.set_child(box)
+        row.append(text)
+        btn.set_child(row)
         return btn
 
-    def _make_grid(self, entries: list) -> Gtk.Grid:
-        grid = Gtk.Grid(column_spacing=12, row_spacing=12)
-        grid.set_column_homogeneous(True)
-        grid.set_row_homogeneous(True)
-        for i, entry in enumerate(entries):
-            grid.attach(self._make_tile(entry), i % 2, i // 2, 1, 1)
-        return grid
+    def _make_grid(self, entries: list) -> Gtk.FlowBox:
+        """Responsive 2-column grid (1 column on narrow windows)."""
+        flow = Gtk.FlowBox()
+        flow.set_selection_mode(Gtk.SelectionMode.NONE)
+        flow.set_homogeneous(True)
+        flow.set_min_children_per_line(1)
+        flow.set_max_children_per_line(2)
+        flow.set_column_spacing(10)
+        flow.set_row_spacing(10)
+        for entry in entries:
+            flow.append(self._make_tile(entry))
+            # The tile button is the focus target, not its FlowBoxChild wrapper
+            # (otherwise every tile gets a double focus ring).
+            flow.get_last_child().set_focusable(False)
+        return flow
 
     # ── Welcome page ─────────────────────────────────────────────────────────
     def _build_welcome_page(self) -> Gtk.Widget:
         main = self._page_box()
 
         # Hero
-        hero = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        hero.set_halign(Gtk.Align.CENTER)
+        hero = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        hero.add_css_class("roudix-hero")
         logo = Gtk.Image.new_from_icon_name("roudix-logo")
-        logo.set_pixel_size(112)
+        logo.set_pixel_size(96)
+        logo.set_margin_bottom(6)
         hero.append(logo)
 
         title = Gtk.Label(label=tr("Welcome to Roudix"))
@@ -718,49 +755,48 @@ class RoudixWelcomeWindow(Adw.ApplicationWindow):
         title.set_justify(Gtk.Justification.CENTER)
         hero.append(title)
 
-        tagline = Gtk.Label(label=tr("Your NixOS, your way — shared with the people you care about."))
+        tagline = Gtk.Label(label=tr("NixOS, made simple. Made yours."))
         tagline.add_css_class("dim-label")
         tagline.set_wrap(True)
         tagline.set_justify(Gtk.Justification.CENTER)
-        tagline.set_max_width_chars(44)
+        tagline.set_max_width_chars(36)
         hero.append(tagline)
 
         pill = Gtk.Label(label=get_pretty_name())
         pill.add_css_class("roudix-version-pill")
         pill.add_css_class("caption")
         pill.set_halign(Gtk.Align.CENTER)
-        pill.set_margin_top(4)
+        pill.set_margin_top(10)
         hero.append(pill)
         main.append(hero)
 
-        # Tiles (2 columns): Roudix apps, then system tools (only installed ones)
-        main.append(self._make_grid(APPS))
+        # Tiles: Roudix apps, then system tools (only installed ones). Both use a
+        # PreferencesGroup so section spacing and titles match the other groups.
+        apps_group = Adw.PreferencesGroup()
+        apps_group.add(self._make_grid(APPS))
+        main.append(apps_group)
+
         tools = [e for e in SYSTEM_APPS if shutil.which(e["id"])]
         if tools:
-            heading = Gtk.Label(label=tr("System tools"), xalign=0)
-            heading.add_css_class("heading")
-            main.append(heading)
-            main.append(self._make_grid(tools))
+            tools_group = Adw.PreferencesGroup()
+            tools_group.set_title(tr("System tools"))
+            tools_group.add(self._make_grid(tools))
+            main.append(tools_group)
 
-        # Quick links
+        # Quick links: one boxed list, same look as the startup switch below
         links = [(t, i, u) for (t, i, u) in LINKS if u]
         if links:
             group = Adw.PreferencesGroup()
             group.set_title(tr("Resources"))
-            flow = Gtk.FlowBox()
-            flow.set_selection_mode(Gtk.SelectionMode.NONE)
-            flow.set_homogeneous(True)
-            flow.set_max_children_per_line(3)
-            flow.set_min_children_per_line(2)
-            flow.set_column_spacing(8)
-            flow.set_row_spacing(8)
             for text, icon, url in links:
-                b = Gtk.Button()
-                b.set_child(Adw.ButtonContent(icon_name=icon, label=text))
-                b.add_css_class("pill")
-                b.connect("clicked", lambda _b, u=url: open_uri(u))
-                flow.append(b)
-            group.add(flow)
+                row = Adw.ActionRow()
+                row.set_title(GLib.markup_escape_text(text))
+                row.add_prefix(Gtk.Image.new_from_icon_name(icon))
+                row.add_suffix(Gtk.Image.new_from_icon_name(
+                    icon_or_fallback("adw-external-link-symbolic", "go-next-symbolic")))
+                row.set_activatable(True)
+                row.connect("activated", lambda _r, u=url: open_uri(u))
+                group.add(row)
             main.append(group)
 
         # Startup toggle (same marker mechanism as before)
@@ -787,7 +823,9 @@ class RoudixWelcomeWindow(Adw.ApplicationWindow):
             row.set_subtitle(entry["subtitle"])
             row.add_prefix(Gtk.Image.new_from_icon_name(entry["icon"]))
             btn = Gtk.Button(label=tr("Run"))
-            btn.add_css_class("suggested-action")
+            if entry.get("style"):
+                btn.add_css_class(entry["style"])
+            btn.set_size_request(72, -1)       # same width on every row
             btn.set_valign(Gtk.Align.CENTER)
             btn.connect("clicked", lambda _b, e=entry: self.on_tweak(e))
             row.add_suffix(btn)

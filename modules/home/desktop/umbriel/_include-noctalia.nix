@@ -18,5 +18,5 @@
 ## store symlink). Keep this string as is.
 { ... }:
 {
-  programs.umbriel.settings.include.optional.files = [ "noctalia.toml" ];
+  programs.umbriel.settings.include.optional.files = [ "noctalia.toml" "noctalia-shaders.toml" ];
 }

@@ -392,6 +392,8 @@ BROWSERS = [
     {"id": "brave-origin-beta",     "name": "Brave (Origin) Beta"},
     {"id": "brave-origin-nightly",  "name": "Brave (Origin) Nightly"},
     {"id": "helium",                "name": "Helium"},
+    {"id": "ardia",                 "name": "Ardia"},
+    {"id": "ardia-nightly",         "name": "Ardia Nightly"},
     {"id": "vivaldi",                "name": "Vivaldi"},
     {"id": "chromium",              "name": "Chromium"},
     {"id": "firefox",               "name": "Firefox"},
@@ -715,25 +717,20 @@ OFFICE_DICTIONARIES = [
 ]
 
 # roudix.umbriel.effects (modules/system/desktop/umbriel.nix) — shader /
-# animation setup, Umbriel only. "*-mocha" = fixed Roudix palette, the others
-# follow the Noctalia palette. No icons: plain text rows.
+# animation setup, Umbriel only. roudix-logo* and roudix-full use the fixed
+# Roudix palette (the logo needs it), the others follow the Noctalia palette. No icons: plain text rows.
 UMBRIEL_EFFECTS = [
     {"id": "none",                 "name": tr("None"),             "subtitle": tr("Clean: no shaders, no animated effects")},
     {"id": "roudix",               "name": "roudix",               "subtitle": tr("Subtle window in/out + scratchpad shaders (default)")},
     {"id": "roudix-plus",          "name": "roudix-plus",          "subtitle": tr("+ accent border, cursor halo, transitions (Noctalia palette)")},
-    {"id": "roudix-plus-mocha",    "name": "roudix-plus-mocha",    "subtitle": tr("Same, fixed Roudix palette")},
     {"id": "roudix-aurora",        "name": "roudix-aurora",        "subtitle": tr("+ flowing light around the border (Noctalia palette)")},
-    {"id": "roudix-aurora-mocha",  "name": "roudix-aurora-mocha",  "subtitle": tr("Same, fixed Roudix palette")},
     {"id": "roudix-wobbly",        "name": "roudix-wobbly",        "subtitle": tr("+ jelly wobble on window move (Noctalia palette)")},
-    {"id": "roudix-wobbly-mocha",  "name": "roudix-wobbly-mocha",  "subtitle": tr("Same, fixed Roudix palette")},
     {"id": "roudix-logo",          "name": "roudix-logo",          "subtitle": tr("Windows open/close through the Roudix logo shape")},
     {"id": "roudix-logo-wobbly",   "name": "roudix-logo-wobbly",   "subtitle": tr("Same + jelly wobble and drag physics")},
     {"id": "roudix-orbit",         "name": "roudix-orbit",         "subtitle": tr("\"Snowflake braid\" border + comet (Noctalia palette)")},
-    {"id": "roudix-orbit-mocha",   "name": "roudix-orbit-mocha",   "subtitle": tr("Same, fixed Roudix palette")},
     {"id": "roudix-full",          "name": "roudix-full",          "subtitle": tr("Everything: logo, wobble, aurora (fixed Roudix palette)")},
     {"id": "roudix-full-noctalia", "name": "roudix-full-noctalia", "subtitle": tr("Like roudix-full, Noctalia colors")},
     {"id": "sakura-overdrive",     "name": "sakura-overdrive",     "subtitle": tr("Ly-sec's sakura suite — Noctalia colors")},
-    {"id": "sakura-roudix",        "name": "sakura-roudix",        "subtitle": tr("Sakura suite, fixed Roudix palette")},
 ]
 
 # roudix.umbriel.disabledEffects (umbriel.nix) — parts of the chosen effects
@@ -891,9 +888,11 @@ TUNING_MASTER = [
 TUNING_TOGGLES = [
     {"id": "oomd",          "name": tr("systemd-oomd watches the system and user slices (kills an app instead of freezing)"),
      "key": "roudix.tuning.oomd.enable",          "default": True},
-    {"id": "ioSchedulers",  "name": tr("Per-device I/O schedulers (bfq / mq-deadline / kyber)"),
+    {"id": "ioSchedulers",  "name": tr("Per-device I/O schedulers (bfq / mq-deadline / none)"),
      "key": "roudix.tuning.ioSchedulers.enable",  "default": True},
-    {"id": "shortTimeouts", "name": tr("Short service timeouts (15 s start / 10 s stop) and higher open-files limit"),
+    {"id": "writebackLimits", "name": tr("Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"),
+     "key": "roudix.tuning.writebackLimits.enable", "default": True},
+    {"id": "shortTimeouts", "name": tr("Short service stop timeout (10 s) and higher open-files limit"),
      "key": "roudix.tuning.shortTimeouts.enable", "default": True},
 ]
 

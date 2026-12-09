@@ -145,7 +145,7 @@ class InstallState:
                                               # into. Worth checking upstream / adding the line back.
 
     # ── Browser ───────────────────────────────────────────────────────────
-    browser: str = "none"            # none (default → roudix.browsers = []) | brave(-beta/-nightly/-origin-*) | helium | vivaldi
+    browser: str = "none"            # none (default → roudix.browsers = []) | brave(-beta/-nightly/-origin-*) | helium | ardia(-nightly) | vivaldi
                                       # | firefox | librewolf | google-chrome | microsoft-edge
                                       # | ungoogled-chromium | chromium
     zen_browser: bool = False

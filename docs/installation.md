@@ -135,7 +135,7 @@ Edit `hosts/roudix/local.nix` to match your hardware:
   roudix.boot.bootloader = "limine";          # "limine" or "systemd-boot"
   roudix.boot.wallpaperAspect = "16x9";       # Limine boot wallpaper: "16x9", "16x10", "21x9" or "4x3" — the closest to your main screen (./scripts/detect-boot-aspect.sh)
   roudix.boot.menuResolution = "auto";       # Limine menu resolution: "auto", or "<width>x<height>" — with several screens set your main screen's (Limine may pick the smaller one)
-  roudix.browsers     = [ "helium" ];         # "brave", "helium", "vivaldi", "firefox", "librewolf", "chromium", "ungoogled-chromium", "google-chrome", "microsoft-edge" (+ brave-beta/-nightly/-origin*) or []
+  roudix.browsers     = [ "helium" ];         # "brave", "helium", "ardia", "ardia-nightly", "vivaldi", "firefox", "librewolf", "chromium", "ungoogled-chromium", "google-chrome", "microsoft-edge" (+ brave-beta/-nightly/-origin*) or []
   roudix.zen.enable   = false;                # set to true to also install Zen Browser (Twilight)
   roudix.rgb          = "openlinkhub";        # "openlinkhub", "openrgb" or "none" — see below
   roudix.mesa.useGit  = false;                # true = mesa-git (experimental, build may fail), false = nixpkgs stable

@@ -45,7 +45,7 @@
 | Display Manager | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · Ly (Hyprland/MangoWC without Noctalia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon) · cosmic-greeter (COSMIC) |
 | Terminal | Configurable (Ghostty, Kitty, Alacritty, Foot, WezTerm, Konsole, Ptyxis, Velocitty) |
 | Shell | Fish · Bash |
-| Browser | Configurable (Brave, Helium, Vivaldi, Firefox, LibreWolf, Chromium, Ungoogled Chromium, Chrome, Edge — Zen via `roudix.zen`) |
+| Browser | Configurable (Brave, Helium, Ardia, Vivaldi, Firefox, LibreWolf, Chromium, Ungoogled Chromium, Chrome, Edge — Zen via `roudix.zen`) |
 | File Manager | Configurable (Nautilus, Thunar, Dolphin, Nemo) |
 | Editor | Configurable (Zed, VS Code, Neovim, none) |
 | Chat | Discord (Vencord · vanilla · none) + Matrix (Element · Cinny · none) |

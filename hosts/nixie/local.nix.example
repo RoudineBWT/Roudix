@@ -27,7 +27,7 @@
 
   # ── Desktop & apps ───────────────────────────────────────────────────────
   roudix.desktop.type = "cinnamon";             # classic X11 desktop for a non-technical user / older PC ("gnome" is Wayland-only) # roudix-installer: fixed
-  roudix.browsers     = ["helium"];             # "brave", "helium", "firefox", "vivaldi"...
+  roudix.browsers     = ["helium"];             # "brave", "helium", "ardia", "firefox", "vivaldi"...
   roudix.terminal     = "ptyxis";
   roudix.flatpak.enable = true;                 # easy manual app installs, outside of what you maintain
 

@@ -470,10 +470,6 @@ msgid "+ accent border, cursor halo, transitions (Noctalia palette)"
 msgstr "+ borda de destaque, halo do cursor, transições (paleta Noctalia)"
 
 #: roudix-switcher.py
-msgid "Same, fixed Roudix palette"
-msgstr "Igual, paleta Roudix fixa"
-
-#: roudix-switcher.py
 msgid "+ flowing light around the border (Noctalia palette)"
 msgstr "+ luz fluindo ao redor da borda (paleta Noctalia)"
 
@@ -504,10 +500,6 @@ msgstr "Como roudix-full, cores do Noctalia"
 #: roudix-switcher.py
 msgid "Ly-sec's sakura suite — Noctalia colors"
 msgstr "Suíte sakura do Ly-sec — cores do Noctalia"
-
-#: roudix-switcher.py
-msgid "Sakura suite, fixed Roudix palette"
-msgstr "Suíte sakura, paleta Roudix fixa"
 
 #: roudix-switcher.py
 msgid "Border (animated border effect)"
@@ -838,15 +830,16 @@ msgstr ""
 "vez de travar)"
 
 #: roudix-switcher.py
-msgid "Per-device I/O schedulers (bfq / mq-deadline / kyber)"
-msgstr "Escalonadores de E/S por dispositivo (bfq / mq-deadline / kyber)"
+msgid "Per-device I/O schedulers (bfq / mq-deadline / none)"
+msgstr "Escalonadores de E/S por dispositivo (bfq / mq-deadline / none)"
 
 #: roudix-switcher.py
-msgid ""
-"Short service timeouts (15 s start / 10 s stop) and higher open-files limit"
-msgstr ""
-"Timeouts de serviço curtos (15 s para iniciar / 10 s para parar) e limite "
-"maior de arquivos abertos"
+msgid "Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"
+msgstr "Limitar o cache de gravação de discos lentos (USB, HDD, cartão SD) para ejetar mais rápido"
+
+#: roudix-switcher.py
+msgid "Short service stop timeout (10 s) and higher open-files limit"
+msgstr "Timeout de parada de serviço curto (10 s) e limite maior de arquivos abertos"
 
 #: roudix-switcher.py
 msgid "Many color schemes, follows Noctalia by default (default)"
@@ -2211,6 +2204,12 @@ msgstr "✗ Erro inesperado: {e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Erro inesperado: {markup_escape_text}</span>"
+
+#~ msgid "Same, fixed Roudix palette"
+#~ msgstr "Igual, paleta Roudix fixa"
+
+#~ msgid "Sakura suite, fixed Roudix palette"
+#~ msgstr "Suíte sakura, paleta Roudix fixa"
 
 #~ msgid "Red panda head, multi-colour (use it with the Panda preset)"
 #~ msgstr "Cabeça de panda-vermelho, multicolorida (use com o preset Panda)"

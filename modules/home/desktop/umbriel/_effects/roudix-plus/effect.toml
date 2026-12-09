@@ -22,6 +22,21 @@ radius = 28
 kind = "animation"
 shader = "workspace.glsl"
 
+# Workspace switch for the "roudix-full" setups: step-back + a Peach/Maroon
+# band of light following the move + edge breathing (workspace-glide.glsl).
+# The plain roudix-workspace above stays the default of the other setups.
+[effects.preset.roudix-workspace-glide]
+kind = "animation"
+shader = "workspace-glide.glsl"
+palette = true
+
+# Scratchpad show/hide for the "roudix-full" setups: rise + scale, light sweep
+# and accent rim (scratchpad-plus.glsl). Replaces roudix-scratchpad there.
+[effects.preset.roudix-scratchpad-plus]
+kind = "animation"
+shader = "scratchpad-plus.glsl"
+palette = true
+
 [effects.preset.roudix-layer]
 kind = "animation"
 shader = "layer.glsl"

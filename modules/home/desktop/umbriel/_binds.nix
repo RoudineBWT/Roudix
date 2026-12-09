@@ -195,6 +195,7 @@ in
     "Mod+Alt+Left" = "column-focus-tab-previous";
     "Mod+Alt+Shift+Right" = "column-move-tab-next";
     "Mod+Alt+Shift+Left" = "column-move-tab-previous";
+    "Mod+Alt+Y" = "workspace-set-layout toggle scrolling dwindle";
 
     # ─── Master layout (chat workspace, DP-3/1) ───
     # No-op outside master layout (see Actions → Layout differences).
@@ -238,7 +239,7 @@ in
     "Mod+Ctrl+A" = "spawn noctalia msg annotate";
     # Active-window capture via grim+slurp with manual targeting (click on
     # the window) — Umbriel has no native "focused window" action.
-    "Ctrl+Shift+3" = ''spawn sh -c "grim -g \"$(slurp -w)\" - | wl-copy"'';
+    "Ctrl+Shift+3" = "spawn noctalia msg screenshot-window";
 
     # niri's toggle-keyboard-shortcuts-inhibit equivalent: releases
     # shortcuts captured by a fullscreen game/remote-desktop client.

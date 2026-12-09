@@ -451,10 +451,6 @@ msgid "+ accent border, cursor halo, transitions (Noctalia palette)"
 msgstr ""
 
 #: roudix-switcher.py
-msgid "Same, fixed Roudix palette"
-msgstr ""
-
-#: roudix-switcher.py
 msgid "+ flowing light around the border (Noctalia palette)"
 msgstr ""
 
@@ -484,10 +480,6 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "Ly-sec's sakura suite — Noctalia colors"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Sakura suite, fixed Roudix palette"
 msgstr ""
 
 #: roudix-switcher.py
@@ -789,12 +781,16 @@ msgid ""
 msgstr ""
 
 #: roudix-switcher.py
-msgid "Per-device I/O schedulers (bfq / mq-deadline / kyber)"
+msgid "Per-device I/O schedulers (bfq / mq-deadline / none)"
 msgstr ""
 
 #: roudix-switcher.py
 msgid ""
-"Short service timeouts (15 s start / 10 s stop) and higher open-files limit"
+"Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Short service stop timeout (10 s) and higher open-files limit"
 msgstr ""
 
 #: roudix-switcher.py

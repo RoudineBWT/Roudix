@@ -468,10 +468,6 @@ msgid "+ accent border, cursor halo, transitions (Noctalia palette)"
 msgstr "+ bordure d'accent, halo de curseur, transitions (palette Noctalia)"
 
 #: roudix-switcher.py
-msgid "Same, fixed Roudix palette"
-msgstr "Idem, palette Roudix fixe"
-
-#: roudix-switcher.py
 msgid "+ flowing light around the border (Noctalia palette)"
 msgstr "+ lumière qui coule autour de la bordure (palette Noctalia)"
 
@@ -502,10 +498,6 @@ msgstr "Comme roudix-full, couleurs de Noctalia"
 #: roudix-switcher.py
 msgid "Ly-sec's sakura suite — Noctalia colors"
 msgstr "Suite sakura de Ly-sec — couleurs Noctalia"
-
-#: roudix-switcher.py
-msgid "Sakura suite, fixed Roudix palette"
-msgstr "Suite sakura, palette Roudix fixe"
 
 #: roudix-switcher.py
 msgid "Border (animated border effect)"
@@ -840,15 +832,16 @@ msgstr ""
 "plutôt que de geler)"
 
 #: roudix-switcher.py
-msgid "Per-device I/O schedulers (bfq / mq-deadline / kyber)"
-msgstr "Ordonnanceurs d'E/S par périphérique (bfq / mq-deadline / kyber)"
+msgid "Per-device I/O schedulers (bfq / mq-deadline / none)"
+msgstr "Ordonnanceurs d'E/S par périphérique (bfq / mq-deadline / none)"
 
 #: roudix-switcher.py
-msgid ""
-"Short service timeouts (15 s start / 10 s stop) and higher open-files limit"
-msgstr ""
-"Délais de service courts (15 s au démarrage / 10 s à l'arrêt) et limite de "
-"fichiers ouverts plus haute"
+msgid "Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"
+msgstr "Limiter le cache d'écriture des disques lents (USB, HDD, carte SD) pour les éjecter plus vite"
+
+#: roudix-switcher.py
+msgid "Short service stop timeout (10 s) and higher open-files limit"
+msgstr "Délai d'arrêt court pour les services (10 s) et limite de fichiers ouverts plus haute"
 
 #: roudix-switcher.py
 msgid "Many color schemes, follows Noctalia by default (default)"
@@ -2213,6 +2206,12 @@ msgstr "✗ Erreur inattendue : {e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Erreur inattendue : {markup_escape_text}</span>"
+
+#~ msgid "Same, fixed Roudix palette"
+#~ msgstr "Idem, palette Roudix fixe"
+
+#~ msgid "Sakura suite, fixed Roudix palette"
+#~ msgstr "Suite sakura, palette Roudix fixe"
 
 #~ msgid "Red panda head, multi-colour (use it with the Panda preset)"
 #~ msgstr ""

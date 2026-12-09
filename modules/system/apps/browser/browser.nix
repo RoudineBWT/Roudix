@@ -14,6 +14,9 @@ let
     "brave-origin-beta" = { package = pkgs.brave-origin-beta;                command = "brave-origin-beta";     extras = []; };
     "brave-origin-nightly" = { package = pkgs.brave-origin-nightly;          command = "brave-origin-nightly";  extras = []; };
     "helium"   = { package = inputs.roudix-browser.packages.${pkgs.stdenv.hostPlatform.system}.helium-appimage;  command = "helium";        extras = []; };
+    # Both Ardia channels ship the same binary and ardia.desktop: pick one.
+    "ardia"         = { package = pkgs.ardia;                                 command = "ardia";                 extras = []; };
+    "ardia-nightly" = { package = pkgs.ardia-nightly;                         command = "ardia";                 extras = []; };
     "vivaldi"  = { package = pkgs.vivaldi;                                   command = "vivaldi";               extras = [ pkgs.vivaldi-ffmpeg-codecs ]; };
     "chromium" = { package = pkgs.chromium;                                  command = "chromium";              extras = []; };
     "firefox"  = { package = pkgs.firefox;                                   command = "firefox";               extras = []; };
@@ -257,6 +260,13 @@ in {
     environment.systemPackages = selectedBrowserPkgs;
 
     assertions = [
+      {
+        assertion = !(lib.elem "ardia" cfg.browsers && lib.elem "ardia-nightly" cfg.browsers);
+        message = ''
+          roudix.browsers: "ardia" and "ardia-nightly" can't be installed
+          together (same binary and .desktop file). Keep only one.
+        '';
+      }
       {
         assertion = !(cfg.zen.sine.enable && cfg.zen.mods != []);
         message = ''

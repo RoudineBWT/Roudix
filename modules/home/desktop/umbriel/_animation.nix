@@ -11,11 +11,8 @@
 ##   "roudix-plus"      — "roudix" + original shaders: accent border, cursor
 ##                        halo, workspace/layer/focus transitions
 ##                        (_effects/roudix-plus/). Follows the Noctalia palette.
-##   "roudix-plus-mocha" — the same, in the Roudix palette (fixed colors,
-##                        independent of the wallpaper; see `mocha` below).
 ##   "roudix-wobbly"    — "roudix-plus" + a light jelly wobble when windows
 ##                        move/re-tile and real drag physics (windows_drag).
-##   "roudix-wobbly-mocha" — the same, in the Roudix palette.
 ##   "roudix-aurora"    — "roudix-plus" with a different border: one thin,
 ##                        slightly irregular stem (Sakura-like line, no leaves)
 ##                        through which a Peach/Maroon light flows (no comet),
@@ -23,7 +20,6 @@
 ##                        glow, and a "zip" of light around the border on focus
 ##                        (aurora.glsl, aurora-inner.glsl, focus-zip.glsl).
 ##                        Follows the Noctalia palette.
-##   "roudix-aurora-mocha" — the same, in the Roudix palette.
 ##   "roudix-logo"      — "roudix-plus" + windows open/close through the Roudix
 ##                        logo shape (_effects/roudix-plus/logo.glsl). Fixed
 ##                        Roudix palette colors = the logo's own Peach/Maroon.
@@ -35,9 +31,10 @@
 ##                        short sweep on focus change (orbit.glsl,
 ##                        orbit-inner.glsl, focus-sweep.glsl). Follows the
 ##                        Noctalia palette.
-##   "roudix-orbit-mocha" — the same, in the Roudix palette.
 ##   "roudix-full"      — everything: logo open/close + jelly wobble + the
-##                        aurora border with its focus zip. Fixed Roudix palette colors
+##                        aurora border with its focus zip, a glide workspace switch
+##                        (workspace-glide.glsl) and a richer scratchpad
+##                        (scratchpad-plus.glsl). Fixed Roudix palette colors
 ##                        (the logo needs them).
 ##   "roudix-full-noctalia" — same as "roudix-full" (logo + wobble + aurora border
 ##                        + focus zip) but WITHOUT the forced Mocha colors: every
@@ -50,11 +47,6 @@
 ##                        (_effects/sakura-overdrive/, from Ly-sec/nixos).
 ##                        Its presets read Umbriel's palette, supplied by the
 ##                        Noctalia include, so it only looks right on Noctalia.
-##   "sakura-roudix"    — the same suite in the Roudix palette. Same
-##                        shaders, but [colors] is set here (see `mocha`
-##                        below); values in the main config override the ones
-##                        Noctalia's included file provides, so the effects
-##                        stay Roudix-palette whatever the wallpaper.
 ##
 ## Drag physics tuning (umbriel e045d63): `windows_drag` (used by the wobbly
 ## and sakura setups with `physics = true`) also takes stiffness (36.0,
@@ -68,37 +60,22 @@
 let
   setup = osConfig.roudix.umbriel.effects or "roudix";
 
-  # ── sakura-roudix: Roudix palette ────────────────────────────────
-  # Presets with `palette = true` read [colors].accent_primary,
-  # accent_secondary, warning and error (umbriel_palette_at 0.0/0.25/0.5/0.75).
-  # What each slot paints in the Sakura shaders:
-  #   accent_primary   ("blush")   petals, cursor, focus glow      → Peach
-  #   accent_secondary ("fuchsia") petal rim, glints               → Maroon
-  #   warning          ("gold")    flower centers                  → Yellow
-  #   error            ("rose")    vine body (branches + leaves)   → Peach
-  # The vine body is built from the LAST slot ("rose"), so if it stays red/pink
-  # the whole border looks pink even when the petals are Peach.
+  # ── Roudix palette (fixed colors) ────────────────────────────────
+  # Used by the setups that must not follow the wallpaper (roudix-logo*,
+  # roudix-full: the logo IS Roudix primary + secondary). Presets with
+  # `palette = true` read [colors].accent_primary, accent_secondary, warning
+  # and error (umbriel_palette_at 0.0/0.25/0.5/0.75). Values in the main config
+  # override the ones Noctalia's included file provides.
   mocha = {
     accent_primary   = "#ff8c42"; # Roudix primary
     accent_secondary = "#f2b05e"; # Roudix secondary
     warning          = "#ffc878"; # Roudix bright yellow
-    error            = "#ff8c42"; # Roudix primary (vine body)
+    error            = "#ff8c42"; # Roudix primary
   };
-
-  # The shaders also hard-code a dark plum (vec3(0.035, 0.008, 0.028)) that is
-  # mixed into the "rose" slot for shadows/branches. Swap it for Roudix
-  # surface (#14100D) in a private copy, so "sakura-overdrive" stays untouched.
-  crust = "vec3(0.078, 0.063, 0.051)";
 
   sakuraSrc = ./_effects/sakura-overdrive;
 
-  sakuraRoudixEffects = pkgs.runCommand "umbriel-sakura-roudix-effects" { } ''
-    cp -r ${sakuraSrc} $out
-    chmod -R u+w $out
-    sed -i 's/vec3(0\.035, 0\.008, 0\.028)/${crust}/g' $out/*.glsl
-  '';
-
-  # Config shared by both Sakura variants (only the effect.toml differs).
+  # Config of the sakura-overdrive setup.
   sakuraCommon = {
     appearance.outer_border_width = 0;
     effects = {
@@ -173,10 +150,6 @@ let
       };
     };
 
-    roudix-plus-mocha = setups.roudix-plus // {
-      colors = mocha;
-    };
-
     # "roudix-plus" + wobbly windows: a damped jelly shader on windows_move
     # (_effects/roudix-plus/wobble.glsl) and the compositor's own spring
     # physics while dragging a window. Wobble strength: STRENGTH in wobble.glsl.
@@ -190,10 +163,6 @@ let
         };
         windows_drag.physics = true;
       };
-    };
-
-    roudix-wobbly-mocha = setups.roudix-wobbly // {
-      colors = mocha;
     };
 
     # Windows open/close through the Roudix logo (logo.glsl, one shared
@@ -239,17 +208,33 @@ let
       };
     };
 
-    roudix-orbit-mocha = setups.roudix-orbit // {
-      colors = mocha;
-    };
-
     # Logo open/close + wobble (roudix-logo-wobbly) + the aurora border and its
     # focus zip (roudix-aurora). Colors stay Mocha, inherited from the logo. The
-    # braid/comet border is still available as "roudix-orbit" / "roudix-orbit-mocha".
+    # braid/comet border is still available as "roudix-orbit".
+    #
+    # It also gets its own workspace switch and scratchpad transitions (the other
+    # setups keep roudix-workspace / roudix-scratchpad):
+    #   workspaces → roudix-workspace-glide (workspace-glide.glsl): step-back +
+    #                Peach/Maroon band of light following the move + edge glow
+    #   scratchpad → roudix-scratchpad-plus (scratchpad-plus.glsl): rise + scale
+    #                from the bottom, light sweep and accent rim, tighter close
+    # Only `effect` / timings are set here: the rest of the event (enabled,
+    # dim, blur…) still comes from baseAnimation. roudix-full-noctalia inherits
+    # both. disabledEffects "transitions" / "scratchpad" still switch them off.
     roudix-full = setups.roudix-logo-wobbly // {
       effects = setups.roudix-logo-wobbly.effects // { border = "roudix-aurora"; };
       animation = setups.roudix-logo-wobbly.animation // {
         inherit (setups.roudix-aurora.animation) border;
+        workspaces = {
+          duration_ms = 300;
+          curve = "easeout";
+          effect = "roudix-workspace-glide";
+        };
+        scratchpad = {
+          duration_ms = 260;
+          curve = "easeout";
+          effect = "roudix-scratchpad-plus";
+        };
       };
     };
 
@@ -274,17 +259,8 @@ let
       };
     };
 
-    roudix-aurora-mocha = setups.roudix-aurora // {
-      colors = mocha;
-    };
-
     sakura-overdrive = sakuraCommon // {
       files = [ "${sakuraSrc}/effect.toml" ];
-    };
-
-    sakura-roudix = sakuraCommon // {
-      files = [ "${sakuraRoudixEffects}/effect.toml" ];
-      colors = mocha;
     };
   };
 

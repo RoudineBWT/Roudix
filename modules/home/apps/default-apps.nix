@@ -14,6 +14,7 @@ let
     brave              = "brave-browser.desktop";
     brave-beta         = "brave-browser-beta.desktop";
     brave-nightly      = "brave-browser-nightly.desktop";
+    ardia-nightly      = "ardia.desktop";
     vivaldi            = "vivaldi-stable.desktop";
     chromium           = "chromium-browser.desktop";
     ungoogled-chromium = "chromium-browser.desktop";

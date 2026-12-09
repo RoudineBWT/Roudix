@@ -45,7 +45,7 @@
   #         send-back with a shortcut: Mod+Alt+D/M, Mod+Alt+Shift+D/M)
   # false — pinned to a fixed output/workspace/position (default)
   roudix.umbriel.scratchpadApps = false;
-  # roudix.umbriel.effects = "sakura-overdrive"; # "none" (clean, no effects), "roudix" (default, subtle), "roudix-plus" / "roudix-plus-mocha", "roudix-wobbly" / "roudix-wobbly-mocha" (+ wobbly windows), "roudix-logo" / "roudix-logo-wobbly" (open/close shaped like the Roudix logo), "roudix-orbit" / "roudix-orbit-mocha" (comet of light around the border), "roudix-aurora" / "roudix-aurora-mocha" (flowing light border), "roudix-full" (logo + wobble + aurora, Mocha) / "roudix-full-noctalia" (same, follows Noctalia colors) (light accent border + cursor halo + transitions), "sakura-overdrive" (Ly-sec's suite, needs Noctalia) or "sakura-roudix" (same, Roudix palette Peach)
+  # roudix.umbriel.effects = "sakura-overdrive"; # "none" (clean, no effects), "roudix" (default, subtle), "roudix-plus", "roudix-wobbly" (+ wobbly windows), "roudix-logo" / "roudix-logo-wobbly" (open/close shaped like the Roudix logo), "roudix-orbit" (comet of light around the border), "roudix-aurora" (flowing light border), "roudix-full" (logo + wobble + aurora, Mocha) / "roudix-full-noctalia" (same, follows Noctalia colors) (light accent border + cursor halo + transitions), or "sakura-overdrive" (Ly-sec's suite, needs Noctalia)
   roudix.umbriel.disabledEffects = [ "cursor" ];
   # ── MangoWC : scratchpads ───────────────────────────────────────────────
   # Only used when roudix.desktop.type = "mangowc"
@@ -57,7 +57,7 @@
   roudix.mangowc.scratchpadApps = false;
 
   # ── Browser ───────────────────────────────────────────────────────────────
-  roudix.browsers = [];                  # [] = none. Pick any of: "brave", "brave-beta", "brave-nightly", "brave-origin", "brave-origin-beta", "brave-origin-nightly", "helium", "vivaldi", "firefox", "librewolf", "chromium", "google-chrome", "microsoft-edge", "ungoogled-chromium"
+  roudix.browsers = [];                  # [] = none. Pick any of: "brave", "brave-beta", "brave-nightly", "brave-origin", "brave-origin-beta", "brave-origin-nightly", "helium", "ardia", "ardia-nightly", "vivaldi", "firefox", "librewolf", "chromium", "google-chrome", "microsoft-edge", "ungoogled-chromium"
   roudix.zen.enable      = false;        # install Zen Browser (from zen-browser flake input)
   roudix.zen.variant     = "twilight"; # "twilight" (default) or "beta" — only used when Zen is enabled
   roudix.zen.sine.enable = false;      # true on the machine where you want Sine
@@ -294,10 +294,11 @@
   # roudix.spicetify.extensions.hidePodcasts.enable = false;
   # roudix.spicetify.marketplace.enable = false;
   # ── System tuning & maintenance (all ON by default — set false to opt out) ─
-  # roudix.tuning.enable             = true;   # CachyOS-Settings-style tuning; master switch for the three below
+  # roudix.tuning.enable             = true;   # CachyOS-Settings-style tuning; master switch for the four below
   # roudix.tuning.oomd.enable        = true;   # systemd-oomd watches system.slice and user slices
-  # roudix.tuning.ioSchedulers.enable = true;  # per-device I/O scheduler (HDD bfq, SATA/eMMC SSD mq-deadline, NVMe kyber)
-  # roudix.tuning.shortTimeouts.enable = true; # 15 s start / 10 s stop default timeouts + higher open-files limit (faster shutdown when a service hangs)
+  # roudix.tuning.ioSchedulers.enable = true;  # per-device I/O scheduler (HDD bfq, SATA/eMMC SSD mq-deadline, NVMe none)
+  # roudix.tuning.writebackLimits.enable = true; # cap the write cache of slow disks (USB 16M, HDD / SD / removable 256M): copies really finish, eject doesn't stall
+  # roudix.tuning.shortTimeouts.enable = true; # 10 s default stop timeout + higher open-files limit (faster shutdown when a service hangs)
   # roudix.tuning.journalMaxUse      = "500M"; # persistent journal cap (SystemMaxUse); null = systemd default
   # roudix.security.mitigations.enable = true; # blacklist rarely used vulnerable kernel modules (recommended)
   # roudix.security.mitigations.blacklistCopyFail = true;  # algif_aead ("Copy Fail")

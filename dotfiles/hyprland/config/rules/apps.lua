@@ -28,7 +28,7 @@ hl.window_rule({ match = { class = "^(org\\.kde\\.easyeffects|com\\.github\\.wwm
 -- Browsers. Exclude PIP so the common PIP rule remains effective.
 local pipTitleExclude = "negative:^([Pp]icture[-\\s]?[Ii]n[-\\s]?[Pp]icture)(.*)$"
 -- Couvre les navigateurs proposés par roudix.browser.* (modules/system/apps/browser/browser.nix).
-local browserClasses = "^(firefox|librewolf|zen(-twilight|-beta)?|brave(-[a-z]+)*|helium|vivaldi(-stable)?|[Cc]hromium(-browser)?|google-chrome|microsoft-edge)$"
+local browserClasses = "^(firefox|librewolf|zen(-twilight|-beta)?|brave(-[a-z]+)*|helium|ardia|vivaldi(-stable)?|[Cc]hromium(-browser)?|google-chrome|microsoft-edge)$"
 hl.window_rule({ match = { class = browserClasses, title = pipTitleExclude }, workspace = tostring(ws.web.id), size = "monitor_w monitor_h" })
 hl.window_rule({ match = { class = browserClasses }, opacity = "0.9 override" })
 
