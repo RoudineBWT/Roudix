@@ -17,29 +17,15 @@ in
     # a 3-key chord + no repeat so it can't be hit by accident.
     "Mod+Ctrl+Shift+Q" = { action = "window-kill"; repeat = false; };
     "Mod+Return" = "spawn ghostty";
-    "Mod+D" = "spawn noctalia msg panel-toggle launcher";
     "Mod+Shift+B" = "spawn zen-twilight";
     "Mod+B" = "spawn brave-origin-beta";
-    "Mod+Alt+L" = "spawn noctalia msg session lock";
     "Mod+E" = "spawn nautilus";
-    "Mod+Shift+Q" = "spawn noctalia msg panel-toggle session";
     "Mod+Shift+Escape" = "cheatsheet-toggle";
 
-    # ─── Additional Noctalia panels ───
-    # From the official "Noctalia shell integration" example in the
-    # keybinds doc.
-    "Mod+V" = "spawn noctalia msg panel-toggle clipboard";  # clipboard manager
-    "Mod+W" = "spawn noctalia msg panel-toggle wallpaper";  # wallpaper picker
-    "Mod+Z" = "spawn noctalia msg panel-toggle launcher /emo"; # emoji picker
-    "Mod+N" = "spawn noctalia msg panel-toggle noctalia/notes:panel"; # notes panel
-
     # ─── Audio ───
-    # allow_when_locked lets these shortcuts work even with the screen
-    # locked, equivalent to niri's allow-when-locked=true.
-    "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up"; allow_when_locked = true; };
-    "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down"; allow_when_locked = true; };
-    "XF86AudioMute" = { action = "spawn noctalia msg volume-mute"; allow_when_locked = true; };
-    "XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute"; allow_when_locked = true; };
+    # Volume / mic-mute keys are shell-specific: see _binds-noctalia.nix and
+    # _binds-dms.nix. allow_when_locked lets these shortcuts work even with
+    # the screen locked, equivalent to niri's allow-when-locked=true.
     "XF86AudioPlay" = { action = "spawn playerctl play-pause"; allow_when_locked = true; };
     "XF86AudioPrev" = { action = "spawn playerctl previous"; allow_when_locked = true; };
     "XF86AudioNext" = { action = "spawn playerctl next"; allow_when_locked = true; };
@@ -147,9 +133,7 @@ in
     # ⚠ workspace-previous is positional (no wrap, no "last active" like
     # niri's MRU) — always an approximation.
     "Mod+Tab" = "workspace-previous";
-    # `hold`: a quick Alt+Tab tap switches to the previous window and no longer
-    # leaves the switcher overlay stuck open (noctalia 5.2.1).
-    "Alt+Tab" = "spawn noctalia msg window-switcher hold";
+    # Alt+Tab (window switcher) is provided by Noctalia: see _binds-noctalia.nix.
 
     # ─── Layout ───
     "Mod+Ctrl+F" = "window-toggle-maximize";
@@ -231,15 +215,8 @@ in
     "Mod+Shift+T" = "window-toggle-pinned"; # pins above fullscreen
 
     # ─── Screenshots ───
-    "Ctrl+Shift+1" = "spawn noctalia msg screenshot-region";
-    "Ctrl+Shift+2" = "spawn noctalia msg screenshot-fullscreen";
-    # Noctalia annotation editor: freeze the screen and draw on it / live
-    # transparent drawing overlay for presentations (noctalia 5.1+).
-    "Mod+Shift+A" = "spawn noctalia msg screenshot-annotate";
-    "Mod+Ctrl+A" = "spawn noctalia msg annotate";
-    # Active-window capture via grim+slurp with manual targeting (click on
-    # the window) — Umbriel has no native "focused window" action.
-    "Ctrl+Shift+3" = "spawn noctalia msg screenshot-window";
+    # Ctrl+Shift+1/2/3 (region / screen / window) are shell-specific: see
+    # _binds-noctalia.nix and _binds-dms.nix.
 
     # niri's toggle-keyboard-shortcuts-inhibit equivalent: releases
     # shortcuts captured by a fullscreen game/remote-desktop client.

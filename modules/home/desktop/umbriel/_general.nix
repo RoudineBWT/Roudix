@@ -3,14 +3,15 @@
 ##
 ## Docs: https://docs.noctalia.dev/umbriel/configuration/
 ##       https://docs.noctalia.dev/umbriel/workspaces-overview/
-{ osConfig, ... }:
+{ lib, osConfig, ... }:
 let
+  isNoctalia = (osConfig.roudix.desktop.shell or "noctalia") == "noctalia";
   terminalCmd = osConfig.roudix.terminal or "ghostty";
 in
 {
   programs.umbriel.settings = {
   general = {
-    autostart = [ "noctalia" "discord" ];
+    autostart = lib.optional isNoctalia "noctalia" ++ [ "discord" ];
     # Xwayland is native now (wlroots' Xwayland, started lazily on the first
     # X11 client; umbriel 16d50317 replaced xwayland-satellite) and needs the
     # `Xwayland` binary on PATH: the flake package wraps it, and `xwayland`

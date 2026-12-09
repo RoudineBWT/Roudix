@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **Umbriel** · Dux Shell (`roudix.desktop.shell = "dms"`) is now an alternative to Noctalia: DMS keybinds (`_binds-dms.nix`) and layer rules (`_rules-dms.nix`), Noctalia-only binds moved to `_binds-noctalia.nix`, `noctalia` autostart only with Noctalia, and `roudix-shell-switch` available on Umbriel. Effects that follow the Noctalia palette print a warning with DMS. The login screen stays noctalia-greeter (dms-greeter has no Umbriel session).
+
 ---
 
 ## [2026.12.09] - 2026-12-09

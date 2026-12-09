@@ -8,10 +8,54 @@ import subprocess
 import sys
 import logging
 import configparser
+import stat
+import tempfile
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Gtk, Adw, GLib, Pango, Gdk
+
+def write_text_atomic(path, text):
+    """Replace `path` with `text` without ever leaving it truncated: write a temp
+    file next to it, fsync, then os.replace(). A symlink is followed (the link
+    survives, its target is replaced) and the original mode / owner are kept.
+    If the directory is not writable but the file is, falls back to an in-place
+    write rather than failing."""
+    real = os.path.realpath(path)
+    directory = os.path.dirname(real) or "."
+    try:
+        st = os.stat(real)
+    except FileNotFoundError:
+        st = None
+    try:
+        fd, tmp = tempfile.mkstemp(dir=directory, prefix="." + os.path.basename(real) + ".", suffix=".tmp")
+    except OSError:
+        with open(real, "w", encoding="utf-8") as f:
+            f.write(text)
+        return
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        if st is not None:
+            os.chmod(tmp, stat.S_IMODE(st.st_mode))
+            try:
+                os.chown(tmp, st.st_uid, st.st_gid)
+            except OSError:
+                pass
+        else:
+            umask = os.umask(0)
+            os.umask(umask)
+            os.chmod(tmp, 0o666 & ~umask)
+        os.replace(tmp, real)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
 
 # Multi-host: the machine's own hostname doubles as its hosts/<name>/
 # directory and its `nixosConfigurations.<name>` flake attribute (both
@@ -169,7 +213,7 @@ ENVIRONMENTS = [
      },
 ]
 
-# Graphical shells — available only for niri and hyprland
+# Graphical shells — niri, hyprland, mangowc and umbriel (Caelestia: hyprland only)
 SHELLS = [
     {
         "id":       "noctalia",
@@ -194,20 +238,9 @@ CAELESTIA = [
     },
 ]
 
-UMBRIEL = [
-    {
-        "id":       "noctalia",
-        "name":     "Noctalia",
-        "subtitle": tr("Roudix default shell — sleek and feature-complete"),
-        "icon":     "noctalia.svg",
-    },
-
-]
-
 # Compositors that support choosing a graphical shell
 SHELL_SUPPORTED_DE    = {"niri", "hyprland", "mangowc", "umbriel"}
 CAELESTIA_SUPPORTED_DE = {"hyprland"}
-UMBRIEL_SUPPORTED_DE = {"umbriel"}
 
 # roudix.<de>.scratchpadApps (modules/system/desktop/{mangowc,umbriel}.nix) —
 # each of these compositors has its own independent scratchpadApps option,
@@ -619,8 +652,7 @@ def write_branch_option(branch: str):
             content = f.read()
         new = re.sub(r'(?m)^(\s*)#\s*(roudix\.autoupdate\.branch\s*=)', r'\1\2', content)
         if new != content:
-            with open(CONFIG_FILE, "w") as f:
-                f.write(new)
+            write_text_atomic(CONFIG_FILE, new)
     except Exception as e:
         return str(e)
     return True
@@ -1211,8 +1243,6 @@ FASTFETCH_IMAGE_PROTOCOLS = [
 
 def shells_for_de(de_id: str) -> list:
     """Return the shell list appropriate for the given DE."""
-    if de_id in UMBRIEL_SUPPORTED_DE:
-        return UMBRIEL
     return SHELLS + (CAELESTIA if de_id in CAELESTIA_SUPPORTED_DE else [])
 
 
@@ -1281,12 +1311,9 @@ def get_current_de():
         try:
             with open(path) as f:
                 for line in f:
-                    if line.lstrip().startswith("#"):
-                        continue
-                    if "roudix.desktop.type" in line:
-                        m = re.search(r'"(\w+)"', line)
-                        if m:
-                            return m.group(1)
+                    m = re.match(r'\s*roudix\.desktop\.type\s*=\s*(?:lib\.mkDefault\s+)?"(\w+)"', line)
+                    if m:
+                        return m.group(1)
         except Exception:
             pass
     return "niri"
@@ -1296,10 +1323,9 @@ def get_current_shell():
     try:
         with open(CONFIG_FILE) as f:
             for line in f:
-                if "roudix.desktop.shell" in line:
-                    m = re.search(r'"(\w+)"', line)
-                    if m:
-                        return m.group(1)
+                m = re.match(r'\s*roudix\.desktop\.shell\s*=\s*(?:lib\.mkDefault\s+)?"(\w+)"', line)
+                if m:
+                    return m.group(1)
     except Exception:
         pass
     return "noctalia"
@@ -1334,11 +1360,10 @@ def set_string_option(key: str, value: str):
             content = f.read()
         pattern = re.escape(key) + r'\s*=\s*"[^"]*"'
         if re.search(pattern, content):
-            new = re.sub(pattern, f'{key} = "{value}"', content)
+            new = re.sub(pattern, lambda _m: f'{key} = "{value}"', content)
         else:
             new = _insert_before_closing_brace(content, f'{key} = "{value}";')
-        with open(CONFIG_FILE, "w") as f:
-            f.write(new)
+        write_text_atomic(CONFIG_FILE, new)
         log.info("Configuration updated: %s set to '%s'.", key, value)
         return True
     except Exception as e:
@@ -1380,8 +1405,7 @@ def set_active_string_option(key: str, value, path: str = None):
             new = pattern.sub(lambda m: f'{m.group(1)}{key} = {literal}', content)
         else:
             new = _insert_before_closing_brace(content, f'{key} = {literal};')
-        with open(path, "w") as f:
-            f.write(new)
+        write_text_atomic(path, new)
         log.info("Configuration updated: %s set to %s.", key, literal)
         return True
     except Exception as e:
@@ -1440,8 +1464,7 @@ def set_active_text_option(key: str, value: str, path: str = None):
             new = pattern.sub(lambda m: f'{m.group(1)}{key} = {literal}', content)
         else:
             new = _insert_before_closing_brace(content, f'{key} = {literal};')
-        with open(path, "w") as f:
-            f.write(new)
+        write_text_atomic(path, new)
         log.info("Configuration updated: %s set to %s.", key, literal)
         return True
     except Exception as e:
@@ -1475,8 +1498,7 @@ def set_active_list_option(key: str, values: list):
             new = pattern.sub(lambda m: f"{m.group(1)}{key} = {rendered}", content)
         else:
             new = _insert_before_closing_brace(content, f"{key} = {rendered};")
-        with open(CONFIG_FILE, "w") as f:
-            f.write(new)
+        write_text_atomic(CONFIG_FILE, new)
         log.info("Configuration updated: %s set to %s.", key, rendered)
         return True
     except Exception as e:
@@ -1520,8 +1542,7 @@ def set_bool_option(key: str, value: bool, path: str = None):
             new = pattern.sub(lambda m: f"{m.group(1)}{key} = {val}", content)
         else:
             new = _insert_before_closing_brace(content, f"{key} = {val};")
-        with open(path, "w") as f:
-            f.write(new)
+        write_text_atomic(path, new)
         log.info("Configuration updated: %s set to %s.", key, val)
         return True
     except Exception as e:
@@ -1552,8 +1573,7 @@ def set_list_option(key: str, values: list):
             new = re.sub(pattern, f"{key} = {rendered}", content)
         else:
             new = _insert_before_closing_brace(content, f"{key} = {rendered};")
-        with open(CONFIG_FILE, "w") as f:
-            f.write(new)
+        write_text_atomic(CONFIG_FILE, new)
         log.info("Configuration updated: %s set to %s.", key, rendered)
         return True
     except Exception as e:
@@ -1587,8 +1607,7 @@ def set_de(de_id):
             f'roudix.desktop.type = "{de_id}"',
             content,
         )
-        with open(CONFIG_FILE, "w") as f:
-            f.write(new)
+        write_text_atomic(CONFIG_FILE, new)
         log.info("Configuration updated: desktop type set to '%s'.", de_id)
         return True
     except Exception as e:
@@ -1620,8 +1639,7 @@ def set_shell(shell_id):
                 else:
                     new = content + f'\n  roudix.desktop.shell = "{shell_id}";\n'
 
-        with open(CONFIG_FILE, "w") as f:
-            f.write(new)
+        write_text_atomic(CONFIG_FILE, new)
         log.info("Configuration updated: desktop shell set to '%s'.", shell_id)
         return True
     except Exception as e:
@@ -4231,8 +4249,8 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             return
 
         # Reconciles the displayed shell list with the ones expected for
-        # this DE (e.g.: switching to Umbriel → Noctalia only; back to
-        # Hyprland → Noctalia/DMS + Caelestia, etc.)
+        # this DE (e.g.: Hyprland → Noctalia/DMS + Caelestia, any other
+        # compositor → Noctalia/DMS)
         self.shell_selector.sync_items(shells_for_de(new_de))
         self._update_latest_shell_row()
         self._sync_filemanager_items()

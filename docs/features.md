@@ -82,7 +82,7 @@
 
 ## Desktop (Umbriel)
 
-- Umbriel scrollable tiling Wayland compositor — Noctalia's own native compositor, provided via [noctalia-dev/umbriel](https://github.com/noctalia-dev/umbriel) (Noctalia-only, no shell switching)
+- Umbriel scrollable tiling Wayland compositor — Noctalia's own native compositor, provided via [noctalia-dev/umbriel](https://github.com/noctalia-dev/umbriel) (Noctalia by default, Dux Shell/DMS as an alternative)
 - Config is Nix-native (`programs.umbriel.settings`), split by topic (general, appearance, animation, input, layout, outputs, binds, rules) and validated at build time (`validateConfig = true`)
 - Noctalia's live theme sync (matugen-generated colors) preserved via Umbriel's native `include.files` mechanism, no static color snapshot
 - Bibata Modern Ice cursor (24 px)

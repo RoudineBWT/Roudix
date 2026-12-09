@@ -30,35 +30,6 @@ from . import launcher
 from . import flatpak_support
 from . import featured
 
-import json
-from pathlib import Path as _Path
-
-_UPDATER_CONFIG_PATH = _Path.home() / ".config" / "roudix-store" / "updater.json"
-
-def load_updater_settings() -> dict:
-    defaults = {
-        "enabled": True,
-        "interval_unit": "hours",
-        "interval_value": 6,
-    }
-    try:
-        if _UPDATER_CONFIG_PATH.exists():
-            data = json.loads(_UPDATER_CONFIG_PATH.read_text())
-            if isinstance(data, dict):
-                defaults.update({k: data[k] for k in defaults.keys() if k in data})
-    except Exception:
-        pass
-    return defaults
-
-def save_updater_settings(settings: dict) -> None:
-    _UPDATER_CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
-        "enabled": bool(settings.get("enabled", True)),
-        "interval_unit": str(settings.get("interval_unit", "hours")),
-        "interval_value": int(settings.get("interval_value", 6)),
-    }
-    _UPDATER_CONFIG_PATH.write_text(json.dumps(payload, indent=2))
-
 from .i18n import _sentence, action_word, status_word, tr
 from .updater_config import load_updater_settings, save_updater_settings, VALID_UNITS, save_view_mode, get_view_mode
 from .models import AppEntry, should_hide_from_standard_catalog
