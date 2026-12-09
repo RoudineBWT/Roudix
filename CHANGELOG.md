@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+---
+
+## [2026.12.09] - 2026-12-09
+
 ### ✨ Added
 
 - **Ardia browser** (from Roudix-browser): `roudix.browsers` accepts `"ardia"` or `"ardia-nightly"` (one at a time: same binary and `.desktop` file). Also offered by the installer and `roudix-switcher`. x86_64 only.
