@@ -210,6 +210,11 @@
       url = "github:nix-community/lanzaboote";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    roudix-wallpapers = {
+      url = "github:RoudineBWT/roudix-wallpapers";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ { self, nixpkgs, ... }:
@@ -225,7 +230,9 @@
       roudixSwitcher = pkgs.callPackage ./pkgs/roudix-switcher {
         roudix-icon-theme = roudixIconTheme;   # live folder preview on its "Icon Theme" page
       };
-      roudixBranding = pkgs.callPackage ./pkgs/roudix-branding {};
+      roudixBranding = pkgs.callPackage ./pkgs/roudix-branding {
+        wallpapers = "${inputs.roudix-wallpapers}/wallpapers";
+      };
       roudix-kernel-switcher = pkgs.callPackage ./pkgs/roudix-kernel-switcher {};
       roudix-hw-sync = pkgs.callPackage ./pkgs/roudix-hw-sync {};
       roudix-firewall = pkgs.callPackage ./pkgs/roudix-firewall {};

@@ -77,7 +77,8 @@
       "inputs": {
         "disko": "disko",
         "nixpkgs": "nixpkgs",
-        "roudix-installer": "roudix-installer"
+        "roudix-installer": "roudix-installer",
+        "roudix-wallpapers": "roudix-wallpapers"
       }
     },
     "roudix-installer": {
@@ -94,6 +95,22 @@
         "type": "path"
       },
       "parent": []
+    },
+    "roudix-wallpapers": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796860777,
+        "narHash": "sha256-VwO5KgVvCfVorBwCxoSGAMgRDi/ua5I3hQ6GAjVqtKc=",
+        "owner": "RoudineBWT",
+        "repo": "roudix-wallpapers",
+        "rev": "ef31d75bd25acc98134f95928004e0fe6dae32b9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "RoudineBWT",
+        "repo": "roudix-wallpapers",
+        "type": "github"
+      }
     }
   },
   "root": "root",

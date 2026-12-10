@@ -19,7 +19,12 @@
 
 ### ✨ Added
 
+- Nine more wallpapers, **Roudix Forge**, **Kirigami**, **Amber**, **Relic**, **Basalt**, **Vortex**, **Honey**, **Filament** and **Dawn** (`roudix-<name>.png`, 2560×1440: the Roudix emblem in metal, paper, glass and stone, plus abstract ribbons and waves in the orange/cream palette), in the GNOME picker and as KDE wallpapers (`RoudixForge`, `RoudixKirigami`, `RoudixAmber`, `RoudixRelic`, `RoudixBasalt`, `RoudixVortex`, `RoudixHoney`, `RoudixFilament`, `RoudixDawn`). Same dark orange palette; none is the default.
 - **Umbriel** · Dux Shell (`roudix.desktop.shell = "dms"`) is now an alternative to Noctalia: DMS keybinds (`_binds-dms.nix`) and layer rules (`_rules-dms.nix`), Noctalia-only binds moved to `_binds-noctalia.nix`, `noctalia` autostart only with Noctalia, and `roudix-shell-switch` available on Umbriel. Effects that follow the Noctalia palette print a warning with DMS. The login screen stays noctalia-greeter (dms-greeter has no Umbriel session).
+
+### 🔄 Changed
+
+- **Wallpapers moved to their own repo** · [`RoudineBWT/roudix-wallpapers`](https://github.com/RoudineBWT/roudix-wallpapers) (flake input `roudix-wallpapers`) now holds every wallpaper: the PNG/JPEG ones (Amber Repose, Kaede Shrine, Ember Cove, Ember Halo, Bamboo Dusk, Emberlit Valley, Emblem, Solstice, Moonrise and the nine new ones) and the SVG ones (Roudix, Cosmos, Logo, Orbit, Drift). `roudix-branding` takes the repo as its `wallpapers` argument (`"${inputs.roudix-wallpapers}/wallpapers"`) and reads every image from it instead of `assets/wallpapers/`, which is removed. The same input is passed in `iso/flake.nix`, so the live ISO still ships the default wallpaper. The default (Roudix Amber Repose), the KDE package ids and the GNOME picker entries are unchanged, and the repo has its own `update-flake-lock` workflow.
 
 ---
 
