@@ -118,6 +118,8 @@ let
   curated = {
     roudix       = { name = "Roudix";       packages = [ roudix-icon-theme pkgs.papirus-icon-theme ]; };
     roudix-light = { name = "Roudix-Light"; packages = [ roudix-icon-theme pkgs.papirus-icon-theme ]; };
+    roudix-noctalia = { name = "Roudix"; packages = [ roudix-icon-theme pkgs.papirus-icon-theme ]; };
+        "Roudix-Noctalia" = { name = "Roudix"; packages = [ roudix-icon-theme pkgs.papirus-icon-theme ]; };
     papirus  = { name = "Papirus-Roudix"; packages = [ papirusRoudix pkgs.papirus-icon-theme ]; };
     tela     = { name = "Tela-Roudix";    packages = [ telaRoudix pkgs.tela-icon-theme ]; };
     qogir    = { name = "Qogir-dark";     packages = [ pkgs.qogir-icon-theme ]; };

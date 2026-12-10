@@ -115,7 +115,7 @@ stdenvNoCC.mkDerivation {
         -strip \
         -define png:color-type=2 \
         -depth 8 \
-        $out/share/backgrounds/roudix/roudix_wallpaper_cosmos.svg.png
+        $out/share/backgrounds/roudix/roudix_wallpaper_cosmos.png
 
         convert ${wallpapers}/roudix_wallpaper_dark_logo.svg \
           -resize 3840x2160 \
@@ -153,7 +153,7 @@ stdenvNoCC.mkDerivation {
       $out/share/backgrounds/roudix/roudix-amber-repose.png
 
     # ── Extra wallpapers PNG (GNOME) ──────────────────────────────────────────
-    for WP in roudix-ember-cove roudix-bamboo-dusk roudix-emberlit-valley roudix-emblem roudix-solstice roudix-ember-halo roudix-kaede-shrine roudix-forge roudix-kirigami roudix-amber roudix-relic roudix-basalt roudix-vortex roudix-honey roudix-filament roudix-dawn; do
+    for WP in roudix-ember-cove roudix-bamboo-dusk roudix-emberlit-valley roudix-emblem roudix-solstice roudix-ember-halo roudix-kaede-shrine roudix-forge roudix-kirigami roudix-amber roudix-relic roudix-basalt roudix-vortex roudix-honey roudix-filament roudix-dawn roudix-skyward roudix-firefly roudix-papercraft roudix-sumi roudix-hologram roudix-origami roudix-graffiti roudix-vitrail roudix-breeze roudix-wisp roudix-grove roudix-clockwork roudix-sanctuary; do
       convert ${wallpapers}/$WP.png \
         -strip \
         -define png:color-type=2 \
@@ -552,8 +552,8 @@ JSONEOF
 }
 JSONEOF
 
-    # ── Wallpapers KDE: Forge, Kirigami, Amber, Relic, Basalt, Vortex, Honey, Filament, Dawn ──
-    for WP in forge kirigami amber relic basalt vortex honey filament dawn; do
+    # ── Wallpapers KDE: Forge, Kirigami, Amber, Relic, Basalt, Vortex, Honey, Filament, Dawn, Skyward, Firefly, Papercraft, Sumi, Hologram, Origami, Graffiti, Vitrail, Breeze, Wisp, Grove, Clockwork, Sanctuary ──
+    for WP in forge kirigami amber relic basalt vortex honey filament dawn skyward firefly papercraft sumi hologram origami graffiti vitrail breeze wisp grove clockwork sanctuary; do
       NAME="$(echo "$WP" | sed 's/^./\U&/')"
       mkdir -p $out/share/wallpapers/Roudix$NAME/contents/images
 
@@ -716,6 +716,110 @@ JSONEOF
   <wallpaper deleted="false">
     <name>Roudix Dawn</name>
     <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-dawn.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Skyward</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-skyward.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Firefly</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-firefly.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Papercraft</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-papercraft.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Sumi</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-sumi.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#F5EBDC</pcolor>
+    <scolor>#F5EBDC</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Hologram</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-hologram.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Origami</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-origami.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Graffiti</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-graffiti.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Vitrail</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-vitrail.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Breeze</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-breeze.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Wisp</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-wisp.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Grove</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-grove.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Clockwork</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-clockwork.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Sanctuary</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-sanctuary.png</filename>
     <options>zoom</options>
     <shade_type>solid</shade_type>
     <pcolor>#14100D</pcolor>

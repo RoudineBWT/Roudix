@@ -103,11 +103,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796863856,
-        "narHash": "sha256-awC1zw5g8sg/vLQU+QUjRRttC6Z5P5O2R2DdNVaHm5I=",
+        "lastModified": 1796864937,
+        "narHash": "sha256-6aKv5VGhkATQdaVZm7qwf9W3aZC/yhlG8P5+8KPBQM8=",
         "owner": "RoudineBWT",
         "repo": "roudix-icon-theme",
-        "rev": "cf481071ede8d3c55e744272df0026cdaa20d3de",
+        "rev": "a08321f62c1ae2cb394074f5903ba8c4ef34e9df",
         "type": "github"
       },
       "original": {
