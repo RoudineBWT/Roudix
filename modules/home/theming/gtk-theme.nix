@@ -28,7 +28,7 @@ let
   # other shell has nothing to generate that variant, so it falls back to
   # plain Tela-dark from nixpkgs.
   #
-  # "roudix" / "roudix-light": the native Roudix theme (pkgs/roudix-icon-theme).
+  # "roudix" / "roudix-light": the native Roudix theme (github:RoudineBWT/roudix-icon-theme).
   # It falls back to Papirus-Dark / Papirus-Light, which the compositor modules
   # (niri, hyprland, mangowc, umbriel) already install.
   iconThemes = {

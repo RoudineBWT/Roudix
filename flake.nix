@@ -43,6 +43,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Roudix icon theme (Roudix / Roudix-Light): built by that repo's CI and
+    # pushed to roudix.cachix.org. No `inputs.nixpkgs.follows` on purpose: the
+    # store path then matches what CI built, so it is substituted from the
+    # cache instead of being rebuilt here.
+    roudix-icon-theme.url = "github:RoudineBWT/roudix-icon-theme";
+
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     # Fresher nixpkgs, used ONLY for the nixpkgs-sourced kernels (zen,
@@ -225,7 +231,7 @@
     # Roudix's own apps. Passed to every module through specialArgs (same
     # names as before) and also exposed as `packages.${system}.*` below, so
     # e.g. `nix build .#roudix-disk` works.
-    roudixIconTheme = pkgs.callPackage ./pkgs/roudix-icon-theme {};
+    roudixIconTheme = inputs.roudix-icon-theme.packages.${system}.default;
     roudixPkgs = {
       roudixSwitcher = pkgs.callPackage ./pkgs/roudix-switcher {
         roudix-icon-theme = roudixIconTheme;   # live folder preview on its "Icon Theme" page
