@@ -47,7 +47,7 @@
     # pushed to roudix.cachix.org. No `inputs.nixpkgs.follows` on purpose: the
     # store path then matches what CI built, so it is substituted from the
     # cache instead of being rebuilt here.
-    roudix-icon-theme.url = "github:RoudineBWT/roudix-icon-theme/testing-more-things";
+    roudix-icon-theme.url = "github:RoudineBWT/roudix-icon-theme";
 
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
