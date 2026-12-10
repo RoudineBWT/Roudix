@@ -26,6 +26,8 @@
 
 - **Wallpapers moved to their own repo** · [`RoudineBWT/roudix-wallpapers`](https://github.com/RoudineBWT/roudix-wallpapers) (flake input `roudix-wallpapers`) now holds every wallpaper: the PNG/JPEG ones (Amber Repose, Kaede Shrine, Ember Cove, Ember Halo, Bamboo Dusk, Emberlit Valley, Emblem, Solstice, Moonrise and the nine new ones) and the SVG ones (Roudix, Cosmos, Logo, Orbit, Drift). `roudix-branding` takes the repo as its `wallpapers` argument (`"${inputs.roudix-wallpapers}/wallpapers"`) and reads every image from it instead of `assets/wallpapers/`, which is removed. The same input is passed in `iso/flake.nix`, so the live ISO still ships the default wallpaper. The default (Roudix Amber Repose), the KDE package ids and the GNOME picker entries are unchanged, and the repo has its own `update-flake-lock` workflow.
 
+- **Icon theme moved to its own repo** · [`RoudineBWT/Roudix-icon-theme`](https://github.com/RoudineBWT/Roudix-icon-theme) (flake input `roudix-icon-theme`) now holds the native **Roudix** and **Roudix-Light** icon themes, with their tools, previews and licences. Roudix uses the repo's `roudix-icon-theme` package instead of building `pkgs/roudix-icon-theme/`, which is removed. The same input is used in `iso/flake.nix`, so the live ISO still offers the theme. The input does not follow Roudix's `nixpkgs`, so the package built by the repo's CI is downloaded from `roudix.cachix.org` instead of being built on your machine. The theme names and the `roudix` / `roudix-light` choices are unchanged, and the repo has its own `update-flake-lock` workflow.
+
 ---
 
 ## [2026.12.09] - 2026-12-09
