@@ -1,31 +1,27 @@
-# Roudix Plymouth theme "roudix-orbit" (script module)
+# Roudix Plymouth theme "roudix-orbit"
 #   - steady logo inside a ring of 48 dots; a comet of light runs around the ring.
-# Colours come from the Limine menu: background #150b05, tan #eab676, cream #f6e2c4.
 
 Window.SetBackgroundTopColor(0.082, 0.043, 0.020);
 Window.SetBackgroundBottomColor(0.082, 0.043, 0.020);
 
-screen_w = Window.GetWidth();
-screen_h = Window.GetHeight();
-cx = Window.GetX() + screen_w / 2;
-cy = Window.GetY() + screen_h / 2 - 20;
+ocy = cy - px(20);
 
 # ── Logo ────────────────────────────────────────────────────────────────────
-logo.image = Image("logo.png");
+logo.image = load_w("logo.png", 220);
 logo.sprite = Sprite(logo.image);
-logo.sprite.SetPosition(cx - logo.image.GetWidth() / 2, cy - logo.image.GetHeight() / 2, 10);
+logo.sprite.SetPosition(cx - logo.image.GetWidth() / 2, ocy - logo.image.GetHeight() / 2, 10);
 logo.sprite.SetOpacity(0);
 
 # ── Ring: 48 dim dots, with a lit copy on top whose opacity makes the comet ─
-ring.radius = 175;
+ring.radius = px(175);
 ring.count = 48;
 ring.tail = 16;          # length of the comet, in dots
-dim.image = Image("dot-dim.png");
-lit.image = Image("dot-lit.png");
+dim.image = load_w("dot-dim.png", 10);
+lit.image = load_w("dot-lit.png", 10);
 for (t = 0; t < ring.count; t++) {
   a = t * 6.283185 / ring.count;
   tx = cx + ring.radius * Math.Sin(a) - dim.image.GetWidth() / 2;
-  ty = cy - ring.radius * Math.Cos(a) - dim.image.GetHeight() / 2;
+  ty = ocy - ring.radius * Math.Cos(a) - dim.image.GetHeight() / 2;
   dot.dim[t] = Sprite(dim.image);
   dot.dim[t].SetPosition(tx, ty, 8);
   dot.dim[t].SetOpacity(0);
@@ -34,16 +30,11 @@ for (t = 0; t < ring.count; t++) {
   dot.lit[t].SetOpacity(0);
 }
 
-# ── Animation (called ~50 times per second) ─────────────────────────────────
-# The head moves 0.35 dot per frame: one lap ≈ 2.7 s.
-frame = 0;
+# ── Animation ───────────────────────────────────────────────────────────────
+# The head moves 0.35 dot per frame: one lap ~ 2.7 s.
 head = 0;
-fun refresh_callback() {
-  frame++;
-  fade = frame / 50.0;
-  if (fade > 1) fade = 1;
-  logo.sprite.SetOpacity(fade);
-
+fun theme_frame() {
+  logo.sprite.SetOpacity(ui.fade);
   head = head + 0.35;
   if (head >= ring.count) head = head - ring.count;
 
@@ -52,12 +43,9 @@ fun refresh_callback() {
     if (d < 0) d = d + ring.count;
     v = 0;
     if (d < ring.tail) v = 1 - d / ring.tail;
-    dot.lit[t].SetOpacity(v * fade);
-    dot.dim[t].SetOpacity(0.30 * fade);
+    dot.lit[t].SetOpacity(v * ui.fade);
+    dot.dim[t].SetOpacity(0.30 * ui.fade);
   }
 }
-Plymouth.SetRefreshFunction(refresh_callback);
 
-ui.box_y = cy + ring.radius + 40;
-ui.prompt_r = 0.918; ui.prompt_g = 0.714; ui.prompt_b = 0.463;
-ui.msg_r = 0.965;    ui.msg_g = 0.886;    ui.msg_b = 0.769;
+ui.box_y = ocy + ring.radius + px(64);

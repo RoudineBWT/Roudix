@@ -295,6 +295,7 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "bak";
+            home-manager.overwriteBackup = true;
             home-manager.extraSpecialArgs = specialArgs;
             # per-user Flatpaks (roudix.store.flatpaksUser / flatpaksUserBeta)
             home-manager.sharedModules = [ inputs.nix-flatpak.homeManagerModules.nix-flatpak ];
