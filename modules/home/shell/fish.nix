@@ -15,6 +15,7 @@ let
     availableShells     = shellList;
     availableShellsList = shellList;
   });
+  noctaliaSwitchFn = import ./functions/roudix-noctalia-switch.nix fnArgs;
 in
 {
   # ── Fish ─────────────────────────────────────────────────────────────────
@@ -40,6 +41,8 @@ in
       roudix-kernel-switch.body = kernelSwitchFn.fish;
     } // lib.optionalAttrs onTilingDE {
       roudix-shell-switch.body  = shellSwitchFn.fish;
+    } // lib.optionalAttrs (onTilingDE && shellType == "noctalia") {
+      roudix-noctalia-switch.body = noctaliaSwitchFn.fish;
     };
   };
 

@@ -190,7 +190,7 @@ input المسمى [betterbird-nix](https://github.com/TheAnachronism/betterbird
 ## المتصفح
 
 - قائمة متصفحات قابلة للضبط عبر الخيار `roudix.browsers`
-- يدعم `brave` و`helium` (عبر Roudix-browser — يُوصَّل تشغيل Widevine تلقائيًا عبر `modules/home/apps/browser/helium-widevine.nix` عند اختيار `helium`) و`vivaldi` (مع ترميزات ffmpeg) و`firefox` و`librewolf` و`chromium`، أو `[]` لعدم تثبيت أي متصفح
+- يدعم `brave` و`helium` (عبر Roudix-browser — يُنزّل Helium بنفسه Widevine عند الطلب حين يحتاج موقع ما إلى DRM) و`vivaldi` (عبر Roudix-browser، مع الترميزات الاحتكارية وWidevine) و`firefox` و`librewolf` و`chromium`، أو `[]` لعدم تثبيت أي متصفح
 - Zen Browser متاح بشكل منفصل عبر `roudix.zen.enable = true` (معطّل افتراضيًا)؛ ويمكن اختيار القناة عبر `roudix.zen.variant` — `"twilight"` (الافتراضية) أو `"beta"`
 
 ## أخرى

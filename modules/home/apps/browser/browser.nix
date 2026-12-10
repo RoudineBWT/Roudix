@@ -80,10 +80,7 @@ in
     # anything when `programs.zen-browser.enable` is actually true below.
     # Which channel gets imported is driven by `roudix.zen.variant`.
     zenHomeModules.${zenVariant}
-  ]
-  # Widevine CDM pointer for Helium (DRM playback), only when helium is
-  # actually one of the selected browsers.
-  ++ lib.optional (lib.elem "helium" osConfig.roudix.browsers) ./helium-widevine.nix;
+  ];
 
   # Note: Zen Browser is not added as a raw home.packages entry — see
   # `programs.zen-browser` below, driven by `osConfig.roudix.zen.*`.

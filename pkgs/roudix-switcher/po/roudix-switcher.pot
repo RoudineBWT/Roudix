@@ -2032,3 +2032,59 @@ msgstr ""
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr ""
+
+#: roudix-switcher.py
+msgid "Settings template"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Who manages the config"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Roudix bar, dock and panels (default)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Ly-sec's setup: bar, desktop widgets and lock screen (enables a few Noctalia plugins)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Minimal"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "A small bar, Noctalia defaults for the rest"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "No template, only your own roudix.noctalia.settings"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Managed by Home Manager"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "The template is your config. Applying a new template or mode replaces your Noctalia settings (theme and wallpapers are kept). Your own config is backed up first."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Traditional (not managed)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "The template is copied once as normal files you edit yourself. The config backed up earlier comes back if you had one."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Theme and wallpapers are not part of the template: change them live in Noctalia's Settings, no rebuild needed, and a rebuild never overwrites them."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Noctalia settings template"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Noctalia config management"
+msgstr ""

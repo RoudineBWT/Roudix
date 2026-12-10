@@ -2207,6 +2207,62 @@ msgstr "✗ Erreur inattendue : {e}"
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Erreur inattendue : {markup_escape_text}</span>"
 
+#: roudix-switcher.py
+msgid "Settings template"
+msgstr "Modèle de réglages"
+
+#: roudix-switcher.py
+msgid "Who manages the config"
+msgstr "Qui gère la configuration"
+
+#: roudix-switcher.py
+msgid "Roudix bar, dock and panels (default)"
+msgstr "Barre, dock et panneaux Roudix (par défaut)"
+
+#: roudix-switcher.py
+msgid "Ly-sec's setup: bar, desktop widgets and lock screen (enables a few Noctalia plugins)"
+msgstr "Config de Ly-sec : barre, widgets de bureau et écran de verrouillage (active quelques plugins Noctalia)"
+
+#: roudix-switcher.py
+msgid "Minimal"
+msgstr "Minimal"
+
+#: roudix-switcher.py
+msgid "A small bar, Noctalia defaults for the rest"
+msgstr "Une petite barre, réglages par défaut de Noctalia pour le reste"
+
+#: roudix-switcher.py
+msgid "No template, only your own roudix.noctalia.settings"
+msgstr "Aucun modèle, uniquement tes propres roudix.noctalia.settings"
+
+#: roudix-switcher.py
+msgid "Managed by Home Manager"
+msgstr "Géré par Home Manager"
+
+#: roudix-switcher.py
+msgid "The template is your config. Applying a new template or mode replaces your Noctalia settings (theme and wallpapers are kept). Your own config is backed up first."
+msgstr "Le modèle est ta config. Appliquer un nouveau modèle ou mode remplace tes réglages Noctalia (thème et fonds d'écran conservés). Ta propre config est d'abord sauvegardée."
+
+#: roudix-switcher.py
+msgid "Traditional (not managed)"
+msgstr "Traditionnel (non géré)"
+
+#: roudix-switcher.py
+msgid "The template is copied once as normal files you edit yourself. The config backed up earlier comes back if you had one."
+msgstr "Le modèle est copié une seule fois en fichiers normaux que tu modifies toi-même. La config sauvegardée avant revient si tu en avais une."
+
+#: roudix-switcher.py
+msgid "Theme and wallpapers are not part of the template: change them live in Noctalia's Settings, no rebuild needed, and a rebuild never overwrites them."
+msgstr "Le thème et les fonds d'écran ne font pas partie du modèle : change-les à chaud dans les Réglages de Noctalia, sans rebuild, et un rebuild ne les écrase jamais."
+
+#: roudix-switcher.py
+msgid "Noctalia settings template"
+msgstr "Modèle de réglages Noctalia"
+
+#: roudix-switcher.py
+msgid "Noctalia config management"
+msgstr "Gestion de la config Noctalia"
+
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "Idem, palette Roudix fixe"
 

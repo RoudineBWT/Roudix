@@ -145,7 +145,7 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    # Brave channels (incl. Origin), Ardia and Helium
+    # Brave channels (incl. Origin), Ardia, Helium and Vivaldi
     roudix-browser = {
       url = "github:RoudineBWT/Roudix-browser";
       inputs.nixpkgs.follows = "nixpkgs";

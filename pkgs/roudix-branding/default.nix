@@ -153,7 +153,7 @@ stdenvNoCC.mkDerivation {
       $out/share/backgrounds/roudix/roudix-amber-repose.png
 
     # ── Extra wallpapers PNG (GNOME) ──────────────────────────────────────────
-    for WP in roudix-ember-cove roudix-bamboo-dusk roudix-emberlit-valley roudix-emblem roudix-solstice roudix-ember-halo roudix-kaede-shrine roudix-forge roudix-kirigami roudix-amber roudix-relic roudix-basalt roudix-vortex roudix-honey roudix-filament roudix-dawn roudix-skyward roudix-firefly roudix-papercraft roudix-sumi roudix-hologram roudix-origami roudix-graffiti roudix-vitrail roudix-breeze roudix-wisp roudix-grove roudix-clockwork roudix-sanctuary; do
+    for WP in roudix-ember-cove roudix-bamboo-dusk roudix-emberlit-valley roudix-emblem roudix-solstice roudix-ember-halo roudix-kaede-shrine roudix-forge roudix-kirigami roudix-amber roudix-relic roudix-basalt roudix-vortex roudix-honey roudix-filament roudix-dawn roudix-skyward roudix-firefly roudix-papercraft roudix-sumi roudix-hologram roudix-origami roudix-graffiti roudix-vitrail roudix-breeze roudix-wisp roudix-grove roudix-clockwork roudix-sanctuary roudix-rooftop roudix-charge roudix-hero roudix-ready roudix-harvest; do
       convert ${wallpapers}/$WP.png \
         -strip \
         -define png:color-type=2 \
@@ -552,8 +552,8 @@ JSONEOF
 }
 JSONEOF
 
-    # ── Wallpapers KDE: Forge, Kirigami, Amber, Relic, Basalt, Vortex, Honey, Filament, Dawn, Skyward, Firefly, Papercraft, Sumi, Hologram, Origami, Graffiti, Vitrail, Breeze, Wisp, Grove, Clockwork, Sanctuary ──
-    for WP in forge kirigami amber relic basalt vortex honey filament dawn skyward firefly papercraft sumi hologram origami graffiti vitrail breeze wisp grove clockwork sanctuary; do
+    # ── Wallpapers KDE: Forge, Kirigami, Amber, Relic, Basalt, Vortex, Honey, Filament, Dawn, Skyward, Firefly, Papercraft, Sumi, Hologram, Origami, Graffiti, Vitrail, Breeze, Wisp, Grove, Clockwork, Sanctuary, Rooftop, Charge, Hero, Ready, Harvest ──
+    for WP in forge kirigami amber relic basalt vortex honey filament dawn skyward firefly papercraft sumi hologram origami graffiti vitrail breeze wisp grove clockwork sanctuary rooftop charge hero ready harvest; do
       NAME="$(echo "$WP" | sed 's/^./\U&/')"
       mkdir -p $out/share/wallpapers/Roudix$NAME/contents/images
 
@@ -820,6 +820,46 @@ JSONEOF
   <wallpaper deleted="false">
     <name>Roudix Sanctuary</name>
     <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-sanctuary.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Rooftop</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-rooftop.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Charge</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-charge.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Hero</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-hero.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Ready</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-ready.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Harvest</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-harvest.png</filename>
     <options>zoom</options>
     <shade_type>solid</shade_type>
     <pcolor>#14100D</pcolor>

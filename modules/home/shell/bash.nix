@@ -15,6 +15,7 @@ let
   shellSwitchFn  = import ./functions/roudix-shell-switch.nix  (fnArgs // {
     shellList = availableShellsList;
   });
+  noctaliaSwitchFn = import ./functions/roudix-noctalia-switch.nix fnArgs;
 in
 {
   programs.bash = {
@@ -35,6 +36,7 @@ in
     };
 
     initExtra = switchFn.bash + kernelSwitchFn.bash
-      + lib.optionalString onTilingDE shellSwitchFn.bash;
+      + lib.optionalString onTilingDE shellSwitchFn.bash
+      + lib.optionalString (onTilingDE && shellType == "noctalia") noctaliaSwitchFn.bash;
   };
 }

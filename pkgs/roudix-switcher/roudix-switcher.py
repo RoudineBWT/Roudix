@@ -1157,6 +1157,46 @@ SYSTEM_TOGGLES = [
 ]
 
 
+# ── Noctalia page (modules/home/desktop/noctalia) ────────────────────────────
+# roudix.noctalia.* are Home Manager options (modules/home/local.nix). Theme and
+# wallpapers are deliberately not here: they are changed live in Noctalia's
+# Settings and a rebuild never overwrites them.
+NOCTALIA_TEMPLATES_DIR = os.path.join(NH_FLAKE, "modules", "home", "desktop", "noctalia", "templates")
+NOCTALIA_SUPPORTED_DE = {"niri", "hyprland", "mangowc", "umbriel"}
+
+# Known templates; any other folder in templates/ is still offered (generic text).
+NOCTALIA_TEMPLATE_INFO = {
+    "roudix":  ("Roudix",  tr("Roudix bar, dock and panels (default)")),
+    "lysec":   ("Ly-sec",  tr("Ly-sec's setup: bar, desktop widgets and lock screen (enables a few Noctalia plugins)")),
+    "minimal": (tr("Minimal"), tr("A small bar, Noctalia defaults for the rest")),
+    "none":    (tr("None"),    tr("No template, only your own roudix.noctalia.settings")),
+}
+
+
+def noctalia_template_items() -> list:
+    """One entry per folder of templates/ (so a new template shows up here by
+    itself), plus \"none\"."""
+    try:
+        names = sorted(n for n in os.listdir(NOCTALIA_TEMPLATES_DIR)
+                       if os.path.isdir(os.path.join(NOCTALIA_TEMPLATES_DIR, n)))
+    except OSError:
+        names = [n for n in NOCTALIA_TEMPLATE_INFO if n != "none"]
+    items = []
+    for n in names + ["none"]:
+        name, subtitle = NOCTALIA_TEMPLATE_INFO.get(n, (n, tr("Settings template")))
+        items.append({"id": n, "name": name, "subtitle": subtitle})
+    return items
+
+
+NOCTALIA_MODES = [
+    {"id": "home-manager", "name": tr("Managed by Home Manager"),
+     "subtitle": tr("The template is your config. Applying a new template or mode replaces your Noctalia "
+                    "settings (theme and wallpapers are kept). Your own config is backed up first.")},
+    {"id": "unmanaged", "name": tr("Traditional (not managed)"),
+     "subtitle": tr("The template is copied once as normal files you edit yourself. "
+                    "The config backed up earlier comes back if you had one.")},
+]
+
 # ── Fastfetch page (modules/home/shell/fastfetch.nix) ────────────────────────
 # Every roudix.fastfetch.* option is a Home Manager option: it is read from and
 # written to HOME_CONFIG_FILE (the "file" key of the toggles / selectors below).
@@ -2421,6 +2461,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         # (id, label, [icon candidates]) — first icon the active theme has wins.
         CATEGORIES = [
             ("desktop",     tr("Desktop"),          ["video-display-symbolic", "computer-symbolic"]),
+            ("noctalia",    "Noctalia",             ["preferences-desktop-theme-symbolic", "applications-system-symbolic"]),
             ("gaming",      "Gaming",               ["input-gaming-symbolic", "applications-games-symbolic"]),
             ("content_creation", tr("Content Creation"), ["camera-video-symbolic", "applications-multimedia-symbolic"]),
             ("editor",      tr("Editor"),           ["text-editor-symbolic", "accessories-text-editor-symbolic"]),
@@ -3480,6 +3521,37 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         self.content_stack.add_named(fastfetch_page, "fastfetch")
 
+        # ── "Noctalia" page: roudix.noctalia.* (Home Manager options) ────────
+        noctalia_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        noctalia_page.set_margin_top(4)
+        noctalia_page.set_margin_start(16)
+        noctalia_page.set_margin_end(16)
+        noctalia_page.set_margin_bottom(16)
+
+        def _nc_selector(title, items, key, default):
+            return SelectorGroup(
+                title, items, get_active_string_option(key, default, path=HOME_CONFIG_FILE), dark,
+            )
+
+        self.noctalia_template_selector = _nc_selector(
+            tr("Settings template"), noctalia_template_items(), "roudix.noctalia.template", "roudix")
+        noctalia_page.append(self.noctalia_template_selector)
+
+        self.noctalia_mode_selector = _nc_selector(
+            tr("Who manages the config"), NOCTALIA_MODES, "roudix.noctalia.mode", "home-manager")
+        noctalia_page.append(self.noctalia_mode_selector)
+
+        self.noctalia_note = Gtk.Label(
+            label=tr("Theme and wallpapers are not part of the template: change them live in Noctalia's "
+                     "Settings, no rebuild needed, and a rebuild never overwrites them."),
+        )
+        self.noctalia_note.add_css_class("dim-label")
+        self.noctalia_note.set_wrap(True)
+        self.noctalia_note.set_halign(Gtk.Align.START)
+        noctalia_page.append(self.noctalia_note)
+
+        self.content_stack.add_named(noctalia_page, "noctalia")
+
         # Uniform GNOME-style rhythm: groups 24px apart, notes hugging the
         # group they follow. (The pages above were written with their own
         # ad-hoc margins/spacing.)
@@ -3517,6 +3589,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self._update_filemanager_visibility(current_de)
         self._update_default_apps_visibility(current_de)
         self._update_icon_theme_visibility(current_de)
+        self._update_noctalia_visibility()
 
         # Options added after the original pages, handled by generic loops in
         # on_apply()/on_confirm_response() instead of one hand-written block
@@ -3566,6 +3639,14 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             {"widget": self.firefox_profile_selector,     "key": "roudix.firefox.tweaks.profile", "default": PROFILE_AUTO,
              "label": tr("Firefox profile (tweaks)"),     "relevant": lambda de: self.browser_group.switches["firefox"].get_active(),
              "null_value": PROFILE_AUTO},
+            # Noctalia templates (Home Manager options, hence "file"): only while
+            # the graphical shell is Noctalia on a compositor that supports it.
+            {"widget": self.noctalia_template_selector,   "key": "roudix.noctalia.template",  "default": "roudix",
+             "label": tr("Noctalia settings template"),   "relevant": lambda de: self._noctalia_relevant(de),
+             "file": HOME_CONFIG_FILE},
+            {"widget": self.noctalia_mode_selector,       "key": "roudix.noctalia.mode",      "default": "home-manager",
+             "label": tr("Noctalia config management"),   "relevant": lambda de: self._noctalia_relevant(de),
+             "file": HOME_CONFIG_FILE},
             # Fastfetch (Home Manager options, hence "file"): only compared
             # while the Roudix config is on; the logo choices follow the type.
             {"widget": self.fastfetch_preset_selector,    "key": "roudix.fastfetch.preset",   "default": "roudix",
@@ -3902,6 +3983,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                 (self.tuning_master_group, bool(self.tuning_master_items)),
                 (self.tuning_group,        bool(self.tuning_items)),
             ],
+            "noctalia": [
+                (self.noctalia_template_selector, host_lists("roudix.noctalia.template")),
+                (self.noctalia_mode_selector,     host_lists("roudix.noctalia.mode")),
+                (self.noctalia_note,              host_lists("roudix.noctalia.template", "roudix.noctalia.mode")),
+            ],
             "integration": [(self.integration_selector, host_lists("roudix.desktopIntegration"))],
             "icon_theme":  [(self.icon_theme_selector,  host_lists("roudix.iconTheme"))],
         }
@@ -3961,6 +4047,20 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.gaming_counter_label.set_label(
             tr("{enabled}/{len} gaming apps enabled").format(enabled=enabled, len=len(states))
         )
+
+    def _noctalia_relevant(self, de_id: str) -> bool:
+        """The Noctalia page only means something with Noctalia as graphical
+        shell on a compositor that supports it."""
+        return de_id in NOCTALIA_SUPPORTED_DE and self.shell_selector.selected_id == "noctalia"
+
+    def _update_noctalia_visibility(self):
+        """Hide the Noctalia page unless Noctalia is the selected shell (on a
+        supported compositor) and fall back to Desktop if it was selected."""
+        supported = self._noctalia_relevant(self.de_selector.selected_id)
+        row = self._category_rows["noctalia"]
+        row.set_visible(supported)
+        if not supported and self.category_list.get_selected_row() is row:
+            self.category_list.select_row(self._category_rows["desktop"])
 
     def _update_integration_visibility(self, de_id: str):
         """Cache la page Integration pour gnome/kde (sans effet dessus) et
@@ -4208,6 +4308,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         managers that depend on the shell (Luciole needs Noctalia)."""
         self._update_latest_shell_row()
         self._sync_filemanager_items()
+        self._update_noctalia_visibility()
 
     def _sync_filemanager_items(self):
         """Reconcile the file manager list with the selected shell. If Luciole
@@ -4246,6 +4347,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         if not visible:
             self._update_latest_shell_row()
+            self._update_noctalia_visibility()
             return
 
         # Reconciles the displayed shell list with the ones expected for
@@ -4254,6 +4356,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.shell_selector.sync_items(shells_for_de(new_de))
         self._update_latest_shell_row()
         self._sync_filemanager_items()
+        self._update_noctalia_visibility()
 
         log.debug(
             "DE changed to '%s' — shell selector updated (shells: %s)",

@@ -210,7 +210,7 @@ pas encore dans nixpkgs) ou `"geary"` (client léger GNOME) ;
 ## Navigateur
 
 - Liste de navigateurs configurable via l'option `roudix.browsers` (aussi `brave-beta`, `brave-nightly`, `brave-origin*`, `ungoogled-chromium`, `google-chrome`, `microsoft-edge`)
-- Supporte `brave`, `helium` (via Roudix-browser — la lecture Widevine est branchée automatiquement via `modules/home/apps/browser/helium-widevine.nix` quand `helium` est sélectionné), `ardia` ou `ardia-nightly` (via Roudix-browser, un seul canal à la fois), `vivaldi` (avec les codecs ffmpeg), `firefox`, `librewolf`, `chromium`, ou `[]` pour aucun
+- Supporte `brave`, `helium` (via Roudix-browser — Helium télécharge lui-même Widevine, à la demande, quand un site a besoin du DRM), `ardia` ou `ardia-nightly` (via Roudix-browser, un seul canal à la fois), `vivaldi` (via Roudix-browser, avec les codecs propriétaires et Widevine), `firefox`, `librewolf`, `chromium`, ou `[]` pour aucun
 - Zen Browser disponible séparément via `roudix.zen.enable = true` (désactivé par défaut) ; canal sélectionnable via `roudix.zen.variant` — `"twilight"` (défaut) ou `"beta"`
 
 ## Autre

@@ -24,6 +24,7 @@ and system tweaks, hit apply, and it rebuilds the system for you.
 | Page | What you pick |
 |------|---------------|
 | Desktop | Compositor / DE (Niri, Hyprland, GNOME, KDE, Cinnamon, MangoWC, Umbriel) and shell (Noctalia, DMS, Caelestia on Hyprland, Umbriel variants), plus the Umbriel shader/animation setup (`roudix.umbriel.effects`) |
+| Noctalia | Only with Noctalia as shell on Niri / Hyprland / MangoWC / Umbriel: the settings template (Roudix, Ly-sec, minimal, none) and who manages the config (Home Manager, or traditional: the template is copied once). Switching to Home Manager backs up your own config, switching back restores it; theme and wallpapers are never touched. Written to `modules/home/local.nix` through `roudix.noctalia.*` |
 | Gaming | Launchers and tools (Lutris, Heroic, Faugus, Prism, MangoHud...), Ananicy, Decky, gamescope session (and its HDR switch)... |
 | Content Creation | OBS Studio, its plugins, virtual camera, video editor |
 | Editor / Terminal / Browser / Login Shell / File Manager | Default app of each kind (Browser also has the Zen and Firefox tweaks, each applied to a profile you pick) |

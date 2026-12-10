@@ -156,4 +156,33 @@
 
   # Pin system font
   # dconf.settings."org/gnome/desktop/interface".font-name = "Inter 11";
+
+  # ── Noctalia settings template (roudix.desktop.shell = "noctalia") ───────
+  # Theme and wallpapers are NOT managed here: change them in Noctalia's
+  # Settings, no rebuild needed, and a rebuild never overwrites them.
+  # See docs/noctalia.md.
+  #
+  # Who owns the files in ~/.config/noctalia/:
+  #   "home-manager" (default) the template is the config (read-only links);
+  #                            changing template/mode resets GUI tweaks except
+  #                            theme + wallpaper, your own config is backed up
+  #   "unmanaged"              copied once as normal files, then yours; your
+  #                            backed up config comes back if you had one
+  # roudix.noctalia.mode = "unmanaged";
+  #
+  # Base template: "roudix" (default), "lysec", "minimal" or "none"
+  # roudix.noctalia.template = "minimal";
+  #
+  # Monitor the "lysec" desktop / lock screen widgets are laid out for
+  # roudix.noctalia.output = { name = "DP-1"; width = 2560; height = 1440; };
+  #
+  # Start from Noctalia's own theme / wallpaper instead of the Roudix ones
+  # roudix.noctalia.brandingDefaults = false;
+  #
+  # Your own overrides, merged over the template (home-manager mode, or the
+  # first copy in unmanaged mode)
+  # roudix.noctalia.settings = {
+  #   bar.default.margin_edge = 8;
+  #   location.address = "Brussels";
+  # };
 }
