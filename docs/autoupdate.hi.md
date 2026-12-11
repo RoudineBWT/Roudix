@@ -1,5 +1,7 @@
 [English](autoupdate.md) · [Français](autoupdate.fr.md) · [Español](autoupdate.es.md) · [Português (Brasil)](autoupdate.pt_BR.md) · [Русский](autoupdate.ru.md) · [简体中文](autoupdate.zh_CN.md) · **हिन्दी** · [العربية](autoupdate.ar.md)
 
+<img src="../assets/mascot/stickers/pandoudix-sleepy.png" align="right" width="110" alt="Pandoudix"/>
+
 # ऑटो-अपडेट
 
 जब `roudix.autoupdate.enable = true` होता है, सिस्टम हर घंटे GitHub जाँचता है (और बूट के 5 मिनट बाद भी)।

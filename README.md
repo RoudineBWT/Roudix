@@ -1,4 +1,4 @@
-**English** · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt_BR.md) · [Русский](README.ru.md) · [简体中文](README.zh_CN.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
+**🇬🇧** · [🇫🇷](README.fr.md "Français") · [🇪🇸](README.es.md "Español") · [🇧🇷](README.pt_BR.md "Português (Brasil)") · [🇷🇺](README.ru.md "Русский") · [🇨🇳](README.zh_CN.md "简体中文") · [🇮🇳](README.hi.md "हिन्दी") · [🇸🇦](README.ar.md "العربية")
 
 <div align="center">
 <img src="assets/logo/roudix-logo.png" width="250"/>
@@ -25,6 +25,18 @@
 
 ---
 
+## Quick start
+
+| I have… | Do this |
+|---------|---------|
+| A blank PC | Flash the **Roudix ISO** and follow the graphical installer → [Installation › Option A](docs/installation.md#option-a--roudix-iso-recommended-for-a-fresh-install) |
+| NixOS already installed | `nix run "github:RoudineBWT/Roudix?dir=iso/roudix-installer"` → [Option B](docs/installation.md#option-b--already-have-nixos-installed) |
+| A desire to do everything by hand | [Manual installation](docs/installation.md#option-c--manual-installation) |
+
+Once installed: `update` pulls and rebuilds, `roudix-switch <de>` changes desktop, **Roudix Customizer** changes almost everything else without touching Nix.
+
+---
+
 ## Hardware
 
 | Component | Model |
@@ -44,7 +56,7 @@
 | Compositor | Niri (scrollable tiling) · Hyprland (dynamic tiling) · MangoWC · Umbriel (scrollable tiling, Noctalia-native) |
 | Graphical shell | Noctalia · Dux Shell · Caelestia |
 | Desktop Environment | KDE Plasma · GNOME · Cinnamon · COSMIC |
-| Display Manager | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · Ly (Hyprland/MangoWC without Noctalia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon) · cosmic-greeter (COSMIC) |
+| Display Manager | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · DMS Greeter (DMS / Caelestia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon) · cosmic-greeter (COSMIC) |
 | Terminal | Configurable (Ghostty, Kitty, Alacritty, Foot, WezTerm, Konsole, Ptyxis, Velocitty) |
 | Shell | Fish · Bash |
 | Browser | Configurable (Brave, Helium, Ardia, Vivaldi, Firefox, LibreWolf, Chromium, Ungoogled Chromium, Chrome, Edge — Zen via `roudix.zen`) |
@@ -64,6 +76,8 @@
 | 🚀 [Installation](docs/installation.md) | Automated and manual installation guide |
 | ✨ [Features](docs/features.md) ([FR](docs/features.fr.md)) | Full feature list by desktop environment |
 | 🔄 [Auto-update](docs/autoupdate.md) | Automatic git pull + rebuild configuration |
+| 🎛️ [Noctalia templates](docs/noctalia.md) | Ready-made Noctalia bar / dock / widgets, switchable live |
+| 🛡️ [Secure Boot & EAC](docs/secure-boot-eac.md) | Opt-in Secure Boot and the Easy Anti-Cheat Linux v2 boot entry |
 
 ---
 
@@ -75,7 +89,7 @@ roudix/
 ├── version.nix / branding.nix       # Roudix OS branding (os-release, distroName)
 ├── Justfile                         # Dev tasks (`just ci`)
 ├── docs/                            # Documentation
-│   └── desktop / aliases / installation / features / autoupdate (.md + .<lang>.md) · secure-boot-eac.md
+│   └── desktop / aliases / installation / features / autoupdate (.md + .<lang>.md) · noctalia.md · secure-boot-eac.md
 │
 ├── hosts/                           # One directory per machine — each becomes a nixosConfigurations.<name>
 │   ├── roudix/ · nixie/             # DE selected via roudix.desktop.type
@@ -173,6 +187,11 @@ roudix/
 | jovian | [Jovian-Experiments/Jovian-NixOS](https://github.com/Jovian-Experiments/Jovian-NixOS) — Decky Loader only |
 | nixos-appstream-data | [vlinkz/nixos-appstream-data](https://github.com/vlinkz/nixos-appstream-data) — Roudix Store catalog |
 | sonora | [sonorahq/sonora](https://github.com/sonorahq/sonora) |
+| roudix-icon-theme | [RoudineBWT/Roudix-icon-theme](https://github.com/RoudineBWT/Roudix-icon-theme) — native Roudix icon themes |
+| roudix-wallpapers | [RoudineBWT/roudix-wallpapers](https://github.com/RoudineBWT/roudix-wallpapers) — every wallpaper |
+| luciole | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) — Noctalia's file manager |
+| bedrock-on-linux | [Wyze3306/BedrockOnLinux](https://github.com/Wyze3306/BedrockOnLinux) — only with `roudix.gaming.apps.bedrock.enable` |
+| lanzaboote | [nix-community/lanzaboote](https://github.com/nix-community/lanzaboote) — Secure Boot with systemd-boot |
 | roudix-eac | [RoudineBWT/roudix-eac](https://github.com/RoudineBWT/roudix-eac) — pinned commit, only used with `roudix.boot.eac.enable` |
 ---
 

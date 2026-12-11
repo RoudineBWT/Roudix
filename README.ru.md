@@ -1,4 +1,4 @@
-[English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt_BR.md) · **Русский** · [简体中文](README.zh_CN.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
+[🇬🇧](README.md "English") · [🇫🇷](README.fr.md "Français") · [🇪🇸](README.es.md "Español") · [🇧🇷](README.pt_BR.md "Português (Brasil)") · **🇷🇺** · [🇨🇳](README.zh_CN.md "简体中文") · [🇮🇳](README.hi.md "हिन्दी") · [🇸🇦](README.ar.md "العربية")
 
 <div align="center">
 <img src="assets/logo/roudix-logo.png" width="250"/>
@@ -25,6 +25,18 @@
 
 ---
 
+## Быстрый старт
+
+| У меня… | Что делать |
+|---------|------------|
+| Чистый ПК | Запишите **ISO Roudix** и следуйте графическому установщику → [Установка › Вариант A](docs/installation.ru.md) |
+| NixOS уже установлена | `nix run "github:RoudineBWT/Roudix?dir=iso/roudix-installer"` → [Вариант B](docs/installation.ru.md) |
+| Хочется всё сделать вручную | [Ручная установка](docs/installation.ru.md) |
+
+После установки: `update` обновляет и пересобирает систему, `roudix-switch <de>` меняет рабочий стол, а **Roudix Customizer** меняет почти всё остальное без правки Nix.
+
+---
+
 ## Оборудование
 
 | Компонент | Модель |
@@ -39,19 +51,19 @@
 | Слой | Выбор |
 |-------|--------|
 | ОС | Roudix (NixOS unstable) |
-| Kernel | CachyOS (выберите вариант ядра в разделе [Возможности](docs/features.md) или [Установка](docs/installation.ru.md)) |
+| Kernel | CachyOS (выберите вариант ядра в разделе [Возможности](docs/features.ru.md) или [Установка](docs/installation.ru.md)) |
 | Bootloader | Limine (по умолчанию) · systemd-boot |
 | Compositor | Niri (прокручиваемая мозаика) · Hyprland (динамическая мозаика) · MangoWC · Umbriel (прокручиваемая мозаика, нативный для Noctalia) |
 | Графическая оболочка | Noctalia · Dux Shell · Caelestia |
-| Окружение рабочего стола | KDE Plasma · Gnome |
-| Менеджер входа | DMS Greeter (только Dms) · Noctalia Greeter (только noctalia) · plasma-login-manager (только KDE) · GDM (только Gnome) |
-| Терминал | Настраивается (Ghossty, Kitty, Foot, Wzertem, Konsole, Ptyxis, Velocitty) |
+| Окружение рабочего стола | KDE Plasma · GNOME · Cinnamon · COSMIC |
+| Менеджер входа | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · DMS Greeter (DMS / Caelestia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon) · cosmic-greeter (COSMIC) |
+| Терминал | Настраивается (Ghostty, Kitty, Alacritty, Foot, WezTerm, Konsole, Ptyxis, Velocitty) |
 | Оболочка | Fish · Bash |
-| Браузер | Настраивается (Brave, Helium, Vivaldi, Firefox, LibreWolf, Chromium, Zen Twilight) |
+| Браузер | Настраивается (Brave, Helium, Ardia, Vivaldi, Firefox, LibreWolf, Chromium, Ungoogled Chromium, Chrome, Edge — Zen через `roudix.zen`) |
 | Файловый менеджер | Настраивается (Nautilus, Thunar, Dolphin, Nemo) |
 | Редактор | Настраивается (Zed, VS Code, Neovim, нет) |
 | Chat | Discord (Vencord · vanilla · нет) + Matrix (Element · Cinny · нет) |
-| Музыка | Настраивается (Spotify + Spicetify, YouTube Music Desktop, нет) |
+| Музыка | Настраивается (Spotify + Spicetify, YouTube Music Desktop, Sonora, нет) |
 
 ---
 
@@ -59,11 +71,13 @@
 
 | | |
 |-|-|
-| 🖥️ [Рабочий стол и оболочки](docs/desktop.md) | Смена композиторов и графических оболочек, личные настройки (Niri, Hyprland, GNOME, KDE) |
+| 🖥️ [Рабочий стол и оболочки](docs/desktop.ru.md) | Смена композиторов и графических оболочек, личные настройки (Niri, Hyprland, GNOME, KDE) |
 | ⚡ [Алиасы и функции](docs/aliases.ru.md) | Все алиасы и функции оболочки — `roudix-switch`, `roudix-shell-switch`, `rebuild`… |
 | 🚀 [Установка](docs/installation.ru.md) | Руководство по автоматической и ручной установке |
-| ✨ [Возможности](docs/features.md) | Полный список возможностей по окружениям рабочего стола |
+| ✨ [Возможности](docs/features.ru.md) | Полный список возможностей по окружениям рабочего стола |
 | 🔄 [Автообновление](docs/autoupdate.ru.md) | Настройка автоматического git pull + пересборки |
+| 🎛️ [Шаблоны Noctalia](docs/noctalia.md) | Готовые панель / док / виджеты Noctalia с переключением на лету (на английском) |
+| 🛡️ [Secure Boot и EAC](docs/secure-boot-eac.md) | Опциональный Secure Boot и загрузочная запись Easy Anti-Cheat Linux v2 (на английском) |
 
 ---
 
@@ -71,138 +85,74 @@
 
 ```
 roudix/
-├── flake.nix                        # Входы и выходы
-├── flake.lock
+├── flake.nix / flake.lock           # Входы и выходы (одна запись nixosConfigurations на каждый hosts/<name>/)
+├── version.nix / branding.nix       # Брендинг Roudix OS (os-release, distroName)
+├── Justfile                         # Задачи разработки (`just ci`)
 ├── docs/                            # Документация
-│   ├── desktop.md                   # Окружения рабочего стола и графические оболочки
-│   ├── aliases.md                   # Алиасы и функции оболочки
-│   ├── installation.md              # Руководство по установке
-│   ├── features.md                  # Список возможностей
-│   ├── features.fr.md               # Список возможностей (на французском)
-│   └── autoupdate.md                # Настройка автообновления
+│   └── desktop / aliases / installation / features / autoupdate (.md + .<lang>.md) · noctalia.md · secure-boot-eac.md
 │
-├── hosts/
-│   └── roudix/                      # Один хост — окружение выбирается через roudix.desktop.type
-│       ├── configuration.nix
-│       ├── username.nix             # в gitignore — ваше имя пользователя (см. установку)
-│       ├── local.nix                # в gitignore — ваши личные настройки системы
-│       ├── local.nix.example        # скопируйте в local.nix, чтобы начать
-│       └── hardware-configuration.nix
+├── hosts/                           # По одной папке на машину — каждая становится nixosConfigurations.<name>
+│   ├── roudix/ · nixie/             # DE выбирается через roudix.desktop.type
+│   │   ├── configuration.nix
+│   │   ├── username.nix             # в gitignore — ваше имя пользователя (см. установку)
+│   │   ├── local.nix                # в gitignore — ваши личные системные переопределения
+│   │   ├── local.nix.example        # скопируйте в local.nix, чтобы начать
+│   │   ├── firewall.local.nix       # в gitignore — создаётся roudix-firewall
+│   │   └── hardware-configuration.nix  # в gitignore
 │
-├── dotfiles/                        # Исходные конфигурационные файлы под управлением Home Manager
-│   ├── easyeffects/                 # Пресеты EasyEffects
-│   ├── fastfetch/
-│   │   └── roudix.txt               # ASCII-логотип Roudix по умолчанию для fastfetch
-│   # niri/, niri-dms/ удалены — конфигурация niri теперь полностью
-│   # написана на Nix (см. modules/home/desktop/niri/ ниже).
-│   ├── hyprland/                    # Конфигурация Hyprland (Lua) — одно дерево для всех графических оболочек
+├── dotfiles/                        # Исходные конфигурационные файлы, управляемые Home Manager
+│   ├── easyeffects/ · fastfetch/    # Пресеты EasyEffects, логотип fastfetch (roudix-ascii.txt)
+│   ├── hyprland/                    # Конфиг Hyprland (Lua) — одно дерево для всех графических оболочек
 │   │   ├── hyprland.lua             # Точка входа: загружает модули из config/
-│   │   └── config/
-│   │       ├── shell.lua            # Выбирает оболочку (noctalia / dms / caelestia) по ROUDIX_HYPR_SHELL
-│   │       ├── shells/              # Привязки и интеграция для каждой оболочки (noctalia.lua, dms.lua, caelestia.lua)
-│   │       ├── binds/common.lua     # Привязки, общие для всех оболочек
-│   │       ├── rules/               # Правила окон (common.lua, apps.lua, gaming.lua)
-│   │       ├── ws.lua               # Общая таблица рабочих пространств (используется workspaces, binds и rules)
-│   │       ├── workspaces.lua       # Правила рабочих пространств
-│   │       ├── monitors.lua / input.lua / layout.lua / decorations.lua / animations.lua
-│   │       ├── defaults.lua / colors.lua / environment.lua / autostart.lua / misc.lua
-│   │       └── nix-noctalia.lua     # Загружает живую тему Noctalia (создаётся matugen)
-│   │   # config/nix-plugins.lua и config/nix-apps.lua создаются Nix (в репозитории их нет)
-│   └── perso/                       # Личная конфигурация (в gitignore)
+│   │   └── config/                  # shell.lua, shells/, binds/, rules/, ws.lua, monitors.lua… (nix-plugins.lua / nix-apps.lua генерирует Nix)
+│   └── perso/                       # Личный конфиг (в gitignore)
+│
+├── iso/                             # Live-ISO + графический установщик
+│   └── roudix-installer/            # Установщик на GTK4/libadwaita (disko, режим «существующая NixOS», переводы через gettext)
+├── scripts/                         # CI / инструменты (i18n.sh, release.sh, check-path-refs.py, ai-commit.py…)
 │
 ├── pkgs/
-│   ├── roudix-branding              # Пакет брендинга Roudix
-│   ├── roudix-kernel-switcher       # Пакет GUI Roudix Kernel Switcher
-│   ├── roudix-switcher/             # GUI настроек Roudix (рабочий стол, игры, редактор, терминал, браузер, оболочка, файловый менеджер, чат, система, интеграция)
-│   └──   roudix-scheduler-switcher    # Пакет GUI Scheduler Switcher
+│   ├── roudix-branding / roudix-config / roudix-welcome
+│   ├── roudix-switcher/             # GUI Roudix Customizer/Settings (рабочий стол, игры, редактор, терминал, браузер, оболочка, файловый менеджер, чат, система, интеграция)
+│   ├── roudix-kernel-switcher / roudix-scheduler-switcher / roudix-hw-sync
+│   ├── roudix-firewall/             # GUI межсетевого экрана (порты, доверенные интерфейсы → hosts/<host>/firewall.local.nix)
+│   ├── roudix-disk/ · roudix-store/ # Дисковая утилита · центр приложений (Nix + Flatpak)
+│   └── nemo-terminal/
 │
 └── modules/
-    ├── system/                      # Модули NixOS уровня системы
-    │   ├── desktop/                 # Модули окружений рабочего стола (уровень NixOS)
-    │   │   ├── default.nix          # Параметры рабочего стола (roudix.desktop.type + roudix.desktop.shell)
-    │   │   └── niri.nix / hyprland.nix / gnome.nix / kde.nix / mangowc.nix / umbriel.nix
-    │   │
+    ├── desktop-pkgs.nix             # выбор пакетов niri/mango/umbriel/shell (nixpkgs или flake)
+    ├── system/                      # Модули NixOS системного уровня
+    │   ├── desktop/                 # По модулю на каждый DE + общие настройки рабочего стола
+    │   │   ├── default.nix          # roudix.desktop.type / .shell / .latest
+    │   │   ├── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic .nix
+    │   │   └── keyboard.nix · icon-theme.nix · desktop-integration.nix
     │   ├── boot/                    # Загрузчик, ядро и CPU
-    │   │   ├── boot.nix             # Limine/systemd-boot + записи для нескольких ОС
-    │   │   ├── boot.local.nix       # в gitignore — ваши личные записи загрузки
-    │   │   ├── boot.local.nix.example
-    │   │   ├── kernel.nix           # Выбор варианта ядра — варианты CachyOS + обычное ядро nixpkgs
-    │   │   ├── cpu.nix              # Микрокод Intel/AMD + модули i2c
-    │   │   └── bootloader/          # Ресурс обоев Limine
-    │   │
-    │   ├── apps/                    # Модули выбора приложений (по одному параметру roudix.* на каждый)
-    │   │   ├── apps.nix / appimage.nix / flatpak.nix / browser.nix / discord.nix
-    │   │   ├── telegram.nix / matrix.nix / mail-client.nix / music-player.nix
-    │   │   ├── video-player.nix / torrent-client.nix / password-manager.nix
-    │   │   └── filemanager.nix / editor.nix / terminal.nix / spicetify.nix / content-creation.nix
-    │   │
-    │   ├── virtualization/          # QEMU/KVM, контейнеры, настройки гостя ВМ, Waydroid
-    │   │   └── virtualization.nix / containers.nix / vm-guest.nix / waydroid.nix
-    │   │
-    │   ├── rgb/                     # Маршрутизация RGB-контроллера
-    │   │   ├── default.nix          # Параметр roudix.rgb (openlinkhub / openrgb / none)
-    │   │   └── openlinkhub.nix / openrgb.nix
-    │   │
-    │   ├── gaming/                  # Steam, Gamescope, ananicy-cpp, tuned-adm, планировщики SCX
-    │   │   └── gaming.nix / scx.nix
-    │   │
-    │   ├── gpu/                     # Конфигурация GPU (AMD/NVIDIA/Intel/VM + mesa-git)
-    │   │
-    │   ├── autoupdate.nix       # Автоматический git pull + пересборка при изменении конфигурации
-    │   ├── binary-caches.nix    # Бинарные кэши Nix (substituters + доверенные ключи)
-    │   ├── common.nix           # Общая конфигурация системы (все хосты)
-    │   ├── desktop-integration.nix  # Связка ключей + стек xdg-desktop-portal для «голых» композиторов
-    │   ├── environment.nix      # Переменные окружения
-    │   ├── fstrim.nix           # fstrim для SSD/NVMe
-    │   ├── hosts-gta.nix        # Блокировка хостов BattlEye (исправление GTA, по желанию)
-    │   ├── icon-theme.nix       # Выбор темы значков для всей системы
-    │   ├── keyboard.nix         # Раскладка/вариант графической клавиатуры (Wayland)
-    │   ├── pipewire.nix         # Звук PipeWire + шумоподавление rnnoise
-    │   ├── shell.nix            # Оболочка по умолчанию (fish/bash)
-    │   ├── update.nix           # Настройка обновления flake
-    │   ├── roudix-update.nix    # Команда `update` (pull + пересборка + Flatpak), скрипт в roudix-update.sh, автодополнения оболочки в completions/
-    │   └── version.nix          # Брендинг ОС Roudix (os-release, distroName)
-    │   # терминал/файловый менеджер: выберите любимый через local.nix в hosts/roudix/
+    │   │   └── boot.nix · secure-boot.nix · boot.local.nix (gitignored) · kernel.nix · cpu.nix · bootloader/
+    │   ├── apps/                    # Модули выбора приложений (по одной опции roudix.* на каждый)
+    │   │   └── browser/ communication/ creation/ media/ utilities/ apps.nix
+    │   ├── packaging/               # appimage.nix · flatpak.nix · store.nix
+    │   ├── nix/                     # Настройки Nix, кэши, автообновление, команда `update`
+    │   │   └── autoupdate.nix · binary-caches.nix · common.nix · update.nix · roudix-update.{nix,sh} · completions/
+    │   ├── core/                    # окружение, fstrim, оболочка по умолчанию, тюнинг (ZRAM/sysctl)
+    │   ├── audio/                   # pipewire.nix
+    │   ├── gaming/                  # Steam, Gamescope, сессия Gaming Mode, SCX, фикс hosts для GTA
+    │   ├── gpu/                     # AMD / NVIDIA / Intel / ВМ + mesa-git, андервольт
+    │   ├── rgb/                     # roudix.rgb (openlinkhub / openrgb / нет)
+    │   ├── power/                   # laptop.nix
+    │   └── virtualization/          # QEMU/KVM, контейнеры, гость ВМ, Waydroid
     │
-    └── home/                        # Модули Home Manager уровня пользователя
-        ├── common.nix               # Общая конфигурация home (все пользователи и окружения)
-        ├── bash.nix                 # Конфигурация оболочки Bash + roudix-switch + roudix-shell-switch
-        ├── fastfetch.nix            # Fastfetch + автозапуск в fish
-        ├── fish.nix                 # Оболочка Fish + алиасы + roudix-switch + roudix-shell-switch
-        ├── gaming-home.nix          # Игровые пакеты пользователя (proton, mangohud...)
-        ├── git.nix                  # Конфигурация Git
-        ├── mangohud.nix             # Оверлей MangoHud (общий для всех окружений)
-        ├── papirus-icon.nix         # Тема значков Papirus (общая для всех окружений)
-        ├── papirus-folders.nix      # Настройка цвета папок Papirus (общая)
-        ├── tela-icon.nix            # Тема значков Tela (общая для всех окружений)
-        ├── spicetify.nix            # Spotify + Spicetify (тема Comfy)
-        ├── ssh.nix                  # SSH + GitHub
-        ├── shell-modules.nix        # Импорты общих модулей оболочек (noctalia, dms, caelestia)
-        └── desktop/                 # Одна папка на окружение — сторона Home Manager, повторяет modules/system/desktop/
-            ├── default.nix          # Импортирует все шесть безусловно (каждый внутри защищён lib.mkIf)
-            ├── gnome/
-            │   ├── default.nix      # Обои, тема, значки, курсор
-            │   └── _extensions.nix  # Расширения GNOME — пакеты, включённые UUID, настройки dconf
-            ├── kde/default.nix      # Конфигурация plasma-manager (обои, панели, экран блокировки)
-            ├── hyprland/default.nix # С учётом оболочки (noctalia/dms/caelestia), плагины, пакеты
-            ├── mangowc/default.nix  # Сгенерированные config.conf/apps.conf для mango, пакеты
-            ├── niri/                # programs.niri.settings, разбит по темам, с учётом оболочки
-            │   ├── default.nix      # собирает настройки, include живой темы, пакеты
-            │   ├── _general.nix     # окружение, автозапуск, курсор (с учётом оболочки)
-            │   ├── _animation.nix
-            │   ├── _input.nix
-            │   ├── _layout.nix
-            │   ├── _output.nix      # выводы + именованные рабочие пространства
-            │   ├── _ws.nix          # общие константы глифов значков рабочих пространств
-            │   ├── _rules-common.nix
-            │   ├── _rules-noctalia.nix / _rules-dms.nix
-            │   ├── _binds-noctalia.nix / _binds-dms.nix
-            │   └── _include-noctalia.nix / _include-dms.nix  # добавляет `include` живой темы в конфигурацию, сгенерированную niri-flake
-            └── umbriel/             # programs.umbriel.settings, разбит по темам (только Noctalia)
-                ├── default.nix
-                ├── _general.nix / _appearance.nix / _animation.nix / _input.nix
-                ├── _layout.nix / _output.nix / _binds.nix / _rules.nix
-                └── _include-noctalia.nix  # загружает noctalia.toml (нативный include живой темы Umbriel)
+    └── home/                        # Модули Home Manager пользовательского уровня
+        ├── common.nix               # Общий конфиг home
+        ├── local.nix                # в gitignore
+        ├── niri-custom.nix / umbriel-custom.nix / mango-custom.nix / hyprland-custom.nix  # в gitignore (личные переопределения композитора)
+        ├── shell/                   # bash/fish/fastfetch + roudix-switch / -kernel-switch / -shell-switch
+        ├── dev/                     # git, ssh, gitwatch (git.nix / ssh.nix в gitignore — скопируйте .example)
+        ├── apps/                    # Конфиг приложений на стороне home (browser/zen, media/spicetify, store…)
+        ├── theming/                 # GTK, иконки (Papirus/Tela), палитра, MangoHud, тема терминала
+        ├── gaming/                  # gaming-home.nix
+        └── desktop/                 # По одной папке на каждый DE, зеркало modules/system/desktop/
+            ├── default.nix          # Импортирует все восемь (каждый защищён через lib.mkIf)
+            └── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic
 ```
 
 ---
@@ -230,6 +180,20 @@ roudix/
 | nix-gaming-edge | [powerofthe69/nix-gaming-edge](https://github.com/powerofthe69/nix-gaming-edge) |
 | betterbird-nix | [TheAnachronism/betterbird-nix](https://github.com/TheAnachronism/betterbird-nix) |
 | cressida | [Ly-sec/Cressida](https://github.com/Ly-sec/Cressida) |
+| nixpkgs-master / nixpkgs-staging-next | [NixOS/nixpkgs](https://github.com/NixOS/nixpkgs) — только для ядер из nixpkgs (`hardware.myKernelSource`) |
+| mango | [mangowm/mango](https://github.com/mangowm/mango) |
+| noctalia-greeter | [noctalia-dev/noctalia-greeter](https://github.com/noctalia-dev/noctalia-greeter) |
+| dank-greeter | [duxlabs-dev/dux-greeter](https://github.com/duxlabs-dev/dux-greeter) |
+| jovian | [Jovian-Experiments/Jovian-NixOS](https://github.com/Jovian-Experiments/Jovian-NixOS) — только Decky Loader |
+| nixos-appstream-data | [vlinkz/nixos-appstream-data](https://github.com/vlinkz/nixos-appstream-data) — каталог Roudix Store |
+| sonora | [sonorahq/sonora](https://github.com/sonorahq/sonora) |
+| roudix-icon-theme | [RoudineBWT/Roudix-icon-theme](https://github.com/RoudineBWT/Roudix-icon-theme) — нативные темы иконок Roudix |
+| roudix-wallpapers | [RoudineBWT/roudix-wallpapers](https://github.com/RoudineBWT/roudix-wallpapers) — все обои |
+| luciole | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) — файловый менеджер Noctalia |
+| bedrock-on-linux | [Wyze3306/BedrockOnLinux](https://github.com/Wyze3306/BedrockOnLinux) — только с `roudix.gaming.apps.bedrock.enable` |
+| lanzaboote | [nix-community/lanzaboote](https://github.com/nix-community/lanzaboote) — Secure Boot с systemd-boot |
+| roudix-eac | [RoudineBWT/roudix-eac](https://github.com/RoudineBWT/roudix-eac) — закреплённый коммит, используется только с `roudix.boot.eac.enable` |
+
 ---
 
 ## См. также

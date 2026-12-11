@@ -1,5 +1,7 @@
 [English](aliases.md) · **Français** · [Español](aliases.es.md) · [Português (Brasil)](aliases.pt_BR.md) · [Русский](aliases.ru.md) · [简体中文](aliases.zh_CN.md) · [हिन्दी](aliases.hi.md) · [العربية](aliases.ar.md)
 
+<img src="../assets/mascot/stickers/pandoudix-miam.png" align="right" width="110" alt="Pandoudix"/>
+
 # Alias & fonctions
 
 ## Disponibles partout
@@ -48,11 +50,12 @@ Sur une machine qui suit `dev` et veut toujours des entrées fraîches, mets `ro
 
 > Après `update --inputs`, `flake.lock` est une modification locale : commit et push-le (ou `git checkout flake.lock`), sinon le prochain pull de l'auto-update peut refuser de tourner si la CI a touché le lock entre-temps.
 
-## Niri, Hyprland & MangoWC uniquement
+## Compositeurs en tuilage uniquement (Niri, Hyprland, MangoWC & Umbriel)
 
 | Alias | Action |
 |-------|--------|
 | `roudix-shell-switch <shell>` | Change de shell graphique (s'applique au prochain redémarrage) |
+| `roudix-noctalia-switch <template>` | Change le template de réglages Noctalia (`roudix.noctalia.template`), appliqué tout de suite — uniquement avec le shell Noctalia |
 
 ### Utilisation
 
@@ -84,12 +87,26 @@ roudix-kernel-switch nixpkgs-testing
 roudix-kernel-switch xanmod-lts
 roudix-kernel-switch xanmod-latest
 
-# Changer de shell graphique (Niri, Hyprland & MangoWC uniquement)
+# Changer de shell graphique (Niri, Hyprland, MangoWC & Umbriel)
 roudix-shell-switch noctalia
 roudix-shell-switch dms
 roudix-shell-switch caelestia # uniquement pour hyprland
+
+# Changer de template Noctalia (shell Noctalia uniquement)
+roudix-noctalia-switch roudix
+roudix-noctalia-switch lysec
+roudix-noctalia-switch minimal
+roudix-noctalia-switch none
 ```
 
-Les trois commandes modifient automatiquement `hosts/<hostname>/local.nix` (le dossier portant le nom d'hôte de la machine) et lancent `nh os boot` — aucun rebuild manuel nécessaire. Les changements s'appliquent au prochain redémarrage.
+`roudix-switch`, `roudix-kernel-switch` et `roudix-shell-switch` modifient automatiquement `hosts/<hostname>/local.nix` (le dossier portant le nom d'hôte de la machine) et lancent `nh os boot` — aucun rebuild manuel nécessaire. **Les changements s'appliquent au prochain redémarrage.**
+
+`roudix-noctalia-switch` fait exception : il lance `nh os switch`, donc le nouveau template est actif tout de suite. Voir [Templates Noctalia](noctalia.md).
+
+| Commande | Rebuild avec | Effet |
+|----------|--------------|-------|
+| `rebuild`, `update` | `nh os switch` | immédiat |
+| `roudix-noctalia-switch` | `nh os switch` | immédiat |
+| `roudix-switch`, `roudix-kernel-switch`, `roudix-shell-switch` | `nh os boot` | au prochain redémarrage |
 
 > **Note :** `roudix-kernel-switch` écrit automatiquement dans `hardware.myKernel` ou `hardware.myKernelChaotic` selon votre `hardware.myGpu` actuel — passez le nom de la variante correspondant à la liste de votre GPU (voir tableau ci-dessus).

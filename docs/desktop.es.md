@@ -1,5 +1,7 @@
 [English](desktop.md) · [Français](desktop.fr.md) · **Español** · [Português (Brasil)](desktop.pt_BR.md) · [Русский](desktop.ru.md) · [简体中文](desktop.zh_CN.md) · [हिन्दी](desktop.hi.md) · [العربية](desktop.ar.md)
 
+<img src="../assets/mascot/stickers/pandoudix-cozy.png" align="right" width="110" alt="Pandoudix"/>
+
 # Entornos de escritorio
 
 Cambia de escritorio en cualquier momento con `roudix-switch <de>` o con la interfaz gráfica **Roudix Customizer** (paquete `roudix-switcher`), sin necesidad de un host aparte. La interfaz ha ido más allá del simple cambio de escritorio: ahora cubre Escritorio, Gaming (interruptores por aplicación), Editor, Terminal, Navegador, Shell de inicio de sesión, Gestor de archivos, Cliente de chat (Discord/Matrix) e Integración (pila keyring/portal) en una sola aplicación.
@@ -18,7 +20,7 @@ Cambia de escritorio en cualquier momento con `roudix-switch <de>` o con la inte
 Para cambiarlo de forma permanente, edita `hosts/roudix/local.nix`:
 
 ```nix
-roudix.desktop.type = "niri"; # "niri", "hyprland", "mangowc", "gnome", "kde", "cinnamon" o "cosmic"
+roudix.desktop.type = "niri"; # "niri", "hyprland", "mangowc", "umbriel", "gnome", "kde", "cinnamon" o "cosmic"
 ```
 
 O usa la función de fish: edita la configuración y reconstruye en un solo paso:

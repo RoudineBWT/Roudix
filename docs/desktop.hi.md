@@ -1,5 +1,7 @@
 [English](desktop.md) · [Français](desktop.fr.md) · [Español](desktop.es.md) · [Português (Brasil)](desktop.pt_BR.md) · [Русский](desktop.ru.md) · [简体中文](desktop.zh_CN.md) · **हिन्दी** · [العربية](desktop.ar.md)
 
+<img src="../assets/mascot/stickers/pandoudix-cozy.png" align="right" width="110" alt="Pandoudix"/>
+
 # डेस्कटॉप एनवायरनमेंट
 
 `roudix-switch <de>` या **Roudix Customizer** GUI (`roudix-switcher` पैकेज) से किसी भी समय डेस्कटॉप बदलें — अलग होस्ट की ज़रूरत नहीं। यह GUI अब सिर्फ़ डेस्कटॉप बदलने से कहीं आगे बढ़ चुका है: एक ही ऐप में अब डेस्कटॉप, गेमिंग (प्रति-ऐप टॉगल), एडिटर, टर्मिनल, ब्राउज़र, लॉगिन शेल, फ़ाइल मैनेजर, चैट क्लाइंट (Discord/Matrix) और इंटीग्रेशन (keyring/portal स्टैक) सब शामिल हैं।
@@ -18,7 +20,7 @@
 स्थायी रूप से बदलने के लिए `hosts/roudix/local.nix` संपादित करें:
 
 ```nix
-roudix.desktop.type = "niri"; # "niri", "hyprland", "mangowc", "gnome", "kde", "cinnamon" या "cosmic"
+roudix.desktop.type = "niri"; # "niri", "hyprland", "mangowc", "umbriel", "gnome", "kde", "cinnamon" या "cosmic"
 ```
 
 या fish फ़ंक्शन का उपयोग करें — यह कॉन्फ़िग संपादित करता है और एक ही चरण में रीबिल्ड कर देता है:

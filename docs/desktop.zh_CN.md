@@ -1,5 +1,7 @@
 [English](desktop.md) · [Français](desktop.fr.md) · [Español](desktop.es.md) · [Português (Brasil)](desktop.pt_BR.md) · [Русский](desktop.ru.md) · **简体中文** · [हिन्दी](desktop.hi.md) · [العربية](desktop.ar.md)
 
+<img src="../assets/mascot/stickers/pandoudix-cozy.png" align="right" width="110" alt="Pandoudix"/>
+
 # 桌面环境
 
 随时可以使用 `roudix-switch <de>` 或图形界面 **Roudix Customizer**（`roudix-switcher` 软件包）切换桌面——无需单独的主机配置。该图形界面的功能已不止切换桌面：它现在在一个应用中涵盖了桌面、游戏（按应用开关）、编辑器、终端、浏览器、登录 Shell、文件管理器、聊天客户端（Discord/Matrix）和集成（keyring/portal 栈）。

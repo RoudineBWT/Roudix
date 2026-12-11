@@ -1,4 +1,4 @@
-[English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt_BR.md) · [Русский](README.ru.md) · **简体中文** · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
+[🇬🇧](README.md "English") · [🇫🇷](README.fr.md "Français") · [🇪🇸](README.es.md "Español") · [🇧🇷](README.pt_BR.md "Português (Brasil)") · [🇷🇺](README.ru.md "Русский") · **🇨🇳** · [🇮🇳](README.hi.md "हिन्दी") · [🇸🇦](README.ar.md "العربية")
 
 <div align="center">
 <img src="assets/logo/roudix-logo.png" width="250"/>
@@ -25,6 +25,18 @@
 
 ---
 
+## 快速开始
+
+| 我有… | 怎么做 |
+|-----|-----|
+| 一台全新的电脑 | 烧录 **Roudix ISO** 并按照图形安装器操作 → [安装 › 方案 A](docs/installation.zh_CN.md) |
+| 已安装 NixOS | `nix run "github:RoudineBWT/Roudix?dir=iso/roudix-installer"` → [方案 B](docs/installation.zh_CN.md) |
+| 想全部手动完成 | [手动安装](docs/installation.zh_CN.md) |
+
+安装完成后：`update` 拉取并重新构建，`roudix-switch <de>` 切换桌面，**Roudix Customizer** 无需接触 Nix 即可更改几乎所有其他设置。
+
+---
+
 ## 硬件
 
 | 组件 | 型号 |
@@ -39,19 +51,19 @@
 | 层 | 选择 |
 |-------|--------|
 | 操作系统 | Roudix (NixOS unstable) |
-| Kernel | CachyOS (内核变体请参见[功能](docs/features.md)或[安装](docs/installation.zh_CN.md)) |
-| Bootloader | Limine（默认） · systemd-boot |
-| Compositor | Niri （可滚动平铺） · Hyprland （动态平铺） · MangoWC · Umbriel （可滚动平铺，Noctalia 原生） |
+| Kernel | CachyOS（内核变体请参见[功能](docs/features.zh_CN.md)或[安装](docs/installation.zh_CN.md)） |
+| Bootloader | Limine (默认) · systemd-boot |
+| Compositor | Niri (可滚动平铺) · Hyprland (动态平铺) · MangoWC · Umbriel (可滚动平铺, Noctalia 原生) |
 | 图形 shell | Noctalia · Dux Shell · Caelestia |
-| 桌面环境 | KDE Plasma · Gnome |
-| 显示管理器 | DMS Greeter （仅 Dms） · Noctalia Greeter （仅 noctalia） · plasma-login-manager （仅 KDE） · GDM （仅 Gnome） |
-| 终端 | 可配置 (Ghossty, Kitty, Foot, Wzertem, Konsole, Ptyxis, Velocitty) |
+| 桌面环境 | KDE Plasma · GNOME · Cinnamon · COSMIC |
+| 显示管理器 | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · DMS Greeter (DMS / Caelestia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon) · cosmic-greeter (COSMIC) |
+| 终端 | 可配置 (Ghostty, Kitty, Alacritty, Foot, WezTerm, Konsole, Ptyxis, Velocitty) |
 | Shell | Fish · Bash |
-| 浏览器 | 可配置 (Brave, Helium, Vivaldi, Firefox, LibreWolf, Chromium, Zen Twilight) |
+| 浏览器 | 可配置 (Brave, Helium, Ardia, Vivaldi, Firefox, LibreWolf, Chromium, Ungoogled Chromium, Chrome, Edge — Zen 通过 `roudix.zen`) |
 | 文件管理器 | 可配置 (Nautilus, Thunar, Dolphin, Nemo) |
 | 编辑器 | 可配置 (Zed, VS Code, Neovim, 无) |
 | 聊天 | Discord (Vencord · vanilla · 无) + Matrix (Element · Cinny · 无) |
-| 音乐 | 可配置 (Spotify + Spicetify, YouTube Music Desktop, 无) |
+| 音乐 | 可配置 (Spotify + Spicetify, YouTube Music Desktop, Sonora, 无) |
 
 ---
 
@@ -59,11 +71,13 @@
 
 | | |
 |-|-|
-| 🖥️ [桌面与 shell](docs/desktop.md) | 切换合成器和图形 shell，个人覆盖配置 (Niri, Hyprland, GNOME, KDE) |
+| 🖥️ [桌面与 shell](docs/desktop.zh_CN.md) | 切换合成器和图形 shell，个人覆盖配置 (Niri, Hyprland, GNOME, KDE) |
 | ⚡ [别名与函数](docs/aliases.zh_CN.md) | 所有 shell 别名和函数 — `roudix-switch`, `roudix-shell-switch`, `rebuild`… |
 | 🚀 [安装](docs/installation.zh_CN.md) | 自动与手动安装指南 |
-| ✨ [功能](docs/features.md) | 按桌面环境划分的完整功能列表 |
+| ✨ [功能](docs/features.zh_CN.md) | 按桌面环境划分的完整功能列表 |
 | 🔄 [自动更新](docs/autoupdate.zh_CN.md) | 自动 git pull + 重新构建的配置 |
+| 🎛️ [Noctalia 模板](docs/noctalia.md) | 开箱即用的 Noctalia 状态栏 / 程序坞 / 小组件，可实时切换（英文） |
+| 🛡️ [Secure Boot 与 EAC](docs/secure-boot-eac.md) | 可选的 Secure Boot 与 Easy Anti-Cheat Linux v2 启动项（英文） |
 
 ---
 
@@ -71,138 +85,74 @@
 
 ```
 roudix/
-├── flake.nix                        # 输入与输出
-├── flake.lock
+├── flake.nix / flake.lock           # 输入与输出（每个 hosts/<name>/ 对应一个 nixosConfigurations 条目）
+├── version.nix / branding.nix       # Roudix OS 品牌信息（os-release、distroName）
+├── Justfile                         # 开发任务（`just ci`）
 ├── docs/                            # 文档
-│   ├── desktop.md                   # 桌面环境与图形 shell
-│   ├── aliases.md                   # Shell 别名与函数
-│   ├── installation.md              # 安装指南
-│   ├── features.md                  # 功能列表
-│   ├── features.fr.md               # 功能列表（法语）
-│   └── autoupdate.md                # 自动更新配置
+│   └── desktop / aliases / installation / features / autoupdate (.md + .<lang>.md) · noctalia.md · secure-boot-eac.md
 │
-├── hosts/
-│   └── roudix/                      # 单一主机 — 桌面环境由 roudix.desktop.type 选择
-│       ├── configuration.nix
-│       ├── username.nix             # 已加入 gitignore — 你的用户名（见安装）
-│       ├── local.nix                # 已加入 gitignore — 你个人的系统覆盖配置
-│       ├── local.nix.example        # 复制为 local.nix 即可开始
-│       └── hardware-configuration.nix
+├── hosts/                           # 每台机器一个目录 — 每个都会成为 nixosConfigurations.<name>
+│   ├── roudix/ · nixie/             # 通过 roudix.desktop.type 选择桌面环境
+│   │   ├── configuration.nix
+│   │   ├── username.nix             # 已 gitignore — 你的用户名（见安装说明）
+│   │   ├── local.nix                # 已 gitignore — 你的个人系统覆盖配置
+│   │   ├── local.nix.example        # 复制为 local.nix 即可开始
+│   │   ├── firewall.local.nix       # 已 gitignore — 由 roudix-firewall 生成
+│   │   └── hardware-configuration.nix  # 已 gitignore
 │
 ├── dotfiles/                        # 由 Home Manager 管理的原始配置文件
-│   ├── easyeffects/                 # EasyEffects 预设
-│   ├── fastfetch/
-│   │   └── roudix.txt               # fastfetch 的默认 Roudix ASCII 标志
-│   # niri/、niri-dms/ 已移除 — niri 配置现在完全
-│   # 由 Nix 原生管理（见下方 modules/home/desktop/niri/）。
-│   ├── hyprland/                    # Hyprland 配置（Lua）— 所有图形 shell 共用一棵目录树
+│   ├── easyeffects/ · fastfetch/    # EasyEffects 预设、fastfetch 徽标（roudix-ascii.txt）
+│   ├── hyprland/                    # Hyprland 配置（Lua）— 所有图形 shell 共用一棵配置树
 │   │   ├── hyprland.lua             # 入口：加载 config/ 中的模块
-│   │   └── config/
-│   │       ├── shell.lua            # 根据 ROUDIX_HYPR_SHELL 选择 shell（noctalia / dms / caelestia）
-│   │       ├── shells/              # 各 shell 的快捷键与集成（noctalia.lua、dms.lua、caelestia.lua）
-│   │       ├── binds/common.lua     # 所有 shell 共用的快捷键
-│   │       ├── rules/               # 窗口规则（common.lua、apps.lua、gaming.lua）
-│   │       ├── ws.lua               # 共享的工作区表（供 workspaces、binds 和 rules 使用）
-│   │       ├── workspaces.lua       # 工作区规则
-│   │       ├── monitors.lua / input.lua / layout.lua / decorations.lua / animations.lua
-│   │       ├── defaults.lua / colors.lua / environment.lua / autostart.lua / misc.lua
-│   │       └── nix-noctalia.lua     # 加载实时 Noctalia 主题（由 matugen 生成）
-│   │   # config/nix-plugins.lua 和 config/nix-apps.lua 由 Nix 生成（不在仓库中）
-│   └── perso/                       # 个人配置（已加入 gitignore）
+│   │   └── config/                  # shell.lua、shells/、binds/、rules/、ws.lua、monitors.lua…（nix-plugins.lua / nix-apps.lua 由 Nix 生成）
+│   └── perso/                       # 个人配置（已 gitignore）
+│
+├── iso/                             # Live ISO + 图形安装器
+│   └── roudix-installer/            # GTK4/libadwaita 安装器（disko、“已有 NixOS”模式、gettext 翻译）
+├── scripts/                         # CI / 工具（i18n.sh、release.sh、check-path-refs.py、ai-commit.py…）
 │
 ├── pkgs/
-│   ├── roudix-branding              # Roudix 品牌包
-│   ├── roudix-kernel-switcher       # Roudix Kernel Switcher 图形界面包
-│   ├── roudix-switcher/             # Roudix 设置图形界面（桌面、游戏、编辑器、终端、浏览器、shell、文件管理器、聊天、系统、集成）
-│   └──   roudix-scheduler-switcher    # Scheduler Switcher 图形界面包
+│   ├── roudix-branding / roudix-config / roudix-welcome
+│   ├── roudix-switcher/             # Roudix Customizer/Settings 图形界面（桌面、游戏、编辑器、终端、浏览器、shell、文件管理器、聊天、系统、集成）
+│   ├── roudix-kernel-switcher / roudix-scheduler-switcher / roudix-hw-sync
+│   ├── roudix-firewall/             # 防火墙图形界面（端口、受信任接口 → hosts/<host>/firewall.local.nix）
+│   ├── roudix-disk/ · roudix-store/ # 磁盘工具 · 软件中心（Nix + Flatpak）
+│   └── nemo-terminal/
 │
 └── modules/
+    ├── desktop-pkgs.nix             # niri/mango/umbriel/shell 软件包选择（nixpkgs 或 flake）
     ├── system/                      # NixOS 系统级模块
-    │   ├── desktop/                 # 桌面环境模块（NixOS 级）
-    │   │   ├── default.nix          # 桌面选项（roudix.desktop.type + roudix.desktop.shell）
-    │   │   └── niri.nix / hyprland.nix / gnome.nix / kde.nix / mangowc.nix / umbriel.nix
-    │   │
+    │   ├── desktop/                 # 每个桌面环境一个模块 + 共享桌面设置
+    │   │   ├── default.nix          # roudix.desktop.type / .shell / .latest
+    │   │   ├── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic .nix
+    │   │   └── keyboard.nix · icon-theme.nix · desktop-integration.nix
     │   ├── boot/                    # 引导程序、内核与 CPU
-    │   │   ├── boot.nix             # Limine/systemd-boot + 多系统启动项
-    │   │   ├── boot.local.nix       # 已加入 gitignore — 你个人的启动项
-    │   │   ├── boot.local.nix.example
-    │   │   ├── kernel.nix           # 内核变体选择 — CachyOS 变体 + 纯 nixpkgs
-    │   │   ├── cpu.nix              # Intel/AMD 微码 + i2c 模块
-    │   │   └── bootloader/          # Limine 壁纸资源
-    │   │
+    │   │   └── boot.nix · secure-boot.nix · boot.local.nix (gitignored) · kernel.nix · cpu.nix · bootloader/
     │   ├── apps/                    # 应用选择模块（每个对应一个 roudix.* 选项）
-    │   │   ├── apps.nix / appimage.nix / flatpak.nix / browser.nix / discord.nix
-    │   │   ├── telegram.nix / matrix.nix / mail-client.nix / music-player.nix
-    │   │   ├── video-player.nix / torrent-client.nix / password-manager.nix
-    │   │   └── filemanager.nix / editor.nix / terminal.nix / spicetify.nix / content-creation.nix
-    │   │
-    │   ├── virtualization/          # QEMU/KVM、容器、虚拟机客户机调整、Waydroid
-    │   │   └── virtualization.nix / containers.nix / vm-guest.nix / waydroid.nix
-    │   │
-    │   ├── rgb/                     # RGB 控制器路由
-    │   │   ├── default.nix          # roudix.rgb 选项（openlinkhub / openrgb / none）
-    │   │   └── openlinkhub.nix / openrgb.nix
-    │   │
-    │   ├── gaming/                  # Steam、Gamescope、ananicy-cpp、tuned-adm、SCX 调度器
-    │   │   └── gaming.nix / scx.nix
-    │   │
-    │   ├── gpu/                     # GPU 配置（AMD/NVIDIA/Intel/VM + mesa-git）
-    │   │
-    │   ├── autoupdate.nix       # 配置变更时自动 git pull + 重新构建
-    │   ├── binary-caches.nix    # Nix 二进制缓存（substituters + 受信任密钥）
-    │   ├── common.nix           # 共享的系统配置（所有主机）
-    │   ├── desktop-integration.nix  # 为裸合成器提供的密钥环 + xdg-desktop-portal 栈
-    │   ├── environment.nix      # 环境变量
-    │   ├── fstrim.nix           # SSD/NVMe 的 fstrim
-    │   ├── hosts-gta.nix        # BattlEye hosts 屏蔽（GTA 修复，可选）
-    │   ├── icon-theme.nix       # 系统级图标主题选择
-    │   ├── keyboard.nix         # 图形（Wayland）键盘布局/变体
-    │   ├── pipewire.nix         # PipeWire 音频 + rnnoise 降噪
-    │   ├── shell.nix            # 默认 shell（fish/bash）
-    │   ├── update.nix           # Flake 更新配置
-    │   ├── roudix-update.nix    # `update` 命令（pull + 重新构建 + Flatpak），脚本位于 roudix-update.sh，shell 补全位于 completions/
-    │   └── version.nix          # Roudix 系统品牌（os-release、distroName）
-    │   # 终端/文件管理器：通过 hosts/roudix/ 中的 local.nix 选择你喜欢的
+    │   │   └── browser/ communication/ creation/ media/ utilities/ apps.nix
+    │   ├── packaging/               # appimage.nix · flatpak.nix · store.nix
+    │   ├── nix/                     # Nix 设置、缓存、自动更新、`update` 命令
+    │   │   └── autoupdate.nix · binary-caches.nix · common.nix · update.nix · roudix-update.{nix,sh} · completions/
+    │   ├── core/                    # 环境、fstrim、默认 shell、调优（ZRAM/sysctl）
+    │   ├── audio/                   # pipewire.nix
+    │   ├── gaming/                  # Steam、Gamescope、Gaming Mode 会话、SCX、GTA hosts 修复
+    │   ├── gpu/                     # AMD / NVIDIA / Intel / 虚拟机 + mesa-git、降压
+    │   ├── rgb/                     # roudix.rgb（openlinkhub / openrgb / 无）
+    │   ├── power/                   # laptop.nix
+    │   └── virtualization/          # QEMU/KVM、容器、虚拟机客户端、Waydroid
     │
     └── home/                        # Home Manager 用户级模块
-        ├── common.nix               # 共享的 home 配置（所有用户和桌面环境）
-        ├── bash.nix                 # Bash shell 配置 + roudix-switch + roudix-shell-switch
-        ├── fastfetch.nix            # Fastfetch + fish 自动启动
-        ├── fish.nix                 # Fish shell + 别名 + roudix-switch + roudix-shell-switch
-        ├── gaming-home.nix          # 用户游戏软件包（proton、mangohud...）
-        ├── git.nix                  # Git 配置
-        ├── mangohud.nix             # MangoHud 覆盖层（各桌面环境共用）
-        ├── papirus-icon.nix         # Papirus 图标主题（各桌面环境共用）
-        ├── papirus-folders.nix      # Papirus 文件夹颜色配置（共用）
-        ├── tela-icon.nix            # Tela 图标主题（各桌面环境共用）
-        ├── spicetify.nix            # Spotify + Spicetify（Comfy 主题）
-        ├── ssh.nix                  # SSH + GitHub
-        ├── shell-modules.nix        # 共享的 shell 模块导入（noctalia、dms、caelestia）
-        └── desktop/                 # 每个桌面环境一个文件夹 — Home Manager 一侧，对应 modules/system/desktop/
-            ├── default.nix          # 无条件导入全部六个（每个内部都由 lib.mkIf 保护）
-            ├── gnome/
-            │   ├── default.nix      # 壁纸、主题、图标、光标
-            │   └── _extensions.nix  # GNOME 扩展 — 软件包、启用的 UUID、dconf 设置
-            ├── kde/default.nix      # plasma-manager 配置（壁纸、面板、锁屏）
-            ├── hyprland/default.nix # 感知 shell（noctalia/dms/caelestia）、插件、软件包
-            ├── mangowc/default.nix  # 生成的 mango config.conf/apps.conf、软件包
-            ├── niri/                # programs.niri.settings，按主题拆分，感知 shell
-            │   ├── default.nix      # 组装设置、实时主题 include、软件包
-            │   ├── _general.nix     # 环境、自动启动、光标（感知 shell）
-            │   ├── _animation.nix
-            │   ├── _input.nix
-            │   ├── _layout.nix
-            │   ├── _output.nix      # 输出 + 命名工作区
-            │   ├── _ws.nix          # 共享的工作区图标字形常量
-            │   ├── _rules-common.nix
-            │   ├── _rules-noctalia.nix / _rules-dms.nix
-            │   ├── _binds-noctalia.nix / _binds-dms.nix
-            │   └── _include-noctalia.nix / _include-dms.nix  # 将实时主题的 `include` 追加到 niri-flake 渲染出的配置中
-            └── umbriel/             # programs.umbriel.settings，按主题拆分（仅限 Noctalia）
-                ├── default.nix
-                ├── _general.nix / _appearance.nix / _animation.nix / _input.nix
-                ├── _layout.nix / _output.nix / _binds.nix / _rules.nix
-                └── _include-noctalia.nix  # 加载 noctalia.toml（Umbriel 原生的实时主题 include）
+        ├── common.nix               # 共享 home 配置
+        ├── local.nix                # 已 gitignore
+        ├── niri-custom.nix / umbriel-custom.nix / mango-custom.nix / hyprland-custom.nix  # 已 gitignore（个人合成器覆盖配置）
+        ├── shell/                   # bash/fish/fastfetch + roudix-switch / -kernel-switch / -shell-switch
+        ├── dev/                     # git、ssh、gitwatch（git.nix / ssh.nix 已 gitignore — 复制 .example）
+        ├── apps/                    # home 侧应用配置（browser/zen、media/spicetify、store…）
+        ├── theming/                 # GTK、图标（Papirus/Tela）、配色、MangoHud、终端主题
+        ├── gaming/                  # gaming-home.nix
+        └── desktop/                 # 每个桌面环境一个文件夹，镜像 modules/system/desktop/
+            ├── default.nix          # 导入全部八个（每个都由 lib.mkIf 保护）
+            └── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic
 ```
 
 ---
@@ -230,6 +180,20 @@ roudix/
 | nix-gaming-edge | [powerofthe69/nix-gaming-edge](https://github.com/powerofthe69/nix-gaming-edge) |
 | betterbird-nix | [TheAnachronism/betterbird-nix](https://github.com/TheAnachronism/betterbird-nix) |
 | cressida | [Ly-sec/Cressida](https://github.com/Ly-sec/Cressida) |
+| nixpkgs-master / nixpkgs-staging-next | [NixOS/nixpkgs](https://github.com/NixOS/nixpkgs) — 仅用于 nixpkgs 内核（`hardware.myKernelSource`） |
+| mango | [mangowm/mango](https://github.com/mangowm/mango) |
+| noctalia-greeter | [noctalia-dev/noctalia-greeter](https://github.com/noctalia-dev/noctalia-greeter) |
+| dank-greeter | [duxlabs-dev/dux-greeter](https://github.com/duxlabs-dev/dux-greeter) |
+| jovian | [Jovian-Experiments/Jovian-NixOS](https://github.com/Jovian-Experiments/Jovian-NixOS) — 仅 Decky Loader |
+| nixos-appstream-data | [vlinkz/nixos-appstream-data](https://github.com/vlinkz/nixos-appstream-data) — Roudix Store 目录 |
+| sonora | [sonorahq/sonora](https://github.com/sonorahq/sonora) |
+| roudix-icon-theme | [RoudineBWT/Roudix-icon-theme](https://github.com/RoudineBWT/Roudix-icon-theme) — Roudix 原生图标主题 |
+| roudix-wallpapers | [RoudineBWT/roudix-wallpapers](https://github.com/RoudineBWT/roudix-wallpapers) — 所有壁纸 |
+| luciole | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) — Noctalia 的文件管理器 |
+| bedrock-on-linux | [Wyze3306/BedrockOnLinux](https://github.com/Wyze3306/BedrockOnLinux) — 仅在 `roudix.gaming.apps.bedrock.enable` 时使用 |
+| lanzaboote | [nix-community/lanzaboote](https://github.com/nix-community/lanzaboote) — 搭配 systemd-boot 的 Secure Boot |
+| roudix-eac | [RoudineBWT/roudix-eac](https://github.com/RoudineBWT/roudix-eac) — 固定提交，仅在 `roudix.boot.eac.enable` 时使用 |
+
 ---
 
 ## 另见

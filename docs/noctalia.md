@@ -1,3 +1,5 @@
+<img src="../assets/mascot/stickers/pandoudix-fete.png" align="right" width="110" alt="Pandoudix"/>
+
 # Noctalia settings templates
 
 Roudix ships ready-made settings for the Noctalia shell (bar, widgets, dock,

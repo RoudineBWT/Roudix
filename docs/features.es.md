@@ -1,5 +1,7 @@
 [English](features.md) · [Français](features.fr.md) · **Español** · [Português (Brasil)](features.pt_BR.md) · [Русский](features.ru.md) · [简体中文](features.zh_CN.md) · [हिन्दी](features.hi.md) · [العربية](features.ar.md)
 
+<img src="../assets/mascot/stickers/pandoudix-gamer.png" align="right" width="110" alt="Pandoudix"/>
+
 # Funcionalidades
 
 ## Kernel y rendimiento

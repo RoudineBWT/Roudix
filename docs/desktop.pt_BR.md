@@ -1,5 +1,7 @@
 [English](desktop.md) · [Français](desktop.fr.md) · [Español](desktop.es.md) · **Português (Brasil)** · [Русский](desktop.ru.md) · [简体中文](desktop.zh_CN.md) · [हिन्दी](desktop.hi.md) · [العربية](desktop.ar.md)
 
+<img src="../assets/mascot/stickers/pandoudix-cozy.png" align="right" width="110" alt="Pandoudix"/>
+
 # Ambientes de desktop
 
 Troque de desktop a qualquer momento com `roudix-switch <de>` ou pela interface gráfica **Roudix Customizer** (pacote `roudix-switcher`) — sem precisar de um host separado. A interface foi além da simples troca de desktop: agora cobre Desktop, Gaming (chaves por aplicativo), Editor, Terminal, Navegador, Shell de login, Gerenciador de arquivos, Cliente de chat (Discord/Matrix) e Integração (pilha keyring/portal) em um único aplicativo.
@@ -18,7 +20,7 @@ Troque de desktop a qualquer momento com `roudix-switch <de>` ou pela interface 
 Para mudar de forma permanente, edite `hosts/roudix/local.nix`:
 
 ```nix
-roudix.desktop.type = "niri"; # "niri", "hyprland", "mangowc", "gnome", "kde", "cinnamon" ou "cosmic"
+roudix.desktop.type = "niri"; # "niri", "hyprland", "mangowc", "umbriel", "gnome", "kde", "cinnamon" ou "cosmic"
 ```
 
 Ou use a função do fish — ela edita a configuração e reconstrói em um único passo:

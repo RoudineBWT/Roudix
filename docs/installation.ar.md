@@ -1,5 +1,7 @@
 [English](installation.md) · [Français](installation.fr.md) · [Español](installation.es.md) · [Português (Brasil)](installation.pt_BR.md) · [Русский](installation.ru.md) · [简体中文](installation.zh_CN.md) · [हिन्दी](installation.hi.md) · **العربية**
 
+<img src="../assets/mascot/stickers/pandoudix-bonjour.png" align="right" width="110" alt="Pandoudix"/>
+
 # التثبيت
 
 هناك ثلاث طرق لتشغيل Roudix، بحسب نقطة انطلاقك:
@@ -125,7 +127,7 @@ cp modules/system/boot/boot.local.nix.example modules/system/boot/boot.local.nix
 { lib, ... }:
 {
   roudix.desktop.type = "niri";               # "niri" أو "hyprland" أو "mangowc" أو "umbriel" أو "gnome" أو "kde"
-  hardware.myGpu      = "amd";                # "amd" أو "nvidia" أو "intel"
+  hardware.myGpu      = "amd";                # "amd", "amd-igpu", "amd-legacy", "amd-terascale", "nvidia", "nouveau", "intel" or "vm" — roudix-hw-sync detects it
   hardware.myCpu      = "intel";              # "intel" أو "amd"
   hardware.myKernel        = "cachyos-lts-lto-v3"; # نواة xddxdd — تُستخدم عندما hardware.myGpu != "nvidia"
   hardware.myKernelChaotic = "cachyos";            # نواة Chaotic-Nyx — تُستخدم فقط عندما hardware.myGpu == "nvidia"

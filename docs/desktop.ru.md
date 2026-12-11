@@ -1,5 +1,7 @@
 [English](desktop.md) · [Français](desktop.fr.md) · [Español](desktop.es.md) · [Português (Brasil)](desktop.pt_BR.md) · **Русский** · [简体中文](desktop.zh_CN.md) · [हिन्दी](desktop.hi.md) · [العربية](desktop.ar.md)
 
+<img src="../assets/mascot/stickers/pandoudix-cozy.png" align="right" width="110" alt="Pandoudix"/>
+
 # Окружения рабочего стола
 
 Переключайте рабочий стол в любой момент командой `roudix-switch <de>` или через графический интерфейс **Roudix Customizer** (пакет `roudix-switcher`) — отдельный хост не нужен. Интерфейс вышел за рамки простого переключения рабочего стола: теперь в одном приложении собраны Рабочий стол, Игры (переключатели для отдельных приложений), Редактор, Терминал, Браузер, Оболочка входа, Файловый менеджер, Чат-клиент (Discord/Matrix) и Интеграция (стек keyring/portal).
@@ -18,7 +20,7 @@
 Чтобы изменить навсегда, отредактируйте `hosts/roudix/local.nix`:
 
 ```nix
-roudix.desktop.type = "niri"; # "niri", "hyprland", "mangowc", "gnome", "kde", "cinnamon" или "cosmic"
+roudix.desktop.type = "niri"; # "niri", "hyprland", "mangowc", "umbriel", "gnome", "kde", "cinnamon" или "cosmic"
 ```
 
 Или воспользуйтесь функцией fish — она правит конфигурацию и пересобирает систему за один шаг:

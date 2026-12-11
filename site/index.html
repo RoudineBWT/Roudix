@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roudix — NixOS pour jouer et créer</title>
+<meta name="description" content="Roudix : NixOS optimisé pour le gaming et la création. 8 bureaux, noyau CachyOS, Gaming Mode, outils de personnalisation graphiques.">
+<link rel="icon" href="assets/logo/roudix-logo.svg" type="image/svg+xml">
+<style>
+:root{--bg:#14100D;--card:#211A15;--text:#EADBCB;--muted:#A8978A;--line:#4A3B31;--pri:#FF8C42;--sec:#F2B05E;--onpri:#14100D;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#FBF3E8;--card:#F3E6D4;--text:#2A211B;--muted:#6E5E50;--line:#DCC8B0;--pri:#D9600F;--sec:#B8741A;--onpri:#fff;color-scheme:light}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--pri)}img{max-width:100%;height:auto}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:56px}
+nav b{display:flex;align-items:center;gap:8px;font-size:18px}nav b img{height:28px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:var(--text)}
+.sp{flex:1}
+.lang button{background:none;border:1px solid var(--line);color:var(--muted);padding:3px 9px;border-radius:6px;cursor:pointer;font:inherit;font-size:13px}
+.lang button[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.hero{text-align:center;padding:64px 0 40px}
+.hero img.logo{width:170px}
+h1{font-size:clamp(34px,6vw,56px);margin:12px 0 8px;line-height:1.1}
+.hero p.tag{font-size:clamp(17px,2.4vw,22px);color:var(--sec);margin:0 auto 8px;max-width:640px}
+.hero p.sub{color:var(--muted);margin:0 0 26px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;margin:4px}
+.btn.p{background:var(--pri);color:var(--onpri)}.btn.s{border:1px solid var(--line);color:var(--text)}
+.btn:hover{filter:brightness(1.1)}
+.shot{margin:40px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #0006}
+.shot img{display:block;width:100%}
+section{padding:56px 0}
+h2{font-size:30px;margin:0 0 8px}.lead{color:var(--muted);margin:0 0 28px;max-width:640px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+.card .i{font-size:24px;display:block;margin-bottom:6px}
+.gal{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gal img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.gal figcaption{padding:10px 14px;color:var(--muted);font-size:14px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:14px;margin:10px 0 0}
+.steps .card h3 span{color:var(--pri)}
+.docs{display:flex;flex-wrap:wrap;gap:10px}
+.docs a{border:1px solid var(--line);border-radius:999px;padding:6px 16px;text-decoration:none;font-size:14px;color:var(--text)}
+.docs a:hover{border-color:var(--pri)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px;text-align:center}
+footer img{height:70px;display:block;margin:0 auto 8px}
+@media (max-width:640px){nav .links{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<b><img src="assets/logo/roudix-logo.svg" alt="">Roudix</b>
+<span class="links"><a href="#features" data-fr="Fonctionnalités" data-en="Features">Fonctionnalités</a></span>
+<span class="links"><a href="#install" data-fr="Installation" data-en="Install">Installation</a></span>
+<span class="links"><a href="#docs">Docs</a></span>
+<span class="sp"></span>
+<span class="lang"><button data-l="fr" aria-pressed="true">FR</button> <button data-l="en" aria-pressed="false">EN</button></span>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<img class="logo" src="assets/logo/roudix-logo.png" alt="Logo Roudix">
+<h1>Roudix</h1>
+<p class="tag" data-fr="NixOS optimisé pour jouer et créer — ton bureau, ton kernel, tes règles." data-en="NixOS tuned for gaming and creating — your desktop, your kernel, your rules.">NixOS optimisé pour jouer et créer — ton bureau, ton kernel, tes règles.</p>
+<p class="sub" data-fr="8 bureaux · Kernel CachyOS · Gaming Mode · outils de personnalisation graphiques" data-en="8 desktops · CachyOS kernel · Gaming Mode · graphical customization tools">8 bureaux · Kernel CachyOS · Gaming Mode · outils de personnalisation graphiques</p>
+<a class="btn p" href="https://pub-4f0391d93cb141a491829b0dc28c73aa.r2.dev/roudix-latest.iso" data-fr="Télécharger l’ISO" data-en="Download the ISO">Télécharger l’ISO</a>
+<a class="btn s" href="https://github.com/RoudineBWT/Roudix">GitHub</a>
+<div class="shot"><img src="assets/screenshot/preview.png" alt="Aperçu de Roudix"></div>
+</div></header>
+
+<section id="features"><div class="wrap">
+<h2 data-fr="Tout ce qu’il faut, déjà réglé" data-en="Everything you need, already set up">Tout ce qu’il faut, déjà réglé</h2>
+<p class="lead" data-fr="Roudix part de NixOS unstable et ajoute une configuration prête à l’emploi, modifiable sans écrire de Nix." data-en="Roudix starts from NixOS unstable and adds a ready-to-use setup you can change without writing Nix.">Roudix part de NixOS unstable et ajoute une configuration prête à l’emploi, modifiable sans écrire de Nix.</p>
+<div class="grid">
+<div class="card"><span class="i">🖥️</span><h3 data-fr="8 bureaux" data-en="8 desktops">8 bureaux</h3><p data-fr="Niri, Hyprland, MangoWC, Umbriel, KDE Plasma, GNOME, Cinnamon et COSMIC. Change avec une commande : roudix-switch." data-en="Niri, Hyprland, MangoWC, Umbriel, KDE Plasma, GNOME, Cinnamon and COSMIC. Switch with one command: roudix-switch.">Niri, Hyprland, MangoWC, Umbriel, KDE Plasma, GNOME, Cinnamon et COSMIC. Change avec une commande : roudix-switch.</p></div>
+<div class="card"><span class="i">🎮</span><h3>Gaming Mode</h3><p data-fr="Session Steam façon Steam Deck avec Gamescope, démarrage automatique possible, ordonnanceurs SCX." data-en="Steam Deck-style session with Gamescope, optional autostart, SCX schedulers.">Session Steam façon Steam Deck avec Gamescope, démarrage automatique possible, ordonnanceurs SCX.</p></div>
+<div class="card"><span class="i">⚡</span><h3 data-fr="Kernel CachyOS" data-en="CachyOS kernel">Kernel CachyOS</h3><p data-fr="Choisis ta variante de noyau et ton ordonnanceur depuis une interface graphique." data-en="Pick your kernel variant and scheduler from a graphical tool.">Choisis ta variante de noyau et ton ordonnanceur depuis une interface graphique.</p></div>
+<div class="card"><span class="i">🎛️</span><h3>Roudix Customizer</h3><p data-fr="Bureau, navigateur, terminal, éditeur, chat, shell… presque tout se règle sans toucher à Nix." data-en="Desktop, browser, terminal, editor, chat, shell… almost everything is set without touching Nix.">Bureau, navigateur, terminal, éditeur, chat, shell… presque tout se règle sans toucher à Nix.</p></div>
+<div class="card"><span class="i">🛍️</span><h3 data-fr="Boutique logicielle" data-en="Software store">Boutique logicielle</h3><p data-fr="Un centre de logiciels pour Nix et Flatpak, plus un pare-feu et un outil de disques graphiques." data-en="A software center for Nix and Flatpak, plus graphical firewall and disk tools.">Un centre de logiciels pour Nix et Flatpak, plus un pare-feu et un outil de disques graphiques.</p></div>
+<div class="card"><span class="i">🛡️</span><h3 data-fr="Secure Boot & EAC" data-en="Secure Boot & EAC">Secure Boot & EAC</h3><p data-fr="Secure Boot optionnel et entrée de démarrage Easy Anti-Cheat Linux v2." data-en="Optional Secure Boot and an Easy Anti-Cheat Linux v2 boot entry.">Secure Boot optionnel et entrée de démarrage Easy Anti-Cheat Linux v2.</p></div>
+<div class="card"><span class="i">🔄</span><h3 data-fr="Mises à jour simples" data-en="Easy updates">Mises à jour simples</h3><p data-fr="La commande update tire la config et rebuild. Mise à jour automatique en option." data-en="The update command pulls the config and rebuilds. Automatic updates are optional.">La commande update tire la config et rebuild. Mise à jour automatique en option.</p></div>
+<div class="card"><span class="i">🌍</span><h3 data-fr="8 langues" data-en="8 languages">8 langues</h3><p data-fr="Documentation et installateur traduits : EN, FR, ES, PT-BR, RU, ZH, HI, AR." data-en="Docs and installer translated: EN, FR, ES, PT-BR, RU, ZH, HI, AR.">Documentation et installateur traduits : EN, FR, ES, PT-BR, RU, ZH, HI, AR.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2 data-fr="Aperçu" data-en="Preview">Aperçu</h2>
+<p class="lead" data-fr="Quelques bureaux et outils fournis avec Roudix." data-en="A few of the desktops and tools shipped with Roudix.">Quelques bureaux et outils fournis avec Roudix.</p>
+<div class="gal">
+<figure><img loading="lazy" src="assets/screenshot/gnome.png" alt="GNOME"><figcaption>GNOME</figcaption></figure>
+<figure><img loading="lazy" src="assets/screenshot/kde-plasma.png" alt="KDE Plasma"><figcaption>KDE Plasma</figcaption></figure>
+<figure><img loading="lazy" src="assets/screenshot/cosmic.png" alt="COSMIC"><figcaption>COSMIC</figcaption></figure>
+<figure><img loading="lazy" src="assets/screenshot/roudix-switcher.png" alt="Roudix Customizer"><figcaption>Roudix Customizer</figcaption></figure>
+<figure><img loading="lazy" src="assets/screenshot/roudix-store-nix.png" alt="Roudix Store"><figcaption data-fr="Boutique logicielle" data-en="Software store">Boutique logicielle</figcaption></figure>
+<figure><img loading="lazy" src="assets/screenshot/roudix-kernel-switcher.png" alt="Kernel switcher"><figcaption data-fr="Sélecteur de kernel" data-en="Kernel switcher">Sélecteur de kernel</figcaption></figure>
+</div></div></section>
+
+<section id="install"><div class="wrap">
+<h2 data-fr="Installer Roudix" data-en="Install Roudix">Installer Roudix</h2>
+<p class="lead" data-fr="Trois chemins selon ton point de départ." data-en="Three paths depending on where you start.">Trois chemins selon ton point de départ.</p>
+<div class="grid steps">
+<div class="card"><h3><span>A ·</span> <span data-fr="PC vierge" data-en="Blank PC" style="color:inherit">PC vierge</span></h3><p data-fr="Flashe l’ISO Roudix sur une clé USB et suis l’installateur graphique, partitionnement inclus." data-en="Flash the Roudix ISO to a USB stick and follow the graphical installer, partitioning included.">Flashe l’ISO Roudix sur une clé USB et suis l’installateur graphique, partitionnement inclus.</p></div>
+<div class="card"><h3><span>B ·</span> <span data-fr="NixOS déjà installé" data-en="NixOS already installed" style="color:inherit">NixOS déjà installé</span></h3><p data-fr="Lance l’installateur par-dessus ton système :" data-en="Run the installer on top of your system:">Lance l’installateur par-dessus ton système :</p><pre>nix run "github:RoudineBWT/Roudix?dir=iso/roudix-installer"</pre></div>
+<div class="card"><h3><span>C ·</span> <span data-fr="À la main" data-en="By hand" style="color:inherit">À la main</span></h3><p data-fr="Contrôle total, étape par étape, avec le guide d’installation manuelle." data-en="Full control, step by step, with the manual installation guide.">Contrôle total, étape par étape, avec le guide d’installation manuelle.</p></div>
+</div>
+<p style="margin-top:22px"><a class="btn p" href="https://github.com/RoudineBWT/Roudix/blob/main/docs/installation.fr.md" data-fr="Guide d’installation" data-en="Installation guide">Guide d’installation</a></p>
+</div></section>
+
+<section id="docs"><div class="wrap">
+<h2>Documentation</h2>
+<div class="docs" style="margin-top:14px">
+<a href="https://github.com/RoudineBWT/Roudix/blob/main/docs/desktop.fr.md" data-fr="Bureaux & shells" data-en="Desktops & shells">Bureaux & shells</a>
+<a href="https://github.com/RoudineBWT/Roudix/blob/main/docs/features.fr.md" data-fr="Fonctionnalités" data-en="Features">Fonctionnalités</a>
+<a href="https://github.com/RoudineBWT/Roudix/blob/main/docs/aliases.fr.md" data-fr="Alias & fonctions" data-en="Aliases & functions">Alias & fonctions</a>
+<a href="https://github.com/RoudineBWT/Roudix/blob/main/docs/autoupdate.fr.md" data-fr="Mise à jour auto" data-en="Auto-update">Mise à jour auto</a>
+<a href="https://github.com/RoudineBWT/Roudix/blob/main/docs/noctalia.md">Noctalia</a>
+<a href="https://github.com/RoudineBWT/Roudix/blob/main/docs/secure-boot-eac.md">Secure Boot & EAC</a>
+<a href="https://github.com/RoudineBWT/Roudix/blob/main/CHANGELOG.md">Changelog</a>
+</div></div></section>
+
+<footer><div class="wrap">
+<img src="assets/mascot/pandoudix-wave.png" alt="Pandoudix">
+<div>Roudix · <a href="https://github.com/RoudineBWT/Roudix/blob/main/LICENSE" data-fr="Licence" data-en="License">Licence</a> · <a href="https://github.com/RoudineBWT/Roudix">GitHub</a></div>
+</div></footer>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.lang button');
+  function set(l){
+    document.documentElement.lang=l;
+    document.querySelectorAll('[data-'+l+']').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
+    document.querySelectorAll('a[href*="docs/"][href$=".fr.md"]').forEach(function(a){
+      a.href=a.href.replace(/\.(fr|en)\.md$/,'.fr.md');
+      if(l==='en')a.href=a.href.replace('.fr.md','.md');
+    });
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+    try{localStorage.setItem('roudix-lang',l)}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+  var s=null;try{s=localStorage.getItem('roudix-lang')}catch(e){}
+  var l=s||((navigator.language||'fr').slice(0,2)==='fr'?'fr':'en');
+  if(l!=='fr')set(l);
+})();
+</script>
+</body>
+</html>

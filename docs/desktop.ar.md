@@ -1,5 +1,7 @@
 [English](desktop.md) · [Français](desktop.fr.md) · [Español](desktop.es.md) · [Português (Brasil)](desktop.pt_BR.md) · [Русский](desktop.ru.md) · [简体中文](desktop.zh_CN.md) · [हिन्दी](desktop.hi.md) · **العربية**
 
+<img src="../assets/mascot/stickers/pandoudix-cozy.png" align="right" width="110" alt="Pandoudix"/>
+
 # بيئات سطح المكتب
 
 بدّل سطح المكتب في أي وقت باستخدام `roudix-switch <de>` أو عبر الواجهة الرسومية **Roudix Customizer** (الحزمة `roudix-switcher`) — دون الحاجة إلى مضيف (host) منفصل. لم تعد هذه الواجهة تقتصر على تبديل سطح المكتب: فهي تغطي الآن في تطبيق واحد سطح المكتب، والألعاب (مفاتيح تبديل لكل تطبيق)، والمحرّر، والطرفية، والمتصفح، وصدفة تسجيل الدخول، ومدير الملفات، وعميل الدردشة (Discord/Matrix)، والتكامل (حزمة keyring/portal).

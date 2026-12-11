@@ -1,5 +1,7 @@
 [English](aliases.md) · [Français](aliases.fr.md) · [Español](aliases.es.md) · [Português (Brasil)](aliases.pt_BR.md) · [Русский](aliases.ru.md) · **简体中文** · [हिन्दी](aliases.hi.md) · [العربية](aliases.ar.md)
 
+<img src="../assets/mascot/stickers/pandoudix-miam.png" align="right" width="110" alt="Pandoudix"/>
+
 # 别名与函数
 
 ## 随处可用

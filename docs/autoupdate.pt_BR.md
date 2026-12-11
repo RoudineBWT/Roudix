@@ -1,5 +1,7 @@
 [English](autoupdate.md) · [Français](autoupdate.fr.md) · [Español](autoupdate.es.md) · **Português (Brasil)** · [Русский](autoupdate.ru.md) · [简体中文](autoupdate.zh_CN.md) · [हिन्दी](autoupdate.hi.md) · [العربية](autoupdate.ar.md)
 
+<img src="../assets/mascot/stickers/pandoudix-sleepy.png" align="right" width="110" alt="Pandoudix"/>
+
 # Atualização automática
 
 Quando `roudix.autoupdate.enable = true`, o sistema consulta o GitHub a cada hora (e 5 min depois da inicialização).

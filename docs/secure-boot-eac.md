@@ -1,3 +1,5 @@
+<img src="../assets/mascot/stickers/pandoudix-confus.png" align="right" width="110" alt="Pandoudix"/>
+
 # Secure Boot, TPM 2.0 and EAC Linux v2
 
 Everything on this page is **opt-in and off by default**. A machine without
