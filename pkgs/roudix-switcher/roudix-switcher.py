@@ -1061,6 +1061,7 @@ GAMING_EXTRAS = [
     {"id": "gtaFix",  "name": tr("GTA Online hosts fix"),     "key": "roudix.hosts.gtaFix.enable",   "default": False},
     {"id": "millennium", "name": tr("Millennium (modded Steam client: themes and plugins)"), "key": "roudix.gaming.steam.millennium.enable", "default": False},
     {"id": "gamescopeSession", "name": tr("“Steam (Gaming Mode)” session (gamescope, niri/umbriel/gnome/kde)"), "key": "roudix.gaming.gamescopeSession.enable", "default": False},
+    {"id": "gamescopeAutoStart", "name": tr("Boot straight into Gaming Mode (Steam Deck style, no login screen)"), "key": "roudix.gaming.gamescopeSession.autoStart", "default": False},
     {"id": "decky", "name": tr("Decky Loader (Steam plugins, compiled on first rebuild)"), "key": "roudix.gaming.gamescopeSession.decky.enable", "default": False},
     {"id": "gamescopeHdr", "name": tr("HDR in the Gaming Mode session (turn off without an HDR display, or if games misbehave)"), "key": "roudix.gaming.gamescopeSession.hdr.enable", "default": True},
 ]
