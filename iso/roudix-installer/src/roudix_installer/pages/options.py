@@ -1,7 +1,9 @@
 from gi.repository import Adw, Gtk
 
 from roudix_installer import existing_nixos, host_defaults, host_profile, multiboot
-from roudix_installer.state import LEGACY_KERNEL, WAYLAND_POOR_DESKTOP, valid_username, wayland_poor_gpu
+from roudix_installer.state import (
+    GAMING_MODE_DESKTOPS, LEGACY_KERNEL, WAYLAND_POOR_DESKTOP, valid_username, wayland_poor_gpu,
+)
 from roudix_installer.hardware_detect import detect_cpu, detect_gpu, detect_laptop, detect_nvidia_legacy_branch, detect_thinkpad, detect_vm, detect_main_screen, detect_screen_count, is_bios_boot
 from roudix_installer.i18n import tr, tr_noop
 from roudix_installer.ui_helpers import page_with_header
@@ -449,6 +451,20 @@ class OptionsPage(Adw.NavigationPage):
         )
         self.millennium_row.set_active(state.gaming_steam_millennium)
         sys_group.add(self.millennium_row)
+
+        self.gamescope_session_row = Adw.SwitchRow(
+            title=tr("“Steam (Gaming Mode)” session (Steam Big Picture in gamescope)"),
+            subtitle=tr("Pick it on the login screen — your desktop stays available"),
+        )
+        self.gamescope_session_row.set_active(state.gaming_gamescope_session)
+        sys_group.add(self.gamescope_session_row)
+
+        self.gamescope_autostart_row = Adw.SwitchRow(
+            title=tr("Boot straight into Gaming Mode (Steam Deck style, no login screen)"),
+            subtitle=tr("Needs the Gaming Mode session above"),
+        )
+        self.gamescope_autostart_row.set_active(state.gaming_gamescope_autostart)
+        sys_group.add(self.gamescope_autostart_row)
 
         self.gaming_apps_rows = {}
         for attr, title, default in (
@@ -933,6 +949,8 @@ class OptionsPage(Adw.NavigationPage):
             "notify::active", lambda *_: self._sync_content_creation_rows()
         )
         self.gaming_row.connect("notify::active", lambda *_: self._sync_ananicy_row())
+        self.desktop_row.connect("notify::selected", lambda *_: self._sync_ananicy_row())
+        self.gamescope_session_row.connect("notify::active", lambda *_: self._sync_ananicy_row())
         self.autoupdate_row.connect(
             "notify::active", lambda *_: self._sync_autoupdate_row()
         )
@@ -985,6 +1003,8 @@ class OptionsPage(Adw.NavigationPage):
         "vm_guest_row": ["roudix.vmGuest.enable"], "gaming_row": ["roudix.gaming.enable"],
         "ananicy_row": ["roudix.gaming.ananicy.enable"],
         "millennium_row": ["roudix.gaming.steam.millennium.enable"],
+        "gamescope_session_row": ["roudix.gaming.gamescopeSession.enable"],
+        "gamescope_autostart_row": ["roudix.gaming.gamescopeSession.autoStart"],
         "mesa_git_row": ["roudix.mesa.useGit"], "mesa_git_source_row": ["roudix.mesa.gitSource"],
         "timezone_row": ["time.timeZone"],
         "locale_row": ["i18n.defaultLocale"], "keymap_row": ["console.keyMap"],
@@ -1031,7 +1051,7 @@ class OptionsPage(Adw.NavigationPage):
         "hw_group": ["gpu_row", "nvidia_laptop_row", "laptop_row", "laptop_backend_row", "thinkpad_row", "undervolt_row", "cpu_row", "kernel_row", "nvidia_kernel_source_row", "nvidia_driver_source_row", "nvidia_legacy_row", "nvidia_legacy_branch_row", "nvidia_open_row", "nvidia_beta_row"],
         "browser_group": ["browser_row", "brave_variant_row", "zen_row", "zen_variant_row", "zen_mods_row", "zen_sine_row", "zen_sine_mods_row"],
         "desktop_group": ["desktop_row", "shell_row", "latest_de_row", "latest_shell_row", "latest_note", "default_shell_row", "terminal_row", "file_manager_row", "editor_row", "desktop_integration_row"],
-        "sys_group": ["vm_guest_row", "gaming_row", "ananicy_row", "millennium_row", "mesa_git_row", "mesa_git_source_row", "timezone_row", "locale_row", "keymap_row", "gfx_keyboard_row"],
+        "sys_group": ["vm_guest_row", "gaming_row", "ananicy_row", "millennium_row", "gamescope_session_row", "gamescope_autostart_row", "mesa_git_row", "mesa_git_source_row", "timezone_row", "locale_row", "keymap_row", "gfx_keyboard_row"],
         "rgb_group": ["rgb_row", "memory_rgb_row", "memory_type_row", "memory_smbus_row", "memory_sku_row"],
         "extra_group": ["gta_fix_row", "flatpak_row", "virt_row", "autoupdate_row", "autoupdate_interval_row", "branch_row", "bootloader_row", "plymouth_row", "boot_aspect_row", "boot_resolution_row", "secure_boot_row", "eac_row", "eac_vendor_row", "matrix_row", "discord_row", "telegram_row", "video_player_row", "torrent_client_row", "music_player_row", "mail_client_row", "password_manager_row", "office_row", "office_dictionaries_row", "printing_enable_row", "printing_scanners_row", "vpn_openvpn_row", "waydroid_row"],
         "apps_group": ["app_gimp_row", "app_inkscape_row", "spicetify_theme_row", "spicetify_color_scheme_row", "spicetify_adblock_row", "spicetify_hide_podcasts_row", "spicetify_marketplace_row", "app_songrec_row", "app_easyeffects_row", "app_signal_row", "app_zapzap_row", "app_fluxer_row", "app_fluxer_channel_row", "app_cressida_row"],
@@ -1404,6 +1424,12 @@ class OptionsPage(Adw.NavigationPage):
     def _sync_ananicy_row(self):
         self.ananicy_row.set_visible(self.gaming_row.get_active())
         self.millennium_row.set_visible(self.gaming_row.get_active())
+        # Gaming Mode only exists on some desktops (an assertion fails the build elsewhere).
+        gaming_mode = (self.gaming_row.get_active()
+                       and self._selected_value(self.desktop_row) in GAMING_MODE_DESKTOPS)
+        self.gamescope_session_row.set_visible(gaming_mode)
+        self.gamescope_autostart_row.set_visible(gaming_mode)
+        self.gamescope_autostart_row.set_sensitive(self.gamescope_session_row.get_active())
         for row in self.gaming_apps_rows.values():
             row.set_visible(self.gaming_row.get_active())
 
@@ -1506,6 +1532,8 @@ class OptionsPage(Adw.NavigationPage):
         s.gaming = self.gaming_row.get_active()
         s.ananicy_enable = self.ananicy_row.get_active()
         s.gaming_steam_millennium = self.millennium_row.get_active()
+        s.gaming_gamescope_session = self.gamescope_session_row.get_active()
+        s.gaming_gamescope_autostart = self.gamescope_autostart_row.get_active()
         s.gaming_apps_lutris = self.gaming_apps_rows["lutris"].get_active()
         s.gaming_apps_heroic = self.gaming_apps_rows["heroic"].get_active()
         s.gaming_apps_faugus = self.gaming_apps_rows["faugus"].get_active()

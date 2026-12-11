@@ -899,3 +899,15 @@ msgstr "未找到 roudix-eac-reboot。请改为在终端中运行 `sudo eac-rebo
 
 msgid "Save your work first. The computer restarts once into the “NixOS EAC” entry; the next restart goes back to your normal system."
 msgstr "请先保存你的工作。电脑将重启一次进入“NixOS EAC”启动项;下一次重启会回到你的常用系统。"
+
+msgid "“Steam (Gaming Mode)” session (Steam Big Picture in gamescope)"
+msgstr "“Steam (Gaming Mode)”会话（gamescope 中的 Steam Big Picture）"
+
+msgid "Pick it on the login screen — your desktop stays available"
+msgstr "在登录界面选择它——桌面环境仍然可用"
+
+msgid "Boot straight into Gaming Mode (Steam Deck style, no login screen)"
+msgstr "直接启动进入 Gaming Mode（类似 Steam Deck，无登录界面）"
+
+msgid "Needs the Gaming Mode session above"
+msgstr "需要上面的 Gaming Mode 会话"

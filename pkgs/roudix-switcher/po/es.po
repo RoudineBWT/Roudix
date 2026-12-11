@@ -955,6 +955,12 @@ msgid "“Steam (Gaming Mode)” session (gamescope, niri/umbriel/gnome/kde)"
 msgstr "Sesión «Steam (Gaming Mode)» (gamescope, niri/umbriel/gnome/kde)"
 
 #: roudix-switcher.py
+msgid "Boot straight into Gaming Mode (Steam Deck style, no login screen)"
+msgstr ""
+"Arrancar directamente en Gaming Mode (estilo Steam Deck, sin pantalla de "
+"inicio de sesión)"
+
+#: roudix-switcher.py
 msgid "Decky Loader (Steam plugins, compiled on first rebuild)"
 msgstr ""
 "Decky Loader (plugins de Steam, compilado en la primera reconstrucción)"

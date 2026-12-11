@@ -1291,6 +1291,22 @@ msgid "Unofficial mod — off = stock Steam"
 msgstr "Mod não oficial — desativado = Steam original"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "“Steam (Gaming Mode)” session (Steam Big Picture in gamescope)"
+msgstr "Sessão “Steam (Gaming Mode)” (Steam Big Picture no gamescope)"
+
+#: src/roudix_installer/pages/options.py
+msgid "Pick it on the login screen — your desktop stays available"
+msgstr "Escolha-a na tela de login — a área de trabalho continua disponível"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Boot straight into Gaming Mode (Steam Deck style, no login screen)"
+msgstr "Iniciar direto no Gaming Mode (estilo Steam Deck, sem tela de login)"
+
+#: src/roudix_installer/pages/options.py
+msgid "Needs the Gaming Mode session above"
+msgstr "Requer a sessão Gaming Mode acima"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Lutris"
 msgstr "Lutris"
 

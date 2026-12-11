@@ -519,3 +519,17 @@ msgstr "Même disposition, avec le nombre de paquets nix + flatpak"
 
 msgid "Red panda head, multi-colour"
 msgstr "Tête de panda roux, multicolore"
+
+msgid "“Steam (Gaming Mode)” session (Steam Big Picture in gamescope)"
+msgstr "Session « Steam (Gaming Mode) » (Steam Big Picture dans gamescope)"
+
+msgid "Pick it on the login screen — your desktop stays available"
+msgstr "À choisir sur l'écran de connexion — le bureau reste disponible"
+
+msgid "Boot straight into Gaming Mode (Steam Deck style, no login screen)"
+msgstr ""
+"Démarrer directement en Gaming Mode (façon Steam Deck, sans écran de "
+"connexion)"
+
+msgid "Needs the Gaming Mode session above"
+msgstr "Nécessite la session Gaming Mode ci-dessus"
