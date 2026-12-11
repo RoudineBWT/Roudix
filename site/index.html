@@ -45,6 +45,11 @@ pre{background:var(--card);border:1px solid var(--line);border-radius:10px;paddi
 .docs{display:flex;flex-wrap:wrap;gap:10px}
 .docs a{border:1px solid var(--line);border-radius:999px;padding:6px 16px;text-decoration:none;font-size:14px;color:var(--text)}
 .docs a:hover{border-color:var(--pri)}
+.apps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.app{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.app picture{display:block;flex:none;width:52px;height:52px}.app img{display:block;width:52px;height:52px}.app h3{margin:0;font-size:16px}.app p{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.4}
+.repo{display:block;text-decoration:none;color:inherit}.repo:hover{border-color:var(--pri)}
+.repo code{color:var(--pri);font-size:13px}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px;text-align:center}
 footer img{height:70px;display:block;margin:0 auto 8px}
 @media (max-width:640px){nav .links{display:none}}
@@ -75,25 +80,36 @@ footer img{height:70px;display:block;margin:0 auto 8px}
 <p class="lead" data-fr="Roudix part de NixOS unstable et ajoute une configuration prête à l’emploi, modifiable sans écrire de Nix." data-en="Roudix starts from NixOS unstable and adds a ready-to-use setup you can change without writing Nix.">Roudix part de NixOS unstable et ajoute une configuration prête à l’emploi, modifiable sans écrire de Nix.</p>
 <div class="grid">
 <div class="card"><span class="i">🖥️</span><h3 data-fr="8 bureaux" data-en="8 desktops">8 bureaux</h3><p data-fr="Niri, Hyprland, MangoWC, Umbriel, KDE Plasma, GNOME, Cinnamon et COSMIC. Change avec une commande : roudix-switch." data-en="Niri, Hyprland, MangoWC, Umbriel, KDE Plasma, GNOME, Cinnamon and COSMIC. Switch with one command: roudix-switch.">Niri, Hyprland, MangoWC, Umbriel, KDE Plasma, GNOME, Cinnamon et COSMIC. Change avec une commande : roudix-switch.</p></div>
-<div class="card"><span class="i">🎮</span><h3>Gaming Mode</h3><p data-fr="Session Steam façon Steam Deck avec Gamescope, démarrage automatique possible, ordonnanceurs SCX." data-en="Steam Deck-style session with Gamescope, optional autostart, SCX schedulers.">Session Steam façon Steam Deck avec Gamescope, démarrage automatique possible, ordonnanceurs SCX.</p></div>
-<div class="card"><span class="i">⚡</span><h3 data-fr="Kernel CachyOS" data-en="CachyOS kernel">Kernel CachyOS</h3><p data-fr="Choisis ta variante de noyau et ton ordonnanceur depuis une interface graphique." data-en="Pick your kernel variant and scheduler from a graphical tool.">Choisis ta variante de noyau et ton ordonnanceur depuis une interface graphique.</p></div>
-<div class="card"><span class="i">🎛️</span><h3>Roudix Customizer</h3><p data-fr="Bureau, navigateur, terminal, éditeur, chat, shell… presque tout se règle sans toucher à Nix." data-en="Desktop, browser, terminal, editor, chat, shell… almost everything is set without touching Nix.">Bureau, navigateur, terminal, éditeur, chat, shell… presque tout se règle sans toucher à Nix.</p></div>
-<div class="card"><span class="i">🛍️</span><h3 data-fr="Boutique logicielle" data-en="Software store">Boutique logicielle</h3><p data-fr="Un centre de logiciels pour Nix et Flatpak, plus un pare-feu et un outil de disques graphiques." data-en="A software center for Nix and Flatpak, plus graphical firewall and disk tools.">Un centre de logiciels pour Nix et Flatpak, plus un pare-feu et un outil de disques graphiques.</p></div>
-<div class="card"><span class="i">🛡️</span><h3 data-fr="Secure Boot & EAC" data-en="Secure Boot & EAC">Secure Boot & EAC</h3><p data-fr="Secure Boot optionnel et entrée de démarrage Easy Anti-Cheat Linux v2." data-en="Optional Secure Boot and an Easy Anti-Cheat Linux v2 boot entry.">Secure Boot optionnel et entrée de démarrage Easy Anti-Cheat Linux v2.</p></div>
+<div class="card"><span class="i">🎮</span><h3 data-fr="Gaming Mode" data-en="Gaming Mode">Gaming Mode</h3><p data-fr="Session Steam façon Steam Deck avec Gamescope et démarrage automatique en option. Steam, Heroic, Lutris et Prism Launcher pris en charge." data-en="Steam Deck-style session with Gamescope and optional autostart. Steam, Heroic, Lutris and Prism Launcher supported.">Session Steam façon Steam Deck avec Gamescope et démarrage automatique en option. Steam, Heroic, Lutris et Prism Launcher pris en charge.</p></div>
+<div class="card"><span class="i">⚡</span><h3 data-fr="Kernel CachyOS" data-en="CachyOS kernel">Kernel CachyOS</h3><p data-fr="Un noyau CachyOS pensé pour la réactivité et les jeux, avec plusieurs variantes au choix." data-en="A CachyOS kernel built for responsiveness and gaming, with several variants to choose from.">Un noyau CachyOS pensé pour la réactivité et les jeux, avec plusieurs variantes au choix.</p></div>
+<div class="card"><span class="i">🛡️</span><h3 data-fr="Secure Boot &amp; EAC" data-en="Secure Boot &amp; EAC">Secure Boot &amp; EAC</h3><p data-fr="Secure Boot optionnel et entrée de démarrage Easy Anti-Cheat Linux v2." data-en="Optional Secure Boot and an Easy Anti-Cheat Linux v2 boot entry.">Secure Boot optionnel et entrée de démarrage Easy Anti-Cheat Linux v2.</p></div>
 <div class="card"><span class="i">🔄</span><h3 data-fr="Mises à jour simples" data-en="Easy updates">Mises à jour simples</h3><p data-fr="La commande update tire la config et rebuild. Mise à jour automatique en option." data-en="The update command pulls the config and rebuilds. Automatic updates are optional.">La commande update tire la config et rebuild. Mise à jour automatique en option.</p></div>
+<div class="card"><span class="i">🎨</span><h3 data-fr="Thèmes et habillage" data-en="Themes and branding">Thèmes et habillage</h3><p data-fr="Thème d’icônes natif, nombreux fonds d’écran, écrans de démarrage Plymouth et thèmes clair/sombre." data-en="Native icon theme, many wallpapers, Plymouth boot splashes and light/dark themes.">Thème d’icônes natif, nombreux fonds d’écran, écrans de démarrage Plymouth et thèmes clair/sombre.</p></div>
+<div class="card"><span class="i">🧪</span><h3 data-fr="Virtualisation" data-en="Virtualization">Virtualisation</h3><p data-fr="QEMU/KVM, conteneurs et Waydroid pris en charge." data-en="QEMU/KVM, containers and Waydroid supported.">QEMU/KVM, conteneurs et Waydroid pris en charge.</p></div>
 <div class="card"><span class="i">🌍</span><h3 data-fr="8 langues" data-en="8 languages">8 langues</h3><p data-fr="Documentation et installateur traduits : EN, FR, ES, PT-BR, RU, ZH, HI, AR." data-en="Docs and installer translated: EN, FR, ES, PT-BR, RU, ZH, HI, AR.">Documentation et installateur traduits : EN, FR, ES, PT-BR, RU, ZH, HI, AR.</p></div>
 </div></div></section>
 
 <section><div class="wrap">
-<h2 data-fr="Aperçu" data-en="Preview">Aperçu</h2>
-<p class="lead" data-fr="Quelques bureaux et outils fournis avec Roudix." data-en="A few of the desktops and tools shipped with Roudix.">Quelques bureaux et outils fournis avec Roudix.</p>
+<h2 data-fr="Aperçu des bureaux" data-en="Desktop preview">Aperçu des bureaux</h2>
+<p class="lead" data-fr="Trois des bureaux proposés par Roudix." data-en="Three of the desktops Roudix offers.">Trois des bureaux proposés par Roudix.</p>
 <div class="gal">
 <figure><img loading="lazy" src="assets/screenshot/gnome.png" alt="GNOME"><figcaption>GNOME</figcaption></figure>
 <figure><img loading="lazy" src="assets/screenshot/kde-plasma.png" alt="KDE Plasma"><figcaption>KDE Plasma</figcaption></figure>
 <figure><img loading="lazy" src="assets/screenshot/cosmic.png" alt="COSMIC"><figcaption>COSMIC</figcaption></figure>
-<figure><img loading="lazy" src="assets/screenshot/roudix-switcher.png" alt="Roudix Customizer"><figcaption>Roudix Customizer</figcaption></figure>
-<figure><img loading="lazy" src="assets/screenshot/roudix-store-nix.png" alt="Roudix Store"><figcaption data-fr="Boutique logicielle" data-en="Software store">Boutique logicielle</figcaption></figure>
-<figure><img loading="lazy" src="assets/screenshot/roudix-kernel-switcher.png" alt="Kernel switcher"><figcaption data-fr="Sélecteur de kernel" data-en="Kernel switcher">Sélecteur de kernel</figcaption></figure>
+</div></div></section>
+
+<section><div class="wrap">
+<h2 data-fr="Des outils faits pour Roudix" data-en="Tools made for Roudix">Des outils faits pour Roudix</h2>
+<p class="lead" data-fr="Des applications graphiques maison, installées avec le système." data-en="In-house graphical apps, installed with the system.">Des applications graphiques maison, installées avec le système.</p>
+<div class="apps">
+<div class="app"><picture><source media="(prefers-color-scheme:light)" srcset="assets/apps/customizer-light.svg"><img src="assets/apps/customizer.svg" alt="" loading="lazy"></picture><div><h3>Roudix Customizer</h3><p data-fr="Bureau, apps et réglages système sans toucher à Nix." data-en="Desktop, apps and system tweaks without touching Nix.">Bureau, apps et réglages système sans toucher à Nix.</p></div></div>
+<div class="app"><picture><source media="(prefers-color-scheme:light)" srcset="assets/apps/store-light.svg"><img src="assets/apps/store.svg" alt="" loading="lazy"></picture><div><h3>Roudix Store</h3><p data-fr="Installe des apps nixpkgs et Flatpak, enregistrées dans ton local.nix." data-en="Browse and install nixpkgs and Flatpak apps, saved in your local.nix.">Installe des apps nixpkgs et Flatpak, enregistrées dans ton local.nix.</p></div></div>
+<div class="app"><img src="assets/apps/kernel.svg" alt="" loading="lazy"><div><h3>Kernel Switcher</h3><p data-fr="Passe d’une variante du kernel CachyOS à l’autre." data-en="Switch between CachyOS kernel variants.">Passe d’une variante du kernel CachyOS à l’autre.</p></div></div>
+<div class="app"><picture><source media="(prefers-color-scheme:light)" srcset="assets/apps/scheduler-light.svg"><img src="assets/apps/scheduler.svg" alt="" loading="lazy"></picture><div><h3>Scheduler</h3><p data-fr="Choisis et applique un ordonnanceur SCX." data-en="Choose and apply an SCX scheduler.">Choisis et applique un ordonnanceur SCX.</p></div></div>
+<div class="app"><picture><source media="(prefers-color-scheme:light)" srcset="assets/apps/firewall-light.svg"><img src="assets/apps/firewall.svg" alt="" loading="lazy"></picture><div><h3>Firewall</h3><p data-fr="Ports ouverts et interfaces de confiance, en graphique." data-en="Open ports and trusted interfaces, graphically.">Ports ouverts et interfaces de confiance, en graphique.</p></div></div>
+<div class="app"><img src="assets/apps/disks.svg" alt="" loading="lazy"><div><h3>Disks</h3><p data-fr="Monte, formate et gère tes disques supplémentaires." data-en="Mount, format and manage your extra disks.">Monte, formate et gère tes disques supplémentaires.</p></div></div>
+<div class="app"><img src="assets/apps/hw-sync.svg" alt="" loading="lazy"><div><h3>Hardware Sync</h3><p data-fr="Nouveau PC ? Mets à jour tes réglages CPU/GPU." data-en="Changed PC? Update your CPU/GPU settings.">Nouveau PC ? Mets à jour tes réglages CPU/GPU.</p></div></div>
+<div class="app"><picture><source media="(prefers-color-scheme:light)" srcset="assets/apps/config-light.svg"><img src="assets/apps/config.svg" alt="" loading="lazy"></picture><div><h3>Roudix Config</h3><p data-fr="Règles de fenêtres, écrans et raccourcis pour Umbriel, Niri, MangoWC." data-en="Window rules, screens and shortcuts for Umbriel, Niri, MangoWC.">Règles de fenêtres, écrans et raccourcis pour Umbriel, Niri, MangoWC.</p></div></div>
 </div></div></section>
 
 <section id="install"><div class="wrap">
@@ -106,6 +122,17 @@ footer img{height:70px;display:block;margin:0 auto 8px}
 </div>
 <p style="margin-top:22px"><a class="btn p" href="https://github.com/RoudineBWT/Roudix/blob/main/docs/installation.fr.md" data-fr="Guide d’installation" data-en="Installation guide">Guide d’installation</a></p>
 </div></section>
+
+<section><div class="wrap">
+<h2 data-fr="Les autres projets Roudix" data-en="More Roudix projects">Les autres projets Roudix</h2>
+<p class="lead" data-fr="Roudix est découpé en plusieurs dépôts, tous branchés dans la flake." data-en="Roudix is split into several repositories, all plugged into the flake.">Roudix est découpé en plusieurs dépôts, tous branchés dans la flake.</p>
+<div class="grid">
+<a class="card repo" href="https://github.com/RoudineBWT/Roudix-browser"><h3>Roudix-browser</h3><p data-fr="Navigateurs : Brave (dont Origin), Ardia, Helium et Vivaldi, suivis sans attendre nixpkgs." data-en="Browsers: Brave (incl. Origin), Ardia, Helium and Vivaldi, tracked without waiting for nixpkgs.">Navigateurs : Brave (dont Origin), Ardia, Helium et Vivaldi, suivis sans attendre nixpkgs.</p></a>
+<a class="card repo" href="https://github.com/RoudineBWT/roudix-icon-theme"><h3>roudix-icon-theme</h3><p data-fr="Les thèmes d’icônes natifs Roudix et Roudix-Light." data-en="The native Roudix and Roudix-Light icon themes.">Les thèmes d’icônes natifs Roudix et Roudix-Light.</p></a>
+<a class="card repo" href="https://github.com/RoudineBWT/roudix-wallpapers"><h3>roudix-wallpapers</h3><p data-fr="Tous les fonds d’écran de Roudix." data-en="Every Roudix wallpaper.">Tous les fonds d’écran de Roudix.</p></a>
+<a class="card repo" href="https://github.com/RoudineBWT/roudix-eac"><h3>roudix-eac</h3><p data-fr="Entrée de démarrage Easy Anti-Cheat Linux v2, inactive tant que tu ne l’actives pas." data-en="Easy Anti-Cheat Linux v2 boot entry, inert until you enable it.">Entrée de démarrage Easy Anti-Cheat Linux v2, inactive tant que tu ne l’actives pas.</p></a>
+<a class="card repo" href="https://github.com/RoudineBWT/Roudix-caches"><h3>Roudix-caches</h3><p data-fr="Paquets supplémentaires utilisés par Roudix, par exemple Vintage Story." data-en="Extra packages used by Roudix, such as Vintage Story.">Paquets supplémentaires utilisés par Roudix, par exemple Vintage Story.</p></a>
+</div></div></section>
 
 <section id="docs"><div class="wrap">
 <h2>Documentation</h2>
