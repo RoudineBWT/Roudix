@@ -8,6 +8,7 @@ on:
       - "assets/logo/**"
       - "assets/screenshot/**"
       - "assets/mascot/**"
+      - "pkgs/**/*.svg"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -34,6 +35,21 @@ jobs:
           mkdir -p _site/assets
           cp -r site/. _site/
           cp -r assets/logo assets/screenshot assets/mascot _site/assets/
+          mkdir -p _site/assets/apps
+          A=_site/assets/apps
+          cp pkgs/roudix-switcher/roudix-switcher.svg                    $A/customizer.svg
+          cp pkgs/roudix-switcher/roudix-switcher-light.svg              $A/customizer-light.svg
+          cp pkgs/roudix-store/io.roudix.store.svg                       $A/store.svg
+          cp pkgs/roudix-store/io.roudix.store-light.svg                 $A/store-light.svg
+          cp pkgs/roudix-kernel-switcher/roudix-kernel-switcher.svg      $A/kernel.svg
+          cp pkgs/roudix-scheduler-switcher/io.roudix.scheduler-dark.svg  $A/scheduler.svg
+          cp pkgs/roudix-scheduler-switcher/io.roudix.scheduler-light.svg $A/scheduler-light.svg
+          cp pkgs/roudix-firewall/io.roudix.firewall.svg                 $A/firewall.svg
+          cp pkgs/roudix-firewall/io.roudix.firewall-light.svg           $A/firewall-light.svg
+          cp pkgs/roudix-disk/roudix-disk.svg                            $A/disks.svg
+          cp pkgs/roudix-hw-sync/roudix-hw-sync.svg                      $A/hw-sync.svg
+          cp pkgs/roudix-config/io.roudix.config.svg                     $A/config.svg
+          cp pkgs/roudix-config/io.roudix.config-light.svg               $A/config-light.svg
 
       - uses: actions/configure-pages@v5
 
