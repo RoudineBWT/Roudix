@@ -4,9 +4,11 @@
 # folder adds it here too, nothing to register.
 { lib, ... }:
 let
-  templatesDir = ../../desktop/noctalia/templates;
+  dirsIn = dir: lib.optionals (builtins.pathExists dir)
+    (builtins.attrNames (lib.filterAttrs (_: t: t == "directory") (builtins.readDir dir)));
+  # Roudix's templates, then yours (modules/home/noctalia-templates/)
   names = lib.sort builtins.lessThan
-    (builtins.attrNames (lib.filterAttrs (_: t: t == "directory") (builtins.readDir templatesDir)))
+    (lib.unique (dirsIn ../../desktop/noctalia/templates ++ dirsIn ../../noctalia-templates))
     ++ [ "none" ];
 
   spaced = lib.concatStringsSep " " names;   # fish: contains $t a b c
@@ -18,6 +20,7 @@ let
     echo "  lysec    — Ly-sec's setup, adapted (enables a few Noctalia plugins)"
     echo "  minimal  — a small bar, Noctalia defaults for the rest"
     echo "  none     — no template, only roudix.noctalia.settings"
+    echo "  yours    — folders of modules/home/noctalia-templates/ (${comma})"
   '';
 in
 {

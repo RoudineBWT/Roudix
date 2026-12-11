@@ -2088,3 +2088,144 @@ msgstr ""
 #: roudix-switcher.py
 msgid "Noctalia config management"
 msgstr ""
+
+msgid "Read from your compositor config, *-custom.nix files included"
+msgstr ""
+
+msgid "Set in your config, not detected right now"
+msgstr ""
+
+msgid "Location"
+msgstr ""
+
+msgid "Your city, used by the weather and night light"
+msgstr ""
+
+msgid "Idle behaviour"
+msgstr ""
+
+msgid "Lock, screen off and suspend delays"
+msgstr ""
+
+msgid "Dock"
+msgstr ""
+
+msgid "Dock settings and pinned apps"
+msgstr ""
+
+msgid "Roudix theme and wallpaper"
+msgstr ""
+
+msgid "Starting look only: what you pick in Noctalia's Settings always wins"
+msgstr ""
+
+msgid "Screen for the widgets"
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Keep when the template changes"
+msgstr ""
+
+msgid "Noctalia widgets screen"
+msgstr ""
+
+msgid "Noctalia settings kept"
+msgstr ""
+
+msgid "Your own template (modules/home/noctalia-templates)"
+msgstr ""
+
+msgid "Desktop widgets"
+msgstr ""
+
+msgid "Lock screen widgets"
+msgstr ""
+
+msgid "Rounded screen corners"
+msgstr ""
+
+msgid "CPU usage"
+msgstr ""
+
+msgid "CPU temperature"
+msgstr ""
+
+msgid "Memory"
+msgstr ""
+
+msgid "GPU usage"
+msgstr ""
+
+msgid "GPU temperature"
+msgstr ""
+
+msgid "As the template"
+msgstr ""
+
+msgid "On"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Features"
+msgstr ""
+
+msgid "System monitor in the bar"
+msgstr ""
+
+msgid "Your own template"
+msgstr ""
+
+msgid "Saves the current Noctalia setup (without theme and wallpaper) to a folder git ignores."
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Noctalia system monitor"
+msgstr ""
+
+msgid "Corner radius"
+msgstr ""
+
+msgid "Square"
+msgstr ""
+
+msgid "Windows follow the bar's corners"
+msgstr ""
+
+msgid "Same corner radius for windows and bar"
+msgstr ""
+
+msgid "Noctalia corner radius"
+msgstr ""
+
+msgid "Copy the selected template instead"
+msgstr ""
+
+msgid "To edit its files, under the name above"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Manage your templates"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Rename template"
+msgstr ""
+
+msgid "Remove template?"
+msgstr ""

@@ -73,4 +73,52 @@ assert open(f"{C}/10-shell.toml").read()=="[shell]\nx=1\n" and not os.path.islin
 open(f"{C}/10-shell.toml","w").write("[shell]\nx=2\n"); run("finalize","--mode","unmanaged","--signature","c","--seed",seed)
 assert open(f"{C}/10-shell.toml").read()=="[shell]\nx=2\n"
 print("fresh: seeded once as writable files, never overwritten")
+# --- a toggle changes: only that key is dropped from settings.toml
+run("prepare","--mode","home-manager"); unlink_hm(); run("finalize","--mode","home-manager","--signature","t","--overrides",'{}')
+write_settings('[dock]\nenabled=false\nicon_size=30\n[theme]\nmode="dark"\n')
+run("finalize","--mode","home-manager","--signature","t","--overrides",'{"dock.enabled": true}')
+s=settings(); assert "enabled" not in s["dock"] and s["dock"]["icon_size"]==30, s
+write_settings('[dock]\nenabled=false\n'); run("finalize","--mode","home-manager","--signature","t","--overrides",'{"dock.enabled": true}')
+assert settings()["dock"]["enabled"] is False, "unchanged toggle: the GUI choice stays"
+print("toggles: only the changed key is reset")
+
+# --- save: the current setup becomes an untracked template, theme/wallpaper left out
+fake=ROOT+"/bin"; os.makedirs(fake)
+open(fake+"/noctalia","w").write('#!/bin/sh\nprintf \'[dock]\\nenabled=true\\n[theme]\\nmode="dark"\\n\'\n'); os.chmod(fake+"/noctalia",0o755)
+env.update(PATH=fake+":"+env["PATH"], NH_FLAKE=ROOT+"/flake")
+run("save","mine")
+saved=tomllib.load(open(ROOT+"/flake/modules/home/noctalia-templates/mine/50-config.toml","rb"))
+assert saved=={"dock":{"enabled":True}}, saved
+r=subprocess.run([sys.executable,APPLY,"save","mine"],env=env,capture_output=True,text=True); assert r.returncode!=0
+r=subprocess.run([sys.executable,APPLY,"save","../x"],env=env,capture_output=True,text=True); assert r.returncode!=0
+print("save: ok, no overwrite, no path escape")
+src=ROOT+"/flake/modules/home/desktop/noctalia/templates/lysec"; os.makedirs(src)
+open(src+"/30-bars.nix","w").write("{ }"); os.chmod(src+"/30-bars.nix",0o444)
+run("save","tweaked","--from","lysec")
+copy=ROOT+"/flake/modules/home/noctalia-templates/tweaked/30-bars.nix"
+assert os.access(copy,os.W_OK) and open(copy).read()=="{ }"
+r=subprocess.run([sys.executable,APPLY,"save","x","--from","nope"],env=env,capture_output=True,text=True); assert r.returncode!=0
+print("copy: a template becomes an editable one")
+# --- rename / remove: your templates only, local.nix follows
+home=ROOT+"/flake/modules/home"; local=home+"/local.nix"
+open(local,"w").write('{\n  roudix.noctalia.template = "mine";\n}\n')
+run("save","mine","--rename","other")
+assert os.path.isdir(home+"/noctalia-templates/other") and '"other"' in open(local).read()
+for bad in (["lysec","--remove"],["lysec","--rename","z"],["other","--rename","lysec"],["other","--rename","../x"],["..","--remove"]):
+    r=subprocess.run([sys.executable,APPLY,"save",*bad],env=env,capture_output=True,text=True); assert r.returncode!=0, bad
+run("save","other","--remove")
+assert not os.path.exists(home+"/noctalia-templates/other") and "template" not in open(local).read()
+assert os.path.isdir(src)
+print("manage: rename and remove only touch your templates")
+# --- a monitor added in Noctalia's Settings is not doubled by systemMonitor
+for f in os.listdir(C): os.remove(os.path.join(C,f))
+open(C+"/98-roudix-features.toml","w").write('[bar.default]\ncenter=["clock","roudix_gpu"]\n[widget.roudix_gpu]\ntype="sysmon"\nstat="gpu_usage"\n')
+write_settings('[bar.default]\nend=["sysmon_2"]\n[widget.sysmon_2]\ntype="sysmon"\nstat="gpu_usage"\n')
+for _ in range(2):
+    run("finalize","--mode","home-manager","--signature","t","--overrides",'{"dock.enabled": true}')
+    assert settings()["bar"]["default"]=={"end":["sysmon_2"],"center":["clock"]}, settings()
+write_settings('[theme]\nmode="dark"\n')
+run("finalize","--mode","home-manager","--signature","t","--overrides",'{"dock.enabled": true}')
+assert "bar" not in settings()
+print("monitors: GPU added by hand is not doubled")
 print("ALL SCENARIOS PASS")

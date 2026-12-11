@@ -2282,3 +2282,144 @@ msgstr "Gestion de la config Noctalia"
 #~ msgstr ""
 #~ "Kernel OGC de Bazzite — la clé d'Universal Blue doit être enregistrée une "
 #~ "fois (sudo eacnix-enroll-mok)"
+
+msgid "Read from your compositor config, *-custom.nix files included"
+msgstr "Lu dans la config de votre compositeur, fichiers *-custom.nix compris"
+
+msgid "Set in your config, not detected right now"
+msgstr "Défini dans votre config, non détecté pour l'instant"
+
+msgid "Location"
+msgstr "Localisation"
+
+msgid "Your city, used by the weather and night light"
+msgstr "Votre ville, utilisée par la météo et l'éclairage nocturne"
+
+msgid "Idle behaviour"
+msgstr "Comportement à l'inactivité"
+
+msgid "Lock, screen off and suspend delays"
+msgstr "Délais de verrouillage, d'extinction de l'écran et de mise en veille"
+
+msgid "Dock"
+msgstr "Dock"
+
+msgid "Dock settings and pinned apps"
+msgstr "Réglages du dock et applications épinglées"
+
+msgid "Roudix theme and wallpaper"
+msgstr "Thème et fond d'écran Roudix"
+
+msgid "Starting look only: what you pick in Noctalia's Settings always wins"
+msgstr "Apparence de départ seulement : vos choix dans les réglages de Noctalia l'emportent toujours"
+
+msgid "Screen for the widgets"
+msgstr "Écran des widgets"
+
+msgid "Appearance"
+msgstr "Apparence"
+
+msgid "Keep when the template changes"
+msgstr "Conserver lors d'un changement de modèle"
+
+msgid "Noctalia widgets screen"
+msgstr "Écran des widgets Noctalia"
+
+msgid "Noctalia settings kept"
+msgstr "Réglages Noctalia conservés"
+
+msgid "Your own template (modules/home/noctalia-templates)"
+msgstr "Votre propre modèle (modules/home/noctalia-templates)"
+
+msgid "Desktop widgets"
+msgstr "Widgets du bureau"
+
+msgid "Lock screen widgets"
+msgstr "Widgets de l'écran de verrouillage"
+
+msgid "Rounded screen corners"
+msgstr "Coins d'écran arrondis"
+
+msgid "CPU usage"
+msgstr "Utilisation CPU"
+
+msgid "CPU temperature"
+msgstr "Température CPU"
+
+msgid "Memory"
+msgstr "Mémoire"
+
+msgid "GPU usage"
+msgstr "Utilisation GPU"
+
+msgid "GPU temperature"
+msgstr "Température GPU"
+
+msgid "As the template"
+msgstr "Comme le modèle"
+
+msgid "On"
+msgstr "Activé"
+
+msgid "Off"
+msgstr "Désactivé"
+
+msgid "Features"
+msgstr "Éléments"
+
+msgid "System monitor in the bar"
+msgstr "Moniteur système dans la barre"
+
+msgid "Your own template"
+msgstr "Votre propre modèle"
+
+msgid "Saves the current Noctalia setup (without theme and wallpaper) to a folder git ignores."
+msgstr "Enregistre la configuration Noctalia actuelle (sans thème ni fond d'écran) dans un dossier ignoré par git."
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Noctalia system monitor"
+msgstr "Moniteur système Noctalia"
+
+msgid "Corner radius"
+msgstr "Arrondi des coins"
+
+msgid "Square"
+msgstr "Carré"
+
+msgid "Windows follow the bar's corners"
+msgstr "Les fenêtres suivent les coins de la barre"
+
+msgid "Same corner radius for windows and bar"
+msgstr "Même arrondi pour les fenêtres et la barre"
+
+msgid "Noctalia corner radius"
+msgstr "Arrondi des coins Noctalia"
+
+msgid "Copy the selected template instead"
+msgstr "Copier plutôt le modèle sélectionné"
+
+msgid "To edit its files, under the name above"
+msgstr "Pour modifier ses fichiers, sous le nom ci-dessus"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "Manage your templates"
+msgstr "Gérer vos modèles"
+
+msgid "Rename"
+msgstr "Renommer"
+
+msgid "Remove"
+msgstr "Supprimer"
+
+msgid "Rename template"
+msgstr "Renommer le modèle"
+
+msgid "Remove template?"
+msgstr "Supprimer le modèle ?"

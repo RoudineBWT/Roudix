@@ -44,7 +44,7 @@
 # Only applies when roudix.desktop.shell = "noctalia" on niri / hyprland /
 # mangowc / umbriel. The per-compositor modules keep doing
 # `programs.noctalia.enable = true`; this file only provides the settings files.
-{ config, lib, pkgs, osConfig, roudixBranding, ... }:
+{ config, options, lib, pkgs, osConfig, roudixBranding, dotfiles, ... }:
 
 let
   cfg = config.roudix.noctalia;
@@ -56,34 +56,222 @@ let
 
   tomlFormat = pkgs.formats.toml { };
 
-  # ── Templates: one folder per template, numbered *.nix files inside ──────
+  # ── Templates: one folder per template ───────────────────────────────────
+  # ./templates/ are Roudix's. ../../noctalia-templates/ (gitignored) are
+  # yours: same layout, *.nix or hand-written *.toml. Same name: yours wins.
   templatesDir = ./templates;
-  templateNames = builtins.attrNames
-    (lib.filterAttrs (_: t: t == "directory") (builtins.readDir templatesDir));
+  userTemplatesDir = ../../noctalia-templates;
+  dirsIn = dir: lib.optionals (builtins.pathExists dir)
+    (builtins.attrNames (lib.filterAttrs (_: t: t == "directory") (builtins.readDir dir)));
+  userTemplateNames = dirsIn userTemplatesDir;
+  templateNames = lib.unique (dirsIn templatesDir ++ userTemplateNames);
+  templateDir = name:
+    (if builtins.elem name userTemplateNames then userTemplatesDir else templatesDir) + "/${name}";
+
+  templateSources = lib.optionals (cfg.template != "none")
+    (builtins.attrNames (lib.filterAttrs
+      (n: t: t != "directory" && (lib.hasSuffix ".nix" n || lib.hasSuffix ".toml" n))
+      (builtins.readDir (templateDir cfg.template))));
+
+  renderTemplateFile = file:
+    let path = templateDir cfg.template + "/${file}"; in
+    if lib.hasSuffix ".toml" file then builtins.fromTOML (builtins.readFile path)
+    else
+      let v = import path; in
+      if builtins.isFunction v then v templateArgs else v;
+
+  # Unnumbered files load as 50-*: before the toggles (98) and `settings` (99).
+  targetName = file:
+    let base = lib.removeSuffix ".toml" (lib.removeSuffix ".nix" file); in
+    "${if builtins.match "[0-9][0-9]-.*" base != null then base else "50-${base}"}.toml";
+
+  templateFiles = lib.listToAttrs (map
+    (file:
+      let out = targetName file; in
+      lib.nameValuePair out
+        (if lib.hasSuffix ".toml" file
+         # hand-written TOML is copied as is, comments included
+         then pkgs.writeText (lib.strings.sanitizeDerivationName out)
+           (builtins.readFile (templateDir cfg.template + "/${file}"))
+         else tomlFormat.generate out (renderTemplateFile file)))
+    templateSources);
+
+  # ── Toggles on top of the template (98-roudix-features.toml) ─────────────
+  featurePaths = {
+    dock = [ "dock" "enabled" ];
+    desktopWidgets = [ "desktop_widgets" "enabled" ];
+    lockscreenWidgets = [ "lockscreen_widgets" "enabled" ];
+    screenCorners = [ "shell" "screen_corners" "enabled" ];
+  };
+  monitorStats = {
+    cpu = "cpu_usage";
+    cpu_temp = "cpu_temp";
+    ram = "ram_used";
+    gpu = "gpu_usage";
+    gpu_temp = "gpu_temp";
+  };
+
+  # The bars the monitors are added to: the enabled ones of template + settings.
+  mergedBars = (lib.foldl' lib.recursiveUpdate { }
+    (map renderTemplateFile templateSources ++ [ cfg.settings ])).bar or { };
+  activeBars =
+    let
+      names = builtins.filter
+        (n: builtins.isAttrs mergedBars.${n} && (mergedBars.${n}.enabled or true))
+        (builtins.attrNames mergedBars);
+    in
+    if names == [ ] then [ "default" ] else names;
+
+  # ── Corners ──────────────────────────────────────────────────────────────
+  radius = cfg.cornerRadius;
+  # bar, its capsules (and capsule groups), dock, panels
+  radiusOverrides = lib.optionals (radius != null) (
+    lib.concatMap
+      (bar:
+        let b = mergedBars.${bar} or { }; in
+        [
+          { path = [ "bar" bar "radius" ]; value = radius; }
+          { path = [ "bar" bar "capsule_radius" ]; value = radius; }
+        ]
+        ++ lib.optional (b ? capsule_group) {
+          path = [ "bar" bar "capsule_group" ];
+          value = map (g: g // { radius = radius * 1.0; }) b.capsule_group;
+        })
+      activeBars
+    ++ [
+      { path = [ "dock" "radius" ]; value = radius; }
+      # 12 px is Noctalia's own default, i.e. scale 1
+      { path = [ "shell" "corner_radius_scale" ]; value = lib.min 2.0 (radius / 12.0); }
+    ]
+  );
+
+  # Radius of the bar as declared: yours, else the template's, else Noctalia's.
+  barRadius =
+    if radius != null then radius
+    else builtins.floor ((mergedBars.${builtins.head activeBars} or { }).radius or 12);
+  syncWindows =
+    cfg.syncWindowRadius
+    && active
+    && cfg.mode == "home-manager"
+    && (cfg.template != "none" || radius != null || mergedBars != { });
+
+  # { path, value } for everything you toggled
+  overrides =
+    lib.concatLists (lib.mapAttrsToList
+      (n: path: lib.optional (cfg.features.${n} != null) { inherit path; value = cfg.features.${n}; })
+      featurePaths)
+    ++ radiusOverrides
+    ++ monitorOverrides;
+
+  # Only the monitors a bar doesn't show yet are added to its center.
+  monitors = import ./_monitors.nix;
+  mergedWidgets = (lib.foldl' lib.recursiveUpdate { }
+    (map renderTemplateFile templateSources ++ [ cfg.settings ])).widget or { };
+  monitorOverrides = lib.concatMap
+    (name:
+      let
+        bar = mergedBars.${name} or { };
+        add = monitors.missing {
+          inherit bar;
+          widgets = mergedWidgets;
+          wanted = lib.unique cfg.systemMonitor;
+          stats = monitorStats;
+        };
+      in
+      lib.optional (add != [ ]) {
+        path = [ "bar" name "center" ];
+        value = (bar.center or [ "clock" ]) ++ map (m: "roudix_${m}") add;
+      })
+    activeBars;
+
+  featureSettings = lib.foldl' lib.recursiveUpdate { }
+    (map (o: lib.setAttrByPath o.path o.value) overrides
+      ++ map
+        (m: { widget."roudix_${m}" = { type = "sysmon"; stat = monitorStats.${m}; }; })
+        cfg.systemMonitor);
+
+  overridesJson = builtins.toJSON (lib.listToAttrs
+    (map (o: lib.nameValuePair (lib.concatStringsSep "." o.path) o.value) overrides));
+
+  # ── The screen widgets are laid out for (see ./_outputs.nix) ─────────────
+  outputs = import ./_outputs.nix;
+
+  # Unwraps mkForce / mkIf / mkMerge found inside a raw definition.
+  expand = v:
+    if !(builtins.isAttrs v && v ? _type) then [ v ]
+    else if v._type == "merge" then lib.concatMap expand v.contents
+    else if v._type == "if" && !v.condition then [ ]
+    else expand v.content;
+
+  hyprCustomLua = config.xdg.configFile."hypr/config/custom.lua".text or null;
+
+  # Screen names declared under `option`.`key`, split by who declares them.
+  declaredScreens = optionPath: key: namesOf:
+    let
+      defs = (lib.attrByPath optionPath { } options).definitionsWithLocations or [ ];
+      isCustom = d: lib.hasSuffix "-custom.nix" (toString d.file);
+      names = ds: lib.unique (lib.concatMap
+        (d: lib.concatMap
+          (v: lib.concatMap namesOf (expand (v.${key} or { })))
+          (expand d.value))
+        ds);
+    in
+    {
+      repoNames = names (builtins.filter (d: !(isCustom d)) defs);
+      customNames = names (builtins.filter isCustom defs);
+    };
+  attrScreens = v: if builtins.isAttrs v then builtins.attrNames v else [ ];
+  ruleScreens = v: map (c: c.name)
+    (outputs.fromMango (builtins.filter builtins.isString (lib.toList v)));
+
+  compositor =
+    if desktopType == "niri" then {
+      candidates = outputs.fromNiri (config.programs.niri.settings.outputs or { });
+      declared = declaredScreens [ "programs" "niri" "settings" ] "outputs" attrScreens;
+    } else if desktopType == "umbriel" then {
+      candidates = outputs.fromUmbriel (config.programs.umbriel.settings.output or { });
+      declared = declaredScreens [ "programs" "umbriel" "settings" ] "output" attrScreens;
+    } else if desktopType == "mangowc" then {
+      candidates = outputs.fromMango (lib.toList
+        (config.wayland.windowManager.mango.settings.monitor_rule or [ ]));
+      declared = declaredScreens
+        [ "wayland" "windowManager" "mango" "settings" ] "monitor_rule" ruleScreens;
+    } else if desktopType == "hyprland" then
+      let
+        repoLua = builtins.readFile (dotfiles + "/hyprland/config/monitors.lua");
+        namesIn = text: map (c: c.name) (outputs.fromHyprlandLua [ text ]);
+      in {
+        candidates = outputs.fromHyprlandLua [ repoLua hyprCustomLua ];
+        declared = { repoNames = namesIn repoLua; customNames = namesIn hyprCustomLua; };
+      }
+    else { candidates = [ ]; declared = { repoNames = [ ]; customNames = [ ]; }; };
+
+  # Noctalia wants connector names (DP-1), not "Make Model Serial".
+  connectors = builtins.filter (c: outputs.looksLikeConnector c.name) compositor.candidates;
+
+  screen = outputs.resolve {
+    candidates =
+      # A name you set yourself is looked up among all screens.
+      if cfg.output.name != null then connectors
+      else outputs.preferOwn ({ candidates = connectors; } // compositor.declared);
+    explicit = { inherit (cfg.output) name width height; };
+  };
+
+  usesOutput = builtins.any
+    (n: lib.hasSuffix ".nix" n && builtins.isFunction (import (templateDir cfg.template + "/${n}")))
+    templateSources;
 
   # Floats, like the TOML Noctalia itself writes for positions and sizes.
   templateArgs = {
     inherit lib;
     output = {
-      inherit (cfg.output) name;
-      width = cfg.output.width * 1.0;
-      height = cfg.output.height * 1.0;
+      inherit (screen) name;
+      width = screen.width * 1.0;
+      height = screen.height * 1.0;
+      # the other screens, for per-monitor bar settings
+      others = lib.remove screen.name (map (c: c.name) connectors);
     };
   };
-  renderTemplateFile = path:
-    let v = import path; in
-    if builtins.isFunction v then v templateArgs else v;
-
-  templateFiles = name:
-    if name == "none" then { } else
-    let dir = templatesDir + "/${name}"; in
-    lib.mapAttrs'
-      (n: _:
-        let base = lib.removeSuffix ".nix" n; in
-        lib.nameValuePair "${base}.toml"
-          (tomlFormat.generate "${base}.toml" (renderTemplateFile (dir + "/${n}"))))
-      (lib.filterAttrs (n: t: t == "regular" && lib.hasSuffix ".nix" n)
-        (builtins.readDir dir));
 
   # ── Out-of-the-box look, as DEFAULTS only ────────────────────────────────
   # The Settings app writes its choices to settings.toml, which wins over this,
@@ -116,7 +304,7 @@ let
     compositorDefaults;
 
   declared =
-    templateFiles cfg.template
+    templateFiles
     // lib.optionalAttrs (cfg.settings != { }) {
       "99-roudix-settings.toml" = tomlFormat.generate "99-roudix-settings.toml" cfg.settings;
     };
@@ -126,15 +314,19 @@ let
     lib.optionalAttrs (defaults != { }) {
       "00-roudix-defaults.toml" = tomlFormat.generate "00-roudix-defaults.toml" defaults;
     }
-    // declared;
+    // declared
+    # Not in `declared`: flipping a toggle only resets that one setting.
+    // lib.optionalAttrs (featureSettings != { }) {
+      "98-roudix-features.toml" = tomlFormat.generate "98-roudix-features.toml" featureSettings;
+    };
 
   # Changes when the template or your settings change. The defaults file is
   # left out on purpose: it embeds the branding store path, which changes with
   # unrelated updates and must not reset anything.
+  # `guiOwned` is left out too: keeping one more section must not reset the rest.
   signature = builtins.hashString "sha256" (builtins.unsafeDiscardStringContext
     (lib.concatStringsSep "\n"
-      (lib.mapAttrsToList (n: p: "${n}=${p}") declared
-        ++ [ "guiOwned=${lib.concatStringsSep "," cfg.guiOwned}" ])));
+      (lib.mapAttrsToList (n: p: "${n}=${p}") declared)));
 
   # What gets copied in "unmanaged" mode (normal files, mode 0644).
   seedDir = pkgs.linkFarm "noctalia-seed"
@@ -183,7 +375,58 @@ in
         Noctalia defaults for the rest) or "none". Templates never contain
         [theme] or [wallpaper]; see brandingDefaults for the out-of-the-box
         look.
+
+        Your own templates go in modules/home/noctalia-templates/<name>/
+        (gitignored), as *.toml or *.nix files.
       '';
+    };
+
+    features = lib.mapAttrs
+      (_: what: lib.mkOption {
+        type = lib.types.nullOr lib.types.bool;
+        default = null;
+        description = "Turn ${what} on or off. null: whatever the template says.";
+      })
+      {
+        dock = "the dock";
+        desktopWidgets = "the desktop widgets";
+        lockscreenWidgets = "the lock screen widgets";
+        screenCorners = "the rounded screen corners";
+      };
+
+    cornerRadius = lib.mkOption {
+      type = lib.types.nullOr (lib.types.ints.between 0 40);
+      default = null;
+      example = 4;
+      description = ''
+        Corner radius of the bar, its capsules, the dock and the panels, on top
+        of the template. 0 is square. null: whatever the template says.
+      '';
+    };
+
+    syncWindowRadius = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = ''
+        Give windows the same corner radius as the bar (Noctalia shell,
+        "home-manager" mode). false: windows keep Roudix's square corners, or
+        what your *-custom.nix sets. A radius changed in Noctalia's own
+        Settings is not seen here.
+      '';
+    };
+
+    windowRadius = lib.mkOption {
+      type = lib.types.int;
+      internal = true;
+      readOnly = true;
+      description = "Window radius read by the compositor modules.";
+    };
+
+    systemMonitor = lib.mkOption {
+      type = lib.types.listOf (lib.types.enum (builtins.attrNames monitorStats));
+      default = [ ];
+      example = [ "cpu" "cpu_temp" "ram" "gpu" ];
+      description = "System monitors added to the center of the bar, in this order.";
     };
 
     brandingDefaults = lib.mkOption {
@@ -210,23 +453,27 @@ in
 
     output = {
       name = lib.mkOption {
-        type = lib.types.str;
-        default = "DP-1";
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        example = "HDMI-A-1";
         description = ''
-          Name of your main monitor (see `niri msg outputs` or `wlr-randr`).
-          Only used by templates that place widgets on a screen (the desktop
-          and lock screen widgets of "lysec").
+          Screen the desktop and lock screen widgets of a template ("lysec")
+          are placed on, by connector name (`wlr-randr`). null: read from your
+          compositor configuration, *-custom.nix files included.
         '';
       };
       width = lib.mkOption {
-        type = lib.types.ints.positive;
-        default = 2560;
-        description = "Width in pixels of that monitor.";
+        type = lib.types.nullOr lib.types.ints.positive;
+        default = null;
+        description = ''
+          Logical width of that screen (mode divided by scale). null: read
+          from your compositor configuration.
+        '';
       };
       height = lib.mkOption {
-        type = lib.types.ints.positive;
-        default = 1440;
-        description = "Height in pixels of that monitor.";
+        type = lib.types.nullOr lib.types.ints.positive;
+        default = null;
+        description = "Logical height of that screen. null: same as width.";
       };
     };
 
@@ -249,7 +496,18 @@ in
     };
   };
 
-  config = lib.mkIf active (lib.mkMerge [
+  config = lib.mkMerge [
+    # Always defined: the compositor modules read it whatever the shell is.
+    { roudix.noctalia.windowRadius = if syncWindows then barRadius else 0; }
+
+    (lib.mkIf active (lib.mkMerge [
+    # Hyprland reads Lua: loaded before your own config/custom.lua.
+    (lib.mkIf (desktopType == "hyprland" && syncWindows) {
+      xdg.configFile."hypr/config/nix-radius.lua".text = ''
+        hl.config({ decoration = { rounding = ${toString barRadius} } })
+      '';
+    })
+
     # ── home-manager mode: the files are read-only links
     (lib.mkIf (cfg.mode == "home-manager") {
       xdg.configFile = lib.mapAttrs'
@@ -268,9 +526,43 @@ in
       # generation have been removed: reset / restore / seed.
       home.activation.noctaliaFinalize = lib.hm.dag.entryAfter [ "writeBoundary" "linkGeneration" ] ''
         run ${applyBin} finalize --mode ${cfg.mode} --signature ${signature} \
-          --seed ${seedDir} --gui-owned ${lib.concatStringsSep "," cfg.guiOwned}
+          --seed ${seedDir} --gui-owned ${lib.concatStringsSep "," cfg.guiOwned} \
+          --overrides ${lib.escapeShellArg overridesJson}
       '';
     }
+
+    # ── `roudix-noctalia-save <name>`: current setup -> your own template
+    {
+      home.packages = [
+        (pkgs.writeShellScriptBin "roudix-noctalia-save" ''
+          exec ${applyBin} save "$@"
+        '')
+      ];
+    }
+
+    # ── widgets on a screen: say so when it can't be right
+    (lib.mkIf usesOutput {
+      warnings =
+        lib.optional (screen.source == "fallback") ''
+          roudix.noctalia: no resolution found for the widgets' screen, using
+          ${screen.name} ${toString screen.width}x${toString screen.height}. Set roudix.noctalia.output.
+        ''
+        ++ lib.optional
+          (cfg.output.name == null
+            && builtins.length connectors != builtins.length compositor.candidates) ''
+          roudix.noctalia: screens declared as "Make Model Serial" are ignored,
+          Noctalia needs connector names. Set roudix.noctalia.output.name.
+        '';
+
+      # Evaluation can't see the hardware: check what is plugged in now.
+      home.activation.noctaliaScreenCheck = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        if ${pkgs.gnugrep}/bin/grep -qsx connected /sys/class/drm/card*-*/status \
+          && ! ${pkgs.gnugrep}/bin/grep -qsx connected /sys/class/drm/card*-${lib.escapeShellArg screen.name}/status; then
+          echo "noctalia: the widgets are set for screen "${lib.escapeShellArg screen.name}", which is not connected." >&2
+          echo "noctalia: pick yours in Roudix Customizer > Noctalia, or set roudix.noctalia.output." >&2
+        fi
+      '';
+    })
 
     # ── wallpaper folder: only created, never filled or emptied
     (lib.mkIf cfg.brandingDefaults {
@@ -279,5 +571,6 @@ in
         run mkdir -p "${wallpaperDir}"
       '';
     })
-  ]);
+    ]))
+  ];
 }

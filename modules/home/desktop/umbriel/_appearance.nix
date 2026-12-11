@@ -6,12 +6,12 @@
 ## (programs.umbriel.settings.include.files, see _include-noctalia.nix)
 ## that loads ~/.config/umbriel/noctalia.toml, regenerated live by
 ## Noctalia's matugen on every wallpaper change.
-{ ... }:
+{ config, ... }:
 {
   programs.umbriel.settings = {
     appearance = {
       prefer_no_csd = true;
-      corner_radius = 0;
+      corner_radius = config.roudix.noctalia.windowRadius;
 
       blur = {
         enabled = true;

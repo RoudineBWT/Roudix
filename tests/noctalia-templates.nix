@@ -13,7 +13,7 @@
 #   noctalia config validate <dir with the rendered *.toml>
 let
   dir = ../modules/home/desktop/noctalia/templates;
-  output = { name = "DP-1"; width = 2560.0; height = 1440.0; };
+  output = { name = "DP-1"; width = 2560.0; height = 1440.0; others = [ "DP-3" ]; };
 
   ok = name: cond: if cond then true else throw "FAIL: ${name}";
   contains = needle: hay: builtins.length (builtins.split needle hay) > 1;

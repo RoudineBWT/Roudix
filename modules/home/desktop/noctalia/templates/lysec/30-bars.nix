@@ -1,5 +1,11 @@
 # Ly-sec's Noctalia config, adapted for Roudix (credits: see THIRD_PARTY.md).
 # Bars. The active one is "nde"; the others are kept but disabled.
+# "minimal" is meant for the main screen, "minimal-DP2" for the other ones.
+{ output, ... }:
+let
+  disabledOn = names: builtins.listToAttrs
+    (map (name: { inherit name; value.enabled = false; }) names);
+in
 {
   bar = {
     order = [ "minimal" "minimal-DP2" "fancy" "nde" ];
@@ -64,7 +70,7 @@
         "right_bracket"
       ];
       thickness = 27;
-      monitor.DP-2.enabled = false;
+      monitor = disabledOn output.others;
     };
     minimal-DP2 = {
       center = [
@@ -85,7 +91,7 @@
       radius = 0;
       start = [ "clock_minimal" ];
       thickness = 21;
-      monitor.DP-1.enabled = false;
+      monitor = disabledOn [ output.name ];
     };
     nde = {
       border_width = 2.0;
@@ -167,7 +173,6 @@
           radius = 8.0;
         }
       ];
-      monitor.DP-2.margin_ends = 5;
     };
   };
 }

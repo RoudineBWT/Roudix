@@ -173,8 +173,23 @@
   # Base template: "roudix" (default), "lysec", "minimal" or "none"
   # roudix.noctalia.template = "minimal";
   #
-  # Monitor the "lysec" desktop / lock screen widgets are laid out for
-  # roudix.noctalia.output = { name = "DP-1"; width = 2560; height = 1440; };
+  # Screen of the "lysec" desktop / lock screen widgets. Read from your
+  # compositor config (*-custom.nix included); set it only if that guess is
+  # wrong. Sizes are logical (mode / scale).
+  # roudix.noctalia.output = { name = "HDMI-A-1"; width = 1920; height = 1080; };
+  #
+  # Toggles on top of the template (leave out = as the template says)
+  # roudix.noctalia.features.dock = true;
+  # roudix.noctalia.features.desktopWidgets = false;
+  # roudix.noctalia.features.lockscreenWidgets = true;
+  # roudix.noctalia.features.screenCorners = false;
+  # roudix.noctalia.systemMonitor = [ "cpu" "cpu_temp" "ram" "gpu" "gpu_temp" ];
+  #
+  # roudix.noctalia.cornerRadius = 4;          # bar, capsules, dock, panels
+  # roudix.noctalia.syncWindowRadius = false;  # default true: windows follow the bar
+  #
+  # Edit a copy of a template: roudix-noctalia-save mine --from lysec
+  # Your own template: see modules/home/noctalia-templates.example/
   #
   # Start from Noctalia's own theme / wallpaper instead of the Roudix ones
   # roudix.noctalia.brandingDefaults = false;

@@ -32,7 +32,7 @@ roudix.noctalia.mode = "home-manager";   # or "unmanaged"
 roudix.noctalia.template = "roudix";     # or "lysec", "minimal", "none"
 roudix.noctalia.brandingDefaults = true; # Roudix palette + wallpaper as defaults
 roudix.noctalia.guiOwned = [ "theme" "wallpaper" ];
-roudix.noctalia.output = { name = "DP-1"; width = 2560; height = 1440; };
+roudix.noctalia.output.name = null;      # null: read from the compositor config
 roudix.noctalia.settings = { };          # your own overrides
 ```
 
@@ -58,14 +58,76 @@ numbered ones and win over them.
 - `lysec`: Ly-sec's setup, adapted (credits in `THIRD_PARTY.md`): its bar, its
   desktop widgets and its lock screen. It enables a few Noctalia plugins
   (screen recorder, lyrics, nix-monitor...) that Noctalia downloads from git at
-  first start. Telemetry is off. Its widgets are positioned from
-  `roudix.noctalia.output`: set your monitor name and size there.
+  first start. Telemetry is off. Its widgets follow your screen (see below).
 - `minimal`: a small bar; Noctalia's own defaults for everything else.
 - `none`: nothing; only `settings` (and `brandingDefaults`) apply.
 
 To add a template, drop a new folder in `templates/`: it becomes a valid value
 of `roudix.noctalia.template`, and shows up in the Customizer and in
 `roudix-noctalia-switch <template>` (which rewrites the option and rebuilds).
+
+### Toggles
+
+On top of any template, without editing it:
+
+```nix
+roudix.noctalia.features.dock = true;             # also: desktopWidgets,
+roudix.noctalia.features.screenCorners = false;   # lockscreenWidgets
+roudix.noctalia.systemMonitor = [ "cpu" "cpu_temp" "ram" "gpu" "gpu_temp" ];
+```
+
+Left out, the template decides. Changing a toggle resets only that setting in
+`settings.toml`; your other GUI tweaks stay. Monitors go to the center of the
+enabled bars; one that
+a bar of the template already shows is not added again. Same for one you added in
+Noctalia's Settings (checked at rebuild). Home Manager mode only (`unmanaged` copies the files once).
+
+### Corners
+
+```nix
+roudix.noctalia.cornerRadius = 4;          # bar, capsules, dock, panels (0: square)
+roudix.noctalia.syncWindowRadius = false;  # default: true
+```
+
+With `syncWindowRadius`, windows get the radius of the bar (niri, Hyprland,
+MangoWC, Umbriel). It is computed at rebuild: a radius changed in Noctalia's
+Settings is not seen. A `*-custom.nix` that forces its own radius still wins.
+
+### Your own template
+
+Folders in `modules/home/noctalia-templates/<name>/` are templates too. They are
+gitignored, so updates never touch them. Ways to make one:
+
+- **from an existing one**: `roudix-noctalia-save mine --from lysec` (or the
+  Customizer) copies it so you can edit any value;
+- **by hand**: copy `modules/home/noctalia-templates.example/` and edit the TOML;
+- **from the GUI**: set Noctalia up as you like, then run
+  `roudix-noctalia-save <name>` (or the button in the Customizer). Theme,
+  wallpaper and credentials are left out.
+
+To rename or remove one of **your** templates (Roudix's are protected), use the
+Customizer or:
+
+```bash
+roudix-noctalia-save mine --rename work
+roudix-noctalia-save work --remove
+```
+
+`local.nix` follows (removing the template in use goes back to the default one);
+rebuild afterwards. A removed template is kept in
+`~/.local/state/roudix/noctalia/removed-templates/`.
+
+If you would rather skip templates entirely, use `mode = "unmanaged"` and edit
+`~/.config/noctalia/*.toml` directly.
+
+### Screen of the widgets
+
+Name and size are read from the evaluated compositor configuration, your
+`*-custom.nix` included. If that file declares a screen Roudix doesn't have, the
+choice is made among its screens; otherwise the `focus-at-startup` screen wins,
+then the biggest. Evaluation cannot see the hardware: if the result is not
+plugged in, the rebuild says so. Pick yours in **Roudix Customizer → Noctalia**
+or set `roudix.noctalia.output` (logical size, mode divided by scale).
 
 ### `mode`
 
