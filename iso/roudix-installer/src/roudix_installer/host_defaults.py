@@ -66,6 +66,8 @@ OPTION_TO_ATTR = {
     "roudix.gaming.apps.bedrock.enable": "gaming_apps_bedrock",
     "roudix.gaming.apps.mangohud.enable": "gaming_apps_mangohud",
     "roudix.gaming.steam.millennium.enable": "gaming_steam_millennium",
+    "roudix.gaming.gamescopeSession.enable": "gaming_gamescope_session",
+    "roudix.gaming.gamescopeSession.autoStart": "gaming_gamescope_autostart",
     "roudix.mesa.useGit": "mesa_use_git",
     "roudix.mesa.gitSource": "mesa_git_source",
     "hardware.nvidiaKernelSource": "nvidia_kernel_source",

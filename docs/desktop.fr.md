@@ -9,7 +9,7 @@ Changez de bureau à tout moment avec `roudix-switch <de>` ou via l'interface **
 | `niri` | Niri + (Noctalia, DMS) | Par défaut — tiling scrollable Wayland |
 | `hyprland` | Hyprland + (Noctalia, DMS, Caelestia) | Tiling dynamique Wayland — lancé via UWSM |
 | `mangowc` | MangoWC + (Noctalia, DMS) | Compositeur Wayland |
-| `umbriel` | Umbriel + Noctalia | Tiling scrollable — le compositeur natif propre à Noctalia, Noctalia uniquement (pas de changement de shell) |
+| `umbriel` | Umbriel + (Noctalia, DMS) | Tiling scrollable — le compositeur natif de Noctalia. Noctalia par défaut (thème en direct), DMS en alternative (les effets qui suivent la palette Noctalia retombent sur les couleurs par défaut) |
 | `gnome` | GNOME | |
 | `kde` | KDE Plasma 6 | plasma-login-manager, KDE Connect |
 | `cinnamon` | Cinnamon | Session X11 + LightDM — bureau classique, adapté aux vieux PC (GNOME 49 est Wayland uniquement) |

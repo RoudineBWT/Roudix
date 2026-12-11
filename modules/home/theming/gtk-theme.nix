@@ -18,7 +18,15 @@ let
 
   # roudix.iconTheme (modules/system/desktop/icon-theme.nix), set via roudix-switcher
   # ("Icon Theme" page, same non-gnome/kde scope) or hosts/roudix/local.nix.
-  iconThemeChoice = osConfig.roudix.iconTheme or "papirus";
+  requestedIcon = osConfig.roudix.iconTheme or "papirus";
+   hasNoctalia =
+     (osConfig.roudix.desktop.shell or "noctalia") == "noctalia"
+     && builtins.elem desktopType [ "niri" "hyprland" "mangowc" "umbriel" ];
+   # Roudix-Noctalia without Noctalia falls back to the static Roudix theme.
+   iconThemeChoice =
+     if lib.toLower requestedIcon != "roudix-noctalia" then requestedIcon
+     else if hasNoctalia then "roudix-noctalia"
+     else "roudix";
   shellType       = osConfig.roudix.desktop.shell or "noctalia";
 
   # "tela" on shell = "noctalia" points at the recolored variant that
@@ -28,12 +36,13 @@ let
   # other shell has nothing to generate that variant, so it falls back to
   # plain Tela-dark from nixpkgs.
   #
-  # "roudix" / "roudix-light": the native Roudix theme (pkgs/roudix-icon-theme).
+  # "roudix" / "roudix-light": the native Roudix theme (github:RoudineBWT/roudix-icon-theme).
   # It falls back to Papirus-Dark / Papirus-Light, which the compositor modules
   # (niri, hyprland, mangowc, umbriel) already install.
   iconThemes = {
     roudix       = { name = "Roudix";       package = roudix-icon-theme; };
     roudix-light = { name = "Roudix-Light"; package = roudix-icon-theme; };
+    roudix-noctalia = { name = "Roudix-Noctalia"; package = roudix-icon-theme; };
     papirus  = { name = "Papirus-Dark"; package = pkgs.papirus-icon-theme; };
     tela =
       if shellType == "noctalia"

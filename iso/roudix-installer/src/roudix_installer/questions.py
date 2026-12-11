@@ -37,7 +37,8 @@ from roudix_installer.hardware_detect import (
 )
 from roudix_installer.i18n import tr, tr_noop
 from roudix_installer.state import (
-    LEGACY_KERNEL, WAYLAND_POOR_DESKTOP, nvidia_uses_chaotic, safe_nix_text, wayland_poor_gpu,
+    LEGACY_KERNEL, WAYLAND_POOR_DESKTOP, gaming_mode_available, nvidia_uses_chaotic, safe_nix_text,
+    wayland_poor_gpu,
 )
 
 SHELL_DESKTOPS = ("niri", "hyprland", "mangowc", "umbriel")   # compositors with a separate shell (bar/UI)
@@ -370,6 +371,10 @@ def build() -> list:
             Item("ananicy_enable", tr_noop("Ananicy (automatic gaming scheduling)"), ("roudix.gaming.ananicy.enable",)),
             Item("gaming_steam_millennium", tr_noop("Millennium (modded Steam client: themes and plugins)"),
                  ("roudix.gaming.steam.millennium.enable",)),
+            Item("gaming_gamescope_session", tr_noop("“Steam (Gaming Mode)” session (Steam Big Picture in gamescope)"),
+                 ("roudix.gaming.gamescopeSession.enable",), when=lambda s, c: gaming_mode_available(s)),
+            Item("gaming_gamescope_autostart", tr_noop("Boot straight into Gaming Mode (Steam Deck style, no login screen)"),
+                 ("roudix.gaming.gamescopeSession.autoStart",), when=lambda s, c: gaming_mode_available(s)),
             Item("gaming_apps_lutris", tr_noop("Lutris"), ("roudix.gaming.apps.lutris.enable",)),
             Item("gaming_apps_heroic", tr_noop("Heroic Games Launcher (Epic/GOG/Amazon)"),
                  ("roudix.gaming.apps.heroic.enable",)),

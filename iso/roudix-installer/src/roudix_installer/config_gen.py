@@ -12,8 +12,8 @@ from roudix_installer import multiboot
 from roudix_installer.hardware_detect import detect_prime_bus_ids
 from roudix_installer.host_profile import FIXED, restore_fixed_lines
 from roudix_installer.state import (
-    InstallState, effective_desktop, nvidia_driver_source, nvidia_kernel_source, nvidia_uses_chaotic,
-    valid_hostname, valid_username,
+    InstallState, effective_desktop, gaming_mode_available, nvidia_driver_source, nvidia_kernel_source,
+    nvidia_uses_chaotic, valid_hostname, valid_username,
 )
 
 # roudix.officeDictionaries accepts exactly these codes (modules/system/apps/utilities/office.nix)
@@ -264,6 +264,10 @@ def patch_local_nix(state: InstallState, local_nix_text: str) -> str:
         t = _set_bool_option(t, "roudix.gaming.apps.bedrock.enable", state.gaming_apps_bedrock)
         t = _set_bool_option(t, "roudix.gaming.apps.mangohud.enable", state.gaming_apps_mangohud)
         t = _set_bool_option(t, "roudix.gaming.steam.millennium.enable", state.gaming_steam_millennium)
+        # Only on the desktops that support it, and autoStart only together with the session.
+        session = state.gaming_gamescope_session and gaming_mode_available(state)
+        t = _set_bool_option(t, "roudix.gaming.gamescopeSession.enable", session)
+        t = _set_bool_option(t, "roudix.gaming.gamescopeSession.autoStart", session and state.gaming_gamescope_autostart)
     t = _sub_bool(t, "roudix.mesa.useGit", state.mesa_use_git)
     if state.mesa_use_git:
         t = _set_string_option(t, "roudix.mesa.gitSource", state.mesa_git_source)

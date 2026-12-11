@@ -4,10 +4,12 @@
 <img src="assets/logo/roudix-logo.png" width="250"/>
 
 # Roudix
-### NixOS कॉन्फ़िगरेशन (Unstable) — कई Wayland कंपोज़िटर (hyprland, niri, mangowc और umbriel) · Gnome और KDE · CachyOS कर्नेल
+### NixOS, गेमिंग और क्रिएशन के लिए ट्यून किया हुआ — आपका डेस्कटॉप, आपका कर्नेल, आपके नियम।
+
+<sub>8 डेस्कटॉप · CachyOS कर्नेल · Gaming Mode · ग्राफ़िकल कस्टमाइज़ेशन टूल</sub>
 
 ![NixOS](https://img.shields.io/badge/NixOS-unstable-5277C3?style=for-the-badge&logo=nixos&logoColor=white)
-![Wayland](https://img.shields.io/badge/Wayland-Niri%20%2F%20Hyprland-FFB800?style=for-the-badge&logo=wayland&logoColor=black)
+![Wayland](https://img.shields.io/badge/Wayland-Niri%20%2F%20Hyprland%20%2F%20MangoWC%20%2F%20Umbriel-FFB800?style=for-the-badge&logo=wayland&logoColor=black)
 ![Kernel](https://img.shields.io/badge/Kernel-CachyOS-FF4500?style=for-the-badge&logo=linux&logoColor=white)
 
 <br/>
@@ -259,3 +261,19 @@ just ci         # CI जो कुछ जाँचता है (हर हो�
 ## लाइसेंस
    MIT — देखें [LICENSE](LICENSE)। Roudix Store GPL-2.0-only है और कुछ
    थर्ड-पार्टी फ़ाइलें अपने-अपने लाइसेंस रखती हैं: देखें [THIRD_PARTY.md](THIRD_PARTY.md)।
+
+---
+
+<div align="center">
+
+<img src="assets/mascot/stickers/pandoudix-sleepy.png" alt="Pandoudix — Sleepy" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-bonjour.png" alt="Pandoudix — Hello" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-miam.png" alt="Pandoudix — Yum" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-gamer.png" alt="Pandoudix — Gamer" width="190"/>
+<br/>
+<img src="assets/mascot/stickers/pandoudix-confus.png" alt="Pandoudix — Confused" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-fete.png" alt="Pandoudix — Party" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-timide.png" alt="Pandoudix — Shy" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-cozy.png" alt="Pandoudix — Cozy" width="190"/>
+
+</div>

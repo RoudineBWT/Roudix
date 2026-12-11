@@ -41,7 +41,8 @@
 - Heroic, Lutris, Faugus Launcher, Epic Games Launcher, Prism Launcher (Minecraft, ou Modrinth App en alternative — `roudix.gaming.apps.modrinth.enable`) et Vintage Story (via roudix-caches), plus Minecraft Bedrock en option via BedrockOnLinux (`roudix.gaming.apps.bedrock.enable`, désactivé par défaut — connexion Xbox, amis, Realms ; il faut posséder le jeu)
 - Chaque app gaming activable/désactivable individuellement via `roudix.gaming.apps.<lutris|heroic|faugus|epic|prismlauncher|vintagestory|mangohud>.enable` (toutes `true` par défaut)
 - Client Steam modifié [Millennium](https://github.com/SteamClientHomebrew/Millennium) en option (thèmes + plugins) — désactivé par défaut, à activer avec `roudix.gaming.steam.millennium.enable = true` (ou depuis l'installeur). Mod non officiel ; le correctif de sandbox `game-performance` et les outils de compatibilité Proton continuent de fonctionner, et repasser à `false` rétablit Steam standard
-- Mode Gaming façon console en option : `roudix.gaming.gamescopeSession.enable` ajoute une session « Steam (Gaming Mode) » à l'écran de connexion (Steam Big Picture dans gamescope, VRR/HDR/MangoApp, fréquence de l'écran détectée au lancement). « Passer au bureau » dans Steam ouvre ton bureau, et l'app « Return to Gaming Mode » revient au jeu sans repasser par l'écran de connexion. Basé sur GLF-OS ; niri, umbriel, GNOME, KDE, Hyprland et MangoWC
+- Mode Gaming façon console en option : `roudix.gaming.gamescopeSession.enable` ajoute une session « Steam (Gaming Mode) » à l'écran de connexion (Steam Big Picture dans gamescope, VRR/HDR/MangoApp, fréquence de l'écran détectée au lancement). « Passer au bureau » dans Steam ouvre ton bureau, et l'app « Return to Gaming Mode » revient au jeu sans repasser par l'écran de connexion. Basé sur GLF-OS ; niri, umbriel, GNOME, KDE, Hyprland, MangoWC et COSMIC
+- Démarrage automatique façon Steam Deck en option : `roudix.gaming.gamescopeSession.autoStart = true` démarre directement en Gaming Mode, sans écran de connexion (`initial_session` de greetd sur niri/umbriel/Hyprland/MangoWC/COSMIC, autologin du display manager sur GNOME/KDE). La session « Steam (Gaming Mode) » de l'écran de connexion reste disponible ; se déconnecter du bureau, ou un gamescope qui échoue 3 fois de suite, mène à l'écran de connexion normal
 - Decky Loader (plugins Steam) en option via `roudix.gaming.gamescopeSession.decky.enable`, récupéré via l'input flake Jovian-NixOS (`nix flake update jovian` pour le mettre à jour, aucun sha à maintenir à la main) ; aucun cache binaire, donc compilé localement au premier rebuild
 
 ## Bureau (Niri)
@@ -210,7 +211,7 @@ pas encore dans nixpkgs) ou `"geary"` (client léger GNOME) ;
 ## Navigateur
 
 - Liste de navigateurs configurable via l'option `roudix.browsers` (aussi `brave-beta`, `brave-nightly`, `brave-origin*`, `ungoogled-chromium`, `google-chrome`, `microsoft-edge`)
-- Supporte `brave`, `helium` (via Roudix-browser — la lecture Widevine est branchée automatiquement via `modules/home/apps/browser/helium-widevine.nix` quand `helium` est sélectionné), `ardia` ou `ardia-nightly` (via Roudix-browser, un seul canal à la fois), `vivaldi` (avec les codecs ffmpeg), `firefox`, `librewolf`, `chromium`, ou `[]` pour aucun
+- Supporte `brave`, `helium` (via Roudix-browser — Helium télécharge lui-même Widevine, à la demande, quand un site a besoin du DRM), `ardia` ou `ardia-nightly` (via Roudix-browser, un seul canal à la fois), `vivaldi` (via Roudix-browser, avec les codecs propriétaires et Widevine), `firefox`, `librewolf`, `chromium`, ou `[]` pour aucun
 - Zen Browser disponible séparément via `roudix.zen.enable = true` (désactivé par défaut) ; canal sélectionnable via `roudix.zen.variant` — `"twilight"` (défaut) ou `"beta"`
 
 ## Autre

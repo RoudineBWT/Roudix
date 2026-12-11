@@ -23,5 +23,8 @@
     # only once here to avoid the "option already declared" conflict that
     # happens if both niri/ and hyprland/ imported it themselves.
     ./shell-modules.nix
+    # Noctalia settings templates (roudix.noctalia.*): bar/widgets defaults,
+    # Home Manager-managed or unmanaged; theme & wallpaper stay GUI-owned.
+    ./noctalia
   ];
 }

@@ -190,7 +190,7 @@ Também disponíveis, opcionais (desativados por padrão): uma suíte de escrit�
 ## Navegador
 
 - Lista de navegadores configurável pela opção `roudix.browsers`
-- Compatível com `brave`, `helium` (via Roudix-browser — a reprodução com Widevine é configurada automaticamente via `modules/home/apps/browser/helium-widevine.nix` quando `helium` é selecionado), `vivaldi` (com codecs ffmpeg), `firefox`, `librewolf`, `chromium`, ou `[]` para nenhum
+- Compatível com `brave`, `helium` (via Roudix-browser — o próprio Helium baixa o Widevine, sob demanda, quando um site precisa de DRM), `vivaldi` (via Roudix-browser, com codecs proprietários e Widevine), `firefox`, `librewolf`, `chromium`, ou `[]` para nenhum
 - Zen Browser disponível separadamente via `roudix.zen.enable = true` (desativado por padrão); o canal é selecionável via `roudix.zen.variant` — `"twilight"` (padrão) ou `"beta"`
 
 ## Outros

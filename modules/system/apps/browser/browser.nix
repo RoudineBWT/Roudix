@@ -17,7 +17,8 @@ let
     # Both Ardia channels ship the same binary and ardia.desktop: pick one.
     "ardia"         = { package = pkgs.ardia;                                 command = "ardia";                 extras = []; };
     "ardia-nightly" = { package = pkgs.ardia-nightly;                         command = "ardia";                 extras = []; };
-    "vivaldi"  = { package = pkgs.vivaldi;                                   command = "vivaldi";               extras = [ pkgs.vivaldi-ffmpeg-codecs ]; };
+    # From Roudix-browser (codecs and Widevine built in).
+    "vivaldi"  = { package = pkgs.vivaldi-stable;                            command = "vivaldi";               extras = []; };
     "chromium" = { package = pkgs.chromium;                                  command = "chromium";              extras = []; };
     "firefox"  = { package = pkgs.firefox;                                   command = "firefox";               extras = []; };
     "librewolf"= { package = pkgs.librewolf;                                 command = "librewolf";             extras = []; };

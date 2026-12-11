@@ -1,0 +1,113 @@
+# Roudix Plymouth, shared header.
+#
+# default.nix builds every theme script as:
+#     common.script  +  <theme>.script  +  prompt.script
+# so this file runs first and gives each theme the same toolbox:
+#
+#   screen_w/screen_h, ox/oy, cx/cy   geometry of the screen (and its centre)
+#   ui.s, px(v)                       resolution scale: lengths are written for a
+#                                     1080p screen, px(v) turns them into real pixels
+#   load_w(name, w)                   load a PNG scaled to w (1080p) pixels wide
+#   rnd_next()                        random number in [0,1[ (see note below)
+#   frame, ui.fade                    frame counter, 0 -> 1 fade-in factor
+#   prog.target / prog.shown          boot progress, raw and eased (0..1)
+#   bar_init() / bar_update()         thin progress bar (track + fill)
+#
+# A theme defines  fun theme_frame() { ... }  (called ~50x/s from prompt.script)
+# and sets  ui.box_y  (where the password box goes) before prompt.script runs.
+
+# ── Geometry ────────────────────────────────────────────────────────────────
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+ox = Window.GetX();
+oy = Window.GetY();
+cx = ox + screen_w / 2;
+cy = oy + screen_h / 2;
+
+# Everything was designed on a 1920x1080 screen. Scale by the height, but never
+# let a narrow (portrait) screen push things off its sides.
+ui.s = screen_h / 1080.0;
+if (screen_w / 1000.0 < ui.s) ui.s = screen_w / 1000.0;
+if (ui.s < 0.6) ui.s = 0.6;
+if (ui.s > 3) ui.s = 3;
+
+fun px(v) {
+  return Math.Int(v * ui.s + 0.5);
+}
+
+# Load an image and scale it to w (1080p) pixels wide, keeping its aspect ratio.
+# The PNGs are generated at about twice their 1080p size, so this shrinks them
+# on a full-HD screen and stays sharp up to 4K.
+fun load_w(name, w) {
+  local.im = Image(name);
+  local.nw = px(w);
+  local.nh = Math.Int(im.GetHeight() * nw / im.GetWidth() + 0.5);
+  return im.Scale(nw, nh);
+}
+
+# ── Random numbers ──────────────────────────────────────────────────────────
+# Math.Random() is not usable here: on current Plymouth it returns values around
+# 1e-10 instead of [0,1[ (every ember of roudix-ember ended up in the top-left
+# corner). Park-Miller generator instead: small enough to be exact in doubles.
+rnd.seed = 48271;
+fun rnd_next() {
+  rnd.seed = (rnd.seed * 16807) % 2147483647;
+  return rnd.seed / 2147483647.0;
+}
+
+# ── Shutdown / reboot ───────────────────────────────────────────────────────
+# There is no meaningful progress to show when powering off: the progress
+# indicators are hidden, and there is no fade-in (the splash may be very short).
+ui.off = 0;
+if (Plymouth.GetMode() == "shutdown" || Plymouth.GetMode() == "reboot") ui.off = 1;
+
+# ── Time / fade-in ──────────────────────────────────────────────────────────
+frame = 0;
+ui.fade = 0;          # 0 -> 1 over the first 0.8 s, themes multiply it into their opacities
+
+# ── Boot progress ───────────────────────────────────────────────────────────
+# Plymouth's estimate jumps around (and may step back); we only ever move forward
+# and ease towards it, so bars and rings glide instead of stuttering.
+prog.target = 0;
+prog.shown = 0;
+
+# ── Colours (dark themes; roudix-light overrides them) ──────────────────────
+# Limine menu palette: background #150b05, tan #eab676, cream #f6e2c4.
+ui.prompt_r = 0.918; ui.prompt_g = 0.714; ui.prompt_b = 0.463;
+ui.msg_r = 0.965;    ui.msg_g = 0.886;    ui.msg_b = 0.769;
+
+# ── Progress bar (320 x 4 px at 1080p) ──────────────────────────────────────
+# bar_init(centre_x, y) builds it, bar_update(fraction) moves the fill.
+# NB: an object first assigned inside a function stays local to it, so `bar`
+# must exist globally before bar_init() fills it in.
+bar.w = 0;
+bar.h = 0;
+bar.x = 0;
+bar.y = 0;
+bar.last = -1;
+fun bar_init(xc, y) {
+  bar.w = px(320);
+  bar.h = px(4);
+  if (bar.h < 3) bar.h = 3;
+  bar.x = xc - bar.w / 2;
+  bar.y = y;
+  bar.fill = Image("fill.png");
+  bar.track = Sprite(Image("track.png").Scale(bar.w, bar.h));
+  bar.track.SetPosition(bar.x, bar.y, 10);
+  if (ui.off == 1) bar.track.SetOpacity(0);
+  bar.sprite = Sprite();
+  bar.sprite.SetPosition(bar.x, bar.y, 11);
+  bar.last = -1;
+}
+
+fun bar_update(frac) {
+  local.w = Math.Int(bar.w * frac);
+  if (w == bar.last) return;
+  bar.last = w;
+  if (w < 4) {
+    bar.sprite.SetOpacity(0);
+    return;
+  }
+  bar.sprite.SetImage(bar.fill.Scale(w, bar.h));
+  bar.sprite.SetOpacity(1);
+}

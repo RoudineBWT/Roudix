@@ -33,6 +33,8 @@ require("config.shell")
 -- ~/.config/hypr/noctalia.lua. pcall : no-op si le shell actif n'est pas
 -- Noctalia (fichier jamais généré) ou si Noctalia n'a pas encore tourné.
 pcall(require, "config.nix-noctalia")
+-- Window corners following Noctalia's bar (roudix.noctalia.syncWindowRadius)
+pcall(require, "config.nix-radius")
 
 -- Surcharges personnelles (équivalent Hyprland de niri-custom.nix / umbriel-custom.nix /
 -- mango-custom.nix) : ~/.config/hypr/config/custom.lua est écrit par

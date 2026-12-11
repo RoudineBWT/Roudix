@@ -16,6 +16,7 @@ modules/home/niri-custom.nix.bak
 modules/home/mango-custom.nix.bak
 modules/home/umbriel-custom.nix.bak
 modules/home/umbriel-managed.json
+modules/home/noctalia-templates/
 modules/home/dev/git.nix
 modules/home/dev/ssh.nix
 modules/home/dev/gitwatch.nix

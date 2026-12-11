@@ -9,7 +9,7 @@ Switch desktop at any time with `roudix-switch <de>` or the **Roudix Customizer*
 | `niri` | Niri + (Noctalia, DMS) | Default — scrollable tiling Wayland |
 | `hyprland` | Hyprland + (Noctalia, DMS, Caelestia) | Dynamic tiling Wayland — launched via UWSM |
 | `mangowc` | MangoWC + (Noctalia, DMS) | Wayland compositor |
-| `umbriel` | Umbriel + Noctalia | Scrollable tiling — Noctalia's own native compositor, Noctalia-only (no shell switching) |
+| `umbriel` | Umbriel + (Noctalia, DMS) | Scrollable tiling — Noctalia's own native compositor. Noctalia is the default and gets live theming; DMS is an alternative (Umbriel effects that follow the Noctalia palette fall back to default colors) |
 | `gnome` | GNOME | |
 | `kde` | KDE Plasma 6 | plasma-login-manager, KDE Connect |
 | `cinnamon` | Cinnamon | X11 session + LightDM — classic desktop, suited to older hardware (GNOME 49 is Wayland-only) |
@@ -31,9 +31,9 @@ roudix-switch kde
 
 ---
 
-## Graphical shells (Niri, Hyprland & MangoWC only)
+## Graphical shells (Niri, Hyprland, MangoWC & Umbriel)
 
-For Wayland compositors (Niri, Hyprland, MangoWC), you can switch the shell/bar stack independently from the compositor. For Hyprland, **one configuration tree** (`dotfiles/hyprland/`) contains the common binds and selects the shell from `roudix.desktop.shell`.
+For Wayland compositors (Niri, Hyprland, MangoWC, Umbriel), you can switch the shell/bar stack independently from the compositor. For Hyprland, **one configuration tree** (`dotfiles/hyprland/`) contains the common binds and selects the shell from `roudix.desktop.shell`.
 
 | Value | Shell | Hyprland |
 |-------|-------|----------|

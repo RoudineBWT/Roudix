@@ -51,6 +51,16 @@ def effective_desktop(s) -> str:
     return WAYLAND_POOR_DESKTOP if wayland_poor_gpu(s.gpu, s.nvidia_legacy, s.nvidia_legacy_branch) else s.desktop
 
 
+# Desktops that roudix.gaming.gamescopeSession supports (an assertion fails the build on
+# the others). Keep in sync with `desktops` in modules/system/gaming/gamescope-session.nix.
+GAMING_MODE_DESKTOPS = ("niri", "umbriel", "gnome", "kde", "hyprland", "mangowc", "cosmic")
+
+
+def gaming_mode_available(s) -> bool:
+    """True when the "Steam (Gaming Mode)" session can be written for the desktop that ends up installed."""
+    return bool(s.gaming) and effective_desktop(s) in GAMING_MODE_DESKTOPS
+
+
 def nvidia_kernel_source(s) -> str:
     """hardware.nvidiaKernelSource to use: xddxdd with a legacy NVIDIA driver."""
     return "xddxdd" if (s.gpu == "nvidia" and s.nvidia_legacy) else s.nvidia_kernel_source
@@ -156,7 +166,7 @@ class InstallState:
 
     # ── Desktop ───────────────────────────────────────────────────────────
     desktop: str = "niri"            # niri | gnome | kde | cinnamon | cosmic | hyprland | mangowc | umbriel
-    desktop_shell: str = "noctalia"  # noctalia | dms | caelestia (only for niri/hyprland)
+    desktop_shell: str = "noctalia"  # noctalia | dms | caelestia (niri/hyprland/mangowc/umbriel; caelestia: hyprland only)
     # roudix.desktop.latest.<id> — False (default) = nixpkgs version,
     # True = latest version built from the project's flake. Only the
     # compositor / shell actually chosen matter (see options.py).
@@ -182,6 +192,8 @@ class InstallState:
     gaming_apps_bedrock: bool = False       # roudix.gaming.apps.bedrock.enable — Minecraft Bedrock (BedrockOnLinux)
     gaming_apps_mangohud: bool = False      # roudix.gaming.apps.mangohud.enable
     gaming_steam_millennium: bool = False   # roudix.gaming.steam.millennium.enable — modded Steam client, off by default
+    gaming_gamescope_session: bool = False  # roudix.gaming.gamescopeSession.enable — "Steam (Gaming Mode)" login session
+    gaming_gamescope_autostart: bool = False  # roudix.gaming.gamescopeSession.autoStart — boot straight into it (needs the session)
     timezone: str = "Europe/Brussels"
     locale: str = "fr_BE.UTF-8"
     keymap: str = "be-latin1"         # console.keyMap — TTY only, before the graphical session

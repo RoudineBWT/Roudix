@@ -3,7 +3,7 @@ let
   cfg = config.roudix.iconTheme;
 
   # ── Roudix icon themes: Roudix / Roudix-Light, Papirus-Roudix / Tela-Roudix ─
-  # "Roudix" / "Roudix-Light" (pkgs/roudix-icon-theme) is a complete theme drawn
+  # "Roudix" / "Roudix-Light" (github:RoudineBWT/roudix-icon-theme) is a complete theme drawn
   # for Roudix: its own app, folder, file-type, device and category icons. It
   # falls back to Papirus-Dark / Papirus-Light for the symbolic UI icons and
   # anything it doesn't draw, so Papirus is installed next to it.
@@ -118,6 +118,8 @@ let
   curated = {
     roudix       = { name = "Roudix";       packages = [ roudix-icon-theme pkgs.papirus-icon-theme ]; };
     roudix-light = { name = "Roudix-Light"; packages = [ roudix-icon-theme pkgs.papirus-icon-theme ]; };
+    roudix-noctalia = { name = "Roudix"; packages = [ roudix-icon-theme pkgs.papirus-icon-theme ]; };
+        "Roudix-Noctalia" = { name = "Roudix"; packages = [ roudix-icon-theme pkgs.papirus-icon-theme ]; };
     papirus  = { name = "Papirus-Roudix"; packages = [ papirusRoudix pkgs.papirus-icon-theme ]; };
     tela     = { name = "Tela-Roudix";    packages = [ telaRoudix pkgs.tela-icon-theme ]; };
     qogir    = { name = "Qogir-dark";     packages = [ pkgs.qogir-icon-theme ]; };
@@ -144,7 +146,7 @@ in
     default = "papirus";
     description = ''
       Curated choices (each pulls in its own package):
-        "roudix"       : Roudix (pkgs/roudix-icon-theme): the theme drawn for Roudix — brand
+        "roudix"       : Roudix (github:RoudineBWT/roudix-icon-theme): the theme drawn for Roudix — brand
                          logos and app icons in the Roudix palette on dark tiles, Roudix folders,
                          file types, devices. Falls back to Papirus-Dark for what it doesn't draw.
         "roudix-light" : same, on light (cream) tiles; falls back to Papirus-Light.

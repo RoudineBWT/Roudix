@@ -53,6 +53,7 @@ On a machine that tracks `dev` and always wants fresh inputs, set `roudix.update
 | Alias | Action |
 |-------|--------|
 | `roudix-shell-switch <shell>` | Switch graphical shell (applies on next reboot) |
+| `roudix-noctalia-switch <template>` | Switch the Noctalia settings template (`roudix.noctalia.template`), applied right away — Noctalia only |
 
 ### Usage
 
@@ -88,6 +89,12 @@ roudix-kernel-switch xanmod-latest
 roudix-shell-switch noctalia
 roudix-shell-switch dms
 roudix-shell-switch caelestia # only for hyprland
+
+# Switch the Noctalia template (Noctalia shell only)
+roudix-noctalia-switch roudix
+roudix-noctalia-switch lysec
+roudix-noctalia-switch minimal
+roudix-noctalia-switch none
 ```
 
 All three commands edit `hosts/<hostname>/local.nix` (the directory named after your machine's hostname) automatically and run `nh os boot` — no manual rebuild needed. Changes apply on next reboot.

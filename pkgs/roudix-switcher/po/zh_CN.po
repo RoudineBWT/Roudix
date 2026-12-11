@@ -801,7 +801,8 @@ msgid "Per-device I/O schedulers (bfq / mq-deadline / none)"
 msgstr "按设备选择 I/O 调度器（bfq / mq-deadline / none）"
 
 #: roudix-switcher.py
-msgid "Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"
+msgid ""
+"Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"
 msgstr "限制慢速磁盘（USB、机械硬盘、SD 卡）的写入缓存，加快弹出"
 
 #: roudix-switcher.py
@@ -908,6 +909,10 @@ msgstr "Millennium（改版 Steam 客户端：主题和插件）"
 #: roudix-switcher.py
 msgid "“Steam (Gaming Mode)” session (gamescope, niri/umbriel/gnome/kde)"
 msgstr "“Steam (Gaming Mode)”会话（gamescope，niri/umbriel/gnome/kde）"
+
+#: roudix-switcher.py
+msgid "Boot straight into Gaming Mode (Steam Deck style, no login screen)"
+msgstr "直接启动进入 Gaming Mode（类似 Steam Deck，无登录界面）"
 
 #: roudix-switcher.py
 msgid "Decky Loader (Steam plugins, compiled on first rebuild)"
@@ -1086,6 +1091,57 @@ msgid "VM guest (QEMU/Spice agent)"
 msgstr "虚拟机客户机（QEMU/Spice 代理）"
 
 #: roudix-switcher.py
+msgid "Roudix bar, dock and panels (default)"
+msgstr "Roudix 栏、程序坞和面板（默认）"
+
+#: roudix-switcher.py
+msgid ""
+"Ly-sec's setup: bar, desktop widgets and lock screen (enables a few Noctalia "
+"plugins)"
+msgstr "Ly-sec 的配置：栏、桌面小组件和锁屏（启用部分 Noctalia 插件）"
+
+#: roudix-switcher.py
+msgid "A small bar, Noctalia defaults for the rest"
+msgstr "一个小栏，其余使用 Noctalia 默认设置"
+
+#: roudix-switcher.py
+msgid "Minimal"
+msgstr "极简"
+
+#: roudix-switcher.py
+msgid "No template, only your own roudix.noctalia.settings"
+msgstr "无模板，仅使用你自己的 roudix.noctalia.settings"
+
+#: roudix-switcher.py
+msgid "Settings template"
+msgstr "设置模板"
+
+#: roudix-switcher.py
+msgid "Your own template (modules/home/noctalia-templates)"
+msgstr "你自己的模板（modules/home/noctalia-templates）"
+
+#: roudix-switcher.py
+msgid "Managed by Home Manager"
+msgstr "由 Home Manager 管理"
+
+#: roudix-switcher.py
+msgid ""
+"The template is your config. Applying a new template or mode replaces your "
+"Noctalia settings (theme and wallpapers are kept). Your own config is backed "
+"up first."
+msgstr "模板即你的配置。应用新模板或模式会替换你的 Noctalia 设置（主题和壁纸会保留）。你自己的配置会先被备份。"
+
+#: roudix-switcher.py
+msgid "Traditional (not managed)"
+msgstr "传统（不托管）"
+
+#: roudix-switcher.py
+msgid ""
+"The template is copied once as normal files you edit yourself. The config "
+"backed up earlier comes back if you had one."
+msgstr "模板只会被复制一次，成为你自行编辑的普通文件。之前备份的配置（如果有）会恢复。"
+
+#: roudix-switcher.py
 msgid "Roudix fastfetch config"
 msgstr "Roudix 的 fastfetch 配置"
 
@@ -1184,6 +1240,106 @@ msgstr "由 chafa 渲染(根据终端使用符号或像素)"
 #: roudix-switcher.py
 msgid "Let fastfetch pick"
 msgstr "让 fastfetch 自行选择"
+
+#: roudix-switcher.py
+msgid "Read from your compositor config, *-custom.nix files included"
+msgstr "读取自你的合成器配置，包括 *-custom.nix 文件"
+
+#: roudix-switcher.py
+msgid "Set in your config, not detected right now"
+msgstr "已在你的配置中设置，当前未检测到"
+
+#: roudix-switcher.py
+msgid "Location"
+msgstr "位置"
+
+#: roudix-switcher.py
+msgid "Your city, used by the weather and night light"
+msgstr "你所在的城市，用于天气和夜间模式"
+
+#: roudix-switcher.py
+msgid "Idle behaviour"
+msgstr "空闲行为"
+
+#: roudix-switcher.py
+msgid "Lock, screen off and suspend delays"
+msgstr "锁定、关闭屏幕和挂起的延迟"
+
+#: roudix-switcher.py
+msgid "Dock"
+msgstr "程序坞"
+
+#: roudix-switcher.py
+msgid "Dock settings and pinned apps"
+msgstr "程序坞设置和固定的应用"
+
+#: roudix-switcher.py
+msgid "Windows follow the bar's corners"
+msgstr "窗口跟随栏的圆角"
+
+#: roudix-switcher.py
+msgid "Same corner radius for windows and bar"
+msgstr "窗口与栏使用相同的圆角半径"
+
+#: roudix-switcher.py
+msgid "Roudix theme and wallpaper"
+msgstr "Roudix 主题和壁纸"
+
+#: roudix-switcher.py
+msgid "Starting look only: what you pick in Noctalia's Settings always wins"
+msgstr "仅为初始外观：你在 Noctalia 设置中的选择始终优先"
+
+#: roudix-switcher.py
+msgid "Desktop widgets"
+msgstr "桌面小组件"
+
+#: roudix-switcher.py
+msgid "Lock screen widgets"
+msgstr "锁屏小组件"
+
+#: roudix-switcher.py
+msgid "Rounded screen corners"
+msgstr "圆角屏幕边角"
+
+#: roudix-switcher.py
+msgid "CPU usage"
+msgstr "CPU 使用率"
+
+#: roudix-switcher.py
+msgid "CPU temperature"
+msgstr "CPU 温度"
+
+#: roudix-switcher.py
+msgid "Memory"
+msgstr "内存"
+
+#: roudix-switcher.py
+msgid "GPU usage"
+msgstr "GPU 使用率"
+
+#: roudix-switcher.py
+msgid "GPU temperature"
+msgstr "GPU 温度"
+
+#: roudix-switcher.py
+msgid "Corner radius"
+msgstr "圆角半径"
+
+#: roudix-switcher.py
+msgid "As the template"
+msgstr "与模板一致"
+
+#: roudix-switcher.py
+msgid "Square"
+msgstr "方形"
+
+#: roudix-switcher.py
+msgid "Off"
+msgstr "关"
+
+#: roudix-switcher.py
+msgid "On"
+msgstr "开"
 
 #: roudix-switcher.py
 msgid "Roudix — Customizer"
@@ -1671,6 +1827,70 @@ msgid "Image protocol"
 msgstr "图像协议"
 
 #: roudix-switcher.py
+msgid "Who manages the config"
+msgstr "谁来管理配置"
+
+#: roudix-switcher.py
+msgid "Screen for the widgets"
+msgstr "小组件所在屏幕"
+
+#: roudix-switcher.py
+msgid "Appearance"
+msgstr "外观"
+
+#: roudix-switcher.py
+msgid "Features"
+msgstr "功能"
+
+#: roudix-switcher.py
+msgid "System monitor in the bar"
+msgstr "栏中的系统监视器"
+
+#: roudix-switcher.py
+msgid "Your own template"
+msgstr "你自己的模板"
+
+#: roudix-switcher.py
+msgid ""
+"Saves the current Noctalia setup (without theme and wallpaper) to a folder "
+"git ignores."
+msgstr "将当前的 Noctalia 配置（不含主题和壁纸）保存到 git 忽略的文件夹中。"
+
+#: roudix-switcher.py
+msgid "Name"
+msgstr "名称"
+
+#: roudix-switcher.py
+msgid "Save"
+msgstr "保存"
+
+#: roudix-switcher.py
+msgid "Copy the selected template instead"
+msgstr "改为复制所选模板"
+
+#: roudix-switcher.py
+msgid "To edit its files, under the name above"
+msgstr "以便编辑其文件，使用上方的名称"
+
+#: roudix-switcher.py
+msgid "Copy"
+msgstr "复制"
+
+#: roudix-switcher.py
+msgid "Manage your templates"
+msgstr "管理你的模板"
+
+#: roudix-switcher.py
+msgid "Keep when the template changes"
+msgstr "模板更改时保留"
+
+#: roudix-switcher.py
+msgid ""
+"Theme and wallpapers are not part of the template: change them live in "
+"Noctalia's Settings, no rebuild needed, and a rebuild never overwrites them."
+msgstr "主题和壁纸不属于模板：请在 Noctalia 设置中实时更改，无需重新构建，重新构建也不会覆盖它们。"
+
+#: roudix-switcher.py
 msgid "Default browser"
 msgstr "默认浏览器"
 
@@ -1701,6 +1921,22 @@ msgstr "Zen 配置文件（调优）"
 #: roudix-switcher.py
 msgid "Firefox profile (tweaks)"
 msgstr "Firefox 配置文件（调优）"
+
+#: roudix-switcher.py
+msgid "Noctalia settings template"
+msgstr "Noctalia 设置模板"
+
+#: roudix-switcher.py
+msgid "Noctalia config management"
+msgstr "Noctalia 配置管理"
+
+#: roudix-switcher.py
+msgid "Noctalia widgets screen"
+msgstr "Noctalia 小组件屏幕"
+
+#: roudix-switcher.py
+msgid "Noctalia corner radius"
+msgstr "Noctalia 圆角半径"
 
 #: roudix-switcher.py
 msgid "Fastfetch layout preset"
@@ -1735,6 +1971,14 @@ msgid "Umbriel — disabled effects"
 msgstr "Umbriel — 已禁用的效果"
 
 #: roudix-switcher.py
+msgid "Noctalia settings kept"
+msgstr "保留 Noctalia 设置"
+
+#: roudix-switcher.py
+msgid "Noctalia system monitor"
+msgstr "Noctalia 系统监视器"
+
+#: roudix-switcher.py
 msgid "Apply & Rebuild"
 msgstr "应用并重新构建"
 
@@ -1750,6 +1994,26 @@ msgstr "游戏已禁用"
 #, python-brace-format
 msgid "{enabled}/{len} gaming apps enabled"
 msgstr "已启用 {enabled}/{len} 个游戏应用"
+
+#: roudix-switcher.py
+msgid "Rename"
+msgstr "重命名"
+
+#: roudix-switcher.py
+msgid "Remove"
+msgstr "删除"
+
+#: roudix-switcher.py
+msgid "Cancel"
+msgstr "取消"
+
+#: roudix-switcher.py
+msgid "Rename template"
+msgstr "重命名模板"
+
+#: roudix-switcher.py
+msgid "Remove template?"
+msgstr "删除模板？"
 
 #: roudix-switcher.py
 msgid ""
@@ -1813,10 +2077,6 @@ msgstr ""
 "“立即应用”会立刻切换你正在运行的会话（有些内容，例如桌面或 shell，需要注销后"
 "才会完全生效）。“下次启动时应用”只是准备好新的系统世代 — 在你重启之前不会有任"
 "何改变。"
-
-#: roudix-switcher.py
-msgid "Cancel"
-msgstr "取消"
 
 #: roudix-switcher.py
 msgid "Apply at Next Boot"

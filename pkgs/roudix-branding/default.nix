@@ -4,6 +4,7 @@
   coreutils,
   bash,
   imagemagick,
+  wallpapers
 }:
 
 stdenvNoCC.mkDerivation {
@@ -82,62 +83,62 @@ stdenvNoCC.mkDerivation {
 
     # ── Wallpapers SVG (fallback) ─────────────────────────────────────────────
     mkdir -p $out/share/backgrounds/roudix
-    cp $src/wallpapers/roudix-dark.svg $out/share/backgrounds/roudix/roudix-dark.svg
-    cp $src/wallpapers/roudix-light.svg $out/share/backgrounds/roudix/roudix-light.svg
-    cp $src/wallpapers/roudix_wallpaper_cosmos.svg $out/share/backgrounds/roudix/roudix_wallpaper_cosmos.svg
-    cp $src/wallpapers/roudix_wallpaper_dark_logo.svg $out/share/backgrounds/roudix/roudix_wallpaper_dark_logo.svg
-    cp $src/wallpapers/roudix_wallpaper_light_logo.svg $out/share/backgrounds/roudix/roudix_wallpaper_light_logo.svg
-    cp $src/wallpapers/roudix_wallpaper_orbit.svg $out/share/backgrounds/roudix/roudix_wallpaper_orbit.svg
-    cp $src/wallpapers/roudix_wallpaper_drift.svg $out/share/backgrounds/roudix/roudix_wallpaper_drift.svg
-    cp $src/wallpapers/Roudix_Moonrise.jpg $out/share/backgrounds/roudix/Roudix_Moonrise.jpg
+    cp ${wallpapers}/roudix-dark.svg $out/share/backgrounds/roudix/roudix-dark.svg
+    cp ${wallpapers}/roudix-light.svg $out/share/backgrounds/roudix/roudix-light.svg
+    cp ${wallpapers}/roudix_wallpaper_cosmos.svg $out/share/backgrounds/roudix/roudix_wallpaper_cosmos.svg
+    cp ${wallpapers}/roudix_wallpaper_dark_logo.svg $out/share/backgrounds/roudix/roudix_wallpaper_dark_logo.svg
+    cp ${wallpapers}/roudix_wallpaper_light_logo.svg $out/share/backgrounds/roudix/roudix_wallpaper_light_logo.svg
+    cp ${wallpapers}/roudix_wallpaper_orbit.svg $out/share/backgrounds/roudix/roudix_wallpaper_orbit.svg
+    cp ${wallpapers}/roudix_wallpaper_drift.svg $out/share/backgrounds/roudix/roudix_wallpaper_drift.svg
+    cp ${wallpapers}/Roudix_Moonrise.jpg $out/share/backgrounds/roudix/Roudix_Moonrise.jpg
 
     # ── Wallpapers PNG GNOME (libpng/librsvg crash workaround) ────────────────
     # -strip                   : strips metadata and ICC profiles
     # -define png:color-type=2 : forces RGB with no alpha channel
     # -depth 8                 : forces 8 bits per channel
-    convert $src/wallpapers/roudix-dark.svg \
+    convert ${wallpapers}/roudix-dark.svg \
       -resize 3840x2160 \
       -strip \
       -define png:color-type=2 \
       -depth 8 \
       $out/share/backgrounds/roudix/roudix-dark.png
 
-    convert $src/wallpapers/roudix-light.svg \
+    convert ${wallpapers}/roudix-light.svg \
       -resize 3840x2160 \
       -strip \
       -define png:color-type=2 \
       -depth 8 \
       $out/share/backgrounds/roudix/roudix-light.png
 
-      convert $src/wallpapers/roudix_wallpaper_cosmos.svg \
+      convert ${wallpapers}/roudix_wallpaper_cosmos.svg \
         -resize 3840x2160 \
         -strip \
         -define png:color-type=2 \
         -depth 8 \
-        $out/share/backgrounds/roudix/roudix_wallpaper_cosmos.svg.png
+        $out/share/backgrounds/roudix/roudix_wallpaper_cosmos.png
 
-        convert $src/wallpapers/roudix_wallpaper_dark_logo.svg \
+        convert ${wallpapers}/roudix_wallpaper_dark_logo.svg \
           -resize 3840x2160 \
           -strip \
           -define png:color-type=2 \
           -depth 8 \
           $out/share/backgrounds/roudix/roudix_wallpaper_dark_logo.png
 
-          convert $src/wallpapers/roudix_wallpaper_light_logo.svg \
+          convert ${wallpapers}/roudix_wallpaper_light_logo.svg \
             -resize 3840x2160 \
             -strip \
             -define png:color-type=2 \
             -depth 8 \
             $out/share/backgrounds/roudix/roudix_wallpaper_light_logo.png
 
-    convert $src/wallpapers/roudix_wallpaper_orbit.svg \
+    convert ${wallpapers}/roudix_wallpaper_orbit.svg \
       -resize 3840x2160 \
       -strip \
       -define png:color-type=2 \
       -depth 8 \
       $out/share/backgrounds/roudix/roudix_wallpaper_orbit.png
 
-    convert $src/wallpapers/roudix_wallpaper_drift.svg \
+    convert ${wallpapers}/roudix_wallpaper_drift.svg \
       -resize 3840x2160 \
       -strip \
       -define png:color-type=2 \
@@ -145,15 +146,15 @@ stdenvNoCC.mkDerivation {
       $out/share/backgrounds/roudix/roudix_wallpaper_drift.png
 
     # ── Default wallpaper: roudix-amber-repose (GNOME + KDE + COSMIC + Cinnamon) ─
-    convert $src/wallpapers/roudix-amber-repose.png \
+    convert ${wallpapers}/roudix-amber-repose.png \
       -strip \
       -define png:color-type=2 \
       -depth 8 \
       $out/share/backgrounds/roudix/roudix-amber-repose.png
 
     # ── Extra wallpapers PNG (GNOME) ──────────────────────────────────────────
-    for WP in roudix-ember-cove roudix-bamboo-dusk roudix-emberlit-valley roudix-emblem roudix-solstice roudix-ember-halo roudix-kaede-shrine; do
-      convert $src/wallpapers/$WP.png \
+    for WP in roudix-ember-cove roudix-bamboo-dusk roudix-emberlit-valley roudix-emblem roudix-solstice roudix-ember-halo roudix-kaede-shrine roudix-forge roudix-kirigami roudix-amber roudix-relic roudix-basalt roudix-vortex roudix-honey roudix-filament roudix-dawn roudix-skyward roudix-firefly roudix-papercraft roudix-sumi roudix-hologram roudix-origami roudix-graffiti roudix-vitrail roudix-breeze roudix-wisp roudix-grove roudix-clockwork roudix-sanctuary roudix-rooftop roudix-charge roudix-hero roudix-ready roudix-harvest; do
+      convert ${wallpapers}/$WP.png \
         -strip \
         -define png:color-type=2 \
         -depth 8 \
@@ -163,10 +164,10 @@ stdenvNoCC.mkDerivation {
     # ── Wallpaper KDE Ember Cove ──────────────────────────────────────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixEmberCove/contents/images
 
-    cp $src/wallpapers/roudix-ember-cove.png \
+    cp ${wallpapers}/roudix-ember-cove.png \
       $out/share/wallpapers/RoudixEmberCove/contents/images/2560x1440.png
 
-    convert $src/wallpapers/roudix-ember-cove.png \
+    convert ${wallpapers}/roudix-ember-cove.png \
       -resize 400x225 \
       $out/share/wallpapers/RoudixEmberCove/contents/screenshot.png
 
@@ -187,10 +188,10 @@ JSONEOF
     # ── Wallpaper KDE Bamboo Dusk ───────────────────────────────────────────────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixBambooDusk/contents/images
 
-    cp $src/wallpapers/roudix-bamboo-dusk.png \
+    cp ${wallpapers}/roudix-bamboo-dusk.png \
       $out/share/wallpapers/RoudixBambooDusk/contents/images/2560x1440.png
 
-    convert $src/wallpapers/roudix-bamboo-dusk.png \
+    convert ${wallpapers}/roudix-bamboo-dusk.png \
       -resize 400x225 \
       $out/share/wallpapers/RoudixBambooDusk/contents/screenshot.png
 
@@ -211,10 +212,10 @@ JSONEOF
     # ── Wallpaper KDE Roudix Emberlit Valley ───────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixEmberlitValley/contents/images
 
-    cp $src/wallpapers/roudix-emberlit-valley.png \
+    cp ${wallpapers}/roudix-emberlit-valley.png \
       $out/share/wallpapers/RoudixEmberlitValley/contents/images/2560x1440.png
 
-    convert $src/wallpapers/roudix-emberlit-valley.png \
+    convert ${wallpapers}/roudix-emberlit-valley.png \
       -resize 400x225 \
       $out/share/wallpapers/RoudixEmberlitValley/contents/screenshot.png
 
@@ -235,10 +236,10 @@ JSONEOF
     # ── Wallpaper KDE Roudix Emblem ───────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixEmblem/contents/images
 
-    cp $src/wallpapers/roudix-emblem.png \
+    cp ${wallpapers}/roudix-emblem.png \
       $out/share/wallpapers/RoudixEmblem/contents/images/2560x1440.png
 
-    convert $src/wallpapers/roudix-emblem.png \
+    convert ${wallpapers}/roudix-emblem.png \
       -resize 400x225 \
       $out/share/wallpapers/RoudixEmblem/contents/screenshot.png
 
@@ -259,10 +260,10 @@ JSONEOF
     # ── Wallpaper KDE Kaede Shrine ─────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixKaedeShrine/contents/images
 
-    cp $src/wallpapers/roudix-kaede-shrine.png \
+    cp ${wallpapers}/roudix-kaede-shrine.png \
       $out/share/wallpapers/RoudixKaedeShrine/contents/images/2560x1440.png
 
-    convert $src/wallpapers/roudix-kaede-shrine.png \
+    convert ${wallpapers}/roudix-kaede-shrine.png \
       -resize 400x225 \
       $out/share/wallpapers/RoudixKaedeShrine/contents/screenshot.png
 
@@ -283,10 +284,10 @@ JSONEOF
     # ── Wallpaper KDE Roudix Solstice ───────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixSolstice/contents/images
 
-    cp $src/wallpapers/roudix-solstice.png \
+    cp ${wallpapers}/roudix-solstice.png \
       $out/share/wallpapers/RoudixSolstice/contents/images/2560x1440.png
 
-    convert $src/wallpapers/roudix-solstice.png \
+    convert ${wallpapers}/roudix-solstice.png \
       -resize 400x225 \
       $out/share/wallpapers/RoudixSolstice/contents/screenshot.png
 
@@ -307,10 +308,10 @@ JSONEOF
     # ── Wallpaper KDE Roudix Ember Halo ───────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixEmberHalo/contents/images
 
-    cp $src/wallpapers/roudix-ember-halo.png \
+    cp ${wallpapers}/roudix-ember-halo.png \
       $out/share/wallpapers/RoudixEmberHalo/contents/images/2560x1440.png
 
-    convert $src/wallpapers/roudix-ember-halo.png \
+    convert ${wallpapers}/roudix-ember-halo.png \
       -resize 400x225 \
       $out/share/wallpapers/RoudixEmberHalo/contents/screenshot.png
 
@@ -331,10 +332,10 @@ JSONEOF
     # ── Wallpaper KDE Roudix Amber Repose (default) ───────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixAmberRepose/contents/images
 
-    cp $src/wallpapers/roudix-amber-repose.png \
+    cp ${wallpapers}/roudix-amber-repose.png \
       $out/share/wallpapers/RoudixAmberRepose/contents/images/2560x1440.png
 
-    convert $src/wallpapers/roudix-amber-repose.png \
+    convert ${wallpapers}/roudix-amber-repose.png \
       -resize 400x225 \
       $out/share/wallpapers/RoudixAmberRepose/contents/screenshot.png
 
@@ -355,11 +356,11 @@ JSONEOF
     # ── Wallpaper KDE Dark ────────────────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixDark/contents/images
 
-    convert $src/wallpapers/roudix-dark.svg \
+    convert ${wallpapers}/roudix-dark.svg \
       -resize 3840x2160 \
       $out/share/wallpapers/RoudixDark/contents/images/3840x2160.png
 
-    convert $src/wallpapers/roudix-dark.svg \
+    convert ${wallpapers}/roudix-dark.svg \
       -resize 400x250 \
       $out/share/wallpapers/RoudixDark/contents/screenshot.png
 
@@ -380,11 +381,11 @@ JSONEOF
     # ── Wallpaper KDE Light ───────────────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixLight/contents/images
 
-    convert $src/wallpapers/roudix-light.svg \
+    convert ${wallpapers}/roudix-light.svg \
       -resize 3840x2160 \
       $out/share/wallpapers/RoudixLight/contents/images/3840x2160.png
 
-    convert $src/wallpapers/roudix-light.svg \
+    convert ${wallpapers}/roudix-light.svg \
       -resize 400x250 \
       $out/share/wallpapers/RoudixLight/contents/screenshot.png
 
@@ -405,11 +406,11 @@ JSONEOF
     # ── Wallpaper KDE Cosmos ──────────────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixCosmos/contents/images
 
-    convert $src/wallpapers/roudix_wallpaper_cosmos.svg \
+    convert ${wallpapers}/roudix_wallpaper_cosmos.svg \
       -resize 3840x2160 \
       $out/share/wallpapers/RoudixCosmos/contents/images/3840x2160.png
 
-    convert $src/wallpapers/roudix_wallpaper_cosmos.svg \
+    convert ${wallpapers}/roudix_wallpaper_cosmos.svg \
       -resize 400x250 \
       $out/share/wallpapers/RoudixCosmos/contents/screenshot.png
 
@@ -430,11 +431,11 @@ JSONEOF
     # ── Wallpaper KDE Dark Logo ───────────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixDarkLogo/contents/images
 
-    convert $src/wallpapers/roudix_wallpaper_dark_logo.svg \
+    convert ${wallpapers}/roudix_wallpaper_dark_logo.svg \
       -resize 3840x2160 \
       $out/share/wallpapers/RoudixDarkLogo/contents/images/3840x2160.png
 
-    convert $src/wallpapers/roudix_wallpaper_dark_logo.svg \
+    convert ${wallpapers}/roudix_wallpaper_dark_logo.svg \
       -resize 400x250 \
       $out/share/wallpapers/RoudixDarkLogo/contents/screenshot.png
 
@@ -455,11 +456,11 @@ JSONEOF
     # ── Wallpaper KDE Light Logo ──────────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixLightLogo/contents/images
 
-    convert $src/wallpapers/roudix_wallpaper_light_logo.svg \
+    convert ${wallpapers}/roudix_wallpaper_light_logo.svg \
       -resize 3840x2160 \
       $out/share/wallpapers/RoudixLightLogo/contents/images/3840x2160.png
 
-    convert $src/wallpapers/roudix_wallpaper_light_logo.svg \
+    convert ${wallpapers}/roudix_wallpaper_light_logo.svg \
       -resize 400x250 \
       $out/share/wallpapers/RoudixLightLogo/contents/screenshot.png
 
@@ -480,11 +481,11 @@ JSONEOF
     # ── Wallpaper KDE Orbit ───────────────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixOrbit/contents/images
 
-    convert $src/wallpapers/roudix_wallpaper_orbit.svg \
+    convert ${wallpapers}/roudix_wallpaper_orbit.svg \
       -resize 3840x2160 \
       $out/share/wallpapers/RoudixOrbit/contents/images/3840x2160.png
 
-    convert $src/wallpapers/roudix_wallpaper_orbit.svg \
+    convert ${wallpapers}/roudix_wallpaper_orbit.svg \
       -resize 400x250 \
       $out/share/wallpapers/RoudixOrbit/contents/screenshot.png
 
@@ -505,11 +506,11 @@ JSONEOF
     # ── Wallpaper KDE Drift ───────────────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixDrift/contents/images
 
-    convert $src/wallpapers/roudix_wallpaper_drift.svg \
+    convert ${wallpapers}/roudix_wallpaper_drift.svg \
       -resize 3840x2160 \
       $out/share/wallpapers/RoudixDrift/contents/images/3840x2160.png
 
-    convert $src/wallpapers/roudix_wallpaper_drift.svg \
+    convert ${wallpapers}/roudix_wallpaper_drift.svg \
       -resize 400x250 \
       $out/share/wallpapers/RoudixDrift/contents/screenshot.png
 
@@ -530,10 +531,10 @@ JSONEOF
     # ── Wallpaper KDE Moonrise ────────────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixMoonrise/contents/images
 
-    cp $src/wallpapers/Roudix_Moonrise.jpg \
+    cp ${wallpapers}/Roudix_Moonrise.jpg \
       $out/share/wallpapers/RoudixMoonrise/contents/images/2560x1440.jpg
 
-    convert $src/wallpapers/Roudix_Moonrise.jpg \
+    convert ${wallpapers}/Roudix_Moonrise.jpg \
       -resize 400x250 \
       $out/share/wallpapers/RoudixMoonrise/contents/screenshot.jpg
 
@@ -550,6 +551,33 @@ JSONEOF
   "X-KDE-PluginInfo-Name": "RoudixMoonrise"
 }
 JSONEOF
+
+    # ── Wallpapers KDE: Forge, Kirigami, Amber, Relic, Basalt, Vortex, Honey, Filament, Dawn, Skyward, Firefly, Papercraft, Sumi, Hologram, Origami, Graffiti, Vitrail, Breeze, Wisp, Grove, Clockwork, Sanctuary, Rooftop, Charge, Hero, Ready, Harvest ──
+    for WP in forge kirigami amber relic basalt vortex honey filament dawn skyward firefly papercraft sumi hologram origami graffiti vitrail breeze wisp grove clockwork sanctuary rooftop charge hero ready harvest; do
+      NAME="$(echo "$WP" | sed 's/^./\U&/')"
+      mkdir -p $out/share/wallpapers/Roudix$NAME/contents/images
+
+      cp ${wallpapers}/roudix-$WP.png \
+        $out/share/wallpapers/Roudix$NAME/contents/images/2560x1440.png
+
+      convert ${wallpapers}/roudix-$WP.png \
+        -resize 400x225 \
+        $out/share/wallpapers/Roudix$NAME/contents/screenshot.png
+
+      cat <<JSONEOF > $out/share/wallpapers/Roudix$NAME/metadata.json
+{
+  "KPlugin": {
+    "Authors": [ { "Name": "Roudix" } ],
+    "Id": "Roudix$NAME",
+    "License": "AGPL-3.0+",
+    "Name": "Roudix $NAME",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Wallpaper/Images",
+  "X-KDE-PluginInfo-Name": "Roudix$NAME"
+}
+JSONEOF
+    done
 
     # ── GNOME background properties entries ───────────────────────────────────
     mkdir -p $out/share/gnome-background-properties
@@ -616,6 +644,222 @@ JSONEOF
   <wallpaper deleted="false">
     <name>Roudix Amber Repose</name>
     <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-amber-repose.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Forge</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-forge.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Kirigami</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-kirigami.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Amber</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-amber.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Relic</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-relic.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Basalt</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-basalt.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Vortex</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-vortex.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Honey</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-honey.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Filament</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-filament.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Dawn</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-dawn.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Skyward</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-skyward.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Firefly</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-firefly.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Papercraft</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-papercraft.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Sumi</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-sumi.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#F5EBDC</pcolor>
+    <scolor>#F5EBDC</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Hologram</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-hologram.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Origami</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-origami.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Graffiti</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-graffiti.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Vitrail</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-vitrail.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Breeze</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-breeze.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Wisp</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-wisp.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Grove</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-grove.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Clockwork</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-clockwork.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Sanctuary</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-sanctuary.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Rooftop</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-rooftop.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Charge</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-charge.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Hero</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-hero.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Ready</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-ready.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Harvest</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-harvest.png</filename>
     <options>zoom</options>
     <shade_type>solid</shade_type>
     <pcolor>#14100D</pcolor>

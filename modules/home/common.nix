@@ -20,6 +20,8 @@ in
     # Chromium-family browsers incl. Helium). Imported unconditionally;
     # a no-op on gnome/kde, which theme themselves natively.
     ./theming/gtk-theme.nix
+    # Roudix icon theme: per-user generation at login + Roudix-Noctalia.
+    ./theming/roudix-icons.nix
     # Live recolour of the cursor from the Noctalia palette (bare compositors +
     # Noctalia only; no-op elsewhere). Static theme: pkgs/roudix-cursor.
     ./theming/bibata-cursor.nix

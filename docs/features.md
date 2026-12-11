@@ -42,7 +42,8 @@
 - Each gaming app individually toggleable via `roudix.gaming.apps.<lutris|heroic|faugus|epic|prismlauncher|vintagestory|mangohud>.enable` (all `true` by default)
 - Hybrid-graphics laptops (AMD or NVIDIA dedicated GPU, with `roudix.laptop.enable`): the integrated GPU keeps the desktop and apps, the dedicated one is used on demand. `game-performance %command%` in Steam launch options runs the game on the dedicated GPU (`ROUDIX_NO_DGPU=1` opts a game out); `roudix-dgpu <command>` does the same for anything else (it wraps `switcherooctl launch`), and GNOME/KDE offer "Launch using dedicated GPU". The Steam client itself stays on the integrated GPU. For Minecraft, set Prism Launcher's *Settings → Custom commands → Wrapper command* to `roudix-dgpu`: only Java runs on the dedicated GPU, the launcher stays on the integrated one (Prism's own "Use discrete GPU" instance option is reported unreliable with AMD + AMD laptops). Same wrapper command for Heroic / Lutris. If a Vulkan game still picks the integrated GPU, add `DRI_PRIME=1!` to its launch options (the `!` hides the other GPU from Vulkan)
 - Optional [Millennium](https://github.com/SteamClientHomebrew/Millennium) modded Steam client (themes + plugins) — off by default, enable with `roudix.gaming.steam.millennium.enable = true` (or from the installer). Unofficial mod; the `game-performance` sandbox tweak and the Proton compat tools keep working, and setting it back to `false` restores stock Steam
-- Optional console-like Gaming Mode: `roudix.gaming.gamescopeSession.enable` adds a "Steam (Gaming Mode)" session on the login screen (Steam Big Picture in gamescope, VRR/HDR/MangoApp, refresh rate detected at launch). "Switch to Desktop" in Steam opens your desktop, and the "Return to Gaming Mode" app goes back without passing through the login screen. Based on GLF-OS; supports niri, umbriel, GNOME, KDE, Hyprland and MangoWC
+- Optional console-like Gaming Mode: `roudix.gaming.gamescopeSession.enable` adds a "Steam (Gaming Mode)" session on the login screen (Steam Big Picture in gamescope, VRR/HDR/MangoApp, refresh rate detected at launch). "Switch to Desktop" in Steam opens your desktop, and the "Return to Gaming Mode" app goes back without passing through the login screen. Based on GLF-OS; supports niri, umbriel, GNOME, KDE, Hyprland, MangoWC and COSMIC
+- Optional Steam Deck-style autostart: `roudix.gaming.gamescopeSession.autoStart = true` boots straight into Gaming Mode with no login screen (greetd `initial_session` on niri/umbriel/Hyprland/MangoWC/COSMIC, display-manager autologin on GNOME/KDE). The "Steam (Gaming Mode)" login-screen session stays available; logging out of the desktop or a gamescope that fails 3 times in a row lands on the normal login screen
 - Optional Decky Loader (Steam plugins) via `roudix.gaming.gamescopeSession.decky.enable`, fetched from Jovian-NixOS' flake input (`nix flake update jovian` to bump it, no sha to maintain by hand); no binary cache, so it is compiled locally on the first rebuild
 
 ## Desktop (Niri)
@@ -82,7 +83,7 @@
 
 ## Desktop (Umbriel)
 
-- Umbriel scrollable tiling Wayland compositor — Noctalia's own native compositor, provided via [noctalia-dev/umbriel](https://github.com/noctalia-dev/umbriel) (Noctalia-only, no shell switching)
+- Umbriel scrollable tiling Wayland compositor — Noctalia's own native compositor, provided via [noctalia-dev/umbriel](https://github.com/noctalia-dev/umbriel) (Noctalia by default, Dux Shell/DMS as an alternative)
 - Config is Nix-native (`programs.umbriel.settings`), split by topic (general, appearance, animation, input, layout, outputs, binds, rules) and validated at build time (`validateConfig = true`)
 - Noctalia's live theme sync (matugen-generated colors) preserved via Umbriel's native `include.files` mechanism, no static color snapshot
 - Bibata Modern Ice cursor (24 px)
@@ -209,7 +210,7 @@ Also opt-in (off by default): an office suite via `roudix.office` — `"libreoff
 ## Browser
 
 - Configurable browser list via `roudix.browsers` option
-- Supports `brave` (also `brave-beta`, `brave-nightly`, `brave-origin`, `brave-origin-beta`, `brave-origin-nightly`), `helium` (via Roudix-browser — Widevine playback is wired up automatically via `modules/home/apps/browser/helium-widevine.nix` when `helium` is selected), `ardia` or `ardia-nightly` (via Roudix-browser, one channel at a time), `vivaldi` (with ffmpeg codecs), `firefox`, `librewolf`, `chromium`, `ungoogled-chromium`, `google-chrome`, `microsoft-edge`, or `[]` for none
+- Supports `brave` (also `brave-beta`, `brave-nightly`, `brave-origin`, `brave-origin-beta`, `brave-origin-nightly`), `helium` (via Roudix-browser — Helium downloads Widevine itself, on request, when a site needs DRM), `ardia` or `ardia-nightly` (via Roudix-browser, one channel at a time), `vivaldi` (via Roudix-browser, with proprietary codecs and Widevine), `firefox`, `librewolf`, `chromium`, `ungoogled-chromium`, `google-chrome`, `microsoft-edge`, or `[]` for none
 - Zen Browser available separately via `roudix.zen.enable = true` (disabled by default); channel selectable via `roudix.zen.variant` — `"twilight"` (default) or `"beta"`
 
 ## Other

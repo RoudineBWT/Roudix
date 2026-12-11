@@ -4,7 +4,7 @@ What the "check before starting" screen lists — one function for every front-e
 """
 from roudix_installer import existing_nixos
 from roudix_installer.i18n import tr, trc
-from roudix_installer.state import nvidia_uses_chaotic
+from roudix_installer.state import gaming_mode_available, nvidia_uses_chaotic
 
 
 def _versions_rows(s):
@@ -82,7 +82,9 @@ def summary_rows(s) -> list:
         (tr("Shell"), s.default_shell),
         ("VM / Gaming", f"{machine} — gaming "
                         f"{gaming_state}"
-                        f"{' + Millennium' if s.gaming and s.gaming_steam_millennium else ''}"),
+                        f"{' + Millennium' if s.gaming and s.gaming_steam_millennium else ''}"
+                        f"{' + Gaming Mode' if gaming_mode_available(s) and s.gaming_gamescope_session else ''}"
+                        f"{' (autostart)' if gaming_mode_available(s) and s.gaming_gamescope_session and s.gaming_gamescope_autostart else ''}"),
         (tr("Locale"), f"{s.timezone} — {s.locale} — {s.keymap}"),
         (
             tr("Graphical keyboard"),
