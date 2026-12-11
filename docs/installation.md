@@ -1,4 +1,4 @@
-**English** · [Français](installation.fr.md) · [Español](installation.es.md) · [Português (Brasil)](installation.pt_BR.md) · [Русский](installation.ru.md) · [简体中文](installation.zh_CN.md) · [हिन्दी](installation.hi.md) · [العربية](installation.ar.md)
+**🇬🇧** · [🇫🇷](installation.fr.md "Français") · [🇪🇸](installation.es.md "Español") · [🇧🇷](installation.pt_BR.md "Português (Brasil)") · [🇷🇺](installation.ru.md "Русский") · [🇨🇳](installation.zh_CN.md "简体中文") · [🇮🇳](installation.hi.md "हिन्दी") · [🇸🇦](installation.ar.md "العربية")
 
 <img src="../assets/mascot/stickers/pandoudix-bonjour.png" align="right" width="110" alt="Pandoudix"/>
 

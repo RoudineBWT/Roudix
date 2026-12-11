@@ -1,4 +1,4 @@
-[English](desktop.md) · [Français](desktop.fr.md) · [Español](desktop.es.md) · [Português (Brasil)](desktop.pt_BR.md) · [Русский](desktop.ru.md) · [简体中文](desktop.zh_CN.md) · **हिन्दी** · [العربية](desktop.ar.md)
+[🇬🇧](desktop.md "English") · [🇫🇷](desktop.fr.md "Français") · [🇪🇸](desktop.es.md "Español") · [🇧🇷](desktop.pt_BR.md "Português (Brasil)") · [🇷🇺](desktop.ru.md "Русский") · [🇨🇳](desktop.zh_CN.md "简体中文") · **🇮🇳** · [🇸🇦](desktop.ar.md "العربية")
 
 <img src="../assets/mascot/stickers/pandoudix-cozy.png" align="right" width="110" alt="Pandoudix"/>
 
