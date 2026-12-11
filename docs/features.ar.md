@@ -1,4 +1,6 @@
-[English](features.md) · [Français](features.fr.md) · [Español](features.es.md) · [Português (Brasil)](features.pt_BR.md) · [Русский](features.ru.md) · [简体中文](features.zh_CN.md) · [हिन्दी](features.hi.md) · **العربية**
+[🇬🇧](features.md "English") · [🇫🇷](features.fr.md "Français") · [🇪🇸](features.es.md "Español") · [🇧🇷](features.pt_BR.md "Português (Brasil)") · [🇷🇺](features.ru.md "Русский") · [🇨🇳](features.zh_CN.md "简体中文") · [🇮🇳](features.hi.md "हिन्दी") · **🇸🇦**
+
+<img src="../assets/mascot/stickers/pandoudix-gamer.png" align="right" width="110" alt="Pandoudix"/>
 
 # الميزات
 

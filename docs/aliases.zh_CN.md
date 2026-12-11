@@ -1,4 +1,6 @@
-[English](aliases.md) · [Français](aliases.fr.md) · [Español](aliases.es.md) · [Português (Brasil)](aliases.pt_BR.md) · [Русский](aliases.ru.md) · **简体中文** · [हिन्दी](aliases.hi.md) · [العربية](aliases.ar.md)
+[🇬🇧](aliases.md "English") · [🇫🇷](aliases.fr.md "Français") · [🇪🇸](aliases.es.md "Español") · [🇧🇷](aliases.pt_BR.md "Português (Brasil)") · [🇷🇺](aliases.ru.md "Русский") · **🇨🇳** · [🇮🇳](aliases.hi.md "हिन्दी") · [🇸🇦](aliases.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-miam.png" align="right" width="110" alt="Pandoudix"/>
 
 # 别名与函数
 

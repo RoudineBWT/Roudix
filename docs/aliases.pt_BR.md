@@ -1,4 +1,6 @@
-[English](aliases.md) · [Français](aliases.fr.md) · [Español](aliases.es.md) · **Português (Brasil)** · [Русский](aliases.ru.md) · [简体中文](aliases.zh_CN.md) · [हिन्दी](aliases.hi.md) · [العربية](aliases.ar.md)
+[🇬🇧](aliases.md "English") · [🇫🇷](aliases.fr.md "Français") · [🇪🇸](aliases.es.md "Español") · **🇧🇷** · [🇷🇺](aliases.ru.md "Русский") · [🇨🇳](aliases.zh_CN.md "简体中文") · [🇮🇳](aliases.hi.md "हिन्दी") · [🇸🇦](aliases.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-miam.png" align="right" width="110" alt="Pandoudix"/>
 
 # Aliases e funções
 

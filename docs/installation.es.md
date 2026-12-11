@@ -1,4 +1,6 @@
-[English](installation.md) · [Français](installation.fr.md) · **Español** · [Português (Brasil)](installation.pt_BR.md) · [Русский](installation.ru.md) · [简体中文](installation.zh_CN.md) · [हिन्दी](installation.hi.md) · [العربية](installation.ar.md)
+[🇬🇧](installation.md "English") · [🇫🇷](installation.fr.md "Français") · **🇪🇸** · [🇧🇷](installation.pt_BR.md "Português (Brasil)") · [🇷🇺](installation.ru.md "Русский") · [🇨🇳](installation.zh_CN.md "简体中文") · [🇮🇳](installation.hi.md "हिन्दी") · [🇸🇦](installation.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-bonjour.png" align="right" width="110" alt="Pandoudix"/>
 
 # Instalación
 
@@ -125,7 +127,7 @@ Edita `hosts/roudix/local.nix` para que coincida con tu hardware:
 { lib, ... }:
 {
   roudix.desktop.type = "niri";               # "niri", "hyprland", "mangowc", "umbriel", "gnome" o "kde"
-  hardware.myGpu      = "amd";                # "amd", "nvidia" o "intel"
+  hardware.myGpu      = "amd";                # "amd", "amd-igpu", "amd-legacy", "amd-terascale", "nvidia", "nouveau", "intel" or "vm" — roudix-hw-sync detects it
   hardware.myCpu      = "intel";              # "intel" o "amd"
   hardware.myKernel        = "cachyos-lts-lto-v3"; # kernel de xddxdd — se usa cuando hardware.myGpu != "nvidia"
   hardware.myKernelChaotic = "cachyos";            # kernel de Chaotic-Nyx — solo se usa cuando hardware.myGpu == "nvidia"

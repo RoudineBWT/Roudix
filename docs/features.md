@@ -1,6 +1,10 @@
-**English** · [Français](features.fr.md) · [Español](features.es.md) · [Português (Brasil)](features.pt_BR.md) · [Русский](features.ru.md) · [简体中文](features.zh_CN.md) · [हिन्दी](features.hi.md) · [العربية](features.ar.md)
+**🇬🇧** · [🇫🇷](features.fr.md "Français") · [🇪🇸](features.es.md "Español") · [🇧🇷](features.pt_BR.md "Português (Brasil)") · [🇷🇺](features.ru.md "Русский") · [🇨🇳](features.zh_CN.md "简体中文") · [🇮🇳](features.hi.md "हिन्दी") · [🇸🇦](features.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-gamer.png" align="right" width="110" alt="Pandoudix"/>
 
 # Features
+
+> **Jump to:** [Kernel](#kernel--performance) · [Boot](#boot) · [Gaming](#gaming) · [Desktops](#desktop-niri) · [Music](#music) · [Optional apps](#optional-common-apps) · [Browser](#browser) · [Other](#other)
 
 ## Kernel & Performance
 
@@ -66,11 +70,11 @@
 - xdg-desktop-portal-gtk
 - Bibata Modern Ice cursor (24 px)
 - GNOME Polkit agent
-- Login screen: Noctalia Greeter with Noctalia, Ly with the other shells
+- Login screen: Noctalia Greeter with Noctalia, DMS Greeter (greetd) with Dux Shell
 - adw-gtk3 + Papirus icons + Papirus Folders
 - Zoom open animation + official bezier curves
 - VRR + tearing enabled on gaming monitor (DP-1 1440p@240)
-- Screenshots with grim + slurp + satty (annotation) — 3 keybinds
+- Screenshots through the shell's own tool (`noctalia msg screenshot-*` or `dms screenshot`) — 3 keybinds
 - rofi window switcher (Alt+Tab)
 - XDG Desktop Portal env vars pre-configured (Pipewire screen capture, OBS, Discord Go Live)
 - force_tearing + idleinhibit_when_focus on all gaming apps (Steam, Heroic, Minecraft, Lutris, Bottles)
@@ -95,12 +99,13 @@
 ## Desktop (Hyprland)
 
 - Hyprland dynamic tiling Wayland compositor launched via UWSM
-- Noctalia modern shell
+- Noctalia (default), Dux Shell or Caelestia — one Lua config tree (`dotfiles/hyprland/`), the shell is picked from `roudix.desktop.shell`
 - xdg-desktop-portal-hyprland + gtk portal
 - Bibata Modern Ice cursor (24 px)
 - GNOME Polkit agent (started via systemd user service)
 - awww wallpaper daemon
-- Screenshots with grim + slurp + satty (annotation) — 3 keybinds
+- Screenshots through the shell's own tool (Noctalia, DMS or Caelestia) — 3 keybinds; satty is installed for annotation
+- Personal overrides in `modules/home/hyprland-custom.nix` (loaded last, see [Desktop](desktop.md))
 
 ## Desktop (GNOME)
 
@@ -144,6 +149,23 @@
 - Dock pinned with your browser(s), COSMIC Files, terminal, Roudix Store and Settings; Roudix apps grouped in a **Roudix** folder of the app library
 - Keyboard layout taken from `roudix.keyboardLayout` / `roudix.keyboardVariant` / `roudix.keyboardOptions`
 - COSMIC Store not installed (Roudix Store replaces it); `system76-scheduler` off by default (SCX)
+
+## Noctalia templates
+
+- Ready-made Noctalia settings (bar, dock, widgets, lock screen): `roudix.noctalia.template` = `"roudix"` (default), `"lysec"`, `"minimal"` or `"none"`, plus your own in `modules/home/noctalia-templates/`
+- Theme and wallpapers are changed live in Noctalia's Settings and are never overwritten by a rebuild or a template switch
+- Switch with `roudix-noctalia-switch <template>` or in **Roudix Customizer → Noctalia**; modes `home-manager` (template is the config) or `unmanaged` (copied once)
+- Full guide: [noctalia.md](noctalia.md)
+
+## Default apps (tiling compositors)
+
+- On niri / Hyprland / MangoWC / Umbriel, `roudix.defaultApps.*` writes `~/.config/mimeapps.list` so links, folders, text, images, videos, `mailto:` and magnet links open in the apps you picked. Off on GNOME / KDE / Cinnamon / COSMIC (their own settings do it)
+
+## Boot splash, icons & system
+
+- Plymouth boot splash with nine themes (`roudix.boot.plymouth.theme`: `roudix`, `roudix-spin`, `roudix-gradient`, `roudix-ember`, `roudix-panda`, `roudix-dots`, `roudix-orbit`, `roudix-sonar`, `roudix-light`) — `roudix-panda` is Pandoudix waving at boot and sleeping at shutdown 🐼
+- Native Roudix and Roudix-Light icon themes (separate repo `roudix-icon-theme`), next to Papirus-Roudix
+- Kernel CVE mitigations (`roudix.security.mitigations`, on by default), monthly btrfs scrub (`roudix.btrfs.autoScrub`, on by default), optional hibernation (`roudix.boot.hibernation.enable`)
 
 ## Music
 
@@ -234,7 +256,7 @@ Also opt-in (off by default): an office suite via `roudix.office` — `"libreoff
 - RGB controller selectable via `roudix.rgb` — `openlinkhub` (Corsair iCUE Link / Commander, auto-updated via CI), `openrgb` (multi-brand: Razer, ASUS, MSI…), or `none`
 - OpenLinkHub web UI available at [http://127.0.0.1:27003](http://127.0.0.1:27003) once the service is running
 - DDR4/DDR5 RAM RGB control via OpenLinkHub — enable with `roudix.memory.enable = true`, configure `roudix.memory.type`, `roudix.memory.smBus`, and `roudix.memory.sku` (see `installation.md`)
-- PipeWire with rnnoise stereo noise suppression (nofail, LADSPA_PATH compat 26.05/26.11)
+- PipeWire with its upstream defaults (like Fedora), plus opt-in extras under `roudix.pipewire.*`: `lowLatency` (48 kHz, quantum 128), `realtimeTweaks` (CachyOS-style rtprio for the `audio` group), `usbNoAutosuspend`, `elgatoWave3Fix`. EasyEffects + the rnnoise plugin are separate (`roudix.apps.easyeffects.enable`)
 - Flatpak with Flathub remote + daily auto-update (via nix-flatpak)
 - Blueman Bluetooth manager
 - Matrix client — configurable via `roudix.matrixClient` (`element`, `cinny`, or `none`) — Element auto-selects kwallet6 on KDE, gnome-libsecret elsewhere

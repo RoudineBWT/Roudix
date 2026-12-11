@@ -1,4 +1,6 @@
-[English](installation.md) · [Français](installation.fr.md) · [Español](installation.es.md) · [Português (Brasil)](installation.pt_BR.md) · [Русский](installation.ru.md) · [简体中文](installation.zh_CN.md) · **हिन्दी** · [العربية](installation.ar.md)
+[🇬🇧](installation.md "English") · [🇫🇷](installation.fr.md "Français") · [🇪🇸](installation.es.md "Español") · [🇧🇷](installation.pt_BR.md "Português (Brasil)") · [🇷🇺](installation.ru.md "Русский") · [🇨🇳](installation.zh_CN.md "简体中文") · **🇮🇳** · [🇸🇦](installation.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-bonjour.png" align="right" width="110" alt="Pandoudix"/>
 
 # इंस्टॉलेशन
 
@@ -125,7 +127,7 @@ cp modules/system/boot/boot.local.nix.example modules/system/boot/boot.local.nix
 { lib, ... }:
 {
   roudix.desktop.type = "niri";               # "niri", "hyprland", "mangowc", "umbriel", "gnome" या "kde"
-  hardware.myGpu      = "amd";                # "amd", "nvidia" या "intel"
+  hardware.myGpu      = "amd";                # "amd", "amd-igpu", "amd-legacy", "amd-terascale", "nvidia", "nouveau", "intel" or "vm" — roudix-hw-sync detects it
   hardware.myCpu      = "intel";              # "intel" या "amd"
   hardware.myKernel        = "cachyos-lts-lto-v3"; # xddxdd कर्नेल — hardware.myGpu != "nvidia" होने पर इस्तेमाल होता है
   hardware.myKernelChaotic = "cachyos";            # Chaotic-Nyx कर्नेल — केवल hardware.myGpu == "nvidia" होने पर इस्तेमाल होता है

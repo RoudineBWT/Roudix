@@ -45,7 +45,7 @@ in
         frame on screen. 0 disables the delay.
       '';
       type = lib.types.ints.unsigned;
-      default = 3;
+      default = 10;
     };
 
     quiet = lib.mkOption {

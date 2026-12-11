@@ -1,4 +1,6 @@
-**English** · [Français](installation.fr.md) · [Español](installation.es.md) · [Português (Brasil)](installation.pt_BR.md) · [Русский](installation.ru.md) · [简体中文](installation.zh_CN.md) · [हिन्दी](installation.hi.md) · [العربية](installation.ar.md)
+**🇬🇧** · [🇫🇷](installation.fr.md "Français") · [🇪🇸](installation.es.md "Español") · [🇧🇷](installation.pt_BR.md "Português (Brasil)") · [🇷🇺](installation.ru.md "Русский") · [🇨🇳](installation.zh_CN.md "简体中文") · [🇮🇳](installation.hi.md "हिन्दी") · [🇸🇦](installation.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-bonjour.png" align="right" width="110" alt="Pandoudix"/>
 
 # Installation
 
@@ -14,7 +16,7 @@ There are three ways to get Roudix running, depending on your starting point:
 
 The ISO ships our own GTK4/libadwaita graphical installer (`roudix-installer`) on top of a live GNOME session, and handles disk partitioning for you via [disko](https://github.com/nix-community/disko) — you don't need a NixOS install beforehand.
 
-1. Grab the latest ISO: go to the repo's **Actions** tab → **💿 Build Roudix ISO** workflow → run it (`workflow_dispatch`) if no recent build is listed, then open the run and grab the download link posted in the job summary (the ISO is hosted on Cloudflare R2, not as a GitHub artifact).
+1. Download the latest ISO: [`roudix-latest.iso`](https://pub-4f0391d93cb141a491829b0dc28c73aa.r2.dev/roudix-latest.iso) (hosted on Cloudflare R2, rebuilt on every release). If you want a fresh build, go to the repo's **Actions** tab → **💿 Build Roudix ISO** → run it (`workflow_dispatch`).
 2. Flash it to a USB drive (e.g. `dd`, Ventoy, Rufus…) and boot from it.
 3. The installer window opens automatically on login (it re-execs itself with `sudo` — the live session needs root for disko/`nixos-install`). Walk through the pages: disk selection, kernel, desktop, browser, editor, Discord, gaming apps, locale, timezone, keyboard layout, RGB controller, and optional modules.
 4. On confirmation it partitions the disk (disko), copies the Roudix flake embedded in the ISO to `/mnt/etc/nixos`, and runs `nixos-install --flake /mnt/etc/nixos#roudix`.
@@ -128,7 +130,7 @@ Edit `hosts/roudix/local.nix` to match your hardware:
 { lib, ... }:
 {
   roudix.desktop.type = "niri";               # "niri", "hyprland", "mangowc", "umbriel", "gnome", "kde", "cinnamon" or "cosmic"
-  hardware.myGpu      = "amd";                # "amd", "nvidia" or "intel"
+  hardware.myGpu      = "amd";                # "amd", "amd-igpu", "amd-legacy", "amd-terascale", "nvidia", "nouveau", "intel" or "vm" — roudix-hw-sync detects it
   hardware.myCpu      = "intel";              # "intel" or "amd"
   hardware.myKernel        = "cachyos-lts-lto-v3"; # xddxdd kernel — used when hardware.myGpu != "nvidia"
   hardware.myKernelChaotic = "cachyos";            # Chaotic-Nyx kernel — used only when hardware.myGpu == "nvidia"

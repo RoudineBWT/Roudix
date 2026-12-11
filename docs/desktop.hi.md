@@ -1,4 +1,6 @@
-[English](desktop.md) · [Français](desktop.fr.md) · [Español](desktop.es.md) · [Português (Brasil)](desktop.pt_BR.md) · [Русский](desktop.ru.md) · [简体中文](desktop.zh_CN.md) · **हिन्दी** · [العربية](desktop.ar.md)
+[🇬🇧](desktop.md "English") · [🇫🇷](desktop.fr.md "Français") · [🇪🇸](desktop.es.md "Español") · [🇧🇷](desktop.pt_BR.md "Português (Brasil)") · [🇷🇺](desktop.ru.md "Русский") · [🇨🇳](desktop.zh_CN.md "简体中文") · **🇮🇳** · [🇸🇦](desktop.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-cozy.png" align="right" width="110" alt="Pandoudix"/>
 
 # डेस्कटॉप एनवायरनमेंट
 
@@ -18,7 +20,7 @@
 स्थायी रूप से बदलने के लिए `hosts/roudix/local.nix` संपादित करें:
 
 ```nix
-roudix.desktop.type = "niri"; # "niri", "hyprland", "mangowc", "gnome", "kde", "cinnamon" या "cosmic"
+roudix.desktop.type = "niri"; # "niri", "hyprland", "mangowc", "umbriel", "gnome", "kde", "cinnamon" या "cosmic"
 ```
 
 या fish फ़ंक्शन का उपयोग करें — यह कॉन्फ़िग संपादित करता है और एक ही चरण में रीबिल्ड कर देता है:

@@ -1,4 +1,4 @@
-[English](README.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt_BR.md) · [Русский](README.ru.md) · [简体中文](README.zh_CN.md) · [हिन्दी](README.hi.md) · **العربية**
+[🇬🇧](README.md "English") · [🇫🇷](README.fr.md "Français") · [🇪🇸](README.es.md "Español") · [🇧🇷](README.pt_BR.md "Português (Brasil)") · [🇷🇺](README.ru.md "Русский") · [🇨🇳](README.zh_CN.md "简体中文") · [🇮🇳](README.hi.md "हिन्दी") · **🇸🇦**
 
 <div align="center">
 <img src="assets/logo/roudix-logo.png" width="250"/>
@@ -25,6 +25,18 @@
 
 ---
 
+## بداية سريعة
+
+| لدي… | افعل هذا |
+|------|----------|
+| حاسوب فارغ | اكتب **Roudix ISO** على وسيط الإقلاع واتبع المُثبِّت الرسومي → [التثبيت › الخيار A](docs/installation.ar.md) |
+| NixOS مثبّت مسبقًا | `nix run "github:RoudineBWT/Roudix?dir=iso/roudix-installer"` → [الخيار B](docs/installation.ar.md) |
+| رغبة في فعل كل شيء يدويًا | [التثبيت اليدوي](docs/installation.ar.md) |
+
+بعد التثبيت: يقوم `update` بالسحب وإعادة البناء، ويغيّر `roudix-switch <de>` سطح المكتب، ويغيّر **Roudix Customizer** تقريبًا كل شيء آخر دون لمس Nix.
+
+---
+
 ## العتاد
 
 | المكوّن | الطراز |
@@ -39,19 +51,19 @@
 | الطبقة | الاختيار |
 |-------|--------|
 | نظام التشغيل | Roudix (NixOS unstable) |
-| Kernel | CachyOS (اختر نسخة النواة من [الميزات](docs/features.md) أو [التثبيت](docs/installation.ar.md)) |
+| Kernel | CachyOS (اختر نسخة النواة من [الميزات](docs/features.ar.md) أو [التثبيت](docs/installation.ar.md)) |
 | Bootloader | Limine (افتراضي) · systemd-boot |
-| Compositor | Niri (تبليط قابل للتمرير) · Hyprland (تبليط ديناميكي) · MangoWC · Umbriel (تبليط قابل للتمرير، أصلي في Noctalia) |
+| Compositor | Niri (تبليط قابل للتمرير) · Hyprland (تبليط ديناميكي) · MangoWC · Umbriel (تبليط قابل للتمرير, أصلي في Noctalia) |
 | الواجهة الرسومية (shell) | Noctalia · Dux Shell · Caelestia |
-| بيئة سطح المكتب | KDE Plasma · Gnome |
-| مدير تسجيل الدخول | DMS Greeter (Dms فقط) · Noctalia Greeter (noctalia فقط) · plasma-login-manager (KDE فقط) · GDM (Gnome فقط) |
-| الطرفية | قابل للضبط (Ghossty, Kitty, Foot, Wzertem, Konsole, Ptyxis, Velocitty) |
+| بيئة سطح المكتب | KDE Plasma · GNOME · Cinnamon · COSMIC |
+| مدير تسجيل الدخول | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · DMS Greeter (DMS / Caelestia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon) · cosmic-greeter (COSMIC) |
+| الطرفية | قابل للضبط (Ghostty, Kitty, Alacritty, Foot, WezTerm, Konsole, Ptyxis, Velocitty) |
 | الصدفة (Shell) | Fish · Bash |
-| المتصفح | قابل للضبط (Brave, Helium, Vivaldi, Firefox, LibreWolf, Chromium, Zen Twilight) |
+| المتصفح | قابل للضبط (Brave, Helium, Ardia, Vivaldi, Firefox, LibreWolf, Chromium, Ungoogled Chromium, Chrome, Edge — Zen عبر `roudix.zen`) |
 | مدير الملفات | قابل للضبط (Nautilus, Thunar, Dolphin, Nemo) |
 | المحرر | قابل للضبط (Zed, VS Code, Neovim، بدون) |
 | الدردشة | Discord (Vencord · vanilla · بدون) + Matrix (Element · Cinny · بدون) |
-| الموسيقى | قابل للضبط (Spotify + Spicetify, YouTube Music Desktop، بدون) |
+| الموسيقى | قابل للضبط (Spotify + Spicetify, YouTube Music Desktop, Sonora، بدون) |
 
 ---
 
@@ -59,11 +71,13 @@
 
 | | |
 |-|-|
-| 🖥️ [سطح المكتب والواجهات](docs/desktop.md) | تبديل المُركِّبات والواجهات الرسومية، والتخصيصات الشخصية (Niri, Hyprland, GNOME, KDE) |
+| 🖥️ [سطح المكتب والواجهات](docs/desktop.ar.md) | تبديل المُركِّبات والواجهات الرسومية، والتخصيصات الشخصية (Niri, Hyprland, GNOME, KDE) |
 | ⚡ [الأسماء المستعارة والدوال](docs/aliases.ar.md) | جميع الأسماء المستعارة والدوال في الصدفة — `roudix-switch`, `roudix-shell-switch`, `rebuild`… |
 | 🚀 [التثبيت](docs/installation.ar.md) | دليل التثبيت التلقائي واليدوي |
-| ✨ [الميزات](docs/features.md) | قائمة الميزات الكاملة حسب بيئة سطح المكتب |
+| ✨ [الميزات](docs/features.ar.md) | قائمة الميزات الكاملة حسب بيئة سطح المكتب |
 | 🔄 [التحديث التلقائي](docs/autoupdate.ar.md) | إعداد git pull + إعادة البناء التلقائيين |
+| 🎛️ [قوالب Noctalia](docs/noctalia.md) | شريط / رصيف / ودجات Noctalia جاهزة، قابلة للتبديل مباشرة (بالإنجليزية) |
+| 🛡️ [Secure Boot وEAC](docs/secure-boot-eac.md) | Secure Boot اختياري ومدخل إقلاع Easy Anti-Cheat Linux v2 (بالإنجليزية) |
 
 ---
 
@@ -71,138 +85,74 @@
 
 ```
 roudix/
-├── flake.nix                        # المدخلات والمخرجات
-├── flake.lock
+├── flake.nix / flake.lock           # المدخلات والمخرجات (إدخال nixosConfigurations واحد لكل hosts/<name>/)
+├── version.nix / branding.nix       # هوية Roudix OS (os-release, distroName)
+├── Justfile                         # مهام التطوير (`just ci`)
 ├── docs/                            # التوثيق
-│   ├── desktop.md                   # بيئات سطح المكتب والواجهات الرسومية
-│   ├── aliases.md                   # الأسماء المستعارة والدوال في الصدفة
-│   ├── installation.md              # دليل التثبيت
-│   ├── features.md                  # قائمة الميزات
-│   ├── features.fr.md               # قائمة الميزات (بالفرنسية)
-│   └── autoupdate.md                # إعداد التحديث التلقائي
+│   └── desktop / aliases / installation / features / autoupdate (.md + .<lang>.md) · noctalia.md · secure-boot-eac.md
 │
-├── hosts/
-│   └── roudix/                      # مضيف واحد — تُختار بيئة سطح المكتب عبر roudix.desktop.type
-│       ├── configuration.nix
-│       ├── username.nix             # في gitignore — اسم المستخدم الخاص بك (انظر التثبيت)
-│       ├── local.nix                # في gitignore — تخصيصات نظامك الشخصية
-│       ├── local.nix.example        # انسخه إلى local.nix للبدء
-│       └── hardware-configuration.nix
+├── hosts/                           # مجلد واحد لكل جهاز — كل واحد يصبح nixosConfigurations.<name>
+│   ├── roudix/ · nixie/             # بيئة سطح المكتب تُحدَّد عبر roudix.desktop.type
+│   │   ├── configuration.nix
+│   │   ├── username.nix             # في gitignore — اسم المستخدم الخاص بك (انظر التثبيت)
+│   │   ├── local.nix                # في gitignore — تجاوزاتك الشخصية للنظام
+│   │   ├── local.nix.example        # انسخه إلى local.nix للبدء
+│   │   ├── firewall.local.nix       # في gitignore — يكتبه roudix-firewall
+│   │   └── hardware-configuration.nix  # في gitignore
 │
-├── dotfiles/                        # ملفات إعدادات خام يديرها Home Manager
-│   ├── easyeffects/                 # إعدادات EasyEffects المسبقة
-│   ├── fastfetch/
-│   │   └── roudix.txt               # شعار Roudix الافتراضي بصيغة ASCII لـ fastfetch
-│   # حُذف niri/ وniri-dms/ — أصبحت إعدادات niri الآن
-│   # أصلية بالكامل في Nix (انظر modules/home/desktop/niri/ أدناه).
-│   ├── hyprland/                    # إعدادات Hyprland (Lua) — شجرة واحدة لكل واجهة رسومية
+├── dotfiles/                        # ملفات الإعداد الخام التي يديرها Home Manager
+│   ├── easyeffects/ · fastfetch/    # إعدادات EasyEffects المسبقة، شعار fastfetch (roudix-ascii.txt)
+│   ├── hyprland/                    # إعداد Hyprland (Lua) — شجرة واحدة لكل الواجهات الرسومية
 │   │   ├── hyprland.lua             # نقطة الدخول: تحمّل وحدات config/
-│   │   └── config/
-│   │       ├── shell.lua            # تختار الواجهة (noctalia / dms / caelestia) من ROUDIX_HYPR_SHELL
-│   │       ├── shells/              # اختصارات وتكامل لكل واجهة (noctalia.lua وdms.lua وcaelestia.lua)
-│   │       ├── binds/common.lua     # اختصارات مشتركة بين كل الواجهات
-│   │       ├── rules/               # قواعد النوافذ (common.lua وapps.lua وgaming.lua)
-│   │       ├── ws.lua               # جدول مساحات العمل المشترك (تستخدمه workspaces وbinds وrules)
-│   │       ├── workspaces.lua       # قواعد مساحات العمل
-│   │       ├── monitors.lua / input.lua / layout.lua / decorations.lua / animations.lua
-│   │       ├── defaults.lua / colors.lua / environment.lua / autostart.lua / misc.lua
-│   │       └── nix-noctalia.lua     # تحمّل سمة Noctalia الحية (تولّدها matugen)
-│   │   # يولّد Nix الملفين config/nix-plugins.lua وconfig/nix-apps.lua (وهما غير موجودين في المستودع)
-│   └── perso/                       # إعدادات شخصية (في gitignore)
+│   │   └── config/                  # shell.lua, shells/, binds/, rules/, ws.lua, monitors.lua… (nix-plugins.lua / nix-apps.lua يولّدهما Nix)
+│   └── perso/                       # الإعداد الشخصي (في gitignore)
+│
+├── iso/                             # ISO حي + مُثبِّت رسومي
+│   └── roudix-installer/            # مُثبِّت GTK4/libadwaita (disko، وضع «NixOS موجود»، ترجمات gettext)
+├── scripts/                         # CI / الأدوات (i18n.sh, release.sh, check-path-refs.py, ai-commit.py…)
 │
 ├── pkgs/
-│   ├── roudix-branding              # حزمة هوية Roudix البصرية
-│   ├── roudix-kernel-switcher       # حزمة واجهة Roudix Kernel Switcher الرسومية
-│   ├── roudix-switcher/             # واجهة إعدادات Roudix الرسومية (سطح المكتب، الألعاب، المحرر، الطرفية، المتصفح، الواجهة، مدير الملفات، الدردشة، النظام، التكامل)
-│   └──   roudix-scheduler-switcher    # حزمة واجهة Scheduler Switcher الرسومية
+│   ├── roudix-branding / roudix-config / roudix-welcome
+│   ├── roudix-switcher/             # واجهة Roudix Customizer/Settings (سطح المكتب، الألعاب، المحرر، الطرفية، المتصفح، الصدفة، مدير الملفات، الدردشة، النظام، التكامل)
+│   ├── roudix-kernel-switcher / roudix-scheduler-switcher / roudix-hw-sync
+│   ├── roudix-firewall/             # واجهة الجدار الناري (المنافذ، الواجهات الموثوقة → hosts/<host>/firewall.local.nix)
+│   ├── roudix-disk/ · roudix-store/ # أداة الأقراص · مركز البرامج (Nix + Flatpak)
+│   └── nemo-terminal/
 │
 └── modules/
+    ├── desktop-pkgs.nix             # اختيار حزم niri/mango/umbriel/shell (nixpkgs أو flake)
     ├── system/                      # وحدات NixOS على مستوى النظام
-    │   ├── desktop/                 # وحدات بيئة سطح المكتب (على مستوى NixOS)
-    │   │   ├── default.nix          # خيارات سطح المكتب (roudix.desktop.type + roudix.desktop.shell)
-    │   │   └── niri.nix / hyprland.nix / gnome.nix / kde.nix / mangowc.nix / umbriel.nix
-    │   │
-    │   ├── boot/                    # مدير الإقلاع والنواة والمعالج
-    │   │   ├── boot.nix             # Limine/systemd-boot + مدخلات أنظمة متعددة
-    │   │   ├── boot.local.nix       # في gitignore — مدخلات الإقلاع الشخصية الخاصة بك
-    │   │   ├── boot.local.nix.example
-    │   │   ├── kernel.nix           # اختيار نسخة النواة — نسخ CachyOS + نواة nixpkgs العادية
-    │   │   ├── cpu.nix              # ميكروكود Intel/AMD + وحدات i2c
-    │   │   └── bootloader/          # ملف خلفية Limine
-    │   │
-    │   ├── apps/                    # وحدات اختيار التطبيقات (خيار roudix.* واحد لكل منها)
-    │   │   ├── apps.nix / appimage.nix / flatpak.nix / browser.nix / discord.nix
-    │   │   ├── telegram.nix / matrix.nix / mail-client.nix / music-player.nix
-    │   │   ├── video-player.nix / torrent-client.nix / password-manager.nix
-    │   │   └── filemanager.nix / editor.nix / terminal.nix / spicetify.nix / content-creation.nix
-    │   │
-    │   ├── virtualization/          # QEMU/KVM والحاويات وتعديلات الضيف في الآلات الافتراضية وWaydroid
-    │   │   └── virtualization.nix / containers.nix / vm-guest.nix / waydroid.nix
-    │   │
-    │   ├── rgb/                     # توجيه وحدة التحكم RGB
-    │   │   ├── default.nix          # الخيار roudix.rgb (openlinkhub / openrgb / none)
-    │   │   └── openlinkhub.nix / openrgb.nix
-    │   │
-    │   ├── gaming/                  # Steam وGamescope وananicy-cpp وtuned-adm ومجدولات SCX
-    │   │   └── gaming.nix / scx.nix
-    │   │
-    │   ├── gpu/                     # إعدادات GPU (AMD/NVIDIA/Intel/VM + mesa-git)
-    │   │
-    │   ├── autoupdate.nix       # git pull تلقائي + إعادة بناء عند تغيّر الإعدادات
-    │   ├── binary-caches.nix    # ذاكرات Nix الثنائية المؤقتة (substituters + المفاتيح الموثوقة)
-    │   ├── common.nix           # إعدادات النظام المشتركة (كل المضيفين)
-    │   ├── desktop-integration.nix  # سلسلة المفاتيح + حزمة xdg-desktop-portal للمُركِّبات المجرّدة
-    │   ├── environment.nix      # متغيرات البيئة
-    │   ├── fstrim.nix           # fstrim لأقراص SSD/NVMe
-    │   ├── hosts-gta.nix        # حظر مضيفات BattlEye (إصلاح GTA، اختياري)
-    │   ├── icon-theme.nix       # اختيار سمة الأيقونات على مستوى النظام
-    │   ├── keyboard.nix         # تخطيط/متغيّر لوحة المفاتيح الرسومية (Wayland)
-    │   ├── pipewire.nix         # صوت PipeWire + كتم الضوضاء بـ rnnoise
-    │   ├── shell.nix            # الصدفة الافتراضية (fish/bash)
-    │   ├── update.nix           # إعدادات تحديث flake
-    │   ├── roudix-update.nix    # الأمر `update` (pull + إعادة بناء + Flatpak)، السكربت في roudix-update.sh، وإكمالات الصدفة في completions/
-    │   └── version.nix          # الهوية البصرية لنظام Roudix (os-release وdistroName)
-    │   # الطرفية/مدير الملفات: اختر المفضّل لديك عبر local.nix في hosts/roudix/
+    │   ├── desktop/                 # وحدة لكل بيئة سطح مكتب + إعدادات سطح المكتب المشتركة
+    │   │   ├── default.nix          # roudix.desktop.type / .shell / .latest
+    │   │   ├── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic .nix
+    │   │   └── keyboard.nix · icon-theme.nix · desktop-integration.nix
+    │   ├── boot/                    # مُحمِّل الإقلاع والنواة والمعالج
+    │   │   └── boot.nix · secure-boot.nix · boot.local.nix (gitignored) · kernel.nix · cpu.nix · bootloader/
+    │   ├── apps/                    # وحدات اختيار التطبيقات (خيار roudix.* واحد لكل وحدة)
+    │   │   └── browser/ communication/ creation/ media/ utilities/ apps.nix
+    │   ├── packaging/               # appimage.nix · flatpak.nix · store.nix
+    │   ├── nix/                     # إعدادات Nix، الذاكرات المؤقتة، التحديث التلقائي، أمر `update`
+    │   │   └── autoupdate.nix · binary-caches.nix · common.nix · update.nix · roudix-update.{nix,sh} · completions/
+    │   ├── core/                    # البيئة، fstrim، الصدفة الافتراضية، الضبط (ZRAM/sysctl)
+    │   ├── audio/                   # pipewire.nix
+    │   ├── gaming/                  # Steam، Gamescope، جلسة Gaming Mode، SCX، إصلاح hosts للعبة GTA
+    │   ├── gpu/                     # AMD / NVIDIA / Intel / آلة افتراضية + mesa-git، خفض الجهد
+    │   ├── rgb/                     # roudix.rgb (openlinkhub / openrgb / بدون)
+    │   ├── power/                   # laptop.nix
+    │   └── virtualization/          # QEMU/KVM، الحاويات، ضيف آلة افتراضية، Waydroid
     │
     └── home/                        # وحدات Home Manager على مستوى المستخدم
-        ├── common.nix               # إعدادات home المشتركة (كل المستخدمين وبيئات سطح المكتب)
-        ├── bash.nix                 # إعدادات صدفة Bash + roudix-switch + roudix-shell-switch
-        ├── fastfetch.nix            # Fastfetch + تشغيل تلقائي في fish
-        ├── fish.nix                 # صدفة Fish + الأسماء المستعارة + roudix-switch + roudix-shell-switch
-        ├── gaming-home.nix          # حزم ألعاب المستخدم (proton وmangohud...)
-        ├── git.nix                  # إعدادات Git
-        ├── mangohud.nix             # طبقة MangoHud (مشتركة بين بيئات سطح المكتب)
-        ├── papirus-icon.nix         # سمة أيقونات Papirus (مشتركة بين بيئات سطح المكتب)
-        ├── papirus-folders.nix      # إعداد لون مجلدات Papirus (مشترك)
-        ├── tela-icon.nix            # سمة أيقونات Tela (مشتركة بين بيئات سطح المكتب)
-        ├── spicetify.nix            # Spotify + Spicetify (سمة Comfy)
-        ├── ssh.nix                  # SSH + GitHub
-        ├── shell-modules.nix        # استيرادات وحدات الواجهات المشتركة (noctalia وdms وcaelestia)
-        └── desktop/                 # مجلد لكل بيئة سطح مكتب — جانب Home Manager، يعكس modules/system/desktop/
-            ├── default.nix          # يستورد الستة دون شروط (كل منها محمي داخليًا بـ lib.mkIf)
-            ├── gnome/
-            │   ├── default.nix      # الخلفية والسمة والأيقونات والمؤشر
-            │   └── _extensions.nix  # إضافات GNOME — الحزم وUUID المفعّلة وإعدادات dconf
-            ├── kde/default.nix      # إعدادات plasma-manager (الخلفية واللوحات وشاشة القفل)
-            ├── hyprland/default.nix # تراعي الواجهة (noctalia/dms/caelestia)، الإضافات، الحزم
-            ├── mangowc/default.nix  # ملفا mango config.conf/apps.conf المولَّدان، الحزم
-            ├── niri/                # programs.niri.settings، مقسّمة حسب الموضوع، تراعي الواجهة
-            │   ├── default.nix      # يجمّع الإعدادات، include السمة الحية، الحزم
-            │   ├── _general.nix     # البيئة، التشغيل التلقائي، المؤشر (تراعي الواجهة)
-            │   ├── _animation.nix
-            │   ├── _input.nix
-            │   ├── _layout.nix
-            │   ├── _output.nix      # المخارج + مساحات العمل المسمّاة
-            │   ├── _ws.nix          # ثوابت رموز أيقونات مساحات العمل المشتركة
-            │   ├── _rules-common.nix
-            │   ├── _rules-noctalia.nix / _rules-dms.nix
-            │   ├── _binds-noctalia.nix / _binds-dms.nix
-            │   └── _include-noctalia.nix / _include-dms.nix  # يضيف `include` السمة الحية إلى إعدادات niri-flake المولَّدة
-            └── umbriel/             # programs.umbriel.settings، مقسّمة حسب الموضوع (لـ Noctalia فقط)
-                ├── default.nix
-                ├── _general.nix / _appearance.nix / _animation.nix / _input.nix
-                ├── _layout.nix / _output.nix / _binds.nix / _rules.nix
-                └── _include-noctalia.nix  # يحمّل noctalia.toml (include السمة الحية الأصلي في Umbriel)
+        ├── common.nix               # إعداد home المشترك
+        ├── local.nix                # في gitignore
+        ├── niri-custom.nix / umbriel-custom.nix / mango-custom.nix / hyprland-custom.nix  # في gitignore (تجاوزات المُركِّب الشخصية)
+        ├── shell/                   # bash/fish/fastfetch + roudix-switch / -kernel-switch / -shell-switch
+        ├── dev/                     # git, ssh, gitwatch (ملفا git.nix / ssh.nix في gitignore — انسخ ملف .example)
+        ├── apps/                    # إعداد التطبيقات من جهة home (browser/zen, media/spicetify, store…)
+        ├── theming/                 # GTK، الأيقونات (Papirus/Tela)، لوحة الألوان، MangoHud، سمة الطرفية
+        ├── gaming/                  # gaming-home.nix
+        └── desktop/                 # مجلد لكل بيئة سطح مكتب، مرآة لـ modules/system/desktop/
+            ├── default.nix          # يستورد الثمانية جميعها (كل واحد محمي بـ lib.mkIf)
+            └── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic
 ```
 
 ---
@@ -230,6 +180,20 @@ roudix/
 | nix-gaming-edge | [powerofthe69/nix-gaming-edge](https://github.com/powerofthe69/nix-gaming-edge) |
 | betterbird-nix | [TheAnachronism/betterbird-nix](https://github.com/TheAnachronism/betterbird-nix) |
 | cressida | [Ly-sec/Cressida](https://github.com/Ly-sec/Cressida) |
+| nixpkgs-master / nixpkgs-staging-next | [NixOS/nixpkgs](https://github.com/NixOS/nixpkgs) — لنوى nixpkgs فقط (`hardware.myKernelSource`) |
+| mango | [mangowm/mango](https://github.com/mangowm/mango) |
+| noctalia-greeter | [noctalia-dev/noctalia-greeter](https://github.com/noctalia-dev/noctalia-greeter) |
+| dank-greeter | [duxlabs-dev/dux-greeter](https://github.com/duxlabs-dev/dux-greeter) |
+| jovian | [Jovian-Experiments/Jovian-NixOS](https://github.com/Jovian-Experiments/Jovian-NixOS) — Decky Loader فقط |
+| nixos-appstream-data | [vlinkz/nixos-appstream-data](https://github.com/vlinkz/nixos-appstream-data) — فهرس Roudix Store |
+| sonora | [sonorahq/sonora](https://github.com/sonorahq/sonora) |
+| roudix-icon-theme | [RoudineBWT/Roudix-icon-theme](https://github.com/RoudineBWT/Roudix-icon-theme) — سمات أيقونات Roudix الأصلية |
+| roudix-wallpapers | [RoudineBWT/roudix-wallpapers](https://github.com/RoudineBWT/roudix-wallpapers) — جميع الخلفيات |
+| luciole | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) — مدير ملفات Noctalia |
+| bedrock-on-linux | [Wyze3306/BedrockOnLinux](https://github.com/Wyze3306/BedrockOnLinux) — فقط مع `roudix.gaming.apps.bedrock.enable` |
+| lanzaboote | [nix-community/lanzaboote](https://github.com/nix-community/lanzaboote) — Secure Boot مع systemd-boot |
+| roudix-eac | [RoudineBWT/roudix-eac](https://github.com/RoudineBWT/roudix-eac) — commit مثبّت، يُستخدم فقط مع `roudix.boot.eac.enable` |
+
 ---
 
 ## انظر أيضًا

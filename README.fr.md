@@ -1,4 +1,4 @@
-[English](README.md) · **Français** · [Español](README.es.md) · [Português (Brasil)](README.pt_BR.md) · [Русский](README.ru.md) · [简体中文](README.zh_CN.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
+[🇬🇧](README.md "English") · **🇫🇷** · [🇪🇸](README.es.md "Español") · [🇧🇷](README.pt_BR.md "Português (Brasil)") · [🇷🇺](README.ru.md "Русский") · [🇨🇳](README.zh_CN.md "简体中文") · [🇮🇳](README.hi.md "हिन्दी") · [🇸🇦](README.ar.md "العربية")
 
 <div align="center">
 <img src="assets/logo/roudix-logo.png" width="250"/>
@@ -22,6 +22,18 @@
 <sub>Les compositeurs Wayland sont laissés à votre personnalisation : Roudix ne fournit que la config par défaut de Noctalia, Dux Shell et (Hyprland uniquement) Caelestia.</sub>
 
 </div>
+
+---
+
+## Démarrage rapide
+
+| J'ai… | Je fais |
+|-------|---------|
+| Un PC vierge | Flasher l'**ISO Roudix** et suivre l'installateur graphique → [Installation › Option A](docs/installation.fr.md) |
+| NixOS déjà installé | `nix run "github:RoudineBWT/Roudix?dir=iso/roudix-installer"` → [Option B](docs/installation.fr.md) |
+| Envie de tout faire à la main | [Installation manuelle](docs/installation.fr.md) |
+
+Une fois installé : `update` met à jour et rebuild, `roudix-switch <de>` change de bureau, **Roudix Customizer** change presque tout le reste sans toucher à Nix.
 
 ---
 
@@ -64,6 +76,8 @@
 | 🚀 [Installation](docs/installation.fr.md) | Guide d'installation automatisée et manuelle |
 | ✨ [Fonctionnalités](docs/features.fr.md)  | Liste complète des fonctionnalités par environnement de bureau |
 | 🔄 [Mise à jour automatique](docs/autoupdate.fr.md) | Configuration du git pull + rebuild automatique |
+| 🎛️ [Templates Noctalia](docs/noctalia.md) | Barre / dock / widgets Noctalia prêts à l'emploi, changeables à chaud (en anglais) |
+| 🛡️ [Secure Boot & EAC](docs/secure-boot-eac.md) | Secure Boot optionnel et entrée de boot Easy Anti-Cheat Linux v2 (en anglais) |
 
 ---
 
@@ -75,7 +89,7 @@ roudix/
 ├── version.nix / branding.nix       # Branding Roudix OS (os-release, distroName)
 ├── Justfile                         # Tâches de dev (`just ci`)
 ├── docs/                            # Documentation
-│   └── desktop / aliases / installation / features / autoupdate (.md + .<lang>.md) · secure-boot-eac.md
+│   └── desktop / aliases / installation / features / autoupdate (.md + .<lang>.md) · noctalia.md · secure-boot-eac.md
 │
 ├── hosts/                           # Un dossier par machine — chacun devient nixosConfigurations.<nom>
 │   ├── roudix/ · nixie/             # DE choisi via roudix.desktop.type
@@ -173,6 +187,11 @@ roudix/
 | jovian | [Jovian-Experiments/Jovian-NixOS](https://github.com/Jovian-Experiments/Jovian-NixOS) — Decky Loader uniquement |
 | nixos-appstream-data | [vlinkz/nixos-appstream-data](https://github.com/vlinkz/nixos-appstream-data) — catalogue du Roudix Store |
 | sonora | [sonorahq/sonora](https://github.com/sonorahq/sonora) |
+| roudix-icon-theme | [RoudineBWT/Roudix-icon-theme](https://github.com/RoudineBWT/Roudix-icon-theme) — thèmes d'icônes natifs Roudix |
+| roudix-wallpapers | [RoudineBWT/roudix-wallpapers](https://github.com/RoudineBWT/roudix-wallpapers) — tous les fonds d'écran |
+| luciole | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) — gestionnaire de fichiers de Noctalia |
+| bedrock-on-linux | [Wyze3306/BedrockOnLinux](https://github.com/Wyze3306/BedrockOnLinux) — seulement avec `roudix.gaming.apps.bedrock.enable` |
+| lanzaboote | [nix-community/lanzaboote](https://github.com/nix-community/lanzaboote) — Secure Boot avec systemd-boot |
 | roudix-eac | [RoudineBWT/roudix-eac](https://github.com/RoudineBWT/roudix-eac) — commit épinglé, utilisé seulement avec `roudix.boot.eac.enable` |
 
 ---

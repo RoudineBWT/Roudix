@@ -1,4 +1,6 @@
-[English](installation.md) · [Français](installation.fr.md) · [Español](installation.es.md) · [Português (Brasil)](installation.pt_BR.md) · [Русский](installation.ru.md) · **简体中文** · [हिन्दी](installation.hi.md) · [العربية](installation.ar.md)
+[🇬🇧](installation.md "English") · [🇫🇷](installation.fr.md "Français") · [🇪🇸](installation.es.md "Español") · [🇧🇷](installation.pt_BR.md "Português (Brasil)") · [🇷🇺](installation.ru.md "Русский") · **🇨🇳** · [🇮🇳](installation.hi.md "हिन्दी") · [🇸🇦](installation.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-bonjour.png" align="right" width="110" alt="Pandoudix"/>
 
 # 安装
 
@@ -125,7 +127,7 @@ cp modules/system/boot/boot.local.nix.example modules/system/boot/boot.local.nix
 { lib, ... }:
 {
   roudix.desktop.type = "niri";               # "niri"、"hyprland"、"mangowc"、"umbriel"、"gnome" 或 "kde"
-  hardware.myGpu      = "amd";                # "amd"、"nvidia" 或 "intel"
+  hardware.myGpu      = "amd";                # "amd", "amd-igpu", "amd-legacy", "amd-terascale", "nvidia", "nouveau", "intel" or "vm" — roudix-hw-sync detects it
   hardware.myCpu      = "intel";              # "intel" 或 "amd"
   hardware.myKernel        = "cachyos-lts-lto-v3"; # xddxdd 内核 — 当 hardware.myGpu != "nvidia" 时使用
   hardware.myKernelChaotic = "cachyos";            # Chaotic-Nyx 内核 — 仅当 hardware.myGpu == "nvidia" 时使用
