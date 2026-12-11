@@ -840,12 +840,17 @@ msgid "Per-device I/O schedulers (bfq / mq-deadline / none)"
 msgstr "Planificadores de E/S por dispositivo (bfq / mq-deadline / none)"
 
 #: roudix-switcher.py
-msgid "Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"
-msgstr "Limitar la caché de escritura de los discos lentos (USB, HDD, tarjeta SD) para expulsarlos más rápido"
+msgid ""
+"Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"
+msgstr ""
+"Limitar la caché de escritura de los discos lentos (USB, HDD, tarjeta SD) "
+"para expulsarlos más rápido"
 
 #: roudix-switcher.py
 msgid "Short service stop timeout (10 s) and higher open-files limit"
-msgstr "Tiempo de espera de parada corto para los servicios (10 s) y mayor límite de archivos abiertos"
+msgstr ""
+"Tiempo de espera de parada corto para los servicios (10 s) y mayor límite de "
+"archivos abiertos"
 
 #: roudix-switcher.py
 msgid "Many color schemes, follows Noctalia by default (default)"
@@ -1132,6 +1137,65 @@ msgid "VM guest (QEMU/Spice agent)"
 msgstr "Invitado de VM (agente QEMU/Spice)"
 
 #: roudix-switcher.py
+msgid "Roudix bar, dock and panels (default)"
+msgstr "Barra, dock y paneles de Roudix (predeterminado)"
+
+#: roudix-switcher.py
+msgid ""
+"Ly-sec's setup: bar, desktop widgets and lock screen (enables a few Noctalia "
+"plugins)"
+msgstr ""
+"Configuración de Ly-sec: barra, widgets de escritorio y pantalla de bloqueo "
+"(activa algunos plugins de Noctalia)"
+
+#: roudix-switcher.py
+msgid "A small bar, Noctalia defaults for the rest"
+msgstr ""
+"Una barra pequeña, con los ajustes predeterminados de Noctalia para el resto"
+
+#: roudix-switcher.py
+msgid "Minimal"
+msgstr "Mínimo"
+
+#: roudix-switcher.py
+msgid "No template, only your own roudix.noctalia.settings"
+msgstr "Sin plantilla, solo tu propio roudix.noctalia.settings"
+
+#: roudix-switcher.py
+msgid "Settings template"
+msgstr "Plantilla de ajustes"
+
+#: roudix-switcher.py
+msgid "Your own template (modules/home/noctalia-templates)"
+msgstr "Tu propia plantilla (modules/home/noctalia-templates)"
+
+#: roudix-switcher.py
+msgid "Managed by Home Manager"
+msgstr "Gestionado por Home Manager"
+
+#: roudix-switcher.py
+msgid ""
+"The template is your config. Applying a new template or mode replaces your "
+"Noctalia settings (theme and wallpapers are kept). Your own config is backed "
+"up first."
+msgstr ""
+"La plantilla es tu configuración. Aplicar una nueva plantilla o modo "
+"reemplaza tus ajustes de Noctalia (el tema y los fondos de pantalla se "
+"conservan). Tu propia configuración se respalda antes."
+
+#: roudix-switcher.py
+msgid "Traditional (not managed)"
+msgstr "Tradicional (no gestionado)"
+
+#: roudix-switcher.py
+msgid ""
+"The template is copied once as normal files you edit yourself. The config "
+"backed up earlier comes back if you had one."
+msgstr ""
+"La plantilla se copia una sola vez como archivos normales que editas tú "
+"mismo. La configuración respaldada antes vuelve si tenías una."
+
+#: roudix-switcher.py
 msgid "Roudix fastfetch config"
 msgstr "Configuración de fastfetch de Roudix"
 
@@ -1230,6 +1294,110 @@ msgstr "Renderizado por chafa (símbolos o píxeles, según el terminal)"
 #: roudix-switcher.py
 msgid "Let fastfetch pick"
 msgstr "Dejar que fastfetch elija"
+
+#: roudix-switcher.py
+msgid "Read from your compositor config, *-custom.nix files included"
+msgstr ""
+"Se lee de la configuración de tu compositor, incluidos los archivos "
+"*-custom.nix"
+
+#: roudix-switcher.py
+msgid "Set in your config, not detected right now"
+msgstr "Definido en tu configuración, no detectado por ahora"
+
+#: roudix-switcher.py
+msgid "Location"
+msgstr "Ubicación"
+
+#: roudix-switcher.py
+msgid "Your city, used by the weather and night light"
+msgstr "Tu ciudad, usada por el tiempo y la luz nocturna"
+
+#: roudix-switcher.py
+msgid "Idle behaviour"
+msgstr "Comportamiento en inactividad"
+
+#: roudix-switcher.py
+msgid "Lock, screen off and suspend delays"
+msgstr "Tiempos de bloqueo, apagado de pantalla y suspensión"
+
+#: roudix-switcher.py
+msgid "Dock"
+msgstr "Dock"
+
+#: roudix-switcher.py
+msgid "Dock settings and pinned apps"
+msgstr "Ajustes del dock y aplicaciones fijadas"
+
+#: roudix-switcher.py
+msgid "Windows follow the bar's corners"
+msgstr "Las ventanas siguen las esquinas de la barra"
+
+#: roudix-switcher.py
+msgid "Same corner radius for windows and bar"
+msgstr "Mismo radio de esquina para las ventanas y la barra"
+
+#: roudix-switcher.py
+msgid "Roudix theme and wallpaper"
+msgstr "Tema y fondo de pantalla de Roudix"
+
+#: roudix-switcher.py
+msgid "Starting look only: what you pick in Noctalia's Settings always wins"
+msgstr ""
+"Solo el aspecto inicial: lo que elijas en los Ajustes de Noctalia siempre "
+"prevalece"
+
+#: roudix-switcher.py
+msgid "Desktop widgets"
+msgstr "Widgets del escritorio"
+
+#: roudix-switcher.py
+msgid "Lock screen widgets"
+msgstr "Widgets de la pantalla de bloqueo"
+
+#: roudix-switcher.py
+msgid "Rounded screen corners"
+msgstr "Esquinas de pantalla redondeadas"
+
+#: roudix-switcher.py
+msgid "CPU usage"
+msgstr "Uso de CPU"
+
+#: roudix-switcher.py
+msgid "CPU temperature"
+msgstr "Temperatura de la CPU"
+
+#: roudix-switcher.py
+msgid "Memory"
+msgstr "Memoria"
+
+#: roudix-switcher.py
+msgid "GPU usage"
+msgstr "Uso de GPU"
+
+#: roudix-switcher.py
+msgid "GPU temperature"
+msgstr "Temperatura de la GPU"
+
+#: roudix-switcher.py
+msgid "Corner radius"
+msgstr "Radio de las esquinas"
+
+#: roudix-switcher.py
+msgid "As the template"
+msgstr "Como la plantilla"
+
+#: roudix-switcher.py
+msgid "Square"
+msgstr "Cuadrado"
+
+#: roudix-switcher.py
+msgid "Off"
+msgstr "Desactivado"
+
+#: roudix-switcher.py
+msgid "On"
+msgstr "Activado"
 
 #: roudix-switcher.py
 msgid "Roudix — Customizer"
@@ -1735,6 +1903,75 @@ msgid "Image protocol"
 msgstr "Protocolo de imagen"
 
 #: roudix-switcher.py
+msgid "Who manages the config"
+msgstr "Quién gestiona la configuración"
+
+#: roudix-switcher.py
+msgid "Screen for the widgets"
+msgstr "Pantalla para los widgets"
+
+#: roudix-switcher.py
+msgid "Appearance"
+msgstr "Apariencia"
+
+#: roudix-switcher.py
+msgid "Features"
+msgstr "Funciones"
+
+#: roudix-switcher.py
+msgid "System monitor in the bar"
+msgstr "Monitor del sistema en la barra"
+
+#: roudix-switcher.py
+msgid "Your own template"
+msgstr "Tu propia plantilla"
+
+#: roudix-switcher.py
+msgid ""
+"Saves the current Noctalia setup (without theme and wallpaper) to a folder "
+"git ignores."
+msgstr ""
+"Guarda la configuración actual de Noctalia (sin tema ni fondo de pantalla) en"
+" una carpeta que git ignora."
+
+#: roudix-switcher.py
+msgid "Name"
+msgstr "Nombre"
+
+#: roudix-switcher.py
+msgid "Save"
+msgstr "Guardar"
+
+#: roudix-switcher.py
+msgid "Copy the selected template instead"
+msgstr "Copiar en su lugar la plantilla seleccionada"
+
+#: roudix-switcher.py
+msgid "To edit its files, under the name above"
+msgstr "Para editar sus archivos, con el nombre de arriba"
+
+#: roudix-switcher.py
+msgid "Copy"
+msgstr "Copiar"
+
+#: roudix-switcher.py
+msgid "Manage your templates"
+msgstr "Gestionar tus plantillas"
+
+#: roudix-switcher.py
+msgid "Keep when the template changes"
+msgstr "Conservar cuando cambie la plantilla"
+
+#: roudix-switcher.py
+msgid ""
+"Theme and wallpapers are not part of the template: change them live in "
+"Noctalia's Settings, no rebuild needed, and a rebuild never overwrites them."
+msgstr ""
+"El tema y los fondos de pantalla no forman parte de la plantilla: cámbialos "
+"al momento en los Ajustes de Noctalia, sin rebuild, y un rebuild nunca los "
+"sobrescribe."
+
+#: roudix-switcher.py
 msgid "Default browser"
 msgstr "Navegador predeterminado"
 
@@ -1765,6 +2002,22 @@ msgstr "Perfil de Zen (ajustes)"
 #: roudix-switcher.py
 msgid "Firefox profile (tweaks)"
 msgstr "Perfil de Firefox (ajustes)"
+
+#: roudix-switcher.py
+msgid "Noctalia settings template"
+msgstr "Plantilla de ajustes de Noctalia"
+
+#: roudix-switcher.py
+msgid "Noctalia config management"
+msgstr "Gestión de la configuración de Noctalia"
+
+#: roudix-switcher.py
+msgid "Noctalia widgets screen"
+msgstr "Pantalla de widgets de Noctalia"
+
+#: roudix-switcher.py
+msgid "Noctalia corner radius"
+msgstr "Radio de esquinas de Noctalia"
 
 #: roudix-switcher.py
 msgid "Fastfetch layout preset"
@@ -1799,6 +2052,14 @@ msgid "Umbriel — disabled effects"
 msgstr "Umbriel — efectos desactivados"
 
 #: roudix-switcher.py
+msgid "Noctalia settings kept"
+msgstr "Ajustes de Noctalia conservados"
+
+#: roudix-switcher.py
+msgid "Noctalia system monitor"
+msgstr "Monitor del sistema de Noctalia"
+
+#: roudix-switcher.py
 msgid "Apply & Rebuild"
 msgstr "Aplicar y reconstruir"
 
@@ -1814,6 +2075,26 @@ msgstr "Gaming desactivado"
 #, python-brace-format
 msgid "{enabled}/{len} gaming apps enabled"
 msgstr "{enabled}/{len} aplicaciones de gaming activadas"
+
+#: roudix-switcher.py
+msgid "Rename"
+msgstr "Renombrar"
+
+#: roudix-switcher.py
+msgid "Remove"
+msgstr "Eliminar"
+
+#: roudix-switcher.py
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: roudix-switcher.py
+msgid "Rename template"
+msgstr "Renombrar plantilla"
+
+#: roudix-switcher.py
+msgid "Remove template?"
+msgstr "¿Eliminar plantilla?"
 
 #: roudix-switcher.py
 msgid ""
@@ -1880,10 +2161,6 @@ msgstr ""
 "como el escritorio o el shell, solo surten efecto del todo tras cerrar la "
 "sesión). «Aplicar en el próximo arranque» solo prepara la nueva generación — "
 "no cambia nada hasta que reinicies."
-
-#: roudix-switcher.py
-msgid "Cancel"
-msgstr "Cancelar"
 
 #: roudix-switcher.py
 msgid "Apply at Next Boot"
