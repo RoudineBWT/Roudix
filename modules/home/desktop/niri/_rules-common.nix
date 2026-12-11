@@ -3,9 +3,11 @@
 ## — imported alongside this file in default.nix, they CONCATENATE
 ## automatically (lists merge by concatenation in the Home Manager module
 ## system, no manual merge needed).
-{ ... }:
+{ config, ... }:
 let
   ws = import ./_ws.nix { };
+  # 0 unless it follows Noctalia's bar (roudix.noctalia.syncWindowRadius)
+  radius = config.roudix.noctalia.windowRadius * 1.0;
 in
 {
   programs.niri.settings.window-rules = [
@@ -194,7 +196,7 @@ in
       # empty criteria group — applies to everything; matches = [] — an
       # empty list — matches NOTHING, counter-intuitively).
       matches = [ { } ];
-      geometry-corner-radius = { top-left = 0.0; top-right = 0.0; bottom-left = 0.0; bottom-right = 0.0; };
+      geometry-corner-radius = { top-left = radius; top-right = radius; bottom-left = radius; bottom-right = radius; };
       clip-to-geometry = true;
     }
   ];

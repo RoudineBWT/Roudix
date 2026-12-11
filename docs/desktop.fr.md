@@ -1,6 +1,10 @@
-[English](desktop.md) · **Français** · [Español](desktop.es.md) · [Português (Brasil)](desktop.pt_BR.md) · [Русский](desktop.ru.md) · [简体中文](desktop.zh_CN.md) · [हिन्दी](desktop.hi.md) · [العربية](desktop.ar.md)
+[🇬🇧](desktop.md "English") · **🇫🇷** · [🇪🇸](desktop.es.md "Español") · [🇧🇷](desktop.pt_BR.md "Português (Brasil)") · [🇷🇺](desktop.ru.md "Русский") · [🇨🇳](desktop.zh_CN.md "简体中文") · [🇮🇳](desktop.hi.md "हिन्दी") · [🇸🇦](desktop.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-cozy.png" align="right" width="110" alt="Pandoudix"/>
 
 # Environnements de bureau
+
+> **Pressé ?** Choisissez un bureau avec `roudix-switch <de>`, un shell avec `roudix-shell-switch <shell>`, redémarrez. Le reste de cette page est du réglage fin facultatif.
 
 Changez de bureau à tout moment avec `roudix-switch <de>` ou via l'interface **Roudix Customizer** (paquet `roudix-switcher`) — pas besoin d'un hôte séparé. L'interface a évolué au-delà du simple changement de bureau : elle couvre désormais Bureau, Gaming (bascules par application), Éditeur, Terminal, Navigateur, Shell de connexion, Gestionnaire de fichiers, Client de chat (Discord/Matrix) et Intégration (stack keyring/portal) dans une seule application.
 
@@ -9,7 +13,7 @@ Changez de bureau à tout moment avec `roudix-switch <de>` ou via l'interface **
 | `niri` | Niri + (Noctalia, DMS) | Par défaut — tiling scrollable Wayland |
 | `hyprland` | Hyprland + (Noctalia, DMS, Caelestia) | Tiling dynamique Wayland — lancé via UWSM |
 | `mangowc` | MangoWC + (Noctalia, DMS) | Compositeur Wayland |
-| `umbriel` | Umbriel + Noctalia | Tiling scrollable — le compositeur natif propre à Noctalia, Noctalia uniquement (pas de changement de shell) |
+| `umbriel` | Umbriel + (Noctalia, DMS) | Tiling scrollable — le compositeur natif de Noctalia. Noctalia par défaut (thème en direct), DMS en alternative (les effets qui suivent la palette Noctalia retombent sur les couleurs par défaut) |
 | `gnome` | GNOME | |
 | `kde` | KDE Plasma 6 | plasma-login-manager, KDE Connect |
 | `cinnamon` | Cinnamon | Session X11 + LightDM — bureau classique, adapté aux vieux PC (GNOME 49 est Wayland uniquement) |
@@ -18,7 +22,7 @@ Changez de bureau à tout moment avec `roudix-switch <de>` ou via l'interface **
 Pour changer de façon permanente, modifiez `hosts/<hostname>/local.nix` (ex. `hosts/roudix/local.nix`) :
 
 ```nix
-roudix.desktop.type = "niri"; # "niri", "hyprland", "mangowc", "gnome", "kde", "cinnamon" ou "cosmic"
+roudix.desktop.type = "niri"; # "niri", "hyprland", "mangowc", "umbriel", "gnome", "kde", "cinnamon" ou "cosmic"
 ```
 
 Ou utilisez la fonction fish — elle modifie la config et rebuild en une seule étape :
@@ -31,9 +35,9 @@ roudix-switch kde
 
 ---
 
-## Shells graphiques (Niri, Hyprland & MangoWC uniquement)
+## Shells graphiques (Niri, Hyprland, MangoWC & Umbriel)
 
-Pour les compositeurs Wayland (Niri, Hyprland, MangoWC), vous pouvez changer la stack shell/barre indépendamment du compositeur. Pour Hyprland, **un seul arbre de configuration** (`dotfiles/hyprland/`) contient les binds communs et sélectionne le shell à partir de `roudix.desktop.shell`.
+Pour les compositeurs Wayland (Niri, Hyprland, MangoWC, Umbriel), vous pouvez changer la stack shell/barre indépendamment du compositeur. Pour Hyprland, **un seul arbre de configuration** (`dotfiles/hyprland/`) contient les binds communs et sélectionne le shell à partir de `roudix.desktop.shell`.
 
 | Valeur | Shell | Hyprland |
 |-------|-------|----------|
@@ -42,6 +46,10 @@ Pour les compositeurs Wayland (Niri, Hyprland, MangoWC), vous pouvez changer la 
 | `caelestia` | Caelestia | `dotfiles/hyprland/` |
 
 **Note :** Caelestia n'est disponible que sur Hyprland. Le shell est injecté dans la session via `ROUDIX_HYPR_SHELL`, donc il n'y a pas de copie séparée `hyprland-dms/` ou `hyprland-caelestia/` à maintenir.
+
+### Templates de réglages Noctalia
+
+Avec Noctalia comme shell, vous disposez aussi de dispositions barre / dock / widgets toutes prêtes (`roudix`, `lysec`, `minimal`, `none`), changeables à chaud avec `roudix-noctalia-switch` ou depuis le Customizer. Le thème et le fond d'écran restent les vôtres. Guide complet : [Templates Noctalia](noctalia.md).
 
 ### Démarrage automatique du shell
 
@@ -68,7 +76,7 @@ Puis rebuild :
 rebuild
 ```
 
-Ou utilisez la fonction fish (disponible sur Niri, Hyprland & MangoWC uniquement) — elle modifie la config et rebuild en une seule étape :
+Ou utilisez la fonction fish (disponible sur Niri, Hyprland, MangoWC & Umbriel) — elle modifie la config et rebuild en une seule étape :
 
 ```fish
 roudix-shell-switch dms

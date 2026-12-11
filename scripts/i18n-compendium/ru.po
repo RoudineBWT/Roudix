@@ -899,3 +899,15 @@ msgstr "roudix-eac-reboot не найден. Вместо этого выпол�
 
 msgid "Save your work first. The computer restarts once into the “NixOS EAC” entry; the next restart goes back to your normal system."
 msgstr "Сначала сохраните свою работу. Компьютер один раз перезагрузится в запись «NixOS EAC»; следующая перезагрузка вернёт вас в обычную систему."
+
+msgid "“Steam (Gaming Mode)” session (Steam Big Picture in gamescope)"
+msgstr "Сессия «Steam (Gaming Mode)» (Steam Big Picture в gamescope)"
+
+msgid "Pick it on the login screen — your desktop stays available"
+msgstr "Выбирается на экране входа — рабочий стол остаётся доступным"
+
+msgid "Boot straight into Gaming Mode (Steam Deck style, no login screen)"
+msgstr "Загружаться сразу в Gaming Mode (как на Steam Deck, без экрана входа)"
+
+msgid "Needs the Gaming Mode session above"
+msgstr "Требуется сессия Gaming Mode выше"

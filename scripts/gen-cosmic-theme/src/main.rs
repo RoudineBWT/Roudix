@@ -33,6 +33,13 @@ fn make(mut b: ThemeBuilder, p: &P) -> ThemeBuilder {
     b.warning = Some(rgb(p.warning));
     b.destructive = Some(rgb(p.destructive));
     b.window_hint = Some(rgb(p.accent));
+    // Settings > Appearance > Frosted glass: the "Frosty" preset (libcosmic's
+    // default strength) with every surface on. Must be set before build(),
+    // which derives the container transparency from these flags.
+    b.frosted_panel = true;
+    b.frosted_applets = true;
+    b.frosted_system_interface = true;
+    b.frosted_windows = true;
     b
 }
 

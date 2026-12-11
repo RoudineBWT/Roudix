@@ -13,34 +13,55 @@ let
   #           (our session is "Steam", so the DM set those of "Steam");
   #   start : command that runs the session and returns when it ends;
   #   quit  : soft logout that ends only the desktop, never the whole
-  #           logind session (the wrapper lives in it).
+  #           logind session (the wrapper lives in it);
+  #   login : how autoStart skips the login screen. "greetd" (noctalia-
+  #           greeter, dms-greeter) = greetd's initial_session; "dm" = the
+  #           generic services.displayManager.autoLogin (GDM, Plasma Login).
   desktops = {
     niri = {
+      login = "greetd";
       env   = "XDG_CURRENT_DESKTOP=niri XDG_SESSION_DESKTOP=niri DESKTOP_SESSION=niri";
       start = "/run/current-system/sw/bin/niri-session";
       quit  = "/run/current-system/sw/bin/niri msg action quit --skip-confirmation";
     };
     umbriel = {
+      login = "greetd";
       env   = "XDG_CURRENT_DESKTOP=Umbriel XDG_SESSION_DESKTOP=umbriel DESKTOP_SESSION=umbriel";
       start = "/run/current-system/sw/bin/start-umbriel";
       quit  = "/run/current-system/sw/bin/umbriel msg session-quit skip-confirmation";
     };
     gnome = {
+      login = "dm";
       env   = "XDG_CURRENT_DESKTOP=GNOME XDG_SESSION_DESKTOP=gnome DESKTOP_SESSION=gnome";
       start = "${pkgs.gnome-session}/bin/gnome-session";
       quit  = "${pkgs.gnome-session}/bin/gnome-session-quit --logout --no-prompt";
     };
     kde = {
+      login = "dm";
       env   = "XDG_CURRENT_DESKTOP=KDE XDG_SESSION_DESKTOP=plasma DESKTOP_SESSION=plasma";
       start = "${pkgs.kdePackages.plasma-workspace}/libexec/plasma-dbus-run-session-if-needed ${pkgs.kdePackages.plasma-workspace}/bin/startplasma-wayland";
       quit  = "${pkgs.kdePackages.qttools}/bin/qdbus org.kde.Shutdown /Shutdown org.kde.Shutdown.logout";
     };
     hyprland = {
+      login = "greetd";
       env   = "XDG_CURRENT_DESKTOP=Hyprland XDG_SESSION_DESKTOP=hyprland DESKTOP_SESSION=hyprland";
       start = "/run/current-system/sw/bin/uwsm start -- hyprland-uwsm.desktop";
       quit  = "/run/current-system/sw/bin/hyprctl dispatch 'hl.dsp.exit()'";
     };
+    # cosmic-greeter runs on greetd too. It only sets its own initial_session
+    # when services.displayManager.autoLogin is on, which we never touch.
+    # cosmic-session exits cleanly on SIGTERM (its own handler), and
+    # loginctl terminate-session (what COSMIC's Log Out does) would kill the
+    # wrapper, hence the pkill. The pattern is anchored so it can't hit
+    # start-cosmic or a systemd-cat -t cosmic-session wrapper.
+    cosmic = {
+      login = "greetd";
+      env   = "XDG_CURRENT_DESKTOP=COSMIC XDG_SESSION_DESKTOP=COSMIC DESKTOP_SESSION=cosmic";
+      start = "${pkgs.cosmic-session}/bin/start-cosmic";
+      quit  = "${pkgs.procps}/bin/pkill -TERM -u ${username} -f '(^|/)cosmic-session( |$)'";
+    };
     mangowc = {
+      login = "greetd";
       env   = "XDG_CURRENT_DESKTOP=Mango XDG_SESSION_DESKTOP=mangowc DESKTOP_SESSION=mangowc";
       start = "/run/current-system/sw/bin/mango";
       quit  = "/run/current-system/sw/bin/mmsg dispatch quit";
@@ -142,6 +163,15 @@ let
         passthru.providedSessions = [ "roudix-gaming-mode" ];
       });
 
+  # greetd's initial_session doesn't go through a .desktop file, so it has to
+  # set by hand what a display manager would have exported for the session.
+  autoStartCommand = lib.concatStringsSep " " [
+    "${pkgs.coreutils}/bin/env"
+    "XDG_SESSION_TYPE=wayland"
+    "XDG_SESSION_DESKTOP=roudix-gaming-mode"
+    "${sessionWrapper}/bin/roudix-gaming-session"
+  ];
+
   # Fetched via the `jovian` flake input (flake.nix), not vendored: see the
   # comment on that input for why following our own nixpkgs is safe here.
   deckyPkg = pkgs.callPackage (inputs.jovian + "/pkgs/decky-loader/stable.nix") { };
@@ -160,8 +190,28 @@ in
         "Return to Gaming Mode" app (or `roudix-return-to-gaming-mode`) goes
         back, without passing through the login screen.
 
-        Supported desktops: niri, umbriel, gnome, kde, hyprland, mangowc.
+        Supported desktops: niri, umbriel, gnome, kde, hyprland, mangowc, cosmic.
         Based on GLF-OS' gamescope module.
+      '';
+    };
+
+    autoStart = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Steam Deck behavior: boot straight into Gaming Mode, with no login
+        screen. The "Steam (Gaming Mode)" session stays available and
+        unchanged; this only logs you in to it automatically at boot
+        (greetd's initial_session on niri/umbriel/hyprland/mangowc, the
+        display manager's autologin on gnome/kde).
+
+        "Switch to Desktop" and "Return to Gaming Mode" work as usual. If you
+        log out of the desktop, or if gamescope fails 3 times in a row, you
+        land on the normal login screen (autologin only fires once per boot).
+
+        Needs enable = true. Security: nobody types a password at boot, so
+        anyone with physical access gets your session, and the keyring /
+        KWallet is not unlocked by the login.
       '';
     };
 
@@ -228,7 +278,30 @@ in
 
         services.displayManager.sessionPackages = [ sessionFile ];
       })
+      (lib.mkIf (desk != null && cfg.autoStart && desk.login == "dm") {
+        services.displayManager.autoLogin = {
+          enable = true;
+          user = username;
+        };
+        # autoLogin starts defaultSession (kde.nix sets "plasma" at normal
+        # priority, hence mkForce).
+        services.displayManager.defaultSession = lib.mkForce "roudix-gaming-mode";
+      })
+      (lib.mkIf (desk != null && cfg.autoStart && desk.login == "greetd") {
+        # initial_session runs once when greetd starts; when it ends, greetd
+        # falls back to the normal greeter (default_session).
+        services.greetd.settings.initial_session = {
+          command = autoStartCommand;
+          user = username;
+        };
+      })
     ]))
+
+    (lib.mkIf (cfg.autoStart && !(config.roudix.gaming.enable && cfg.enable)) {
+      warnings = [
+        "roudix.gaming.gamescopeSession.autoStart has no effect unless roudix.gaming.enable and roudix.gaming.gamescopeSession.enable are both true."
+      ];
+    })
 
     (lib.mkIf (config.roudix.gaming.enable && cfg.decky.enable) {
       users.users.decky = {

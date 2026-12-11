@@ -1,4 +1,4 @@
-{ osConfig, ... }:
+{ config, osConfig, ... }:
 let
   # Mango's layer blur/shadows ignore surface opacity, so transparent Noctalia
   # surfaces get blurred (docs.noctalia.dev compositor-settings/mango).
@@ -21,7 +21,7 @@ in
     scratchpad_color = "0xc4939dff";
     global_color = "0x8d64cfff";
     overlay_color = "0x95C381ff";
-    border_radius = 0;
+    border_radius = config.roudix.noctalia.windowRadius;
     no_border_when_single = 0;
     no_radius_when_single = 0;
 

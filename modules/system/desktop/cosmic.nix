@@ -144,6 +144,14 @@ let
   themeDefaults = pkgs.runCommand "roudix-cosmic-theme" { } ''
     mkdir -p $out/share
     cp -r ${../../../assets/cosmic} $out/share/cosmic
+    chmod -R u+w $out/share/cosmic
+    # Since epoch 1.12 the theme also carries the icon theme and interface font
+    # shown in Settings > Appearance: keep them in line with CosmicTk below
+    # (the generator only knows COSMIC's stock values).
+    for dir in $out/share/cosmic/com.system76.CosmicTheme.*/v2; do
+      printf '%s' ${lib.escapeShellArg (ron.str config.roudix.iconThemeName)} > "$dir/icon_theme"
+      printf '%s' ${lib.escapeShellArg "(family: ${ron.str uiFont}, weight: Normal, stretch: Normal, style: Normal)"} > "$dir/font"
+    done
   '';
 
   cosmicDefaults = pkgs.symlinkJoin {
@@ -172,11 +180,24 @@ let
       # in Settings writes the user's own file, which wins.
       (mkDefault "com.system76.CosmicSettings.Wallpaper" "current-folder"
         ''Some(${ron.str "/run/current-system/sw/share/backgrounds"})'')
+      # Mouse: no pointer acceleration (flat profile), like niri / umbriel /
+      # mangowc. The touchpad has its own key and keeps COSMIC's default.
+      (mkDefault "com.system76.CosmicComp" "input_default"
+        "(state: Enabled, acceleration: Some((profile: Some(Flat), speed: 0.0)))")
+    ]
       # Wallpaper: the same Amber Repose as the other desktops, same on all outputs.
-      (mkDefault "com.system76.CosmicBackground" "same-on-all" "true")
-      (mkDefault "com.system76.CosmicBackground" "all"
-        ''(output: "all", source: Path(${ron.str wallpaper}), filter_by_theme: false, rotation_frequency: 300, filter_method: Lanczos, scaling_mode: Zoom, sampling_method: Alphanumeric)'')
-    ];
+      # Since epoch 1.12 cosmic-bg keeps one config per theme mode (.Dark and
+      # .Light) and ships its own defaults for them, so the three ids are set.
+      # The unsuffixed one is the pre-1.12 config.
+      ++ lib.concatMap (id: [
+        (mkDefault id "same-on-all" "true")
+        (mkDefault id "all"
+          ''(output: "all", source: Path(${ron.str wallpaper}), filter_by_theme: false, rotation_frequency: 300, filter_method: Lanczos, scaling_mode: Zoom, sampling_method: Alphanumeric)'')
+      ]) [
+        "com.system76.CosmicBackground"
+        "com.system76.CosmicBackground.Dark"
+        "com.system76.CosmicBackground.Light"
+      ];
   };
 in
 {

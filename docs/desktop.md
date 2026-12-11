@@ -1,6 +1,10 @@
-**English** · [Français](desktop.fr.md) · [Español](desktop.es.md) · [Português (Brasil)](desktop.pt_BR.md) · [Русский](desktop.ru.md) · [简体中文](desktop.zh_CN.md) · [हिन्दी](desktop.hi.md) · [العربية](desktop.ar.md)
+**🇬🇧** · [🇫🇷](desktop.fr.md "Français") · [🇪🇸](desktop.es.md "Español") · [🇧🇷](desktop.pt_BR.md "Português (Brasil)") · [🇷🇺](desktop.ru.md "Русский") · [🇨🇳](desktop.zh_CN.md "简体中文") · [🇮🇳](desktop.hi.md "हिन्दी") · [🇸🇦](desktop.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-cozy.png" align="right" width="110" alt="Pandoudix"/>
 
 # Desktop environments
+
+> **In a hurry?** Pick a desktop with `roudix-switch <de>`, a shell with `roudix-shell-switch <shell>`, reboot. Everything else on this page is optional fine-tuning.
 
 Switch desktop at any time with `roudix-switch <de>` or the **Roudix Customizer** GUI (`roudix-switcher` package) — no separate host needed. The GUI has grown beyond just desktop switching: it now covers Desktop, Gaming (per-app toggles), Editor, Terminal, Browser, Login Shell, File Manager, Chat Client (Discord/Matrix) and Integration (keyring/portal stack) in one app.
 
@@ -9,7 +13,7 @@ Switch desktop at any time with `roudix-switch <de>` or the **Roudix Customizer*
 | `niri` | Niri + (Noctalia, DMS) | Default — scrollable tiling Wayland |
 | `hyprland` | Hyprland + (Noctalia, DMS, Caelestia) | Dynamic tiling Wayland — launched via UWSM |
 | `mangowc` | MangoWC + (Noctalia, DMS) | Wayland compositor |
-| `umbriel` | Umbriel + Noctalia | Scrollable tiling — Noctalia's own native compositor, Noctalia-only (no shell switching) |
+| `umbriel` | Umbriel + (Noctalia, DMS) | Scrollable tiling — Noctalia's own native compositor. Noctalia is the default and gets live theming; DMS is an alternative (Umbriel effects that follow the Noctalia palette fall back to default colors) |
 | `gnome` | GNOME | |
 | `kde` | KDE Plasma 6 | plasma-login-manager, KDE Connect |
 | `cinnamon` | Cinnamon | X11 session + LightDM — classic desktop, suited to older hardware (GNOME 49 is Wayland-only) |
@@ -18,7 +22,7 @@ Switch desktop at any time with `roudix-switch <de>` or the **Roudix Customizer*
 To change permanently, edit `hosts/<hostname>/local.nix` (e.g. `hosts/roudix/local.nix`):
 
 ```nix
-roudix.desktop.type = "niri"; # "niri", "hyprland", "mangowc", "gnome", "kde", "cinnamon" or "cosmic"
+roudix.desktop.type = "niri"; # "niri", "hyprland", "mangowc", "umbriel", "gnome", "kde", "cinnamon" or "cosmic"
 ```
 
 Or use the fish function — it edits the config and rebuilds in one step:
@@ -31,9 +35,9 @@ roudix-switch kde
 
 ---
 
-## Graphical shells (Niri, Hyprland & MangoWC only)
+## Graphical shells (Niri, Hyprland, MangoWC & Umbriel)
 
-For Wayland compositors (Niri, Hyprland, MangoWC), you can switch the shell/bar stack independently from the compositor. For Hyprland, **one configuration tree** (`dotfiles/hyprland/`) contains the common binds and selects the shell from `roudix.desktop.shell`.
+For Wayland compositors (Niri, Hyprland, MangoWC, Umbriel), you can switch the shell/bar stack independently from the compositor. For Hyprland, **one configuration tree** (`dotfiles/hyprland/`) contains the common binds and selects the shell from `roudix.desktop.shell`.
 
 | Value | Shell | Hyprland |
 |-------|-------|----------|
@@ -42,6 +46,10 @@ For Wayland compositors (Niri, Hyprland, MangoWC), you can switch the shell/bar 
 | `caelestia` | Caelestia | `dotfiles/hyprland/` |
 
 **Note:** Caelestia is only available on Hyprland. The shell is injected into the session through `ROUDIX_HYPR_SHELL`, so there are no separate `hyprland-dms/` or `hyprland-caelestia/` trees to keep in sync.
+
+### Noctalia settings templates
+
+With Noctalia as shell you also get ready-made bar / dock / widgets layouts (`roudix`, `lysec`, `minimal`, `none`), switchable live with `roudix-noctalia-switch` or from the Customizer. Theme and wallpaper stay yours. Full guide: [Noctalia templates](noctalia.md).
 
 ### Shell autostart
 

@@ -1,0 +1,19 @@
+# Your own Noctalia template, written by hand. This folder is only the example:
+#
+#   mkdir -p modules/home/noctalia-templates
+#   cp -r modules/home/noctalia-templates.example modules/home/noctalia-templates/mine
+#
+# then roudix.noctalia.template = "mine"; (or pick it in Roudix Customizer).
+# noctalia-templates/ is ignored by git: an update never touches it.
+#
+# Any number of *.toml (or *.nix) files, merged in name order.
+# All the keys: https://docs.noctalia.dev
+# Check a folder with: noctalia config validate <folder>
+
+[bar.default]
+start = ["launcher", "workspaces"]
+center = ["clock"]
+end = ["tray", "notifications", "network", "volume", "session"]
+
+[dock]
+enabled = false

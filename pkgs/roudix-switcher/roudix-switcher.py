@@ -8,10 +8,54 @@ import subprocess
 import sys
 import logging
 import configparser
+import stat
+import tempfile
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Gtk, Adw, GLib, Pango, Gdk
+
+def write_text_atomic(path, text):
+    """Replace `path` with `text` without ever leaving it truncated: write a temp
+    file next to it, fsync, then os.replace(). A symlink is followed (the link
+    survives, its target is replaced) and the original mode / owner are kept.
+    If the directory is not writable but the file is, falls back to an in-place
+    write rather than failing."""
+    real = os.path.realpath(path)
+    directory = os.path.dirname(real) or "."
+    try:
+        st = os.stat(real)
+    except FileNotFoundError:
+        st = None
+    try:
+        fd, tmp = tempfile.mkstemp(dir=directory, prefix="." + os.path.basename(real) + ".", suffix=".tmp")
+    except OSError:
+        with open(real, "w", encoding="utf-8") as f:
+            f.write(text)
+        return
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        if st is not None:
+            os.chmod(tmp, stat.S_IMODE(st.st_mode))
+            try:
+                os.chown(tmp, st.st_uid, st.st_gid)
+            except OSError:
+                pass
+        else:
+            umask = os.umask(0)
+            os.umask(umask)
+            os.chmod(tmp, 0o666 & ~umask)
+        os.replace(tmp, real)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
 
 # Multi-host: the machine's own hostname doubles as its hosts/<name>/
 # directory and its `nixosConfigurations.<name>` flake attribute (both
@@ -169,7 +213,7 @@ ENVIRONMENTS = [
      },
 ]
 
-# Graphical shells — available only for niri and hyprland
+# Graphical shells — niri, hyprland, mangowc and umbriel (Caelestia: hyprland only)
 SHELLS = [
     {
         "id":       "noctalia",
@@ -194,20 +238,9 @@ CAELESTIA = [
     },
 ]
 
-UMBRIEL = [
-    {
-        "id":       "noctalia",
-        "name":     "Noctalia",
-        "subtitle": tr("Roudix default shell — sleek and feature-complete"),
-        "icon":     "noctalia.svg",
-    },
-
-]
-
 # Compositors that support choosing a graphical shell
 SHELL_SUPPORTED_DE    = {"niri", "hyprland", "mangowc", "umbriel"}
 CAELESTIA_SUPPORTED_DE = {"hyprland"}
-UMBRIEL_SUPPORTED_DE = {"umbriel"}
 
 # roudix.<de>.scratchpadApps (modules/system/desktop/{mangowc,umbriel}.nix) —
 # each of these compositors has its own independent scratchpadApps option,
@@ -619,8 +652,7 @@ def write_branch_option(branch: str):
             content = f.read()
         new = re.sub(r'(?m)^(\s*)#\s*(roudix\.autoupdate\.branch\s*=)', r'\1\2', content)
         if new != content:
-            with open(CONFIG_FILE, "w") as f:
-                f.write(new)
+            write_text_atomic(CONFIG_FILE, new)
     except Exception as e:
         return str(e)
     return True
@@ -1029,6 +1061,7 @@ GAMING_EXTRAS = [
     {"id": "gtaFix",  "name": tr("GTA Online hosts fix"),     "key": "roudix.hosts.gtaFix.enable",   "default": False},
     {"id": "millennium", "name": tr("Millennium (modded Steam client: themes and plugins)"), "key": "roudix.gaming.steam.millennium.enable", "default": False},
     {"id": "gamescopeSession", "name": tr("“Steam (Gaming Mode)” session (gamescope, niri/umbriel/gnome/kde)"), "key": "roudix.gaming.gamescopeSession.enable", "default": False},
+    {"id": "gamescopeAutoStart", "name": tr("Boot straight into Gaming Mode (Steam Deck style, no login screen)"), "key": "roudix.gaming.gamescopeSession.autoStart", "default": False},
     {"id": "decky", "name": tr("Decky Loader (Steam plugins, compiled on first rebuild)"), "key": "roudix.gaming.gamescopeSession.decky.enable", "default": False},
     {"id": "gamescopeHdr", "name": tr("HDR in the Gaming Mode session (turn off without an HDR display, or if games misbehave)"), "key": "roudix.gaming.gamescopeSession.hdr.enable", "default": True},
 ]
@@ -1125,6 +1158,51 @@ SYSTEM_TOGGLES = [
 ]
 
 
+# ── Noctalia page (modules/home/desktop/noctalia) ────────────────────────────
+# roudix.noctalia.* are Home Manager options (modules/home/local.nix). Theme and
+# wallpapers are deliberately not here: they are changed live in Noctalia's
+# Settings and a rebuild never overwrites them.
+NOCTALIA_TEMPLATES_DIR = os.path.join(NH_FLAKE, "modules", "home", "desktop", "noctalia", "templates")
+NOCTALIA_USER_TEMPLATES_DIR = os.path.join(NH_FLAKE, "modules", "home", "noctalia-templates")
+NOCTALIA_SUPPORTED_DE = {"niri", "hyprland", "mangowc", "umbriel"}
+
+# Known templates; any other folder in templates/ is still offered (generic text).
+NOCTALIA_TEMPLATE_INFO = {
+    "roudix":  ("Roudix",  tr("Roudix bar, dock and panels (default)")),
+    "lysec":   ("Ly-sec",  tr("Ly-sec's setup: bar, desktop widgets and lock screen (enables a few Noctalia plugins)")),
+    "minimal": (tr("Minimal"), tr("A small bar, Noctalia defaults for the rest")),
+    "none":    (tr("None"),    tr("No template, only your own roudix.noctalia.settings")),
+}
+
+
+def noctalia_template_items() -> list:
+    """One entry per folder of templates/ (so a new template shows up here by
+    itself), plus \"none\"."""
+    def folders(root):
+        try:
+            return {n for n in os.listdir(root) if os.path.isdir(os.path.join(root, n))}
+        except OSError:
+            return set()
+    mine = folders(NOCTALIA_USER_TEMPLATES_DIR)
+    names = folders(NOCTALIA_TEMPLATES_DIR) or {n for n in NOCTALIA_TEMPLATE_INFO if n != "none"}
+    items = []
+    for n in sorted(names | mine) + ["none"]:
+        name, subtitle = NOCTALIA_TEMPLATE_INFO.get(n, (n, tr("Settings template")))
+        if n in mine:
+            name, subtitle = n, tr("Your own template (modules/home/noctalia-templates)")
+        items.append({"id": n, "name": name, "subtitle": subtitle})
+    return items
+
+
+NOCTALIA_MODES = [
+    {"id": "home-manager", "name": tr("Managed by Home Manager"),
+     "subtitle": tr("The template is your config. Applying a new template or mode replaces your Noctalia "
+                    "settings (theme and wallpapers are kept). Your own config is backed up first.")},
+    {"id": "unmanaged", "name": tr("Traditional (not managed)"),
+     "subtitle": tr("The template is copied once as normal files you edit yourself. "
+                    "The config backed up earlier comes back if you had one.")},
+]
+
 # ── Fastfetch page (modules/home/shell/fastfetch.nix) ────────────────────────
 # Every roudix.fastfetch.* option is a Home Manager option: it is read from and
 # written to HOME_CONFIG_FILE (the "file" key of the toggles / selectors below).
@@ -1211,8 +1289,6 @@ FASTFETCH_IMAGE_PROTOCOLS = [
 
 def shells_for_de(de_id: str) -> list:
     """Return the shell list appropriate for the given DE."""
-    if de_id in UMBRIEL_SUPPORTED_DE:
-        return UMBRIEL
     return SHELLS + (CAELESTIA if de_id in CAELESTIA_SUPPORTED_DE else [])
 
 
@@ -1281,12 +1357,9 @@ def get_current_de():
         try:
             with open(path) as f:
                 for line in f:
-                    if line.lstrip().startswith("#"):
-                        continue
-                    if "roudix.desktop.type" in line:
-                        m = re.search(r'"(\w+)"', line)
-                        if m:
-                            return m.group(1)
+                    m = re.match(r'\s*roudix\.desktop\.type\s*=\s*(?:lib\.mkDefault\s+)?"(\w+)"', line)
+                    if m:
+                        return m.group(1)
         except Exception:
             pass
     return "niri"
@@ -1296,10 +1369,9 @@ def get_current_shell():
     try:
         with open(CONFIG_FILE) as f:
             for line in f:
-                if "roudix.desktop.shell" in line:
-                    m = re.search(r'"(\w+)"', line)
-                    if m:
-                        return m.group(1)
+                m = re.match(r'\s*roudix\.desktop\.shell\s*=\s*(?:lib\.mkDefault\s+)?"(\w+)"', line)
+                if m:
+                    return m.group(1)
     except Exception:
         pass
     return "noctalia"
@@ -1334,11 +1406,10 @@ def set_string_option(key: str, value: str):
             content = f.read()
         pattern = re.escape(key) + r'\s*=\s*"[^"]*"'
         if re.search(pattern, content):
-            new = re.sub(pattern, f'{key} = "{value}"', content)
+            new = re.sub(pattern, lambda _m: f'{key} = "{value}"', content)
         else:
             new = _insert_before_closing_brace(content, f'{key} = "{value}";')
-        with open(CONFIG_FILE, "w") as f:
-            f.write(new)
+        write_text_atomic(CONFIG_FILE, new)
         log.info("Configuration updated: %s set to '%s'.", key, value)
         return True
     except Exception as e:
@@ -1380,8 +1451,7 @@ def set_active_string_option(key: str, value, path: str = None):
             new = pattern.sub(lambda m: f'{m.group(1)}{key} = {literal}', content)
         else:
             new = _insert_before_closing_brace(content, f'{key} = {literal};')
-        with open(path, "w") as f:
-            f.write(new)
+        write_text_atomic(path, new)
         log.info("Configuration updated: %s set to %s.", key, literal)
         return True
     except Exception as e:
@@ -1440,8 +1510,7 @@ def set_active_text_option(key: str, value: str, path: str = None):
             new = pattern.sub(lambda m: f'{m.group(1)}{key} = {literal}', content)
         else:
             new = _insert_before_closing_brace(content, f'{key} = {literal};')
-        with open(path, "w") as f:
-            f.write(new)
+        write_text_atomic(path, new)
         log.info("Configuration updated: %s set to %s.", key, literal)
         return True
     except Exception as e:
@@ -1449,11 +1518,11 @@ def set_active_text_option(key: str, value: str, path: str = None):
         return str(e)
 
 
-def get_active_list_option(key: str, default: list) -> list:
+def get_active_list_option(key: str, default: list, path: str = None) -> list:
     """Like get_list_option(), but anchored to an ACTIVE line (a commented-out
     `# key = [ ... ];` example in local.nix is ignored)."""
     try:
-        with open(CONFIG_FILE) as f:
+        with open(path or CONFIG_FILE) as f:
             content = f.read()
         m = re.search(r"(?m)^[ \t]*" + re.escape(key) + r"\s*=\s*\[([^\]]*)\]", content)
         if m:
@@ -1463,11 +1532,12 @@ def get_active_list_option(key: str, default: list) -> list:
     return default
 
 
-def set_active_list_option(key: str, values: list):
+def set_active_list_option(key: str, values: list, path: str = None):
     """Like set_list_option(), but anchored to an ACTIVE line: a commented-out
     example is left alone and a real line is added instead."""
     try:
-        with open(CONFIG_FILE) as f:
+        path = path or CONFIG_FILE
+        with open(path) as f:
             content = f.read()
         rendered = "[ " + " ".join(f'"{v}"' for v in values) + " ]" if values else "[ ]"
         pattern = re.compile(r"^([ \t]*)" + re.escape(key) + r"\s*=\s*\[[^\]]*\]", re.MULTILINE)
@@ -1475,8 +1545,7 @@ def set_active_list_option(key: str, values: list):
             new = pattern.sub(lambda m: f"{m.group(1)}{key} = {rendered}", content)
         else:
             new = _insert_before_closing_brace(content, f"{key} = {rendered};")
-        with open(CONFIG_FILE, "w") as f:
-            f.write(new)
+        write_text_atomic(path, new)
         log.info("Configuration updated: %s set to %s.", key, rendered)
         return True
     except Exception as e:
@@ -1520,8 +1589,7 @@ def set_bool_option(key: str, value: bool, path: str = None):
             new = pattern.sub(lambda m: f"{m.group(1)}{key} = {val}", content)
         else:
             new = _insert_before_closing_brace(content, f"{key} = {val};")
-        with open(path, "w") as f:
-            f.write(new)
+        write_text_atomic(path, new)
         log.info("Configuration updated: %s set to %s.", key, val)
         return True
     except Exception as e:
@@ -1552,8 +1620,7 @@ def set_list_option(key: str, values: list):
             new = re.sub(pattern, f"{key} = {rendered}", content)
         else:
             new = _insert_before_closing_brace(content, f"{key} = {rendered};")
-        with open(CONFIG_FILE, "w") as f:
-            f.write(new)
+        write_text_atomic(CONFIG_FILE, new)
         log.info("Configuration updated: %s set to %s.", key, rendered)
         return True
     except Exception as e:
@@ -1587,8 +1654,7 @@ def set_de(de_id):
             f'roudix.desktop.type = "{de_id}"',
             content,
         )
-        with open(CONFIG_FILE, "w") as f:
-            f.write(new)
+        write_text_atomic(CONFIG_FILE, new)
         log.info("Configuration updated: desktop type set to '%s'.", de_id)
         return True
     except Exception as e:
@@ -1620,8 +1686,7 @@ def set_shell(shell_id):
                 else:
                     new = content + f'\n  roudix.desktop.shell = "{shell_id}";\n'
 
-        with open(CONFIG_FILE, "w") as f:
-            f.write(new)
+        write_text_atomic(CONFIG_FILE, new)
         log.info("Configuration updated: desktop shell set to '%s'.", shell_id)
         return True
     except Exception as e:
@@ -2314,6 +2379,205 @@ class ToggleListGroup(Gtk.Box):
             sw.set_active(states.get(item_id, False))
 
 
+# ── Noctalia: screen of the template's widgets (roudix.noctalia.output) ──────
+_NC_OUTPUT_BLOCK = r"(?m)^[ \t]*roudix\.noctalia\.output\s*=\s*\{([^}]*)\}\s*;[ \t]*\n?"
+_NC_OUTPUT_LINE = r"(?m)^[ \t]*roudix\.noctalia\.output\.(name|width|height)\s*=\s*([^;\n]*);[^\n]*\n?"
+
+
+def get_noctalia_output() -> str:
+    """"auto", or "NAME WIDTHxHEIGHT" ("NAME" alone if no size is set)."""
+    try:
+        with open(HOME_CONFIG_FILE) as f:
+            content = f.read()
+    except OSError:
+        return "auto"
+    values = dict(re.findall(_NC_OUTPUT_LINE, content))
+    block = re.search(_NC_OUTPUT_BLOCK, content)
+    if block:
+        values.update(re.findall(r"(name|width|height)\s*=\s*([^;]*);", block.group(1)))
+    name = values.get("name", "null").strip().strip('"')
+    if name in ("", "null"):
+        return "auto"
+    w, h = values.get("width", "").strip(), values.get("height", "").strip()
+    return f"{name} {w}x{h}" if w.isdigit() and h.isdigit() else name
+
+
+def set_noctalia_output(value: str):
+    """Replace every active form of roudix.noctalia.output by the choice;
+    "auto" just removes it."""
+    try:
+        with open(HOME_CONFIG_FILE) as f:
+            content = f.read()
+        content = re.sub(_NC_OUTPUT_LINE, "", re.sub(_NC_OUTPUT_BLOCK, "", content))
+        if value != "auto":
+            name, _, size = value.partition(" ")
+            fields = f'name = "{name}";'
+            if size:
+                w, h = size.split("x")
+                fields += f" width = {w}; height = {h};"
+            content = _insert_before_closing_brace(content, f"roudix.noctalia.output = {{ {fields} }};")
+        write_text_atomic(HOME_CONFIG_FILE, content)
+        log.info("Configuration updated: roudix.noctalia.output set to %s.", value)
+        return True
+    except Exception as e:
+        log.error("Failed to write configuration: %s", e)
+        return str(e)
+
+
+def noctalia_screen_items(current: str) -> list:
+    """Automatic, then the screens plugged in right now. The compositor gives
+    logical sizes (scale and rotation applied), which is what Noctalia uses."""
+    items = [{"id": "auto", "name": tr("Automatic"),
+              "subtitle": tr("Read from your compositor config, *-custom.nix files included")}]
+    try:
+        monitors = Gdk.Display.get_default().get_monitors()
+        for i in range(monitors.get_n_items()):
+            mon = monitors.get_item(i)
+            name, geo = mon.get_connector(), mon.get_geometry()
+            if name:
+                items.append({"id": f"{name} {geo.width}x{geo.height}", "name": name,
+                              "subtitle": f"{geo.width}×{geo.height}"})
+    except Exception as e:
+        log.warning("Could not list screens: %s", e)
+    if current not in {i["id"] for i in items}:
+        items.append({"id": current, "name": current.partition(" ")[0],
+                      "subtitle": tr("Set in your config, not detected right now")})
+    return items
+
+
+def noctalia_template_uses_screen(template: str) -> bool:
+    """True if a file of the template takes `output` (it places widgets)."""
+    folder = os.path.join(NOCTALIA_USER_TEMPLATES_DIR, template)
+    if not os.path.isdir(folder):
+        folder = os.path.join(NOCTALIA_TEMPLATES_DIR, template)
+    try:
+        for n in os.listdir(folder):
+            if n.endswith(".nix"):
+                with open(os.path.join(folder, n)) as f:
+                    if re.search(r"(?m)^\{[^}\n]*\boutput\b[^}\n]*\}\s*:", f.read()):
+                        return True
+    except OSError:
+        pass
+    return False
+
+
+# roudix.noctalia.guiOwned: theme and wallpaper are always kept, these are the
+# other settings.toml sections worth keeping across a template change.
+NOCTALIA_GUI_OWNED_DEFAULT = ["theme", "wallpaper"]
+NOCTALIA_KEEP = [
+    {"id": "location", "name": tr("Location"),        "subtitle": tr("Your city, used by the weather and night light")},
+    {"id": "idle",     "name": tr("Idle behaviour"),  "subtitle": tr("Lock, screen off and suspend delays")},
+    {"id": "dock",     "name": tr("Dock"),            "subtitle": tr("Dock settings and pinned apps")},
+]
+
+NOCTALIA_TOGGLES = [
+    {"id": "syncRadius", "name": tr("Windows follow the bar's corners"),
+     "subtitle": tr("Same corner radius for windows and bar"),
+     "key": "roudix.noctalia.syncWindowRadius", "default": True, "file": HOME_CONFIG_FILE},
+    {"id": "branding", "name": tr("Roudix theme and wallpaper"),
+     "subtitle": tr("Starting look only: what you pick in Noctalia's Settings always wins"),
+     "key": "roudix.noctalia.brandingDefaults", "default": True, "file": HOME_CONFIG_FILE},
+]
+
+
+NOCTALIA_FEATURES = [
+    ("dock",              tr("Dock")),
+    ("desktopWidgets",    tr("Desktop widgets")),
+    ("lockscreenWidgets", tr("Lock screen widgets")),
+    ("screenCorners",     tr("Rounded screen corners")),
+]
+NOCTALIA_MONITORS = [
+    {"id": "cpu",      "name": tr("CPU usage")},
+    {"id": "cpu_temp", "name": tr("CPU temperature")},
+    {"id": "ram",      "name": tr("Memory")},
+    {"id": "gpu",      "name": tr("GPU usage")},
+    {"id": "gpu_temp", "name": tr("GPU temperature")},
+]
+
+
+def _noctalia_feature_line(name: str) -> str:
+    return r"(?m)^[ \t]*roudix\.noctalia\.features\." + name + r"\s*=\s*(true|false|null)\s*;[^\n]*\n?"
+
+
+def get_noctalia_feature(name: str) -> str:
+    """"template" (not set), "true" or "false"."""
+    try:
+        with open(HOME_CONFIG_FILE) as f:
+            m = re.search(_noctalia_feature_line(name), f.read())
+    except OSError:
+        return "template"
+    return m.group(1) if m and m.group(1) != "null" else "template"
+
+
+def set_noctalia_feature(name: str, value: str):
+    try:
+        with open(HOME_CONFIG_FILE) as f:
+            content = re.sub(_noctalia_feature_line(name), "", f.read())
+        if value != "template":
+            content = _insert_before_closing_brace(content, f"roudix.noctalia.features.{name} = {value};")
+        write_text_atomic(HOME_CONFIG_FILE, content)
+        log.info("Configuration updated: roudix.noctalia.features.%s set to %s.", name, value)
+        return True
+    except Exception as e:
+        log.error("Failed to write configuration: %s", e)
+        return str(e)
+
+
+NOCTALIA_RADIUS_LINE = r"(?m)^[ \t]*roudix\.noctalia\.cornerRadius\s*=\s*(\d+|null)\s*;[^\n]*\n?"
+NOCTALIA_RADII = ["template", "0", "4", "8", "12", "16", "20"]
+
+
+def get_noctalia_radius() -> str:
+    try:
+        with open(HOME_CONFIG_FILE) as f:
+            m = re.search(NOCTALIA_RADIUS_LINE, f.read())
+    except OSError:
+        return "template"
+    return m.group(1) if m and m.group(1) != "null" else "template"
+
+
+def set_noctalia_radius(value: str):
+    try:
+        with open(HOME_CONFIG_FILE) as f:
+            content = re.sub(NOCTALIA_RADIUS_LINE, "", f.read())
+        if value != "template":
+            content = _insert_before_closing_brace(content, f"roudix.noctalia.cornerRadius = {value};")
+        write_text_atomic(HOME_CONFIG_FILE, content)
+        log.info("Configuration updated: roudix.noctalia.cornerRadius set to %s.", value)
+        return True
+    except Exception as e:
+        log.error("Failed to write configuration: %s", e)
+        return str(e)
+
+
+class RadiusRow(Adw.ComboRow):
+    def __init__(self, current: str):
+        super().__init__(title=tr("Corner radius"))
+        # a value written by hand stays selectable
+        self.ids = NOCTALIA_RADII + ([current] if current not in NOCTALIA_RADII else [])
+        names = {"template": tr("As the template"), "0": tr("Square")}
+        self.set_model(Gtk.StringList.new([names.get(i, f"{i} px") for i in self.ids]))
+        self.set_selected(self.ids.index(current))
+
+    @property
+    def selected_id(self) -> str:
+        return self.ids[self.get_selected()]
+
+
+class ChoiceRow(Adw.ComboRow):
+    """Template / On / Off, with the .selected_id the apply loop expects."""
+    IDS = ["template", "true", "false"]
+
+    def __init__(self, title: str, current: str):
+        super().__init__(title=title)
+        self.set_model(Gtk.StringList.new([tr("As the template"), tr("On"), tr("Off")]))
+        self.set_selected(self.IDS.index(current))
+
+    @property
+    def selected_id(self) -> str:
+        return self.IDS[self.get_selected()]
+
+
 # ── Main window ───────────────────────────────────────────────────────────────
 
 class RoudixSwitcherWindow(Adw.ApplicationWindow):
@@ -2403,6 +2667,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         # (id, label, [icon candidates]) — first icon the active theme has wins.
         CATEGORIES = [
             ("desktop",     tr("Desktop"),          ["video-display-symbolic", "computer-symbolic"]),
+            ("noctalia",    "Noctalia",             ["preferences-desktop-theme-symbolic", "applications-system-symbolic"]),
             ("gaming",      "Gaming",               ["input-gaming-symbolic", "applications-games-symbolic"]),
             ("content_creation", tr("Content Creation"), ["camera-video-symbolic", "applications-multimedia-symbolic"]),
             ("editor",      tr("Editor"),           ["text-editor-symbolic", "accessories-text-editor-symbolic"]),
@@ -3462,6 +3727,106 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         self.content_stack.add_named(fastfetch_page, "fastfetch")
 
+        # ── "Noctalia" page: roudix.noctalia.* (Home Manager options) ────────
+        noctalia_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        noctalia_page.set_margin_top(4)
+        noctalia_page.set_margin_start(16)
+        noctalia_page.set_margin_end(16)
+        noctalia_page.set_margin_bottom(16)
+
+        def _nc_selector(title, items, key, default):
+            return SelectorGroup(
+                title, items, get_active_string_option(key, default, path=HOME_CONFIG_FILE), dark,
+            )
+
+        self.noctalia_template_selector = _nc_selector(
+            tr("Settings template"), noctalia_template_items(), "roudix.noctalia.template", "roudix")
+        noctalia_page.append(self.noctalia_template_selector)
+
+        self.noctalia_mode_selector = _nc_selector(
+            tr("Who manages the config"), NOCTALIA_MODES, "roudix.noctalia.mode", "home-manager")
+        noctalia_page.append(self.noctalia_mode_selector)
+
+        current_screen = get_noctalia_output()
+        self.noctalia_screen_selector = SelectorGroup(
+            tr("Screen for the widgets"), noctalia_screen_items(current_screen), current_screen, dark)
+        noctalia_page.append(self.noctalia_screen_selector)
+
+        self.noctalia_toggles = host_filter_items(NOCTALIA_TOGGLES)
+        self.noctalia_toggle_group = ToggleListGroup(
+            tr("Appearance"), self.noctalia_toggles,
+            {t["id"]: get_bool_option(t["key"], t["default"], path=t["file"])
+             for t in self.noctalia_toggles},
+        )
+        noctalia_page.append(self.noctalia_toggle_group)
+
+        self.noctalia_feature_group = Adw.PreferencesGroup()
+        self.noctalia_feature_group.set_title(GLib.markup_escape_text(tr("Features")))
+        self.noctalia_feature_rows = {}
+        for feature, title in NOCTALIA_FEATURES:
+            choice = ChoiceRow(title, get_noctalia_feature(feature))
+            self.noctalia_feature_rows[feature] = choice
+            self.noctalia_feature_group.add(choice)
+        noctalia_page.append(self.noctalia_feature_group)
+
+        self.noctalia_radius_row = RadiusRow(get_noctalia_radius())
+        self.noctalia_feature_group.add(self.noctalia_radius_row)
+
+        monitors = get_active_list_option("roudix.noctalia.systemMonitor", [], path=HOME_CONFIG_FILE)
+        self.noctalia_monitor_group = ToggleListGroup(
+            tr("System monitor in the bar"), NOCTALIA_MONITORS,
+            {i["id"]: i["id"] in monitors for i in NOCTALIA_MONITORS},
+        )
+        noctalia_page.append(self.noctalia_monitor_group)
+
+        self.noctalia_save_group = Adw.PreferencesGroup()
+        self.noctalia_save_group.set_title(GLib.markup_escape_text(tr("Your own template")))
+        self.noctalia_save_group.set_description(GLib.markup_escape_text(
+            tr("Saves the current Noctalia setup (without theme and wallpaper) to a folder git ignores.")))
+        self.noctalia_save_row = Adw.EntryRow()
+        self.noctalia_save_row.set_title(tr("Name"))
+        save_button = Gtk.Button(label=tr("Save"), valign=Gtk.Align.CENTER)
+        save_button.connect("clicked", lambda _b: self._save_noctalia_template())
+        self.noctalia_save_row.add_suffix(save_button)
+        self.noctalia_save_group.add(self.noctalia_save_row)
+        copy_row = Adw.ActionRow(title=tr("Copy the selected template instead"),
+                                 subtitle=tr("To edit its files, under the name above"))
+        copy_button = Gtk.Button(label=tr("Copy"), valign=Gtk.Align.CENTER)
+        copy_button.connect("clicked", lambda _b: self._save_noctalia_template(
+            self.noctalia_template_selector.selected_id))
+        copy_row.add_suffix(copy_button)
+        self.noctalia_save_group.add(copy_row)
+        noctalia_page.append(self.noctalia_save_group)
+
+        self.noctalia_manage_group = Adw.PreferencesGroup()
+        self.noctalia_manage_group.set_title(GLib.markup_escape_text(tr("Manage your templates")))
+        self.noctalia_manage_rows = []
+        noctalia_page.append(self.noctalia_manage_group)
+        self._refresh_noctalia_manage()
+
+        kept = get_active_list_option(
+            "roudix.noctalia.guiOwned", NOCTALIA_GUI_OWNED_DEFAULT, path=HOME_CONFIG_FILE)
+        self.noctalia_keep_group = ToggleListGroup(
+            tr("Keep when the template changes"), NOCTALIA_KEEP,
+            {i["id"]: i["id"] in kept for i in NOCTALIA_KEEP},
+        )
+        noctalia_page.append(self.noctalia_keep_group)
+
+        self.noctalia_template_selector.on_selected = lambda _id: self._update_noctalia_options()
+        self.noctalia_mode_selector.on_selected = lambda _id: self._update_noctalia_options()
+        self._update_noctalia_options()
+
+        self.noctalia_note = Gtk.Label(
+            label=tr("Theme and wallpapers are not part of the template: change them live in Noctalia's "
+                     "Settings, no rebuild needed, and a rebuild never overwrites them."),
+        )
+        self.noctalia_note.add_css_class("dim-label")
+        self.noctalia_note.set_wrap(True)
+        self.noctalia_note.set_halign(Gtk.Align.START)
+        noctalia_page.append(self.noctalia_note)
+
+        self.content_stack.add_named(noctalia_page, "noctalia")
+
         # Uniform GNOME-style rhythm: groups 24px apart, notes hugging the
         # group they follow. (The pages above were written with their own
         # ad-hoc margins/spacing.)
@@ -3499,6 +3864,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self._update_filemanager_visibility(current_de)
         self._update_default_apps_visibility(current_de)
         self._update_icon_theme_visibility(current_de)
+        self._update_noctalia_visibility()
 
         # Options added after the original pages, handled by generic loops in
         # on_apply()/on_confirm_response() instead of one hand-written block
@@ -3548,6 +3914,28 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             {"widget": self.firefox_profile_selector,     "key": "roudix.firefox.tweaks.profile", "default": PROFILE_AUTO,
              "label": tr("Firefox profile (tweaks)"),     "relevant": lambda de: self.browser_group.switches["firefox"].get_active(),
              "null_value": PROFILE_AUTO},
+            # Noctalia templates (Home Manager options, hence "file"): only while
+            # the graphical shell is Noctalia on a compositor that supports it.
+            {"widget": self.noctalia_template_selector,   "key": "roudix.noctalia.template",  "default": "roudix",
+             "label": tr("Noctalia settings template"),   "relevant": lambda de: self._noctalia_relevant(de),
+             "file": HOME_CONFIG_FILE},
+            {"widget": self.noctalia_mode_selector,       "key": "roudix.noctalia.mode",      "default": "home-manager",
+             "label": tr("Noctalia config management"),   "relevant": lambda de: self._noctalia_relevant(de),
+             "file": HOME_CONFIG_FILE},
+            {"widget": self.noctalia_screen_selector,     "key": "roudix.noctalia.output",    "default": "auto",
+             "label": tr("Noctalia widgets screen"),
+             "relevant": lambda de: self._noctalia_relevant(de) and self._noctalia_uses_screen(),
+             "read": get_noctalia_output, "write": set_noctalia_output},
+            {"widget": self.noctalia_radius_row, "key": "roudix.noctalia.cornerRadius",
+             "default": "template", "label": tr("Noctalia corner radius"),
+             "relevant": lambda de: self._noctalia_relevant(de) and self._noctalia_managed(),
+             "read": get_noctalia_radius, "write": set_noctalia_radius},
+            *[{"widget": self.noctalia_feature_rows[f], "key": f"roudix.noctalia.features.{f}",
+               "default": "template", "label": f"Noctalia — {title}",
+               "relevant": lambda de: self._noctalia_relevant(de) and self._noctalia_managed(),
+               "read": lambda f=f: get_noctalia_feature(f),
+               "write": lambda v, f=f: set_noctalia_feature(f, v)}
+              for f, title in NOCTALIA_FEATURES],
             # Fastfetch (Home Manager options, hence "file"): only compared
             # while the Roudix config is on; the logo choices follow the type.
             {"widget": self.fastfetch_preset_selector,    "key": "roudix.fastfetch.preset",   "default": "roudix",
@@ -3597,6 +3985,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             ("spice", self.spicetify_toggles,   self.spicetify_group,       lambda de: self.music_player_selector.selected_id == "spotify"),
             ("ffmain", self.fastfetch_main_toggles,   self.fastfetch_main_group,   lambda de: True),
             ("fffoot", self.fastfetch_footer_toggles, self.fastfetch_footer_group, lambda de: self._fastfetch_nix_on()),
+            ("noct",  self.noctalia_toggles,    self.noctalia_toggle_group, lambda de: self._noctalia_relevant(de)),
         ]
 
         # List options shown as one checkbox per allowed value.
@@ -3607,6 +3996,16 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             {"items": OFFICE_DICTIONARIES, "group": self.office_dictionaries_group,
              "key": "roudix.officeDictionaries", "label": tr("Office dictionaries"),
              "relevant": lambda de: True},
+            # "keep_others": entries without a checkbox (theme, wallpaper, your
+            # own additions) stay in the list.
+            {"items": NOCTALIA_KEEP, "group": self.noctalia_keep_group,
+             "key": "roudix.noctalia.guiOwned", "label": tr("Noctalia settings kept"),
+             "default": NOCTALIA_GUI_OWNED_DEFAULT, "keep_others": True, "file": HOME_CONFIG_FILE,
+             "relevant": lambda de: self._noctalia_relevant(de) and self._noctalia_managed()},
+            {"items": NOCTALIA_MONITORS, "group": self.noctalia_monitor_group,
+             "key": "roudix.noctalia.systemMonitor", "label": tr("Noctalia system monitor"),
+             "file": HOME_CONFIG_FILE,
+             "relevant": lambda de: self._noctalia_relevant(de) and self._noctalia_managed()},
         ]
 
         self._apply_host_filter()
@@ -3884,6 +4283,18 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                 (self.tuning_master_group, bool(self.tuning_master_items)),
                 (self.tuning_group,        bool(self.tuning_items)),
             ],
+            "noctalia": [
+                (self.noctalia_template_selector, host_lists("roudix.noctalia.template")),
+                (self.noctalia_mode_selector,     host_lists("roudix.noctalia.mode")),
+                (self.noctalia_screen_selector,   host_lists("roudix.noctalia.output")),
+                (self.noctalia_toggle_group,      bool(self.noctalia_toggles) and host_lists("roudix.noctalia.brandingDefaults")),
+                (self.noctalia_keep_group,        host_lists("roudix.noctalia.guiOwned")),
+                (self.noctalia_feature_group,     host_lists(*[f"roudix.noctalia.features.{f}" for f, _t in NOCTALIA_FEATURES])),
+                (self.noctalia_monitor_group,     host_lists("roudix.noctalia.systemMonitor")),
+                (self.noctalia_save_group,        host_lists("roudix.noctalia.template")),
+                (self.noctalia_manage_group,      bool(self.noctalia_manage_rows) and host_lists("roudix.noctalia.template")),
+                (self.noctalia_note,              host_lists("roudix.noctalia.template", "roudix.noctalia.mode")),
+            ],
             "integration": [(self.integration_selector, host_lists("roudix.desktopIntegration"))],
             "icon_theme":  [(self.icon_theme_selector,  host_lists("roudix.iconTheme"))],
         }
@@ -3943,6 +4354,122 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.gaming_counter_label.set_label(
             tr("{enabled}/{len} gaming apps enabled").format(enabled=enabled, len=len(states))
         )
+
+    def _noctalia_relevant(self, de_id: str) -> bool:
+        """The Noctalia page only means something with Noctalia as graphical
+        shell on a compositor that supports it."""
+        return de_id in NOCTALIA_SUPPORTED_DE and self.shell_selector.selected_id == "noctalia"
+
+    def _noctalia_uses_screen(self) -> bool:
+        return noctalia_template_uses_screen(self.noctalia_template_selector.selected_id)
+
+    def _update_noctalia_options(self):
+        """Screen choice only for templates placing widgets; the keep list only
+        where something gets reset (Home Manager mode)."""
+        self.noctalia_screen_selector.set_visible(self._noctalia_uses_screen())
+        managed = self._noctalia_managed()
+        self.noctalia_keep_group.set_visible(managed)
+        # copied once in the traditional mode: toggles would do nothing there
+        if hasattr(self, "noctalia_feature_group"):
+            self.noctalia_feature_group.set_visible(managed)
+            self.noctalia_monitor_group.set_visible(managed)
+
+    def _noctalia_managed(self) -> bool:
+        return self.noctalia_mode_selector.selected_id == "home-manager"
+
+    def _save_noctalia_template(self, source: str = None):
+        name = self.noctalia_save_row.get_text().strip()
+        try:
+            command = ["roudix-noctalia-save", name] + (["--from", source] if source else [])
+            r = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            ok, message = r.returncode == 0, (r.stdout if r.returncode == 0 else r.stderr).strip()
+        except (OSError, subprocess.SubprocessError) as e:
+            ok, message = False, str(e)
+        if ok:
+            for item in noctalia_template_items():
+                self.noctalia_template_selector.add_item(item)
+            self.noctalia_save_row.set_text("")
+            self._refresh_noctalia_manage()
+        self.noctalia_save_group.set_description(GLib.markup_escape_text(message))
+
+    def _refresh_noctalia_manage(self):
+        """One row per template of yours; the group is hidden without any."""
+        for row in self.noctalia_manage_rows:
+            self.noctalia_manage_group.remove(row)
+        self.noctalia_manage_rows = []
+        try:
+            names = sorted(n for n in os.listdir(NOCTALIA_USER_TEMPLATES_DIR)
+                           if os.path.isdir(os.path.join(NOCTALIA_USER_TEMPLATES_DIR, n)))
+        except OSError:
+            names = []
+        for name in names:
+            row = Adw.ActionRow(title=GLib.markup_escape_text(name))
+            for icon, tooltip, action in (
+                    ("document-edit-symbolic", tr("Rename"), self._ask_rename_noctalia),
+                    ("user-trash-symbolic", tr("Remove"), self._ask_remove_noctalia)):
+                button = Gtk.Button(icon_name=icon, tooltip_text=tooltip, valign=Gtk.Align.CENTER)
+                button.add_css_class("flat")
+                button.connect("clicked", lambda _b, a=action, n=name: a(n))
+                row.add_suffix(button)
+            self.noctalia_manage_group.add(row)
+            self.noctalia_manage_rows.append(row)
+        self.noctalia_manage_group.set_visible(bool(names))
+
+    def _noctalia_dialog(self, heading: str, body: str, label: str, appearance, on_confirm, entry=None):
+        dialog = Adw.AlertDialog(heading=heading, body=body)
+        if entry:
+            dialog.set_extra_child(entry)
+        dialog.add_response("cancel", tr("Cancel"))
+        dialog.add_response("ok", label)
+        dialog.set_response_appearance("ok", appearance)
+        dialog.set_close_response("cancel")
+        dialog.connect("response", lambda _d, r: r == "ok" and on_confirm())
+        dialog.present(self)
+
+    def _ask_rename_noctalia(self, name: str):
+        entry = Gtk.Entry(text=name)
+        self._noctalia_dialog(
+            tr("Rename template"), name, tr("Rename"), Adw.ResponseAppearance.SUGGESTED,
+            lambda: self._manage_noctalia_template(name, entry.get_text().strip()), entry)
+
+    def _ask_remove_noctalia(self, name: str):
+        self._noctalia_dialog(
+            tr("Remove template?"), name, tr("Remove"), Adw.ResponseAppearance.DESTRUCTIVE,
+            lambda: self._manage_noctalia_template(name))
+
+    def _manage_noctalia_template(self, name: str, new: str = None):
+        """new=None removes the template, else renames it."""
+        if new == name:
+            return
+        try:
+            command = ["roudix-noctalia-save", name] + (["--remove"] if new is None else [f"--rename={new}"])
+            r = subprocess.run(command, capture_output=True, text=True, timeout=30)
+            ok, message = r.returncode == 0, (r.stdout if r.returncode == 0 else r.stderr).strip()
+        except (OSError, subprocess.SubprocessError) as e:
+            ok, message = False, str(e)
+        if ok:
+            selector = self.noctalia_template_selector
+            selected = selector.selected_id
+            if selected == name:
+                selected = new or "roudix"
+            # rebuild the rows: a removed override gives Roudix's entry back
+            selector.sync_items([i for i in noctalia_template_items() if i["id"] != name])
+            for item in noctalia_template_items():
+                selector.add_item(item)
+            if selected in selector.rows:
+                selector.rows[selected].set_active(True)
+            self._refresh_noctalia_manage()
+            self._update_noctalia_options()
+        self.noctalia_save_group.set_description(GLib.markup_escape_text(message))
+
+    def _update_noctalia_visibility(self):
+        """Hide the Noctalia page unless Noctalia is the selected shell (on a
+        supported compositor) and fall back to Desktop if it was selected."""
+        supported = self._noctalia_relevant(self.de_selector.selected_id)
+        row = self._category_rows["noctalia"]
+        row.set_visible(supported)
+        if not supported and self.category_list.get_selected_row() is row:
+            self.category_list.select_row(self._category_rows["desktop"])
 
     def _update_integration_visibility(self, de_id: str):
         """Cache la page Integration pour gnome/kde (sans effet dessus) et
@@ -4190,6 +4717,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         managers that depend on the shell (Luciole needs Noctalia)."""
         self._update_latest_shell_row()
         self._sync_filemanager_items()
+        self._update_noctalia_visibility()
 
     def _sync_filemanager_items(self):
         """Reconcile the file manager list with the selected shell. If Luciole
@@ -4228,14 +4756,16 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         if not visible:
             self._update_latest_shell_row()
+            self._update_noctalia_visibility()
             return
 
         # Reconciles the displayed shell list with the ones expected for
-        # this DE (e.g.: switching to Umbriel → Noctalia only; back to
-        # Hyprland → Noctalia/DMS + Caelestia, etc.)
+        # this DE (e.g.: Hyprland → Noctalia/DMS + Caelestia, any other
+        # compositor → Noctalia/DMS)
         self.shell_selector.sync_items(shells_for_de(new_de))
         self._update_latest_shell_row()
         self._sync_filemanager_items()
+        self._update_noctalia_visibility()
 
         log.debug(
             "DE changed to '%s' — shell selector updated (shells: %s)",
@@ -4457,7 +4987,8 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         for ex in self.extra_selectors:
             if not ex["relevant"](new_de):
                 continue
-            cur_val = get_active_string_option(ex["key"], ex["default"], path=ex.get("file"))
+            cur_val = (ex["read"]() if "read" in ex else
+                       get_active_string_option(ex["key"], ex["default"], path=ex.get("file")))
             new_val = ex["widget"].selected_id
             if new_val != cur_val:
                 extra_sel_changes[ex["key"]] = (new_val, ex["label"], cur_val, ex.get("null_value"), ex.get("file"))
@@ -4467,11 +4998,14 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         for ex in self.extra_list_groups:
             if not ex["relevant"](new_de):
                 continue
-            cur_list = get_active_list_option(ex["key"], [])
+            cur_list = get_active_list_option(ex["key"], ex.get("default", []), path=ex.get("file"))
             states = ex["group"].get_states()
             new_list = [i["id"] for i in ex["items"] if states[i["id"]]]
+            if ex.get("keep_others"):
+                offered = {i["id"] for i in ex["items"]}
+                new_list = [v for v in cur_list if v not in offered] + new_list
             if set(new_list) != set(cur_list):
-                extra_list_changes[ex["key"]] = (new_list, ex["label"])
+                extra_list_changes[ex["key"]] = (new_list, ex["label"], ex.get("file"))
 
         # Free-text extras (fastfetch footer text)
         extra_text_changes = {}
@@ -4585,7 +5119,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             changes.append(
                 f"{_label}: <b>{GLib.markup_escape_text(_cur)}</b> → <b>{GLib.markup_escape_text(_new)}</b>"
             )
-        for _new_list, _label in extra_list_changes.values():
+        for _new_list, _label, _file in extra_list_changes.values():
             changes.append(f"{_label}: <b>{', '.join(_new_list) or _none}</b>")
         for _new, _label, _cur, _file in extra_text_changes.values():
             changes.append(
@@ -4963,7 +5497,9 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                 return
 
         for key, (new_val, label, _cur, null_value, file) in pending["extra_sel_changes"].items():
-            result = set_active_string_option(key, None if new_val == null_value else new_val, path=file)
+            custom = next((e["write"] for e in self.extra_selectors if e["key"] == key and "write" in e), None)
+            result = (custom(new_val) if custom else
+                      set_active_string_option(key, None if new_val == null_value else new_val, path=file))
             if result is not True:
                 self.status.set_markup(
                     tr("<span color='red'>Error writing {name} config: "
@@ -4980,8 +5516,8 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                 )
                 return
 
-        for key, (new_list, label) in pending["extra_list_changes"].items():
-            result = set_active_list_option(key, new_list)
+        for key, (new_list, label, file) in pending["extra_list_changes"].items():
+            result = set_active_list_option(key, new_list, path=file)
             if result is not True:
                 self.status.set_markup(
                     tr("<span color='red'>Error writing {name} config: "

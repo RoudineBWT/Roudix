@@ -1,6 +1,10 @@
-**English** · [Français](features.fr.md) · [Español](features.es.md) · [Português (Brasil)](features.pt_BR.md) · [Русский](features.ru.md) · [简体中文](features.zh_CN.md) · [हिन्दी](features.hi.md) · [العربية](features.ar.md)
+**🇬🇧** · [🇫🇷](features.fr.md "Français") · [🇪🇸](features.es.md "Español") · [🇧🇷](features.pt_BR.md "Português (Brasil)") · [🇷🇺](features.ru.md "Русский") · [🇨🇳](features.zh_CN.md "简体中文") · [🇮🇳](features.hi.md "हिन्दी") · [🇸🇦](features.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-gamer.png" align="right" width="110" alt="Pandoudix"/>
 
 # Features
+
+> **Jump to:** [Kernel](#kernel--performance) · [Boot](#boot) · [Gaming](#gaming) · [Desktops](#desktop-niri) · [Music](#music) · [Optional apps](#optional-common-apps) · [Browser](#browser) · [Other](#other)
 
 ## Kernel & Performance
 
@@ -42,7 +46,8 @@
 - Each gaming app individually toggleable via `roudix.gaming.apps.<lutris|heroic|faugus|epic|prismlauncher|vintagestory|mangohud>.enable` (all `true` by default)
 - Hybrid-graphics laptops (AMD or NVIDIA dedicated GPU, with `roudix.laptop.enable`): the integrated GPU keeps the desktop and apps, the dedicated one is used on demand. `game-performance %command%` in Steam launch options runs the game on the dedicated GPU (`ROUDIX_NO_DGPU=1` opts a game out); `roudix-dgpu <command>` does the same for anything else (it wraps `switcherooctl launch`), and GNOME/KDE offer "Launch using dedicated GPU". The Steam client itself stays on the integrated GPU. For Minecraft, set Prism Launcher's *Settings → Custom commands → Wrapper command* to `roudix-dgpu`: only Java runs on the dedicated GPU, the launcher stays on the integrated one (Prism's own "Use discrete GPU" instance option is reported unreliable with AMD + AMD laptops). Same wrapper command for Heroic / Lutris. If a Vulkan game still picks the integrated GPU, add `DRI_PRIME=1!` to its launch options (the `!` hides the other GPU from Vulkan)
 - Optional [Millennium](https://github.com/SteamClientHomebrew/Millennium) modded Steam client (themes + plugins) — off by default, enable with `roudix.gaming.steam.millennium.enable = true` (or from the installer). Unofficial mod; the `game-performance` sandbox tweak and the Proton compat tools keep working, and setting it back to `false` restores stock Steam
-- Optional console-like Gaming Mode: `roudix.gaming.gamescopeSession.enable` adds a "Steam (Gaming Mode)" session on the login screen (Steam Big Picture in gamescope, VRR/HDR/MangoApp, refresh rate detected at launch). "Switch to Desktop" in Steam opens your desktop, and the "Return to Gaming Mode" app goes back without passing through the login screen. Based on GLF-OS; supports niri, umbriel, GNOME, KDE, Hyprland and MangoWC
+- Optional console-like Gaming Mode: `roudix.gaming.gamescopeSession.enable` adds a "Steam (Gaming Mode)" session on the login screen (Steam Big Picture in gamescope, VRR/HDR/MangoApp, refresh rate detected at launch). "Switch to Desktop" in Steam opens your desktop, and the "Return to Gaming Mode" app goes back without passing through the login screen. Based on GLF-OS; supports niri, umbriel, GNOME, KDE, Hyprland, MangoWC and COSMIC
+- Optional Steam Deck-style autostart: `roudix.gaming.gamescopeSession.autoStart = true` boots straight into Gaming Mode with no login screen (greetd `initial_session` on niri/umbriel/Hyprland/MangoWC/COSMIC, display-manager autologin on GNOME/KDE). The "Steam (Gaming Mode)" login-screen session stays available; logging out of the desktop or a gamescope that fails 3 times in a row lands on the normal login screen
 - Optional Decky Loader (Steam plugins) via `roudix.gaming.gamescopeSession.decky.enable`, fetched from Jovian-NixOS' flake input (`nix flake update jovian` to bump it, no sha to maintain by hand); no binary cache, so it is compiled locally on the first rebuild
 
 ## Desktop (Niri)
@@ -65,11 +70,11 @@
 - xdg-desktop-portal-gtk
 - Bibata Modern Ice cursor (24 px)
 - GNOME Polkit agent
-- Login screen: Noctalia Greeter with Noctalia, Ly with the other shells
+- Login screen: Noctalia Greeter with Noctalia, DMS Greeter (greetd) with Dux Shell
 - adw-gtk3 + Papirus icons + Papirus Folders
 - Zoom open animation + official bezier curves
 - VRR + tearing enabled on gaming monitor (DP-1 1440p@240)
-- Screenshots with grim + slurp + satty (annotation) — 3 keybinds
+- Screenshots through the shell's own tool (`noctalia msg screenshot-*` or `dms screenshot`) — 3 keybinds
 - rofi window switcher (Alt+Tab)
 - XDG Desktop Portal env vars pre-configured (Pipewire screen capture, OBS, Discord Go Live)
 - force_tearing + idleinhibit_when_focus on all gaming apps (Steam, Heroic, Minecraft, Lutris, Bottles)
@@ -82,7 +87,7 @@
 
 ## Desktop (Umbriel)
 
-- Umbriel scrollable tiling Wayland compositor — Noctalia's own native compositor, provided via [noctalia-dev/umbriel](https://github.com/noctalia-dev/umbriel) (Noctalia-only, no shell switching)
+- Umbriel scrollable tiling Wayland compositor — Noctalia's own native compositor, provided via [noctalia-dev/umbriel](https://github.com/noctalia-dev/umbriel) (Noctalia by default, Dux Shell/DMS as an alternative)
 - Config is Nix-native (`programs.umbriel.settings`), split by topic (general, appearance, animation, input, layout, outputs, binds, rules) and validated at build time (`validateConfig = true`)
 - Noctalia's live theme sync (matugen-generated colors) preserved via Umbriel's native `include.files` mechanism, no static color snapshot
 - Bibata Modern Ice cursor (24 px)
@@ -94,12 +99,13 @@
 ## Desktop (Hyprland)
 
 - Hyprland dynamic tiling Wayland compositor launched via UWSM
-- Noctalia modern shell
+- Noctalia (default), Dux Shell or Caelestia — one Lua config tree (`dotfiles/hyprland/`), the shell is picked from `roudix.desktop.shell`
 - xdg-desktop-portal-hyprland + gtk portal
 - Bibata Modern Ice cursor (24 px)
 - GNOME Polkit agent (started via systemd user service)
 - awww wallpaper daemon
-- Screenshots with grim + slurp + satty (annotation) — 3 keybinds
+- Screenshots through the shell's own tool (Noctalia, DMS or Caelestia) — 3 keybinds; satty is installed for annotation
+- Personal overrides in `modules/home/hyprland-custom.nix` (loaded last, see [Desktop](desktop.md))
 
 ## Desktop (GNOME)
 
@@ -143,6 +149,23 @@
 - Dock pinned with your browser(s), COSMIC Files, terminal, Roudix Store and Settings; Roudix apps grouped in a **Roudix** folder of the app library
 - Keyboard layout taken from `roudix.keyboardLayout` / `roudix.keyboardVariant` / `roudix.keyboardOptions`
 - COSMIC Store not installed (Roudix Store replaces it); `system76-scheduler` off by default (SCX)
+
+## Noctalia templates
+
+- Ready-made Noctalia settings (bar, dock, widgets, lock screen): `roudix.noctalia.template` = `"roudix"` (default), `"lysec"`, `"minimal"` or `"none"`, plus your own in `modules/home/noctalia-templates/`
+- Theme and wallpapers are changed live in Noctalia's Settings and are never overwritten by a rebuild or a template switch
+- Switch with `roudix-noctalia-switch <template>` or in **Roudix Customizer → Noctalia**; modes `home-manager` (template is the config) or `unmanaged` (copied once)
+- Full guide: [noctalia.md](noctalia.md)
+
+## Default apps (tiling compositors)
+
+- On niri / Hyprland / MangoWC / Umbriel, `roudix.defaultApps.*` writes `~/.config/mimeapps.list` so links, folders, text, images, videos, `mailto:` and magnet links open in the apps you picked. Off on GNOME / KDE / Cinnamon / COSMIC (their own settings do it)
+
+## Boot splash, icons & system
+
+- Plymouth boot splash with nine themes (`roudix.boot.plymouth.theme`: `roudix`, `roudix-spin`, `roudix-gradient`, `roudix-ember`, `roudix-panda`, `roudix-dots`, `roudix-orbit`, `roudix-sonar`, `roudix-light`) — `roudix-panda` is Pandoudix waving at boot and sleeping at shutdown 🐼
+- Native Roudix and Roudix-Light icon themes (separate repo `roudix-icon-theme`), next to Papirus-Roudix
+- Kernel CVE mitigations (`roudix.security.mitigations`, on by default), monthly btrfs scrub (`roudix.btrfs.autoScrub`, on by default), optional hibernation (`roudix.boot.hibernation.enable`)
 
 ## Music
 
@@ -209,7 +232,7 @@ Also opt-in (off by default): an office suite via `roudix.office` — `"libreoff
 ## Browser
 
 - Configurable browser list via `roudix.browsers` option
-- Supports `brave` (also `brave-beta`, `brave-nightly`, `brave-origin`, `brave-origin-beta`, `brave-origin-nightly`), `helium` (via Roudix-browser — Widevine playback is wired up automatically via `modules/home/apps/browser/helium-widevine.nix` when `helium` is selected), `ardia` or `ardia-nightly` (via Roudix-browser, one channel at a time), `vivaldi` (with ffmpeg codecs), `firefox`, `librewolf`, `chromium`, `ungoogled-chromium`, `google-chrome`, `microsoft-edge`, or `[]` for none
+- Supports `brave` (also `brave-beta`, `brave-nightly`, `brave-origin`, `brave-origin-beta`, `brave-origin-nightly`), `helium` (via Roudix-browser — Helium downloads Widevine itself, on request, when a site needs DRM), `ardia` or `ardia-nightly` (via Roudix-browser, one channel at a time), `vivaldi` (via Roudix-browser, with proprietary codecs and Widevine), `firefox`, `librewolf`, `chromium`, `ungoogled-chromium`, `google-chrome`, `microsoft-edge`, or `[]` for none
 - Zen Browser available separately via `roudix.zen.enable = true` (disabled by default); channel selectable via `roudix.zen.variant` — `"twilight"` (default) or `"beta"`
 
 ## Other
@@ -233,7 +256,7 @@ Also opt-in (off by default): an office suite via `roudix.office` — `"libreoff
 - RGB controller selectable via `roudix.rgb` — `openlinkhub` (Corsair iCUE Link / Commander, auto-updated via CI), `openrgb` (multi-brand: Razer, ASUS, MSI…), or `none`
 - OpenLinkHub web UI available at [http://127.0.0.1:27003](http://127.0.0.1:27003) once the service is running
 - DDR4/DDR5 RAM RGB control via OpenLinkHub — enable with `roudix.memory.enable = true`, configure `roudix.memory.type`, `roudix.memory.smBus`, and `roudix.memory.sku` (see `installation.md`)
-- PipeWire with rnnoise stereo noise suppression (nofail, LADSPA_PATH compat 26.05/26.11)
+- PipeWire with its upstream defaults (like Fedora), plus opt-in extras under `roudix.pipewire.*`: `lowLatency` (48 kHz, quantum 128), `realtimeTweaks` (CachyOS-style rtprio for the `audio` group), `usbNoAutosuspend`, `elgatoWave3Fix`. EasyEffects + the rnnoise plugin are separate (`roudix.apps.easyeffects.enable`)
 - Flatpak with Flathub remote + daily auto-update (via nix-flatpak)
 - Blueman Bluetooth manager
 - Matrix client — configurable via `roudix.matrixClient` (`element`, `cinny`, or `none`) — Element auto-selects kwallet6 on KDE, gnome-libsecret elsewhere

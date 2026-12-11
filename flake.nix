@@ -1,5 +1,5 @@
 {
-  description = "Roudix";
+  description = "Roudix — NixOS configuration tuned for gaming & creating";
 
   # ── Binary caches ───────────────────────────────────────
   nixConfig = {
@@ -42,6 +42,12 @@
       url = "github:vlinkz/nixos-appstream-data";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Roudix icon theme (Roudix / Roudix-Light): built by that repo's CI and
+    # pushed to roudix.cachix.org. No `inputs.nixpkgs.follows` on purpose: the
+    # store path then matches what CI built, so it is substituted from the
+    # cache instead of being rebuilt here.
+    roudix-icon-theme.url = "github:RoudineBWT/roudix-icon-theme";
 
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -139,7 +145,7 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    # Brave channels (incl. Origin), Ardia and Helium
+    # Brave channels (incl. Origin), Ardia, Helium and Vivaldi
     roudix-browser = {
       url = "github:RoudineBWT/Roudix-browser";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -210,6 +216,11 @@
       url = "github:nix-community/lanzaboote";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    roudix-wallpapers = {
+      url = "github:RoudineBWT/roudix-wallpapers";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ { self, nixpkgs, ... }:
@@ -220,12 +231,14 @@
     # Roudix's own apps. Passed to every module through specialArgs (same
     # names as before) and also exposed as `packages.${system}.*` below, so
     # e.g. `nix build .#roudix-disk` works.
-    roudixIconTheme = pkgs.callPackage ./pkgs/roudix-icon-theme {};
+    roudixIconTheme = inputs.roudix-icon-theme.packages.${system}.default;
     roudixPkgs = {
       roudixSwitcher = pkgs.callPackage ./pkgs/roudix-switcher {
         roudix-icon-theme = roudixIconTheme;   # live folder preview on its "Icon Theme" page
       };
-      roudixBranding = pkgs.callPackage ./pkgs/roudix-branding {};
+      roudixBranding = pkgs.callPackage ./pkgs/roudix-branding {
+        wallpapers = "${inputs.roudix-wallpapers}/wallpapers";
+      };
       roudix-kernel-switcher = pkgs.callPackage ./pkgs/roudix-kernel-switcher {};
       roudix-hw-sync = pkgs.callPackage ./pkgs/roudix-hw-sync {};
       roudix-firewall = pkgs.callPackage ./pkgs/roudix-firewall {};
@@ -282,6 +295,7 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "bak";
+            home-manager.overwriteBackup = true;
             home-manager.extraSpecialArgs = specialArgs;
             # per-user Flatpaks (roudix.store.flatpaksUser / flatpaksUserBeta)
             home-manager.sharedModules = [ inputs.nix-flatpak.homeManagerModules.nix-flatpak ];

@@ -1,4 +1,6 @@
-[English](autoupdate.md) · [Français](autoupdate.fr.md) · **Español** · [Português (Brasil)](autoupdate.pt_BR.md) · [Русский](autoupdate.ru.md) · [简体中文](autoupdate.zh_CN.md) · [हिन्दी](autoupdate.hi.md) · [العربية](autoupdate.ar.md)
+[🇬🇧](autoupdate.md "English") · [🇫🇷](autoupdate.fr.md "Français") · **🇪🇸** · [🇧🇷](autoupdate.pt_BR.md "Português (Brasil)") · [🇷🇺](autoupdate.ru.md "Русский") · [🇨🇳](autoupdate.zh_CN.md "简体中文") · [🇮🇳](autoupdate.hi.md "हिन्दी") · [🇸🇦](autoupdate.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-sleepy.png" align="right" width="110" alt="Pandoudix"/>
 
 # Actualización automática
 

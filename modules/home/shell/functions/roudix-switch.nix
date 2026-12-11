@@ -14,7 +14,7 @@
       echo "  cosmic   — COSMIC (System76 desktop, Wayland)"
       echo "  hyprland — Dynamic tiling Wayland compositor + Noctalia shell"
       echo "  mangowc  — Lightweight dynamic tiling Wayland compositor"
-      echo "  umbriel  — Umbriel scrollable tiling compositor (Noctalia-only)"
+      echo "  umbriel  — Umbriel scrollable tiling compositor + Noctalia or DMS"
       return 1
     end
 
@@ -47,7 +47,7 @@
         echo "  cosmic   — COSMIC (System76 desktop, Wayland)"
         echo "  hyprland — Dynamic tiling Wayland compositor + Noctalia shell"
         echo "  mangowc  — Lightweight dynamic tiling Wayland compositor"
-        echo "  umbriel  — Umbriel scrollable tiling compositor (Noctalia-only)"
+        echo "  umbriel  — Umbriel scrollable tiling compositor + Noctalia or DMS"
         return 1
       fi
 

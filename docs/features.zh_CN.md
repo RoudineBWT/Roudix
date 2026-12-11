@@ -1,4 +1,6 @@
-[English](features.md) · [Français](features.fr.md) · [Español](features.es.md) · [Português (Brasil)](features.pt_BR.md) · [Русский](features.ru.md) · **简体中文** · [हिन्दी](features.hi.md) · [العربية](features.ar.md)
+[🇬🇧](features.md "English") · [🇫🇷](features.fr.md "Français") · [🇪🇸](features.es.md "Español") · [🇧🇷](features.pt_BR.md "Português (Brasil)") · [🇷🇺](features.ru.md "Русский") · **🇨🇳** · [🇮🇳](features.hi.md "हिन्दी") · [🇸🇦](features.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-gamer.png" align="right" width="110" alt="Pandoudix"/>
 
 # 功能
 
@@ -190,7 +192,7 @@ input — 目前还不在 nixpkgs 中）或 `"geary"`（轻量级 GNOME 客户�
 ## 浏览器
 
 - 通过 `roudix.browsers` 选项配置浏览器列表
-- 支持 `brave`、`helium`（通过 Roudix-browser — 选择 `helium` 时会通过 `modules/home/apps/browser/helium-widevine.nix` 自动接入 Widevine 播放）、`vivaldi`（带 ffmpeg 编解码器）、`firefox`、`librewolf`、`chromium`，或 `[]` 表示不安装
+- 支持 `brave`、`helium`（通过 Roudix-browser — 当网站需要 DRM 时，Helium 会在征得同意后自行下载 Widevine）、`vivaldi`（通过 Roudix-browser，带专有编解码器和 Widevine）、`firefox`、`librewolf`、`chromium`，或 `[]` 表示不安装
 - Zen Browser 可通过 `roudix.zen.enable = true` 单独启用（默认关闭）；可通过 `roudix.zen.variant` 选择通道 — `"twilight"`（默认）或 `"beta"`
 
 ## 其他

@@ -1,4 +1,6 @@
-[English](features.md) · [Français](features.fr.md) · [Español](features.es.md) · [Português (Brasil)](features.pt_BR.md) · [Русский](features.ru.md) · [简体中文](features.zh_CN.md) · **हिन्दी** · [العربية](features.ar.md)
+[🇬🇧](features.md "English") · [🇫🇷](features.fr.md "Français") · [🇪🇸](features.es.md "Español") · [🇧🇷](features.pt_BR.md "Português (Brasil)") · [🇷🇺](features.ru.md "Русский") · [🇨🇳](features.zh_CN.md "简体中文") · **🇮🇳** · [🇸🇦](features.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-gamer.png" align="right" width="110" alt="Pandoudix"/>
 
 # सुविधाएँ
 
@@ -189,7 +191,7 @@ input से लिया जाता है — अभी nixpkgs में �
 ## ब्राउज़र
 
 - `roudix.browsers` विकल्प से कॉन्फ़िगर की जा सकने वाली ब्राउज़र सूची
-- `brave`, `helium` (Roudix-browser के ज़रिए — `helium` चुनने पर Widevine प्लेबैक `modules/home/apps/browser/helium-widevine.nix` के ज़रिए अपने-आप जुड़ जाता है), `vivaldi` (ffmpeg कोडेक के साथ), `firefox`, `librewolf`, `chromium`, या कोई भी न चाहिए तो `[]` को सपोर्ट करता है
+- `brave`, `helium` (Roudix-browser के ज़रिए — किसी साइट को DRM चाहिए होने पर Helium पूछकर खुद Widevine डाउनलोड करता है), `vivaldi` (Roudix-browser के ज़रिए, proprietary कोडेक और Widevine के साथ), `firefox`, `librewolf`, `chromium`, या कोई भी न चाहिए तो `[]` को सपोर्ट करता है
 - Zen Browser `roudix.zen.enable = true` से अलग से उपलब्ध (डिफ़ॉल्ट रूप से बंद); चैनल `roudix.zen.variant` से चुना जा सकता है — `"twilight"` (डिफ़ॉल्ट) या `"beta"`
 
 ## अन्य

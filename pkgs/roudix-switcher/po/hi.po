@@ -812,8 +812,10 @@ msgid "Per-device I/O schedulers (bfq / mq-deadline / none)"
 msgstr "प्रति-डिवाइस I/O शेड्यूलर (bfq / mq-deadline / none)"
 
 #: roudix-switcher.py
-msgid "Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"
-msgstr "धीमी डिस्क (USB, HDD, SD कार्ड) का राइट कैश सीमित करें ताकि उन्हें जल्दी निकाला जा सके"
+msgid ""
+"Limit the write cache of slow disks (USB, HDD, SD card) for faster ejecting"
+msgstr ""
+"धीमी डिस्क (USB, HDD, SD कार्ड) का राइट कैश सीमित करें ताकि उन्हें जल्दी निकाला जा सके"
 
 #: roudix-switcher.py
 msgid "Short service stop timeout (10 s) and higher open-files limit"
@@ -919,6 +921,10 @@ msgstr "Millennium (मॉडिफ़ाइड Steam क्लाइंट: थ
 #: roudix-switcher.py
 msgid "“Steam (Gaming Mode)” session (gamescope, niri/umbriel/gnome/kde)"
 msgstr "“Steam (Gaming Mode)” सेशन (gamescope, niri/umbriel/gnome/kde)"
+
+#: roudix-switcher.py
+msgid "Boot straight into Gaming Mode (Steam Deck style, no login screen)"
+msgstr "सीधे Gaming Mode में बूट करें (Steam Deck जैसा, बिना लॉगिन स्क्रीन के)"
 
 #: roudix-switcher.py
 msgid "Decky Loader (Steam plugins, compiled on first rebuild)"
@@ -1098,6 +1104,65 @@ msgid "VM guest (QEMU/Spice agent)"
 msgstr "VM गेस्ट (QEMU/Spice एजेंट)"
 
 #: roudix-switcher.py
+msgid "Roudix bar, dock and panels (default)"
+msgstr "Roudix बार, डॉक और पैनल (डिफ़ॉल्ट)"
+
+#: roudix-switcher.py
+msgid ""
+"Ly-sec's setup: bar, desktop widgets and lock screen (enables a few Noctalia "
+"plugins)"
+msgstr ""
+"Ly-sec का सेटअप: बार, डेस्कटॉप विजेट और लॉक स्क्रीन (कुछ Noctalia प्लगइन "
+"सक्षम करता है)"
+
+#: roudix-switcher.py
+msgid "A small bar, Noctalia defaults for the rest"
+msgstr "एक छोटा बार, बाकी के लिए Noctalia की डिफ़ॉल्ट सेटिंग्स"
+
+#: roudix-switcher.py
+msgid "Minimal"
+msgstr "न्यूनतम"
+
+#: roudix-switcher.py
+msgid "No template, only your own roudix.noctalia.settings"
+msgstr "कोई टेम्पलेट नहीं, केवल आपका अपना roudix.noctalia.settings"
+
+#: roudix-switcher.py
+msgid "Settings template"
+msgstr "सेटिंग्स टेम्पलेट"
+
+#: roudix-switcher.py
+msgid "Your own template (modules/home/noctalia-templates)"
+msgstr "आपका अपना टेम्पलेट (modules/home/noctalia-templates)"
+
+#: roudix-switcher.py
+msgid "Managed by Home Manager"
+msgstr "Home Manager द्वारा प्रबंधित"
+
+#: roudix-switcher.py
+msgid ""
+"The template is your config. Applying a new template or mode replaces your "
+"Noctalia settings (theme and wallpapers are kept). Your own config is backed "
+"up first."
+msgstr ""
+"टेम्पलेट ही आपका कॉन्फ़िग है। नया टेम्पलेट या मोड लागू करने पर आपकी Noctalia "
+"सेटिंग्स बदल जाती हैं (थीम और वॉलपेपर बने रहते हैं)। आपके अपने कॉन्फ़िग का "
+"पहले बैकअप लिया जाता है।"
+
+#: roudix-switcher.py
+msgid "Traditional (not managed)"
+msgstr "पारंपरिक (प्रबंधित नहीं)"
+
+#: roudix-switcher.py
+msgid ""
+"The template is copied once as normal files you edit yourself. The config "
+"backed up earlier comes back if you had one."
+msgstr ""
+"टेम्पलेट एक बार सामान्य फ़ाइलों के रूप में कॉपी होता है, जिन्हें आप खुद "
+"संपादित करते हैं। पहले लिया गया कॉन्फ़िग का बैकअप, यदि आपके पास था, वापस आ "
+"जाता है।"
+
+#: roudix-switcher.py
 msgid "Roudix fastfetch config"
 msgstr "Roudix का fastfetch कॉन्फ़िग"
 
@@ -1196,6 +1261,108 @@ msgstr "chafa द्वारा रेंडर किया गया (टर�
 #: roudix-switcher.py
 msgid "Let fastfetch pick"
 msgstr "fastfetch को चुनने दें"
+
+#: roudix-switcher.py
+msgid "Read from your compositor config, *-custom.nix files included"
+msgstr "आपके कंपोज़िटर कॉन्फ़िग से पढ़ा गया, *-custom.nix फ़ाइलों सहित"
+
+#: roudix-switcher.py
+msgid "Set in your config, not detected right now"
+msgstr "आपके कॉन्फ़िग में सेट है, अभी पता नहीं चला"
+
+#: roudix-switcher.py
+msgid "Location"
+msgstr "स्थान"
+
+#: roudix-switcher.py
+msgid "Your city, used by the weather and night light"
+msgstr "आपका शहर, जिसका उपयोग मौसम और नाइट लाइट करते हैं"
+
+#: roudix-switcher.py
+msgid "Idle behaviour"
+msgstr "निष्क्रियता पर व्यवहार"
+
+#: roudix-switcher.py
+msgid "Lock, screen off and suspend delays"
+msgstr "लॉक, स्क्रीन बंद और सस्पेंड की देरी"
+
+#: roudix-switcher.py
+msgid "Dock"
+msgstr "डॉक"
+
+#: roudix-switcher.py
+msgid "Dock settings and pinned apps"
+msgstr "डॉक सेटिंग्स और पिन किए गए ऐप्स"
+
+#: roudix-switcher.py
+msgid "Windows follow the bar's corners"
+msgstr "विंडो बार के कोनों का अनुसरण करती हैं"
+
+#: roudix-switcher.py
+msgid "Same corner radius for windows and bar"
+msgstr "विंडो और बार के लिए समान कोने की त्रिज्या"
+
+#: roudix-switcher.py
+msgid "Roudix theme and wallpaper"
+msgstr "Roudix थीम और वॉलपेपर"
+
+#: roudix-switcher.py
+msgid "Starting look only: what you pick in Noctalia's Settings always wins"
+msgstr ""
+"केवल शुरुआती रूप: Noctalia की सेटिंग्स में आप जो चुनते हैं वही हमेशा मान्य "
+"होता है"
+
+#: roudix-switcher.py
+msgid "Desktop widgets"
+msgstr "डेस्कटॉप विजेट"
+
+#: roudix-switcher.py
+msgid "Lock screen widgets"
+msgstr "लॉक स्क्रीन विजेट"
+
+#: roudix-switcher.py
+msgid "Rounded screen corners"
+msgstr "गोल स्क्रीन कोने"
+
+#: roudix-switcher.py
+msgid "CPU usage"
+msgstr "CPU उपयोग"
+
+#: roudix-switcher.py
+msgid "CPU temperature"
+msgstr "CPU तापमान"
+
+#: roudix-switcher.py
+msgid "Memory"
+msgstr "मेमोरी"
+
+#: roudix-switcher.py
+msgid "GPU usage"
+msgstr "GPU उपयोग"
+
+#: roudix-switcher.py
+msgid "GPU temperature"
+msgstr "GPU तापमान"
+
+#: roudix-switcher.py
+msgid "Corner radius"
+msgstr "कोने की त्रिज्या"
+
+#: roudix-switcher.py
+msgid "As the template"
+msgstr "टेम्पलेट के अनुसार"
+
+#: roudix-switcher.py
+msgid "Square"
+msgstr "चौकोर"
+
+#: roudix-switcher.py
+msgid "Off"
+msgstr "बंद"
+
+#: roudix-switcher.py
+msgid "On"
+msgstr "चालू"
 
 #: roudix-switcher.py
 msgid "Roudix — Customizer"
@@ -1691,6 +1858,75 @@ msgid "Image protocol"
 msgstr "इमेज प्रोटोकॉल"
 
 #: roudix-switcher.py
+msgid "Who manages the config"
+msgstr "कॉन्फ़िग कौन प्रबंधित करता है"
+
+#: roudix-switcher.py
+msgid "Screen for the widgets"
+msgstr "विजेट के लिए स्क्रीन"
+
+#: roudix-switcher.py
+msgid "Appearance"
+msgstr "दिखावट"
+
+#: roudix-switcher.py
+msgid "Features"
+msgstr "सुविधाएँ"
+
+#: roudix-switcher.py
+msgid "System monitor in the bar"
+msgstr "बार में सिस्टम मॉनिटर"
+
+#: roudix-switcher.py
+msgid "Your own template"
+msgstr "आपका अपना टेम्पलेट"
+
+#: roudix-switcher.py
+msgid ""
+"Saves the current Noctalia setup (without theme and wallpaper) to a folder "
+"git ignores."
+msgstr ""
+"वर्तमान Noctalia सेटअप (थीम और वॉलपेपर के बिना) को ऐसे फ़ोल्डर में सहेजता है "
+"जिसे git अनदेखा करता है।"
+
+#: roudix-switcher.py
+msgid "Name"
+msgstr "नाम"
+
+#: roudix-switcher.py
+msgid "Save"
+msgstr "सहेजें"
+
+#: roudix-switcher.py
+msgid "Copy the selected template instead"
+msgstr "इसके बजाय चयनित टेम्पलेट कॉपी करें"
+
+#: roudix-switcher.py
+msgid "To edit its files, under the name above"
+msgstr "इसकी फ़ाइलें संपादित करने के लिए, ऊपर दिए नाम से"
+
+#: roudix-switcher.py
+msgid "Copy"
+msgstr "कॉपी करें"
+
+#: roudix-switcher.py
+msgid "Manage your templates"
+msgstr "अपने टेम्पलेट प्रबंधित करें"
+
+#: roudix-switcher.py
+msgid "Keep when the template changes"
+msgstr "टेम्पलेट बदलने पर बनाए रखें"
+
+#: roudix-switcher.py
+msgid ""
+"Theme and wallpapers are not part of the template: change them live in "
+"Noctalia's Settings, no rebuild needed, and a rebuild never overwrites them."
+msgstr ""
+"थीम और वॉलपेपर टेम्पलेट का हिस्सा नहीं हैं: उन्हें Noctalia की सेटिंग्स में "
+"तुरंत बदलें, रीबिल्ड की ज़रूरत नहीं, और रीबिल्ड उन्हें कभी अधिलेखित नहीं "
+"करता।"
+
+#: roudix-switcher.py
 msgid "Default browser"
 msgstr "डिफ़ॉल्ट ब्राउज़र"
 
@@ -1721,6 +1957,22 @@ msgstr "Zen प्रोफ़ाइल (ट्वीक्स)"
 #: roudix-switcher.py
 msgid "Firefox profile (tweaks)"
 msgstr "Firefox प्रोफ़ाइल (ट्वीक्स)"
+
+#: roudix-switcher.py
+msgid "Noctalia settings template"
+msgstr "Noctalia सेटिंग्स टेम्पलेट"
+
+#: roudix-switcher.py
+msgid "Noctalia config management"
+msgstr "Noctalia कॉन्फ़िग प्रबंधन"
+
+#: roudix-switcher.py
+msgid "Noctalia widgets screen"
+msgstr "Noctalia विजेट स्क्रीन"
+
+#: roudix-switcher.py
+msgid "Noctalia corner radius"
+msgstr "Noctalia कोने की त्रिज्या"
 
 #: roudix-switcher.py
 msgid "Fastfetch layout preset"
@@ -1755,6 +2007,14 @@ msgid "Umbriel — disabled effects"
 msgstr "Umbriel — बंद किए गए प्रभाव"
 
 #: roudix-switcher.py
+msgid "Noctalia settings kept"
+msgstr "Noctalia सेटिंग्स बनाए रखी गईं"
+
+#: roudix-switcher.py
+msgid "Noctalia system monitor"
+msgstr "Noctalia सिस्टम मॉनिटर"
+
+#: roudix-switcher.py
 msgid "Apply & Rebuild"
 msgstr "लागू करें और रीबिल्ड करें"
 
@@ -1770,6 +2030,26 @@ msgstr "गेमिंग बंद"
 #, python-brace-format
 msgid "{enabled}/{len} gaming apps enabled"
 msgstr "{enabled}/{len} गेमिंग ऐप चालू"
+
+#: roudix-switcher.py
+msgid "Rename"
+msgstr "नाम बदलें"
+
+#: roudix-switcher.py
+msgid "Remove"
+msgstr "हटाएँ"
+
+#: roudix-switcher.py
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#: roudix-switcher.py
+msgid "Rename template"
+msgstr "टेम्पलेट का नाम बदलें"
+
+#: roudix-switcher.py
+msgid "Remove template?"
+msgstr "टेम्पलेट हटाएँ?"
 
 #: roudix-switcher.py
 msgid ""
@@ -1833,10 +2113,6 @@ msgstr ""
 "“अभी लागू करें” आपके चल रहे सेशन को तुरंत बदल देता है (कुछ चीज़ें, जैसे डेस्कटॉप या शेल, लॉग-"
 "आउट के बाद ही पूरी तरह असर करती हैं)। “अगले बूट पर लागू करें” केवल नई जनरेशन तैयार करता "
 "है — रीस्टार्ट करने तक कुछ नहीं बदलता।"
-
-#: roudix-switcher.py
-msgid "Cancel"
-msgstr "रद्द करें"
 
 #: roudix-switcher.py
 msgid "Apply at Next Boot"

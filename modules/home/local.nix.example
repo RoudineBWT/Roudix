@@ -156,4 +156,48 @@
 
   # Pin system font
   # dconf.settings."org/gnome/desktop/interface".font-name = "Inter 11";
+
+  # ── Noctalia settings template (roudix.desktop.shell = "noctalia") ───────
+  # Theme and wallpapers are NOT managed here: change them in Noctalia's
+  # Settings, no rebuild needed, and a rebuild never overwrites them.
+  # See docs/noctalia.md.
+  #
+  # Who owns the files in ~/.config/noctalia/:
+  #   "home-manager" (default) the template is the config (read-only links);
+  #                            changing template/mode resets GUI tweaks except
+  #                            theme + wallpaper, your own config is backed up
+  #   "unmanaged"              copied once as normal files, then yours; your
+  #                            backed up config comes back if you had one
+  # roudix.noctalia.mode = "unmanaged";
+  #
+  # Base template: "roudix" (default), "lysec", "minimal" or "none"
+  # roudix.noctalia.template = "minimal";
+  #
+  # Screen of the "lysec" desktop / lock screen widgets. Read from your
+  # compositor config (*-custom.nix included); set it only if that guess is
+  # wrong. Sizes are logical (mode / scale).
+  # roudix.noctalia.output = { name = "HDMI-A-1"; width = 1920; height = 1080; };
+  #
+  # Toggles on top of the template (leave out = as the template says)
+  # roudix.noctalia.features.dock = true;
+  # roudix.noctalia.features.desktopWidgets = false;
+  # roudix.noctalia.features.lockscreenWidgets = true;
+  # roudix.noctalia.features.screenCorners = false;
+  # roudix.noctalia.systemMonitor = [ "cpu" "cpu_temp" "ram" "gpu" "gpu_temp" ];
+  #
+  # roudix.noctalia.cornerRadius = 4;          # bar, capsules, dock, panels
+  # roudix.noctalia.syncWindowRadius = false;  # default true: windows follow the bar
+  #
+  # Edit a copy of a template: roudix-noctalia-save mine --from lysec
+  # Your own template: see modules/home/noctalia-templates.example/
+  #
+  # Start from Noctalia's own theme / wallpaper instead of the Roudix ones
+  # roudix.noctalia.brandingDefaults = false;
+  #
+  # Your own overrides, merged over the template (home-manager mode, or the
+  # first copy in unmanaged mode)
+  # roudix.noctalia.settings = {
+  #   bar.default.margin_edge = 8;
+  #   location.address = "Brussels";
+  # };
 }

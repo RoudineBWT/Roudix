@@ -89,6 +89,13 @@ in
   };
 
   config = lib.mkIf isUmbriel {
+    warnings = lib.optional
+      (isDms && builtins.elem config.roudix.umbriel.effects [
+        "roudix-plus" "roudix-aurora" "roudix-wobbly" "roudix-orbit"
+        "roudix-full-noctalia" "sakura-overdrive"
+      ])
+      "roudix: roudix.umbriel.effects = \"${config.roudix.umbriel.effects}\" takes its colors from Noctalia's palette; with roudix.desktop.shell = \"dms\" Umbriel's default colors are used. Prefer \"none\", \"roudix\", \"roudix-logo\" or \"roudix-full\".";
+
     # ── Compositor ────────────────────────────────────────────────────
     # inputs.umbriel = { url = "github:noctalia-dev/umbriel"; inputs.nixpkgs.follows = "nixpkgs"; };
     # The flake overlay + the module's own default package (flake build).

@@ -1,13 +1,15 @@
-[English](README.md) · **Français** · [Español](README.es.md) · [Português (Brasil)](README.pt_BR.md) · [Русский](README.ru.md) · [简体中文](README.zh_CN.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md)
+[🇬🇧](README.md "English") · **🇫🇷** · [🇪🇸](README.es.md "Español") · [🇧🇷](README.pt_BR.md "Português (Brasil)") · [🇷🇺](README.ru.md "Русский") · [🇨🇳](README.zh_CN.md "简体中文") · [🇮🇳](README.hi.md "हिन्दी") · [🇸🇦](README.ar.md "العربية")
 
 <div align="center">
 <img src="assets/logo/roudix-logo.png" width="250"/>
 
 # Roudix
-### Configuration NixOS (Unstable) — Plusieurs compositeurs Wayland (hyprland, niri, mangowc et umbriel) · Gnome et KDE · Kernel CachyOS
+### NixOS, optimisé pour jouer et créer — ton bureau, ton kernel, tes règles.
+
+<sub>8 bureaux · Kernel CachyOS · Gaming Mode · outils de personnalisation graphiques</sub>
 
 ![NixOS](https://img.shields.io/badge/NixOS-unstable-5277C3?style=for-the-badge&logo=nixos&logoColor=white)
-![Wayland](https://img.shields.io/badge/Wayland-Niri%20%2F%20Hyprland-FFB800?style=for-the-badge&logo=wayland&logoColor=black)
+![Wayland](https://img.shields.io/badge/Wayland-Niri%20%2F%20Hyprland%20%2F%20MangoWC%20%2F%20Umbriel-FFB800?style=for-the-badge&logo=wayland&logoColor=black)
 ![Kernel](https://img.shields.io/badge/Kernel-CachyOS-FF4500?style=for-the-badge&logo=linux&logoColor=white)
 
 <br/>
@@ -20,6 +22,18 @@
 <sub>Les compositeurs Wayland sont laissés à votre personnalisation : Roudix ne fournit que la config par défaut de Noctalia, Dux Shell et (Hyprland uniquement) Caelestia.</sub>
 
 </div>
+
+---
+
+## Démarrage rapide
+
+| J'ai… | Je fais |
+|-------|---------|
+| Un PC vierge | Flasher l'**ISO Roudix** et suivre l'installateur graphique → [Installation › Option A](docs/installation.fr.md) |
+| NixOS déjà installé | `nix run "github:RoudineBWT/Roudix?dir=iso/roudix-installer"` → [Option B](docs/installation.fr.md) |
+| Envie de tout faire à la main | [Installation manuelle](docs/installation.fr.md) |
+
+Une fois installé : `update` met à jour et rebuild, `roudix-switch <de>` change de bureau, **Roudix Customizer** change presque tout le reste sans toucher à Nix.
 
 ---
 
@@ -62,6 +76,8 @@
 | 🚀 [Installation](docs/installation.fr.md) | Guide d'installation automatisée et manuelle |
 | ✨ [Fonctionnalités](docs/features.fr.md)  | Liste complète des fonctionnalités par environnement de bureau |
 | 🔄 [Mise à jour automatique](docs/autoupdate.fr.md) | Configuration du git pull + rebuild automatique |
+| 🎛️ [Templates Noctalia](docs/noctalia.md) | Barre / dock / widgets Noctalia prêts à l'emploi, changeables à chaud (en anglais) |
+| 🛡️ [Secure Boot & EAC](docs/secure-boot-eac.md) | Secure Boot optionnel et entrée de boot Easy Anti-Cheat Linux v2 (en anglais) |
 
 ---
 
@@ -73,7 +89,7 @@ roudix/
 ├── version.nix / branding.nix       # Branding Roudix OS (os-release, distroName)
 ├── Justfile                         # Tâches de dev (`just ci`)
 ├── docs/                            # Documentation
-│   └── desktop / aliases / installation / features / autoupdate (.md + .<lang>.md) · secure-boot-eac.md
+│   └── desktop / aliases / installation / features / autoupdate (.md + .<lang>.md) · noctalia.md · secure-boot-eac.md
 │
 ├── hosts/                           # Un dossier par machine — chacun devient nixosConfigurations.<nom>
 │   ├── roudix/ · nixie/             # DE choisi via roudix.desktop.type
@@ -171,6 +187,11 @@ roudix/
 | jovian | [Jovian-Experiments/Jovian-NixOS](https://github.com/Jovian-Experiments/Jovian-NixOS) — Decky Loader uniquement |
 | nixos-appstream-data | [vlinkz/nixos-appstream-data](https://github.com/vlinkz/nixos-appstream-data) — catalogue du Roudix Store |
 | sonora | [sonorahq/sonora](https://github.com/sonorahq/sonora) |
+| roudix-icon-theme | [RoudineBWT/Roudix-icon-theme](https://github.com/RoudineBWT/Roudix-icon-theme) — thèmes d'icônes natifs Roudix |
+| roudix-wallpapers | [RoudineBWT/roudix-wallpapers](https://github.com/RoudineBWT/roudix-wallpapers) — tous les fonds d'écran |
+| luciole | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) — gestionnaire de fichiers de Noctalia |
+| bedrock-on-linux | [Wyze3306/BedrockOnLinux](https://github.com/Wyze3306/BedrockOnLinux) — seulement avec `roudix.gaming.apps.bedrock.enable` |
+| lanzaboote | [nix-community/lanzaboote](https://github.com/nix-community/lanzaboote) — Secure Boot avec systemd-boot |
 | roudix-eac | [RoudineBWT/roudix-eac](https://github.com/RoudineBWT/roudix-eac) — commit épinglé, utilisé seulement avec `roudix.boot.eac.enable` |
 
 ---
@@ -205,3 +226,19 @@ L'installeur est traduit avec gettext — voir [Installeur › Traductions](iso/
 ## Licence
    MIT — Voir [LICENSE](LICENSE). Le Roudix Store est soumis exclusivement à la licence GPL-2.0, et certains
    fichiers provenant de tiers conservent leurs propres licences : voir [THIRD_PARTY.md](THIRD_PARTY.md).
+
+---
+
+<div align="center">
+
+<img src="assets/mascot/stickers/pandoudix-sleepy.png" alt="Pandoudix — Sleepy" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-bonjour.png" alt="Pandoudix — Hello" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-miam.png" alt="Pandoudix — Yum" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-gamer.png" alt="Pandoudix — Gamer" width="190"/>
+<br/>
+<img src="assets/mascot/stickers/pandoudix-confus.png" alt="Pandoudix — Confused" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-fete.png" alt="Pandoudix — Party" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-timide.png" alt="Pandoudix — Shy" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-cozy.png" alt="Pandoudix — Cozy" width="190"/>
+
+</div>

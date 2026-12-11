@@ -3,9 +3,8 @@ let
   onNiri      = (osConfig.roudix.desktop.type or "") == "niri";
   onHyprland  = (osConfig.roudix.desktop.type or "") == "hyprland";
   onMangoWC   = (osConfig.roudix.desktop.type or "") == "mangowc";
-  # ⚠ Umbriel is NOT added here: Noctalia-only compositor, no shell to
-  # switch (no roudix-shell-switch for it).
-  onTilingDE  = onNiri || onHyprland || onMangoWC;
+  onUmbriel   = (osConfig.roudix.desktop.type or "") == "umbriel";
+  onTilingDE  = onNiri || onHyprland || onMangoWC || onUmbriel;
   shellType           = osConfig.roudix.desktop.shell or "noctalia";
   availableShells     = if onHyprland then "noctalia|dms|caelestia" else "noctalia|dms";
   availableShellsList = if onHyprland then "noctalia, dms, caelestia" else "noctalia, dms";
@@ -16,6 +15,7 @@ let
   shellSwitchFn  = import ./functions/roudix-shell-switch.nix  (fnArgs // {
     shellList = availableShellsList;
   });
+  noctaliaSwitchFn = import ./functions/roudix-noctalia-switch.nix fnArgs;
 in
 {
   programs.bash = {
@@ -36,6 +36,7 @@ in
     };
 
     initExtra = switchFn.bash + kernelSwitchFn.bash
-      + lib.optionalString onTilingDE shellSwitchFn.bash;
+      + lib.optionalString onTilingDE shellSwitchFn.bash
+      + lib.optionalString (onTilingDE && shellType == "noctalia") noctaliaSwitchFn.bash;
   };
 }

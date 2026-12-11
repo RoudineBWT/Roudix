@@ -1,4 +1,6 @@
-[English](features.md) · [Français](features.fr.md) · **Español** · [Português (Brasil)](features.pt_BR.md) · [Русский](features.ru.md) · [简体中文](features.zh_CN.md) · [हिन्दी](features.hi.md) · [العربية](features.ar.md)
+[🇬🇧](features.md "English") · [🇫🇷](features.fr.md "Français") · **🇪🇸** · [🇧🇷](features.pt_BR.md "Português (Brasil)") · [🇷🇺](features.ru.md "Русский") · [🇨🇳](features.zh_CN.md "简体中文") · [🇮🇳](features.hi.md "हिन्दी") · [🇸🇦](features.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-gamer.png" align="right" width="110" alt="Pandoudix"/>
 
 # Funcionalidades
 
@@ -190,7 +192,7 @@ También disponibles, opcionales (desactivados por defecto): una suite ofimátic
 ## Navegador
 
 - Lista de navegadores configurable mediante la opción `roudix.browsers`
-- Compatible con `brave`, `helium` (mediante Roudix-browser — la reproducción con Widevine se configura automáticamente mediante `modules/home/apps/browser/helium-widevine.nix` cuando se selecciona `helium`), `vivaldi` (con códecs ffmpeg), `firefox`, `librewolf`, `chromium`, o `[]` para ninguno
+- Compatible con `brave`, `helium` (mediante Roudix-browser — Helium descarga Widevine por sí mismo, a petición, cuando un sitio necesita DRM), `vivaldi` (mediante Roudix-browser, con códecs propietarios y Widevine), `firefox`, `librewolf`, `chromium`, o `[]` para ninguno
 - Zen Browser disponible por separado mediante `roudix.zen.enable = true` (desactivado por defecto); el canal se elige mediante `roudix.zen.variant` — `"twilight"` (por defecto) o `"beta"`
 
 ## Otros

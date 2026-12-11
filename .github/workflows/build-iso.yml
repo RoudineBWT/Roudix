@@ -75,6 +75,7 @@ jobs:
             --recursive \
             --exclude "*" \
             --include "roudix-*.iso" \
+            --exclude "roudix-latest.iso" \
             --endpoint-url "https://${{ secrets.CF_ACCOUNT_ID }}.r2.cloudflarestorage.com"
 
       - name: Upload new ISO to R2
@@ -82,8 +83,50 @@ jobs:
           aws s3 cp "$ISO_PATH" "s3://${{ secrets.R2_BUCKET_NAME }}/$ISO_NAME" \
             --endpoint-url "https://${{ secrets.CF_ACCOUNT_ID }}.r2.cloudflarestorage.com"
 
+      # La release v<date> est créée par sync-main.yml juste avant de lancer ce
+      # workflow sur main : on y attache l'ISO. GitHub refuse les fichiers de
+      # 2 GiB ou plus ; dans ce cas la release reçoit le lien R2 à la place,
+      # pour que la page Releases mène toujours à l'ISO.
+      # Lien stable pour la page et les docs. Copie côté R2 : pas de second upload.
+      - name: Point roudix-latest.iso to the new ISO
+        run: |
+          aws s3 cp "s3://${{ secrets.R2_BUCKET_NAME }}/$ISO_NAME" \
+            "s3://${{ secrets.R2_BUCKET_NAME }}/roudix-latest.iso" \
+            --endpoint-url "https://${{ secrets.CF_ACCOUNT_ID }}.r2.cloudflarestorage.com"
+
+      - name: Attach ISO to the GitHub release
+        if: github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R2_PUBLIC_URL: ${{ vars.R2_PUBLIC_URL }}
+        run: |
+          TAG=$(gh release view --json tagName -q .tagName)
+          if [ -z "$TAG" ]; then
+            echo "::warning::Aucune release trouvée, ISO non attachée."
+            exit 0
+          fi
+          SIZE=$(stat -c %s "$ISO_PATH")
+          LIMIT=2147483648
+          echo "Release: $TAG, ISO: $SIZE octets (limite GitHub: $LIMIT)"
+
+          if [ "$SIZE" -lt "$LIMIT" ]; then
+            RELEASE_ISO="roudix-${TAG}.iso"
+            ln -f "$ISO_PATH" "$RELEASE_ISO"
+            sha256sum "$RELEASE_ISO" > "$RELEASE_ISO.sha256"
+            gh release upload "$TAG" "$RELEASE_ISO" "$RELEASE_ISO.sha256" --clobber
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "📦 ISO attachée à la release [$TAG](${{ github.server_url }}/${{ github.repository }}/releases/tag/$TAG)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::ISO >= 2 GiB, trop grosse pour une release GitHub : lien R2 ajouté aux notes."
+            gh release view "$TAG" --json body -q .body | grep -v '^💿 \*\*ISO\*\*' > notes.md || true
+            printf '\n💿 **ISO** : [roudix-latest.iso](%s/roudix-latest.iso)\n' "$R2_PUBLIC_URL" >> notes.md
+            gh release edit "$TAG" --notes-file notes.md
+          fi
+
       - name: Publish download link in job summary
         run: |
           echo "### 💿 Nouvelle ISO Roudix disponible" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "[$ISO_NAME](${{ vars.R2_PUBLIC_URL }}/$ISO_NAME)" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Lien stable : [roudix-latest.iso](${{ vars.R2_PUBLIC_URL }}/roudix-latest.iso)" >> "$GITHUB_STEP_SUMMARY"

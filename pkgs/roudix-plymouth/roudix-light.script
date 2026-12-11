@@ -1,54 +1,42 @@
-# Roudix Plymouth theme "roudix-light" (script module)
-#   - the light one: cream background, logo with a gentle pulse, a thin orange
-#     progress line along the bottom of the screen, dark prompt text.
+# Roudix Plymouth theme "roudix-light"
+#   - the light one: cream background, logo with a soft shadow and a gentle
+#     pulse, a thin orange progress line along the bottom edge of the screen,
+#     dark text on a light password box.
 # Colours: background cream #f6e2c4, logo orange #ff8c42, text brown #3a2010.
 
 Window.SetBackgroundTopColor(0.965, 0.886, 0.769);
 Window.SetBackgroundBottomColor(0.937, 0.839, 0.690);
 
-screen_w = Window.GetWidth();
-screen_h = Window.GetHeight();
-cx = Window.GetX() + screen_w / 2;
-cy = Window.GetY() + screen_h / 2;
-
-# ── Logo ────────────────────────────────────────────────────────────────────
-logo.image = Image("logo.png");
-logo.sprite = Sprite(logo.image);
-logo.x = cx - logo.image.GetWidth() / 2;
-logo.y = cy - logo.image.GetHeight() / 2 - 30;
-logo.sprite.SetPosition(logo.x, logo.y, 10);
-
-# ── Progress line (full screen width, 4 px, at the very bottom) ─────────────
-line.image = Image("line.png");                    # 8x4, plain orange
-line.h = line.image.GetHeight();
-line.y = Window.GetY() + screen_h - line.h;
-line.sprite = Sprite();
-line.sprite.SetPosition(Window.GetX(), line.y, 11);
-shown = 0;
-target = 0;
-last_w = 0;
-
-fun progress_callback(duration, progress) {
-  target = progress;
-}
-Plymouth.SetBootProgressFunction(progress_callback);
-
-# ── Animation (called ~50 times per second) ─────────────────────────────────
-# The logo breathes (opacity 0.8 → 1, ~3 s); the line follows the progress
-# smoothly instead of jumping with Plymouth's estimate.
-frame = 0;
-fun refresh_callback() {
-  frame++;
-  logo.sprite.SetOpacity(0.9 + 0.1 * Math.Sin(frame * 0.0419));
-  shown = shown + (target - shown) * 0.05;
-  w = Math.Int(screen_w * shown);
-  if (w > 1 && w != last_w) {
-    line.sprite.SetImage(line.image.Scale(w, line.h));
-    last_w = w;
-  }
-}
-Plymouth.SetRefreshFunction(refresh_callback);
-
-ui.box_y = logo.y + logo.image.GetHeight() + 70;
 ui.prompt_r = 0.227; ui.prompt_g = 0.125; ui.prompt_b = 0.063;
 ui.msg_r = 0.227;    ui.msg_g = 0.125;    ui.msg_b = 0.063;
+
+# ── Logo (logo.png already carries its soft shadow) ─────────────────────────
+logo.image = load_w("logo.png", 320);
+logo.sprite = Sprite(logo.image);
+logo.x = cx - logo.image.GetWidth() / 2;
+logo.y = cy - logo.image.GetHeight() / 2 - px(30);
+logo.sprite.SetPosition(logo.x, logo.y, 10);
+logo.sprite.SetOpacity(0);
+
+# ── Progress line: full screen width, along the very bottom ─────────────────
+line.image = Image("line.png");
+line.h = px(4);
+line.y = oy + screen_h - line.h;
+line.sprite = Sprite();
+line.sprite.SetPosition(ox, line.y, 11);
+line.last = -1;
+
+# ── Animation ───────────────────────────────────────────────────────────────
+fun theme_frame() {
+  logo.sprite.SetOpacity(ui.fade * (0.9 + 0.1 * Math.Sin(frame * 0.0419)));
+  line.w = Math.Int(screen_w * prog.shown);
+  if (line.w != line.last) {
+    line.last = line.w;
+    if (line.w > 1) {
+      line.sprite.SetImage(line.image.Scale(line.w, line.h));
+      line.sprite.SetOpacity(1);
+    }
+  }
+}
+
+ui.box_y = logo.y + logo.image.GetHeight() + px(50);

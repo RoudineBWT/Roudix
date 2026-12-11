@@ -38,6 +38,16 @@ in
       default = "roudix";
     };
 
+    shutdownDelay = lib.mkOption {
+      description = ''
+        Seconds the splash keeps animating before power-off / reboot. A fast
+        shutdown otherwise stops Plymouth almost at once, leaving a frozen
+        frame on screen. 0 disables the delay.
+      '';
+      type = lib.types.ints.unsigned;
+      default = 10;
+    };
+
     quiet = lib.mkOption {
       description = ''
         Hide kernel / initrd messages during boot so the splash is not drawn
@@ -56,6 +66,16 @@ in
       theme = cfg.theme;
       themePackages = [ roudixPlymouth ];
     };
+
+    # Appended after the upstream "plymouth show-splash": systemd waits for these
+    # units before it powers off, so the animation has time to play.
+    systemd.services = lib.mkIf (cfg.shutdownDelay > 0) (lib.genAttrs
+      [ "plymouth-poweroff" "plymouth-reboot" "plymouth-halt" ]
+      (_: {
+        serviceConfig.ExecStartPost = [
+          "${pkgs.coreutils}/bin/sleep ${toString cfg.shutdownDelay}"
+        ];
+      }));
 
     boot.consoleLogLevel = lib.mkIf cfg.quiet (lib.mkDefault 0);
     boot.kernelParams = lib.mkIf cfg.quiet [ "quiet" "udev.log_level=3" ];

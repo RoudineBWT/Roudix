@@ -120,12 +120,9 @@ def _mark_detected(pairs, detected_value):
 
 
 def _shells(desktop=None):
-    # Umbriel only has Noctalia support so far; Caelestia's setup is
-    # Hyprland-specific (its Quickshell config assumes Hyprland's IPC), so it
-    # only makes sense to offer it there. Niri/MangoWC get Noctalia + DMS.
-    if desktop == "umbriel":
-        return [("noctalia", tr("Noctalia — default shell"))]
-
+    # Caelestia's setup is Hyprland-specific (its Quickshell config assumes
+    # Hyprland's IPC), so it only makes sense to offer it there.
+    # Niri/MangoWC/Umbriel get Noctalia + DMS.
     base = [
         ("noctalia", tr("Noctalia — default shell")),
         ("dms", "Dux Shell — Material 3"),

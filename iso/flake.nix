@@ -6,9 +6,15 @@
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
     roudix-installer.url = "path:./roudix-installer";
+    # Same input as the main flake (built by its CI, cached on roudix.cachix.org).
+    roudix-icon-theme.url = "github:RoudineBWT/roudix-icon-theme";
+    roudix-wallpapers = {
+      url = "github:RoudineBWT/roudix-wallpapers";
+      flake = false;
+    };
   };
 
-  outputs = { self, nixpkgs, disko, roudix-installer }:
+  outputs = { self, nixpkgs, disko, roudix-installer, roudix-wallpapers, roudix-icon-theme }:
     let
       system = "x86_64-linux";
     in
@@ -19,12 +25,12 @@
           # ./roudix-cfg is the main repo, embedded here by the workflow's
           # rsync — pkgs/roudix-branding lives at the repo root, not under
           # iso/, hence the path through roudix-cfg.
-          roudixBranding = nixpkgs.legacyPackages.${system}.callPackage ./roudix-cfg/pkgs/roudix-branding {};
+          roudixBranding = nixpkgs.legacyPackages.${system}.callPackage ./roudix-cfg/pkgs/roudix-branding { wallpapers = "${roudix-wallpapers}/wallpapers"; };
           # gnome.nix also needs the Roudix cursor theme (pkgs/roudix-cursor).
           roudix-cursor = nixpkgs.legacyPackages.${system}.callPackage ./roudix-cfg/pkgs/roudix-cursor {};
           # icon-theme.nix (imported through branding.nix) lists the Roudix icon
-          # theme among the curated choices (pkgs/roudix-icon-theme).
-          roudix-icon-theme = nixpkgs.legacyPackages.${system}.callPackage ./roudix-cfg/pkgs/roudix-icon-theme {};
+          # theme among the curated choices (github:RoudineBWT/roudix-icon-theme).
+          roudix-icon-theme = roudix-icon-theme.packages.${system}.default;
           # gnome.nix (imported below) expects an "inputs" arg; empty dummy
           # since we don't need the main flake's inputs here.
           inputs = {};

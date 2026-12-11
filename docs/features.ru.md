@@ -1,4 +1,6 @@
-[English](features.md) · [Français](features.fr.md) · [Español](features.es.md) · [Português (Brasil)](features.pt_BR.md) · **Русский** · [简体中文](features.zh_CN.md) · [हिन्दी](features.hi.md) · [العربية](features.ar.md)
+[🇬🇧](features.md "English") · [🇫🇷](features.fr.md "Français") · [🇪🇸](features.es.md "Español") · [🇧🇷](features.pt_BR.md "Português (Brasil)") · **🇷🇺** · [🇨🇳](features.zh_CN.md "简体中文") · [🇮🇳](features.hi.md "हिन्दी") · [🇸🇦](features.ar.md "العربية")
+
+<img src="../assets/mascot/stickers/pandoudix-gamer.png" align="right" width="110" alt="Pandoudix"/>
 
 # Возможности
 
@@ -190,7 +192,7 @@ Cressida — неофициальный нативный клиент Discord (C
 ## Браузер
 
 - Настраиваемый список браузеров через опцию `roudix.browsers`
-- Поддерживаются `brave`, `helium` (через Roudix-browser — воспроизведение Widevine подключается автоматически через `modules/home/apps/browser/helium-widevine.nix` при выборе `helium`), `vivaldi` (с кодеками ffmpeg), `firefox`, `librewolf`, `chromium` или `[]`, если браузеры не нужны
+- Поддерживаются `brave`, `helium` (через Roudix-browser — Helium сам скачивает Widevine по запросу, когда сайту нужен DRM), `vivaldi` (через Roudix-browser, с проприетарными кодеками и Widevine), `firefox`, `librewolf`, `chromium` или `[]`, если браузеры не нужны
 - Zen Browser доступен отдельно через `roudix.zen.enable = true` (по умолчанию отключён); канал выбирается через `roudix.zen.variant` — `"twilight"` (по умолчанию) или `"beta"`
 
 ## Прочее
