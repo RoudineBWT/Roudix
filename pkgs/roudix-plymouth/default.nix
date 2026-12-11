@@ -20,7 +20,7 @@
 # image is generated here from the logo / mascot (no binary copies to maintain).
 stdenvNoCC.mkDerivation {
   pname = "roudix-plymouth";
-  version = "1.5.0";
+  version = "1.5.1";
 
   src = ../../assets;
 

@@ -55,6 +55,12 @@ fun rnd_next() {
   return rnd.seed / 2147483647.0;
 }
 
+# ── Shutdown / reboot ───────────────────────────────────────────────────────
+# There is no meaningful progress to show when powering off: the progress
+# indicators are hidden, and there is no fade-in (the splash may be very short).
+ui.off = 0;
+if (Plymouth.GetMode() == "shutdown" || Plymouth.GetMode() == "reboot") ui.off = 1;
+
 # ── Time / fade-in ──────────────────────────────────────────────────────────
 frame = 0;
 ui.fade = 0;          # 0 -> 1 over the first 0.8 s, themes multiply it into their opacities
@@ -88,6 +94,7 @@ fun bar_init(xc, y) {
   bar.fill = Image("fill.png");
   bar.track = Sprite(Image("track.png").Scale(bar.w, bar.h));
   bar.track.SetPosition(bar.x, bar.y, 10);
+  if (ui.off == 1) bar.track.SetOpacity(0);
   bar.sprite = Sprite();
   bar.sprite.SetPosition(bar.x, bar.y, 11);
   bar.last = -1;

@@ -1,5 +1,5 @@
 {
-  description = "Roudix";
+  description = "Roudix — NixOS configuration tuned for gaming & creating";
 
   # ── Binary caches ───────────────────────────────────────
   nixConfig = {

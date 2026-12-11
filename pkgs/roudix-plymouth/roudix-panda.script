@@ -11,9 +11,8 @@ pose.sleep = load_w("panda-sleep.png", 320);
 pose.tear = load_w("panda-tear.png", 320);
 
 # Plymouth.GetMode() is "boot", "shutdown", "reboot", "updates"...
-mode = Plymouth.GetMode();
 asleep = 0;
-if (mode == "shutdown" || mode == "reboot") asleep = 1;
+if (ui.off == 1) asleep = 1;
 if (asleep == 1) pose.main = pose.sleep;
 else pose.main = pose.wave;
 

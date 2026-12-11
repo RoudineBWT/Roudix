@@ -124,14 +124,14 @@ Plymouth.SetHideMessageFunction(hide_message_callback);
 
 # ── Main loop (~50 times per second) ────────────────────────────────────────
 fun progress_callback(duration, progress) {
-  if (progress > prog.target) prog.target = progress;
+  if (ui.off == 0 && progress > prog.target) prog.target = progress;
 }
 Plymouth.SetBootProgressFunction(progress_callback);
 
 fun refresh_callback() {
   frame++;
   ui.fade = frame / 40.0;
-  if (ui.fade > 1) ui.fade = 1;
+  if (ui.fade > 1 || ui.off == 1) ui.fade = 1;
   prog.shown = prog.shown + (prog.target - prog.shown) * 0.05;
   theme_frame();
 }

@@ -4,10 +4,12 @@
 <img src="assets/logo/roudix-logo.png" width="250"/>
 
 # Roudix
-### Configuration NixOS (Unstable) — Plusieurs compositeurs Wayland (hyprland, niri, mangowc et umbriel) · Gnome et KDE · Kernel CachyOS
+### NixOS, optimisé pour jouer et créer — ton bureau, ton kernel, tes règles.
+
+<sub>8 bureaux · Kernel CachyOS · Gaming Mode · outils de personnalisation graphiques</sub>
 
 ![NixOS](https://img.shields.io/badge/NixOS-unstable-5277C3?style=for-the-badge&logo=nixos&logoColor=white)
-![Wayland](https://img.shields.io/badge/Wayland-Niri%20%2F%20Hyprland-FFB800?style=for-the-badge&logo=wayland&logoColor=black)
+![Wayland](https://img.shields.io/badge/Wayland-Niri%20%2F%20Hyprland%20%2F%20MangoWC%20%2F%20Umbriel-FFB800?style=for-the-badge&logo=wayland&logoColor=black)
 ![Kernel](https://img.shields.io/badge/Kernel-CachyOS-FF4500?style=for-the-badge&logo=linux&logoColor=white)
 
 <br/>
@@ -205,3 +207,19 @@ L'installeur est traduit avec gettext — voir [Installeur › Traductions](iso/
 ## Licence
    MIT — Voir [LICENSE](LICENSE). Le Roudix Store est soumis exclusivement à la licence GPL-2.0, et certains
    fichiers provenant de tiers conservent leurs propres licences : voir [THIRD_PARTY.md](THIRD_PARTY.md).
+
+---
+
+<div align="center">
+
+<img src="assets/mascot/stickers/pandoudix-sleepy.png" alt="Pandoudix — Sleepy" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-bonjour.png" alt="Pandoudix — Hello" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-miam.png" alt="Pandoudix — Yum" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-gamer.png" alt="Pandoudix — Gamer" width="190"/>
+<br/>
+<img src="assets/mascot/stickers/pandoudix-confus.png" alt="Pandoudix — Confused" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-fete.png" alt="Pandoudix — Party" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-timide.png" alt="Pandoudix — Shy" width="190"/>
+<img src="assets/mascot/stickers/pandoudix-cozy.png" alt="Pandoudix — Cozy" width="190"/>
+
+</div>

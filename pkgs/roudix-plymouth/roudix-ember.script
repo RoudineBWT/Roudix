@@ -72,11 +72,11 @@ fun theme_frame() {
     if (v < 0) v = 0;
     if (v > 1) v = 1;
     tick.lit[t].SetOpacity(v * ui.fade);
-    tick.dim[t].SetOpacity(ui.fade);
+    tick.dim[t].SetOpacity(ui.fade * (1 - ui.off));    # no ring on shutdown
   }
 
   # Glow: grows with the progress, breathes on top.
-  glow.sprite.SetOpacity((0.30 + 0.45 * prog.shown + 0.15 * Math.Sin(frame * 0.0419)) * ui.fade);
+  glow.sprite.SetOpacity((0.30 + 0.30 * ui.off + 0.45 * prog.shown + 0.15 * Math.Sin(frame * 0.0419)) * ui.fade);
 
   # Logo: slow turn (one 60-degree step = 3.3 s, one full turn ~ 20 s).
   logo.sprite.SetOpacity(ui.fade);
