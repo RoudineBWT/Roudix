@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+---
+
+## [2026.12.11] - 2026-12-11
+
 ### ✨ Added
 
 - **Gaming Mode autostart, and COSMIC support for the Gaming Mode session** · `roudix.gaming.gamescopeSession.autoStart` (default `false`): Steam Deck behavior, boots straight into Gaming Mode with no login screen. The "Steam (Gaming Mode)" session on the login screen is unchanged and still works the same. niri/umbriel/Hyprland/MangoWC/COSMIC use greetd's `initial_session` (noctalia-greeter, dms-greeter and cosmic-greeter all run on greetd), GNOME and KDE use `services.displayManager.autoLogin` with `defaultSession` set to the Gaming Mode session. Autologin only fires once per boot: logging out of the desktop, or gamescope failing 3 times in a row, lands on the normal login screen. Warns if set without `gamescopeSession.enable`. Also in **Roudix Customizer → Gaming** and in **roudix-installer** (GUI and terminal): two new switches, the Gaming Mode session and the autostart, shown with gaming on a desktop that supports it (not Cinnamon / COSMIC, nor the Cinnamon forced on old GPUs); autostart is only written together with the session. Translations added in the installer and the Customizer.
