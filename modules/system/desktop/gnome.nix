@@ -6,7 +6,10 @@ let
   # ── Default enabled UUIDs ──────────────────────────────────────────────
   defaultEnabledUUIDs = [
     "appindicatorsupport@rgcjonas.gmail.com"
-    "arcmenu@arcmenu.com"
+    # "arcmenu@arcmenu.com" — disabled by default: the Activities button of
+    # Dash to Panel is used instead. The package is still installed
+    # (_extensions.nix) and its defaults are kept below, so it can be turned
+    # back on from Extension Manager.
     "caffeine@patapon.info"
     "dash-to-dock@micxgx.gmail.com"
     "dash-to-panel@jderose9.github.com"
@@ -82,6 +85,29 @@ let
   # rebuild never puts this one back. Same family name in gnome.nix,
   # cinnamon.nix, kde.nix and cosmic.nix (kept in sync by hand).
   uiFont = "RoudixSans Nerd Font Propo";
+
+  # ── Dash to Panel: one layout for every screen ────────────────────────
+  # Dash to Panel stores element positions per monitor, looked up as
+  # settings[<vendor-serial id>] || settings[<monitor index>] || fallback
+  # (src/panelSettings.js, getMonitorSetting). There is no wildcard key, so the
+  # same layout is written under the indexes 0..7: any monitor without an entry
+  # of its own (any EDID, VM or not) lands on its index entry and gets this
+  # layout. The Activities button is visible; Show Apps and the taskbar stay
+  # hidden (Dash to Dock + the overview already cover them).
+  d2pElements = [
+    { element = "showAppsButton";   visible = false; position = "stackedTL"; }
+    { element = "activitiesButton"; visible = true;  position = "stackedTL"; }
+    { element = "leftBox";          visible = true;  position = "stackedTL"; }
+    { element = "taskbar";          visible = false; position = "stackedTL"; }
+    { element = "centerBox";        visible = true;  position = "centerMonitor"; }
+    { element = "dateMenu";         visible = true;  position = "centerMonitor"; }
+    { element = "rightBox";         visible = true;  position = "stackedBR"; }
+    { element = "systemMenu";       visible = true;  position = "stackedBR"; }
+    { element = "desktopButton";    visible = true;  position = "stackedBR"; }
+  ];
+  d2pMonitorIndexes = map toString (lib.range 0 7);
+  d2pElementPositions =
+    builtins.toJSON (lib.genAttrs d2pMonitorIndexes (_: d2pElements));
 
   # ── Roudix look & feel, as dconf DEFAULTS ─────────────────────────────
   # Written to the *system* dconf database (/etc/dconf/db/user.d), NOT to
@@ -184,6 +210,8 @@ let
     };
 
     # ── ArcMenu ───────────────────────────────────────────────────────────
+    # Not enabled by default (see defaultEnabledUUIDs). These defaults only
+    # apply if the user turns the extension on.
     "org/gnome/shell/extensions/arcmenu" = {
       custom-menu-button-icon = "/run/current-system/sw/share/icons/hicolor/scalable/apps/roudix-logo.svg";
       custom-menu-button-text = "Roudix";
@@ -244,21 +272,17 @@ let
       appicon-margin = lib.gvariant.mkInt32 (4);
       dot-position = "BOTTOM";
       hotkeys-overlay-combo = "TEMPORARILY";
-      # "RHT-0x00000000" = the physical screen ID these settings were
-      # tuned on by hand. dash-to-panel indexes EVERYTHING per screen,
-      # with no generic "all screens" key — panel-element-positions-
-      # monitors-sync exists on the "element order" side but has a known
-      # bug (upstream #1173) and covers neither position, size, nor
-      # anchors anyway. Workaround: also duplicate under key "0" — a
-      # screen with no usable EDID (VM, most virtual display drivers)
-      # generally falls back to an indexed ID rather than the real
-      # hardware ID. Not 100% guaranteed on every config, but covers the
-      # VM case without breaking anything on real hardware.
+      # Panel size / position / anchor: the schema's own fallbacks are used
+      # (panel-size, panel-position — marked "deprecated" but still read by
+      # v74 when panel-sizes / panel-positions have no entry for a monitor),
+      # so they apply to EVERY screen. panel-anchors defaults to MIDDLE.
+      # Per-monitor values only appear once the user edits a screen in the
+      # extension's preferences.
+      panel-size = lib.gvariant.mkInt32 32;
+      panel-position = "TOP";
+      # Element order/visibility: see d2pElements above (Activities visible).
       panel-element-positions-monitors-sync = true;
-      panel-anchors = ''{"RHT-0x00000000":"MIDDLE","0":"MIDDLE"}'';
-      panel-element-positions = ''{"RHT-0x00000000":[{"element":"showAppsButton","visible":false,"position":"stackedTL"},{"element":"activitiesButton","visible":false,"position":"stackedTL"},{"element":"leftBox","visible":true,"position":"stackedTL"},{"element":"taskbar","visible":false,"position":"stackedTL"},{"element":"centerBox","visible":true,"position":"centerMonitor"},{"element":"dateMenu","visible":true,"position":"centerMonitor"},{"element":"rightBox","visible":true,"position":"stackedBR"},{"element":"systemMenu","visible":true,"position":"stackedBR"},{"element":"desktopButton","visible":true,"position":"stackedBR"}],"0":[{"element":"showAppsButton","visible":false,"position":"stackedTL"},{"element":"activitiesButton","visible":false,"position":"stackedTL"},{"element":"leftBox","visible":true,"position":"stackedTL"},{"element":"taskbar","visible":false,"position":"stackedTL"},{"element":"centerBox","visible":true,"position":"centerMonitor"},{"element":"dateMenu","visible":true,"position":"centerMonitor"},{"element":"rightBox","visible":true,"position":"stackedBR"},{"element":"systemMenu","visible":true,"position":"stackedBR"},{"element":"desktopButton","visible":true,"position":"stackedBR"}]}'';
-      panel-positions = ''{"RHT-0x00000000":"TOP","0":"TOP"}'';
-      panel-sizes = ''{"RHT-0x00000000":32,"0":32}'';
+      panel-element-positions = d2pElementPositions;
       stockgs-keep-dash = true;
       window-preview-title-position = "TOP";
     };

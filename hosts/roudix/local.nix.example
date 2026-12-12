@@ -363,12 +363,12 @@
   #
   # Disable a default extension — pass its UUID (the string identifier):
   # roudix.gnome.disabledExtensions = [
-  #   "arcmenu@arcmenu.com"   # <-- UUID, not the package name
+  #   "dash-to-dock@micxgx.gmail.com"   # <-- UUID, not the package name
   # ];
   #
-  # You can combine both — e.g. swap ArcMenu for another launcher:
+  # You can combine both — e.g. add one extension and disable another:
   # roudix.gnome.extraExtensions = with pkgs.gnomeExtensions; [ pop-shell ];
-  # roudix.gnome.disabledExtensions = [ "arcmenu@arcmenu.com" ];
+  # roudix.gnome.disabledExtensions = [ "Vitals@CoreCoding.com" ];
 
   # ── KDE Login Screen wallpaper ────────────────────────────────────────────
   # Only used when roudix.desktop.type = "kde"

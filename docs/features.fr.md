@@ -110,8 +110,8 @@
 ## Bureau (GNOME)
 
 - GNOME (suit la branche nixos-unstable)
-- Ensemble d'extensions sélectionné (flou, tuilage, vitals, arcmenu...) — activées via dconf
-- ArcMenu avec le logo Roudix comme icône du bouton menu
+- Ensemble d'extensions sélectionné (flou, tuilage, vitals...) — activées via dconf
+- Barre Dash to Panel en haut avec le bouton Activités de GNOME, identique sur tous les écrans (ArcMenu est installé mais désactivé par défaut)
 - Débloatage via `environment.gnome.excludePackages`
 - Thème d'icônes Papirus-Roudix (Papirus-Dark avec dossiers aux couleurs de Roudix — voir `roudix.iconTheme`)
 - Thème GTK adw-gtk3-dark (mode sombre par défaut)
