@@ -24,10 +24,19 @@
 - **Location guess** · language, timezone and keyboard answers are pre-filled from the keyboard the live session booted with, then from the country (public IP lookup, 3 s, silent on failure; Belgium / Switzerland / Canada split by region). On an installed NixOS the system's own settings are used and nothing goes on the network. Opt out with `--no-geoip` or `ROUDIX_NO_GEOIP=1`. More timezones, locales and keyboard layouts are offered.
 - **ISO GRUB wallpaper** · the live ISO's GRUB menu has its own background, `iso/roudix-grub-wallpaper.png` (replace it with any 16:9 PNG; `scripts/gen-iso-grub-wallpaper.py` makes the default).
 - **TPM 2.0 and Secure Boot in vm-curator** · with `roudix.virtualization.vmCurator.enable`, `swtpm` is now installed and the Secure Boot firmware (`OVMFFull`: SMM, TPM2, Microsoft keys enrolled) is linked in `/usr/share/OVMF/` under the names vm-curator looks for. Turn on **TPM 2.0** in the vm-curator creation wizard (or use a Windows 11 profile): it starts `swtpm` and boots with Secure Boot on (q35, `smm=on`). Other UEFI VMs keep the plain OVMF.
+- **Hibernation with a swap file, for existing installs** · new `roudix.boot.hibernation.swapFile.{enable,size,path,resumeOffset}` options, for systems installed without a swap partition (needs `roudix.boot.hibernation.enable`; `size` in GiB, default 16, at least your RAM; default path `/var/lib/swapfile`). It takes two rebuilds: the first creates the file, then `sudo roudix-hibernation offset` prints the number to put in `resumeOffset` before rebuilding again (a warning reminds you while it is missing). `sudo roudix-hibernation status` shows the resume device, the offset and the active swaps. The steps are in the `local.nix.example` of both hosts.
+- **MangoHud FPS limits and GPU / CPU labels** · `roudix.gaming.mangohud.fpsLimits` (default `[ 240 165 120 60 30 ]`, cycled with `Shift_L+F1`, the first one applies at launch, `0` = unlimited, `[ ]` = no limiter), `gpuText` and `cpuText`. All three can be edited in **Roudix Customizer → Gaming**.
 
 ### 🔄 Changed
 
 - **Default wallpaper** · **Roudix Vitrail** (`roudix-vitrail.png`, the red panda in an amber stained-glass window) replaces Roudix Amber Repose on GNOME, KDE (desktop and Plasma login), COSMIC, Cinnamon/LightDM and the live ISO. Amber Repose stays available in the picker. New KDE package `RoudixVitrail` in `roudix-branding`.
+- **Boot menu backgrounds** · new art for the Limine wallpaper (16:9, 16:10, 21:9 and 4:3) and for the live ISO's syslinux splash.
+- **MangoHud overlay labels** · the hardcoded `RX 7900 XT` and `I5 13600KF` labels are gone: the overlay shows `GPU` / `CPU` unless you set `gpuText` / `cpuText`.
+- **Installer translations** · the new installer texts are translated (French, Spanish, Portuguese (Brazil), Russian, Chinese, Hindi and Arabic).
+
+### 🗑️ Removed
+
+- **GNOME** · the Open Bar extension is no longer installed.
 
 ---
 
@@ -40,8 +49,12 @@
 - Nine more wallpapers, **Roudix Forge**, **Kirigami**, **Amber**, **Relic**, **Basalt**, **Vortex**, **Honey**, **Filament** and **Dawn** (`roudix-<name>.png`, 2560×1440: the Roudix emblem in metal, paper, glass and stone, plus abstract ribbons and waves in the orange/cream palette), in the GNOME picker and as KDE wallpapers (`RoudixForge`, `RoudixKirigami`, `RoudixAmber`, `RoudixRelic`, `RoudixBasalt`, `RoudixVortex`, `RoudixHoney`, `RoudixFilament`, `RoudixDawn`). Same dark orange palette; none is the default.
 - Five more wallpapers, **Roudix Rooftop**, **Charge**, **Hero**, **Ready** and **Harvest** (`roudix-<name>.png`, 2560×1440, upscaled with Real-ESRGAN: the Roudix red panda in a comic-book style on a skyline, running, pointing and ready to fight, plus an autumn paper-craft emblem), in the GNOME picker and as KDE wallpapers (`RoudixRooftop`, `RoudixCharge`, `RoudixHero`, `RoudixReady`, `RoudixHarvest`). They live in [`roudix-wallpapers`](https://github.com/RoudineBWT/roudix-wallpapers) and are also listed in `roudix-branding`. None is the default.
 - **Umbriel** · Dux Shell (`roudix.desktop.shell = "dms"`) is now an alternative to Noctalia: DMS keybinds (`_binds-dms.nix`) and layer rules (`_rules-dms.nix`), Noctalia-only binds moved to `_binds-noctalia.nix`, `noctalia` autostart only with Noctalia, and `roudix-shell-switch` available on Umbriel. Effects that follow the Noctalia palette print a warning with DMS. The login screen stays noctalia-greeter (dms-greeter has no Umbriel session).
+- **Roudix-Noctalia icon theme** · `roudix.iconTheme = "roudix-noctalia"` follows the live Noctalia palette on niri, Hyprland, MangoWC and Umbriel (elsewhere it falls back to the static **Roudix** theme).
+- **Icons for your installed apps** · with a Roudix icon theme, a user service (`roudix-icons-regen`) draws the apps the static theme does not have, plus the Roudix-Tinted / -Themed / -Color variants, at login and when apps are installed or removed (`roudix-icons-regen --force` redraws everything).
 
 ### 🔄 Changed
+
+- **COSMIC defaults** · Frosted glass is on for the panel, applets, system interface and windows; mouse acceleration is off (flat profile, the touchpad is unchanged); Settings → Appearance shows the Roudix icon theme and interface font; the default wallpaper is also set for COSMIC 1.12's separate dark and light configs. Your own changes in Settings still win.
 
 - **Vivaldi now comes from Roudix-browser** (`vivaldi-stable`): it follows new stable releases without waiting for nixpkgs, with proprietary codecs and Widevine built into the browser (the codecs package was installed next to it, but not wired into it). `roudix.browsers = [ "vivaldi" ]` is unchanged.
 
