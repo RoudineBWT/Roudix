@@ -2492,3 +2492,7 @@ msgstr "<span color='red'>✗ अप्रत्याशित त्रुट�
 #~ msgstr ""
 #~ "Bazzite का OGC कर्नेल — Universal Blue की कुंजी एक बार दर्ज करनी होगी (sudo "
 #~ "eacnix-enroll-mok)"
+
+#: roudix-switcher.py
+msgid "Dux Shell's file manager"
+msgstr "Dux Shell का फ़ाइल मैनेजर"

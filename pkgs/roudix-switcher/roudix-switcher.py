@@ -461,9 +461,16 @@ FILE_MANAGER_LUCIOLE = [
 ]
 
 
+# Same idea for Dux Files, only offered with the DMS shell.
+FILE_MANAGER_DUX = [
+    {"id": "dux-files", "name": "Dux Files", "subtitle": tr("Dux Shell's file manager"), "icon": "dux-files.svg"},
+]
+
+
 def file_managers_for_shell(shell_id: str) -> list:
     """Return the file manager list appropriate for the given graphical shell."""
-    return FILE_MANAGERS + (FILE_MANAGER_LUCIOLE if shell_id == "noctalia" else [])
+    extra = {"noctalia": FILE_MANAGER_LUCIOLE, "dms": FILE_MANAGER_DUX}
+    return FILE_MANAGERS + extra.get(shell_id, [])
 
 # ── Default apps (xdg mime associations) ──────────────────────────────────────
 # roudix.defaultApps.* (modules/system/apps/default-apps.nix). Only meaningful on
@@ -4814,7 +4821,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
     def _on_shell_selected(self):
         """Shell changed: refresh the flake-version switch and the file
-        managers that depend on the shell (Luciole needs Noctalia)."""
+        managers that depend on the shell (Luciole needs Noctalia, Dux Files DMS)."""
         self._update_latest_shell_row()
         self._sync_filemanager_items()
         self._update_noctalia_visibility()

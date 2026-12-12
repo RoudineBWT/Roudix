@@ -2430,3 +2430,7 @@ msgstr "<span color='red'>✗ 意外错误：{markup_escape_text}</span>"
 #~ msgstr ""
 #~ "Bazzite OGC 内核 — 需要先注册一次 Universal Blue 的密钥（sudo eacnix-"
 #~ "enroll-mok）"
+
+#: roudix-switcher.py
+msgid "Dux Shell's file manager"
+msgstr "Dux Shell 的文件管理器"

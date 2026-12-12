@@ -173,6 +173,9 @@ def _file_managers(shell=None):
     # roudix.desktop.shell = "noctalia").
     if shell == "noctalia":
         base = base + [("luciole", tr("Luciole — Noctalia, native Wayland"))]
+    # Same for Dux Files with the DMS shell.
+    if shell == "dms":
+        base = base + [("dux-files", tr("Dux Files — Dux Shell"))]
     return base
 
 

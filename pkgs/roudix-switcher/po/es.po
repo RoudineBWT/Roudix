@@ -2561,3 +2561,7 @@ msgstr "<span color='red'>✗ Error inesperado: {markup_escape_text}</span>"
 #~ msgstr ""
 #~ "Kernel OGC de Bazzite — la clave de Universal Blue debe registrarse una "
 #~ "vez (sudo eacnix-enroll-mok)"
+
+#: roudix-switcher.py
+msgid "Dux Shell's file manager"
+msgstr "Gestor de archivos de Dux Shell"

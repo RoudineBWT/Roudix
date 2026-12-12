@@ -190,6 +190,7 @@ roudix/
 | roudix-icon-theme | [RoudineBWT/Roudix-icon-theme](https://github.com/RoudineBWT/Roudix-icon-theme) — temas de ícones nativos do Roudix |
 | roudix-wallpapers | [RoudineBWT/roudix-wallpapers](https://github.com/RoudineBWT/roudix-wallpapers) — todos os papéis de parede |
 | luciole | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) — gerenciador de arquivos do Noctalia |
+| dux-files | [duxlabs-dev/dux-files](https://github.com/duxlabs-dev/dux-files) — gerenciador de arquivos do Dux Shell |
 | bedrock-on-linux | [Wyze3306/BedrockOnLinux](https://github.com/Wyze3306/BedrockOnLinux) — somente com `roudix.gaming.apps.bedrock.enable` |
 | lanzaboote | [nix-community/lanzaboote](https://github.com/nix-community/lanzaboote) — Secure Boot com systemd-boot |
 | roudix-eac | [RoudineBWT/roudix-eac](https://github.com/RoudineBWT/roudix-eac) — commit fixado, usado somente com `roudix.boot.eac.enable` |

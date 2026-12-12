@@ -6,12 +6,17 @@
 { lib, osConfig, ... }:
 let
   isNoctalia = (osConfig.roudix.desktop.shell or "noctalia") == "noctalia";
+  isDms = (osConfig.roudix.desktop.shell or "noctalia") == "dms";
   terminalCmd = osConfig.roudix.terminal or "ghostty";
 in
 {
   programs.umbriel.settings = {
   general = {
-    autostart = lib.optional isNoctalia "noctalia" ++ [ "discord" ];
+    # DMS goes through its systemd user service (not `dms run`): starting an
+    # already running unit does nothing, so it can't be launched twice.
+    autostart = lib.optional isNoctalia "noctalia"
+      ++ lib.optional isDms "systemctl --user start dms.service"
+      ++ [ "discord" ];
     # Xwayland is native now (wlroots' Xwayland, started lazily on the first
     # X11 client; umbriel 16d50317 replaced xwayland-satellite) and needs the
     # `Xwayland` binary on PATH: the flake package wraps it, and `xwayland`

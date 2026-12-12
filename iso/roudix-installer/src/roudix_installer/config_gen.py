@@ -142,6 +142,8 @@ def _file_manager_value(state: InstallState) -> str:
     never write that pair, whatever the state was seeded or left with."""
     if state.file_manager == "luciole" and state.desktop_shell != "noctalia":
         return "nautilus"
+    if state.file_manager == "dux-files" and state.desktop_shell != "dms":
+        return "nautilus"
     return state.file_manager
 
 

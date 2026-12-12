@@ -2332,3 +2332,7 @@ msgstr ""
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr ""
+
+#: roudix-switcher.py
+msgid "Dux Shell's file manager"
+msgstr ""

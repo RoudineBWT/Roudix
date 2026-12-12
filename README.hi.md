@@ -190,6 +190,7 @@ roudix/
 | roudix-icon-theme | [RoudineBWT/Roudix-icon-theme](https://github.com/RoudineBWT/Roudix-icon-theme) — Roudix के नेटिव आइकन थीम |
 | roudix-wallpapers | [RoudineBWT/roudix-wallpapers](https://github.com/RoudineBWT/roudix-wallpapers) — सभी वॉलपेपर |
 | luciole | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) — Noctalia का फ़ाइल मैनेजर |
+| dux-files | [duxlabs-dev/dux-files](https://github.com/duxlabs-dev/dux-files) — Dux Shell का फ़ाइल मैनेजर |
 | bedrock-on-linux | [Wyze3306/BedrockOnLinux](https://github.com/Wyze3306/BedrockOnLinux) — केवल `roudix.gaming.apps.bedrock.enable` के साथ |
 | lanzaboote | [nix-community/lanzaboote](https://github.com/nix-community/lanzaboote) — systemd-boot के साथ Secure Boot |
 | roudix-eac | [RoudineBWT/roudix-eac](https://github.com/RoudineBWT/roudix-eac) — पिन किया हुआ कमिट, केवल `roudix.boot.eac.enable` के साथ उपयोग होता है |

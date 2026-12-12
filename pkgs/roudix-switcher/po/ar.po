@@ -2490,3 +2490,7 @@ msgstr "<span color='red'>✗ خطأ غير متوقع: {markup_escape_text}</sp
 #~ msgstr ""
 #~ "نواة OGC من Bazzite — يجب تسجيل مفتاح Universal Blue مرة واحدة (sudo "
 #~ "eacnix-enroll-mok)"
+
+#: roudix-switcher.py
+msgid "Dux Shell's file manager"
+msgstr "مدير ملفات Dux Shell"

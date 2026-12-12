@@ -190,6 +190,7 @@ roudix/
 | roudix-icon-theme | [RoudineBWT/Roudix-icon-theme](https://github.com/RoudineBWT/Roudix-icon-theme) — Roudix 原生图标主题 |
 | roudix-wallpapers | [RoudineBWT/roudix-wallpapers](https://github.com/RoudineBWT/roudix-wallpapers) — 所有壁纸 |
 | luciole | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) — Noctalia 的文件管理器 |
+| dux-files | [duxlabs-dev/dux-files](https://github.com/duxlabs-dev/dux-files) — Dux Shell 的文件管理器 |
 | bedrock-on-linux | [Wyze3306/BedrockOnLinux](https://github.com/Wyze3306/BedrockOnLinux) — 仅在 `roudix.gaming.apps.bedrock.enable` 时使用 |
 | lanzaboote | [nix-community/lanzaboote](https://github.com/nix-community/lanzaboote) — 搭配 systemd-boot 的 Secure Boot |
 | roudix-eac | [RoudineBWT/roudix-eac](https://github.com/RoudineBWT/roudix-eac) — 固定提交，仅在 `roudix.boot.eac.enable` 时使用 |

@@ -1307,3 +1307,9 @@ msgstr "Подпись GPU в MangoHud"
 
 msgid "MangoHud CPU label"
 msgstr "Подпись CPU в MangoHud"
+
+msgid "Dux Files — Dux Shell"
+msgstr "Dux Files — Dux Shell"
+
+msgid "Dux Shell's file manager"
+msgstr "Файловый менеджер Dux Shell"

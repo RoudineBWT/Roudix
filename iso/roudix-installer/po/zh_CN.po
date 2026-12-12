@@ -2428,3 +2428,7 @@ msgstr "已中止 — 未做任何更改。"
 
 #~ msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
 #~ msgstr "NVIDIA 显卡：Bazzite 已签名的 NVIDIA 模块是经过测试的"
+
+#: src/roudix_installer/choices.py
+msgid "Dux Files — Dux Shell"
+msgstr "Dux Files — Dux Shell"

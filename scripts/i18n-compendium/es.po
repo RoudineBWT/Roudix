@@ -1324,3 +1324,9 @@ msgstr "Etiqueta de GPU de MangoHud"
 
 msgid "MangoHud CPU label"
 msgstr "Etiqueta de CPU de MangoHud"
+
+msgid "Dux Files — Dux Shell"
+msgstr "Dux Files — Dux Shell"
+
+msgid "Dux Shell's file manager"
+msgstr "Gestor de archivos de Dux Shell"

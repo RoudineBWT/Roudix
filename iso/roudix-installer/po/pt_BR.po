@@ -2505,3 +2505,7 @@ msgstr "Cancelado — nada foi alterado."
 #~ msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
 #~ msgstr ""
 #~ "GPU NVIDIA: os módulos NVIDIA assinados do Bazzite são os únicos testados"
+
+#: src/roudix_installer/choices.py
+msgid "Dux Files — Dux Shell"
+msgstr "Dux Files — Dux Shell"

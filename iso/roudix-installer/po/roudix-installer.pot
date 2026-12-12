@@ -2352,3 +2352,7 @@ msgstr ""
 #: src/roudix_installer/tui.py
 msgid "Aborted — nothing was changed."
 msgstr ""
+
+#: src/roudix_installer/choices.py
+msgid "Dux Files — Dux Shell"
+msgstr ""

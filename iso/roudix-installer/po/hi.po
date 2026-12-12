@@ -2458,3 +2458,7 @@ msgstr "रद्द किया गया — कुछ भी नहीं �
 
 #~ msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
 #~ msgstr "NVIDIA GPU: Bazzite के हस्ताक्षरित NVIDIA मॉड्यूल ही परखे गए हैं"
+
+#: src/roudix_installer/choices.py
+msgid "Dux Files — Dux Shell"
+msgstr "Dux Files — Dux Shell"

@@ -32,6 +32,21 @@ let
     meta = removeAttrs pkgs.nemo.meta [ "name" "outputsToInstall" "position" ];
   };
 
+  # Dux Files follows the DMS shell: nixpkgs by default, flake when
+  # roudix.desktop.latest.dms = true.
+  duxFiles =
+    if config.roudix.desktop.latest.dms
+    then inputs.dux-files.packages.${pkgs.stdenv.hostPlatform.system}.default
+    else pkgs.dux-files;
+  # Its binary is `dfiles`, but the compositors launch roudix.fileManager
+  # as-is: this gives them a `dux-files` command.
+  duxFilesLauncher = pkgs.writeShellScriptBin "dux-files" ''
+    if [ "$#" -eq 0 ]; then
+      exec ${duxFiles}/bin/dfiles show
+    fi
+    exec ${duxFiles}/bin/dfiles open "$@"
+  '';
+
   # `command` = the binary actually launched (used by the niri MOD+E bind).
   # The attribute names below already match the real binaries.
   fileManagerDefs = {
@@ -51,11 +66,13 @@ let
     # It is also an Open/Save portal backend, but that stays opt-in
     # (portals.conf), so nothing else is switched here.
     "luciole"    = { package = inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default; command = "luciole"; extras = [ pkgs.gvfs ]; };
+    # Dux Files (Dux Labs). Only valid with roudix.desktop.shell = "dms".
+    "dux-files"  = { package = duxFiles;                  command = "dux-files";  extras = [ duxFilesLauncher pkgs.gvfs ]; };
   };
 
   # Managers that only make sense with a given shell. Everything not listed
   # here works with any shell.
-  shellOnlyFileManagers = { luciole = "noctalia"; };
+  shellOnlyFileManagers = { luciole = "noctalia"; "dux-files" = "dms"; };
   neededShell = shellOnlyFileManagers.${config.roudix.fileManager} or null;
 
   # ── File picker (xdg-desktop-portal FileChooser) per file manager ──────────
@@ -68,6 +85,7 @@ let
   #   dolphin    → xdg-desktop-portal-kde     (KDE/KIO dialog, same as Dolphin's)
   #   luciole    → luciole's own backend      (Open/Save dialogs of Luciole)
   #   pcmanfm-qt → xdg-desktop-portal-lxqt    (libfm-qt dialog, pcmanfm-qt's lib)
+  #   dux-files  → Dux Files' own backend     (D-Bus activated, id "dfiles")
   #   nemo/thunar have no portal backend of their own → GTK picker.
   filePickerDefs = {
     "nautilus"   = { id = "gnome";   portals = [ pkgs.xdg-desktop-portal-gnome ]; };
@@ -76,6 +94,7 @@ let
     "thunar"     = { id = "gtk";     portals = []; };
     "pcmanfm-qt" = { id = "lxqt";    portals = [ pkgs.lxqt.xdg-desktop-portal-lxqt ]; };
     "luciole"    = { id = "luciole"; portals = [ fileManagerDefs.luciole.package ]; };
+    "dux-files"  = { id = "dfiles";  portals = [ duxFiles ]; };
   };
   pickerDef = filePickerDefs.${config.roudix.fileManager};
 in
@@ -93,11 +112,14 @@ in
 
       "luciole" (Noctalia's native Wayland file manager) is only available
       with roudix.desktop.shell = "noctalia".
+      "dux-files" (Dux Files) is only available with
+      roudix.desktop.shell = "dms".
 
       The Open/Save dialog of other apps (xdg-desktop-portal FileChooser)
       follows this choice on niri / hyprland / mangowc / umbriel:
         nautilus → GNOME portal (Nautilus), dolphin → KDE portal,
         luciole → Luciole's own picker, pcmanfm-qt → LXQt portal,
+        dux-files → Dux Files' own picker,
         nemo / thunar → GTK portal (no backend of their own).
       GTK is always kept as a fallback.
     '';
@@ -147,6 +169,10 @@ in
     environment.systemPackages =
       [ fileManagerDefs.${config.roudix.fileManager}.package ]
       ++ fileManagerDefs.${config.roudix.fileManager}.extras;
+
+    # Dux Files' polkit action (copy/move as administrator).
+    environment.pathsToLink =
+      mkIf (config.roudix.fileManager == "dux-files") [ "/share/polkit-1" ];
 
     # Nautilus needs its extension to respect roudix.terminal. Other
     # file managers have their own native mechanism (or no packaged

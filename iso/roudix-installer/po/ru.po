@@ -2491,3 +2491,7 @@ msgstr "Отменено — ничего не изменено."
 #~ msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
 #~ msgstr ""
 #~ "Видеокарта NVIDIA: протестированы подписанные модули NVIDIA от Bazzite"
+
+#: src/roudix_installer/choices.py
+msgid "Dux Files — Dux Shell"
+msgstr "Dux Files — Dux Shell"

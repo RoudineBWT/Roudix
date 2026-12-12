@@ -201,7 +201,7 @@
   roudix.boot.plymouth.theme  = "roudix";   # "roudix" (logo, gentle pulse), "roudix-spin" (logo turning), "roudix-gradient" (gradient + glow), "roudix-ember" (embers + progress ring), "roudix-panda" (Pandoudix: waves on boot, sleeps on shutdown), "roudix-dots", "roudix-orbit", "roudix-sonar" or "roudix-light" (cream background). roudix-switcher shows a preview of each
   roudix.boot.plymouth.quiet  = true;       # hide kernel/initrd messages during boot (false to debug a boot problem)
   roudix.terminal = "ghostty"; # "ghostty", "kitty", "alacritty", "foot" or "wezterm"
-  roudix.fileManager = "nautilus"; # dolphin, thunar, nautilus, nemo, or "luciole" (only with roudix.desktop.shell = "noctalia")
+  roudix.fileManager = "nautilus"; # dolphin, thunar, nautilus, nemo, "luciole" (only with roudix.desktop.shell = "noctalia") or "dux-files" (only with "dms")
   # Default apps on niri / hyprland / mangowc / umbriel (xdg mime: links, folders, videos...).
   # The file manager, video player, mail and torrent clients follow their own option above.
   # roudix.defaultApps.browser    = "firefox";     # one of roudix.browsers, or "zen"; unset = the first browser
