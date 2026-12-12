@@ -26,3 +26,9 @@ __pycache__/
 # Compiled gettext catalogs of the installer (built by scripts/i18n.sh compile / by Nix)
 iso/roudix-installer/src/roudix_installer/locale/
 pkgs/*/locale/
+
+# Live ISO Secure Boot signing: the PRIVATE key must never be committed
+iso-secureboot-keys/
+iso/secureboot/*.key
+iso/secureboot/*.pem
+iso/signed/

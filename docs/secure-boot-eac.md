@@ -5,6 +5,8 @@
 Everything on this page is **opt-in and off by default**. A machine without
 Secure Boot or a TPM keeps working exactly as before.
 
+> Looking for the **live ISO** (booting the installer with Secure Boot on)? See [secure-boot-iso.md](secure-boot-iso.md).
+
 ## Why
 
 Epic's Easy Anti-Cheat Linux v2 (announced 2026-10-14) has no kernel driver.

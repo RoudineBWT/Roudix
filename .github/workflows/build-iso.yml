@@ -54,9 +54,34 @@ jobs:
             --option sandbox false \
             -L
 
+      # Secure Boot signing. Opt-in: set the repository variable ISO_SB_SIGN=true and
+      # the secrets ISO_SB_KEY / ISO_SB_CERT (scripts/gen-iso-secureboot-keys.sh).
+      # Done HERE, after the Nix build, so the private key is never a Nix input and
+      # never reaches the store or a binary cache. See docs/secure-boot-iso.md.
+      - name: Sign ISO for Secure Boot
+        if: vars.ISO_SB_SIGN == 'true'
+        env:
+          ISO_SB_KEY: ${{ secrets.ISO_SB_KEY }}
+          ISO_SB_CERT: ${{ secrets.ISO_SB_CERT }}
+        run: |
+          set -euo pipefail
+          [ -n "$ISO_SB_KEY" ] && [ -n "$ISO_SB_CERT" ] || { echo "::error::ISO_SB_SIGN is true but ISO_SB_KEY / ISO_SB_CERT are not set"; exit 1; }
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xorriso mtools sbsigntool fdisk openssl
+          umask 077
+          keydir="$(mktemp -d "$RUNNER_TEMP/isosb.XXXXXX")"
+          trap 'rm -rf "$keydir"' EXIT
+          printf '%s\n' "$ISO_SB_KEY"  > "$keydir/key.pem"
+          printf '%s\n' "$ISO_SB_CERT" > "$keydir/cert.pem"
+          mkdir -p iso/signed
+          scripts/sign-iso-secureboot.sh \
+            --key "$keydir/key.pem" --cert "$keydir/cert.pem" \
+            "$(readlink -f iso/result/iso/roudix.iso)" iso/signed/roudix.iso
+          echo "ISO_SRC=$(pwd)/iso/signed/roudix.iso" >> "$GITHUB_ENV"
+
       - name: Rename ISO
         run: |
-          ISO_PATH=$(readlink -f iso/result/iso/*.iso)
+          ISO_PATH="${ISO_SRC:-$(readlink -f iso/result/iso/*.iso)}"
           SHORT_SHA=$(git rev-parse --short HEAD)
           ISO_NAME="roudix-${SHORT_SHA}.iso"
           cp "$ISO_PATH" "$ISO_NAME"
