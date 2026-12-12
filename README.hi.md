@@ -16,7 +16,7 @@
 
 | पूर्वावलोकन |
 |:---:|
-| <img src="assets/screenshot/preview-slideshow.webp" alt="Roudix का पूर्वावलोकन स्लाइडशो: Umbriel, GNOME और KDE Plasma" width="900"/> |
+| <img src="assets/screenshot/preview-slideshow.webp" alt="Roudix का पूर्वावलोकन स्लाइडशो: Umbriel, GNOME, KDE Plasma, COSMIC और Cinnamon" width="900"/> |
 
 <sub>निजी कस्टमाइज़ेशन — आपके सेटअप के अनुसार आपका रूप अलग दिखेगा 👀</sub><br/>
 <sub>Wayland कंपोज़िटर को कस्टमाइज़ करना आप पर छोड़ा गया है: Roudix केवल Noctalia, Dux Shell और (केवल Hyprland के लिए) Caelestia का डिफ़ॉल्ट कॉन्फ़िग देता है।</sub>

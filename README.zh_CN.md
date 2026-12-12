@@ -16,7 +16,7 @@
 
 | 预览 |
 |:---:|
-| <img src="assets/screenshot/preview-slideshow.webp" alt="Roudix 预览幻灯片：Umbriel、GNOME 和 KDE Plasma" width="900"/> |
+| <img src="assets/screenshot/preview-slideshow.webp" alt="Roudix 预览幻灯片：Umbriel、GNOME、KDE Plasma、COSMIC 和 Cinnamon" width="900"/> |
 
 <sub>个人定制 — 你的外观会因配置而异 👀</sub><br/>
 <sub>Wayland 合成器留给你自行定制：Roudix 只提供 Noctalia、Dux Shell 以及（仅 Hyprland）Caelestia 的默认配置。</sub>

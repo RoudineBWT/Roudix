@@ -1,0 +1,142 @@
+name: "🔐 Build Roudix ISO (Secure Boot, manual)"
+
+# Optional, manual: builds the live ISO and makes it bootable with UEFI Secure Boot ON
+# (Limine or systemd-boot, signed with the Roudix ISO key), then uploads it to R2 as
+# roudix-secureboot-<sha>.iso (+ roudix-secureboot-latest.iso). It is NOT attached to the GitHub
+# release and does not touch roudix-latest.iso: the standard ISO of "Build Roudix ISO" stays the
+# recommended one (Setup Mode before installing, see docs/secure-boot-iso.md).
+#
+# Needs the secrets ISO_SB_KEY / ISO_SB_CERT (scripts/gen-iso-secureboot-keys.sh) next to the
+# R2 secrets the standard workflow already uses. The signing is done AFTER the Nix build, so the
+# private key is never a Nix input and never reaches the store or a binary cache.
+
+on:
+  workflow_dispatch:
+    inputs:
+      loader:
+        description: "Loader that replaces GRUB on the ISO (GRUB cannot boot a kernel under Secure Boot without shim)"
+        type: choice
+        options:
+          - limine
+          - systemd-boot
+        default: limine
+
+jobs:
+  build-iso-secureboot:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /opt/ghc
+          sudo rm -rf /opt/hostedtoolcache
+          sudo rm -rf /usr/local/share/boost
+          sudo docker image prune -af || true
+          df -h
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@v3
+
+      - name: Prepare roudix-cfg (embed main flake into ISO)
+        run: |
+          mkdir -p iso/roudix-cfg
+          rsync -av \
+            --exclude='iso/' \
+            --exclude='.git/' \
+            --exclude='result' \
+            . iso/roudix-cfg/
+
+      - name: Track roudix-cfg in Git (requis par Nix flake)
+        run: |
+          git config user.email "ci@roudix"
+          git config user.name "Roudix CI"
+          git add -f iso/roudix-cfg
+
+      - name: Lock flake inputs (disko + roudix-installer)
+        run: |
+          cd iso
+          nix flake lock --accept-flake-config
+
+      - name: Build ISO
+        run: |
+          cd iso
+          nix build .#packages.x86_64-linux.iso \
+            --accept-flake-config \
+            --option sandbox false \
+            -L
+
+      - name: Sign ISO for Secure Boot
+        env:
+          ISO_SB_KEY: ${{ secrets.ISO_SB_KEY }}
+          ISO_SB_CERT: ${{ secrets.ISO_SB_CERT }}
+          LOADER: ${{ inputs.loader }}
+        run: |
+          set -euo pipefail
+          [ -n "$ISO_SB_KEY" ] && [ -n "$ISO_SB_CERT" ] || { echo "::error::secrets ISO_SB_KEY / ISO_SB_CERT are not set"; exit 1; }
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xorriso mtools dosfstools sbsigntool fdisk openssl
+          # The loader comes from the same nixpkgs as the ISO.
+          loader_args=()
+          case "$LOADER" in
+            limine)
+              for p in $(nix build --inputs-from ./iso nixpkgs#limine --no-link --print-out-paths); do
+                if [ -x "$p/bin/limine" ] && [ -f "$p/share/limine/BOOTX64.EFI" ]; then
+                  loader_args=(--limine-efi "$p/share/limine/BOOTX64.EFI" --limine-cli "$p/bin/limine"); break
+                fi
+              done ;;
+            systemd-boot)
+              for p in $(nix build --inputs-from ./iso nixpkgs#systemd --no-link --print-out-paths); do
+                f="$(find "$p/lib/systemd/boot/efi" -name systemd-bootx64.efi 2>/dev/null | head -1)"
+                if [ -n "$f" ]; then loader_args=(--systemd-boot "$f"); break; fi
+              done ;;
+            *) echo "::error::unknown loader '$LOADER'"; exit 1 ;;
+          esac
+          [ "${#loader_args[@]}" -gt 0 ] || { echo "::error::could not find the $LOADER EFI binary in nixpkgs"; exit 1; }
+          umask 077
+          keydir="$(mktemp -d "$RUNNER_TEMP/isosb.XXXXXX")"
+          trap 'rm -rf "$keydir"' EXIT
+          printf '%s\n' "$ISO_SB_KEY"  > "$keydir/key.pem"
+          printf '%s\n' "$ISO_SB_CERT" > "$keydir/cert.pem"
+          mkdir -p iso/signed
+          scripts/sign-iso-secureboot.sh \
+            --key "$keydir/key.pem" --cert "$keydir/cert.pem" \
+            "${loader_args[@]}" \
+            "$(readlink -f iso/result/iso/*.iso)" iso/signed/roudix.iso
+          SB_NAME="roudix-secureboot-$(git rev-parse --short HEAD).iso"
+          mv iso/signed/roudix.iso "$SB_NAME"
+          echo "SB_NAME=$SB_NAME" >> "$GITHUB_ENV"
+          echo "SB_PATH=$(pwd)/$SB_NAME" >> "$GITHUB_ENV"
+
+      - name: Upload the Secure Boot ISO to R2
+        run: |
+          aws configure set aws_access_key_id "${{ secrets.R2_ACCESS_KEY_ID }}"
+          aws configure set aws_secret_access_key "${{ secrets.R2_SECRET_ACCESS_KEY }}"
+          aws configure set default.region auto
+          B="${{ secrets.R2_BUCKET_NAME }}"
+          EP="https://${{ secrets.CF_ACCOUNT_ID }}.r2.cloudflarestorage.com"
+          # older signed ISOs go, the stable link stays until it is replaced below
+          aws s3 rm "s3://$B/" --recursive --exclude "*" --include "roudix-secureboot-*.iso" \
+            --exclude "roudix-secureboot-latest.iso" --endpoint-url "$EP"
+          aws s3 cp "$SB_PATH" "s3://$B/$SB_NAME" --endpoint-url "$EP"
+          # R2 does not implement GetObjectTagging, which `aws s3 cp` calls to copy tags
+          aws s3 cp "s3://$B/$SB_NAME" "s3://$B/roudix-secureboot-latest.iso" \
+            --copy-props none --endpoint-url "$EP"
+
+      - name: Publish download link in job summary
+        run: |
+          {
+            echo "### 🔐 ISO Roudix Secure Boot (${{ inputs.loader }})"
+            echo ""
+            echo "[$SB_NAME](${{ vars.R2_PUBLIC_URL }}/$SB_NAME)"
+            echo ""
+            echo "Lien stable : [roudix-secureboot-latest.iso](${{ vars.R2_PUBLIC_URL }}/roudix-secureboot-latest.iso)"
+            echo ""
+            echo "Le firmware doit faire confiance au certificat Roudix (\`ROUDIX-SECURE-BOOT.cer\` à la racine de l'ISO) : voir docs/secure-boot-iso.md. L'ISO standard reste la recommandée (Setup Mode avant l'installation)."
+          } >> "$GITHUB_STEP_SUMMARY"

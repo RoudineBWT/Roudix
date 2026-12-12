@@ -19,7 +19,7 @@
 
 ### ✨ Added
 
-- **Secure Boot for the live ISO** · the ISO's GRUB is built with `--disable-shim-lock` (`iso/secure-boot.nix`) and `scripts/sign-iso-secureboot.sh` signs GRUB and the kernels with a Roudix key after the Nix build (opt-in in `build-iso.yml`: variable `ISO_SB_SIGN`, secrets `ISO_SB_KEY` / `ISO_SB_CERT`; keys from `scripts/gen-iso-secureboot-keys.sh`). The firmware must trust the Roudix certificate once (shipped on the ISO as `ROUDIX-SECURE-BOOT.cer`). Untested on hardware: see `docs/secure-boot-iso.md`.
+- **Secure Boot for the live ISO** · `scripts/sign-iso-secureboot.sh` turns the built ISO into one that boots with Secure Boot ON: it replaces the GRUB EFI image (GRUB cannot boot a kernel under Secure Boot without shim, even built with `--disable-shim-lock`) by **Limine** (default: signed, config hash enrolled, kernel and initrd checked by BLAKE2B, ISO wallpaper) or **systemd-boot** (signed, signed kernels), keeping the menu entries of the Nix build. Optional and manual: workflow `build-iso-secureboot.yml` (secrets `ISO_SB_KEY` / `ISO_SB_CERT`, keys from `scripts/gen-iso-secureboot-keys.sh`; the loader is a choice of the run); the regular ISO is unchanged and stays the recommended one (Setup Mode before installing). The firmware must trust the Roudix certificate once (shipped on the ISO as `ROUDIX-SECURE-BOOT.cer`). Tested in VMs: see `docs/secure-boot-iso.md`.
 - **XFS in the installer** · new root filesystem choice next to ext4 and btrfs (GTK and terminal wizards). `/boot` stays FAT, so the bootloader never reads XFS. `xfsprogs` is on the live ISO.
 - **Hibernation next to zram** · the disk step has a *Hibernation* switch (and a matching question in manual mode). It creates a swap partition at least as big as the RAM **without** random encryption (a random key would make the image unreadable after reboot), writes `roudix.boot.hibernation.enable = true`, and makes sure the swap is listed in `hardware-configuration.nix`. zram keeps priority 100 and stays the first swap in use; the disk swap only takes the overflow and the hibernation image.
 - **Location guess** · language, timezone and keyboard answers are pre-filled from the keyboard the live session booted with, then from the country (public IP lookup, 3 s, silent on failure; Belgium / Switzerland / Canada split by region). On an installed NixOS the system's own settings are used and nothing goes on the network. Opt out with `--no-geoip` or `ROUDIX_NO_GEOIP=1`. More timezones, locales and keyboard layouts are offered.
@@ -336,9 +336,11 @@
   `roudix-kitsune.png` (hue-remapped), the `*-mocha` / `sakura-roudix` Umbriel
   presets (names kept, colours now Roudix), Hyprland `colors.lua` and GTK (adw-gtk3) accent/surfaces now follow
   `assets/palette/Roudix.json`.
-- README preview is now a slideshow (animated WebP: Umbriel, GNOME, KDE Plasma)
-  built by `scripts/gen-preview-slideshow.py`; `assets/screenshot/preview.png` is
-  now the Umbriel screenshot. The READMEs also state that compositor customization
+- README preview is now a slideshow (animated WebP: 3 Umbriel · Noctalia, GNOME,
+  KDE Plasma, COSMIC, Cinnamon) built by `scripts/gen-preview-slideshow.py`.
+  `assets/screenshot/preview.png` is removed; the desktop screenshots were
+  replaced by new ones (`noctalia-1..3`, `cinnamon` added). The website hero is
+  now a slideshow too, using lighter WebP copies in `assets/screenshot/web/`. The READMEs also state that compositor customization
   is left to the user (Roudix only ships the default Noctalia / DMS / Caelestia configs).
 - Shell packages follow the nixpkgs Dux Labs rename: `pkgs.dux-shell` / `pkgs.dux-greeter` replace the `dms-shell` / `dms-greeter` aliases (evaluation warning). Flake module and option names (`programs.dank-material-shell`, `programs.dms-greeter`) are unchanged upstream.
 - **Caelestia on Hyprland** · volume, mute and mic-mute keys use `wpctl`; the `caelestia:volumeUp` / `volumeDown` / `mute` global shortcuts never existed, so those keys did nothing.

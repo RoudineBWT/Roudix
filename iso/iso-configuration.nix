@@ -1,7 +1,7 @@
 { config, pkgs, lib, modulesPath, roudix-installer, disko, roudixBranding, ... }:
 
 {
-  imports = [ ./branding.nix ./secure-boot.nix ];
+  imports = [ ./branding.nix ];
 
   networking.hostName = "roudix-live";
   system.stateVersion = "26.11";

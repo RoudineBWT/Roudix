@@ -28,8 +28,17 @@ h1{font-size:clamp(34px,6vw,56px);margin:12px 0 8px;line-height:1.1}
 .btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;margin:4px}
 .btn.p{background:var(--pri);color:var(--onpri)}.btn.s{border:1px solid var(--line);color:var(--text)}
 .btn:hover{filter:brightness(1.1)}
-.shot{margin:40px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #0006}
-.shot img{display:block;width:100%}
+.shot{position:relative;margin:40px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #0006;aspect-ratio:16/9;background:var(--card)}
+.shot .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s ease}
+.shot .slide.on{opacity:1}
+.shot .cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(transparent,#000a);color:#fff;font-size:14px}
+.shot .dots{margin-left:auto;display:flex;gap:8px}
+.shot .dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:#fff6;cursor:pointer}
+.shot .dots button[aria-current=true]{background:var(--pri)}
+.shot .nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:#0008;color:#fff;font-size:20px;cursor:pointer;opacity:0;transition:opacity .2s}
+.shot:hover .nav,.shot .nav:focus-visible{opacity:1}
+.shot .nav.prev{left:12px}.shot .nav.next{right:12px}
+@media (prefers-reduced-motion:reduce){.shot .slide{transition:none}}
 section{padding:56px 0}
 h2{font-size:30px;margin:0 0 8px}.lead{color:var(--muted);margin:0 0 28px;max-width:640px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
@@ -72,7 +81,17 @@ footer img{height:70px;display:block;margin:0 auto 8px}
 <p class="sub" data-fr="8 bureaux · Kernel CachyOS · Gaming Mode · outils de personnalisation graphiques" data-en="8 desktops · CachyOS kernel · Gaming Mode · graphical customization tools">8 bureaux · Kernel CachyOS · Gaming Mode · outils de personnalisation graphiques</p>
 <a class="btn p" href="https://pub-4f0391d93cb141a491829b0dc28c73aa.r2.dev/roudix-latest.iso" data-fr="Télécharger l’ISO" data-en="Download the ISO">Télécharger l’ISO</a>
 <a class="btn s" href="https://github.com/RoudineBWT/Roudix">GitHub</a>
-<div class="shot"><img src="assets/screenshot/preview.png" alt="Aperçu de Roudix"></div>
+<div class="shot" id="slideshow" aria-roledescription="carousel" aria-label="Aperçu de Roudix">
+<img class="slide on" src="assets/screenshot/web/noctalia-1.webp" alt="Aperçu de Roudix : Umbriel · Noctalia" data-label="Umbriel · Noctalia">
+<img class="slide" loading="lazy" src="assets/screenshot/web/noctalia-2.webp" alt="Aperçu de Roudix : Umbriel · Noctalia" data-label="Umbriel · Noctalia">
+<img class="slide" loading="lazy" src="assets/screenshot/web/noctalia-3.webp" alt="Aperçu de Roudix : Umbriel · Noctalia" data-label="Umbriel · Noctalia">
+<img class="slide" loading="lazy" src="assets/screenshot/web/gnome.webp" alt="Aperçu de Roudix : GNOME" data-label="GNOME">
+<img class="slide" loading="lazy" src="assets/screenshot/web/kde-plasma.webp" alt="Aperçu de Roudix : KDE Plasma" data-label="KDE Plasma">
+<img class="slide" loading="lazy" src="assets/screenshot/web/cosmic.webp" alt="Aperçu de Roudix : COSMIC" data-label="COSMIC">
+<img class="slide" loading="lazy" src="assets/screenshot/web/cinnamon.webp" alt="Aperçu de Roudix : Cinnamon" data-label="Cinnamon">
+<button class="nav prev" aria-label="Précédent">‹</button><button class="nav next" aria-label="Suivant">›</button>
+<div class="cap"><span class="lbl"></span><span class="dots"></span></div>
+</div>
 </div></header>
 
 <section id="features"><div class="wrap">
@@ -91,11 +110,12 @@ footer img{height:70px;display:block;margin:0 auto 8px}
 
 <section><div class="wrap">
 <h2 data-fr="Aperçu des bureaux" data-en="Desktop preview">Aperçu des bureaux</h2>
-<p class="lead" data-fr="Trois des bureaux proposés par Roudix." data-en="Three of the desktops Roudix offers.">Trois des bureaux proposés par Roudix.</p>
+<p class="lead" data-fr="Quatre des bureaux proposés par Roudix." data-en="Four of the desktops Roudix offers.">Quatre des bureaux proposés par Roudix.</p>
 <div class="gal">
-<figure><img loading="lazy" src="assets/screenshot/gnome.png" alt="GNOME"><figcaption>GNOME</figcaption></figure>
-<figure><img loading="lazy" src="assets/screenshot/kde-plasma.png" alt="KDE Plasma"><figcaption>KDE Plasma</figcaption></figure>
-<figure><img loading="lazy" src="assets/screenshot/cosmic.png" alt="COSMIC"><figcaption>COSMIC</figcaption></figure>
+<figure><img loading="lazy" src="assets/screenshot/web/gnome.webp" alt="GNOME"><figcaption>GNOME</figcaption></figure>
+<figure><img loading="lazy" src="assets/screenshot/web/kde-plasma.webp" alt="KDE Plasma"><figcaption>KDE Plasma</figcaption></figure>
+<figure><img loading="lazy" src="assets/screenshot/web/cosmic.webp" alt="COSMIC"><figcaption>COSMIC</figcaption></figure>
+<figure><img loading="lazy" src="assets/screenshot/web/cinnamon.webp" alt="Cinnamon"><figcaption>Cinnamon</figcaption></figure>
 </div></div></section>
 
 <section><div class="wrap">
@@ -168,6 +188,22 @@ footer img{height:70px;display:block;margin:0 auto 8px}
   var s=null;try{s=localStorage.getItem('roudix-lang')}catch(e){}
   var l=s||((navigator.language||'fr').slice(0,2)==='fr'?'fr':'en');
   if(l!=='fr')set(l);
+})();
+</script>
+<script>
+(function(){
+var box=document.getElementById('slideshow');if(!box)return;
+var sl=box.querySelectorAll('.slide'),lbl=box.querySelector('.lbl'),dots=box.querySelector('.dots'),i=0,t;
+var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+sl.forEach(function(_,k){var b=document.createElement('button');b.setAttribute('aria-label',(k+1)+'/'+sl.length);b.onclick=function(){go(k,true)};dots.appendChild(b)});
+function go(n,user){i=(n+sl.length)%sl.length;sl.forEach(function(e,k){e.classList.toggle('on',k===i)});
+ dots.childNodes.forEach(function(b,k){b.setAttribute('aria-current',k===i)});lbl.textContent=sl[i].dataset.label;
+ clearInterval(t);if(!reduce)t=setInterval(function(){go(i+1)},user?8000:4500)}
+box.querySelector('.prev').onclick=function(){go(i-1,true)};
+box.querySelector('.next').onclick=function(){go(i+1,true)};
+box.addEventListener('mouseenter',function(){clearInterval(t)});
+box.addEventListener('mouseleave',function(){if(!reduce){clearInterval(t);t=setInterval(function(){go(i+1)},4500)}});
+go(0);
 })();
 </script>
 </body>

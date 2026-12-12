@@ -16,7 +16,7 @@
 
 | Превью |
 |:---:|
-| <img src="assets/screenshot/preview-slideshow.webp" alt="Слайд-шоу Roudix: Umbriel, GNOME и KDE Plasma" width="900"/> |
+| <img src="assets/screenshot/preview-slideshow.webp" alt="Слайд-шоу Roudix: Umbriel, GNOME, KDE Plasma, COSMIC и Cinnamon" width="900"/> |
 
 <sub>Личная настройка — у вас всё будет выглядеть иначе, в зависимости от вашей конфигурации 👀</sub><br/>
 <sub>Настройка Wayland-композиторов остаётся за вами: Roudix поставляет только конфигурацию по умолчанию для Noctalia, Dux Shell и (только Hyprland) Caelestia.</sub>
