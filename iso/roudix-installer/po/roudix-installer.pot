@@ -170,6 +170,10 @@ msgid "Luciole — Noctalia, native Wayland"
 msgstr ""
 
 #: src/roudix_installer/choices.py
+msgid "Dux Files — Dux Shell"
+msgstr ""
+
+#: src/roudix_installer/choices.py
 msgid "Zed — fast, modern (recommended)"
 msgstr ""
 
@@ -2351,8 +2355,4 @@ msgstr ""
 
 #: src/roudix_installer/tui.py
 msgid "Aborted — nothing was changed."
-msgstr ""
-
-#: src/roudix_installer/choices.py
-msgid "Dux Files — Dux Shell"
 msgstr ""

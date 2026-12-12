@@ -218,6 +218,10 @@ msgid "Noctalia's native Wayland file manager"
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Dux Shell's file manager"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Text editor"
 msgstr ""
 
@@ -2331,8 +2335,4 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Dux Shell's file manager"
 msgstr ""

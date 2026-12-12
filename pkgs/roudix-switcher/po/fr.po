@@ -231,6 +231,10 @@ msgid "Noctalia's native Wayland file manager"
 msgstr "Gestionnaire de fichiers Wayland natif de Noctalia"
 
 #: roudix-switcher.py
+msgid "Dux Shell's file manager"
+msgstr "Gestionnaire de fichiers de Dux Shell"
+
+#: roudix-switcher.py
 msgid "Text editor"
 msgstr "Éditeur de texte"
 
@@ -2552,7 +2556,3 @@ msgstr "<span color='red'>✗ Erreur inattendue : {markup_escape_text}</span>"
 #~ msgstr ""
 #~ "Kernel OGC de Bazzite — la clé d'Universal Blue doit être enregistrée une "
 #~ "fois (sudo eacnix-enroll-mok)"
-
-#: roudix-switcher.py
-msgid "Dux Shell's file manager"
-msgstr "Gestionnaire de fichiers de Dux Shell"

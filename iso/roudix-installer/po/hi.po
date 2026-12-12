@@ -168,6 +168,10 @@ msgid "Luciole — Noctalia, native Wayland"
 msgstr "Luciole — Noctalia, नेटिव Wayland"
 
 #: src/roudix_installer/choices.py
+msgid "Dux Files — Dux Shell"
+msgstr "Dux Files — Dux Shell"
+
+#: src/roudix_installer/choices.py
 msgid "Zed — fast, modern (recommended)"
 msgstr "Zed — तेज़, आधुनिक (अनुशंसित)"
 
@@ -1856,8 +1860,8 @@ msgid ""
 "local.nix to choose another desktop anyway."
 msgstr ""
 "यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता, इसलिए Cinnamon "
-"(X11 सत्र) इस्तेमाल होता है। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में roudix."
-"desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
+"(X11 सत्र) इस्तेमाल होता है। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -2004,8 +2008,8 @@ msgid ""
 "Warning: hosts/{host}/local.nix.example not found on branch '{branch}' — "
 "local.nix generation may fail."
 msgstr ""
-"चेतावनी: ब्रांच '{branch}' पर hosts/{host}/local.nix.example नहीं मिला — local."
-"nix बनाना विफल हो सकता है।"
+"चेतावनी: ब्रांच '{branch}' पर hosts/{host}/local.nix.example नहीं मिला — "
+"local.nix बनाना विफल हो सकता है।"
 
 #: src/roudix_installer/runner.py
 msgid "Copying the configuration…"
@@ -2458,7 +2462,3 @@ msgstr "रद्द किया गया — कुछ भी नहीं �
 
 #~ msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
 #~ msgstr "NVIDIA GPU: Bazzite के हस्ताक्षरित NVIDIA मॉड्यूल ही परखे गए हैं"
-
-#: src/roudix_installer/choices.py
-msgid "Dux Files — Dux Shell"
-msgstr "Dux Files — Dux Shell"

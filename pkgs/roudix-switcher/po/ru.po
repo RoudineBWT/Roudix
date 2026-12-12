@@ -235,6 +235,10 @@ msgid "Noctalia's native Wayland file manager"
 msgstr "Нативный файловый менеджер Wayland от Noctalia"
 
 #: roudix-switcher.py
+msgid "Dux Shell's file manager"
+msgstr "Файловый менеджер Dux Shell"
+
+#: roudix-switcher.py
 msgid "Text editor"
 msgstr "Текстовый редактор"
 
@@ -2551,7 +2555,3 @@ msgstr "<span color='red'>✗ Непредвиденная ошибка: {markup
 #~ msgstr ""
 #~ "Ядро OGC от Bazzite — ключ Universal Blue нужно один раз зарегистрировать "
 #~ "(sudo eacnix-enroll-mok)"
-
-#: roudix-switcher.py
-msgid "Dux Shell's file manager"
-msgstr "Файловый менеджер Dux Shell"

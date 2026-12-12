@@ -169,6 +169,10 @@ msgid "Luciole — Noctalia, native Wayland"
 msgstr "Luciole — Noctalia, Wayland nativo"
 
 #: src/roudix_installer/choices.py
+msgid "Dux Files — Dux Shell"
+msgstr "Dux Files — Dux Shell"
+
+#: src/roudix_installer/choices.py
 msgid "Zed — fast, modern (recommended)"
 msgstr "Zed — rápido y moderno (recomendado)"
 
@@ -2054,9 +2058,9 @@ msgid ""
 "/iso-cfg not found (ISO not (yet) rebuilt with isoImage.contents, or testing "
 "outside an ISO) — cloning straight from GitHub instead."
 msgstr ""
-"No se encontró /iso-cfg (la ISO aún no se ha reconstruido con isoImage."
-"contents, o se está probando fuera de una ISO) — se clona directamente desde "
-"GitHub."
+"No se encontró /iso-cfg (la ISO aún no se ha reconstruido con "
+"isoImage.contents, o se está probando fuera de una ISO) — se clona "
+"directamente desde GitHub."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2099,8 +2103,8 @@ msgid ""
 "✓ hibernation: swap partition {device} found in hardware-configuration.nix "
 "(zram stays first in line)."
 msgstr ""
-"✓ hibernación: partición swap {device} encontrada en hardware-configuration."
-"nix (zram sigue en primer lugar)."
+"✓ hibernación: partición swap {device} encontrada en hardware-"
+"configuration.nix (zram sigue en primer lugar)."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2507,7 +2511,3 @@ msgstr "Cancelado — no se ha modificado nada."
 #~ msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
 #~ msgstr ""
 #~ "GPU NVIDIA: los módulos NVIDIA firmados de Bazzite son los únicos probados"
-
-#: src/roudix_installer/choices.py
-msgid "Dux Files — Dux Shell"
-msgstr "Dux Files — Dux Shell"

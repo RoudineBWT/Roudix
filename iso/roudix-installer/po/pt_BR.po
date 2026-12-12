@@ -170,6 +170,10 @@ msgid "Luciole — Noctalia, native Wayland"
 msgstr "Luciole — Noctalia, Wayland nativo"
 
 #: src/roudix_installer/choices.py
+msgid "Dux Files — Dux Shell"
+msgstr "Dux Files — Dux Shell"
+
+#: src/roudix_installer/choices.py
 msgid "Zed — fast, modern (recommended)"
 msgstr "Zed — rápido e moderno (recomendado)"
 
@@ -1883,9 +1887,9 @@ msgid ""
 "local.nix to choose another desktop anyway."
 msgstr ""
 "esta GPU executa mal ou não executa os compositores Wayland, então o "
-"Cinnamon (uma sessão X11) é usado. Defina roudix.desktop."
-"forceCinnamonOnLegacyGpu = false no local.nix para escolher outro desktop "
-"mesmo assim."
+"Cinnamon (uma sessão X11) é usado. Defina "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false no local.nix para escolher "
+"outro desktop mesmo assim."
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -2098,8 +2102,8 @@ msgid ""
 "✓ hibernation: swap partition {device} found in hardware-configuration.nix "
 "(zram stays first in line)."
 msgstr ""
-"✓ hibernação: partição swap {device} encontrada em hardware-configuration."
-"nix (o zram continua em primeiro lugar)."
+"✓ hibernação: partição swap {device} encontrada em hardware-"
+"configuration.nix (o zram continua em primeiro lugar)."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2505,7 +2509,3 @@ msgstr "Cancelado — nada foi alterado."
 #~ msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
 #~ msgstr ""
 #~ "GPU NVIDIA: os módulos NVIDIA assinados do Bazzite são os únicos testados"
-
-#: src/roudix_installer/choices.py
-msgid "Dux Files — Dux Shell"
-msgstr "Dux Files — Dux Shell"
