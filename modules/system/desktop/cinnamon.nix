@@ -4,13 +4,13 @@ let
 
   # Default Roudix wallpaper (installed by pkgs/roudix-branding, linked into
   # /run/current-system/sw/share/backgrounds through desktop-integration.nix).
-  defaultWallpaperPath = "/run/current-system/sw/share/backgrounds/roudix/roudix-amber-repose.png";
+  defaultWallpaperPath = "/run/current-system/sw/share/backgrounds/roudix/roudix-vitrail.png";
   wallpaper   = "file://${defaultWallpaperPath}";
 
   # ── LightDM (slick-greeter) wallpaper ─────────────────────────────────
   # slick-greeter has no settings app, it only reads `background=` from its
   # config. That config lives in the Nix store, so the path it points to is
-  # a mutable file instead: by default a symlink to the Amber Repose wallpaper,
+  # a mutable file instead: by default a symlink to the Vitrail wallpaper,
   # replaced by `roudix-lightdm-wallpaper <image>` — no rebuild needed.
   lightdmBgDir = "/var/lib/roudix/lightdm";
   lightdmBg    = "${lightdmBgDir}/background.png";
@@ -22,7 +22,7 @@ let
       usage() {
         cat <<'EOF'
       Usage: roudix-lightdm-wallpaper <image>   set the LightDM login wallpaper
-             roudix-lightdm-wallpaper --reset   restore the Roudix Amber Repose default
+             roudix-lightdm-wallpaper --reset   restore the Roudix Vitrail default
       EOF
       }
 
@@ -38,7 +38,7 @@ let
 
       if [ "$1" = "--reset" ]; then
         ln -sfn "${defaultWallpaperPath}" "$dest"
-        echo "LightDM wallpaper reset to Roudix Amber Repose."
+        echo "LightDM wallpaper reset to Roudix Vitrail."
         exit 0
       fi
 
@@ -231,7 +231,7 @@ in
 
     services.xserver.enable = true;
     services.xserver.displayManager.lightdm.enable = true;
-    # Mutable file (default: Amber Repose) — change it with roudix-lightdm-wallpaper.
+    # Mutable file (default: Vitrail) — change it with roudix-lightdm-wallpaper.
     services.xserver.displayManager.lightdm.background = lightdmBg;
     systemd.tmpfiles.rules = [
       "d /var/lib/roudix 0755 root root -"

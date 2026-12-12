@@ -105,12 +105,12 @@ let
     };
 
     "org/gnome/desktop/background" = {
-      picture-uri      = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-amber-repose.png";
-      picture-uri-dark = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-amber-repose.png";
+      picture-uri      = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-vitrail.png";
+      picture-uri-dark = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-vitrail.png";
       picture-options  = "zoom";
     };
     "org/gnome/desktop/screensaver" = {
-      picture-uri = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-amber-repose.png";
+      picture-uri = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-vitrail.png";
     };
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";

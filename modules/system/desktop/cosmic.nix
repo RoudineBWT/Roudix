@@ -4,7 +4,7 @@ let
 
   # Default Roudix wallpaper (installed by pkgs/roudix-branding, linked into
   # /run/current-system/sw/share/backgrounds through desktop-integration.nix).
-  wallpaper = "/run/current-system/sw/share/backgrounds/roudix/roudix-amber-repose.png";
+  wallpaper = "/run/current-system/sw/share/backgrounds/roudix/roudix-vitrail.png";
 
   # ── Default UI font: RoudixSans ───────────────────────────────────────
   # Installed on every desktop by pkgs/roudix-mono-font (fonts.packages in
@@ -185,7 +185,7 @@ let
       (mkDefault "com.system76.CosmicComp" "input_default"
         "(state: Enabled, acceleration: Some((profile: Some(Flat), speed: 0.0)))")
     ]
-      # Wallpaper: the same Amber Repose as the other desktops, same on all outputs.
+      # Wallpaper: the same Vitrail as the other desktops, same on all outputs.
       # Since epoch 1.12 cosmic-bg keeps one config per theme mode (.Dark and
       # .Light) and ships its own defaults for them, so the three ids are set.
       # The unsuffixed one is the pre-1.12 config.
@@ -207,7 +207,7 @@ in
     services.desktopManager.cosmic.enable = true;
     services.displayManager.cosmic-greeter.enable = true;
 
-    # The greeter shows each user's last wallpaper (Roudix Amber Repose by default,
+    # The greeter shows each user's last wallpaper (Roudix Vitrail by default,
     # see cosmicDefaults) and theme; its built-in fallback image is only used
     # before the very first login. cosmic-greeter-daemon reads each user's
     # COSMIC config to paint it. Without XDG_DATA_DIRS a systemd service only

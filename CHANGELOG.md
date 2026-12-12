@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+### 🔄 Changed
+
+- **Default wallpaper** · **Roudix Vitrail** (`roudix-vitrail.png`, the red panda in an amber stained-glass window) replaces Roudix Amber Repose on GNOME, KDE (desktop and Plasma login), COSMIC, Cinnamon/LightDM and the live ISO. Amber Repose stays available in the picker. New KDE package `RoudixVitrail` in `roudix-branding`.
+
 ---
 
 ## [2026.12.11] - 2026-12-11

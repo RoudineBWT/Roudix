@@ -90,9 +90,16 @@ jobs:
       # Lien stable pour la page et les docs. Copie côté R2 : pas de second upload.
       - name: Point roudix-latest.iso to the new ISO
         run: |
-          aws s3 cp "s3://${{ secrets.R2_BUCKET_NAME }}/$ISO_NAME" \
-            "s3://${{ secrets.R2_BUCKET_NAME }}/roudix-latest.iso" \
-            --endpoint-url "https://${{ secrets.CF_ACCOUNT_ID }}.r2.cloudflarestorage.com"
+          B="${{ secrets.R2_BUCKET_NAME }}"
+          EP="https://${{ secrets.CF_ACCOUNT_ID }}.r2.cloudflarestorage.com"
+          # R2 n'implémente pas GetObjectTagging, que `aws s3 cp` appelle par défaut
+          # pour copier les tags : --copy-props none l'évite.
+          if ! aws s3 cp "s3://$B/$ISO_NAME" "s3://$B/roudix-latest.iso" \
+                --copy-props none --endpoint-url "$EP"; then
+            echo "::warning::aws s3 cp a échoué, repli sur s3api copy-object (limite 5 GiB)"
+            aws s3api copy-object --bucket "$B" --copy-source "$B/$ISO_NAME" \
+              --key roudix-latest.iso --endpoint-url "$EP"
+          fi
 
       - name: Attach ISO to the GitHub release
         if: github.ref_name == 'main'

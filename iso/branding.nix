@@ -71,8 +71,8 @@
     programs.dconf.profiles.user.databases = [{
       settings = {
         "org/gnome/desktop/background" = {
-          picture-uri = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-amber-repose.png";
-          picture-uri-dark = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-amber-repose.png";
+          picture-uri = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-vitrail.png";
+          picture-uri-dark = "file:///run/current-system/sw/share/backgrounds/roudix/roudix-vitrail.png";
           picture-options = "zoom";
         };
       };

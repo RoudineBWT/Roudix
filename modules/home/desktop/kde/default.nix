@@ -1,6 +1,6 @@
 { lib, pkgs, osConfig, inputs, roudix-cursor, ... }:
 let
-  wallpaperDark = "/run/current-system/sw/share/wallpapers/RoudixAmberRepose/contents/images/2560x1440.png";
+  wallpaperDark = "/run/current-system/sw/share/wallpapers/RoudixVitrail/contents/images/2560x1440.png";
 
   kwriteconfig6 = "${pkgs.kdePackages.kconfig}/bin/kwriteconfig6";
   kreadconfig6  = "${pkgs.kdePackages.kconfig}/bin/kreadconfig6";

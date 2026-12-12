@@ -145,7 +145,7 @@ stdenvNoCC.mkDerivation {
       -depth 8 \
       $out/share/backgrounds/roudix/roudix_wallpaper_drift.png
 
-    # ── Default wallpaper: roudix-amber-repose (GNOME + KDE + COSMIC + Cinnamon) ─
+    # ── Amber Repose (previous default, still shipped as a regular wallpaper; Vitrail, the default, comes from the loop below) ─
     convert ${wallpapers}/roudix-amber-repose.png \
       -strip \
       -define png:color-type=2 \
@@ -329,7 +329,7 @@ JSONEOF
 }
 JSONEOF
 
-    # ── Wallpaper KDE Roudix Amber Repose (default) ───────────────────────────────────────────
+    # ── Wallpaper KDE Roudix Amber Repose (former default) ───────────────────────────────────────────
     mkdir -p $out/share/wallpapers/RoudixAmberRepose/contents/images
 
     cp ${wallpapers}/roudix-amber-repose.png \
