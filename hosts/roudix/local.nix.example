@@ -154,6 +154,19 @@
   # roudix.boot.enable = true;          # false = skip the Roudix boot configuration entirely
   roudix.boot.bootloader = "limine";  # "limine" or "systemd-boot"
   # roudix.boot.hibernation.enable = false; # suspend-to-disk (S4). Needs a swap at least as big as your RAM and boot.resumeDevice; NVIDIA Blackwell + driver 580+ cannot resume from S4
+  # ── Hibernation on a system installed WITHOUT a swap partition: use a swap file ──
+  # (Systems installed with the installer's "Hibernation" switch already have a partition:
+  # only the line above is needed. zram stays the first swap in use either way.)
+  # The kernel needs the file's physical offset to resume, and it only exists once the file
+  # is created, so it takes two rebuilds:
+  #   1. Turn on the hibernation line above AND the two lines below (size in GiB, at least your
+  #      RAM), then rebuild (`update`). The file is created at activation.
+  #   2. Run `sudo roudix-hibernation offset`: it prints a number. Put it in resumeOffset
+  #      below, rebuild again, reboot, then try `systemctl hibernate`.
+  #   `sudo roudix-hibernation status` shows the resume device, the offset and the active swaps.
+  # roudix.boot.hibernation.swapFile.enable = false;      # true = hold the hibernation image in a swap file
+  # roudix.boot.hibernation.swapFile.size = 16;           # GiB, at least your RAM
+  # roudix.boot.hibernation.swapFile.resumeOffset = 34816; # YOUR number from `sudo roudix-hibernation offset` (leave unset until step 2)
   roudix.boot.biosDevice = "";  # legacy BIOS only: the DISK to put Limine on (e.g. "/dev/sda"). "" = UEFI. Set by the installers when the ISO was booted in BIOS mode; needs limine, no Secure Boot/EAC
   roudix.boot.wallpaperAspect = "16x9"; # Limine wallpaper format — the one closest to your MAIN screen (the biggest one), so it isn't stretched: "16x9" (1920x1080, 2560x1440, 3840x2160...), "16x10" (1920x1200, 2560x1600...), "21x9" (2560x1080, 3440x1440...) or "4x3" (1024x768, 1280x1024...). Run ./scripts/detect-boot-aspect.sh to find yours; the installers and roudix-switcher suggest it too (change it there if you swap screens). Used with limine
   roudix.boot.menuResolution = "auto"; # Limine menu (and wallpaper) resolution: "auto", or "<width>x<height>" e.g. "2560x1440". With several screens of different sizes Limine can pick the SMALLER one: set your MAIN screen's resolution (the highest one) — ./scripts/detect-boot-aspect.sh --resolution prints it, the installers and roudix-switcher suggest it. If the firmware doesn't offer it, Limine falls back by itself. Used with limine

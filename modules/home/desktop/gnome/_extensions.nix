@@ -13,7 +13,6 @@ let
     dash-to-dock
     dash-to-panel
     gsconnect
-    open-bar
     quick-settings-audio-panel
     rounded-window-corners-reborn
     tiling-shell
