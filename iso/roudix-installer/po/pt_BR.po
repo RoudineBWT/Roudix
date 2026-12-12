@@ -367,6 +367,18 @@ msgid "ONLYOFFICE (Word-style editors, .docx / .xlsx / .pptx)"
 msgstr "ONLYOFFICE (editores no estilo Word, .docx / .xlsx / .pptx)"
 
 #: src/roudix_installer/choices.py
+msgid "ext4 (simple)"
+msgstr "ext4 (simple)"
+
+#: src/roudix_installer/choices.py
+msgid "btrfs (@, @home, @nix, @log subvolumes + zstd)"
+msgstr "btrfs (subvolumes @, @home, @nix, @log + zstd)"
+
+#: src/roudix_installer/choices.py
+msgid "XFS (fast with big files, cannot be shrunk)"
+msgstr "XFS (rápido com arquivos grandes, não pode ser reduzido)"
+
+#: src/roudix_installer/choices.py
 msgid "Colorful (default)"
 msgstr "Colorful (padrão)"
 
@@ -393,6 +405,10 @@ msgstr "Áustria"
 #: src/roudix_installer/choices.py
 msgid "Switzerland"
 msgstr "Suíça"
+
+#: src/roudix_installer/choices.py
+msgid "Ireland"
+msgstr "Irlanda"
 
 #: src/roudix_installer/choices.py
 msgid "Spain"
@@ -660,6 +676,14 @@ msgid "Swiss French QWERTZ"
 msgstr "QWERTZ suíço francês"
 
 #: src/roudix_installer/choices.py
+msgid "Canadian French"
+msgstr "Francês canadense"
+
+#: src/roudix_installer/choices.py
+msgid "Latin American QWERTY"
+msgstr "QWERTY latino-americano"
+
+#: src/roudix_installer/choices.py
 msgid "German QWERTZ"
 msgstr "QWERTZ alemão"
 
@@ -803,6 +827,26 @@ msgstr "QWERTZ suíço francês"
 #: src/roudix_installer/choices.py
 msgid "Swiss German QWERTZ"
 msgstr "QWERTZ suíço alemão"
+
+#: src/roudix_installer/choices.py
+msgid "Czech QWERTY"
+msgstr "QWERTY tcheco"
+
+#: src/roudix_installer/choices.py
+msgid "Swedish QWERTY"
+msgstr "QWERTY sueco"
+
+#: src/roudix_installer/choices.py
+msgid "Norwegian QWERTY"
+msgstr "QWERTY norueguês"
+
+#: src/roudix_installer/choices.py
+msgid "Danish QWERTY"
+msgstr "QWERTY dinamarquês"
+
+#: src/roudix_installer/choices.py
+msgid "Finnish QWERTY"
+msgstr "QWERTY finlandês"
 
 #: src/roudix_installer/choices.py
 msgid "Portuguese QWERTY"
@@ -964,14 +1008,6 @@ msgid "Filesystem"
 msgstr "Sistema de arquivos"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
-msgid "ext4 (simple)"
-msgstr "ext4 (simple)"
-
-#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
-msgid "btrfs (@, @home, @nix, @log subvolumes + zstd)"
-msgstr "btrfs (subvolumes @, @home, @nix, @log + zstd)"
-
-#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "/boot size (GB)"
 msgstr "Tamanho do /boot (GB)"
 
@@ -990,6 +1026,18 @@ msgstr "Desativado por padrão — o zram já cobre isso"
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Swap size (GB)"
 msgstr "Tamanho do swap (GB)"
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
+msgid "Hibernation (suspend to disk)"
+msgstr "Hibernação (suspender em disco)"
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
+msgid ""
+"Needs a swap as big as your RAM; zram stays the first swap in use. NVIDIA "
+"RTX 5000 with driver 580+ cannot resume."
+msgstr ""
+"Precisa de um swap tão grande quanto a RAM; o zram continua sendo o primeiro "
+"swap em uso. NVIDIA RTX 5000 com o driver 580+ não consegue retomar."
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Choose a disk"
@@ -1041,6 +1089,15 @@ msgid "Once partitioning is done, assign each partition to a mountpoint."
 msgstr ""
 "Depois de concluir o particionamento, atribua cada partição a um ponto de "
 "montagem."
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
+msgid ""
+"Uses the partition assigned to swap: it must be at least as big as your RAM "
+"and not encrypted with a random key. zram stays the first swap in use."
+msgstr ""
+"Usa a partição atribuída ao swap: ela deve ser pelo menos tão grande quanto "
+"a RAM e não estar criptografada com uma chave aleatória. O zram continua "
+"sendo o primeiro swap em uso."
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
 msgid "Continue"
@@ -1826,9 +1883,9 @@ msgid ""
 "local.nix to choose another desktop anyway."
 msgstr ""
 "esta GPU executa mal ou não executa os compositores Wayland, então o "
-"Cinnamon (uma sessão X11) é usado. Defina "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false no local.nix para escolher "
-"outro desktop mesmo assim."
+"Cinnamon (uma sessão X11) é usado. Defina roudix.desktop."
+"forceCinnamonOnLegacyGpu = false no local.nix para escolher outro desktop "
+"mesmo assim."
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -2013,6 +2070,47 @@ msgid "hosts/{hostname}/local.nix, username.nix, home/local.nix written."
 msgstr "hosts/{hostname}/local.nix, username.nix e home/local.nix gravados."
 
 #: src/roudix_installer/runner.py
+msgid ""
+"Warning: hibernation was requested but no swap partition is active — "
+"hibernation will not work until a swap partition is declared."
+msgstr ""
+"Aviso: a hibernação foi solicitada, mas nenhuma partição swap está ativa — a "
+"hibernação não funcionará até que uma partição swap seja declarada."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"Warning: the swap ({swap} GiB) is smaller than the RAM ({ram} GiB) — "
+"hibernation may fail when memory is full."
+msgstr ""
+"Aviso: o swap ({swap} GiB) é menor que a RAM ({ram} GiB) — a hibernação pode "
+"falhar quando a memória estiver cheia."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Warning: cannot declare the swap partition ({device}) automatically."
+msgstr ""
+"Aviso: não é possível declarar automaticamente a partição swap ({device})."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"✓ hibernation: swap partition {device} found in hardware-configuration.nix "
+"(zram stays first in line)."
+msgstr ""
+"✓ hibernação: partição swap {device} encontrada em hardware-configuration."
+"nix (o zram continua em primeiro lugar)."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"✓ hibernation: swap partition {device} added to hardware-configuration.nix "
+"(zram stays first in line)."
+msgstr ""
+"✓ hibernação: partição swap {device} adicionada a hardware-configuration.nix "
+"(o zram continua em primeiro lugar)."
+
+#: src/roudix_installer/runner.py
 #, python-brace-format
 msgid ""
 "Warning: only {free} MiB free in /boot ({need} MiB recommended) — nixos-"
@@ -2141,6 +2239,11 @@ msgid "Versions"
 msgstr "Versões"
 
 #: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid ", swap {size}G + zram, hibernation"
+msgstr ", swap {size}G + zram, hibernação"
+
+#: src/roudix_installer/summary_rows.py
 msgid ", no swap (zram)"
 msgstr ", sem swap (zram)"
 
@@ -2155,6 +2258,10 @@ msgstr "disko personalizado"
 #: src/roudix_installer/summary_rows.py
 msgid "no partition assigned"
 msgstr "nenhuma partição atribuída"
+
+#: src/roudix_installer/summary_rows.py
+msgid ", hibernation"
+msgstr ", hibernação"
 
 #: src/roudix_installer/summary_rows.py
 msgid "bare metal"
@@ -2242,7 +2349,6 @@ msgctxt "summary, Extras row: nothing selected"
 msgid "none"
 msgstr "nenhum"
 
-#
 #: src/roudix_installer/summary_rows.py
 msgid "none"
 msgstr "nenhum"
@@ -2330,6 +2436,10 @@ msgstr ""
 #: src/roudix_installer/tui.py
 msgid "No disk found."
 msgstr "Nenhum disco encontrado."
+
+#: src/roudix_installer/tui.py
+msgid "At least as big as your RAM"
+msgstr "Pelo menos tão grande quanto a RAM"
 
 #: src/roudix_installer/tui.py
 msgid "File not found."

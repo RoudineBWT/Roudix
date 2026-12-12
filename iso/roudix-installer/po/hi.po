@@ -362,6 +362,18 @@ msgid "ONLYOFFICE (Word-style editors, .docx / .xlsx / .pptx)"
 msgstr "ONLYOFFICE (Word जैसे संपादक, .docx / .xlsx / .pptx)"
 
 #: src/roudix_installer/choices.py
+msgid "ext4 (simple)"
+msgstr "ext4 (simple)"
+
+#: src/roudix_installer/choices.py
+msgid "btrfs (@, @home, @nix, @log subvolumes + zstd)"
+msgstr "btrfs (सबवॉल्यूम @, @home, @nix, @log + zstd)"
+
+#: src/roudix_installer/choices.py
+msgid "XFS (fast with big files, cannot be shrunk)"
+msgstr "XFS (बड़ी फ़ाइलों के साथ तेज़, छोटा नहीं किया जा सकता)"
+
+#: src/roudix_installer/choices.py
 msgid "Colorful (default)"
 msgstr "Colorful (डिफ़ॉल्ट)"
 
@@ -388,6 +400,10 @@ msgstr "ऑस्ट्रिया"
 #: src/roudix_installer/choices.py
 msgid "Switzerland"
 msgstr "स्विट्ज़रलैंड"
+
+#: src/roudix_installer/choices.py
+msgid "Ireland"
+msgstr "आयरलैंड"
 
 #: src/roudix_installer/choices.py
 msgid "Spain"
@@ -655,6 +671,14 @@ msgid "Swiss French QWERTZ"
 msgstr "स्विस फ़्रेंच QWERTZ"
 
 #: src/roudix_installer/choices.py
+msgid "Canadian French"
+msgstr "कनाडाई फ़्रेंच"
+
+#: src/roudix_installer/choices.py
+msgid "Latin American QWERTY"
+msgstr "लैटिन अमेरिकी QWERTY"
+
+#: src/roudix_installer/choices.py
 msgid "German QWERTZ"
 msgstr "जर्मन QWERTZ"
 
@@ -798,6 +822,26 @@ msgstr "स्विस फ़्रेंच QWERTZ"
 #: src/roudix_installer/choices.py
 msgid "Swiss German QWERTZ"
 msgstr "स्विस जर्मन QWERTZ"
+
+#: src/roudix_installer/choices.py
+msgid "Czech QWERTY"
+msgstr "चेक QWERTY"
+
+#: src/roudix_installer/choices.py
+msgid "Swedish QWERTY"
+msgstr "स्वीडिश QWERTY"
+
+#: src/roudix_installer/choices.py
+msgid "Norwegian QWERTY"
+msgstr "नॉर्वेजियन QWERTY"
+
+#: src/roudix_installer/choices.py
+msgid "Danish QWERTY"
+msgstr "डेनिश QWERTY"
+
+#: src/roudix_installer/choices.py
+msgid "Finnish QWERTY"
+msgstr "फ़िनिश QWERTY"
 
 #: src/roudix_installer/choices.py
 msgid "Portuguese QWERTY"
@@ -955,14 +999,6 @@ msgid "Filesystem"
 msgstr "फ़ाइल सिस्टम"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
-msgid "ext4 (simple)"
-msgstr "ext4 (simple)"
-
-#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
-msgid "btrfs (@, @home, @nix, @log subvolumes + zstd)"
-msgstr "btrfs (सबवॉल्यूम @, @home, @nix, @log + zstd)"
-
-#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "/boot size (GB)"
 msgstr "/boot का आकार (GB)"
 
@@ -981,6 +1017,18 @@ msgstr "डिफ़ॉल्ट रूप से बंद — zram पहल�
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Swap size (GB)"
 msgstr "swap का आकार (GB)"
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
+msgid "Hibernation (suspend to disk)"
+msgstr "हाइबरनेशन (डिस्क पर सस्पेंड)"
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
+msgid ""
+"Needs a swap as big as your RAM; zram stays the first swap in use. NVIDIA "
+"RTX 5000 with driver 580+ cannot resume."
+msgstr ""
+"RAM जितना बड़ा swap चाहिए; zram पहला swap बना रहता है। ड्राइवर 580+ के साथ "
+"NVIDIA RTX 5000 resume नहीं कर सकता।"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Choose a disk"
@@ -1029,6 +1077,14 @@ msgstr "माउंट पॉइंट असाइन करें"
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Once partitioning is done, assign each partition to a mountpoint."
 msgstr "पार्टिशनिंग पूरी होने के बाद, हर पार्टिशन को एक माउंट पॉइंट असाइन करें।"
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
+msgid ""
+"Uses the partition assigned to swap: it must be at least as big as your RAM "
+"and not encrypted with a random key. zram stays the first swap in use."
+msgstr ""
+"swap को सौंपे गए पार्टिशन का उपयोग करता है: वह कम से कम RAM जितना बड़ा होना चाहिए "
+"और रैंडम कुंजी से एन्क्रिप्ट नहीं होना चाहिए। zram पहला swap बना रहता है।"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
 msgid "Continue"
@@ -1800,8 +1856,8 @@ msgid ""
 "local.nix to choose another desktop anyway."
 msgstr ""
 "यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता, इसलिए Cinnamon "
-"(X11 सत्र) इस्तेमाल होता है। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
+"(X11 सत्र) इस्तेमाल होता है। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में roudix."
+"desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -1948,8 +2004,8 @@ msgid ""
 "Warning: hosts/{host}/local.nix.example not found on branch '{branch}' — "
 "local.nix generation may fail."
 msgstr ""
-"चेतावनी: ब्रांच '{branch}' पर hosts/{host}/local.nix.example नहीं मिला — "
-"local.nix बनाना विफल हो सकता है।"
+"चेतावनी: ब्रांच '{branch}' पर hosts/{host}/local.nix.example नहीं मिला — local."
+"nix बनाना विफल हो सकता है।"
 
 #: src/roudix_installer/runner.py
 msgid "Copying the configuration…"
@@ -1979,6 +2035,46 @@ msgstr "btrfs मिला — माउंट विकल्प अपने-�
 #, python-brace-format
 msgid "hosts/{hostname}/local.nix, username.nix, home/local.nix written."
 msgstr "hosts/{hostname}/local.nix, username.nix और home/local.nix लिख दिए गए।"
+
+#: src/roudix_installer/runner.py
+msgid ""
+"Warning: hibernation was requested but no swap partition is active — "
+"hibernation will not work until a swap partition is declared."
+msgstr ""
+"चेतावनी: हाइबरनेशन माँगा गया था, लेकिन कोई swap पार्टिशन सक्रिय नहीं है — swap "
+"पार्टिशन घोषित किए जाने तक हाइबरनेशन काम नहीं करेगा।"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"Warning: the swap ({swap} GiB) is smaller than the RAM ({ram} GiB) — "
+"hibernation may fail when memory is full."
+msgstr ""
+"चेतावनी: swap ({swap} GiB) RAM ({ram} GiB) से छोटा है — मेमोरी भर जाने पर "
+"हाइबरनेशन विफल हो सकता है।"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Warning: cannot declare the swap partition ({device}) automatically."
+msgstr "चेतावनी: swap पार्टिशन ({device}) अपने-आप घोषित नहीं किया जा सकता।"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"✓ hibernation: swap partition {device} found in hardware-configuration.nix "
+"(zram stays first in line)."
+msgstr ""
+"✓ हाइबरनेशन: swap पार्टिशन {device} hardware-configuration.nix में मिला (zram "
+"पहले स्थान पर बना रहता है)।"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"✓ hibernation: swap partition {device} added to hardware-configuration.nix "
+"(zram stays first in line)."
+msgstr ""
+"✓ हाइबरनेशन: swap पार्टिशन {device} hardware-configuration.nix में जोड़ा गया "
+"(zram पहले स्थान पर बना रहता है)।"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2105,6 +2201,11 @@ msgid "Versions"
 msgstr "संस्करण"
 
 #: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid ", swap {size}G + zram, hibernation"
+msgstr ", swap {size}G + zram, हाइबरनेशन"
+
+#: src/roudix_installer/summary_rows.py
 msgid ", no swap (zram)"
 msgstr ", बिना swap (zram)"
 
@@ -2119,6 +2220,10 @@ msgstr "कस्टम disko"
 #: src/roudix_installer/summary_rows.py
 msgid "no partition assigned"
 msgstr "कोई पार्टिशन असाइन नहीं"
+
+#: src/roudix_installer/summary_rows.py
+msgid ", hibernation"
+msgstr ", हाइबरनेशन"
 
 #: src/roudix_installer/summary_rows.py
 msgid "bare metal"
@@ -2206,7 +2311,6 @@ msgctxt "summary, Extras row: nothing selected"
 msgid "none"
 msgstr "कोई नहीं"
 
-#
 #: src/roudix_installer/summary_rows.py
 msgid "none"
 msgstr "कोई नहीं"
@@ -2290,6 +2394,10 @@ msgstr "एडमिनिस्ट्रेटर अधिकार चाह�
 #: src/roudix_installer/tui.py
 msgid "No disk found."
 msgstr "कोई डिस्क नहीं मिली।"
+
+#: src/roudix_installer/tui.py
+msgid "At least as big as your RAM"
+msgstr "कम से कम RAM जितना बड़ा"
 
 #: src/roudix_installer/tui.py
 msgid "File not found."

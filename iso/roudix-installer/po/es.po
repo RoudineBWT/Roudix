@@ -364,6 +364,18 @@ msgid "ONLYOFFICE (Word-style editors, .docx / .xlsx / .pptx)"
 msgstr "ONLYOFFICE (editores al estilo Word, .docx / .xlsx / .pptx)"
 
 #: src/roudix_installer/choices.py
+msgid "ext4 (simple)"
+msgstr "ext4 (simple)"
+
+#: src/roudix_installer/choices.py
+msgid "btrfs (@, @home, @nix, @log subvolumes + zstd)"
+msgstr "btrfs (subvolúmenes @, @home, @nix, @log + zstd)"
+
+#: src/roudix_installer/choices.py
+msgid "XFS (fast with big files, cannot be shrunk)"
+msgstr "XFS (rápido con archivos grandes, no se puede reducir)"
+
+#: src/roudix_installer/choices.py
 msgid "Colorful (default)"
 msgstr "Colorful (por defecto)"
 
@@ -390,6 +402,10 @@ msgstr "Austria"
 #: src/roudix_installer/choices.py
 msgid "Switzerland"
 msgstr "Suiza"
+
+#: src/roudix_installer/choices.py
+msgid "Ireland"
+msgstr "Irlanda"
 
 #: src/roudix_installer/choices.py
 msgid "Spain"
@@ -657,6 +673,14 @@ msgid "Swiss French QWERTZ"
 msgstr "QWERTZ suizo francés"
 
 #: src/roudix_installer/choices.py
+msgid "Canadian French"
+msgstr "Francés canadiense"
+
+#: src/roudix_installer/choices.py
+msgid "Latin American QWERTY"
+msgstr "QWERTY latinoamericano"
+
+#: src/roudix_installer/choices.py
 msgid "German QWERTZ"
 msgstr "QWERTZ alemán"
 
@@ -800,6 +824,26 @@ msgstr "QWERTZ suizo francés"
 #: src/roudix_installer/choices.py
 msgid "Swiss German QWERTZ"
 msgstr "QWERTZ suizo alemán"
+
+#: src/roudix_installer/choices.py
+msgid "Czech QWERTY"
+msgstr "QWERTY checo"
+
+#: src/roudix_installer/choices.py
+msgid "Swedish QWERTY"
+msgstr "QWERTY sueco"
+
+#: src/roudix_installer/choices.py
+msgid "Norwegian QWERTY"
+msgstr "QWERTY noruego"
+
+#: src/roudix_installer/choices.py
+msgid "Danish QWERTY"
+msgstr "QWERTY danés"
+
+#: src/roudix_installer/choices.py
+msgid "Finnish QWERTY"
+msgstr "QWERTY finlandés"
 
 #: src/roudix_installer/choices.py
 msgid "Portuguese QWERTY"
@@ -962,14 +1006,6 @@ msgid "Filesystem"
 msgstr "Sistema de archivos"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
-msgid "ext4 (simple)"
-msgstr "ext4 (simple)"
-
-#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
-msgid "btrfs (@, @home, @nix, @log subvolumes + zstd)"
-msgstr "btrfs (subvolúmenes @, @home, @nix, @log + zstd)"
-
-#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "/boot size (GB)"
 msgstr "Tamaño de /boot (GB)"
 
@@ -989,6 +1025,18 @@ msgstr "Desactivado por defecto — zram ya cubre esto"
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Swap size (GB)"
 msgstr "Tamaño del swap (GB)"
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
+msgid "Hibernation (suspend to disk)"
+msgstr "Hibernación (suspender a disco)"
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
+msgid ""
+"Needs a swap as big as your RAM; zram stays the first swap in use. NVIDIA "
+"RTX 5000 with driver 580+ cannot resume."
+msgstr ""
+"Necesita un swap tan grande como la RAM; zram sigue siendo el primer swap en "
+"uso. NVIDIA RTX 5000 con el controlador 580+ no puede reanudar."
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Choose a disk"
@@ -1039,6 +1087,15 @@ msgid "Once partitioning is done, assign each partition to a mountpoint."
 msgstr ""
 "Una vez terminado el particionado, asigna cada partición a un punto de "
 "montaje."
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
+msgid ""
+"Uses the partition assigned to swap: it must be at least as big as your RAM "
+"and not encrypted with a random key. zram stays the first swap in use."
+msgstr ""
+"Usa la partición asignada al swap: debe ser al menos tan grande como la RAM "
+"y no estar cifrada con una clave aleatoria. zram sigue siendo el primer swap "
+"en uso."
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
 msgid "Continue"
@@ -1295,8 +1352,7 @@ msgstr "Sesión «Steam (Gaming Mode)» (Steam Big Picture en gamescope)"
 #: src/roudix_installer/pages/options.py
 msgid "Pick it on the login screen — your desktop stays available"
 msgstr ""
-"Elígela en la pantalla de inicio de sesión — el escritorio sigue "
-"disponible"
+"Elígela en la pantalla de inicio de sesión — el escritorio sigue disponible"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Boot straight into Gaming Mode (Steam Deck style, no login screen)"
@@ -1998,9 +2054,9 @@ msgid ""
 "/iso-cfg not found (ISO not (yet) rebuilt with isoImage.contents, or testing "
 "outside an ISO) — cloning straight from GitHub instead."
 msgstr ""
-"No se encontró /iso-cfg (la ISO aún no se ha reconstruido con "
-"isoImage.contents, o se está probando fuera de una ISO) — se clona "
-"directamente desde GitHub."
+"No se encontró /iso-cfg (la ISO aún no se ha reconstruido con isoImage."
+"contents, o se está probando fuera de una ISO) — se clona directamente desde "
+"GitHub."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2013,6 +2069,47 @@ msgstr ""
 #, python-brace-format
 msgid "hosts/{hostname}/local.nix, username.nix, home/local.nix written."
 msgstr "hosts/{hostname}/local.nix, username.nix y home/local.nix escritos."
+
+#: src/roudix_installer/runner.py
+msgid ""
+"Warning: hibernation was requested but no swap partition is active — "
+"hibernation will not work until a swap partition is declared."
+msgstr ""
+"Aviso: se solicitó la hibernación pero no hay ninguna partición swap activa "
+"— la hibernación no funcionará hasta que se declare una partición swap."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"Warning: the swap ({swap} GiB) is smaller than the RAM ({ram} GiB) — "
+"hibernation may fail when memory is full."
+msgstr ""
+"Aviso: el swap ({swap} GiB) es menor que la RAM ({ram} GiB) — la hibernación "
+"puede fallar cuando la memoria esté llena."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Warning: cannot declare the swap partition ({device}) automatically."
+msgstr ""
+"Aviso: no se puede declarar automáticamente la partición swap ({device})."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"✓ hibernation: swap partition {device} found in hardware-configuration.nix "
+"(zram stays first in line)."
+msgstr ""
+"✓ hibernación: partición swap {device} encontrada en hardware-configuration."
+"nix (zram sigue en primer lugar)."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"✓ hibernation: swap partition {device} added to hardware-configuration.nix "
+"(zram stays first in line)."
+msgstr ""
+"✓ hibernación: partición swap {device} añadida a hardware-configuration.nix "
+"(zram sigue en primer lugar)."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2144,6 +2241,11 @@ msgid "Versions"
 msgstr "Versiones"
 
 #: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid ", swap {size}G + zram, hibernation"
+msgstr ", swap {size}G + zram, hibernación"
+
+#: src/roudix_installer/summary_rows.py
 msgid ", no swap (zram)"
 msgstr ", sin swap (zram)"
 
@@ -2158,6 +2260,10 @@ msgstr "disko personalizado"
 #: src/roudix_installer/summary_rows.py
 msgid "no partition assigned"
 msgstr "ninguna partición asignada"
+
+#: src/roudix_installer/summary_rows.py
+msgid ", hibernation"
+msgstr ", hibernación"
 
 #: src/roudix_installer/summary_rows.py
 msgid "bare metal"
@@ -2245,7 +2351,6 @@ msgctxt "summary, Extras row: nothing selected"
 msgid "none"
 msgstr "ninguno"
 
-#
 #: src/roudix_installer/summary_rows.py
 msgid "none"
 msgstr "ninguno"
@@ -2334,6 +2439,10 @@ msgstr ""
 #: src/roudix_installer/tui.py
 msgid "No disk found."
 msgstr "No se encontró ningún disco."
+
+#: src/roudix_installer/tui.py
+msgid "At least as big as your RAM"
+msgstr "Al menos tan grande como la RAM"
 
 #: src/roudix_installer/tui.py
 msgid "File not found."

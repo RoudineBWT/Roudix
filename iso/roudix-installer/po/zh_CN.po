@@ -356,6 +356,18 @@ msgid "ONLYOFFICE (Word-style editors, .docx / .xlsx / .pptx)"
 msgstr "ONLYOFFICE（类 Word 编辑器，.docx / .xlsx / .pptx）"
 
 #: src/roudix_installer/choices.py
+msgid "ext4 (simple)"
+msgstr "ext4 (simple)"
+
+#: src/roudix_installer/choices.py
+msgid "btrfs (@, @home, @nix, @log subvolumes + zstd)"
+msgstr "btrfs（子卷 @、@home、@nix、@log + zstd）"
+
+#: src/roudix_installer/choices.py
+msgid "XFS (fast with big files, cannot be shrunk)"
+msgstr "XFS（处理大文件速度快，无法缩小）"
+
+#: src/roudix_installer/choices.py
 msgid "Colorful (default)"
 msgstr "Colorful（默认）"
 
@@ -382,6 +394,10 @@ msgstr "奥地利"
 #: src/roudix_installer/choices.py
 msgid "Switzerland"
 msgstr "瑞士"
+
+#: src/roudix_installer/choices.py
+msgid "Ireland"
+msgstr "爱尔兰"
 
 #: src/roudix_installer/choices.py
 msgid "Spain"
@@ -649,6 +665,14 @@ msgid "Swiss French QWERTZ"
 msgstr "瑞士法语 QWERTZ"
 
 #: src/roudix_installer/choices.py
+msgid "Canadian French"
+msgstr "加拿大法语"
+
+#: src/roudix_installer/choices.py
+msgid "Latin American QWERTY"
+msgstr "拉丁美洲 QWERTY"
+
+#: src/roudix_installer/choices.py
 msgid "German QWERTZ"
 msgstr "德语 QWERTZ"
 
@@ -792,6 +816,26 @@ msgstr "瑞士法语 QWERTZ"
 #: src/roudix_installer/choices.py
 msgid "Swiss German QWERTZ"
 msgstr "瑞士德语 QWERTZ"
+
+#: src/roudix_installer/choices.py
+msgid "Czech QWERTY"
+msgstr "捷克语 QWERTY"
+
+#: src/roudix_installer/choices.py
+msgid "Swedish QWERTY"
+msgstr "瑞典语 QWERTY"
+
+#: src/roudix_installer/choices.py
+msgid "Norwegian QWERTY"
+msgstr "挪威语 QWERTY"
+
+#: src/roudix_installer/choices.py
+msgid "Danish QWERTY"
+msgstr "丹麦语 QWERTY"
+
+#: src/roudix_installer/choices.py
+msgid "Finnish QWERTY"
+msgstr "芬兰语 QWERTY"
 
 #: src/roudix_installer/choices.py
 msgid "Portuguese QWERTY"
@@ -948,14 +992,6 @@ msgid "Filesystem"
 msgstr "文件系统"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
-msgid "ext4 (simple)"
-msgstr "ext4 (simple)"
-
-#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
-msgid "btrfs (@, @home, @nix, @log subvolumes + zstd)"
-msgstr "btrfs（子卷 @、@home、@nix、@log + zstd）"
-
-#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "/boot size (GB)"
 msgstr "/boot 大小（GB）"
 
@@ -974,6 +1010,18 @@ msgstr "默认关闭 — zram 已经够用"
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Swap size (GB)"
 msgstr "swap 大小（GB）"
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
+msgid "Hibernation (suspend to disk)"
+msgstr "休眠（挂起到磁盘）"
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
+msgid ""
+"Needs a swap as big as your RAM; zram stays the first swap in use. NVIDIA "
+"RTX 5000 with driver 580+ cannot resume."
+msgstr ""
+"需要与内存一样大的 swap；zram 仍是首个使用的 swap。搭载 580+ 驱动的 NVIDIA "
+"RTX 5000 无法恢复。"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Choose a disk"
@@ -1022,6 +1070,14 @@ msgstr "分配挂载点"
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Once partitioning is done, assign each partition to a mountpoint."
 msgstr "分区完成后，请为每个分区分配挂载点。"
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
+msgid ""
+"Uses the partition assigned to swap: it must be at least as big as your RAM "
+"and not encrypted with a random key. zram stays the first swap in use."
+msgstr ""
+"使用分配给 swap 的分区：它至少要与内存一样大，且不能使用随机密钥加密。zram 仍"
+"是首个使用的 swap。"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
 msgid "Continue"
@@ -1367,8 +1423,8 @@ msgid ""
 "SMBus / RAM SKU aren't auto-detected — find them via \"i2cdetect -l\" and "
 "\"sudo dmidecode -t memory | grep 'Part Number'\"."
 msgstr ""
-"SMBus / 内存 SKU 不会自动检测 — 请通过 \"i2cdetect -l\" 和 \"sudo dmidecode "
-"-t memory | grep 'Part Number'\" 查找。"
+"SMBus / 内存 SKU 不会自动检测 — 请通过 \"i2cdetect -l\" 和 \"sudo dmidecode -"
+"t memory | grep 'Part Number'\" 查找。"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 #: src/roudix_installer/summary_rows.py
@@ -1783,8 +1839,8 @@ msgid ""
 "local.nix to choose another desktop anyway."
 msgstr ""
 "此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon（X11 会"
-"话）。如仍要选择其他桌面，请在 local.nix 中设置 "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false。"
+"话）。如仍要选择其他桌面，请在 local.nix 中设置 roudix.desktop."
+"forceCinnamonOnLegacyGpu = false。"
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -1928,8 +1984,8 @@ msgid ""
 "Warning: hosts/{host}/local.nix.example not found on branch '{branch}' — "
 "local.nix generation may fail."
 msgstr ""
-"警告：在分支“{branch}”上未找到 hosts/{host}/local.nix.example — 生成 "
-"local.nix 可能会失败。"
+"警告：在分支“{branch}”上未找到 hosts/{host}/local.nix.example — 生成 local."
+"nix 可能会失败。"
 
 #: src/roudix_installer/runner.py
 msgid "Copying the configuration…"
@@ -1958,6 +2014,45 @@ msgstr "检测到 btrfs — 已自动修补以下挂载选项：{patched}"
 #, python-brace-format
 msgid "hosts/{hostname}/local.nix, username.nix, home/local.nix written."
 msgstr "已写入 hosts/{hostname}/local.nix、username.nix 和 home/local.nix。"
+
+#: src/roudix_installer/runner.py
+msgid ""
+"Warning: hibernation was requested but no swap partition is active — "
+"hibernation will not work until a swap partition is declared."
+msgstr ""
+"警告：已请求休眠，但没有活动的 swap 分区 — 在声明 swap 分区之前休眠将无法使"
+"用。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"Warning: the swap ({swap} GiB) is smaller than the RAM ({ram} GiB) — "
+"hibernation may fail when memory is full."
+msgstr ""
+"警告：swap（{swap} GiB）小于内存（{ram} GiB）— 内存已满时休眠可能失败。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Warning: cannot declare the swap partition ({device}) automatically."
+msgstr "警告：无法自动声明 swap 分区（{device}）。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"✓ hibernation: swap partition {device} found in hardware-configuration.nix "
+"(zram stays first in line)."
+msgstr ""
+"✓ 休眠：在 hardware-configuration.nix 中找到 swap 分区 {device}（zram 仍排在"
+"首位）。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"✓ hibernation: swap partition {device} added to hardware-configuration.nix "
+"(zram stays first in line)."
+msgstr ""
+"✓ 休眠：已将 swap 分区 {device} 添加到 hardware-configuration.nix（zram 仍排"
+"在首位）。"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2080,6 +2175,11 @@ msgid "Versions"
 msgstr "版本"
 
 #: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid ", swap {size}G + zram, hibernation"
+msgstr "，swap {size}G + zram，休眠"
+
+#: src/roudix_installer/summary_rows.py
 msgid ", no swap (zram)"
 msgstr "，无 swap（zram）"
 
@@ -2094,6 +2194,10 @@ msgstr "自定义 disko"
 #: src/roudix_installer/summary_rows.py
 msgid "no partition assigned"
 msgstr "未分配分区"
+
+#: src/roudix_installer/summary_rows.py
+msgid ", hibernation"
+msgstr "，休眠"
 
 #: src/roudix_installer/summary_rows.py
 msgid "bare metal"
@@ -2181,7 +2285,6 @@ msgctxt "summary, Extras row: nothing selected"
 msgid "none"
 msgstr "无"
 
-#
 #: src/roudix_installer/summary_rows.py
 msgid "none"
 msgstr "无"
@@ -2264,6 +2367,10 @@ msgstr "需要管理员权限：如有提示，请输入密码。"
 #: src/roudix_installer/tui.py
 msgid "No disk found."
 msgstr "未找到磁盘。"
+
+#: src/roudix_installer/tui.py
+msgid "At least as big as your RAM"
+msgstr "至少与内存一样大"
 
 #: src/roudix_installer/tui.py
 msgid "File not found."
