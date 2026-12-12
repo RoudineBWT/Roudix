@@ -1,9 +1,11 @@
 import importlib.resources
 from pathlib import Path
 
-from gi.repository import Adw, Gtk
+import os
 
-from roudix_installer import existing_nixos, host_profile, i18n
+from gi.repository import Adw, GLib, Gtk
+
+from roudix_installer import existing_nixos, geo_detect, host_profile, i18n
 from roudix_installer.choices import host_label, host_note, welcome_text
 from roudix_installer.i18n import tr
 from roudix_installer.ui_helpers import page_with_header
@@ -41,7 +43,28 @@ class WelcomePage(Adw.NavigationPage):
         self.header_wrap = page_with_header("Roudix", self.box)
         self.set_child(self.header_wrap)
 
+        # Where is this machine? Asked in the background while the person looks at the
+        # language list: the answer only pre-selects an entry (and later the defaults of the
+        # timezone / language / keyboard answers). Never on an installed NixOS, never when
+        # opted out (--no-geoip / ROUDIX_NO_GEOIP).
+        self._lang_touched = False
+        self._lang_programmatic = False
         self._show_language_step()
+        if state.mode != existing_nixos.MODE_EXISTING and not os.environ.get("ROUDIX_NO_GEOIP"):
+            geo_detect.detect_async(lambda guess: GLib.idle_add(self._on_geo, guess))
+
+    def _on_geo(self, guess):
+        """Main loop. Keep the guess for the options page; pre-select the matching language
+        unless the person already moved the selection or left the language step."""
+        self.state.geo = guess
+        suggested = geo_detect.suggested_ui_language(guess)
+        codes = [code for code, _name, _prompt in i18n.LANGUAGES]
+        lang_row = getattr(self, "lang_row", None)
+        if suggested in codes and lang_row is not None and not self._lang_touched and lang_row.get_mapped():
+            self._lang_programmatic = True
+            lang_row.set_selected(codes.index(suggested))
+            self._lang_programmatic = False
+        return GLib.SOURCE_REMOVE
 
     def _clear_below_title(self):
         child = self.title_label.get_next_sibling()
@@ -77,6 +100,7 @@ class WelcomePage(Adw.NavigationPage):
         codes = [code for code, _name, _prompt in i18n.LANGUAGES]
         if i18n.LANG in codes:
             self.lang_row.set_selected(codes.index(i18n.LANG))
+        self.lang_row.connect("notify::selected", self._on_lang_selected)
         group.add(self.lang_row)
         self.box.append(group)
 
@@ -90,6 +114,10 @@ class WelcomePage(Adw.NavigationPage):
             lambda *_: self._choose_lang(i18n.LANGUAGES[self.lang_row.get_selected()][0]),
         )
         self.box.append(next_btn)
+
+    def _on_lang_selected(self, *_):
+        if not self._lang_programmatic:
+            self._lang_touched = True   # the person chose: a late location answer must not override it
 
     def _choose_lang(self, lang: str):
         i18n.set_lang(lang)

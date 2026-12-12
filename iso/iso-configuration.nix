@@ -52,6 +52,12 @@
     mkdir -p $out
     cp ${roudixBranding}/share/icons/hicolor/256x256/apps/roudix-logo.png $out/logo.png
 
+    # Wallpaper of the ISO's GRUB menu — its own picture, NOT the Limine one of the
+    # installed system. Replace iso/roudix-grub-wallpaper.png with any PNG (16:9,
+    # 1920x1080 ideal, 8-bit RGB, not interlaced: GRUB's loader is picky; GRUB stretches
+    # it to the screen). scripts/gen-iso-grub-wallpaper.py makes the default one.
+    cp ${./roudix-grub-wallpaper.png} $out/background.png
+
     # IMPORTANT: the ISO's EFI menu only loads a font if it's found
     # INSIDE the theme folder (see iso-image.nix's
     # `find $\{grubTheme\} -iname '*.pf2' -printf "loadfont ..."`). Without
@@ -61,6 +67,7 @@
     cp ${pkgs.grub2}/share/grub/unicode.pf2 $out/unicode.pf2
 
     cat > $out/theme.txt <<'THEMEEOF'
+    desktop-image: "background.png"
     desktop-color: "#14100d"
     title-text: ""
 
@@ -190,6 +197,7 @@
     dosfstools
     e2fsprogs
     btrfs-progs
+    xfsprogs
     efibootmgr
     pciutils
     usbutils

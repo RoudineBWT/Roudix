@@ -206,6 +206,36 @@ def _boot_security(state: InstallState) -> tuple:
     return (state.secure_boot and uefi, state.eac_enable and limine)
 
 
+_HIBERNATION_KEY = "roudix.boot.hibernation.enable"
+
+
+def _hibernation(state: InstallState) -> bool:
+    """roudix.boot.hibernation.enable as written: True only when a swap partition exists to
+    hold the image. "simple" always creates one; "manual" needs a partition mapped to swap;
+    "advanced" is the user's own disko.nix (they asked for it, they know their layout).
+    Never on an already-installed NixOS: no disk page, nothing was partitioned for it."""
+    d = state.disk
+    if state.mode != "fresh" or not d.hibernation:
+        return False
+    if d.mode == "manual":
+        return "swap" in d.manual_partitions.values()
+    return True
+
+
+def _ensure_bool_line(text: str, key: str, value: bool) -> str:
+    """_set_bool_option is a silent no-op when the line is missing from the host's
+    local.nix.example (a profile that does not list it, an example older than the option).
+    For hibernation that would mean a swap partition nobody resumes from, so add the line
+    after the bootloader one (last resort: at the end — a bare option line is valid in a module)."""
+    if re.search(rf"^[ \t]*#?[ \t]*{re.escape(key)}[ \t]*=", text, re.M):
+        return text
+    line = f"  {key} = {'true' if value else 'false'};  # suspend-to-disk: swap partition >= RAM, set by the installer\n"
+    pattern = re.compile(r"^([ \t]*roudix\.boot\.bootloader[ \t]*=[^\n]*\n)", re.M)
+    if pattern.search(text):
+        return pattern.sub(lambda m: m.group(1) + line, text, count=1)
+    return text.rstrip("\n") + "\n" + line
+
+
 def patch_local_nix(state: InstallState, local_nix_text: str) -> str:
     t = local_nix_text
     t = _sub_string(t, "roudix.rgb", state.rgb)
@@ -288,6 +318,11 @@ def patch_local_nix(state: InstallState, local_nix_text: str) -> str:
     t = _ensure_bios_line(t, _bios_device(state))
     t = _sub_string(t, "roudix.boot.wallpaperAspect", state.boot_aspect)
     t = _sub_string(t, "roudix.boot.menuResolution", state.boot_resolution)
+    # Suspend-to-disk: the line ships commented out (off). Only written when asked, so
+    # an install without it stays exactly as before; the swap partition is made by disko_gen.
+    if _hibernation(state):
+        t = _set_bool_option(t, _HIBERNATION_KEY, True)
+        t = _ensure_bool_line(t, _HIBERNATION_KEY, True)
     # Secure Boot needs UEFI (Limine or systemd-boot); the EAC entry needs UEFI and
     # Limine (the module asserts it): never written on otherwise. Keys are generated on the target at
     # install time; enrolling them in the firmware stays manual (docs/secure-boot-eac.md).
@@ -406,6 +441,8 @@ def _expected_values(state: InstallState) -> list:
     }
     # only the options patch_local_nix() actually writes (they ship commented
     # out in local.nix.example, so an unwritten one would not match)
+    if _hibernation(state):
+        bools[_HIBERNATION_KEY] = True
     if state.mesa_use_git:
         strings["roudix.mesa.gitSource"] = state.mesa_git_source
     if state.gpu == "nvidia":

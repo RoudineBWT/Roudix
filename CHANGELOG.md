@@ -17,6 +17,13 @@
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **XFS in the installer** · new root filesystem choice next to ext4 and btrfs (GTK and terminal wizards). `/boot` stays FAT, so the bootloader never reads XFS. `xfsprogs` is on the live ISO.
+- **Hibernation next to zram** · the disk step has a *Hibernation* switch (and a matching question in manual mode). It creates a swap partition at least as big as the RAM **without** random encryption (a random key would make the image unreadable after reboot), writes `roudix.boot.hibernation.enable = true`, and makes sure the swap is listed in `hardware-configuration.nix`. zram keeps priority 100 and stays the first swap in use; the disk swap only takes the overflow and the hibernation image.
+- **Location guess** · language, timezone and keyboard answers are pre-filled from the keyboard the live session booted with, then from the country (public IP lookup, 3 s, silent on failure; Belgium / Switzerland / Canada split by region). On an installed NixOS the system's own settings are used and nothing goes on the network. Opt out with `--no-geoip` or `ROUDIX_NO_GEOIP=1`. More timezones, locales and keyboard layouts are offered.
+- **ISO GRUB wallpaper** · the live ISO's GRUB menu has its own background, `iso/roudix-grub-wallpaper.png` (replace it with any 16:9 PNG; `scripts/gen-iso-grub-wallpaper.py` makes the default).
+
 ### 🔄 Changed
 
 - **Default wallpaper** · **Roudix Vitrail** (`roudix-vitrail.png`, the red panda in an amber stained-glass window) replaces Roudix Amber Repose on GNOME, KDE (desktop and Plasma login), COSMIC, Cinnamon/LightDM and the live ISO. Amber Repose stays available in the picker. New KDE package `RoudixVitrail` in `roudix-branding`.

@@ -99,11 +99,18 @@ def safe_nix_text(text: str) -> bool:
 class DiskChoice:
     device: str = ""                # e.g. /dev/vda — used in "simple" mode
     mode: str = "simple"             # "simple" | "advanced" | "manual"
-    filesystem: str = "ext4"         # "ext4" | "btrfs" — only used in "simple" mode
+    filesystem: str = "ext4"         # "ext4" | "btrfs" | "xfs" — only used in "simple" mode
     boot_size_gb: int = 4            # CachyOS + several Limine generations
                                       # quickly fill a 512M /boot — 4G recommended, 2G minimum
     enable_swap: bool = False        # off by default: zram already covers this role
     swap_size_gb: int = 8            # only used if enable_swap
+    # Suspend-to-disk. Needs an on-disk swap at least as big as the RAM that is NOT
+    # encrypted with a random key (the key would be gone after the reboot, so the image
+    # could never be read back). zram keeps working next to it: it has the higher
+    # priority, the disk swap is only the overflow + the place the hibernation image goes.
+    # In "simple" mode it forces enable_swap; in "manual" mode it needs a partition
+    # mapped to "swap"; written as roudix.boot.hibernation.enable (config_gen.py).
+    hibernation: bool = False
     advanced_disko_path: str = ""    # path to a custom disko.nix if mode == advanced
     # mode == "manual": partitions the user made themselves in GParted,
     # mapped to mountpoints. e.g. {"/dev/vda1": "/boot", "/dev/vda2": "swap", "/dev/vda3": "/"}
@@ -136,6 +143,11 @@ class InstallState:
                                # a new host profile from scratch.
 
     disk: DiskChoice = field(default_factory=DiskChoice)
+
+    # Best guess of where the machine is (geo_detect.GeoGuess) — filled once, in the
+    # background, by the welcome page / the TUI. None = unknown (offline, opted out).
+    # Only ever used to pre-fill the language / timezone / keyboard answers.
+    geo: object = None
 
     # ── Hardware ──────────────────────────────────────────────────────────
     gpu: str = "amd"                 # amd | amd-igpu | amd-legacy | amd-terascale | nvidia | nouveau | intel

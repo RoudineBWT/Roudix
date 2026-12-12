@@ -11,6 +11,9 @@ Roudix Installer — entry point. One installer, two front-ends:
     --dry-run                   only generate and check the configuration, never
                                 partition, mount or install anything
     --lang CODE                 skip the language question (en, fr, es, pt_BR, …)
+    --no-geoip                  do not look up the approximate location from the public IP
+                                address (language / timezone / keyboard are then not guessed;
+                                same as ROUDIX_NO_GEOIP=1)
 
 The GTK modules are imported only when the graphical wizard actually starts, so
 the terminal one works where PyGObject is not installed.
@@ -29,6 +32,8 @@ def _parse(argv):
     ui.add_argument("--gui", dest="ui", action="store_const", const="gui", help="graphical wizard")
     parser.add_argument("--dry-run", action="store_true", help="generate and check the configuration only")
     parser.add_argument("--lang", help="language code, skips the question")
+    parser.add_argument("--no-geoip", action="store_true",
+                        help="do not guess language/timezone/keyboard from the IP address")
     # What is left is for GTK (Gio.Application options such as --gapplication-service).
     return parser.parse_known_args(argv)
 
@@ -113,6 +118,8 @@ def main(argv=None):
     args, rest = _parse(argv)
     if args.dry_run:
         os.environ["ROUDIX_INSTALLER_DRY_RUN"] = "1"
+    if args.no_geoip:
+        os.environ["ROUDIX_NO_GEOIP"] = "1"
     if needs_root_reexec():
         _reexec_as_root(argv)   # does not return unless sudo is missing
     ui = args.ui or os.environ.get("ROUDIX_INSTALLER_UI", "").lower()

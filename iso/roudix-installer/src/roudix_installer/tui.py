@@ -37,8 +37,9 @@ except ImportError:   # pragma: no cover
 
 import unicodedata
 
-from roudix_installer import existing_nixos, host_profile, i18n, multiboot, questions
-from roudix_installer.choices import host_label, host_note, welcome_text
+from roudix_installer import existing_nixos, geo_detect, host_profile, i18n, multiboot, questions
+from roudix_installer import swap as swap_helpers
+from roudix_installer.choices import _filesystems, host_label, host_note, welcome_text
 from roudix_installer.disks import MOUNTPOINT_VALUES, list_disks, list_partitions
 from roudix_installer.hardware_detect import is_bios_boot
 from roudix_installer.i18n import tr, trc
@@ -342,7 +343,8 @@ class Console:
 
 # ── Steps ─────────────────────────────────────────────────────────────────
 
-def choose_language(con: Console, lang: Optional[str] = None):
+def choose_language(con: Console, lang: Optional[str] = None, suggested: str = ""):
+    """`suggested`: the installer language the detected location points to (the default of the question)."""
     langs = list(i18n.LANGUAGES)
     if con.vt:
         langs = [l for l in langs if l[0] in _CONSOLE_LANGS]
@@ -352,7 +354,8 @@ def choose_language(con: Console, lang: Optional[str] = None):
         return
     con.say(" · ".join(p for _c, _n, p in langs))
     pairs = [(c, n) for c, n, _p in langs]
-    i18n.set_lang(con.choice("\N{GLOBE WITH MERIDIANS}", pairs, default=i18n.LANG if i18n.LANG in codes else codes[0]))
+    default = suggested if suggested in codes else (i18n.LANG if i18n.LANG in codes else codes[0])
+    i18n.set_lang(con.choice("\N{GLOBE WITH MERIDIANS}", pairs, default=default))
 
 
 def choose_host(con: Console, state: InstallState):
@@ -400,16 +403,25 @@ def step_disk(con: Console, state: InstallState):
     if disk.mode == "simple":
         con.say(tr("⚠ The selected disk will be completely wiped (simple mode)"), "yellow")
         disk.device = con.choice(tr("Choose a disk"), disk_pairs, default=disk.device or None)
-        disk.filesystem = con.choice(tr("Filesystem"), [
-            ("ext4", tr("ext4 (simple)")),
-            ("btrfs", tr("btrfs (@, @home, @nix, @log subvolumes + zstd)")),
-        ], default=disk.filesystem)
+        disk.filesystem = con.choice(tr("Filesystem"), _filesystems(), default=disk.filesystem)
         disk.boot_size_gb = _ask_int(con, tr("/boot size (GB)"), disk.boot_size_gb, 2, 16,
                                      hint=tr("4G recommended with CachyOS + multiple Limine generations — 2G minimum"))
-        disk.enable_swap = con.yes_no(tr("Add a swap partition"), disk.enable_swap,
-                                      hint=tr("Off by default — zram already covers this"))
-        if disk.enable_swap:
-            disk.swap_size_gb = _ask_int(con, tr("Swap size (GB)"), disk.swap_size_gb, 1, 64)
+        # Hibernation first: it decides the swap (always there, >= RAM, not randomly encrypted).
+        disk.hibernation = con.yes_no(tr("Hibernation (suspend to disk)"), disk.hibernation,
+                                      hint=tr("Needs a swap as big as your RAM; zram stays the first swap in use. "
+                                              "NVIDIA RTX 5000 with driver 580+ cannot resume."))
+        if disk.hibernation:
+            disk.enable_swap = True
+            mem_kib, _swap_kib = swap_helpers.read_meminfo()
+            disk.swap_size_gb = _ask_int(con, tr("Swap size (GB)"),
+                                         max(disk.swap_size_gb, swap_helpers.hibernation_swap_gb(mem_kib)),
+                                         swap_helpers.HIBERNATION_MIN_GIB, swap_helpers.HIBERNATION_MAX_GIB,
+                                         hint=tr("At least as big as your RAM"))
+        else:
+            disk.enable_swap = con.yes_no(tr("Add a swap partition"), disk.enable_swap,
+                                          hint=tr("Off by default — zram already covers this"))
+            if disk.enable_swap:
+                disk.swap_size_gb = _ask_int(con, tr("Swap size (GB)"), disk.swap_size_gb, 1, swap_helpers.HIBERNATION_MAX_GIB)
     elif disk.mode == "advanced":
         disk.advanced_disko_path = con.text(
             tr("Select a disko.nix"), disk.advanced_disko_path,
@@ -417,6 +429,9 @@ def step_disk(con: Console, state: InstallState):
         disk.advanced_disko_path = os.path.expanduser(disk.advanced_disko_path)
     else:
         _manual_partitions(con, state, disks, disk_pairs)
+
+    if disk.mode == "advanced":
+        disk.hibernation = False   # the user's own disko.nix: no question (set it in local.nix by hand)
 
     if disk.bios and disk.mode != "simple":
         # Legacy BIOS: Limine goes on the disk itself, whatever the partitioning mode.
@@ -454,6 +469,13 @@ def _manual_partitions(con: Console, state: InstallState, disks: list, disk_pair
         return _manual_partitions(con, state, disks, disk_pairs)
     disk.manual_partitions = mapping
     disk.device = dev
+    # The swap partition is the user's: hibernation just means "resume from it".
+    if "swap" in mapping.values():
+        disk.hibernation = con.yes_no(tr("Hibernation (suspend to disk)"), disk.hibernation,
+                                      hint=tr("Uses the partition assigned to swap: it must be at least as big as your RAM "
+                                              "and not encrypted with a random key. zram stays the first swap in use."))
+    else:
+        disk.hibernation = False
 
 
 def step_user(con: Console, state: InstallState):
@@ -632,10 +654,24 @@ def run(lang: Optional[str] = None, console: Optional[Console] = None,
         return 1
 
 
+def _detect_geo(con: Console, existing: bool):
+    """Approximate location for the defaults of language / timezone / keyboard (geo_detect.py).
+    Not on an installed NixOS (it already has its own settings), not when opted out."""
+    if existing or os.environ.get("ROUDIX_NO_GEOIP"):
+        return None
+    # Before the language is chosen, so English only; one line, and the way out is in it.
+    con.say("Looking up your approximate location (from your IP address) to pre-fill language, "
+            "timezone and keyboard — skip with --no-geoip…", "dim")
+    return geo_detect.detect()
+
+
 def _run(con: Console, lang: Optional[str], privileges: Callable[[Console], bool]) -> int:
-    choose_language(con, lang)
+    mode = existing_nixos.detect_mode()
+    geo = _detect_geo(con, mode == existing_nixos.MODE_EXISTING)
+    choose_language(con, lang, suggested=geo_detect.suggested_ui_language(geo))
     state = InstallState()
-    state.mode = existing_nixos.detect_mode()
+    state.geo = geo
+    state.mode = mode
     existing = state.mode == existing_nixos.MODE_EXISTING
     if existing:
         state.username = existing_nixos.current_user()

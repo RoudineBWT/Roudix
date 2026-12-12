@@ -20,7 +20,7 @@ import tempfile
 from pathlib import Path
 from typing import Callable, Optional
 
-from roudix_installer import btrfs_patch, config_gen, disko_gen, existing_nixos, host_profile, swap
+from roudix_installer import btrfs_patch, config_gen, disko_gen, existing_nixos, hibernation, host_profile, swap
 from roudix_installer.i18n import tr
 
 
@@ -378,6 +378,9 @@ class InstallRunner:
             self.log(tr("btrfs detected — mount options auto-patched for: {patched}").format(patched=', '.join(patched)),
             )
 
+        if config_gen._hibernation(self.state):
+            self._ensure_hibernation_swap(hw_config)
+
         self.status(tr("Generating local.nix / username.nix…"), 0.6)
         config_gen.write_config(self.state, Path("/mnt/etc/nixos"))
         self.log(tr("hosts/{hostname}/local.nix, username.nix, home/local.nix written.").format(hostname=self.state.hostname))
@@ -400,6 +403,42 @@ class InstallRunner:
             "done; "
             "fi",
         ])
+
+    def _ensure_hibernation_swap(self, hw_config: Path):
+        """Hibernation needs the swap partition in hardware-configuration.nix (the module
+        picks boot.resumeDevice from swapDevices, zram excluded). nixos-generate-config lists
+        what is active when it runs, so this nearly always already holds; check, and declare
+        the partition ourselves when it does not — a silent miss would give a "Hibernate"
+        button that reboots cold and loses the session. Warnings only: never fails the install."""
+        try:
+            text = Path("/proc/swaps").read_text()
+        except OSError:
+            text = ""
+        parts = hibernation.disk_swap_partitions(text)
+        if not parts:
+            self.log(tr("Warning: hibernation was requested but no swap partition is active — "
+                        "hibernation will not work until a swap partition is declared."))
+            return
+        biggest = parts[0]
+        mem_kib, _swap_kib = swap.read_meminfo()
+        if not swap.swap_fits_hibernation(biggest["size_kib"], mem_kib):
+            self.log(tr("Warning: the swap ({swap} GiB) is smaller than the RAM ({ram} GiB) — "
+                        "hibernation may fail when memory is full.")
+                     .format(swap=f"{biggest['size_kib'] / 1048576:.1f}", ram=f"{mem_kib / 1048576:.1f}"))
+        uuid = subprocess.run(self.priv(["blkid", "-s", "UUID", "-o", "value", biggest["path"]]),
+                              capture_output=True, text=True, stdin=subprocess.DEVNULL).stdout.strip()
+        device = f"/dev/disk/by-uuid/{uuid}" if uuid else biggest["path"]
+        if not hibernation.safe_device(device):
+            self.log(tr("Warning: cannot declare the swap partition ({device}) automatically.").format(device=device))
+            return
+        hw_text = hw_config.read_text()
+        if hibernation.swap_declared(hw_text, device) or hibernation.swap_declared(hw_text, biggest["path"]):
+            self.log(tr("✓ hibernation: swap partition {device} found in hardware-configuration.nix (zram stays first in line).")
+                     .format(device=device))
+            return
+        hw_config.write_text(hibernation.declare_swap(hw_text, device))
+        self.log(tr("✓ hibernation: swap partition {device} added to hardware-configuration.nix (zram stays first in line).")
+                 .format(device=device))
 
     # ── Existing NixOS: convert in place ─────────────────────────────────
 

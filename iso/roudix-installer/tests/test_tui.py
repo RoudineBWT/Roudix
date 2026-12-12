@@ -22,8 +22,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 os.environ["ROUDIX_CFG_ROOT"] = str(ROOT)
 os.environ["ROUDIX_INSTALLER_MODE"] = "fresh"
 os.environ.pop("ROUDIX_INSTALLER_DRY_RUN", None)
+os.environ["ROUDIX_NO_GEOIP"] = "1"   # the walk-through must never reach the network
 
-from roudix_installer import host_defaults, i18n, multiboot, questions, tui  # noqa: E402
+from roudix_installer import geo_detect, host_defaults, i18n, multiboot, questions, tui  # noqa: E402
+
+# nor depend on the keyboard of the machine that runs the tests (/etc/vconsole.conf)
+_live_keymap = mock.patch.object(geo_detect, "live_keymap", return_value="")
+
+
+def setUpModule():
+    _live_keymap.start()
+
+
+def tearDownModule():
+    _live_keymap.stop()
 from roudix_installer.state import InstallState, safe_nix_text  # noqa: E402
 
 FAKE_DISKS = [{"path": "/dev/vda", "size": "20G", "model": "Fake disk"}]

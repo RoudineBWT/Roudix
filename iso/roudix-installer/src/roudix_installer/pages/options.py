@@ -1,6 +1,6 @@
 from gi.repository import Adw, Gtk
 
-from roudix_installer import existing_nixos, host_defaults, host_profile, multiboot
+from roudix_installer import existing_nixos, geo_detect, host_defaults, host_profile, multiboot
 from roudix_installer.state import (
     GAMING_MODE_DESKTOPS, LEGACY_KERNEL, WAYLAND_POOR_DESKTOP, valid_username, wayland_poor_gpu,
 )
@@ -116,6 +116,10 @@ class OptionsPage(Adw.NavigationPage):
         # Done before hardware detection below, so a detected GPU/CPU still
         # wins over the example's (which describes one specific machine).
         seeded = host_defaults.seed_state(state, state.hostname, allowed=self._seed_allowed())
+        # Timezone / system language / keyboards from where the machine is (geo_detect.py).
+        # After the profile (which resets every answer, and wins for what it lists), before
+        # the rows below read their value from `state`.
+        geo_detect.apply_to_state(state, seeded=set(seeded), existing=self._existing)
         if seeded:
             box.append(Gtk.Label(
                 label=tr("Answers pre-filled with the “{hostname}” profile's values.").format(hostname=state.hostname),

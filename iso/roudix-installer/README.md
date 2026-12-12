@@ -68,6 +68,25 @@ po/
 - Bouton *Simuler* sur la page de résumé : génère la config dans un dossier temporaire et fait évaluer le système par Nix, sans rien modifier.
 - Voir [Installation](../../docs/installation.fr.md) pour le détail côté utilisateur.
 
+## Disque : XFS, swap, hibernation
+
+- Systèmes de fichiers du mode simple (`choices._filesystems`) : ext4, btrfs, **XFS**. `disko_gen.py` génère le layout ;
+  `/boot` reste en FAT dans les trois cas.
+- **Hibernation** (`DiskChoice.hibernation`) : partition swap ≥ RAM (`swap.hibernation_swap_gb`), **sans**
+  `randomEncryption` (une clé aléatoire rend l'image illisible au reboot), `roudix.boot.hibernation.enable = true`
+  dans `local.nix` (`config_gen._hibernation`), et `hibernation.py` vérifie que la partition est dans
+  `hardware-configuration.nix`. zram (priorité 100) passe toujours en premier ; le swap disque (-2) ne reçoit
+  que le débordement et l'image d'hibernation. En mode manuel : la partition assignée à « swap » sert de reprise.
+
+## Détection de la langue / du fuseau / du clavier (`geo_detect.py`)
+
+Ne fait que choisir les *valeurs par défaut* (tout reste modifiable). Ordre : clavier de la session live
+(`/etc/vconsole.conf`, hors `us` qui est aussi l'entrée par défaut) > pays (requête HTTPS vers un service GeoIP,
+3 s, échec silencieux) ; la langue d'installeur choisie sur le premier écran compte aussi. Sur un NixOS déjà
+installé : réglages du système, aucun réseau. Désactivation : `--no-geoip` ou `ROUDIX_NO_GEOIP=1` ;
+`ROUDIX_GEOIP_URL=https://…` remplace les services. Tableau pays → valeurs : `PLACES` (testé contre les listes de
+`choices.py` par `tests/test_geo_detect.py`).
+
 ## Wizard terminal (TUI)
 
 ```bash

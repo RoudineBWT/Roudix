@@ -4,15 +4,19 @@ in advanced mode. This replaces KPMCore entirely: disko takes a plain
 Nix description of the layout and does parted/mkfs/mount itself when
 `disko --mode disko` runs.
 
-Two presets in "simple" mode:
+Three presets in "simple" mode:
   - ext4: straightforward single-partition root, no subvolumes.
+  - xfs: same single-partition layout, XFS root (fast on big files and
+    parallel I/O, cannot be shrunk later). /boot stays FAT, so the
+    bootloader never has to read XFS.
   - btrfs: @ / @home / @nix / @log subvolumes, zstd compression,
     noatime. No swapfile handling — see swap note below.
 
 /boot defaults to 4G (min. 2G): CachyOS kernels are large, and Limine
 keeps multiple generations bootable, so the classic 512M ESP fills up
 fast. No swap partition by default — zram already covers that role;
-enable_swap exists for people who want one anyway (e.g. hibernation).
+enable_swap exists for people who want one anyway, and hibernation needs
+one (see _swap_block).
 """
 from pathlib import Path
 
@@ -49,19 +53,34 @@ def _esp_block(boot_size_gb: int, bios: bool = False) -> str:
             }};"""
 
 
-def _swap_block(swap_size_gb: int) -> str:
+def _swap_block(swap_size_gb: int, hibernation: bool = False) -> str:
+    # A plain swap partition is encrypted with a throw-away random key at every boot
+    # (nothing readable is left on the disk). That is exactly what makes it useless for
+    # hibernation: after the reboot the key is gone and the saved image cannot be read.
+    # With hibernation the partition is therefore left as a normal swap. zram is
+    # unaffected either way: it has priority 100, this partition the default (-2),
+    # so it only receives what zram cannot hold — and the hibernation image.
+    encryption = "" if hibernation else "\n                randomEncryption = true;"
     return f"""\
             swap = {{
               size = "{swap_size_gb}G";
               content = {{
-                type = "swap";
-                randomEncryption = true;
+                type = "swap";{encryption}
               }};
             }};"""
 
 
-def _ext4_template(disk: DiskChoice) -> str:
-    swap = f"\n{_swap_block(disk.swap_size_gb)}" if disk.enable_swap else ""
+def _swap_part(disk: DiskChoice) -> str:
+    """The swap partition block (with its leading newline), or "" when none is wanted.
+    Hibernation always implies one."""
+    if not (disk.enable_swap or disk.hibernation):
+        return ""
+    return f"\n{_swap_block(disk.swap_size_gb, disk.hibernation)}"
+
+
+def _single_fs_template(disk: DiskChoice, fmt: str) -> str:
+    """ESP [+ swap] + one root partition formatted `fmt` (ext4 | xfs)."""
+    swap = _swap_part(disk)
     return f"""\
 {{
   disko.devices = {{
@@ -77,7 +96,7 @@ def _ext4_template(disk: DiskChoice) -> str:
               size = "100%";
               content = {{
                 type = "filesystem";
-                format = "ext4";
+                format = "{fmt}";
                 mountpoint = "/";
               }};
             }};
@@ -90,13 +109,21 @@ def _ext4_template(disk: DiskChoice) -> str:
 """
 
 
+def _ext4_template(disk: DiskChoice) -> str:
+    return _single_fs_template(disk, "ext4")
+
+
+def _xfs_template(disk: DiskChoice) -> str:
+    return _single_fs_template(disk, "xfs")
+
+
 def _btrfs_template(disk: DiskChoice) -> str:
     # No swapfile/swap subvolume here on purpose: a proper btrfs swapfile
     # needs a nodatacow subvolume of its own and disko's story for that is
     # fiddly. Since swap is opt-in and zram is the recommended default,
     # enable_swap on btrfs still gets a plain swap *partition* alongside —
     # simpler and avoids the nodatacow gotcha entirely.
-    swap = f"\n{_swap_block(disk.swap_size_gb)}" if disk.enable_swap else ""
+    swap = _swap_part(disk)
     return f"""\
 {{
   disko.devices = {{
@@ -152,4 +179,6 @@ def generate(disk: DiskChoice) -> str:
 
     if disk.filesystem == "btrfs":
         return _btrfs_template(disk)
+    if disk.filesystem == "xfs":
+        return _xfs_template(disk)
     return _ext4_template(disk)
