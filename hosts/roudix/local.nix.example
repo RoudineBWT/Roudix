@@ -220,6 +220,9 @@
   # roudix.gaming.apps.goverlay.enable      = false; # GOverlay: GUI to configure MangoHud / vkBasalt
   # roudix.gaming.apps.oversteer.enable     = false; # Oversteer: racing wheel configuration (+ udev rules)
   roudix.gaming.mangohud.defaultPreset    = "compact"; # "off", "fps", "compact", "extended", "full"
+  roudix.gaming.mangohud.fpsLimits        = [ 240 165 120 60 30 ]; # Shift_L+F1 cycles through these FPS limits (first = at launch, 0 = unlimited, [ ] = no limiter)
+  # roudix.gaming.mangohud.gpuText          = "RX 7900 XT"; # label shown for the GPU in the overlay (default: "GPU")
+  # roudix.gaming.mangohud.cpuText          = "I5 13600KF"; # label shown for the CPU in the overlay (default: "CPU")
   # Steam client: false = stock Steam (default). true = Millennium, a modded
   # Steam client with theme/plugin support (steamWithMillennium from nixpkgs).
   # Only applies if roudix.gaming.enable = true.

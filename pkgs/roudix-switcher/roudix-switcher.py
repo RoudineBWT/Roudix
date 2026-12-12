@@ -1553,6 +1553,68 @@ def set_active_list_option(key: str, values: list, path: str = None):
         return str(e)
 
 
+# MangoHud FPS limits (roudix.gaming.mangohud.fpsLimits): a Nix list of integers,
+# edited in the UI as "240, 165, 120" text.
+MANGOHUD_FPS_LIMITS_KEY     = "roudix.gaming.mangohud.fpsLimits"
+MANGOHUD_FPS_LIMITS_DEFAULT = "240, 165, 120, 60, 30"
+MANGOHUD_GPU_TEXT_KEY       = "roudix.gaming.mangohud.gpuText"
+MANGOHUD_CPU_TEXT_KEY       = "roudix.gaming.mangohud.cpuText"
+
+
+def parse_fps_limits(text: str):
+    """'240, 165 120' -> [240, 165, 120]. Empty -> []. None if invalid."""
+    parts = [p for p in re.split(r"[,;\s]+", text.strip()) if p]
+    try:
+        values = [int(p) for p in parts]
+    except ValueError:
+        return None
+    if any(v < 0 or v > 9999 for v in values):
+        return None
+    return values
+
+
+def normalize_fps_limits(text: str) -> str:
+    values = parse_fps_limits(text)
+    return ", ".join(str(v) for v in values) if values is not None else text.strip()
+
+
+def get_mangohud_fps_limits(path: str = None) -> str:
+    """Active `roudix.gaming.mangohud.fpsLimits = [ 240 165 ];` line as '240, 165'
+    (a commented-out example is ignored); the module default otherwise."""
+    try:
+        with open(path or CONFIG_FILE, encoding="utf-8") as f:
+            content = f.read()
+        m = re.search(r"(?m)^[ \t]*" + re.escape(MANGOHUD_FPS_LIMITS_KEY) + r"\s*=\s*\[([^\]]*)\]", content)
+        if m:
+            return ", ".join(re.findall(r"\d+", m.group(1)))
+    except Exception:
+        pass
+    return MANGOHUD_FPS_LIMITS_DEFAULT
+
+
+def set_mangohud_fps_limits(text: str, path: str = None):
+    values = parse_fps_limits(text)
+    if values is None:
+        return tr("Invalid FPS limits: use whole numbers separated by commas, for example 144, 60.")
+    path = path or CONFIG_FILE
+    try:
+        with open(path, encoding="utf-8") as f:
+            content = f.read()
+        rendered = "[ " + " ".join(str(v) for v in values) + " ]" if values else "[ ]"
+        key = MANGOHUD_FPS_LIMITS_KEY
+        pattern = re.compile(r"^([ \t]*)" + re.escape(key) + r"\s*=\s*\[[^\]]*\]", re.MULTILINE)
+        if pattern.search(content):
+            new = pattern.sub(lambda m: f"{m.group(1)}{key} = {rendered}", content)
+        else:
+            new = _insert_before_closing_brace(content, f"{key} = {rendered};")
+        write_text_atomic(path, new)
+        log.info("Configuration updated: %s set to %s.", key, rendered)
+        return True
+    except Exception as e:
+        log.error("Failed to write configuration: %s", e)
+        return str(e)
+
+
 def get_bool_option(key: str, default: bool, path: str = None) -> bool:
     """Read a `key = true;`/`key = false;` line (roudix.gaming.apps.*.enable...).
     `path` lets callers target a config file other than the system
@@ -2908,6 +2970,28 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.mangohud_preset_selector.set_margin_top(8)
         gaming_page.append(self.mangohud_preset_selector)
 
+        # roudix.gaming.mangohud.fpsLimits / gpuText / cpuText — FPS limits cycled
+        # by Shift_L+F1 and the GPU / CPU labels of the overlay (free text, so
+        # entries instead of a selector; empty label = MangoHud default).
+        self.mangohud_extra_group = Adw.PreferencesGroup()
+        self.mangohud_extra_group.set_title(GLib.markup_escape_text(tr("MangoHud — FPS limits and labels")))
+        self.mangohud_extra_group.set_description(GLib.markup_escape_text(tr(
+            "FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = unlimited). "
+            "Labels replace GPU / CPU in the overlay, leave them empty for the defaults.")))
+        self.mangohud_extra_group.set_margin_top(8)
+        self.mangohud_fps_row = Adw.EntryRow()
+        self.mangohud_fps_row.set_title(tr("FPS limits (comma-separated)"))
+        self.mangohud_fps_row.set_text(get_mangohud_fps_limits())
+        self.mangohud_gpu_text_row = Adw.EntryRow()
+        self.mangohud_gpu_text_row.set_title(tr("GPU label"))
+        self.mangohud_gpu_text_row.set_text(get_active_text_option(MANGOHUD_GPU_TEXT_KEY, ""))
+        self.mangohud_cpu_text_row = Adw.EntryRow()
+        self.mangohud_cpu_text_row.set_title(tr("CPU label"))
+        self.mangohud_cpu_text_row.set_text(get_active_text_option(MANGOHUD_CPU_TEXT_KEY, ""))
+        for _row in (self.mangohud_fps_row, self.mangohud_gpu_text_row, self.mangohud_cpu_text_row):
+            self.mangohud_extra_group.add(_row)
+        gaming_page.append(self.mangohud_extra_group)
+
         self.gaming_master_switch.connect("notify::active", self._on_gaming_master_toggled)
         for sw in self.gaming_apps_group.switches.values():
             sw.connect("notify::active", lambda *_: self._update_gaming_counter())
@@ -3968,6 +4052,19 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
              "default": FASTFETCH_FOOTER_TEXT_DEFAULT, "label": tr("Fastfetch footer text"),
              "relevant": lambda de: self._fastfetch_nix_on() and self._fastfetch_footer_on(),
              "file": HOME_CONFIG_FILE},
+            # MangoHud FPS limits (a list of ints, hence custom read / write / normalize)
+            # and the GPU / CPU overlay labels ("" = MangoHud default).
+            {"widget": self.mangohud_fps_row, "key": MANGOHUD_FPS_LIMITS_KEY,
+             "default": MANGOHUD_FPS_LIMITS_DEFAULT, "label": tr("MangoHud FPS limits"),
+             "relevant": lambda de: self._mangohud_enabled(),
+             "read": get_mangohud_fps_limits, "write": set_mangohud_fps_limits,
+             "normalize": normalize_fps_limits},
+            {"widget": self.mangohud_gpu_text_row, "key": MANGOHUD_GPU_TEXT_KEY,
+             "default": "", "label": tr("MangoHud GPU label"),
+             "relevant": lambda de: self._mangohud_enabled()},
+            {"widget": self.mangohud_cpu_text_row, "key": MANGOHUD_CPU_TEXT_KEY,
+             "default": "", "label": tr("MangoHud CPU label"),
+             "relevant": lambda de: self._mangohud_enabled()},
         ]
 
         # (tag, items, group, relevant) — independent booleans. The tag keeps
@@ -4209,6 +4306,8 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                 (self.gaming_extras_label, bool(self.gaming_extras)),
                 (self.gaming_extras_group, bool(self.gaming_extras)),
                 (self.mangohud_preset_selector, host_lists("roudix.gaming.mangohud.defaultPreset")),
+                (self.mangohud_extra_group, host_lists(MANGOHUD_FPS_LIMITS_KEY, MANGOHUD_GPU_TEXT_KEY,
+                                                       MANGOHUD_CPU_TEXT_KEY)),
             ],
             "content_creation": [
                 (self.cc_master_row,           host_lists("roudix.contentCreation.enable")),
@@ -4344,6 +4443,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
     def _update_mangohud_selector(self):
         self.mangohud_preset_selector.set_sensitive(self._mangohud_enabled())
+        self.mangohud_extra_group.set_sensitive(self._mangohud_enabled())
 
     def _update_gaming_counter(self):
         if not self.gaming_master_switch.get_active():
@@ -5012,8 +5112,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         for ex in self.extra_text_entries:
             if not ex["relevant"](new_de):
                 continue
-            cur_val = get_active_text_option(ex["key"], ex["default"], path=ex.get("file"))
+            cur_val = (ex["read"]() if "read" in ex else
+                       get_active_text_option(ex["key"], ex["default"], path=ex.get("file")))
             new_val = ex["widget"].get_text().strip()
+            if "normalize" in ex:
+                new_val = ex["normalize"](new_val)
             if new_val != cur_val:
                 extra_text_changes[ex["key"]] = (new_val, ex["label"], cur_val, ex.get("file"))
 
@@ -5508,7 +5611,8 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                 return
 
         for key, (new_val, label, _cur, file) in pending["extra_text_changes"].items():
-            result = set_active_text_option(key, new_val, path=file)
+            custom = next((e["write"] for e in self.extra_text_entries if e["key"] == key and "write" in e), None)
+            result = custom(new_val) if custom else set_active_text_option(key, new_val, path=file)
             if result is not True:
                 self.status.set_markup(
                     tr("<span color='red'>Error writing {name} config: "

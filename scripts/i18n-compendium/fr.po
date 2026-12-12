@@ -533,3 +533,30 @@ msgstr ""
 
 msgid "Needs the Gaming Mode session above"
 msgstr "Nécessite la session Gaming Mode ci-dessus"
+
+msgid "Invalid FPS limits: use whole numbers separated by commas, for example 144, 60."
+msgstr "Limites de FPS invalides : utilise des nombres entiers séparés par des virgules, par exemple 144, 60."
+
+msgid "FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = unlimited). Labels replace GPU / CPU in the overlay, leave them empty for the defaults."
+msgstr "Les limites de FPS défilent avec Shift_L+F1 ; la première s’applique au lancement (0 = illimité). Les libellés remplacent GPU / CPU dans l’overlay, laisse-les vides pour garder ceux par défaut."
+
+msgid "FPS limits (comma-separated)"
+msgstr "Limites de FPS (séparées par des virgules)"
+
+msgid "MangoHud FPS limits"
+msgstr "Limites de FPS MangoHud"
+
+msgid "MangoHud — FPS limits and labels"
+msgstr "MangoHud — limites de FPS et libellés"
+
+msgid "GPU label"
+msgstr "Libellé GPU"
+
+msgid "CPU label"
+msgstr "Libellé CPU"
+
+msgid "MangoHud GPU label"
+msgstr "Libellé GPU MangoHud"
+
+msgid "MangoHud CPU label"
+msgstr "Libellé CPU MangoHud"

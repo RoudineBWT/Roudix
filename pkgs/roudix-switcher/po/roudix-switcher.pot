@@ -1224,6 +1224,12 @@ msgid "Let fastfetch pick"
 msgstr ""
 
 #: roudix-switcher.py
+msgid ""
+"Invalid FPS limits: use whole numbers separated by commas, for example 144, "
+"60."
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Read from your compositor config, *-custom.nix files included"
 msgstr ""
 
@@ -1430,6 +1436,29 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "MangoHud — default overlay level"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "MangoHud — FPS limits and labels"
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
+"FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = "
+"unlimited). Labels replace GPU / CPU in the overlay, leave them empty for "
+"the defaults."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "FPS limits (comma-separated)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "GPU label"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "CPU label"
 msgstr ""
 
 #: roudix-switcher.py
@@ -1914,6 +1943,18 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "Fastfetch footer text"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "MangoHud FPS limits"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "MangoHud GPU label"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "MangoHud CPU label"
 msgstr ""
 
 #: roudix-switcher.py

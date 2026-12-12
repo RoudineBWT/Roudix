@@ -24,6 +24,10 @@
       {
         environment.systemPackages = with pkgs; [
           vm-curator
+          # TPM 2.0 emulation: the "TPM 2.0" toggle of the vm-curator wizard (and the
+          # Windows 11 profiles) generate a launch.sh that starts swtpm / swtpm_setup
+          # from the user's PATH. libvirt's own swtpm (below) is not on that PATH.
+          swtpm
         ] ++ lib.optionals (!config.roudix.virtualization.enable) [
           # vm-curator drives QEMU directly, it doesn't need libvirtd,
           # but it does need qemu/qemu-img itself present on the system.
@@ -35,6 +39,16 @@
           "L+ /usr/share/OVMF/OVMF_CODE.fd - - - - ${pkgs.OVMF.fd}/FV/OVMF_CODE.fd"
           "r /usr/share/OVMF/OVMF_VARS.fd"
           "C+ /usr/share/OVMF/OVMF_VARS.fd 0644 root root - ${pkgs.OVMF.fd}/FV/OVMF_VARS.fd"
+
+          # Secure Boot + TPM 2.0 firmware (OVMFFull: secure boot, SMM, TPM2, 4M images,
+          # Microsoft keys pre-enrolled in the VARS template). These are the Debian file
+          # names vm-curator looks for when a VM has "TPM 2.0" on (it then also turns on
+          # Secure Boot: q35 smm=on + secure pflash). The plain OVMF above stays the
+          # firmware of the other UEFI VMs: the Secure Boot build needs SMM, which
+          # non-q35 machine types don't have.
+          "L+ /usr/share/OVMF/OVMF_CODE_4M.secboot.fd - - - - ${pkgs.OVMFFull.fd}/FV/OVMF_CODE.fd"
+          "r /usr/share/OVMF/OVMF_VARS_4M.ms.fd"
+          "C+ /usr/share/OVMF/OVMF_VARS_4M.ms.fd 0644 root root - ${pkgs.OVMFFull.fd}/FV/OVMF_VARS.ms.fd"
         ];
 
       }

@@ -1148,3 +1148,30 @@ msgstr "，休眠"
 
 msgid "At least as big as your RAM"
 msgstr "至少与内存一样大"
+
+msgid "Invalid FPS limits: use whole numbers separated by commas, for example 144, 60."
+msgstr "FPS 限制无效：请使用以英文逗号分隔的整数，例如 144, 60。"
+
+msgid "FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = unlimited). Labels replace GPU / CPU in the overlay, leave them empty for the defaults."
+msgstr "FPS 限制可通过 Shift_L+F1 循环切换；第一个值在启动时生效（0 = 不限制）。标签会替换悬浮显示中的 GPU / CPU，留空则使用默认值。"
+
+msgid "FPS limits (comma-separated)"
+msgstr "FPS 限制（以逗号分隔）"
+
+msgid "MangoHud FPS limits"
+msgstr "MangoHud FPS 限制"
+
+msgid "MangoHud — FPS limits and labels"
+msgstr "MangoHud — FPS 限制和标签"
+
+msgid "GPU label"
+msgstr "GPU 标签"
+
+msgid "CPU label"
+msgstr "CPU 标签"
+
+msgid "MangoHud GPU label"
+msgstr "MangoHud GPU 标签"
+
+msgid "MangoHud CPU label"
+msgstr "MangoHud CPU 标签"

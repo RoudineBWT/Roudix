@@ -185,6 +185,43 @@ in
     default = "full";
   };
 
+  options.roudix.gaming.mangohud.fpsLimits = lib.mkOption {
+    description = ''
+      Limites de FPS proposées par MangoHud (ligne `fps_limit` de
+      MangoHud.conf). Shift_L+F1 passe de l'une à l'autre dans l'ordre de la
+      liste ; la première est celle appliquée au lancement du jeu. 0 = pas de
+      limite. Liste vide = aucune ligne fps_limit écrite (pas de limiteur).
+
+      Exemples : [ 360 240 144 ], [ 144 70 ], [ 0 60 ].
+      Il faut un rebuild pour changer la liste.
+    '';
+    type = lib.types.listOf (lib.types.ints.unsigned);
+    default = [ 240 165 120 60 30 ];
+    example = [ 360 144 70 ];
+  };
+
+  options.roudix.gaming.mangohud.gpuText = lib.mkOption {
+    description = ''
+      Libellé affiché devant les stats GPU dans l'overlay MangoHud (par
+      exemple "RX 7900 XT"). null ou "" = libellé par défaut de MangoHud (« GPU »).
+      MangoHud ne détecte pas ce texte tout seul ; pour afficher le nom réel de
+      la carte, les niveaux « extended » et « full » ont déjà la ligne gpu_name.
+    '';
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+    example = "RX 7900 XT";
+  };
+
+  options.roudix.gaming.mangohud.cpuText = lib.mkOption {
+    description = ''
+      Libellé affiché devant les stats CPU dans l'overlay MangoHud (par
+      exemple "I5 13600KF"). null ou "" = libellé par défaut de MangoHud (« CPU »).
+    '';
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+    example = "I5 13600KF";
+  };
+
   options.roudix.gaming.steam.millennium.enable = lib.mkOption {
     description = ''
       Use Millennium (https://github.com/SteamClientHomebrew/Millennium),

@@ -1266,3 +1266,30 @@ msgstr ", हाइबरनेशन"
 
 msgid "At least as big as your RAM"
 msgstr "कम से कम RAM जितना बड़ा"
+
+msgid "Invalid FPS limits: use whole numbers separated by commas, for example 144, 60."
+msgstr "FPS सीमाएँ अमान्य हैं: अल्पविराम से अलग की गई पूर्ण संख्याएँ उपयोग करें, जैसे 144, 60।"
+
+msgid "FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = unlimited). Labels replace GPU / CPU in the overlay, leave them empty for the defaults."
+msgstr "FPS सीमाएँ Shift_L+F1 से बारी-बारी से बदलती हैं; पहली सीमा लॉन्च के समय लागू होती है (0 = असीमित)। लेबल ओवरले में GPU / CPU की जगह लेते हैं; डिफ़ॉल्ट के लिए उन्हें खाली छोड़ें।"
+
+msgid "FPS limits (comma-separated)"
+msgstr "FPS सीमाएँ (अल्पविराम से अलग)"
+
+msgid "MangoHud FPS limits"
+msgstr "MangoHud FPS सीमाएँ"
+
+msgid "MangoHud — FPS limits and labels"
+msgstr "MangoHud — FPS सीमाएँ और लेबल"
+
+msgid "GPU label"
+msgstr "GPU लेबल"
+
+msgid "CPU label"
+msgstr "CPU लेबल"
+
+msgid "MangoHud GPU label"
+msgstr "MangoHud GPU लेबल"
+
+msgid "MangoHud CPU label"
+msgstr "MangoHud CPU लेबल"

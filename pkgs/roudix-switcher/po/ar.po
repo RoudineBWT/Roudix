@@ -927,8 +927,7 @@ msgstr "جلسة “Steam (Gaming Mode)” (gamescope وniri/umbriel/gnome/kde)"
 #: roudix-switcher.py
 msgid "Boot straight into Gaming Mode (Steam Deck style, no login screen)"
 msgstr ""
-"الإقلاع مباشرةً إلى Gaming Mode (على طريقة Steam Deck، بدون شاشة تسجيل "
-"الدخول)"
+"الإقلاع مباشرةً إلى Gaming Mode (على طريقة Steam Deck، بدون شاشة تسجيل الدخول)"
 
 #: roudix-switcher.py
 msgid "Decky Loader (Steam plugins, compiled on first rebuild)"
@@ -1264,10 +1263,15 @@ msgid "Let fastfetch pick"
 msgstr "دع fastfetch يختار"
 
 #: roudix-switcher.py
+msgid ""
+"Invalid FPS limits: use whole numbers separated by commas, for example 144, "
+"60."
+msgstr "حدود FPS غير صالحة: استخدم أعدادًا صحيحة مفصولة بفواصل، مثل 144, 60."
+
+#: roudix-switcher.py
 msgid "Read from your compositor config, *-custom.nix files included"
 msgstr ""
-"تُقرأ من إعدادات مدير النوافذ (compositor) لديك، بما في ذلك ملفات "
-"*-custom.nix"
+"تُقرأ من إعدادات مدير النوافذ (compositor) لديك، بما في ذلك ملفات *-custom.nix"
 
 #: roudix-switcher.py
 msgid "Set in your config, not detected right now"
@@ -1481,6 +1485,32 @@ msgstr "المُشغِّلات والأدوات المثبّتة للألعاب.
 #: roudix-switcher.py
 msgid "MangoHud — default overlay level"
 msgstr "MangoHud — مستوى العرض الافتراضي"
+
+#: roudix-switcher.py
+msgid "MangoHud — FPS limits and labels"
+msgstr "MangoHud — حدود FPS والتسميات"
+
+#: roudix-switcher.py
+msgid ""
+"FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = "
+"unlimited). Labels replace GPU / CPU in the overlay, leave them empty for "
+"the defaults."
+msgstr ""
+"تتبدّل حدود FPS بالتناوب عبر Shift_L+F1؛ ويُطبَّق الأول عند التشغيل (0 = بلا "
+"حد). تحلّ التسميات محل GPU / CPU في العرض؛ اتركها فارغة لاستخدام القيم "
+"الافتراضية."
+
+#: roudix-switcher.py
+msgid "FPS limits (comma-separated)"
+msgstr "حدود FPS (مفصولة بفواصل)"
+
+#: roudix-switcher.py
+msgid "GPU label"
+msgstr "تسمية GPU"
+
+#: roudix-switcher.py
+msgid "CPU label"
+msgstr "تسمية CPU"
 
 #: roudix-switcher.py
 msgid "OBS plugins"
@@ -1999,6 +2029,18 @@ msgstr "بروتوكول صور fastfetch"
 #: roudix-switcher.py
 msgid "Fastfetch footer text"
 msgstr "نص تذييل fastfetch"
+
+#: roudix-switcher.py
+msgid "MangoHud FPS limits"
+msgstr "حدود FPS في MangoHud"
+
+#: roudix-switcher.py
+msgid "MangoHud GPU label"
+msgstr "تسمية GPU في MangoHud"
+
+#: roudix-switcher.py
+msgid "MangoHud CPU label"
+msgstr "تسمية CPU في MangoHud"
 
 #: roudix-switcher.py
 msgid "Umbriel — disabled effects"

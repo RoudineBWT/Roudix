@@ -1140,8 +1140,8 @@ msgid ""
 "Ly-sec's setup: bar, desktop widgets and lock screen (enables a few Noctalia "
 "plugins)"
 msgstr ""
-"Configuração do Ly-sec: barra, widgets da área de trabalho e tela de bloqueio"
-" (ativa alguns plugins do Noctalia)"
+"Configuração do Ly-sec: barra, widgets da área de trabalho e tela de "
+"bloqueio (ativa alguns plugins do Noctalia)"
 
 #: roudix-switcher.py
 msgid "A small bar, Noctalia defaults for the rest"
@@ -1174,8 +1174,8 @@ msgid ""
 "up first."
 msgstr ""
 "O modelo é a sua configuração. Aplicar um novo modelo ou modo substitui suas "
-"configurações do Noctalia (tema e papéis de parede são mantidos). Sua própria"
-" configuração é salva em backup antes."
+"configurações do Noctalia (tema e papéis de parede são mantidos). Sua "
+"própria configuração é salva em backup antes."
 
 #: roudix-switcher.py
 msgid "Traditional (not managed)"
@@ -1288,6 +1288,14 @@ msgstr "Renderizado pelo chafa (símbolos ou pixels, dependendo do terminal)"
 #: roudix-switcher.py
 msgid "Let fastfetch pick"
 msgstr "Deixar o fastfetch escolher"
+
+#: roudix-switcher.py
+msgid ""
+"Invalid FPS limits: use whole numbers separated by commas, for example 144, "
+"60."
+msgstr ""
+"Limites de FPS inválidos: use números inteiros separados por vírgulas, por "
+"exemplo 144, 60."
 
 #: roudix-switcher.py
 msgid "Read from your compositor config, *-custom.nix files included"
@@ -1509,6 +1517,32 @@ msgstr "Lançadores e ferramentas instalados para jogos."
 #: roudix-switcher.py
 msgid "MangoHud — default overlay level"
 msgstr "MangoHud — nível de overlay padrão"
+
+#: roudix-switcher.py
+msgid "MangoHud — FPS limits and labels"
+msgstr "MangoHud — limites de FPS e rótulos"
+
+#: roudix-switcher.py
+msgid ""
+"FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = "
+"unlimited). Labels replace GPU / CPU in the overlay, leave them empty for "
+"the defaults."
+msgstr ""
+"Os limites de FPS alternam com Shift_L+F1; o primeiro é aplicado ao iniciar "
+"(0 = sem limite). Os rótulos substituem GPU / CPU no overlay; deixe-os "
+"vazios para usar os padrões."
+
+#: roudix-switcher.py
+msgid "FPS limits (comma-separated)"
+msgstr "Limites de FPS (separados por vírgulas)"
+
+#: roudix-switcher.py
+msgid "GPU label"
+msgstr "Rótulo da GPU"
+
+#: roudix-switcher.py
+msgid "CPU label"
+msgstr "Rótulo da CPU"
 
 #: roudix-switcher.py
 msgid "OBS plugins"
@@ -2037,6 +2071,18 @@ msgstr "Protocolo de imagem do fastfetch"
 #: roudix-switcher.py
 msgid "Fastfetch footer text"
 msgstr "Texto do rodapé do fastfetch"
+
+#: roudix-switcher.py
+msgid "MangoHud FPS limits"
+msgstr "Limites de FPS do MangoHud"
+
+#: roudix-switcher.py
+msgid "MangoHud GPU label"
+msgstr "Rótulo da GPU do MangoHud"
+
+#: roudix-switcher.py
+msgid "MangoHud CPU label"
+msgstr "Rótulo da CPU do MangoHud"
 
 #: roudix-switcher.py
 msgid "Umbriel — disabled effects"

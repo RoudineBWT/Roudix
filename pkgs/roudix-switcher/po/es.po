@@ -1302,10 +1302,18 @@ msgid "Let fastfetch pick"
 msgstr "Dejar que fastfetch elija"
 
 #: roudix-switcher.py
+msgid ""
+"Invalid FPS limits: use whole numbers separated by commas, for example 144, "
+"60."
+msgstr ""
+"Límites de FPS no válidos: usa números enteros separados por comas, por "
+"ejemplo 144, 60."
+
+#: roudix-switcher.py
 msgid "Read from your compositor config, *-custom.nix files included"
 msgstr ""
-"Se lee de la configuración de tu compositor, incluidos los archivos "
-"*-custom.nix"
+"Se lee de la configuración de tu compositor, incluidos los archivos *-"
+"custom.nix"
 
 #: roudix-switcher.py
 msgid "Set in your config, not detected right now"
@@ -1522,6 +1530,32 @@ msgstr "Lanzadores y herramientas instalados para jugar."
 #: roudix-switcher.py
 msgid "MangoHud — default overlay level"
 msgstr "MangoHud — nivel de overlay predeterminado"
+
+#: roudix-switcher.py
+msgid "MangoHud — FPS limits and labels"
+msgstr "MangoHud — límites de FPS y etiquetas"
+
+#: roudix-switcher.py
+msgid ""
+"FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = "
+"unlimited). Labels replace GPU / CPU in the overlay, leave them empty for "
+"the defaults."
+msgstr ""
+"Los límites de FPS se alternan con Shift_L+F1; el primero se aplica al "
+"iniciar (0 = sin límite). Las etiquetas sustituyen a GPU / CPU en el "
+"overlay; déjalas vacías para usar las predeterminadas."
+
+#: roudix-switcher.py
+msgid "FPS limits (comma-separated)"
+msgstr "Límites de FPS (separados por comas)"
+
+#: roudix-switcher.py
+msgid "GPU label"
+msgstr "Etiqueta de GPU"
+
+#: roudix-switcher.py
+msgid "CPU label"
+msgstr "Etiqueta de CPU"
 
 #: roudix-switcher.py
 msgid "OBS plugins"
@@ -1937,8 +1971,8 @@ msgid ""
 "Saves the current Noctalia setup (without theme and wallpaper) to a folder "
 "git ignores."
 msgstr ""
-"Guarda la configuración actual de Noctalia (sin tema ni fondo de pantalla) en"
-" una carpeta que git ignora."
+"Guarda la configuración actual de Noctalia (sin tema ni fondo de pantalla) "
+"en una carpeta que git ignora."
 
 #: roudix-switcher.py
 msgid "Name"
@@ -2052,6 +2086,18 @@ msgstr "Protocolo de imagen de fastfetch"
 #: roudix-switcher.py
 msgid "Fastfetch footer text"
 msgstr "Texto del pie de fastfetch"
+
+#: roudix-switcher.py
+msgid "MangoHud FPS limits"
+msgstr "Límites de FPS de MangoHud"
+
+#: roudix-switcher.py
+msgid "MangoHud GPU label"
+msgstr "Etiqueta de GPU de MangoHud"
+
+#: roudix-switcher.py
+msgid "MangoHud CPU label"
+msgstr "Etiqueta de CPU de MangoHud"
 
 #: roudix-switcher.py
 msgid "Umbriel — disabled effects"

@@ -1173,9 +1173,9 @@ msgid ""
 "Noctalia settings (theme and wallpapers are kept). Your own config is backed "
 "up first."
 msgstr ""
-"Шаблон — это ваша конфигурация. Применение нового шаблона или режима заменяет"
-" ваши настройки Noctalia (тема и обои сохраняются). Сначала создаётся "
-"резервная копия вашей конфигурации."
+"Шаблон — это ваша конфигурация. Применение нового шаблона или режима "
+"заменяет ваши настройки Noctalia (тема и обои сохраняются). Сначала "
+"создаётся резервная копия вашей конфигурации."
 
 #: roudix-switcher.py
 msgid "Traditional (not managed)"
@@ -1291,6 +1291,14 @@ msgid "Let fastfetch pick"
 msgstr "Пусть fastfetch выберет сам"
 
 #: roudix-switcher.py
+msgid ""
+"Invalid FPS limits: use whole numbers separated by commas, for example 144, "
+"60."
+msgstr ""
+"Недопустимые ограничения FPS: используйте целые числа через запятую, "
+"например 144, 60."
+
+#: roudix-switcher.py
 msgid "Read from your compositor config, *-custom.nix files included"
 msgstr ""
 "Считывается из конфигурации вашего композитора, включая файлы *-custom.nix"
@@ -1338,8 +1346,8 @@ msgstr "Тема и обои Roudix"
 #: roudix-switcher.py
 msgid "Starting look only: what you pick in Noctalia's Settings always wins"
 msgstr ""
-"Только начальный вид: то, что вы выберете в настройках Noctalia, всегда имеет"
-" приоритет"
+"Только начальный вид: то, что вы выберете в настройках Noctalia, всегда "
+"имеет приоритет"
 
 #: roudix-switcher.py
 msgid "Desktop widgets"
@@ -1512,6 +1520,32 @@ msgstr "Лаунчеры и инструменты, устанавливаемы
 #: roudix-switcher.py
 msgid "MangoHud — default overlay level"
 msgstr "MangoHud — уровень оверлея по умолчанию"
+
+#: roudix-switcher.py
+msgid "MangoHud — FPS limits and labels"
+msgstr "MangoHud — ограничения FPS и подписи"
+
+#: roudix-switcher.py
+msgid ""
+"FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = "
+"unlimited). Labels replace GPU / CPU in the overlay, leave them empty for "
+"the defaults."
+msgstr ""
+"Ограничения FPS переключаются по кругу клавишами Shift_L+F1; первое "
+"применяется при запуске (0 = без ограничения). Подписи заменяют GPU / CPU в "
+"оверлее; оставьте их пустыми, чтобы использовать значения по умолчанию."
+
+#: roudix-switcher.py
+msgid "FPS limits (comma-separated)"
+msgstr "Ограничения FPS (через запятую)"
+
+#: roudix-switcher.py
+msgid "GPU label"
+msgstr "Подпись GPU"
+
+#: roudix-switcher.py
+msgid "CPU label"
+msgstr "Подпись CPU"
 
 #: roudix-switcher.py
 msgid "OBS plugins"
@@ -2040,6 +2074,18 @@ msgstr "Протокол изображений fastfetch"
 #: roudix-switcher.py
 msgid "Fastfetch footer text"
 msgstr "Текст нижней строки fastfetch"
+
+#: roudix-switcher.py
+msgid "MangoHud FPS limits"
+msgstr "Ограничения FPS MangoHud"
+
+#: roudix-switcher.py
+msgid "MangoHud GPU label"
+msgstr "Подпись GPU в MangoHud"
+
+#: roudix-switcher.py
+msgid "MangoHud CPU label"
+msgstr "Подпись CPU в MangoHud"
 
 #: roudix-switcher.py
 msgid "Umbriel — disabled effects"

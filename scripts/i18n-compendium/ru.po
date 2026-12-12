@@ -1280,3 +1280,30 @@ msgstr ", гибернация"
 
 msgid "At least as big as your RAM"
 msgstr "Не меньше объёма ОЗУ"
+
+msgid "Invalid FPS limits: use whole numbers separated by commas, for example 144, 60."
+msgstr "Недопустимые ограничения FPS: используйте целые числа через запятую, например 144, 60."
+
+msgid "FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = unlimited). Labels replace GPU / CPU in the overlay, leave them empty for the defaults."
+msgstr "Ограничения FPS переключаются по кругу клавишами Shift_L+F1; первое применяется при запуске (0 = без ограничения). Подписи заменяют GPU / CPU в оверлее; оставьте их пустыми, чтобы использовать значения по умолчанию."
+
+msgid "FPS limits (comma-separated)"
+msgstr "Ограничения FPS (через запятую)"
+
+msgid "MangoHud FPS limits"
+msgstr "Ограничения FPS MangoHud"
+
+msgid "MangoHud — FPS limits and labels"
+msgstr "MangoHud — ограничения FPS и подписи"
+
+msgid "GPU label"
+msgstr "Подпись GPU"
+
+msgid "CPU label"
+msgstr "Подпись CPU"
+
+msgid "MangoHud GPU label"
+msgstr "Подпись GPU в MangoHud"
+
+msgid "MangoHud CPU label"
+msgstr "Подпись CPU в MangoHud"

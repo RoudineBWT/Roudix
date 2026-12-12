@@ -1112,8 +1112,7 @@ msgid ""
 "Ly-sec's setup: bar, desktop widgets and lock screen (enables a few Noctalia "
 "plugins)"
 msgstr ""
-"Ly-sec का सेटअप: बार, डेस्कटॉप विजेट और लॉक स्क्रीन (कुछ Noctalia प्लगइन "
-"सक्षम करता है)"
+"Ly-sec का सेटअप: बार, डेस्कटॉप विजेट और लॉक स्क्रीन (कुछ Noctalia प्लगइन सक्षम करता है)"
 
 #: roudix-switcher.py
 msgid "A small bar, Noctalia defaults for the rest"
@@ -1145,9 +1144,8 @@ msgid ""
 "Noctalia settings (theme and wallpapers are kept). Your own config is backed "
 "up first."
 msgstr ""
-"टेम्पलेट ही आपका कॉन्फ़िग है। नया टेम्पलेट या मोड लागू करने पर आपकी Noctalia "
-"सेटिंग्स बदल जाती हैं (थीम और वॉलपेपर बने रहते हैं)। आपके अपने कॉन्फ़िग का "
-"पहले बैकअप लिया जाता है।"
+"टेम्पलेट ही आपका कॉन्फ़िग है। नया टेम्पलेट या मोड लागू करने पर आपकी Noctalia सेटिंग्स बदल "
+"जाती हैं (थीम और वॉलपेपर बने रहते हैं)। आपके अपने कॉन्फ़िग का पहले बैकअप लिया जाता है।"
 
 #: roudix-switcher.py
 msgid "Traditional (not managed)"
@@ -1158,9 +1156,8 @@ msgid ""
 "The template is copied once as normal files you edit yourself. The config "
 "backed up earlier comes back if you had one."
 msgstr ""
-"टेम्पलेट एक बार सामान्य फ़ाइलों के रूप में कॉपी होता है, जिन्हें आप खुद "
-"संपादित करते हैं। पहले लिया गया कॉन्फ़िग का बैकअप, यदि आपके पास था, वापस आ "
-"जाता है।"
+"टेम्पलेट एक बार सामान्य फ़ाइलों के रूप में कॉपी होता है, जिन्हें आप खुद संपादित करते हैं। पहले "
+"लिया गया कॉन्फ़िग का बैकअप, यदि आपके पास था, वापस आ जाता है।"
 
 #: roudix-switcher.py
 msgid "Roudix fastfetch config"
@@ -1263,6 +1260,13 @@ msgid "Let fastfetch pick"
 msgstr "fastfetch को चुनने दें"
 
 #: roudix-switcher.py
+msgid ""
+"Invalid FPS limits: use whole numbers separated by commas, for example 144, "
+"60."
+msgstr ""
+"FPS सीमाएँ अमान्य हैं: अल्पविराम से अलग की गई पूर्ण संख्याएँ उपयोग करें, जैसे 144, 60।"
+
+#: roudix-switcher.py
 msgid "Read from your compositor config, *-custom.nix files included"
 msgstr "आपके कंपोज़िटर कॉन्फ़िग से पढ़ा गया, *-custom.nix फ़ाइलों सहित"
 
@@ -1308,9 +1312,7 @@ msgstr "Roudix थीम और वॉलपेपर"
 
 #: roudix-switcher.py
 msgid "Starting look only: what you pick in Noctalia's Settings always wins"
-msgstr ""
-"केवल शुरुआती रूप: Noctalia की सेटिंग्स में आप जो चुनते हैं वही हमेशा मान्य "
-"होता है"
+msgstr "केवल शुरुआती रूप: Noctalia की सेटिंग्स में आप जो चुनते हैं वही हमेशा मान्य होता है"
 
 #: roudix-switcher.py
 msgid "Desktop widgets"
@@ -1480,6 +1482,31 @@ msgstr "गेमिंग के लिए इंस्टॉल किए ग�
 #: roudix-switcher.py
 msgid "MangoHud — default overlay level"
 msgstr "MangoHud — डिफ़ॉल्ट ओवरले स्तर"
+
+#: roudix-switcher.py
+msgid "MangoHud — FPS limits and labels"
+msgstr "MangoHud — FPS सीमाएँ और लेबल"
+
+#: roudix-switcher.py
+msgid ""
+"FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = "
+"unlimited). Labels replace GPU / CPU in the overlay, leave them empty for "
+"the defaults."
+msgstr ""
+"FPS सीमाएँ Shift_L+F1 से बारी-बारी से बदलती हैं; पहली सीमा लॉन्च के समय लागू होती है "
+"(0 = असीमित)। लेबल ओवरले में GPU / CPU की जगह लेते हैं; डिफ़ॉल्ट के लिए उन्हें खाली छोड़ें।"
+
+#: roudix-switcher.py
+msgid "FPS limits (comma-separated)"
+msgstr "FPS सीमाएँ (अल्पविराम से अलग)"
+
+#: roudix-switcher.py
+msgid "GPU label"
+msgstr "GPU लेबल"
+
+#: roudix-switcher.py
+msgid "CPU label"
+msgstr "CPU लेबल"
 
 #: roudix-switcher.py
 msgid "OBS plugins"
@@ -1886,8 +1913,8 @@ msgid ""
 "Saves the current Noctalia setup (without theme and wallpaper) to a folder "
 "git ignores."
 msgstr ""
-"वर्तमान Noctalia सेटअप (थीम और वॉलपेपर के बिना) को ऐसे फ़ोल्डर में सहेजता है "
-"जिसे git अनदेखा करता है।"
+"वर्तमान Noctalia सेटअप (थीम और वॉलपेपर के बिना) को ऐसे फ़ोल्डर में सहेजता है जिसे git "
+"अनदेखा करता है।"
 
 #: roudix-switcher.py
 msgid "Name"
@@ -1922,9 +1949,8 @@ msgid ""
 "Theme and wallpapers are not part of the template: change them live in "
 "Noctalia's Settings, no rebuild needed, and a rebuild never overwrites them."
 msgstr ""
-"थीम और वॉलपेपर टेम्पलेट का हिस्सा नहीं हैं: उन्हें Noctalia की सेटिंग्स में "
-"तुरंत बदलें, रीबिल्ड की ज़रूरत नहीं, और रीबिल्ड उन्हें कभी अधिलेखित नहीं "
-"करता।"
+"थीम और वॉलपेपर टेम्पलेट का हिस्सा नहीं हैं: उन्हें Noctalia की सेटिंग्स में तुरंत बदलें, रीबिल्ड "
+"की ज़रूरत नहीं, और रीबिल्ड उन्हें कभी अधिलेखित नहीं करता।"
 
 #: roudix-switcher.py
 msgid "Default browser"
@@ -2001,6 +2027,18 @@ msgstr "fastfetch इमेज प्रोटोकॉल"
 #: roudix-switcher.py
 msgid "Fastfetch footer text"
 msgstr "fastfetch फ़ुटर टेक्स्ट"
+
+#: roudix-switcher.py
+msgid "MangoHud FPS limits"
+msgstr "MangoHud FPS सीमाएँ"
+
+#: roudix-switcher.py
+msgid "MangoHud GPU label"
+msgstr "MangoHud GPU लेबल"
+
+#: roudix-switcher.py
+msgid "MangoHud CPU label"
+msgstr "MangoHud CPU लेबल"
 
 #: roudix-switcher.py
 msgid "Umbriel — disabled effects"

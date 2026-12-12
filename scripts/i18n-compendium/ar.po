@@ -1241,3 +1241,30 @@ msgstr "، السبات"
 
 msgid "At least as big as your RAM"
 msgstr "بحجم الذاكرة على الأقل"
+
+msgid "Invalid FPS limits: use whole numbers separated by commas, for example 144, 60."
+msgstr "حدود FPS غير صالحة: استخدم أعدادًا صحيحة مفصولة بفواصل، مثل 144, 60."
+
+msgid "FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = unlimited). Labels replace GPU / CPU in the overlay, leave them empty for the defaults."
+msgstr "تتبدّل حدود FPS بالتناوب عبر Shift_L+F1؛ ويُطبَّق الأول عند التشغيل (0 = بلا حد). تحلّ التسميات محل GPU / CPU في العرض؛ اتركها فارغة لاستخدام القيم الافتراضية."
+
+msgid "FPS limits (comma-separated)"
+msgstr "حدود FPS (مفصولة بفواصل)"
+
+msgid "MangoHud FPS limits"
+msgstr "حدود FPS في MangoHud"
+
+msgid "MangoHud — FPS limits and labels"
+msgstr "MangoHud — حدود FPS والتسميات"
+
+msgid "GPU label"
+msgstr "تسمية GPU"
+
+msgid "CPU label"
+msgstr "تسمية CPU"
+
+msgid "MangoHud GPU label"
+msgstr "تسمية GPU في MangoHud"
+
+msgid "MangoHud CPU label"
+msgstr "تسمية CPU في MangoHud"

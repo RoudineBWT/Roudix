@@ -1297,3 +1297,30 @@ msgstr ", hibernación"
 
 msgid "At least as big as your RAM"
 msgstr "Al menos tan grande como la RAM"
+
+msgid "Invalid FPS limits: use whole numbers separated by commas, for example 144, 60."
+msgstr "Límites de FPS no válidos: usa números enteros separados por comas, por ejemplo 144, 60."
+
+msgid "FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = unlimited). Labels replace GPU / CPU in the overlay, leave them empty for the defaults."
+msgstr "Los límites de FPS se alternan con Shift_L+F1; el primero se aplica al iniciar (0 = sin límite). Las etiquetas sustituyen a GPU / CPU en el overlay; déjalas vacías para usar las predeterminadas."
+
+msgid "FPS limits (comma-separated)"
+msgstr "Límites de FPS (separados por comas)"
+
+msgid "MangoHud FPS limits"
+msgstr "Límites de FPS de MangoHud"
+
+msgid "MangoHud — FPS limits and labels"
+msgstr "MangoHud — límites de FPS y etiquetas"
+
+msgid "GPU label"
+msgstr "Etiqueta de GPU"
+
+msgid "CPU label"
+msgstr "Etiqueta de CPU"
+
+msgid "MangoHud GPU label"
+msgstr "Etiqueta de GPU de MangoHud"
+
+msgid "MangoHud CPU label"
+msgstr "Etiqueta de CPU de MangoHud"

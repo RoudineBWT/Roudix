@@ -1293,6 +1293,14 @@ msgid "Let fastfetch pick"
 msgstr "Laisser fastfetch choisir"
 
 #: roudix-switcher.py
+msgid ""
+"Invalid FPS limits: use whole numbers separated by commas, for example 144, "
+"60."
+msgstr ""
+"Limites de FPS invalides : utilise des nombres entiers séparés par des "
+"virgules, par exemple 144, 60."
+
+#: roudix-switcher.py
 msgid "Read from your compositor config, *-custom.nix files included"
 msgstr "Lu dans la config de votre compositeur, fichiers *-custom.nix compris"
 
@@ -1512,6 +1520,32 @@ msgstr "Lanceurs et outils installés pour le gaming."
 #: roudix-switcher.py
 msgid "MangoHud — default overlay level"
 msgstr "MangoHud — niveau d’overlay par défaut"
+
+#: roudix-switcher.py
+msgid "MangoHud — FPS limits and labels"
+msgstr "MangoHud — limites de FPS et libellés"
+
+#: roudix-switcher.py
+msgid ""
+"FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = "
+"unlimited). Labels replace GPU / CPU in the overlay, leave them empty for "
+"the defaults."
+msgstr ""
+"Les limites de FPS défilent avec Shift_L+F1 ; la première s’applique au "
+"lancement (0 = illimité). Les libellés remplacent GPU / CPU dans l’overlay, "
+"laisse-les vides pour garder ceux par défaut."
+
+#: roudix-switcher.py
+msgid "FPS limits (comma-separated)"
+msgstr "Limites de FPS (séparées par des virgules)"
+
+#: roudix-switcher.py
+msgid "GPU label"
+msgstr "Libellé GPU"
+
+#: roudix-switcher.py
+msgid "CPU label"
+msgstr "Libellé CPU"
 
 #: roudix-switcher.py
 msgid "OBS plugins"
@@ -2041,6 +2075,18 @@ msgstr "Protocole d'image fastfetch"
 #: roudix-switcher.py
 msgid "Fastfetch footer text"
 msgstr "Texte du bas de fastfetch"
+
+#: roudix-switcher.py
+msgid "MangoHud FPS limits"
+msgstr "Limites de FPS MangoHud"
+
+#: roudix-switcher.py
+msgid "MangoHud GPU label"
+msgstr "Libellé GPU MangoHud"
+
+#: roudix-switcher.py
+msgid "MangoHud CPU label"
+msgstr "Libellé CPU MangoHud"
 
 #: roudix-switcher.py
 msgid "Umbriel — disabled effects"
