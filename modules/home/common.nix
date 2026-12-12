@@ -12,6 +12,9 @@ in
   imports = [
     # Roudix.json palette -> config.roudix.palette / roudixPalette (see theming/palette.nix)
     ./theming/palette.nix
+    # Roudix palette as a Dux Shell (DMS) custom theme, selected by default
+    # on the dms shell only (see theming/dms-theme.nix).
+    ./theming/dms-theme.nix
     # Roudix colours for the chosen terminal (ghostty/kitty/alacritty/foot/wezterm)
     ./theming/terminal-theme.nix
     ./shell
