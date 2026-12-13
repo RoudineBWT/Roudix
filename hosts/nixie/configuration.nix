@@ -46,7 +46,7 @@
   # session for older PCs (GNOME 49 is Wayland-only). Back to GNOME: set
   # roudix.desktop.type = "gnome" in hosts/nixie/local.nix.
   roudix.desktop.type           = lib.mkDefault "cinnamon";
-  roudix.flatpak.enable         = lib.mkDefault true;   # easy manual app installs for him, outside of what you maintain
+  roudix.flatpak.enable         = lib.mkDefault true;   # easy manual app installs for her, outside of what you maintain
   roudix.fstrim.enable          = lib.mkDefault true;
 
   # ── Laptop power (TLP) — L380 is explicitly supported, see
@@ -75,6 +75,27 @@
   # when it's off (their defaults follow roudix.gaming.enable).
   roudix.gaming.enable           = lib.mkDefault false;
   roudix.gaming.apps.heroic.enable = lib.mkDefault true;
+
+  # ── Office / printing ────────────────────────────────────────────────────
+  # ONLYOFFICE: Word / Excel / PowerPoint files, ships its own dictionaries.
+  # For LibreOffice, also set roudix.officeDictionaries = [ "fr" ].
+  roudix.office                    = lib.mkDefault "onlyoffice";
+  roudix.printing.enable           = lib.mkDefault true;
+  roudix.printing.scanners.enable  = lib.mkDefault true;
+
+  # ── Remote help ──────────────────────────────────────────────────────────
+  # RustDesk, to troubleshoot this laptop from another machine. Not mkDefault:
+  # flatpak.nix defines this list too, and the definitions must merge.
+  services.flatpak.packages = [ "com.rustdesk.RustDesk" ];
+
+  # ── Fastfetch: nixie's own logo (a butterfly) and footer ────────────────
+  home-manager.users.${username} = {
+    roudix.fastfetch.logo.ascii  = lib.mkDefault "butterfly";
+    roudix.fastfetch.footer.text = lib.mkDefault "November, India, X-ray, India, Echo!";
+  };
+
+  # ── Displayed OS name ────────────────────────────────────────────────────
+  roudix.version.prettyName = lib.mkDefault "Nixie Butterfly";
 
   # ── Network ───────────────────────────────────────────────────────────────
   networking.hostName = "nixie";

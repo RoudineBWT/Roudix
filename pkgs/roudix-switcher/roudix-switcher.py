@@ -1263,6 +1263,10 @@ FASTFETCH_PANDA_COLORS = {
 # roudix-ascii.txt is multi-colour: $1 is the Roudix primary, $2-$5 below.
 FASTFETCH_ROUDIX_COLORS = {"2": "#ffc878", "3": "#f2b05e", "4": "#f5ebdd", "5": "#5c2a12"}
 
+FASTFETCH_BUTTERFLY_COLORS = {
+    "2": "#f2b05e", "3": "#f5ebdd", "4": "#ffc878",
+}
+
 FASTFETCH_ASCII_LOGOS = [
     {"id": "roudix", "name": "Roudix", "subtitle": tr("Roudix emblem"),
      "ascii_preview": "roudix-ascii.txt", "preview_dir": FASTFETCH_DIR,
@@ -1271,6 +1275,10 @@ FASTFETCH_ASCII_LOGOS = [
      "subtitle": tr("Red panda head, multi-colour"),
      "ascii_preview": "panda-head.txt", "preview_dir": FASTFETCH_DIR,
      "ascii_colors": FASTFETCH_PANDA_COLORS},
+    {"id": "butterfly", "name": tr("Butterfly"),
+     "subtitle": tr("Butterfly, multi-colour"),
+     "ascii_preview": "butterfly.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_BUTTERFLY_COLORS},
 ]
 
 FASTFETCH_PNG_LOGOS = [

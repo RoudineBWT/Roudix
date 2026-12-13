@@ -31,6 +31,12 @@
   roudix.terminal     = "ptyxis";
   roudix.flatpak.enable = true;                 # easy manual app installs, outside of what you maintain
 
+  # ── Office / printing ────────────────────────────────────────────────────
+  roudix.office                   = "onlyoffice"; # "onlyoffice", "libreoffice" or "none"
+  roudix.officeDictionaries       = [ ];          # LibreOffice only, e.g. [ "fr" ]
+  roudix.printing.enable          = true;         # CUPS + common drivers, network printers
+  roudix.printing.scanners.enable = true;         # SANE
+
   # ── Boot ─────────────────────────────────────────────────────────────────
   roudix.boot.bootloader = "systemd-boot";      # "limine" or "systemd-boot"
   # roudix.boot.hibernation.enable = false;   # suspend-to-disk (S4): needs a swap partition at least as big as the RAM (the installer's Hibernation switch makes it, zram stays the first swap in use)
