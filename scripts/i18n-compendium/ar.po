@@ -1274,3 +1274,9 @@ msgstr "Dux Files — Dux Shell"
 
 msgid "Dux Shell's file manager"
 msgstr "مدير ملفات Dux Shell"
+
+msgid "Butterfly"
+msgstr "فراشة"
+
+msgid "Butterfly, multi-colour"
+msgstr "فراشة متعددة الألوان"

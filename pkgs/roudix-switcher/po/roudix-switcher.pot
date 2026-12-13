@@ -1184,6 +1184,14 @@ msgid "Red panda head, multi-colour"
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Butterfly"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Butterfly, multi-colour"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Panda (hoodie)"
 msgstr ""
 
@@ -2335,10 +2343,4 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
-msgstr ""
-
-msgid "Butterfly"
-msgstr ""
-
-msgid "Butterfly, multi-colour"
 msgstr ""

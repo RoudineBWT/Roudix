@@ -1253,6 +1253,14 @@ msgid "Red panda head, multi-colour"
 msgstr "Tête de panda roux, multicolore"
 
 #: roudix-switcher.py
+msgid "Butterfly"
+msgstr "Papillon"
+
+#: roudix-switcher.py
+msgid "Butterfly, multi-colour"
+msgstr "Papillon multicolore"
+
+#: roudix-switcher.py
 msgid "Panda (hoodie)"
 msgstr "Panda (sweat)"
 
@@ -2556,9 +2564,3 @@ msgstr "<span color='red'>✗ Erreur inattendue : {markup_escape_text}</span>"
 #~ msgstr ""
 #~ "Kernel OGC de Bazzite — la clé d'Universal Blue doit être enregistrée une "
 #~ "fois (sudo eacnix-enroll-mok)"
-
-msgid "Butterfly"
-msgstr "Papillon"
-
-msgid "Butterfly, multi-colour"
-msgstr "Papillon multicolore"

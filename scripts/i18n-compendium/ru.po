@@ -1313,3 +1313,9 @@ msgstr "Dux Files — Dux Shell"
 
 msgid "Dux Shell's file manager"
 msgstr "Файловый менеджер Dux Shell"
+
+msgid "Butterfly"
+msgstr "Бабочка"
+
+msgid "Butterfly, multi-colour"
+msgstr "Разноцветная бабочка"

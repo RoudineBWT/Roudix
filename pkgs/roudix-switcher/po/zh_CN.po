@@ -1206,6 +1206,14 @@ msgid "Red panda head, multi-colour"
 msgstr "小熊猫头部,多色"
 
 #: roudix-switcher.py
+msgid "Butterfly"
+msgstr "蝴蝶"
+
+#: roudix-switcher.py
+msgid "Butterfly, multi-colour"
+msgstr "彩色蝴蝶"
+
+#: roudix-switcher.py
 msgid "Panda (hoodie)"
 msgstr "熊猫(连帽衫)"
 

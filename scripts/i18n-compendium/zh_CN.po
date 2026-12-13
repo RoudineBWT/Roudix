@@ -1181,3 +1181,9 @@ msgstr "Dux Files — Dux Shell"
 
 msgid "Dux Shell's file manager"
 msgstr "Dux Shell 的文件管理器"
+
+msgid "Butterfly"
+msgstr "蝴蝶"
+
+msgid "Butterfly, multi-colour"
+msgstr "彩色蝴蝶"
