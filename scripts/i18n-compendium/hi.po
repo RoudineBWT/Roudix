@@ -1299,3 +1299,9 @@ msgstr "Dux Files — Dux Shell"
 
 msgid "Dux Shell's file manager"
 msgstr "Dux Shell का फ़ाइल मैनेजर"
+
+msgid "Butterfly"
+msgstr "तितली"
+
+msgid "Butterfly, multi-colour"
+msgstr "बहुरंगी तितली"

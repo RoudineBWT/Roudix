@@ -566,3 +566,9 @@ msgstr "Dux Files — Dux Shell"
 
 msgid "Dux Shell's file manager"
 msgstr "Gestionnaire de fichiers de Dux Shell"
+
+msgid "Butterfly"
+msgstr "Papillon"
+
+msgid "Butterfly, multi-colour"
+msgstr "Papillon multicolore"

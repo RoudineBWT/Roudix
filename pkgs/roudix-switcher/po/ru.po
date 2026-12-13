@@ -1250,6 +1250,14 @@ msgid "Red panda head, multi-colour"
 msgstr "Голова красной панды, многоцветная"
 
 #: roudix-switcher.py
+msgid "Butterfly"
+msgstr "Бабочка"
+
+#: roudix-switcher.py
+msgid "Butterfly, multi-colour"
+msgstr "Разноцветная бабочка"
+
+#: roudix-switcher.py
 msgid "Panda (hoodie)"
 msgstr "Панда (худи)"
 

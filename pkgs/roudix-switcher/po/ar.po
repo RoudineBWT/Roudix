@@ -1223,6 +1223,14 @@ msgid "Red panda head, multi-colour"
 msgstr "رأس باندا حمراء متعدد الألوان"
 
 #: roudix-switcher.py
+msgid "Butterfly"
+msgstr "فراشة"
+
+#: roudix-switcher.py
+msgid "Butterfly, multi-colour"
+msgstr "فراشة متعددة الألوان"
+
+#: roudix-switcher.py
 msgid "Panda (hoodie)"
 msgstr "باندا (هودي)"
 
