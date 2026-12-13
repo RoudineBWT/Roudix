@@ -17,7 +17,7 @@ Visibility has two layers, same as the GTK page:
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
-from roudix_installer import host_defaults, host_profile
+from roudix_installer import geo_detect, host_defaults, host_profile
 from roudix_installer.choices import (
     LATEST_DESKTOPS, LATEST_SHELLS,
     _boot_aspects, _boot_resolutions, _mark_detected, _bootloaders, _branches, _brave_variants, _browsers, _cpus,
@@ -106,6 +106,9 @@ def prepare(state, ctx: Ctx) -> dict:
         state.boot_resolution = ctx.screen_res
     if detect_vm():
         state.vm_guest = True
+    # Language / timezone / keyboard from where the machine is (geo_detect.py): a profile that
+    # lists them wins, everything else only gets a better default — the questions are still asked.
+    geo_detect.apply_to_state(state, seeded=set(seeded), existing=ctx.existing)
     return seeded
 
 

@@ -173,6 +173,9 @@ def _file_managers(shell=None):
     # roudix.desktop.shell = "noctalia").
     if shell == "noctalia":
         base = base + [("luciole", tr("Luciole — Noctalia, native Wayland"))]
+    # Same for Dux Files with the DMS shell.
+    if shell == "dms":
+        base = base + [("dux-files", tr("Dux Files — Dux Shell"))]
     return base
 
 
@@ -360,6 +363,15 @@ def _office():
     ]
 
 
+def _filesystems():
+    """Root filesystem offered in the disk step ("simple" mode). Shared by the GTK page and the TUI."""
+    return [
+        ("ext4", tr("ext4 (simple)")),
+        ("btrfs", tr("btrfs (@, @home, @nix, @log subvolumes + zstd)")),
+        ("xfs", tr("XFS (fast with big files, cannot be shrunk)")),
+    ]
+
+
 def _spicetify_themes():
     return [
         ("colorful", tr("Colorful (default)")),
@@ -377,6 +389,7 @@ def _timezones():
         ("Europe/Vienna", tr("Austria")),
         ("Europe/Zurich", tr("Switzerland")),
         ("Europe/Luxembourg", "Luxembourg"),
+        ("Europe/Dublin", tr("Ireland")),
         ("Europe/Madrid", tr("Spain")),
         ("Europe/Lisbon", "Portugal"),
         ("Europe/Rome", tr("Italy")),
@@ -457,9 +470,16 @@ def _locales():
     return [
         ("en_US.UTF-8", "English (US)"),
         ("en_GB.UTF-8", "English (UK)"),
+        ("en_CA.UTF-8", "English (Canada)"),
+        ("en_AU.UTF-8", "English (Australia)"),
+        ("en_NZ.UTF-8", "English (New Zealand)"),
+        ("en_IE.UTF-8", "English (Ireland)"),
+        ("en_IN.UTF-8", "English (India)"),
+        ("en_ZA.UTF-8", "English (South Africa)"),
         ("fr_BE.UTF-8", "Français (Belgique)"),
         ("fr_FR.UTF-8", "Français (France)"),
         ("fr_CH.UTF-8", "Français (Suisse)"),
+        ("fr_CA.UTF-8", "Français (Canada)"),
         ("de_DE.UTF-8", "Deutsch (Deutschland)"),
         ("de_AT.UTF-8", "Deutsch (Österreich)"),
         ("de_CH.UTF-8", "Deutsch (Schweiz)"),
@@ -467,6 +487,9 @@ def _locales():
         ("nl_NL.UTF-8", "Nederlands (Nederland)"),
         ("es_ES.UTF-8", "Español (España)"),
         ("es_MX.UTF-8", "Español (México)"),
+        ("es_AR.UTF-8", "Español (Argentina)"),
+        ("es_CO.UTF-8", "Español (Colombia)"),
+        ("es_CL.UTF-8", "Español (Chile)"),
         ("pt_PT.UTF-8", "Português (Portugal)"),
         ("pt_BR.UTF-8", "Português (Brasil)"),
         ("it_IT.UTF-8", "Italiano (Italia)"),
@@ -483,6 +506,7 @@ def _locales():
         ("zh_TW.UTF-8", "中文 (台灣)"),
         ("ko_KR.UTF-8", "한국어 (대한민국)"),
         ("ar_SA.UTF-8", "العربية (المملكة العربية السعودية)"),
+        ("ar_EG.UTF-8", "العربية (مصر)"),
         ("he_IL.UTF-8", "עברית (ישראל)"),
         ("hi_IN.UTF-8", "हिन्दी (भारत)"),
         ("sv_SE.UTF-8", "Svenska (Sverige)"),
@@ -503,6 +527,8 @@ def _keymaps():
         ("fr", tr("French AZERTY")),
         ("fr-latin9", tr("French AZERTY (latin9)")),
         ("fr_CH", trc("console keymap list", "Swiss French QWERTZ")),
+        ("cf", tr("Canadian French")),
+        ("la-latin1", tr("Latin American QWERTY")),
         ("de", tr("German QWERTZ")),
         ("de-latin1", tr("German QWERTZ (latin1)")),
         ("at", tr("Austrian QWERTZ")),
@@ -555,6 +581,22 @@ def _gfx_keyboard_layouts():
         ("de:", tr("German QWERTZ")),
         ("ch:fr", trc("graphical keyboard layout list", "Swiss French QWERTZ")),
         ("ch:de", tr("Swiss German QWERTZ")),
+        ("at:", tr("Austrian QWERTZ")),
+        ("ca:fr", tr("Canadian French")),
+        ("latam:", tr("Latin American QWERTY")),
+        ("br:", tr("Brazilian Portuguese ABNT2")),
+        ("cz:", tr("Czech QWERTY")),
+        ("sk:", tr("Slovak QWERTY")),
+        ("hu:", tr("Hungarian QWERTY")),
+        ("ro:", tr("Romanian QWERTY")),
+        ("tr:", tr("Turkish Q")),
+        ("se:", tr("Swedish QWERTY")),
+        ("no:", tr("Norwegian QWERTY")),
+        ("dk:", tr("Danish QWERTY")),
+        ("fi:", tr("Finnish QWERTY")),
+        ("gr:", tr("Greek")),
+        ("il:", tr("Hebrew")),
+        ("ara:", tr("Arabic")),
         ("nl:", tr("Dutch QWERTY")),
         ("es:", tr("Spanish QWERTY")),
         ("it:", tr("Italian QWERTY")),

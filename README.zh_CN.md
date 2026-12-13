@@ -16,7 +16,7 @@
 
 | 预览 |
 |:---:|
-| <img src="assets/screenshot/preview-slideshow.webp" alt="Roudix 预览幻灯片：Umbriel、GNOME 和 KDE Plasma" width="900"/> |
+| <img src="assets/screenshot/preview-slideshow.webp" alt="Roudix 预览幻灯片：Umbriel、GNOME、KDE Plasma、COSMIC 和 Cinnamon" width="900"/> |
 
 <sub>个人定制 — 你的外观会因配置而异 👀</sub><br/>
 <sub>Wayland 合成器留给你自行定制：Roudix 只提供 Noctalia、Dux Shell 以及（仅 Hyprland）Caelestia 的默认配置。</sub>
@@ -190,6 +190,7 @@ roudix/
 | roudix-icon-theme | [RoudineBWT/Roudix-icon-theme](https://github.com/RoudineBWT/Roudix-icon-theme) — Roudix 原生图标主题 |
 | roudix-wallpapers | [RoudineBWT/roudix-wallpapers](https://github.com/RoudineBWT/roudix-wallpapers) — 所有壁纸 |
 | luciole | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) — Noctalia 的文件管理器 |
+| dux-files | [duxlabs-dev/dux-files](https://github.com/duxlabs-dev/dux-files) — Dux Shell 的文件管理器 |
 | bedrock-on-linux | [Wyze3306/BedrockOnLinux](https://github.com/Wyze3306/BedrockOnLinux) — 仅在 `roudix.gaming.apps.bedrock.enable` 时使用 |
 | lanzaboote | [nix-community/lanzaboote](https://github.com/nix-community/lanzaboote) — 搭配 systemd-boot 的 Secure Boot |
 | roudix-eac | [RoudineBWT/roudix-eac](https://github.com/RoudineBWT/roudix-eac) — 固定提交，仅在 `roudix.boot.eac.enable` 时使用 |

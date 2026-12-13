@@ -110,8 +110,8 @@
 ## Desktop (GNOME)
 
 - GNOME (follows nixos-unstable branch)
-- Curated extension set (blur, tiling, vitals, arcmenu...) — enabled via dconf
-- ArcMenu with Roudix logo as menu button icon
+- Curated extension set (blur, tiling, vitals...) — enabled via dconf
+- Dash to Panel top bar with the GNOME Activities button, identical on every screen (ArcMenu is installed but disabled by default)
 - Bloat removed via `environment.gnome.excludePackages`
 - Papirus-Roudix icon theme (Papirus-Dark with folders in the Roudix colour — see `roudix.iconTheme`)
 - adw-gtk3-dark GTK theme (dark mode by default)

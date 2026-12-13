@@ -20,8 +20,8 @@ Requirements: git, plus either `pip install libsass` or the `sassc` binary
 (nix shell nixpkgs#sassc).
 
 Usage:
-  python3 scripts/gen-gnome-shell-theme.py                   # tag 50.1
-  python3 scripts/gen-gnome-shell-theme.py --tag 50.2        # other gnome-shell tag
+  python3 scripts/gen-gnome-shell-theme.py                   # tag 51.1
+  python3 scripts/gen-gnome-shell-theme.py --tag 51.2        # other gnome-shell tag
   python3 scripts/gen-gnome-shell-theme.py --upstream DIR    # existing gnome-shell
                                                              #   checkout (data/theme inside)
 
@@ -40,7 +40,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PALETTE = ROOT / "assets/palette/Roudix.json"
 OUT = ROOT / "assets/gnome-shell"
-DEFAULT_TAG = "50.1"
+DEFAULT_TAG = "51.1"
 CACHE = Path.home() / ".cache/roudix"
 
 

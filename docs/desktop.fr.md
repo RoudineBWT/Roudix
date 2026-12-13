@@ -197,14 +197,14 @@ roudix.gnome.extraExtensions = with pkgs.gnomeExtensions; [
 **Désactiver une extension par défaut par UUID** (`hosts/roudix/local.nix`)
 ```nix
 roudix.gnome.disabledExtensions = [
-  "arcmenu@arcmenu.com"
+  "dash-to-dock@micxgx.gmail.com"
 ];
 ```
 
-**Combiner les deux — par ex. remplacer ArcMenu par un autre lanceur** (`hosts/roudix/local.nix`)
+**Combiner les deux — par ex. ajouter une extension et en désactiver une autre** (`hosts/roudix/local.nix`)
 ```nix
 roudix.gnome.extraExtensions = with pkgs.gnomeExtensions; [ pop-shell ];
-roudix.gnome.disabledExtensions = [ "arcmenu@arcmenu.com" ];
+roudix.gnome.disabledExtensions = [ "Vitals@CoreCoding.com" ];
 ```
 
 **Changer l'apparence à la main (recommandé)**

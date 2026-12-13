@@ -107,6 +107,13 @@
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
+  # Dux Files (roudix.fileManager = "dux-files", DMS shell only). Only used
+  # with roudix.desktop.latest.dms = true, otherwise nixpkgs' package.
+  dux-files = {
+    url = "github:duxlabs-dev/dux-files";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
     # xddxdd CachyOS kernels (AMD/Intel/VM hosts). `release` = last build
     # present in the binary cache. No `nixpkgs.follows` on purpose: the
     # `pinned` overlay must use the nixpkgs revision the kernels were built

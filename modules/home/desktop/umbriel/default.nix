@@ -47,9 +47,9 @@ in
     # Opt-in live cursor reload — read the header of that file first:
     # ./_include-cursor.nix
   ]
-  # Dux Shell (DMS): started by its systemd user service (enabled in
-  # modules/system/desktop/umbriel.nix), so no autostart entry. It has no
-  # live Umbriel include (no noctalia.toml equivalent).
+  # Dux Shell (DMS): systemd user service (enabled in
+  # modules/system/desktop/umbriel.nix), also started from the autostart in
+  # _general.nix. It has no live Umbriel include (no noctalia.toml equivalent).
   ++ lib.optionals (osConfig.roudix.desktop.type == "umbriel" && isDms) [
     ./_binds-dms.nix
     ./_rules-dms.nix

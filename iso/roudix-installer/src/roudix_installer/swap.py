@@ -9,6 +9,7 @@ duration of nixos-install: a zram device (swap compressed in RAM: fast, needs no
 the nix heap compresses well) used first, then a swap file on the *target* disk as the
 safety net (real extra capacity).
 """
+import math
 from pathlib import Path
 
 GIB = 1024 ** 3
@@ -76,3 +77,27 @@ def fstype_of(path: str, mounts: str | None = None) -> str:
         if (path == mountpoint or path.startswith(mountpoint.rstrip("/") + "/")) and len(mountpoint) > best_len:
             best, best_len = fields[2], len(mountpoint)
     return best
+
+
+# ── Swap partition for hibernation (the *installed* system, not the install-time swap above) ──
+
+HIBERNATION_MIN_GIB = 4     # below this a hibernation image does not fit on anything useful
+HIBERNATION_MAX_GIB = 128   # what the wizard offers; more RAM than that: use advanced/manual
+
+
+def hibernation_swap_gb(mem_kib: int) -> int:
+    """Swap partition size (GiB) that always holds a hibernation image: the RAM, rounded up.
+
+    The kernel only writes about 2/5 of the RAM by default (image_size), but with a loaded
+    machine the image can approach the whole RAM — pages that sit in zram are part of it
+    too, as plain RAM pages — and a swap that is too small makes `systemctl hibernate` fail
+    (the session stays up; nothing is lost). MemTotal is a bit below the installed RAM, so
+    rounding it up lands on the usual 8/16/32 GiB. Unknown RAM -> 8."""
+    if mem_kib <= 0:
+        return 8
+    return max(HIBERNATION_MIN_GIB, min(HIBERNATION_MAX_GIB, math.ceil(mem_kib / (1024 * 1024))))
+
+
+def swap_fits_hibernation(swap_kib: int, mem_kib: int) -> bool:
+    """True when a swap of `swap_kib` can hold the RAM (mem_kib). Unknown RAM -> True."""
+    return mem_kib <= 0 or swap_kib >= mem_kib * 0.95   # MemTotal is a hair under the real RAM

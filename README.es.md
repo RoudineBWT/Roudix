@@ -16,7 +16,7 @@
 
 | Vista previa |
 |:---:|
-| <img src="assets/screenshot/preview-slideshow.webp" alt="Presentación de Roudix: Umbriel, GNOME y KDE Plasma" width="900"/> |
+| <img src="assets/screenshot/preview-slideshow.webp" alt="Presentación de Roudix: Umbriel, GNOME, KDE Plasma, COSMIC y Cinnamon" width="900"/> |
 
 <sub>Personalización propia — la tuya se verá distinta según tu configuración 👀</sub><br/>
 <sub>Los compositores Wayland quedan a tu criterio para personalizarlos: Roudix solo incluye la configuración por defecto de Noctalia, Dux Shell y (solo Hyprland) Caelestia.</sub>
@@ -190,6 +190,7 @@ roudix/
 | roudix-icon-theme | [RoudineBWT/Roudix-icon-theme](https://github.com/RoudineBWT/Roudix-icon-theme) — temas de iconos nativos de Roudix |
 | roudix-wallpapers | [RoudineBWT/roudix-wallpapers](https://github.com/RoudineBWT/roudix-wallpapers) — todos los fondos de pantalla |
 | luciole | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) — gestor de archivos de Noctalia |
+| dux-files | [duxlabs-dev/dux-files](https://github.com/duxlabs-dev/dux-files) — gestor de archivos de Dux Shell |
 | bedrock-on-linux | [Wyze3306/BedrockOnLinux](https://github.com/Wyze3306/BedrockOnLinux) — solo con `roudix.gaming.apps.bedrock.enable` |
 | lanzaboote | [nix-community/lanzaboote](https://github.com/nix-community/lanzaboote) — Secure Boot con systemd-boot |
 | roudix-eac | [RoudineBWT/roudix-eac](https://github.com/RoudineBWT/roudix-eac) — commit fijado, solo se usa con `roudix.boot.eac.enable` |
