@@ -63,6 +63,51 @@ let
   };
   seed = panelLayouts.${layout};
 
+  # Applies a layout on demand (the only way to change it after the first
+  # login). Explicit user action: the previous panel is kept in a .bak file.
+  layoutCommand = pkgs.writeShellApplication {
+    name = "roudix-xfce-layout";
+    runtimeInputs = with pkgs; [ coreutils procps util-linux xfce4-panel ];
+    text = ''
+      name="''${1:-${layout}}"
+      case "$name" in
+      ${lib.concatStringsSep "\n" (lib.mapAttrsToList (n: l: ''
+        ${n})
+          panel=${l.panel}
+          docklike=${lib.optionalString (l.docklike != null) "${l.docklike}"}
+          ;;'') panelLayouts)}
+        *)
+          echo "usage: roudix-xfce-layout [${lib.concatStringsSep "|" (builtins.attrNames panelLayouts)}]" >&2
+          exit 2
+          ;;
+      esac
+      if [ "$(id -u)" -eq 0 ]; then
+        echo "roudix-xfce-layout: run it as your user, without sudo" >&2
+        exit 1
+      fi
+
+      config="''${XDG_CONFIG_HOME:-$HOME/.config}/xfce4"
+      xml="$config/xfconf/xfce-perchannel-xml/xfce4-panel.xml"
+      marker="''${XDG_STATE_HOME:-$HOME/.local/state}/roudix/xfce-layout"
+
+      # The panel and xfconfd keep the settings in memory and would write them
+      # back over the new file: both are stopped first.
+      xfce4-panel --quit >/dev/null 2>&1 || true
+      sleep 1
+      pkill -u "$(id -u)" -f '/xfconfd' || true
+      sleep 1
+
+      if [ -e "$xml" ]; then cp "$xml" "$xml.bak"; fi
+      install -Dm644 "$panel" "$xml"
+      if [ -n "$docklike" ]; then install -Dm644 "$docklike" "$config/panel/docklike-3.rc"; fi
+      mkdir -p "$(dirname "$marker")"
+      touch "$marker"
+
+      if [ -n "''${DISPLAY:-}" ]; then setsid -f xfce4-panel >/dev/null 2>&1; fi
+      echo "Xfce layout '$name' applied."
+    '';
+  };
+
   # System-wide xfconf DEFAULTS: whatever the user changes in Xfce's settings
   # is saved in ~/.config and wins. hiPrio: replaces the files Xfce ships.
   xdgDefault = path: text: lib.hiPrio (pkgs.writeTextDir "etc/xdg/${path}" text);
@@ -104,9 +149,9 @@ in
         "classic"  the Xfce default (top bar + bottom dock), Roudix logo.
         "roudix"   one bottom panel: Whisker menu, Docklike taskbar in the
                    middle, tray and clock on the right.
-      Never re-applied afterwards. To get it again:
-      rm ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml
-         ~/.local/state/roudix/xfce-layout    then log out and in.
+      Never re-applied afterwards: changing this option does nothing for a
+      user who already logged in. They run `roudix-xfce-layout [name]`
+      (without a name: the configured one).
     '';
   };
 
@@ -139,6 +184,7 @@ in
     environment.systemPackages = [
       (lib.hiPrio roudixBranding)
       roudixGtkTheme
+      layoutCommand
       # Panel plugins of the two layouts.
       pkgs.xfce4-whiskermenu-plugin
       pkgs.xfce4-docklike-plugin
