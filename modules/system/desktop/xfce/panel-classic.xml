@@ -9,6 +9,13 @@
     <value type="int" value="2"/>
     <property name="dark-mode" type="bool" value="true"/>
     <property name="panel-1" type="empty">
+      <property name="background-style" type="uint" value="1"/>
+      <property name="background-rgba" type="array">
+        <value type="double" value="0.078431"/>
+        <value type="double" value="0.062745"/>
+        <value type="double" value="0.050980"/>
+        <value type="double" value="1.000000"/>
+      </property>
       <property name="position" type="string" value="p=6;x=0;y=0"/>
       <property name="length" type="uint" value="100"/>
       <property name="position-locked" type="bool" value="true"/>
@@ -28,6 +35,13 @@
       </property>
     </property>
     <property name="panel-2" type="empty">
+      <property name="background-style" type="uint" value="1"/>
+      <property name="background-rgba" type="array">
+        <value type="double" value="0.078431"/>
+        <value type="double" value="0.062745"/>
+        <value type="double" value="0.050980"/>
+        <value type="double" value="1.000000"/>
+      </property>
       <property name="autohide-behavior" type="uint" value="1"/>
       <property name="position" type="string" value="p=10;x=0;y=0"/>
       <property name="length" type="uint" value="1"/>

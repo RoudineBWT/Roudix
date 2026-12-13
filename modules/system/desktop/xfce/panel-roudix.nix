@@ -42,6 +42,14 @@ in
           <property name="length" type="uint" value="100"/>
           <property name="size" type="uint" value="48"/>
           <property name="icon-size" type="uint" value="24"/>
+          <!-- Roudix surface colour (#14100D) -->
+          <property name="background-style" type="uint" value="1"/>
+          <property name="background-rgba" type="array">
+            <value type="double" value="0.078431"/>
+            <value type="double" value="0.062745"/>
+            <value type="double" value="0.050980"/>
+            <value type="double" value="1.000000"/>
+          </property>
           <property name="plugin-ids" type="array">
             ${lines (map int [ 1 2 3 4 5 6 7 8 ])}
           </property>
