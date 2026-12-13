@@ -7,27 +7,7 @@ let
   defaultWallpaperPath = "/run/current-system/sw/share/backgrounds/roudix/roudix-vitrail.png";
   wallpaper   = "file://${defaultWallpaperPath}";
 
-  # Same browser -> .desktop id table as gnome.nix (kept in sync by hand;
-  # an unknown id is silently ignored by Cinnamon's menu, so a wrong guess
-  # only means "not pinned").
-  browserDesktopIds = {
-    "brave"                = [ "brave-browser.desktop" ];
-    "brave-beta"           = [ "brave-browser-beta.desktop" ];
-    "brave-nightly"        = [ "brave-browser-nightly.desktop" ];
-    "brave-origin"         = [ "brave-origin.desktop" ];
-    "brave-origin-beta"    = [ "brave-origin-beta.desktop" ];
-    "brave-origin-nightly" = [ "brave-origin-nightly.desktop" ];
-    "helium"               = [ "helium.desktop" "helium-browser.desktop" ];
-    "ardia"                = [ "ardia.desktop" ];
-    "ardia-nightly"        = [ "ardia.desktop" ];
-    "vivaldi"              = [ "vivaldi-stable.desktop" ];
-    "chromium"             = [ "chromium-browser.desktop" ];
-    "ungoogled-chromium"   = [ "chromium-browser.desktop" ];
-    "firefox"              = [ "firefox.desktop" ];
-    "librewolf"            = [ "librewolf.desktop" ];
-    "google-chrome"        = [ "google-chrome.desktop" ];
-    "microsoft-edge"       = [ "microsoft-edge.desktop" ];
-  };
+  browserDesktopIds = import ./_browser-desktop-ids.nix;
 
   favoriteApps =
     lib.concatMap (b: browserDesktopIds.${b} or [ ]) config.roudix.browsers

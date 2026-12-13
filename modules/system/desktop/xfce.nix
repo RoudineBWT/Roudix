@@ -8,6 +8,60 @@ let
 
   wallpaper = "/run/current-system/sw/share/backgrounds/roudix/roudix-vitrail.png";
   uiFont    = "RoudixSans Nerd Font Propo";
+  layout    = config.roudix.desktop.xfce.layout;
+
+  # ── GTK theme in the Roudix palette ──────────────────────────────────────
+  # adw-gtk3-dark builds its colours from named colours: the last definition
+  # wins, so the Roudix ones are appended to a copy of the theme.
+  c = (builtins.fromJSON (builtins.readFile ../../../assets/palette/Roudix.json)).dark;
+  roudixColors = pkgs.writeText "roudix-colors.css" ''
+
+    /* Roudix palette (assets/palette/Roudix.json) */
+    @define-color accent_color ${c.mPrimary};
+    @define-color accent_bg_color ${c.mPrimary};
+    @define-color accent_fg_color ${c.mOnPrimary};
+    @define-color window_bg_color ${c.mSurface};
+    @define-color window_fg_color ${c.mOnSurface};
+    @define-color view_bg_color ${c.mSurface};
+    @define-color view_fg_color ${c.mOnSurface};
+    @define-color headerbar_bg_color ${c.mSurfaceVariant};
+    @define-color headerbar_fg_color ${c.mOnSurface};
+    @define-color popover_bg_color ${c.mSurfaceVariant};
+    @define-color popover_fg_color ${c.mOnSurface};
+    @define-color dialog_bg_color ${c.mSurfaceVariant};
+    @define-color dialog_fg_color ${c.mOnSurface};
+    @define-color sidebar_bg_color ${c.mSurfaceVariant};
+    @define-color sidebar_fg_color ${c.mOnSurface};
+    @define-color card_fg_color ${c.mOnSurface};
+  '';
+  roudixGtkTheme = pkgs.runCommand "roudix-xfce-gtk-theme" { } ''
+    theme=$out/share/themes/Roudix-Xfce
+    mkdir -p $theme
+    cp -rL ${pkgs.adw-gtk3}/share/themes/adw-gtk3-dark/. $theme/
+    chmod -R u+w $theme
+    for css in $theme/gtk-3.0/gtk.css $theme/gtk-3.0/gtk-dark.css; do
+      if [ -f "$css" ]; then cat ${roudixColors} >> "$css"; fi
+    done
+    test -f $theme/gtk-3.0/gtk.css
+  '';
+
+  # ── Panel layout: copied into the user's config at the FIRST login only ──
+  # A seed, not a system default: the file then belongs to the user, and no
+  # rebuild (or change of roudix.desktop.xfce.layout) ever touches it again.
+  panelLayouts = {
+    classic = { panel = ./xfce/panel-classic.xml; docklike = null; };
+    roudix =
+      let
+        files = import ./xfce/panel-roudix.nix {
+          browsers = config.roudix.browsers;
+          office   = config.roudix.office;
+        };
+      in {
+        panel    = pkgs.writeText "xfce4-panel.xml" files.panel;
+        docklike = pkgs.writeText "docklike.rc" files.docklike;
+      };
+  };
+  seed = panelLayouts.${layout};
 
   # System-wide xfconf DEFAULTS: whatever the user changes in Xfce's settings
   # is saved in ~/.config and wins. hiPrio: replaces the files Xfce ships.
@@ -42,23 +96,61 @@ let
   };
 in
 {
+  options.roudix.desktop.xfce.layout = lib.mkOption {
+    type = lib.types.enum (builtins.attrNames panelLayouts);
+    default = "classic";
+    description = ''
+      Xfce panel layout given to a user at their first Xfce login:
+        "classic"  the Xfce default (top bar + bottom dock), Roudix logo.
+        "roudix"   one bottom panel: Whisker menu, Docklike taskbar in the
+                   middle, tray and clock on the right.
+      Never re-applied afterwards. To get it again:
+      rm ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml
+         ~/.local/state/roudix/xfce-layout    then log out and in.
+    '';
+  };
+
   config = lib.mkIf isXfce {
+    # Runs before the session starts, so before xfconfd reads anything.
+    services.xserver.displayManager.sessionCommands = ''
+      roudix_marker="''${XDG_STATE_HOME:-$HOME/.local/state}/roudix/xfce-layout"
+      roudix_panel="''${XDG_CONFIG_HOME:-$HOME/.config}/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"
+      if [ ! -e "$roudix_marker" ]; then
+        if [ ! -e "$roudix_panel" ]; then
+          ${pkgs.coreutils}/bin/install -Dm644 ${seed.panel} "$roudix_panel"
+          ${lib.optionalString (seed.docklike != null) ''
+            ${pkgs.coreutils}/bin/install -Dm644 ${seed.docklike} "''${XDG_CONFIG_HOME:-$HOME/.config}/xfce4/panel/docklike-3.rc"
+          ''}
+        fi
+        ${pkgs.coreutils}/bin/mkdir -p "$(${pkgs.coreutils}/bin/dirname "$roudix_marker")"
+        ${pkgs.coreutils}/bin/touch "$roudix_marker"
+      fi
+    '';
+
     services.xserver.desktopManager.xfce.enable = true;
     services.xserver.displayManager.lightdm.greeters.slick.enable = true;
     services.displayManager.defaultSession = "xfce";
+
+    # Where Roudix-Xfce (and the xfwm4 themes) are looked up.
+    environment.pathsToLink = [ "/share/themes" ];
 
     services.blueman.enable = lib.mkDefault config.hardware.bluetooth.enable;
 
     environment.systemPackages = [
       (lib.hiPrio roudixBranding)
-      pkgs.greybird
+      roudixGtkTheme
+      # Panel plugins of the two layouts.
+      pkgs.xfce4-whiskermenu-plugin
+      pkgs.xfce4-docklike-plugin
+      pkgs.xfce4-pulseaudio-plugin
+      pkgs.xfce4-power-manager
       pkgs.papirus-icon-theme
       roudix-cursor
       setWallpaper
 
       (channel "xsettings" ''
         <property name="Net" type="empty">
-          <property name="ThemeName" type="string" value="Greybird-dark"/>
+          <property name="ThemeName" type="string" value="Roudix-Xfce"/>
           <property name="IconThemeName" type="string" value="${config.roudix.iconThemeName}"/>
         </property>
         <property name="Gtk" type="empty">
@@ -70,7 +162,7 @@ in
       # Compositing off: lighter on old GPUs (Window Manager Tweaks turns it on).
       (channel "xfwm4" ''
         <property name="general" type="empty">
-          <property name="theme" type="string" value="Greybird-dark"/>
+          <property name="theme" type="string" value="Default"/>
           <property name="title_font" type="string" value="${uiFont} Bold 10"/>
           <property name="use_compositing" type="bool" value="false"/>
         </property>
