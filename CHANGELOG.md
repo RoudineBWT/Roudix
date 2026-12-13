@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+---
+
+## [2026.12.13] - 2026-12-13
+
 ### ✨ Added
 
 - **Dux Files** · new `roudix.fileManager = "dux-files"` choice, only with `roudix.desktop.shell = "dms"` (asserted by the module; `roudix-switcher` and the installers only list it with DMS). Comes from nixpkgs, or from the new `dux-files` flake input when `roudix.desktop.latest.dms = true`. Its Open/Save dialog is used through the portal. `nix flake lock` is needed once.
