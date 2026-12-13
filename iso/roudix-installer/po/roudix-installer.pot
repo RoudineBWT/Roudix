@@ -1847,7 +1847,7 @@ msgstr ""
 msgid "Installation complete 🎉"
 msgstr ""
 
-#: src/roudix_installer/runner.py
+#: src/roudix_installer/runner.py src/roudix_installer/tui.py
 msgid "Error"
 msgstr ""
 

@@ -1891,9 +1891,9 @@ msgid ""
 "= false in local.nix to choose another desktop anyway."
 msgstr ""
 "esta GPU executa mal ou não executa compositores Wayland, então apenas "
-"Cinnamon e Xfce (sessões X11) são oferecidos. Defina roudix.desktop."
-"forceCinnamonOnLegacyGpu = false em local.nix para escolher outra área de "
-"trabalho mesmo assim."
+"Cinnamon e Xfce (sessões X11) são oferecidos. Defina "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false em local.nix para escolher "
+"outra área de trabalho mesmo assim."
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -1927,7 +1927,7 @@ msgstr "Plugins do OBS"
 msgid "Installation complete 🎉"
 msgstr "Instalação concluída 🎉"
 
-#: src/roudix_installer/runner.py
+#: src/roudix_installer/runner.py src/roudix_installer/tui.py
 msgid "Error"
 msgstr "Erro"
 
@@ -2106,8 +2106,8 @@ msgid ""
 "✓ hibernation: swap partition {device} found in hardware-configuration.nix "
 "(zram stays first in line)."
 msgstr ""
-"✓ hibernação: partição swap {device} encontrada em hardware-configuration."
-"nix (o zram continua em primeiro lugar)."
+"✓ hibernação: partição swap {device} encontrada em hardware-"
+"configuration.nix (o zram continua em primeiro lugar)."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2506,9 +2506,9 @@ msgstr "Cancelado — nada foi alterado."
 #~ "in local.nix to choose another desktop anyway."
 #~ msgstr ""
 #~ "esta GPU executa mal ou não executa os compositores Wayland, então o "
-#~ "Cinnamon (uma sessão X11) é usado. Defina roudix.desktop."
-#~ "forceCinnamonOnLegacyGpu = false no local.nix para escolher outro desktop "
-#~ "mesmo assim."
+#~ "Cinnamon (uma sessão X11) é usado. Defina "
+#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false no local.nix para "
+#~ "escolher outro desktop mesmo assim."
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Kernel do Fedora (nada para registrar)"

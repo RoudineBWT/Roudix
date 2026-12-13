@@ -247,38 +247,47 @@ msgid "✗ Rebuild failed (exit code {rc})."
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Unknown option: %s"
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --gpu: %s"
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --cpu: %s"
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --laptop: %s"
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --tlp: %s"
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --thinkpad: %s"
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --nvidia-legacy: %s"
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --nvidia-branch: %s"
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "local.nix not found: %s"
 msgstr ""
 
@@ -291,14 +300,17 @@ msgid "GPU not detected, use --gpu ..."
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Detected: CPU=%s  GPU=%s  nvidiaLaptop=%s"
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "NVIDIA GPU: %s (%s)  nvidiaLegacy=%s"
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "NVIDIA legacy driver branch: %s"
 msgstr ""
 
@@ -322,10 +334,12 @@ msgid ""
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "NVIDIA GPU: %s (%s), open-source nouveau driver"
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "AMD GPU: %s (%s)"
 msgstr ""
 
@@ -350,11 +364,12 @@ msgstr ""
 #: roudix-hw-sync
 msgid ""
 "note: this GPU runs Wayland compositors poorly or not at all: only Cinnamon "
-"and Xfce (X11) work, any other roudix.desktop.type becomes Cinnamon (roudix."
-"desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+"and Xfce (X11) work, any other roudix.desktop.type becomes Cinnamon "
+"(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Laptop (TLP): %s  ThinkPad: %s"
 msgstr ""
 
@@ -373,6 +388,7 @@ msgid "(dry-run: file left untouched)"
 msgstr ""
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Done. Backup: %s"
 msgstr ""
 

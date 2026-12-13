@@ -1460,8 +1460,8 @@ msgid ""
 "local.nix to choose another desktop."
 msgstr ""
 "यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता, इसलिए केवल Cinnamon और Xfce "
-"(X11) काम करते हैं। दूसरा डेस्कटॉप चुनने के लिए local.nix में roudix.desktop."
-"forceCinnamonOnLegacyGpu = false सेट करें।"
+"(X11) काम करते हैं। दूसरा डेस्कटॉप चुनने के लिए local.nix में "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
 
 #: roudix-switcher.py
 msgid "Graphical shell"
@@ -2127,6 +2127,26 @@ msgid "none"
 msgstr "कोई नहीं"
 
 #: roudix-switcher.py
+msgid "Shell"
+msgstr "शेल"
+
+#: roudix-switcher.py
+msgid "Keyring/portal"
+msgstr "कीरिंग/पोर्टल"
+
+#: roudix-switcher.py
+msgid "Terminal"
+msgstr "टर्मिनल"
+
+#: roudix-switcher.py
+msgid "Browsers"
+msgstr "ब्राउज़र"
+
+#: roudix-switcher.py
+msgid "Zen mods"
+msgstr "Zen मॉड"
+
+#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr "नवीनतम संस्करण (flake)"
 
@@ -2391,6 +2411,10 @@ msgid "No issues currently reported."
 msgstr "फ़िलहाल कोई समस्या रिपोर्ट नहीं हुई।"
 
 #: roudix-switcher.py
+msgid "Running"
+msgstr "चल रहा है"
+
+#: roudix-switcher.py
 msgid "Checking repositories..."
 msgstr "रिपॉज़िटरी जाँची जा रही हैं..."
 
@@ -2472,26 +2496,8 @@ msgstr "<span color='red'>✗ अप्रत्याशित त्रुट�
 #~ "to choose another desktop."
 #~ msgstr ""
 #~ "यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता, इसलिए Cinnamon "
-#~ "(X11) इस्तेमाल होता है। दूसरा डेस्कटॉप चुनने के लिए local.nix में roudix.desktop."
-#~ "forceCinnamonOnLegacyGpu = false सेट करें।"
-
-#~ msgid "Shell"
-#~ msgstr "शेल"
-
-#~ msgid "Keyring/portal"
-#~ msgstr "कीरिंग/पोर्टल"
-
-#~ msgid "Terminal"
-#~ msgstr "टर्मिनल"
-
-#~ msgid "Browsers"
-#~ msgstr "ब्राउज़र"
-
-#~ msgid "Zen mods"
-#~ msgstr "Zen मॉड"
-
-#~ msgid "Running"
-#~ msgstr "चल रहा है"
+#~ "(X11) इस्तेमाल होता है। दूसरा डेस्कटॉप चुनने के लिए local.nix में "
+#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "वही, स्थिर Roudix पैलेट"

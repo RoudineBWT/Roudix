@@ -1445,8 +1445,8 @@ msgid ""
 "SMBus / RAM SKU aren't auto-detected — find them via \"i2cdetect -l\" and "
 "\"sudo dmidecode -t memory | grep 'Part Number'\"."
 msgstr ""
-"لا يتم الكشف عن SMBus / SKU الذاكرة تلقائيًا — اعثر عليهما عبر \"i2cdetect -"
-"l\" و\"sudo dmidecode -t memory | grep 'Part Number'\"."
+"لا يتم الكشف عن SMBus / SKU الذاكرة تلقائيًا — اعثر عليهما عبر \"i2cdetect "
+"-l\" و\"sudo dmidecode -t memory | grep 'Part Number'\"."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 #: src/roudix_installer/summary_rows.py
@@ -1867,8 +1867,9 @@ msgid ""
 "= false in local.nix to choose another desktop anyway."
 msgstr ""
 "تعمل مُركِّبات Wayland على هذا المعالج الرسومي بشكل سيئ أو لا تعمل إطلاقًا، لذا "
-"يُعرض Cinnamon وXfce فقط (جلسات X11). اضبط roudix.desktop."
-"forceCinnamonOnLegacyGpu = false في local.nix لاختيار سطح مكتب آخر رغم ذلك."
+"يُعرض Cinnamon وXfce فقط (جلسات X11). اضبط "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false في local.nix لاختيار سطح "
+"مكتب آخر رغم ذلك."
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -1902,7 +1903,7 @@ msgstr "إضافات OBS"
 msgid "Installation complete 🎉"
 msgstr "اكتمل التثبيت 🎉"
 
-#: src/roudix_installer/runner.py
+#: src/roudix_installer/runner.py src/roudix_installer/tui.py
 msgid "Error"
 msgstr "خطأ"
 

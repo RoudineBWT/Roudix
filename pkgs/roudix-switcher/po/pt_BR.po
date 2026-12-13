@@ -148,8 +148,8 @@ msgid ""
 "Auto-recolored to the current Noctalia accent if roudix.desktop.shell = "
 "\"noctalia\"; plain Tela otherwise"
 msgstr ""
-"Recolorido automaticamente com o destaque atual do Noctalia se roudix."
-"desktop.shell = \"noctalia\"; Tela comum nos outros casos"
+"Recolorido automaticamente com o destaque atual do Noctalia se "
+"roudix.desktop.shell = \"noctalia\"; Tela comum nos outros casos"
 
 #: roudix-switcher.py
 msgid "Flat, colorful Material-style set (pkgs.qogir-icon-theme)"
@@ -2172,6 +2172,26 @@ msgid "none"
 msgstr "nenhum"
 
 #: roudix-switcher.py
+msgid "Shell"
+msgstr "Shell"
+
+#: roudix-switcher.py
+msgid "Keyring/portal"
+msgstr "Chaveiro/portal"
+
+#: roudix-switcher.py
+msgid "Terminal"
+msgstr "Terminal"
+
+#: roudix-switcher.py
+msgid "Browsers"
+msgstr "Navegadores"
+
+#: roudix-switcher.py
+msgid "Zen mods"
+msgstr "Mods do Zen"
+
+#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr "versão mais recente (flake)"
 
@@ -2442,6 +2462,10 @@ msgid "No issues currently reported."
 msgstr "Nenhum problema relatado no momento."
 
 #: roudix-switcher.py
+msgid "Running"
+msgstr "Em execução"
+
+#: roudix-switcher.py
 msgid "Checking repositories..."
 msgstr "Verificando repositórios..."
 
@@ -2528,24 +2552,6 @@ msgstr "<span color='red'>✗ Erro inesperado: {markup_escape_text}</span>"
 #~ "Esta GPU executa mal ou não executa os compositores Wayland, então o "
 #~ "Cinnamon (X11) é usado. Defina roudix.desktop.forceCinnamonOnLegacyGpu = "
 #~ "false no local.nix para escolher outro desktop."
-
-#~ msgid "Shell"
-#~ msgstr "Shell"
-
-#~ msgid "Keyring/portal"
-#~ msgstr "Chaveiro/portal"
-
-#~ msgid "Terminal"
-#~ msgstr "Terminal"
-
-#~ msgid "Browsers"
-#~ msgstr "Navegadores"
-
-#~ msgid "Zen mods"
-#~ msgstr "Mods do Zen"
-
-#~ msgid "Running"
-#~ msgstr "Em execução"
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "Igual, paleta Roudix fixa"

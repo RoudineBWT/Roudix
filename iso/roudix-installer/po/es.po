@@ -1891,9 +1891,9 @@ msgid ""
 "= false in local.nix to choose another desktop anyway."
 msgstr ""
 "esta GPU ejecuta mal o nada los compositores Wayland, así que solo se "
-"ofrecen Cinnamon y Xfce (sesiones X11). Pon roudix.desktop."
-"forceCinnamonOnLegacyGpu = false en local.nix para elegir otro escritorio de "
-"todos modos."
+"ofrecen Cinnamon y Xfce (sesiones X11). Pon "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false en local.nix para elegir "
+"otro escritorio de todos modos."
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -1928,7 +1928,7 @@ msgstr "Plugins de OBS"
 msgid "Installation complete 🎉"
 msgstr "Instalación completada 🎉"
 
-#: src/roudix_installer/runner.py
+#: src/roudix_installer/runner.py src/roudix_installer/tui.py
 msgid "Error"
 msgstr "Error"
 
@@ -2063,9 +2063,9 @@ msgid ""
 "/iso-cfg not found (ISO not (yet) rebuilt with isoImage.contents, or testing "
 "outside an ISO) — cloning straight from GitHub instead."
 msgstr ""
-"No se encontró /iso-cfg (la ISO aún no se ha reconstruido con isoImage."
-"contents, o se está probando fuera de una ISO) — se clona directamente desde "
-"GitHub."
+"No se encontró /iso-cfg (la ISO aún no se ha reconstruido con "
+"isoImage.contents, o se está probando fuera de una ISO) — se clona "
+"directamente desde GitHub."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2108,8 +2108,8 @@ msgid ""
 "✓ hibernation: swap partition {device} found in hardware-configuration.nix "
 "(zram stays first in line)."
 msgstr ""
-"✓ hibernación: partición swap {device} encontrada en hardware-configuration."
-"nix (zram sigue en primer lugar)."
+"✓ hibernación: partición swap {device} encontrada en hardware-"
+"configuration.nix (zram sigue en primer lugar)."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2509,9 +2509,9 @@ msgstr "Cancelado — no se ha modificado nada."
 #~ "in local.nix to choose another desktop anyway."
 #~ msgstr ""
 #~ "esta GPU ejecuta mal o no ejecuta los compositores Wayland, así que se "
-#~ "usa Cinnamon (una sesión X11). Pon roudix.desktop."
-#~ "forceCinnamonOnLegacyGpu = false en local.nix para elegir otro escritorio "
-#~ "de todos modos."
+#~ "usa Cinnamon (una sesión X11). Pon "
+#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false en local.nix para elegir "
+#~ "otro escritorio de todos modos."
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Kernel de Fedora (nada que registrar)"

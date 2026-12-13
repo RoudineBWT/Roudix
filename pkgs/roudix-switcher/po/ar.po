@@ -143,8 +143,8 @@ msgid ""
 "Auto-recolored to the current Noctalia accent if roudix.desktop.shell = "
 "\"noctalia\"; plain Tela otherwise"
 msgstr ""
-"يُعاد تلوينها تلقائيًا بلون Noctalia المميز الحالي إذا كان roudix.desktop."
-"shell = \"noctalia\"؛ وإلا فهي Tela العادية"
+"يُعاد تلوينها تلقائيًا بلون Noctalia المميز الحالي إذا كان "
+"roudix.desktop.shell = \"noctalia\"؛ وإلا فهي Tela العادية"
 
 #: roudix-switcher.py
 msgid "Flat, colorful Material-style set (pkgs.qogir-icon-theme)"
@@ -1834,8 +1834,8 @@ msgid ""
 "{len} additional theme(s) detected on the system (a package you added by "
 "hand, or dropped into ~/.icons)."
 msgstr ""
-"تم الكشف عن {len} سمة إضافية على النظام (حزمة أضفتها يدويًا، أو وُضعت في ~/."
-"icons)."
+"تم الكشف عن {len} سمة إضافية على النظام (حزمة أضفتها يدويًا، أو وُضعت في "
+"~/.icons)."
 
 #: roudix-switcher.py
 msgid ""
@@ -2129,6 +2129,26 @@ msgid "none"
 msgstr "بدون"
 
 #: roudix-switcher.py
+msgid "Shell"
+msgstr "الواجهة (Shell)"
+
+#: roudix-switcher.py
+msgid "Keyring/portal"
+msgstr "سلسلة المفاتيح/البوابة"
+
+#: roudix-switcher.py
+msgid "Terminal"
+msgstr "الطرفية"
+
+#: roudix-switcher.py
+msgid "Browsers"
+msgstr "المتصفحات"
+
+#: roudix-switcher.py
+msgid "Zen mods"
+msgstr "تعديلات Zen"
+
+#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr "أحدث إصدار (flake)"
 
@@ -2389,6 +2409,10 @@ msgid "No issues currently reported."
 msgstr "لا توجد مشكلات مُبلَّغ عنها حاليًا."
 
 #: roudix-switcher.py
+msgid "Running"
+msgstr "قيد التشغيل"
+
+#: roudix-switcher.py
 msgid "Checking repositories..."
 msgstr "جارٍ فحص المستودعات..."
 
@@ -2472,24 +2496,6 @@ msgstr "<span color='red'>✗ خطأ غير متوقع: {markup_escape_text}</sp
 #~ "يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا، لذا "
 #~ "يُستخدم Cinnamon (X11). اضبط roudix.desktop.forceCinnamonOnLegacyGpu = "
 #~ "false في local.nix لاختيار سطح مكتب آخر."
-
-#~ msgid "Shell"
-#~ msgstr "الواجهة (Shell)"
-
-#~ msgid "Keyring/portal"
-#~ msgstr "سلسلة المفاتيح/البوابة"
-
-#~ msgid "Terminal"
-#~ msgstr "الطرفية"
-
-#~ msgid "Browsers"
-#~ msgstr "المتصفحات"
-
-#~ msgid "Zen mods"
-#~ msgstr "تعديلات Zen"
-
-#~ msgid "Running"
-#~ msgstr "قيد التشغيل"
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "نفسه، بلوحة Roudix ثابتة"

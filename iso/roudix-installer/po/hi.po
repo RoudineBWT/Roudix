@@ -1864,8 +1864,8 @@ msgid ""
 "= false in local.nix to choose another desktop anyway."
 msgstr ""
 "यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता, इसलिए केवल Cinnamon और Xfce "
-"(X11 सत्र) दिए जाते हैं। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में roudix.desktop."
-"forceCinnamonOnLegacyGpu = false सेट करें।"
+"(X11 सत्र) दिए जाते हैं। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -1899,7 +1899,7 @@ msgstr "OBS प्लगइन"
 msgid "Installation complete 🎉"
 msgstr "इंस्टॉलेशन पूरा हुआ 🎉"
 
-#: src/roudix_installer/runner.py
+#: src/roudix_installer/runner.py src/roudix_installer/tui.py
 msgid "Error"
 msgstr "त्रुटि"
 
@@ -2012,8 +2012,8 @@ msgid ""
 "Warning: hosts/{host}/local.nix.example not found on branch '{branch}' — "
 "local.nix generation may fail."
 msgstr ""
-"चेतावनी: ब्रांच '{branch}' पर hosts/{host}/local.nix.example नहीं मिला — local."
-"nix बनाना विफल हो सकता है।"
+"चेतावनी: ब्रांच '{branch}' पर hosts/{host}/local.nix.example नहीं मिला — "
+"local.nix बनाना विफल हो सकता है।"
 
 #: src/roudix_installer/runner.py
 msgid "Copying the configuration…"
@@ -2461,8 +2461,8 @@ msgstr "रद्द किया गया — कुछ भी नहीं �
 #~ "in local.nix to choose another desktop anyway."
 #~ msgstr ""
 #~ "यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता, इसलिए Cinnamon "
-#~ "(X11 सत्र) इस्तेमाल होता है। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में roudix."
-#~ "desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
+#~ "(X11 सत्र) इस्तेमाल होता है। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में "
+#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Fedora कर्नेल (कुछ दर्ज करने की ज़रूरत नहीं)"

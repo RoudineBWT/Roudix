@@ -2044,6 +2044,26 @@ msgid "none"
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Shell"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Keyring/portal"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Terminal"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Browsers"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Zen mods"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr ""
 
@@ -2253,6 +2273,10 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "No issues currently reported."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Running"
 msgstr ""
 
 #: roudix-switcher.py

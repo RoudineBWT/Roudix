@@ -245,38 +245,47 @@ msgid "✗ Rebuild failed (exit code {rc})."
 msgstr "✗ 重新构建失败（退出码 {rc}）。"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Unknown option: %s"
 msgstr "未知选项：%s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --gpu: %s"
 msgstr "无效的 --gpu：%s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --cpu: %s"
 msgstr "无效的 --cpu：%s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --laptop: %s"
 msgstr "无效的 --laptop：%s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --tlp: %s"
 msgstr "无效的 --tlp：%s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --thinkpad: %s"
 msgstr "无效的 --thinkpad：%s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --nvidia-legacy: %s"
 msgstr "无效的 --nvidia-legacy：%s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --nvidia-branch: %s"
 msgstr "无效的 --nvidia-branch：%s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "local.nix not found: %s"
 msgstr "找不到 local.nix：%s"
 
@@ -289,14 +298,17 @@ msgid "GPU not detected, use --gpu ..."
 msgstr "未检测到 GPU，请使用 --gpu ..."
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Detected: CPU=%s  GPU=%s  nvidiaLaptop=%s"
 msgstr "检测到：CPU=%s  GPU=%s  nvidiaLaptop=%s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "NVIDIA GPU: %s (%s)  nvidiaLegacy=%s"
 msgstr "NVIDIA GPU：%s (%s)  nvidiaLegacy=%s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "NVIDIA legacy driver branch: %s"
 msgstr "NVIDIA 旧版驱动分支：%s"
 
@@ -326,10 +338,12 @@ msgstr ""
 "置"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "NVIDIA GPU: %s (%s), open-source nouveau driver"
 msgstr "NVIDIA GPU：%s（%s），开源 nouveau 驱动"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "AMD GPU: %s (%s)"
 msgstr "AMD GPU：%s (%s)"
 
@@ -358,14 +372,15 @@ msgstr ""
 #: roudix-hw-sync
 msgid ""
 "note: this GPU runs Wayland compositors poorly or not at all: only Cinnamon "
-"and Xfce (X11) work, any other roudix.desktop.type becomes Cinnamon (roudix."
-"desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+"and Xfce (X11) work, any other roudix.desktop.type becomes Cinnamon "
+"(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr ""
 "注意：此显卡运行 Wayland 合成器效果很差或完全无法运行：只有 Cinnamon 和 Xfce"
-"（X11）可用，其他任何 roudix.desktop.type 都会变为 Cinnamon（设置 roudix."
-"desktop.forceCinnamonOnLegacyGpu = false 可关闭此行为）"
+"（X11）可用，其他任何 roudix.desktop.type 都会变为 Cinnamon（设置 "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false 可关闭此行为）"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Laptop (TLP): %s  ThinkPad: %s"
 msgstr "笔记本（TLP）：%s  ThinkPad：%s"
 
@@ -386,6 +401,7 @@ msgid "(dry-run: file left untouched)"
 msgstr "(试运行：文件未改动)"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Done. Backup: %s"
 msgstr "完成。备份：%s"
 
@@ -399,12 +415,12 @@ msgstr ""
 
 #~ msgid ""
 #~ "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon "
-#~ "(X11) is used whatever roudix.desktop.type says (roudix.desktop."
-#~ "forceCinnamonOnLegacyGpu = false to opt out)"
+#~ "(X11) is used whatever roudix.desktop.type says "
+#~ "(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 #~ msgstr ""
-#~ "注意：此 GPU 运行 Wayland 合成器效果很差或完全无法运行：无论 roudix."
-#~ "desktop.type 设置为何，都将使用 Cinnamon（X11）（设置 roudix.desktop."
-#~ "forceCinnamonOnLegacyGpu = false 可停用此行为）"
+#~ "注意：此 GPU 运行 Wayland 合成器效果很差或完全无法运行：无论 "
+#~ "roudix.desktop.type 设置为何，都将使用 Cinnamon（X11）（设置 "
+#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false 可停用此行为）"
 
 #~ msgid "NVIDIA — open-source driver (nouveau, GeForce 8 to Fermi)"
 #~ msgstr "NVIDIA — 开源驱动（nouveau，GeForce 8 至 Fermi）"

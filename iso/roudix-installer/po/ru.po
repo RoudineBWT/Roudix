@@ -1881,9 +1881,9 @@ msgid ""
 "= false in local.nix to choose another desktop anyway."
 msgstr ""
 "на этой видеокарте композиторы Wayland работают плохо или не работают, "
-"поэтому доступны только Cinnamon и Xfce (сеансы X11). Задайте roudix.desktop."
-"forceCinnamonOnLegacyGpu = false в local.nix, чтобы всё равно выбрать другое "
-"окружение."
+"поэтому доступны только Cinnamon и Xfce (сеансы X11). Задайте "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false в local.nix, чтобы всё равно "
+"выбрать другое окружение."
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -1917,7 +1917,7 @@ msgstr "Плагины OBS"
 msgid "Installation complete 🎉"
 msgstr "Установка завершена 🎉"
 
-#: src/roudix_installer/runner.py
+#: src/roudix_installer/runner.py src/roudix_installer/tui.py
 msgid "Error"
 msgstr "Ошибка"
 
@@ -2492,9 +2492,9 @@ msgstr "Отменено — ничего не изменено."
 #~ "in local.nix to choose another desktop anyway."
 #~ msgstr ""
 #~ "эта видеокарта плохо работает с композиторами Wayland или не работает "
-#~ "вовсе, поэтому используется Cinnamon (сеанс X11). Задайте roudix.desktop."
-#~ "forceCinnamonOnLegacyGpu = false в local.nix, чтобы всё же выбрать другое "
-#~ "окружение."
+#~ "вовсе, поэтому используется Cinnamon (сеанс X11). Задайте "
+#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false в local.nix, чтобы всё же "
+#~ "выбрать другое окружение."
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Ядро Fedora (ничего регистрировать не нужно)"

@@ -251,38 +251,47 @@ msgid "✗ Rebuild failed (exit code {rc})."
 msgstr "✗ فشلت إعادة البناء (رمز الخروج {rc})."
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Unknown option: %s"
 msgstr "خيار غير معروف: %s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --gpu: %s"
 msgstr "قيمة --gpu غير صالحة: %s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --cpu: %s"
 msgstr "قيمة --cpu غير صالحة: %s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --laptop: %s"
 msgstr "قيمة --laptop غير صالحة: %s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --tlp: %s"
 msgstr "قيمة --tlp غير صالحة: %s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --thinkpad: %s"
 msgstr "قيمة --thinkpad غير صالحة: %s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --nvidia-legacy: %s"
 msgstr "قيمة --nvidia-legacy غير صالحة: %s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Invalid --nvidia-branch: %s"
 msgstr "قيمة --nvidia-branch غير صالحة: %s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "local.nix not found: %s"
 msgstr "لم يتم العثور على local.nix: %s"
 
@@ -295,14 +304,17 @@ msgid "GPU not detected, use --gpu ..."
 msgstr "لم يتم الكشف عن بطاقة الرسوميات، استخدم --gpu ..."
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Detected: CPU=%s  GPU=%s  nvidiaLaptop=%s"
 msgstr "تم الكشف: CPU=%s  GPU=%s  nvidiaLaptop=%s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "NVIDIA GPU: %s (%s)  nvidiaLegacy=%s"
 msgstr "NVIDIA GPU: %s (%s)  nvidiaLegacy=%s"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "NVIDIA legacy driver branch: %s"
 msgstr "فرع تعريف NVIDIA القديم: %s"
 
@@ -333,10 +345,12 @@ msgstr ""
 "سيتم استخدام إعدادات البطاقة الأحدث"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "NVIDIA GPU: %s (%s), open-source nouveau driver"
 msgstr "وحدة GPU من NVIDIA: %s (%s)، تعريف nouveau مفتوح المصدر"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "AMD GPU: %s (%s)"
 msgstr "AMD GPU: %s (%s)"
 
@@ -361,21 +375,22 @@ msgid ""
 "warning: this AMD GPU is not in the known list, check hardware.myGpu (amd / "
 "amd-igpu / amd-legacy / amd-terascale) or use --gpu"
 msgstr ""
-"تحذير: وحدة GPU هذه من AMD غير موجودة في القائمة المعروفة، تحقق من hardware."
-"myGpu (amd / amd-igpu / amd-legacy / amd-terascale) أو استخدم --gpu"
+"تحذير: وحدة GPU هذه من AMD غير موجودة في القائمة المعروفة، تحقق من "
+"hardware.myGpu (amd / amd-igpu / amd-legacy / amd-terascale) أو استخدم --gpu"
 
 #: roudix-hw-sync
 msgid ""
 "note: this GPU runs Wayland compositors poorly or not at all: only Cinnamon "
-"and Xfce (X11) work, any other roudix.desktop.type becomes Cinnamon (roudix."
-"desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+"and Xfce (X11) work, any other roudix.desktop.type becomes Cinnamon "
+"(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr ""
 "ملاحظة: تعمل مُركِّبات Wayland على هذا المعالج الرسومي بشكل سيئ أو لا تعمل "
-"إطلاقًا: فقط Cinnamon وXfce ‏(X11) يعملان، وأي قيمة أخرى لـ roudix.desktop."
-"type تصبح Cinnamon ‏(roudix.desktop.forceCinnamonOnLegacyGpu = false لتعطيل "
-"ذلك)"
+"إطلاقًا: فقط Cinnamon وXfce ‏(X11) يعملان، وأي قيمة أخرى لـ "
+"roudix.desktop.type تصبح Cinnamon ‏(roudix.desktop.forceCinnamonOnLegacyGpu = "
+"false لتعطيل ذلك)"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Laptop (TLP): %s  ThinkPad: %s"
 msgstr "حاسوب محمول (TLP): %s  ThinkPad: %s"
 
@@ -396,6 +411,7 @@ msgid "(dry-run: file left untouched)"
 msgstr "(تشغيل تجريبي: لم يتم تعديل الملف)"
 
 #: roudix-hw-sync
+#, sh-printf-format
 msgid "Done. Backup: %s"
 msgstr "تم. النسخة الاحتياطية: %s"
 
@@ -409,12 +425,12 @@ msgstr ""
 
 #~ msgid ""
 #~ "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon "
-#~ "(X11) is used whatever roudix.desktop.type says (roudix.desktop."
-#~ "forceCinnamonOnLegacyGpu = false to opt out)"
+#~ "(X11) is used whatever roudix.desktop.type says "
+#~ "(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 #~ msgstr ""
 #~ "ملاحظة: يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها "
-#~ "إطلاقًا: يُستخدم Cinnamon (X11) مهما كانت قيمة roudix.desktop.type (roudix."
-#~ "desktop.forceCinnamonOnLegacyGpu = false لإلغاء ذلك)"
+#~ "إطلاقًا: يُستخدم Cinnamon (X11) مهما كانت قيمة roudix.desktop.type "
+#~ "(roudix.desktop.forceCinnamonOnLegacyGpu = false لإلغاء ذلك)"
 
 #~ msgid "NVIDIA — open-source driver (nouveau, GeForce 8 to Fermi)"
 #~ msgstr "NVIDIA — تعريف مفتوح المصدر (nouveau، من GeForce 8 إلى Fermi)"
