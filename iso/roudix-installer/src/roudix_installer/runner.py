@@ -363,15 +363,22 @@ class InstallRunner:
         self._verify_config_layout(branch)
 
         self.status(tr("Detecting hardware…"), 0.5)
-        # Generate into the default location then copy — same as
-        # the old bash installer, which does this specifically to avoid
-        # stdout-capture truncation on btrfs. Manual mode already mounted
-        # the real target filesystems, so this picks them up like it
-        # would on physical hardware; disko modes work the same way
-        # since disko has already mounted everything by this point.
-        self._run_cmd(["nixos-generate-config", "--root", "/mnt"])
-        hw_config = Path(f"/mnt/etc/nixos/hosts/{self.state.hostname}/hardware-configuration.nix")
-        self._run_cmd(["cp", "/mnt/etc/nixos/hardware-configuration.nix", str(hw_config)])
+        # Generate into a temp dir (--dir) then copy — still a file, not
+        # stdout, to avoid stdout-capture truncation on btrfs. Without --dir,
+        # nixos-generate-config drops configuration.nix and
+        # hardware-configuration.nix at the root of /mnt/etc/nixos, i.e. the
+        # root of the Roudix repo, where they are unused duplicates (and
+        # would get tracked by `git add -A` below). --root /mnt is kept so the
+        # detection sees the target mounts: manual mode already mounted the
+        # real target filesystems, and disko modes have mounted everything
+        # by this point.
+        hw_tmp = tempfile.mkdtemp(prefix="roudix-hw-")
+        try:
+            self._run_cmd(["nixos-generate-config", "--root", "/mnt", "--dir", hw_tmp])
+            hw_config = Path(f"/mnt/etc/nixos/hosts/{self.state.hostname}/hardware-configuration.nix")
+            self._run_cmd(["cp", str(Path(hw_tmp) / "hardware-configuration.nix"), str(hw_config)])
+        finally:
+            shutil.rmtree(hw_tmp, ignore_errors=True)
 
         patched = btrfs_patch.patch_hardware_config(hw_config)
         if patched:

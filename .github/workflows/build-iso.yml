@@ -54,9 +54,28 @@ jobs:
             --option sandbox false \
             -L
 
+      # Limine instead of GRUB on the UEFI side (BIOS stays syslinux). Nothing is signed: this
+      # ISO boots with Secure Boot off (docs/secure-boot-iso.md). If the swap fails the job goes
+      # on with the GRUB ISO of the Nix build, so a problem here never blocks a release.
+      - name: Swap GRUB for Limine on the ISO (UEFI)
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xorriso mtools dosfstools fdisk openssl
+          for p in $(nix build --inputs-from ./iso nixpkgs#limine --no-link --print-out-paths); do
+            if [ -x "$p/bin/limine" ] && [ -f "$p/share/limine/BOOTX64.EFI" ]; then L="$p"; break; fi
+          done
+          [ -n "${L:-}" ] || { echo "::error::limine not found in nixpkgs"; exit 1; }
+          mkdir -p iso/limine
+          scripts/sign-iso-secureboot.sh --no-sign \
+            --limine-efi "$L/share/limine/BOOTX64.EFI" --limine-cli "$L/bin/limine" \
+            "$(readlink -f iso/result/iso/*.iso)" iso/limine/roudix.iso
+          echo "ISO_SRC=$(pwd)/iso/limine/roudix.iso" >> "$GITHUB_ENV"
+
       - name: Rename ISO
         run: |
-          ISO_PATH=$(readlink -f iso/result/iso/*.iso)
+          ISO_PATH="${ISO_SRC:-$(readlink -f iso/result/iso/*.iso)}"
           SHORT_SHA=$(git rev-parse --short HEAD)
           ISO_NAME="roudix-${SHORT_SHA}.iso"
           cp "$ISO_PATH" "$ISO_NAME"

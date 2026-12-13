@@ -4,7 +4,7 @@
 
 ## Recommended: Setup Mode before installing
 
-The **standard ISO is not signed**, so it does not start with Secure Boot enforced. To install
+The **standard ISO is not signed** (it boots with Limine on UEFI, syslinux on BIOS), so it does not start with Secure Boot enforced. To install
 Roudix on a machine where you want Secure Boot, do this, with nothing to enrol in advance:
 
 1. In the firmware setup, clear the Secure Boot keys (*Secure Boot → Reset / Clear keys*, the
@@ -68,8 +68,10 @@ key therefore never enters the Nix store or a binary cache):
 
 1. it reads the menu entries of the ISO's `grub.cfg` (languages, kernel parameters, initrd
    stay what the Nix build decided);
-2. it builds a new `/boot/efi.img` with the signed loader, the kernels, the initrds and the
-   loader configuration (`limine.conf`, or `loader/entries/roudix-NN.conf`);
+2. it builds a new `/boot/efi.img` with the signed loader. With Limine that is all: it reads
+   `limine.conf`, the kernels and the initrds from the ISO filesystem. systemd-boot can only
+   read its own FAT volume, so there `efi.img` also gets the signed kernels, the initrds and the
+   entries (`loader/entries/roudix-NN.conf`);
 3. with Limine it writes the BLAKE2B of every file into `limine.conf`, enrols the hash of
    `limine.conf` into the Limine binary (`limine enroll-config`) **then** signs the binary
    (the other order would break the signature);
@@ -201,8 +203,9 @@ Details and safeguards (BitLocker, Microsoft keys, EAC): [secure-boot-eac.md](se
   shows Limine's menu (the same wallpaper) or systemd-boot's plain text menu.
 - **Limine under Secure Boot is strict by design**: a changed `limine.conf`, kernel or initrd
   is a panic, there is no config editor and no way to type kernel parameters at boot.
-- **Bigger ISO**: the kernels and initrds are stored a second time, in `efi.img` (the initrds
-  differ per language entry, so this is a few hundred MB).
+- **systemd-boot only: bigger ISO.** It can only read its own FAT volume, so the kernels and
+  initrds are stored a second time in `efi.img` (the initrds differ per language entry: a few
+  hundred MB). Limine reads them from the ISO filesystem, so the ISO does not grow.
 - **The squashfs is not checked** (and, with systemd-boot, neither is the initrd; Limine
   checks it): a tampered USB stick can still run its own userspace. That is the usual limit
   of live media; install from an ISO whose SHA-256 you checked.

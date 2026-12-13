@@ -5,6 +5,9 @@
 #       (--systemd-boot systemd-bootx64.efi | --limine-efi BOOTX64.EFI --limine-cli limine) \
 #       [--der roudix-iso-sb.cer] <in.iso> <out.iso>
 #
+#   scripts/sign-iso-secureboot.sh --no-sign --limine-efi BOOTX64.EFI --limine-cli limine \
+#       <in.iso> <out.iso>          # Limine instead of GRUB, nothing signed (Secure Boot off)
+#
 # Why not GRUB: under Secure Boot, GRUB 2.12+ only opens a kernel when a verifier approves
 # it, and without shim the only one (shim_lock) is not there. `--disable-shim-lock` removes
 # it and then NOTHING approves the kernel ("verification requested but nobody cares", with
@@ -19,14 +22,19 @@
 #                    the kernel AND the initrd only if their BLAKE2B hash, written in the
 #                    config, matches: the initrd is checked too. Graphical menu with the
 #                    ISO's wallpaper. The kernels are not re-signed (Limine checks hashes).
+#                    Limine reads limine.conf, the kernels and the initrds from the ISO9660
+#                    filesystem, so efi.img only holds Limine itself (the ISO does not grow).
+#   --no-sign        (Limine only) the same swap with no key, no signature and no enrolled
+#                    config: for the standard ISO, which boots with Secure Boot off.
 #
 # What this does, in both cases:
 #   * reads the menu entries of /EFI/BOOT/grub.cfg (nixpkgs' own, so the languages, the
 #     kernel parameters and the initrd stay what the Nix build decided);
-#   * builds a NEW FAT /boot/efi.img with the signed loader, the kernels, the initrds, the
-#     loader configuration and the public certificate;
-#   * puts the same loader files on the ISO filesystem too, for firmware that boots the
-#     ISO9660 view instead of the El Torito image;
+#   * builds a NEW FAT /boot/efi.img with the (signed) loader and the public certificate; with
+#     systemd-boot it also holds the signed kernels, the initrds and the entries (it can only
+#     read its own FAT volume);
+#   * puts the loader configuration on the ISO filesystem too (with systemd-boot, for firmware
+#     that boots the ISO9660 view instead of the El Torito image);
 #   * rewrites the ISO with `xorriso -boot_image any replay`, which keeps the BIOS (isolinux)
 #     and UEFI (El Torito + GPT) boot records, and moves the GPT "EFI" partition to the new
 #     /boot/efi.img extent. The result is checked at the end.
@@ -38,7 +46,7 @@
 # Never checked by the firmware nor by the loader: the squashfs (the live system itself).
 set -euo pipefail
 
-key="" cert="" der="" sdboot="" limine_efi="" limine_cli=""
+key="" cert="" der="" sdboot="" limine_efi="" limine_cli="" signing=1
 while [ $# -gt 0 ]; do
   case "$1" in
     --key)          key="$2";        shift 2 ;;
@@ -47,7 +55,8 @@ while [ $# -gt 0 ]; do
     --systemd-boot) sdboot="$2";     shift 2 ;;
     --limine-efi)   limine_efi="$2"; shift 2 ;;
     --limine-cli)   limine_cli="$2"; shift 2 ;;
-    -h|--help) sed -n '2,40p' "$0"; exit 0 ;;
+    --no-sign)      signing=0;       shift ;;
+    -h|--help) sed -n '2,50p' "$0"; exit 0 ;;
     --) shift; break ;;
     -*) echo "unknown option: $1" >&2; exit 2 ;;
     *) break ;;
@@ -56,20 +65,27 @@ done
 if [ -n "$sdboot" ] && [ -z "$limine_efi$limine_cli" ]; then mode=systemd-boot
 elif [ -z "$sdboot" ] && [ -n "$limine_efi" ] && [ -n "$limine_cli" ]; then mode=limine
 else echo "give either --systemd-boot FILE, or --limine-efi FILE together with --limine-cli FILE" >&2; exit 2; fi
-if [ $# -ne 2 ] || [ -z "$key" ] || [ -z "$cert" ]; then sed -n '2,6p' "$0" >&2; exit 2; fi
+if [ "$signing" -eq 0 ]; then
+  [ "$mode" = limine ] || { echo "--no-sign only makes sense with Limine" >&2; exit 2; }
+  [ -z "$key$cert$der" ] || { echo "--no-sign takes no --key/--cert/--der" >&2; exit 2; }
+elif [ -z "$key" ] || [ -z "$cert" ]; then sed -n '2,6p' "$0" >&2; exit 2; fi
+if [ $# -ne 2 ]; then sed -n '2,6p' "$0" >&2; exit 2; fi
 in="$1" out="$2"
 
-for t in xorriso sbsign sbverify mcopy mmd mdir mkfs.vfat sfdisk dd openssl awk b2sum cmp; do
+for t in xorriso mcopy mmd mdir mkfs.vfat sfdisk dd openssl awk b2sum cmp; do
   command -v "$t" >/dev/null || { echo "missing tool: $t (apt: xorriso mtools dosfstools sbsigntool fdisk openssl coreutils diffutils)" >&2; exit 1; }
 done
 [ -f "$in" ]   || { echo "no such ISO: $in" >&2; exit 1; }
-[ -f "$key" ]  || { echo "no such key: $key" >&2; exit 1; }
-[ -f "$cert" ] || { echo "no such cert: $cert" >&2; exit 1; }
+if [ "$signing" -eq 1 ]; then
+  command -v sbsign >/dev/null && command -v sbverify >/dev/null || { echo "missing tool: sbsign/sbverify (apt: sbsigntool)" >&2; exit 1; }
+  [ -f "$key" ]  || { echo "no such key: $key" >&2; exit 1; }
+  [ -f "$cert" ] || { echo "no such cert: $cert" >&2; exit 1; }
+fi
 for f in "$sdboot" "$limine_efi" "$limine_cli"; do
   [ -z "$f" ] || [ -f "$f" ] || { echo "no such file: $f" >&2; exit 1; }
 done
 [ ! -e "$out" ] || { echo "refusing to overwrite $out" >&2; exit 1; }
-if [ -z "$der" ]; then
+if [ "$signing" -eq 1 ] && [ -z "$der" ]; then
   der="$(mktemp)"; trap_der=1
   openssl x509 -in "$cert" -outform DER -out "$der"
 fi
@@ -84,7 +100,7 @@ log() { printf '==> %s\n' "$*"; }
 xe() { xorriso -report_about SORRY "$@" >"$work/xorriso.log" 2>&1 || true; }
 # xw: rewrite. Any failure is fatal, with xorriso's own output.
 xw() { xorriso -abort_on FAILURE "$@" >"$work/xorriso.log" 2>&1 || { cat "$work/xorriso.log" >&2; exit 1; }; }
-sign() { sbsign --key "$key" --cert "$cert" --output "$2" "$1" >/dev/null; }
+sign() { if [ "$signing" -eq 1 ]; then sbsign --key "$key" --cert "$cert" --output "$2" "$1" >/dev/null; else cp "$1" "$2"; fi; }
 b2() { b2sum "$1" | cut -d' ' -f1; }
 
 # ── 1. the menu of the ISO ───────────────────────────────────────────────────
@@ -184,16 +200,26 @@ else
   printf '%s' "$(cat "$conf.tmp")" > "$conf"; rm -f "$conf.tmp"
   lf_src+=("$conf"); lf_dst+=(/limine.conf)
   cp "$limine_efi" "$work/limine.EFI"; chmod u+w "$work/limine.EFI"
-  "$limine_cli" enroll-config --quiet "$work/limine.EFI" "$(b2 "$conf")"   # BEFORE signing
+  if [ "$signing" -eq 1 ]; then
+    "$limine_cli" enroll-config --quiet "$work/limine.EFI" "$(b2 "$conf")"   # BEFORE signing
+  fi
   sign "$work/limine.EFI" "$work/BOOTX64.signed"
 fi
 
-# ── 4. FAT image: signed loader, kernels, initrds, configuration, certificate ─
-total=$(( $(stat -c%s "$work/BOOTX64.signed") + $(stat -c%s "$der") ))
-for k in "${kernels[@]}"; do total=$(( total + $(stat -c%s "${kfile[$k]}") )); done
-for i in "${initrds[@]}"; do total=$(( total + $(stat -c%s "${ifile[$i]}") )); done
-for f in "${lf_src[@]}"; do total=$(( total + $(stat -c%s "$f") )); done
-size_mb=$(( (total * 115 / 100) / 1048576 + 16 ))
+# ── 4. FAT image: the loader (and, for systemd-boot, everything it reads) ───
+# efi_files: what goes into efi.img (local file, then path in the image)
+efi_src=("$work/BOOTX64.signed"); efi_dst=(/EFI/BOOT/BOOTX64.EFI)
+if [ "$signing" -eq 1 ]; then efi_src+=("$der"); efi_dst+=(/ROUDIX-SECURE-BOOT.cer); fi
+if [ "$mode" = systemd-boot ]; then
+  # systemd-boot only reads its own FAT volume: kernels, initrds and entries go in too
+  for k in "${kernels[@]}"; do efi_src+=("${kfile[$k]}"); efi_dst+=("$k"); done
+  for i in "${initrds[@]}"; do efi_src+=("${ifile[$i]}");  efi_dst+=("$i"); done
+  for j in "${!lf_src[@]}"; do efi_src+=("${lf_src[$j]}"); efi_dst+=("${lf_dst[$j]}"); done
+fi
+total=0
+for f in "${efi_src[@]}"; do total=$(( total + $(stat -c%s "$f") )); done
+size_mb=$(( (total * 115 / 100) / 1048576 + 4 ))
+[ "$mode" = limine ] && [ "$size_mb" -lt 8 ] && size_mb=8
 log "building efi.img (${size_mb} MB)"
 truncate -s "${size_mb}M" "$work/efi.img"
 mkfs.vfat -n EFIBOOT "$work/efi.img" >/dev/null
@@ -213,18 +239,18 @@ fat_put() { # <local file> <absolute path in the image>
   done
   mcopy -o -i "$work/efi.img" "$1" "::$2" </dev/null || { echo "efi.img has no room for $2" >&2; exit 1; }
 }
-fat_put "$work/BOOTX64.signed" /EFI/BOOT/BOOTX64.EFI
-fat_put "$der" /ROUDIX-SECURE-BOOT.cer
-for k in "${kernels[@]}"; do fat_put "${kfile[$k]}" "$k"; done
-for i in "${initrds[@]}"; do fat_put "${ifile[$i]}"  "$i"; done
-for j in "${!lf_src[@]}"; do fat_put "${lf_src[$j]}" "${lf_dst[$j]}"; done
+for j in "${!efi_src[@]}"; do fat_put "${efi_src[$j]}" "${efi_dst[$j]}"; done
 
 # ── 5. rewrite the ISO ──────────────────────────────────────────────────────
 args=(-map "$work/BOOTX64.signed" /EFI/BOOT/BOOTX64.EFI
-      -map "$work/efi.img" /boot/efi.img
-      -map "$der" /ROUDIX-SECURE-BOOT.cer)
-for k in "${kernels[@]}"; do args+=(-map "${kfile[$k]}" "$k"); done
+      -map "$work/efi.img" /boot/efi.img)
+[ "$signing" -eq 0 ] || args+=(-map "$der" /ROUDIX-SECURE-BOOT.cer)
+# the loader configuration is always on the ISO filesystem: Limine reads it (and the
+# kernels, which stay where they are) there; systemd-boot uses it for the ISO9660 view
 for j in "${!lf_src[@]}"; do args+=(-map "${lf_src[$j]}" "${lf_dst[$j]}"); done
+if [ "$mode" = systemd-boot ]; then
+  for k in "${kernels[@]}"; do args+=(-map "${kfile[$k]}" "$k"); done   # the signed copies
+fi
 
 log "writing $out"
 xw -indev "$in" -outdev "$out" -boot_image any replay "${args[@]}" -commit
@@ -235,45 +261,49 @@ log "verifying"
 fail=0
 ok()   { echo "  ok   $1"; }
 bad()  { echo "  FAIL $1" >&2; fail=1; }
-check_sig() { if sbverify --cert "$cert" "$2" >/dev/null 2>&1; then ok "$1"; else bad "$1"; fi; }
 check_same() { if cmp -s "$2" "$3"; then ok "$1"; else bad "$1"; fi; }   # <label> <got> <expected>
+# the loader: its signature, or (--no-sign) its content
+check_loader() { # <label> <file>
+  if [ "$signing" -eq 1 ]; then
+    if sbverify --cert "$cert" "$2" >/dev/null 2>&1; then ok "$1"; else bad "$1"; fi
+  else check_same "$1" "$2" "$work/BOOTX64.signed"; fi
+}
 v="$work/verify"; mkdir -p "$v"
 xe -osirrox on -indev "$out" -extract /EFI/BOOT/BOOTX64.EFI "$v/iso-loader"
-check_sig "iso9660  /EFI/BOOT/BOOTX64.EFI" "$v/iso-loader"
+check_loader "iso9660  /EFI/BOOT/BOOTX64.EFI" "$v/iso-loader"
 for j in "${!lf_src[@]}"; do
   xe -osirrox on -indev "$out" -extract "${lf_dst[$j]}" "$v/iso-lf$j"
   check_same "iso9660  ${lf_dst[$j]}" "$v/iso-lf$j" "${lf_src[$j]}"
 done
+# every kernel and initrd Limine will read must still match the hash written in limine.conf
 i=0
 for k in "${kernels[@]}"; do
   xe -osirrox on -indev "$out" -extract "$k" "$v/kern$i"
-  if [ "$mode" = systemd-boot ]; then check_sig "iso9660  $k" "$v/kern$i"; else check_same "iso9660  $k" "$v/kern$i" "${kfile[$k]}"; fi
+  check_same "iso9660  $k" "$v/kern$i" "${kfile[$k]}"
   i=$((i + 1))
 done
+if [ "$mode" = limine ]; then
+  i=0
+  for k in "${initrds[@]}"; do
+    xe -osirrox on -indev "$out" -extract "$k" "$v/initrd$i"
+    check_same "iso9660  $k" "$v/initrd$i" "${ifile[$k]}"
+    i=$((i + 1))
+  done
+fi
 # El Torito / USB boot go through the GPT ESP partition, which must point at the new efi.img.
 read -r start size < <(sfdisk -d "$out" | sed -nE 's/.*start= *([0-9]+), *size= *([0-9]+), *type=(ef|C12A7328-F81F-11D2-BA4B-00A0C93EC93B).*/\1 \2/p' | head -1) || true
 if [ -n "${start:-}" ]; then
   dd if="$out" of="$v/esp.img" bs=512 skip="$start" count="$size" status=none
-  mcopy -i "$v/esp.img" ::/EFI/BOOT/BOOTX64.EFI "$v/esp-loader" </dev/null 2>/dev/null || true
-  check_sig "GPT ESP  /EFI/BOOT/BOOTX64.EFI" "$v/esp-loader"
-  for j in "${!lf_src[@]}"; do
-    mcopy -i "$v/esp.img" "::${lf_dst[$j]}" "$v/esp-lf$j" </dev/null 2>/dev/null || true
-    check_same "GPT ESP  ${lf_dst[$j]}" "$v/esp-lf$j" "${lf_src[$j]}"
-  done
-  i=0
-  for k in "${kernels[@]}"; do
-    mcopy -i "$v/esp.img" "::$k" "$v/esp-kern$i" </dev/null 2>/dev/null || true
-    if [ "$mode" = systemd-boot ]; then check_sig "GPT ESP  $k" "$v/esp-kern$i"; else check_same "GPT ESP  $k" "$v/esp-kern$i" "${kfile[$k]}"; fi
-    i=$((i + 1))
-  done
-  for i in "${initrds[@]}"; do
-    mdir -i "$v/esp.img" "::$i" </dev/null >/dev/null 2>&1 && ok "GPT ESP  $i" || bad "GPT ESP  $i missing"
+  for j in "${!efi_src[@]}"; do
+    mcopy -i "$v/esp.img" "::${efi_dst[$j]}" "$v/esp-f$j" </dev/null 2>/dev/null || true
+    if [ "${efi_dst[$j]}" = /EFI/BOOT/BOOTX64.EFI ]; then check_loader "GPT ESP  ${efi_dst[$j]}" "$v/esp-f$j"
+    else check_same "GPT ESP  ${efi_dst[$j]}" "$v/esp-f$j" "${efi_src[$j]}"; fi
   done
 else
   bad "no EFI system partition in the GPT/MBR of $out"
 fi
 [ "$fail" -eq 0 ] || { rm -f "$out"; echo "verification failed, $out removed" >&2; exit 1; }
 
-log "signed ISO: $out"
-echo "  signer: $(openssl x509 -in "$cert" -noout -subject)"
+log "ISO written: $out ($([ "$signing" -eq 1 ] && echo "signed for Secure Boot" || echo "unsigned, loader $mode"))"
+if [ "$signing" -eq 1 ]; then echo "  signer: $(openssl x509 -in "$cert" -noout -subject)"; fi
 echo "  sha256: $(sha256sum "$out" | cut -d' ' -f1)"
