@@ -10,6 +10,8 @@
 # ────────────────────────────────────────────────────────────────────────────
 { lib, pkgs, ... }:
 {
+  # ── Displayed OS name ────────────────────────────────────────────────────
+  # roudix.version.prettyName = lib.mkForce "Put the name that fit to you"; # this lign change the name that show in fastfetch
   # ── Desktop ───────────────────────────────────────────────────────────────
   roudix.desktop.type = "niri";               # "niri", "gnome", "kde", "cinnamon", "xfce", "cosmic", "hyprland", "mangowc" or "umbriel"
   # Old GPUs (hardware.myGpu = "amd-terascale" or "nouveau", NVIDIA legacy 470 / 390) run Wayland compositors poorly
