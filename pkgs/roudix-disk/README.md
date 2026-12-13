@@ -1,7 +1,15 @@
+<p align="center"><img src="roudix-disk.svg" width="96" alt="Roudix Disks"></p>
+
 # roudix-disk
 
 GTK4/libadwaita app (Python) to **mount, unmount-by-config and format extra disks on Roudix**.
 Inspired by nix-disk (Rust), rewritten in Python for how Roudix actually lays out its disks.
+
+![Preview](../../assets/screenshot/roudix-disk.png)
+
+Disks and their partitions are grouped by device. A mounted partition shows its mount point and the
+Roudix system partitions are locked (🔒 *System*). **Format…** is per disk and greyed out while one of
+its partitions is mounted; the system disk has none. Changes are written with **Apply…**.
 
 ## What it does
 

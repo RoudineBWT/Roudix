@@ -3,6 +3,9 @@ hosts/*/local.nix.bak
 hosts/*/firewall.local.nix
 hosts/*/firewall.local.nix.bak
 hosts/*/hardware-configuration.nix
+# Stray nixos-generate-config output at the repo root (the real ones live in hosts/<n>/)
+/configuration.nix
+/hardware-configuration.nix
 hosts/*/username.nix
 modules/home/local.nix
 modules/home/local.nix.bak
@@ -26,3 +29,9 @@ __pycache__/
 # Compiled gettext catalogs of the installer (built by scripts/i18n.sh compile / by Nix)
 iso/roudix-installer/src/roudix_installer/locale/
 pkgs/*/locale/
+
+# Live ISO Secure Boot signing: the PRIVATE key must never be committed
+iso-secureboot-keys/
+iso/secureboot/*.key
+iso/secureboot/*.pem
+iso/signed/

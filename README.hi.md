@@ -16,7 +16,7 @@
 
 | पूर्वावलोकन |
 |:---:|
-| <img src="assets/screenshot/preview-slideshow.webp" alt="Roudix का पूर्वावलोकन स्लाइडशो: Umbriel, GNOME और KDE Plasma" width="900"/> |
+| <img src="assets/screenshot/preview-slideshow.webp" alt="Roudix का पूर्वावलोकन स्लाइडशो: Umbriel, GNOME, KDE Plasma, COSMIC और Cinnamon" width="900"/> |
 
 <sub>निजी कस्टमाइज़ेशन — आपके सेटअप के अनुसार आपका रूप अलग दिखेगा 👀</sub><br/>
 <sub>Wayland कंपोज़िटर को कस्टमाइज़ करना आप पर छोड़ा गया है: Roudix केवल Noctalia, Dux Shell और (केवल Hyprland के लिए) Caelestia का डिफ़ॉल्ट कॉन्फ़िग देता है।</sub>
@@ -190,6 +190,7 @@ roudix/
 | roudix-icon-theme | [RoudineBWT/Roudix-icon-theme](https://github.com/RoudineBWT/Roudix-icon-theme) — Roudix के नेटिव आइकन थीम |
 | roudix-wallpapers | [RoudineBWT/roudix-wallpapers](https://github.com/RoudineBWT/roudix-wallpapers) — सभी वॉलपेपर |
 | luciole | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) — Noctalia का फ़ाइल मैनेजर |
+| dux-files | [duxlabs-dev/dux-files](https://github.com/duxlabs-dev/dux-files) — Dux Shell का फ़ाइल मैनेजर |
 | bedrock-on-linux | [Wyze3306/BedrockOnLinux](https://github.com/Wyze3306/BedrockOnLinux) — केवल `roudix.gaming.apps.bedrock.enable` के साथ |
 | lanzaboote | [nix-community/lanzaboote](https://github.com/nix-community/lanzaboote) — systemd-boot के साथ Secure Boot |
 | roudix-eac | [RoudineBWT/roudix-eac](https://github.com/RoudineBWT/roudix-eac) — पिन किया हुआ कमिट, केवल `roudix.boot.eac.enable` के साथ उपयोग होता है |

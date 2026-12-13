@@ -21,7 +21,7 @@ in
 
   system.autoUpgrade = lib.mkIf (!cfg.enable) {
     enable = true;
-    flake = "path:${cfg.configPath}#roudix";
+    flake = "path:${cfg.configPath}#${config.networking.hostName}";
     operation = "boot";
     dates = cfg.interval;
     allowReboot = false;

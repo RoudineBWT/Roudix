@@ -3,6 +3,7 @@ let
   isUmbriel  = config.roudix.desktop.type == "umbriel";
   shellType  = config.roudix.desktop.shell or "noctalia";
   isDms      = shellType == "dms";
+  isNoctalia = shellType == "noctalia";
   isKdeIntegration = config.roudix.desktopIntegration == "kde";
   fp = config.roudix.filePicker;   # file picker follows roudix.fileManager
 in
@@ -117,12 +118,28 @@ in
     };
 
     # ── Greeter ──────────────────────────────────────────────────────────
-    # dms-greeter's compositor.name enum (niri, hyprland, sway, labwc, mango,
-    # scroll, miracle, aqueous) has no "umbriel", so the DMS greeter can't be
-    # used here. noctalia-greeter is a generic greetd greeter: use it for every
-    # shell. It only understands `--session NAME` (.desktop Name= or filename);
-    # check the exact name with `noctalia-greeter sessions`.
-    services.displayManager.noctalia-greeter = {
+    # The greeter follows the shell, like on niri / MangoWC / Hyprland:
+    # noctalia -> noctalia-greeter, dms -> dms-greeter.
+    #
+    # dms-greeter's compositor.name (niri, hyprland, sway, labwc, mango, ...)
+    # is the compositor the *greeter itself* runs in, not the session you log
+    # into: Umbriel does not have to be in that list. The session picker reads
+    # wayland-sessions/*.desktop from XDG_DATA_DIRS, so Umbriel shows up like
+    # any other session. Unlike programs.niri.enable, setting
+    # compositor.package only puts niri on the greeter's PATH: it adds no
+    # extra "niri" session to the login screen. nixpkgs' niri on purpose:
+    # cached, no flake rebuild just for the login screen.
+    programs.dms-greeter = lib.mkIf (!isNoctalia) {
+      enable = true;
+      compositor.name = "niri";
+      compositor.package = pkgs.niri;
+      configHome = "/home/${username}";
+    };
+
+    # noctalia-greeter is a generic greetd greeter. It only understands
+    # `--session NAME` (.desktop Name= or filename); check the exact name with
+    # `noctalia-greeter sessions`.
+    services.displayManager.noctalia-greeter = lib.mkIf isNoctalia {
       enable = true;
       greeter-args = "--session Umbriel";
       settings = {

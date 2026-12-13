@@ -25,9 +25,13 @@ OUT = SHOTS / "preview-slideshow.webp"
 
 # (screenshot file in assets/screenshot, label shown in the footer)
 SLIDES = [
-    ("preview.png", "Umbriel · Noctalia"),
+    ("noctalia-1.png", "Umbriel · Noctalia"),
+    ("noctalia-2.png", "Umbriel · Noctalia"),
+    ("noctalia-3.png", "Umbriel · Noctalia"),
     ("gnome.png", "GNOME"),
     ("kde-plasma.png", "KDE Plasma"),
+    ("cosmic.png", "COSMIC"),
+    ("cinnamon.png", "Cinnamon"),
 ]
 
 W, H = 1600, 900          # image area (16:9)

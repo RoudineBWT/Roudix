@@ -40,6 +40,7 @@ let
     thunar       = "thunar.desktop";
     pcmanfm-qt   = "pcmanfm-qt.desktop";
     luciole      = "luciole.desktop";
+    dux-files    = "dev.duxlabs.files.desktop";
   }.${rc.fileManager} or null;
 
   videoDesktop = {

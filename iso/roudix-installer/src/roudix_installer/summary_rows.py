@@ -24,13 +24,19 @@ def _versions_rows(s):
 
 def summary_rows(s) -> list:
     """[(title, value), ...] describing the answers in InstallState `s`."""
-    swap_label = f", swap {s.disk.swap_size_gb}G" if s.disk.enable_swap else tr(", no swap (zram)")
+    if s.disk.hibernation and s.disk.mode == "simple":
+        swap_label = tr(", swap {size}G + zram, hibernation").format(size=s.disk.swap_size_gb)
+    elif s.disk.enable_swap:
+        swap_label = f", swap {s.disk.swap_size_gb}G"
+    else:
+        swap_label = tr(", no swap (zram)")
     wiped = tr("wiped")
     disk_label = {
         "simple": f"{s.disk.device} — {s.disk.filesystem}, /boot {s.disk.boot_size_gb}G{swap_label} ({wiped})",
         "advanced": f"{s.disk.advanced_disko_path} (" + tr("custom disko") + ")",
-        "manual": ", ".join(f"{dev} → {mp}" for dev, mp in s.disk.manual_partitions.items())
-                  or tr("no partition assigned"),
+        "manual": (", ".join(f"{dev} → {mp}" for dev, mp in s.disk.manual_partitions.items())
+                   or tr("no partition assigned"))
+                  + (tr(", hibernation") if s.disk.hibernation and "swap" in s.disk.manual_partitions.values() else ""),
     }[s.disk.mode]
 
     use_chaotic = nvidia_uses_chaotic(s)

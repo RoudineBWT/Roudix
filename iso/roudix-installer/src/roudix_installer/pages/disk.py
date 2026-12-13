@@ -3,6 +3,8 @@ import threading
 
 from gi.repository import Adw, GLib, Gtk
 
+from roudix_installer import swap as swap_helpers
+from roudix_installer.choices import _filesystems
 from roudix_installer.hardware_detect import is_bios_boot
 from roudix_installer.i18n import tr
 from roudix_installer.ui_helpers import page_with_header
@@ -59,12 +61,10 @@ class DiskPage(Adw.NavigationPage):
         # ── options du mode simple : filesystem, taille /boot, swap ──
         self.simple_options_group = Adw.PreferencesGroup(title=tr("Options"))
 
+        self._filesystems = _filesystems()
         self.filesystem_row = Adw.ComboRow(
             title=tr("Filesystem"),
-            model=Gtk.StringList.new([
-                tr("ext4 (simple)"),
-                tr("btrfs (@, @home, @nix, @log subvolumes + zstd)"),
-            ]),
+            model=Gtk.StringList.new([label for _value, label in self._filesystems]),
         )
         self.simple_options_group.add(self.filesystem_row)
 
@@ -77,14 +77,24 @@ class DiskPage(Adw.NavigationPage):
         self.swap_row = Adw.SwitchRow(title=tr("Add a swap partition"))
         self.swap_row.set_subtitle(tr("Off by default — zram already covers this"))
         self.swap_row.set_active(False)
-        self.swap_row.connect("notify::active", lambda *_: self._sync_swap_size_row())
+        self.swap_row.connect("notify::active", lambda *_: self._on_swap_toggled())
         self.simple_options_group.add(self.swap_row)
 
-        self.swap_size_row = Adw.SpinRow.new_with_range(1, 64, 1)
+        self.swap_size_row = Adw.SpinRow.new_with_range(1, swap_helpers.HIBERNATION_MAX_GIB, 1)
         self.swap_size_row.set_title(tr("Swap size (GB)"))
         self.swap_size_row.set_value(8)
         self.swap_size_row.set_visible(False)
         self.simple_options_group.add(self.swap_size_row)
+
+        # Suspend-to-disk. Implies a swap partition >= RAM that is not randomly encrypted;
+        # zram keeps working in front of it.
+        self.hibernation_row = Adw.SwitchRow(title=tr("Hibernation (suspend to disk)"))
+        self.hibernation_row.set_subtitle(
+            tr("Needs a swap as big as your RAM; zram stays the first swap in use. "
+               "NVIDIA RTX 5000 with driver 580+ cannot resume."))
+        self.hibernation_row.set_active(False)
+        self.hibernation_row.connect("notify::active", lambda *_: self._on_hibernation_toggled())
+        self.simple_options_group.add(self.hibernation_row)
 
         box.append(self.simple_options_group)
 
@@ -127,6 +137,14 @@ class DiskPage(Adw.NavigationPage):
             description=tr("Once partitioning is done, assign each partition to a mountpoint."),
         )
         self.manual_group.add(self.partitions_group)
+
+        # Manual mode has no swap size to choose (the partition exists already): hibernation is
+        # just "use the partition I assigned to swap", and only counts when one is assigned.
+        self.manual_hibernation_row = Adw.SwitchRow(title=tr("Hibernation (suspend to disk)"))
+        self.manual_hibernation_row.set_subtitle(
+            tr("Uses the partition assigned to swap: it must be at least as big as your RAM and not "
+               "encrypted with a random key. zram stays the first swap in use."))
+        self.manual_group.add(self.manual_hibernation_row)
         self.manual_group.set_visible(False)
         box.append(self.manual_group)
 
@@ -174,8 +192,22 @@ class DiskPage(Adw.NavigationPage):
         self.advanced_group.set_visible(idx == 1)
         self.manual_group.set_visible(idx == 2)
 
-    def _sync_swap_size_row(self):
-        self.swap_size_row.set_visible(self.swap_row.get_active())
+    def _on_swap_toggled(self):
+        """The size row follows the swap switch; no swap, no hibernation."""
+        active = self.swap_row.get_active()
+        self.swap_size_row.set_visible(active)
+        if not active and self.hibernation_row.get_active():
+            self.hibernation_row.set_active(False)
+
+    def _on_hibernation_toggled(self):
+        """Hibernation forces a swap partition at least as big as the RAM."""
+        if not self.hibernation_row.get_active():
+            return
+        mem_kib, _swap_kib = swap_helpers.read_meminfo()
+        if not self.swap_row.get_active():
+            self.swap_row.set_active(True)   # also reveals the size row
+        self.swap_size_row.set_value(max(self.swap_size_row.get_value(),
+                                         swap_helpers.hibernation_swap_gb(mem_kib)))
 
     def _on_disk_toggled(self, check, path):
         if check.get_active():
@@ -255,9 +287,10 @@ class DiskPage(Adw.NavigationPage):
         # and manual/advanced installs need it too (biosDevice, Limine target).
         self.state.disk.bios = is_bios_boot()
         if self.state.disk.mode == "simple":
-            self.state.disk.filesystem = "btrfs" if self.filesystem_row.get_selected() == 1 else "ext4"
+            self.state.disk.filesystem = self._filesystems[self.filesystem_row.get_selected()][0]
             self.state.disk.boot_size_gb = int(self.boot_size_row.get_value())
-            self.state.disk.enable_swap = self.swap_row.get_active()
+            self.state.disk.hibernation = self.hibernation_row.get_active()
+            self.state.disk.enable_swap = self.swap_row.get_active() or self.state.disk.hibernation
             self.state.disk.swap_size_gb = int(self.swap_size_row.get_value())
         elif self.state.disk.mode == "manual":
             mapping = {}
@@ -266,6 +299,11 @@ class DiskPage(Adw.NavigationPage):
                 if value is not None:
                     mapping[path] = value
             self.state.disk.manual_partitions = mapping
+            # config_gen._hibernation() ignores it when no partition is assigned to swap.
+            self.state.disk.hibernation = (self.manual_hibernation_row.get_active()
+                                           and "swap" in mapping.values())
+        else:
+            self.state.disk.hibernation = False   # advanced: the user's own disko.nix, no switch here
         # Real app: block "Continuer"/"Continue" + toast if nothing usable
         # was chosen (no disk / no file / no "/" mountpoint assigned).
         self.on_next()

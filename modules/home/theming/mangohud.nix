@@ -3,6 +3,20 @@ let
   mangoPresets = import ../../system/gaming/mangohud-presets.nix;
   defaultPreset = mangoPresets.ids.${osConfig.roudix.gaming.mangohud.defaultPreset};
 
+  # Limites de FPS (roudix.gaming.mangohud.fpsLimits). Liste vide : pas de ligne
+  # fps_limit du tout (une ligne `fps_limit=` vide serait mal interprétée).
+  mangoCfg  = osConfig.roudix.gaming.mangohud;
+
+  # Libellés « GPU » / « CPU » de l'overlay (roudix.gaming.mangohud.gpuText /
+  # cpuText). null ou "" = ligne omise : MangoHud garde ses libellés par défaut
+  # (« GPU » / « CPU »). Une ligne vide dans presets.conf est ignorée.
+  gpuTextLine = lib.optionalString (mangoCfg.gpuText != null && mangoCfg.gpuText != "") "gpu_text=${mangoCfg.gpuText}";
+  cpuTextLine = lib.optionalString (mangoCfg.cpuText != null && mangoCfg.cpuText != "") "cpu_text=${mangoCfg.cpuText}";
+
+  fpsLimits = osConfig.roudix.gaming.mangohud.fpsLimits;
+  fpsLimitLine = lib.optionalString (fpsLimits != [ ])
+    "fps_limit=${lib.concatMapStringsSep "," toString fpsLimits}\n";
+
   # Shift_R+F10 (toggle_preset) parcourt cette liste dans l'ordre et démarre sur
   # son premier élément : on fait tourner 0..4 pour que le défaut passe en tête.
   all = [ 0 1 2 3 4 ];
@@ -128,12 +142,12 @@ let
   '';
 
   hwLook = ''
-    gpu_text=RX 7900 XT
+    ${gpuTextLine}
     gpu_color=E5604D
     gpu_load_change
     gpu_load_value=60,90
     gpu_load_color=A8B86A,FF8C42,E85D4A
-    cpu_text=I5 13600KF
+    ${cpuTextLine}
     cpu_color=7FA3B5
     cpu_load_change
     cpu_load_value=60,90
@@ -160,7 +174,7 @@ let
     gpu_core_clock
     vram
     gpu_mem_clock
-    gpu_text=RX 7900 XT
+    ${gpuTextLine}
     gpu_color=E5604D
     gpu_load_value=60,90
     gpu_load_color=A8B86A,FF8C42,E85D4A
@@ -168,7 +182,7 @@ let
     cpu_load_change
     cpu_temp
     cpu_mhz
-    cpu_text=I5 13600KF
+    ${cpuTextLine}
     cpu_color=7FA3B5
     cpu_load_value=60,90
     cpu_load_color=A8B86A,FF8C42,E85D4A
@@ -218,8 +232,7 @@ in
     toggle_logging=Shift_L+F2
     toggle_fps_limit=Shift_L+F1
     fps_limit_method=early
-    fps_limit=240,165,120,60,30
-    vsync=0
+    ${fpsLimitLine}vsync=0
     gl_vsync=-1
   '';
 

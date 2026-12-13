@@ -39,6 +39,18 @@ let
       };
       padding.right = 3;
     };
+    # Butterfly (host nixie), Roudix colours: $1 upper wings (primary),
+    # $2 lower wings, $3 wing spots, $4 body (same palette as "roudix").
+    butterfly = {
+      source = "${dotfiles}/fastfetch/butterfly.txt";
+      color = {
+        "1" = primary;
+        "2" = "#f2b05e";
+        "3" = "#f5ebdd";
+        "4" = "#ffc878";
+      };
+      padding.right = 3;
+    };
   };
   pngLogos = {
     roudix = "${dotfiles}/fastfetch/roudix-logo.png";
