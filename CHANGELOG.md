@@ -17,6 +17,14 @@
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **Xfce** · new `roudix.desktop.type = "xfce"`, a lightweight X11 desktop for old PCs: LightDM, dark Greybird theme, Roudix icons, cursor, font and wallpaper, compositing off. Available in both installers, `roudix-switcher` and `roudix-switch`.
+
+### 🔄 Changed
+
+- **Old GPUs** · Xfce can be chosen on the GPUs that run Wayland poorly or not at all; Cinnamon stays the default there. The LightDM setup shared by the two desktops moved to `modules/system/desktop/lightdm.nix`.
+
 ---
 
 ## [2026.12.13] - 2026-12-13

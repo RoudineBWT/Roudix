@@ -114,6 +114,10 @@ msgid "Cinnamon (X11, older PCs)"
 msgstr "Cinnamon (X11, vieux PC)"
 
 #: src/roudix_installer/choices.py
+msgid "Xfce (X11, lightweight)"
+msgstr "Xfce (X11, léger)"
+
+#: src/roudix_installer/choices.py
 msgid "COSMIC (System76, Rust)"
 msgstr "COSMIC (System76, Rust)"
 
@@ -1452,8 +1456,8 @@ msgid ""
 "SMBus / RAM SKU aren't auto-detected — find them via \"i2cdetect -l\" and "
 "\"sudo dmidecode -t memory | grep 'Part Number'\"."
 msgstr ""
-"SMBus / SKU RAM ne sont pas détectés automatiquement — trouvez-les via "
-"« i2cdetect -l » et « sudo dmidecode -t memory | grep 'Part Number' »."
+"SMBus / SKU RAM ne sont pas détectés automatiquement — trouvez-les via « "
+"i2cdetect -l » et « sudo dmidecode -t memory | grep 'Part Number' »."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 #: src/roudix_installer/summary_rows.py
@@ -1755,11 +1759,11 @@ msgstr ""
 
 #: src/roudix_installer/pages/options.py
 msgid ""
-"This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
-"used."
+"This GPU runs Wayland compositors poorly or not at all: only Cinnamon and "
+"Xfce (X11) work."
 msgstr ""
-"Ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland : "
-"Cinnamon (X11) est utilisé."
+"Ce GPU fait mal tourner les compositeurs Wayland, ou pas du tout : seuls "
+"Cinnamon et Xfce (X11) fonctionnent."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
@@ -1774,8 +1778,8 @@ msgid ""
 "Invalid username: use letters, digits, '_', '-' or '.', starting with a "
 "letter or '_' (max 32)."
 msgstr ""
-"Nom d'utilisateur invalide : utilisez des lettres, des chiffres, « _ », "
-"« - » ou « . », en commençant par une lettre ou « _ » (32 caractères max)."
+"Nom d'utilisateur invalide : utilisez des lettres, des chiffres, « _ », « - "
+"» ou « . », en commençant par une lettre ou « _ » (32 caractères max)."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/tui.py
 msgid ""
@@ -1880,14 +1884,14 @@ msgstr "Ne peut pas être vide."
 
 #: src/roudix_installer/questions.py
 msgid ""
-"this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
-"session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
-"local.nix to choose another desktop anyway."
+"this GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
+"Xfce (X11 sessions) are offered. Set roudix.desktop.forceCinnamonOnLegacyGpu "
+"= false in local.nix to choose another desktop anyway."
 msgstr ""
-"ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland, donc "
-"Cinnamon (une session X11) est utilisé. Mettez "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false dans local.nix pour choisir "
-"quand même un autre bureau."
+"ce GPU fait mal tourner les compositeurs Wayland, ou pas du tout : seuls "
+"Cinnamon et Xfce (sessions X11) sont proposés. Mets roudix.desktop."
+"forceCinnamonOnLegacyGpu = false dans local.nix pour choisir un autre bureau "
+"quand même."
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -1922,7 +1926,7 @@ msgstr "Plugins OBS"
 msgid "Installation complete 🎉"
 msgstr "Installation terminée 🎉"
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
+#: src/roudix_installer/runner.py
 msgid "Error"
 msgstr "Erreur"
 
@@ -2100,8 +2104,8 @@ msgid ""
 "✓ hibernation: swap partition {device} found in hardware-configuration.nix "
 "(zram stays first in line)."
 msgstr ""
-"✓ hibernation : partition swap {device} trouvée dans hardware-"
-"configuration.nix (zram reste en première ligne)."
+"✓ hibernation : partition swap {device} trouvée dans hardware-configuration."
+"nix (zram reste en première ligne)."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2489,6 +2493,23 @@ msgstr "Interrompu — l'installation est peut-être incomplète."
 #: src/roudix_installer/tui.py
 msgid "Aborted — nothing was changed."
 msgstr "Abandonné — rien n'a été modifié."
+
+#~ msgid ""
+#~ "This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
+#~ "used."
+#~ msgstr ""
+#~ "Ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland : "
+#~ "Cinnamon (X11) est utilisé."
+
+#~ msgid ""
+#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an "
+#~ "X11 session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false "
+#~ "in local.nix to choose another desktop anyway."
+#~ msgstr ""
+#~ "ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland, "
+#~ "donc Cinnamon (une session X11) est utilisé. Mettez roudix.desktop."
+#~ "forceCinnamonOnLegacyGpu = false dans local.nix pour choisir quand même "
+#~ "un autre bureau."
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Kernel Fedora (rien à enregistrer)"

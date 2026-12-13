@@ -36,6 +36,10 @@ msgstr ""
 "Cinnamon — классический рабочий стол на X11, отлично подходит для старых ПК"
 
 #: roudix-switcher.py
+msgid "Xfce — lightweight X11 desktop for old PCs"
+msgstr "Xfce — лёгкое окружение X11 для старых ПК"
+
+#: roudix-switcher.py
 msgid "COSMIC — modern Wayland desktop by System76, written in Rust"
 msgstr ""
 "COSMIC — современный рабочий стол на Wayland от System76, написанный на Rust"
@@ -147,8 +151,8 @@ msgid ""
 "Auto-recolored to the current Noctalia accent if roudix.desktop.shell = "
 "\"noctalia\"; plain Tela otherwise"
 msgstr ""
-"Автоматически перекрашивается в текущий акцент Noctalia, если "
-"roudix.desktop.shell = \"noctalia\"; в остальных случаях обычная Tela"
+"Автоматически перекрашивается в текущий акцент Noctalia, если roudix.desktop."
+"shell = \"noctalia\"; в остальных случаях обычная Tela"
 
 #: roudix-switcher.py
 msgid "Flat, colorful Material-style set (pkgs.qogir-icon-theme)"
@@ -1487,14 +1491,13 @@ msgstr "Окружение рабочего стола"
 
 #: roudix-switcher.py
 msgid ""
-"This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is "
-"used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to "
-"choose another desktop."
+"This GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
+"Xfce (X11) work. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop."
 msgstr ""
-"Эта видеокарта плохо работает с композиторами Wayland или не работает вовсе, "
-"поэтому используется Cinnamon (X11). Задайте "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false в local.nix, чтобы выбрать "
-"другое окружение."
+"На этой видеокарте композиторы Wayland работают плохо или не работают, "
+"поэтому подходят только Cinnamon и Xfce (X11). Задайте roudix.desktop."
+"forceCinnamonOnLegacyGpu = false в local.nix, чтобы выбрать другое окружение."
 
 #: roudix-switcher.py
 msgid "Graphical shell"
@@ -2172,26 +2175,6 @@ msgid "none"
 msgstr "нет"
 
 #: roudix-switcher.py
-msgid "Shell"
-msgstr "Оболочка"
-
-#: roudix-switcher.py
-msgid "Keyring/portal"
-msgstr "Связка ключей/портал"
-
-#: roudix-switcher.py
-msgid "Terminal"
-msgstr "Терминал"
-
-#: roudix-switcher.py
-msgid "Browsers"
-msgstr "Браузеры"
-
-#: roudix-switcher.py
-msgid "Zen mods"
-msgstr "Моды Zen"
-
-#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr "последняя версия (flake)"
 
@@ -2462,10 +2445,6 @@ msgid "No issues currently reported."
 msgstr "Сейчас о проблемах не сообщается."
 
 #: roudix-switcher.py
-msgid "Running"
-msgstr "Выполняется"
-
-#: roudix-switcher.py
 msgid "Checking repositories..."
 msgstr "Проверка репозиториев..."
 
@@ -2544,6 +2523,34 @@ msgstr "✗ Непредвиденная ошибка: {e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Непредвиденная ошибка: {markup_escape_text}</span>"
+
+#~ msgid ""
+#~ "This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) "
+#~ "is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix "
+#~ "to choose another desktop."
+#~ msgstr ""
+#~ "Эта видеокарта плохо работает с композиторами Wayland или не работает "
+#~ "вовсе, поэтому используется Cinnamon (X11). Задайте roudix.desktop."
+#~ "forceCinnamonOnLegacyGpu = false в local.nix, чтобы выбрать другое "
+#~ "окружение."
+
+#~ msgid "Shell"
+#~ msgstr "Оболочка"
+
+#~ msgid "Keyring/portal"
+#~ msgstr "Связка ключей/портал"
+
+#~ msgid "Terminal"
+#~ msgstr "Терминал"
+
+#~ msgid "Browsers"
+#~ msgstr "Браузеры"
+
+#~ msgid "Zen mods"
+#~ msgstr "Моды Zen"
+
+#~ msgid "Running"
+#~ msgstr "Выполняется"
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "То же, фиксированная палитра Roudix"

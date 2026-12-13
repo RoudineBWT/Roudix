@@ -247,47 +247,38 @@ msgid "✗ Rebuild failed (exit code {rc})."
 msgstr "✗ रीबिल्ड विफल रहा (एग्ज़िट कोड {rc})।"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Unknown option: %s"
 msgstr "अज्ञात विकल्प: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Invalid --gpu: %s"
 msgstr "अमान्य --gpu: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Invalid --cpu: %s"
 msgstr "अमान्य --cpu: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Invalid --laptop: %s"
 msgstr "अमान्य --laptop: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Invalid --tlp: %s"
 msgstr "अमान्य --tlp: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Invalid --thinkpad: %s"
 msgstr "अमान्य --thinkpad: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Invalid --nvidia-legacy: %s"
 msgstr "अमान्य --nvidia-legacy: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Invalid --nvidia-branch: %s"
 msgstr "अमान्य --nvidia-branch: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "local.nix not found: %s"
 msgstr "local.nix नहीं मिला: %s"
 
@@ -300,17 +291,14 @@ msgid "GPU not detected, use --gpu ..."
 msgstr "GPU की पहचान नहीं हो सकी, --gpu ... इस्तेमाल करें"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Detected: CPU=%s  GPU=%s  nvidiaLaptop=%s"
 msgstr "पहचाना गया: CPU=%s  GPU=%s  nvidiaLaptop=%s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "NVIDIA GPU: %s (%s)  nvidiaLegacy=%s"
 msgstr "NVIDIA GPU: %s (%s)  nvidiaLegacy=%s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "NVIDIA legacy driver branch: %s"
 msgstr "NVIDIA लेगेसी ड्राइवर ब्रांच: %s"
 
@@ -341,12 +329,10 @@ msgstr ""
 "GPU की सेटिंग इस्तेमाल होगी"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "NVIDIA GPU: %s (%s), open-source nouveau driver"
 msgstr "NVIDIA GPU: %s (%s), ओपन-सोर्स nouveau ड्राइवर"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "AMD GPU: %s (%s)"
 msgstr "AMD GPU: %s (%s)"
 
@@ -375,16 +361,15 @@ msgstr ""
 
 #: roudix-hw-sync
 msgid ""
-"note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) "
-"is used whatever roudix.desktop.type says "
-"(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+"note: this GPU runs Wayland compositors poorly or not at all: only Cinnamon "
+"and Xfce (X11) work, any other roudix.desktop.type becomes Cinnamon (roudix."
+"desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr ""
-"नोट: यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता: "
-"roudix.desktop.type में जो भी हो, Cinnamon (X11) इस्तेमाल होता है (इसे बंद करने के "
-"लिए roudix.desktop.forceCinnamonOnLegacyGpu = false)"
+"ध्यान दें: यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता: केवल Cinnamon और "
+"Xfce (X11) काम करते हैं, कोई अन्य roudix.desktop.type Cinnamon बन जाता है (बंद करने "
+"के लिए roudix.desktop.forceCinnamonOnLegacyGpu = false)"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Laptop (TLP): %s  ThinkPad: %s"
 msgstr "लैपटॉप (TLP): %s  ThinkPad: %s"
 
@@ -405,7 +390,6 @@ msgid "(dry-run: file left untouched)"
 msgstr "(ड्राई-रन: फ़ाइल में कोई बदलाव नहीं किया गया)"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Done. Backup: %s"
 msgstr "हो गया। बैकअप: %s"
 
@@ -415,6 +399,15 @@ msgid ""
 "Now rebuild: rebuild   (or: nh os boot --accept-flake-config path:$NH_FLAKE)"
 msgstr ""
 "अब रीबिल्ड करें: rebuild   (या: nh os boot --accept-flake-config path:$NH_FLAKE)"
+
+#~ msgid ""
+#~ "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon "
+#~ "(X11) is used whatever roudix.desktop.type says (roudix.desktop."
+#~ "forceCinnamonOnLegacyGpu = false to opt out)"
+#~ msgstr ""
+#~ "नोट: यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता: roudix."
+#~ "desktop.type में जो भी हो, Cinnamon (X11) इस्तेमाल होता है (इसे बंद करने के लिए "
+#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false)"
 
 #~ msgid "NVIDIA — open-source driver (nouveau, GeForce 8 to Fermi)"
 #~ msgstr "NVIDIA — ओपन-सोर्स ड्राइवर (nouveau, GeForce 8 से Fermi तक)"

@@ -118,6 +118,10 @@ msgid "Cinnamon (X11, older PCs)"
 msgstr "Cinnamon (X11, старые ПК)"
 
 #: src/roudix_installer/choices.py
+msgid "Xfce (X11, lightweight)"
+msgstr "Xfce (X11, лёгкий)"
+
+#: src/roudix_installer/choices.py
 msgid "COSMIC (System76, Rust)"
 msgstr "COSMIC (System76, Rust)"
 
@@ -1747,11 +1751,11 @@ msgstr ""
 
 #: src/roudix_installer/pages/options.py
 msgid ""
-"This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
-"used."
+"This GPU runs Wayland compositors poorly or not at all: only Cinnamon and "
+"Xfce (X11) work."
 msgstr ""
-"Эта видеокарта плохо работает с композиторами Wayland или не работает вовсе: "
-"используется Cinnamon (X11)."
+"На этой видеокарте композиторы Wayland работают плохо или не работают: "
+"подходят только Cinnamon и Xfce (X11)."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
@@ -1872,14 +1876,14 @@ msgstr "Не может быть пустым."
 
 #: src/roudix_installer/questions.py
 msgid ""
-"this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
-"session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
-"local.nix to choose another desktop anyway."
+"this GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
+"Xfce (X11 sessions) are offered. Set roudix.desktop.forceCinnamonOnLegacyGpu "
+"= false in local.nix to choose another desktop anyway."
 msgstr ""
-"эта видеокарта плохо работает с композиторами Wayland или не работает вовсе, "
-"поэтому используется Cinnamon (сеанс X11). Задайте "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false в local.nix, чтобы всё же "
-"выбрать другое окружение."
+"на этой видеокарте композиторы Wayland работают плохо или не работают, "
+"поэтому доступны только Cinnamon и Xfce (сеансы X11). Задайте roudix.desktop."
+"forceCinnamonOnLegacyGpu = false в local.nix, чтобы всё равно выбрать другое "
+"окружение."
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -1913,7 +1917,7 @@ msgstr "Плагины OBS"
 msgid "Installation complete 🎉"
 msgstr "Установка завершена 🎉"
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
+#: src/roudix_installer/runner.py
 msgid "Error"
 msgstr "Ошибка"
 
@@ -2474,6 +2478,23 @@ msgstr "Прервано — установка может быть неполн
 #: src/roudix_installer/tui.py
 msgid "Aborted — nothing was changed."
 msgstr "Отменено — ничего не изменено."
+
+#~ msgid ""
+#~ "This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
+#~ "used."
+#~ msgstr ""
+#~ "Эта видеокарта плохо работает с композиторами Wayland или не работает "
+#~ "вовсе: используется Cinnamon (X11)."
+
+#~ msgid ""
+#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an "
+#~ "X11 session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false "
+#~ "in local.nix to choose another desktop anyway."
+#~ msgstr ""
+#~ "эта видеокарта плохо работает с композиторами Wayland или не работает "
+#~ "вовсе, поэтому используется Cinnamon (сеанс X11). Задайте roudix.desktop."
+#~ "forceCinnamonOnLegacyGpu = false в local.nix, чтобы всё же выбрать другое "
+#~ "окружение."
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Ядро Fedora (ничего регистрировать не нужно)"

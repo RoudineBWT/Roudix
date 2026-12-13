@@ -37,6 +37,10 @@ msgid "Cinnamon — classic X11 desktop, ideal for older PCs"
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Xfce — lightweight X11 desktop for old PCs"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "COSMIC — modern Wayland desktop by System76, written in Rust"
 msgstr ""
 
@@ -1411,9 +1415,9 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid ""
-"This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is "
-"used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to "
-"choose another desktop."
+"This GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
+"Xfce (X11) work. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop."
 msgstr ""
 
 #: roudix-switcher.py
@@ -2040,26 +2044,6 @@ msgid "none"
 msgstr ""
 
 #: roudix-switcher.py
-msgid "Shell"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Keyring/portal"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Terminal"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Browsers"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Zen mods"
-msgstr ""
-
-#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr ""
 
@@ -2269,10 +2253,6 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "No issues currently reported."
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Running"
 msgstr ""
 
 #: roudix-switcher.py

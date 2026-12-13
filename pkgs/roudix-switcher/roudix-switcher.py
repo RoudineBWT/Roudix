@@ -193,6 +193,12 @@ ENVIRONMENTS = [
         "icon":     "cinnamon.svg",
     },
     {
+        "id":       "xfce",
+        "name":     "Xfce",
+        "subtitle": tr("Xfce — lightweight X11 desktop for old PCs"),
+        "icon":     "xfce.svg",
+    },
+    {
         "id":       "cosmic",
         "name":     "COSMIC",
         "subtitle": tr("COSMIC — modern Wayland desktop by System76, written in Rust"),
@@ -1350,7 +1356,7 @@ def strip_ansi(text):
 
 def wayland_poor_gpu_now() -> bool:
     """True when this host's GPU runs Wayland compositors poorly or not at all (TeraScale, nouveau,
-    NVIDIA legacy 470 / 390): the system then forces Cinnamon (modules/system/desktop/legacy-gpu.nix),
+    NVIDIA legacy 470 / 390): the system then only allows Cinnamon and Xfce (modules/system/desktop/legacy-gpu.nix),
     unless roudix.desktop.forceCinnamonOnLegacyGpu = false. Same list as the installer."""
     if not get_bool_option("roudix.desktop.forceCinnamonOnLegacyGpu", True):
         return False
@@ -1362,8 +1368,13 @@ def wayland_poor_gpu_now() -> bool:
 
 
 def get_current_de():
-    if wayland_poor_gpu_now():
+    de = get_configured_de()
+    if wayland_poor_gpu_now() and de not in ("cinnamon", "xfce"):
         return "cinnamon"
+    return de
+
+
+def get_configured_de():
     # local.nix first, then the host's own default (hosts/<host>/configuration.nix,
     # e.g. `roudix.desktop.type = lib.mkDefault "cinnamon";` on nixie, which has
     # no desktop line in its local.nix), then niri.
@@ -2856,12 +2867,12 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             check.connect("toggled", self._on_de_toggled)
         desktop_page.append(self.de_selector)
         if wayland_poor_gpu_now():
-            # Old GPU: only Cinnamon (X11) runs, the system forces it anyway
+            # Old GPU: only the X11 desktops run, the system enforces it anyway
             for de_id, check in self.de_selector.rows.items():
-                if de_id != "cinnamon":
+                if de_id not in ("cinnamon", "xfce"):
                     check.set_sensitive(False)
             forced_note = Gtk.Label(
-                label=tr("This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is used. "
+                label=tr("This GPU runs Wayland compositors poorly or not at all, so only Cinnamon and Xfce (X11) work. "
                          "Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to choose another desktop."),
                 wrap=True, xalign=0,
             )

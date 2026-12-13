@@ -55,8 +55,8 @@
 | Bootloader | Limine (默认) · systemd-boot |
 | Compositor | Niri (可滚动平铺) · Hyprland (动态平铺) · MangoWC · Umbriel (可滚动平铺, Noctalia 原生) |
 | 图形 shell | Noctalia · Dux Shell · Caelestia |
-| 桌面环境 | KDE Plasma · GNOME · Cinnamon · COSMIC |
-| 显示管理器 | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · DMS Greeter (DMS / Caelestia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon) · cosmic-greeter (COSMIC) |
+| 桌面环境 | KDE Plasma · GNOME · Cinnamon · Xfce · COSMIC |
+| 显示管理器 | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · DMS Greeter (DMS / Caelestia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon / Xfce) · cosmic-greeter (COSMIC) |
 | 终端 | 可配置 (Ghostty, Kitty, Alacritty, Foot, WezTerm, Konsole, Ptyxis, Velocitty) |
 | Shell | Fish · Bash |
 | 浏览器 | 可配置 (Brave, Helium, Ardia, Vivaldi, Firefox, LibreWolf, Chromium, Ungoogled Chromium, Chrome, Edge — Zen 通过 `roudix.zen`) |
@@ -124,7 +124,7 @@ roudix/
     ├── system/                      # NixOS 系统级模块
     │   ├── desktop/                 # 每个桌面环境一个模块 + 共享桌面设置
     │   │   ├── default.nix          # roudix.desktop.type / .shell / .latest
-    │   │   ├── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic .nix
+    │   │   ├── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / xfce / cosmic .nix
     │   │   └── keyboard.nix · icon-theme.nix · desktop-integration.nix
     │   ├── boot/                    # 引导程序、内核与 CPU
     │   │   └── boot.nix · secure-boot.nix · boot.local.nix (gitignored) · kernel.nix · cpu.nix · bootloader/
@@ -152,7 +152,7 @@ roudix/
         ├── gaming/                  # gaming-home.nix
         └── desktop/                 # 每个桌面环境一个文件夹，镜像 modules/system/desktop/
             ├── default.nix          # 导入全部八个（每个都由 lib.mkIf 保护）
-            └── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic
+            └── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / xfce / cosmic
 ```
 
 ---

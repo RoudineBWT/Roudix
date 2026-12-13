@@ -55,8 +55,8 @@ Une fois installé : `update` met à jour et rebuild, `roudix-switch <de>` chang
 | Bootloader | Limine (par défaut) · systemd-boot |
 | Compositeur | Niri (tiling scrollable) · Hyprland (tiling dynamique) · MangoWC · Umbriel (tiling scrollable, natif Noctalia) |
 | Shell graphique | Noctalia · Dux Shell · Caelestia |
-| Environnement de bureau | KDE Plasma · GNOME · Cinnamon · COSMIC |
-| Gestionnaire de connexion | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · Ly (Hyprland/MangoWC sans Noctalia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon) · cosmic-greeter (COSMIC) |
+| Environnement de bureau | KDE Plasma · GNOME · Cinnamon · Xfce · COSMIC |
+| Gestionnaire de connexion | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · Ly (Hyprland/MangoWC sans Noctalia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon / Xfce) · cosmic-greeter (COSMIC) |
 | Terminal | Configurable (Ghostty, Kitty, Alacritty, Foot, WezTerm, Konsole, Ptyxis, Velocitty) |
 | Shell | Fish · Bash |
 | Navigateur | Configurable (Brave, Helium, Ardia, Vivaldi, Firefox, LibreWolf, Chromium, Ungoogled Chromium, Chrome, Edge — Zen via `roudix.zen`) |
@@ -124,7 +124,7 @@ roudix/
     ├── system/                      # Modules NixOS au niveau système
     │   ├── desktop/                 # Un module par DE + réglages de bureau partagés
     │   │   ├── default.nix          # roudix.desktop.type / .shell / .latest
-    │   │   ├── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic .nix
+    │   │   ├── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / xfce / cosmic .nix
     │   │   └── keyboard.nix · icon-theme.nix · desktop-integration.nix
     │   ├── boot/                    # Bootloader, kernel & CPU
     │   │   └── boot.nix · secure-boot.nix · boot.local.nix (ignoré par git) · kernel.nix · cpu.nix · bootloader/
@@ -152,7 +152,7 @@ roudix/
         ├── gaming/                  # gaming-home.nix
         └── desktop/                 # Un dossier par DE, miroir de modules/system/desktop/
             ├── default.nix          # Importe les huit (chacun protégé par lib.mkIf)
-            └── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic
+            └── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / xfce / cosmic
 ```
 
 ---

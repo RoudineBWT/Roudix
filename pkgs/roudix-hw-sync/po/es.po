@@ -248,47 +248,38 @@ msgid "✗ Rebuild failed (exit code {rc})."
 msgstr "✗ Falló la reconstrucción (código de salida {rc})."
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Unknown option: %s"
 msgstr "Opción desconocida: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Invalid --gpu: %s"
 msgstr "Valor de --gpu no válido: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Invalid --cpu: %s"
 msgstr "Valor de --cpu no válido: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Invalid --laptop: %s"
 msgstr "Valor de --laptop no válido: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Invalid --tlp: %s"
 msgstr "Valor de --tlp no válido: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Invalid --thinkpad: %s"
 msgstr "Valor de --thinkpad no válido: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Invalid --nvidia-legacy: %s"
 msgstr "Valor de --nvidia-legacy no válido: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Invalid --nvidia-branch: %s"
 msgstr "--nvidia-branch no válido: %s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "local.nix not found: %s"
 msgstr "No se encontró local.nix: %s"
 
@@ -301,17 +292,14 @@ msgid "GPU not detected, use --gpu ..."
 msgstr "No se detectó la GPU, usa --gpu ..."
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Detected: CPU=%s  GPU=%s  nvidiaLaptop=%s"
 msgstr "Detectado: CPU=%s  GPU=%s  nvidiaLaptop=%s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "NVIDIA GPU: %s (%s)  nvidiaLegacy=%s"
 msgstr "GPU NVIDIA: %s (%s)  nvidiaLegacy=%s"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "NVIDIA legacy driver branch: %s"
 msgstr "Rama del driver legacy de NVIDIA: %s"
 
@@ -342,12 +330,10 @@ msgstr ""
 "puede manejar ambas: se usan los ajustes de la reciente"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "NVIDIA GPU: %s (%s), open-source nouveau driver"
 msgstr "GPU NVIDIA: %s (%s), driver de código abierto nouveau"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "AMD GPU: %s (%s)"
 msgstr "GPU AMD: %s (%s)"
 
@@ -373,21 +359,20 @@ msgid ""
 "warning: this AMD GPU is not in the known list, check hardware.myGpu (amd / "
 "amd-igpu / amd-legacy / amd-terascale) or use --gpu"
 msgstr ""
-"advertencia: esta GPU AMD no está en la lista conocida, revisa "
-"hardware.myGpu (amd / amd-igpu / amd-legacy / amd-terascale) o usa --gpu"
+"advertencia: esta GPU AMD no está en la lista conocida, revisa hardware."
+"myGpu (amd / amd-igpu / amd-legacy / amd-terascale) o usa --gpu"
 
 #: roudix-hw-sync
 msgid ""
-"note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) "
-"is used whatever roudix.desktop.type says "
-"(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+"note: this GPU runs Wayland compositors poorly or not at all: only Cinnamon "
+"and Xfce (X11) work, any other roudix.desktop.type becomes Cinnamon (roudix."
+"desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr ""
-"nota: esta GPU ejecuta mal o no ejecuta los compositores Wayland: se usa "
-"Cinnamon (X11) diga lo que diga roudix.desktop.type "
-"(roudix.desktop.forceCinnamonOnLegacyGpu = false para desactivarlo)"
+"nota: esta GPU ejecuta mal o nada los compositores Wayland: solo funcionan "
+"Cinnamon y Xfce (X11), cualquier otro roudix.desktop.type pasa a ser "
+"Cinnamon (roudix.desktop.forceCinnamonOnLegacyGpu = false para desactivarlo)"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Laptop (TLP): %s  ThinkPad: %s"
 msgstr "Portátil (TLP): %s  ThinkPad: %s"
 
@@ -408,7 +393,6 @@ msgid "(dry-run: file left untouched)"
 msgstr "(simulación: archivo sin modificar)"
 
 #: roudix-hw-sync
-#, sh-printf-format
 msgid "Done. Backup: %s"
 msgstr "Hecho. Copia de seguridad: %s"
 
@@ -419,6 +403,15 @@ msgid ""
 msgstr ""
 "Ahora reconstruye: rebuild   (o: nh os boot --accept-flake-config path:"
 "$NH_FLAKE)"
+
+#~ msgid ""
+#~ "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon "
+#~ "(X11) is used whatever roudix.desktop.type says (roudix.desktop."
+#~ "forceCinnamonOnLegacyGpu = false to opt out)"
+#~ msgstr ""
+#~ "nota: esta GPU ejecuta mal o no ejecuta los compositores Wayland: se usa "
+#~ "Cinnamon (X11) diga lo que diga roudix.desktop.type (roudix.desktop."
+#~ "forceCinnamonOnLegacyGpu = false para desactivarlo)"
 
 #~ msgid "NVIDIA — open-source driver (nouveau, GeForce 8 to Fermi)"
 #~ msgstr "NVIDIA — driver de código abierto (nouveau, de GeForce 8 a Fermi)"

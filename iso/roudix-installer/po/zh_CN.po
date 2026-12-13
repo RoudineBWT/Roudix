@@ -114,6 +114,10 @@ msgid "Cinnamon (X11, older PCs)"
 msgstr "Cinnamon（X11，旧电脑）"
 
 #: src/roudix_installer/choices.py
+msgid "Xfce (X11, lightweight)"
+msgstr "Xfce（X11，轻量）"
+
+#: src/roudix_installer/choices.py
 msgid "COSMIC (System76, Rust)"
 msgstr "COSMIC (System76, Rust)"
 
@@ -1427,8 +1431,8 @@ msgid ""
 "SMBus / RAM SKU aren't auto-detected — find them via \"i2cdetect -l\" and "
 "\"sudo dmidecode -t memory | grep 'Part Number'\"."
 msgstr ""
-"SMBus / 内存 SKU 不会自动检测 — 请通过 \"i2cdetect -l\" 和 \"sudo dmidecode "
-"-t memory | grep 'Part Number'\" 查找。"
+"SMBus / 内存 SKU 不会自动检测 — 请通过 \"i2cdetect -l\" 和 \"sudo dmidecode -"
+"t memory | grep 'Part Number'\" 查找。"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 #: src/roudix_installer/summary_rows.py
@@ -1716,10 +1720,11 @@ msgstr "请先关闭“开源内核模块”，再使用旧版驱动。"
 
 #: src/roudix_installer/pages/options.py
 msgid ""
-"This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
-"used."
+"This GPU runs Wayland compositors poorly or not at all: only Cinnamon and "
+"Xfce (X11) work."
 msgstr ""
-"此 GPU 运行 Wayland 合成器效果很差或完全无法运行：将使用 Cinnamon（X11）。"
+"此显卡运行 Wayland 合成器效果很差或完全无法运行：只有 Cinnamon 和 Xfce（X11）"
+"可用。"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
@@ -1838,13 +1843,13 @@ msgstr "不能为空。"
 
 #: src/roudix_installer/questions.py
 msgid ""
-"this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
-"session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
-"local.nix to choose another desktop anyway."
+"this GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
+"Xfce (X11 sessions) are offered. Set roudix.desktop.forceCinnamonOnLegacyGpu "
+"= false in local.nix to choose another desktop anyway."
 msgstr ""
-"此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon（X11 会"
-"话）。如仍要选择其他桌面，请在 local.nix 中设置 "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false。"
+"此显卡运行 Wayland 合成器效果很差或完全无法运行，因此仅提供 Cinnamon 和 Xfce"
+"（X11 会话）。如仍要选择其他桌面，请在 local.nix 中设置 roudix.desktop."
+"forceCinnamonOnLegacyGpu = false。"
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -1877,7 +1882,7 @@ msgstr "OBS 插件"
 msgid "Installation complete 🎉"
 msgstr "安装完成 🎉"
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
+#: src/roudix_installer/runner.py
 msgid "Error"
 msgstr "错误"
 
@@ -1988,8 +1993,8 @@ msgid ""
 "Warning: hosts/{host}/local.nix.example not found on branch '{branch}' — "
 "local.nix generation may fail."
 msgstr ""
-"警告：在分支“{branch}”上未找到 hosts/{host}/local.nix.example — 生成 "
-"local.nix 可能会失败。"
+"警告：在分支“{branch}”上未找到 hosts/{host}/local.nix.example — 生成 local."
+"nix 可能会失败。"
 
 #: src/roudix_installer/runner.py
 msgid "Copying the configuration…"
@@ -2415,6 +2420,21 @@ msgstr "已中断 — 安装可能不完整。"
 #: src/roudix_installer/tui.py
 msgid "Aborted — nothing was changed."
 msgstr "已中止 — 未做任何更改。"
+
+#~ msgid ""
+#~ "This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
+#~ "used."
+#~ msgstr ""
+#~ "此 GPU 运行 Wayland 合成器效果很差或完全无法运行：将使用 Cinnamon（X11）。"
+
+#~ msgid ""
+#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an "
+#~ "X11 session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false "
+#~ "in local.nix to choose another desktop anyway."
+#~ msgstr ""
+#~ "此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon（X11 "
+#~ "会话）。如仍要选择其他桌面，请在 local.nix 中设置 roudix.desktop."
+#~ "forceCinnamonOnLegacyGpu = false。"
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Fedora 内核（无需注册密钥）"

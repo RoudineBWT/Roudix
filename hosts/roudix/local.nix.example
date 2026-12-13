@@ -11,7 +11,7 @@
 { lib, pkgs, ... }:
 {
   # ── Desktop ───────────────────────────────────────────────────────────────
-  roudix.desktop.type = "niri";               # "niri", "gnome", "kde", "cinnamon", "cosmic", "hyprland", "mangowc" or "umbriel"
+  roudix.desktop.type = "niri";               # "niri", "gnome", "kde", "cinnamon", "xfce", "cosmic", "hyprland", "mangowc" or "umbriel"
   # Old GPUs (hardware.myGpu = "amd-terascale" or "nouveau", NVIDIA legacy 470 / 390) run Wayland compositors poorly
   # or not at all: Cinnamon (X11) is forced there whatever the line above says. Set false to choose freely anyway.
   # roudix.desktop.forceCinnamonOnLegacyGpu = true;

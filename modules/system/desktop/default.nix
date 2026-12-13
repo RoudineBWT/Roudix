@@ -33,7 +33,9 @@ in
     ./gnome.nix
     ./kde.nix
     ./cinnamon.nix
-    ./legacy-gpu.nix   # old GPUs (no decent Wayland): Cinnamon is forced
+    ./xfce.nix
+    ./lightdm.nix      # shared by Cinnamon and Xfce
+    ./legacy-gpu.nix   # old GPUs (no decent Wayland): X11 desktops only
     ./cosmic.nix
     ./hyprland.nix
     ./mangowc.nix
@@ -48,8 +50,14 @@ in
   # ── Desktop environment option ───────────────────────────────────────────
   options.roudix.desktop.type = lib.mkOption {
     description = "Desktop environment selection. Use 'roudix-switch <de>' to change.";
-    type = lib.types.enum [ "niri" "gnome" "kde" "cinnamon" "cosmic" "hyprland" "mangowc" "umbriel" ];
+    type = lib.types.enum [ "niri" "gnome" "kde" "cinnamon" "xfce" "cosmic" "hyprland" "mangowc" "umbriel" ];
     default = "niri";
+    # Old GPU (legacy-gpu.nix): a Wayland desktop becomes Cinnamon, the X11
+    # ones are kept. `apply` covers a local.nix that still says "niri".
+    apply = type:
+      if cfg.x11Only && !(builtins.elem type [ "cinnamon" "xfce" ])
+      then "cinnamon"
+      else type;
   };
   # ── Desktop shell option ─────────────────────────────────────────────────
   options.roudix.desktop.shell = lib.mkOption {

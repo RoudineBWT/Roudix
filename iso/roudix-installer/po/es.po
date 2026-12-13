@@ -116,6 +116,10 @@ msgid "Cinnamon (X11, older PCs)"
 msgstr "Cinnamon (X11, PC antiguos)"
 
 #: src/roudix_installer/choices.py
+msgid "Xfce (X11, lightweight)"
+msgstr "Xfce (X11, ligero)"
+
+#: src/roudix_installer/choices.py
 msgid "COSMIC (System76, Rust)"
 msgstr "COSMIC (System76, Rust)"
 
@@ -1757,11 +1761,11 @@ msgstr ""
 
 #: src/roudix_installer/pages/options.py
 msgid ""
-"This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
-"used."
+"This GPU runs Wayland compositors poorly or not at all: only Cinnamon and "
+"Xfce (X11) work."
 msgstr ""
-"Esta GPU ejecuta mal o no ejecuta los compositores Wayland: se usa Cinnamon "
-"(X11)."
+"Esta GPU ejecuta mal o nada los compositores Wayland: solo funcionan "
+"Cinnamon y Xfce (X11)."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
@@ -1882,13 +1886,14 @@ msgstr "No puede estar vacío."
 
 #: src/roudix_installer/questions.py
 msgid ""
-"this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
-"session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
-"local.nix to choose another desktop anyway."
+"this GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
+"Xfce (X11 sessions) are offered. Set roudix.desktop.forceCinnamonOnLegacyGpu "
+"= false in local.nix to choose another desktop anyway."
 msgstr ""
-"esta GPU ejecuta mal o no ejecuta los compositores Wayland, así que se usa "
-"Cinnamon (una sesión X11). Pon roudix.desktop.forceCinnamonOnLegacyGpu = "
-"false en local.nix para elegir otro escritorio de todos modos."
+"esta GPU ejecuta mal o nada los compositores Wayland, así que solo se "
+"ofrecen Cinnamon y Xfce (sesiones X11). Pon roudix.desktop."
+"forceCinnamonOnLegacyGpu = false en local.nix para elegir otro escritorio de "
+"todos modos."
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -1923,7 +1928,7 @@ msgstr "Plugins de OBS"
 msgid "Installation complete 🎉"
 msgstr "Instalación completada 🎉"
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
+#: src/roudix_installer/runner.py
 msgid "Error"
 msgstr "Error"
 
@@ -2058,9 +2063,9 @@ msgid ""
 "/iso-cfg not found (ISO not (yet) rebuilt with isoImage.contents, or testing "
 "outside an ISO) — cloning straight from GitHub instead."
 msgstr ""
-"No se encontró /iso-cfg (la ISO aún no se ha reconstruido con "
-"isoImage.contents, o se está probando fuera de una ISO) — se clona "
-"directamente desde GitHub."
+"No se encontró /iso-cfg (la ISO aún no se ha reconstruido con isoImage."
+"contents, o se está probando fuera de una ISO) — se clona directamente desde "
+"GitHub."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2103,8 +2108,8 @@ msgid ""
 "✓ hibernation: swap partition {device} found in hardware-configuration.nix "
 "(zram stays first in line)."
 msgstr ""
-"✓ hibernación: partición swap {device} encontrada en hardware-"
-"configuration.nix (zram sigue en primer lugar)."
+"✓ hibernación: partición swap {device} encontrada en hardware-configuration."
+"nix (zram sigue en primer lugar)."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2490,6 +2495,23 @@ msgstr "Interrumpido — es posible que la instalación esté incompleta."
 #: src/roudix_installer/tui.py
 msgid "Aborted — nothing was changed."
 msgstr "Cancelado — no se ha modificado nada."
+
+#~ msgid ""
+#~ "This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
+#~ "used."
+#~ msgstr ""
+#~ "Esta GPU ejecuta mal o no ejecuta los compositores Wayland: se usa "
+#~ "Cinnamon (X11)."
+
+#~ msgid ""
+#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an "
+#~ "X11 session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false "
+#~ "in local.nix to choose another desktop anyway."
+#~ msgstr ""
+#~ "esta GPU ejecuta mal o no ejecuta los compositores Wayland, así que se "
+#~ "usa Cinnamon (una sesión X11). Pon roudix.desktop."
+#~ "forceCinnamonOnLegacyGpu = false en local.nix para elegir otro escritorio "
+#~ "de todos modos."
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Kernel de Fedora (nada que registrar)"

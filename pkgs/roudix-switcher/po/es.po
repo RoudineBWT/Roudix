@@ -34,6 +34,10 @@ msgid "Cinnamon — classic X11 desktop, ideal for older PCs"
 msgstr "Cinnamon — escritorio clásico en X11, ideal para PC antiguos"
 
 #: roudix-switcher.py
+msgid "Xfce — lightweight X11 desktop for old PCs"
+msgstr "Xfce — escritorio X11 ligero para PC antiguos"
+
+#: roudix-switcher.py
 msgid "COSMIC — modern Wayland desktop by System76, written in Rust"
 msgstr "COSMIC — escritorio Wayland moderno de System76, escrito en Rust"
 
@@ -145,8 +149,8 @@ msgid ""
 "Auto-recolored to the current Noctalia accent if roudix.desktop.shell = "
 "\"noctalia\"; plain Tela otherwise"
 msgstr ""
-"Se recolorea automáticamente con el acento actual de Noctalia si "
-"roudix.desktop.shell = \"noctalia\"; Tela normal en los demás casos"
+"Se recolorea automáticamente con el acento actual de Noctalia si roudix."
+"desktop.shell = \"noctalia\"; Tela normal en los demás casos"
 
 #: roudix-switcher.py
 msgid "Flat, colorful Material-style set (pkgs.qogir-icon-theme)"
@@ -1324,8 +1328,8 @@ msgstr ""
 #: roudix-switcher.py
 msgid "Read from your compositor config, *-custom.nix files included"
 msgstr ""
-"Se lee de la configuración de tu compositor, incluidos los archivos *-"
-"custom.nix"
+"Se lee de la configuración de tu compositor, incluidos los archivos *-custom."
+"nix"
 
 #: roudix-switcher.py
 msgid "Set in your config, not detected right now"
@@ -1499,13 +1503,13 @@ msgstr "Entorno de escritorio"
 
 #: roudix-switcher.py
 msgid ""
-"This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is "
-"used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to "
-"choose another desktop."
+"This GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
+"Xfce (X11) work. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop."
 msgstr ""
-"Esta GPU ejecuta mal o no ejecuta los compositores Wayland, así que se usa "
-"Cinnamon (X11). Pon roudix.desktop.forceCinnamonOnLegacyGpu = false en "
-"local.nix para elegir otro escritorio."
+"Esta GPU ejecuta mal o nada los compositores Wayland, así que solo funcionan "
+"Cinnamon y Xfce (X11). Pon roudix.desktop.forceCinnamonOnLegacyGpu = false "
+"en local.nix para elegir otro escritorio."
 
 #: roudix-switcher.py
 msgid "Graphical shell"
@@ -2184,26 +2188,6 @@ msgid "none"
 msgstr "ninguno"
 
 #: roudix-switcher.py
-msgid "Shell"
-msgstr "Shell"
-
-#: roudix-switcher.py
-msgid "Keyring/portal"
-msgstr "Llavero/portal"
-
-#: roudix-switcher.py
-msgid "Terminal"
-msgstr "Terminal"
-
-#: roudix-switcher.py
-msgid "Browsers"
-msgstr "Navegadores"
-
-#: roudix-switcher.py
-msgid "Zen mods"
-msgstr "Mods de Zen"
-
-#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr "última versión (flake)"
 
@@ -2474,10 +2458,6 @@ msgid "No issues currently reported."
 msgstr "No hay incidencias reportadas actualmente."
 
 #: roudix-switcher.py
-msgid "Running"
-msgstr "En ejecución"
-
-#: roudix-switcher.py
 msgid "Checking repositories..."
 msgstr "Comprobando repositorios..."
 
@@ -2554,6 +2534,33 @@ msgstr "✗ Error inesperado: {e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Error inesperado: {markup_escape_text}</span>"
+
+#~ msgid ""
+#~ "This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) "
+#~ "is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix "
+#~ "to choose another desktop."
+#~ msgstr ""
+#~ "Esta GPU ejecuta mal o no ejecuta los compositores Wayland, así que se "
+#~ "usa Cinnamon (X11). Pon roudix.desktop.forceCinnamonOnLegacyGpu = false "
+#~ "en local.nix para elegir otro escritorio."
+
+#~ msgid "Shell"
+#~ msgstr "Shell"
+
+#~ msgid "Keyring/portal"
+#~ msgstr "Llavero/portal"
+
+#~ msgid "Terminal"
+#~ msgstr "Terminal"
+
+#~ msgid "Browsers"
+#~ msgstr "Navegadores"
+
+#~ msgid "Zen mods"
+#~ msgstr "Mods de Zen"
+
+#~ msgid "Running"
+#~ msgstr "En ejecución"
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "Igual, paleta Roudix fija"

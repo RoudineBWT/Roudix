@@ -14,6 +14,7 @@ let
     gnome    = "GNOME";
     kde      = "KDE Plasma";
     cinnamon = "Cinnamon";
+    xfce     = "Xfce";
     cosmic   = "COSMIC";
     hyprland = "Hyprland";
     mangowc  = "MangoWC";

@@ -233,7 +233,7 @@ class Questions(unittest.TestCase):
 
     def test_old_gpu_forces_cinnamon(self):
         """TeraScale, nouveau and the NVIDIA legacy 470 / 390 branches have no decent Wayland: the
-        desktop is not asked, it is Cinnamon. 580 (Maxwell / Pascal) and recent GPUs choose freely."""
+        only the X11 desktops are offered, Cinnamon by default. 580 (Maxwell / Pascal) and recent GPUs choose freely."""
         from roudix_installer.state import effective_desktop, wayland_poor_gpu
         q = next(q for q in questions.build() if q.id == "desktop")
         cases = [
@@ -250,8 +250,15 @@ class Questions(unittest.TestCase):
             for k, v in attrs.items():
                 setattr(s, k, v)
             self.assertEqual(wayland_poor_gpu(s.gpu, s.nvidia_legacy, s.nvidia_legacy_branch), forced, attrs)
-            self.assertEqual(q.force(s, questions.Ctx()), "cinnamon" if forced else None, attrs)
+            offered = [v for v, _ in q.choices(s, questions.Ctx())]
+            self.assertEqual(offered == ["cinnamon", "xfce"], forced, attrs)
             self.assertEqual(effective_desktop(s), "cinnamon" if forced else "niri", attrs)
+
+    def test_old_gpu_keeps_xfce(self):
+        from roudix_installer.state import effective_desktop
+        s = InstallState()
+        s.gpu, s.desktop = "nouveau", "xfce"
+        self.assertEqual(effective_desktop(s), "xfce")
 
     def test_old_gpu_config_is_written_with_cinnamon(self):
         from roudix_installer import config_gen

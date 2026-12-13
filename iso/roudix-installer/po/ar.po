@@ -115,6 +115,10 @@ msgid "Cinnamon (X11, older PCs)"
 msgstr "Cinnamon (X11، أجهزة قديمة)"
 
 #: src/roudix_installer/choices.py
+msgid "Xfce (X11, lightweight)"
+msgstr "Xfce ‏(X11، خفيف)"
+
+#: src/roudix_installer/choices.py
 msgid "COSMIC (System76, Rust)"
 msgstr "COSMIC (System76, Rust)"
 
@@ -1441,8 +1445,8 @@ msgid ""
 "SMBus / RAM SKU aren't auto-detected — find them via \"i2cdetect -l\" and "
 "\"sudo dmidecode -t memory | grep 'Part Number'\"."
 msgstr ""
-"لا يتم الكشف عن SMBus / SKU الذاكرة تلقائيًا — اعثر عليهما عبر \"i2cdetect "
-"-l\" و\"sudo dmidecode -t memory | grep 'Part Number'\"."
+"لا يتم الكشف عن SMBus / SKU الذاكرة تلقائيًا — اعثر عليهما عبر \"i2cdetect -"
+"l\" و\"sudo dmidecode -t memory | grep 'Part Number'\"."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 #: src/roudix_installer/summary_rows.py
@@ -1733,11 +1737,11 @@ msgstr "عطّل «وحدات النواة المفتوحة» أولًا لاس�
 
 #: src/roudix_installer/pages/options.py
 msgid ""
-"This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
-"used."
+"This GPU runs Wayland compositors poorly or not at all: only Cinnamon and "
+"Xfce (X11) work."
 msgstr ""
-"يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا: يُستخدم "
-"Cinnamon (X11)."
+"تعمل مُركِّبات Wayland على هذا المعالج الرسومي بشكل سيئ أو لا تعمل إطلاقًا: فقط "
+"Cinnamon وXfce ‏(X11) يعملان."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
@@ -1858,13 +1862,13 @@ msgstr "لا يمكن أن يكون فارغًا."
 
 #: src/roudix_installer/questions.py
 msgid ""
-"this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
-"session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
-"local.nix to choose another desktop anyway."
+"this GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
+"Xfce (X11 sessions) are offered. Set roudix.desktop.forceCinnamonOnLegacyGpu "
+"= false in local.nix to choose another desktop anyway."
 msgstr ""
-"يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا، لذا "
-"يُستخدم Cinnamon (جلسة X11). اضبط roudix.desktop.forceCinnamonOnLegacyGpu = "
-"false في local.nix لاختيار سطح مكتب آخر رغم ذلك."
+"تعمل مُركِّبات Wayland على هذا المعالج الرسومي بشكل سيئ أو لا تعمل إطلاقًا، لذا "
+"يُعرض Cinnamon وXfce فقط (جلسات X11). اضبط roudix.desktop."
+"forceCinnamonOnLegacyGpu = false في local.nix لاختيار سطح مكتب آخر رغم ذلك."
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -1898,7 +1902,7 @@ msgstr "إضافات OBS"
 msgid "Installation complete 🎉"
 msgstr "اكتمل التثبيت 🎉"
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
+#: src/roudix_installer/runner.py
 msgid "Error"
 msgstr "خطأ"
 
@@ -2448,6 +2452,22 @@ msgstr "تمت المقاطعة — قد يكون التثبيت غير مكتم
 #: src/roudix_installer/tui.py
 msgid "Aborted — nothing was changed."
 msgstr "أُلغي — لم يتم تغيير أي شيء."
+
+#~ msgid ""
+#~ "This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
+#~ "used."
+#~ msgstr ""
+#~ "يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا: "
+#~ "يُستخدم Cinnamon (X11)."
+
+#~ msgid ""
+#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an "
+#~ "X11 session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false "
+#~ "in local.nix to choose another desktop anyway."
+#~ msgstr ""
+#~ "يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها إطلاقًا، لذا "
+#~ "يُستخدم Cinnamon (جلسة X11). اضبط roudix.desktop.forceCinnamonOnLegacyGpu "
+#~ "= false في local.nix لاختيار سطح مكتب آخر رغم ذلك."
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "نواة Fedora (لا شيء لتسجيله)"

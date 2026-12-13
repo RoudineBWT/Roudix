@@ -33,6 +33,10 @@ msgid "Cinnamon — classic X11 desktop, ideal for older PCs"
 msgstr "Cinnamon — 经典的 X11 桌面，非常适合老电脑"
 
 #: roudix-switcher.py
+msgid "Xfce — lightweight X11 desktop for old PCs"
+msgstr "Xfce — 适合旧电脑的轻量 X11 桌面"
+
+#: roudix-switcher.py
 msgid "COSMIC — modern Wayland desktop by System76, written in Rust"
 msgstr "COSMIC — System76 推出的现代 Wayland 桌面，使用 Rust 编写"
 
@@ -1436,13 +1440,13 @@ msgstr "桌面环境"
 
 #: roudix-switcher.py
 msgid ""
-"This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is "
-"used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to "
-"choose another desktop."
+"This GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
+"Xfce (X11) work. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop."
 msgstr ""
-"此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon（X11）。"
-"如要选择其他桌面，请在 local.nix 中设置 "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false。"
+"此显卡运行 Wayland 合成器效果很差或完全无法运行，因此只有 Cinnamon 和 Xfce"
+"（X11）可用。要选择其他桌面，请在 local.nix 中设置 roudix.desktop."
+"forceCinnamonOnLegacyGpu = false。"
 
 #: roudix-switcher.py
 msgid "Graphical shell"
@@ -1737,8 +1741,8 @@ msgid ""
 "firmware (docs/secure-boot-eac.md). Epic has not confirmed that EAC accepts "
 "this setup yet."
 msgstr ""
-"请先创建并注册 sbctl 密钥，再在固件中开启 Secure Boot（docs/secure-boot-"
-"eac.md）。Epic 尚未确认 EAC 会接受这种配置。"
+"请先创建并注册 sbctl 密钥，再在固件中开启 Secure Boot（docs/secure-boot-eac."
+"md）。Epic 尚未确认 EAC 会接受这种配置。"
 
 #: roudix-switcher.py
 msgid "Audio (PipeWire)"
@@ -2098,26 +2102,6 @@ msgid "none"
 msgstr "无"
 
 #: roudix-switcher.py
-msgid "Shell"
-msgstr "Shell"
-
-#: roudix-switcher.py
-msgid "Keyring/portal"
-msgstr "密钥环/portal"
-
-#: roudix-switcher.py
-msgid "Terminal"
-msgstr "终端"
-
-#: roudix-switcher.py
-msgid "Browsers"
-msgstr "浏览器"
-
-#: roudix-switcher.py
-msgid "Zen mods"
-msgstr "Zen 模组"
-
-#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr "最新版本（flake）"
 
@@ -2346,10 +2330,6 @@ msgid "No issues currently reported."
 msgstr "目前没有已报告的问题。"
 
 #: roudix-switcher.py
-msgid "Running"
-msgstr "运行中"
-
-#: roudix-switcher.py
 msgid "Checking repositories..."
 msgstr "正在检查仓库..."
 
@@ -2423,6 +2403,33 @@ msgstr "✗ 意外错误：{e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ 意外错误：{markup_escape_text}</span>"
+
+#~ msgid ""
+#~ "This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) "
+#~ "is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix "
+#~ "to choose another desktop."
+#~ msgstr ""
+#~ "此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon"
+#~ "（X11）。如要选择其他桌面，请在 local.nix 中设置 roudix.desktop."
+#~ "forceCinnamonOnLegacyGpu = false。"
+
+#~ msgid "Shell"
+#~ msgstr "Shell"
+
+#~ msgid "Keyring/portal"
+#~ msgstr "密钥环/portal"
+
+#~ msgid "Terminal"
+#~ msgstr "终端"
+
+#~ msgid "Browsers"
+#~ msgstr "浏览器"
+
+#~ msgid "Zen mods"
+#~ msgstr "Zen 模组"
+
+#~ msgid "Running"
+#~ msgstr "运行中"
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "同上，固定使用 Roudix 配色"

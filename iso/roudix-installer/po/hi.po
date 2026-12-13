@@ -115,6 +115,10 @@ msgid "Cinnamon (X11, older PCs)"
 msgstr "Cinnamon (X11, पुराने पीसी)"
 
 #: src/roudix_installer/choices.py
+msgid "Xfce (X11, lightweight)"
+msgstr "Xfce (X11, हल्का)"
+
+#: src/roudix_installer/choices.py
 msgid "COSMIC (System76, Rust)"
 msgstr "COSMIC (System76, Rust)"
 
@@ -1730,11 +1734,11 @@ msgstr "लेगेसी ड्राइवर इस्तेमाल कर
 
 #: src/roudix_installer/pages/options.py
 msgid ""
-"This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
-"used."
+"This GPU runs Wayland compositors poorly or not at all: only Cinnamon and "
+"Xfce (X11) work."
 msgstr ""
-"यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता: Cinnamon (X11) "
-"इस्तेमाल होता है।"
+"यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता: केवल Cinnamon और Xfce (X11) "
+"काम करते हैं।"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
@@ -1855,13 +1859,13 @@ msgstr "खाली नहीं हो सकता।"
 
 #: src/roudix_installer/questions.py
 msgid ""
-"this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
-"session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
-"local.nix to choose another desktop anyway."
+"this GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
+"Xfce (X11 sessions) are offered. Set roudix.desktop.forceCinnamonOnLegacyGpu "
+"= false in local.nix to choose another desktop anyway."
 msgstr ""
-"यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता, इसलिए Cinnamon "
-"(X11 सत्र) इस्तेमाल होता है। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
+"यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता, इसलिए केवल Cinnamon और Xfce "
+"(X11 सत्र) दिए जाते हैं। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में roudix.desktop."
+"forceCinnamonOnLegacyGpu = false सेट करें।"
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -1895,7 +1899,7 @@ msgstr "OBS प्लगइन"
 msgid "Installation complete 🎉"
 msgstr "इंस्टॉलेशन पूरा हुआ 🎉"
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
+#: src/roudix_installer/runner.py
 msgid "Error"
 msgstr "त्रुटि"
 
@@ -2008,8 +2012,8 @@ msgid ""
 "Warning: hosts/{host}/local.nix.example not found on branch '{branch}' — "
 "local.nix generation may fail."
 msgstr ""
-"चेतावनी: ब्रांच '{branch}' पर hosts/{host}/local.nix.example नहीं मिला — "
-"local.nix बनाना विफल हो सकता है।"
+"चेतावनी: ब्रांच '{branch}' पर hosts/{host}/local.nix.example नहीं मिला — local."
+"nix बनाना विफल हो सकता है।"
 
 #: src/roudix_installer/runner.py
 msgid "Copying the configuration…"
@@ -2443,6 +2447,22 @@ msgstr "बाधित — इंस्टॉलेशन अधूरा ह�
 #: src/roudix_installer/tui.py
 msgid "Aborted — nothing was changed."
 msgstr "रद्द किया गया — कुछ भी नहीं बदला गया।"
+
+#~ msgid ""
+#~ "This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
+#~ "used."
+#~ msgstr ""
+#~ "यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता: Cinnamon (X11) "
+#~ "इस्तेमाल होता है।"
+
+#~ msgid ""
+#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an "
+#~ "X11 session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false "
+#~ "in local.nix to choose another desktop anyway."
+#~ msgstr ""
+#~ "यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता, इसलिए Cinnamon "
+#~ "(X11 सत्र) इस्तेमाल होता है। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में roudix."
+#~ "desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Fedora कर्नेल (कुछ दर्ज करने की ज़रूरत नहीं)"

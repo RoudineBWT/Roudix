@@ -55,8 +55,8 @@
 | Bootloader | Limine (افتراضي) · systemd-boot |
 | Compositor | Niri (تبليط قابل للتمرير) · Hyprland (تبليط ديناميكي) · MangoWC · Umbriel (تبليط قابل للتمرير, أصلي في Noctalia) |
 | الواجهة الرسومية (shell) | Noctalia · Dux Shell · Caelestia |
-| بيئة سطح المكتب | KDE Plasma · GNOME · Cinnamon · COSMIC |
-| مدير تسجيل الدخول | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · DMS Greeter (DMS / Caelestia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon) · cosmic-greeter (COSMIC) |
+| بيئة سطح المكتب | KDE Plasma · GNOME · Cinnamon · Xfce · COSMIC |
+| مدير تسجيل الدخول | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · DMS Greeter (DMS / Caelestia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon / Xfce) · cosmic-greeter (COSMIC) |
 | الطرفية | قابل للضبط (Ghostty, Kitty, Alacritty, Foot, WezTerm, Konsole, Ptyxis, Velocitty) |
 | الصدفة (Shell) | Fish · Bash |
 | المتصفح | قابل للضبط (Brave, Helium, Ardia, Vivaldi, Firefox, LibreWolf, Chromium, Ungoogled Chromium, Chrome, Edge — Zen عبر `roudix.zen`) |
@@ -124,7 +124,7 @@ roudix/
     ├── system/                      # وحدات NixOS على مستوى النظام
     │   ├── desktop/                 # وحدة لكل بيئة سطح مكتب + إعدادات سطح المكتب المشتركة
     │   │   ├── default.nix          # roudix.desktop.type / .shell / .latest
-    │   │   ├── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic .nix
+    │   │   ├── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / xfce / cosmic .nix
     │   │   └── keyboard.nix · icon-theme.nix · desktop-integration.nix
     │   ├── boot/                    # مُحمِّل الإقلاع والنواة والمعالج
     │   │   └── boot.nix · secure-boot.nix · boot.local.nix (gitignored) · kernel.nix · cpu.nix · bootloader/
@@ -152,7 +152,7 @@ roudix/
         ├── gaming/                  # gaming-home.nix
         └── desktop/                 # مجلد لكل بيئة سطح مكتب، مرآة لـ modules/system/desktop/
             ├── default.nix          # يستورد الثمانية جميعها (كل واحد محمي بـ lib.mkIf)
-            └── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic
+            └── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / xfce / cosmic
 ```
 
 ---
