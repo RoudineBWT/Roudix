@@ -15,7 +15,7 @@
   # Old GPUs (hardware.myGpu = "amd-terascale" or "nouveau", NVIDIA legacy 470 / 390) run Wayland compositors poorly
   # or not at all: Cinnamon (X11) is forced there whatever the line above says. Set false to choose freely anyway.
   # roudix.desktop.forceCinnamonOnLegacyGpu = true;
-  # roudix.desktop.xfce.layout = "roudix";  # choose the layout of xfce between "classic" (the default xfce layout) or the "roudix"
+  # roudix.desktop.xfce.layout = "roudix";  # choose the layout of xfce between "classic" (the default xfce layout but with the roudix branding) or the "roudix" a mixte between windows 10 and 11 and dash-to-panel from gnome
 
   # ── Desktop shell ─────────────────────────────────────────────────────────
   # Only used when roudix.desktop.type = "niri", "hyprland", "mangowc" or "umbriel"
