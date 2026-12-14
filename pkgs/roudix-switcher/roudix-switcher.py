@@ -1367,13 +1367,18 @@ def wayland_poor_gpu_now() -> bool:
             and get_active_string_option("hardware.nvidiaLegacyBranch", "580") != "580")
 
 
-def offered_environments(current_de):
-    """ENVIRONMENTS, limited to roudix.desktop.switcherChoices when the host sets it."""
+def switcher_desktops() -> set:
+    """roudix.desktop.switcherChoices of this host (empty set = not limited)."""
     try:
         with open("/etc/roudix/switcher-desktops") as f:
-            allowed = set(f.read().split())
+            return set(f.read().split())
     except OSError:
-        allowed = set()
+        return set()
+
+
+def offered_environments(current_de):
+    """ENVIRONMENTS, limited to roudix.desktop.switcherChoices when the host sets it."""
+    allowed = switcher_desktops()
     if not allowed:
         return ENVIRONMENTS
     # The desktop in use stays listed, so the selection is always shown.
@@ -1750,11 +1755,19 @@ def set_de(de_id):
     try:
         with open(CONFIG_FILE) as f:
             content = f.read()
-        new = re.sub(
-            r'roudix\.desktop\.type\s*=\s*"[^"]*"',
-            f'roudix.desktop.type = "{de_id}"',
+        # Only a real (uncommented) line counts. A local.nix without one (the
+        # host's configuration.nix gives the default, e.g. nixie) gets it added.
+        new, found = re.subn(
+            r'^([ \t]*roudix\.desktop\.type[ \t]*=[ \t]*)"[^"]*"',
+            lambda m: f'{m.group(1)}"{de_id}"',
             content,
+            flags=re.M,
         )
+        if not found:
+            head, brace, tail = content.rpartition("}")
+            if not brace:
+                raise ValueError(f"no closing brace in {CONFIG_FILE}")
+            new = f'{head.rstrip()}\n  roudix.desktop.type = "{de_id}";\n{brace}{tail}'
         write_text_atomic(CONFIG_FILE, new)
         log.info("Configuration updated: desktop type set to '%s'.", de_id)
         return True
@@ -4329,7 +4342,9 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         # category -> [(widget, shown)]
         pages = {
             "desktop": [
-                (self.de_selector,     host_lists("roudix.desktop.type")),
+                # switcherChoices: the host offers a desktop choice even though
+                # its local.nix.example keeps the line "fixed" for the installer.
+                (self.de_selector,     host_lists("roudix.desktop.type") or bool(switcher_desktops())),
                 (self.shell_selector,  host_lists("roudix.desktop.shell")),
                 (self.scratchpad_row,  host_lists(*scratchpad_keys)),
                 (self.scratchpad_note, host_lists(*scratchpad_keys)),
