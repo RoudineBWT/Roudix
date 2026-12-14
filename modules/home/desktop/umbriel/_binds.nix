@@ -229,6 +229,11 @@ in
     "Mod+Shift+P" = "dpms-off";
     "Mod+Shift+Alt+P" = "dpms-on";
     "Mod+O" = { action = "overview-toggle"; repeat = false; };
+    # Window spread overview (umbriel 653d790); settings in _general.nix.
+    "Mod+Shift+O" = { action = "overview-toggle spread"; repeat = false; };
+    # Swap the active workspace's windows with position 3, keeping layouts
+    # (umbriel 80e7795). Repeat per index as needed.
+    # "Mod+Shift+Alt+3" = "workspace-swap --index 3";
   }
   # ─── Scratchpad ───
   # scratchpadApps=false: implicit "default" scratchpad (no [[scratchpad]]

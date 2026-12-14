@@ -8,6 +8,10 @@
   input = {
     # middle_click_paste left at its default (true).
 
+    # Drag a tiled window's border / gap / outer edge to resize it, no modifier
+    # (umbriel c03b5af). Double-click a gap to equalize the neighbours.
+    tiled_edge_resize = true;
+
     keyboard = {
       layout = osConfig.roudix.keyboardLayout;
       variant = osConfig.roudix.keyboardVariant;
@@ -40,6 +44,12 @@
       # windows over a tiled browser). false = hover only focuses; clicks,
       # keybinds and activation still raise.
       hover_raises = false;
+      # Opt-in (umbriel 2b933e2 / 3f05864):
+      # hover_raise_delay_ms = 500; # focus at once, raise only after 500 ms over the window
+      # refocus_raises (default true): same logic as hover_raises = false above —
+      # a workspace/output switch or a closed floating window refocuses the
+      # window below without raising it over the floating ones.
+      refocus_raises = false;
     };
 
     # `input.window_snapping` is gone (umbriel b95c1ae): edge/corner drop zones
@@ -57,7 +67,9 @@
     };
 
     # ── Opt-in (off by default in Umbriel, uncomment to try) ─────────────────
-    # tiled_edge_resize = true;        # drag a tiled window's border/gap to resize it, no modifier
+    # (tiled_edge_resize is enabled above.)
+    # x11_input_allow = true;          # let any X11 app control the desktop without a prompt (umbriel 7964e21)
+    # touch.map_to_output = "eDP-1";   # confine touch input to one display
     # mod_right_double_click = "maximize"; # 2nd Mod+right-click toggles maximize
     # window_drag_toggle = "floating"; # other mouse button during a drag: tile <-> float
     # keyboard.options = "caps:escape"; # XKB options (see `xkbcli list`)
