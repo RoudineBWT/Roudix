@@ -297,6 +297,10 @@ let
   # Umbriel-only key, kept out of the shared templates.
   compositorDefaults = lib.optionalAttrs (desktopType == "umbriel") {
     shell.umbriel_audio_provider_enabled = true;
+    # Overview: start typing to open the launcher, and close the overview when an app
+    # is launched from it (see docs.noctalia.dev/noctalia/compositor-settings/umbriel).
+    shell.umbriel_overview_type_to_launch_enabled = true;
+    shell.umbriel_overview_close_on_launch_enabled = true;
   };
 
   defaults = lib.recursiveUpdate

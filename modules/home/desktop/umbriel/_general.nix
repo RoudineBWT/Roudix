@@ -62,6 +62,11 @@ in
     SDL_VIDEODRIVER = "wayland";
   };
 
+  # Laptop panel: take it out of the desktop while the lid is closed (opt-in).
+  # events = {
+  #   lid_close = "umbriel msg output-disable eDP-1";
+  #   lid_open = "umbriel msg output-enable eDP-1";
+  # };
   workspaces.back_and_forth = true; # niri: workspace-auto-back-and-forth
 
   # ── Overview (Mod+O) ──────────────────────────────────────────

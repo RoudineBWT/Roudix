@@ -31,6 +31,9 @@
       # focuses it; a still pointer never steals focus). "always" would also
       # refocus under a still pointer after layout changes.
       follows_mouse = "sloppy"; # niri: focus-follows-mouse
+      # niri: max-scroll-amount "0%": hovering a window that is only partly visible
+      # does not scroll the strip to reveal it (only fully visible windows take focus).
+      follows_mouse_max_scroll = 0.0;
       # hover_raises (umbriel e57420b): by default hovering a window with
       # follows_mouse also RAISES it, so sweeping the pointer over a larger
       # window underneath buries the one above (the floating ghostty / chat
@@ -53,6 +56,12 @@
       max_speed = 1500.0; # px/s at the outer edge
     };
 
+    # ── Opt-in (off by default in Umbriel, uncomment to try) ─────────────────
+    # tiled_edge_resize = true;        # drag a tiled window's border/gap to resize it, no modifier
+    # mod_right_double_click = "maximize"; # 2nd Mod+right-click toggles maximize
+    # window_drag_toggle = "floating"; # other mouse button during a drag: tile <-> float
+    # keyboard.options = "caps:escape"; # XKB options (see `xkbcli list`)
+    # keyboard.track_layout = "window"; # remember the layout per window
     cursor = {
       theme = roudix-cursor.themeName; # misc.kdl: cursor { xcursor-theme ... }
       size = 24;
@@ -64,6 +73,8 @@
       # direct_scanout, see _output.nix), set this to false: the cursor is then
       # composited into the render (slight extra GPU cost, no stuck cursor).
       hardware_cursor = true;
+      # follows_focus = true;  # the pointer jumps to the window focused from the keyboard
+      # warp_on_open = true;   # ... and to a new window that takes focus as it opens
     };
   };
   };
