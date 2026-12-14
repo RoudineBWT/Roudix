@@ -1224,3 +1224,17 @@ msgstr ""
 "注意：此显卡运行 Wayland 合成器效果很差或完全无法运行：只有 Cinnamon 和 Xfce（X11）可用，其他任何 "
 "roudix.desktop.type 都会变为 Cinnamon（设置 roudix.desktop.forceCinnamonOnLegacyGpu"
 " = false 可关闭此行为）"
+
+msgid "The shortcut table is frozen (a default shortcut was deleted or moved): new default shortcuts added to the repo won't reach you any more (“Reset everything” to go back)."
+msgstr "快捷键表已被冻结（默认快捷键被删除或移动）：添加到仓库的新默认快捷键将不再同步给你（点击“全部重置”可恢复）。"
+
+msgid ""
+"a add · e edit · d delete · r reset everything\n"
+"Only your changes (✎) are stored. Deleting or moving a default shortcut freezes the whole table (r to go back)."
+msgstr ""
+"a 添加 · e 编辑 · d 删除 · r 全部重置\n"
+"仅保存你所做的修改（✎）。删除或移动默认快捷键会冻结整个表（按 r 可恢复）。"
+
+msgid "{label}: only the shortcuts you change or add are stored (✎ = changed by you), the rest keeps following the repo. Deleting or moving a default shortcut freezes the whole table."
+msgstr "{label}：仅保存你修改或添加的快捷键（✎ = 由你修改），其余快捷键继续跟随仓库。删除或移动默认快捷键会冻结整个表。"
+

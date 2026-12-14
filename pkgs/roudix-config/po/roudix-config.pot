@@ -281,6 +281,21 @@ msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr ""
 
 #: roudix-config-gui.py
+msgid ""
+"The shortcut table is frozen (a default shortcut was deleted or moved): new "
+"default shortcuts added to the repo won't reach you any more (“Reset "
+"everything” to go back)."
+msgstr ""
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"{label}: only the shortcuts you change or add are stored (✎ = changed by "
+"you), the rest keeps following the repo. Deleting or moving a default "
+"shortcut freezes the whole table."
+msgstr ""
+
+#: roudix-config-gui.py
 #, python-brace-format
 msgid ""
 "{label}: you can change a shortcut's action or add new ones (✎ = changed by "
@@ -584,6 +599,13 @@ msgid ""
 msgstr ""
 
 #: roudix-config.py
+msgid ""
+"a add · e edit · d delete · r reset everything\n"
+"Only your changes (✎) are stored. Deleting or moving a default shortcut "
+"freezes the whole table (r to go back)."
+msgstr ""
+
+#: roudix-config.py
 #, python-brace-format
 msgid ""
 "a add · e change the action · r reset everything\n"
@@ -653,7 +675,7 @@ msgstr ""
 msgid "dynamic"
 msgstr ""
 
-#: roudix-config.py
+#: roudix-config.py roudix_config_core.py
 #, python-brace-format
 msgid "{label}: deleting a default shortcut is done in the File tab."
 msgstr ""

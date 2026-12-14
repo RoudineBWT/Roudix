@@ -1378,3 +1378,17 @@ msgstr ""
 "nota: esta GPU ejecuta mal o nada los compositores Wayland: solo funcionan "
 "Cinnamon y Xfce (X11), cualquier otro roudix.desktop.type pasa a ser "
 "Cinnamon (roudix.desktop.forceCinnamonOnLegacyGpu = false para desactivarlo)"
+
+msgid "The shortcut table is frozen (a default shortcut was deleted or moved): new default shortcuts added to the repo won't reach you any more (“Reset everything” to go back)."
+msgstr "La tabla de atajos está congelada (se eliminó o movió un atajo predeterminado): los nuevos atajos predeterminados que se añadan al repositorio ya no te llegarán («Restablecer todo» para volver)."
+
+msgid ""
+"a add · e edit · d delete · r reset everything\n"
+"Only your changes (✎) are stored. Deleting or moving a default shortcut freezes the whole table (r to go back)."
+msgstr ""
+"a añadir · e editar · d eliminar · r restablecer todo\n"
+"Solo se guardan tus cambios (✎). Eliminar o mover un atajo predeterminado congela toda la tabla (r para volver)."
+
+msgid "{label}: only the shortcuts you change or add are stored (✎ = changed by you), the rest keeps following the repo. Deleting or moving a default shortcut freezes the whole table."
+msgstr "{label}: solo se guardan los atajos que cambias o añades (✎ = cambiado por ti); el resto sigue al repositorio. Eliminar o mover un atajo predeterminado congela toda la tabla."
+
