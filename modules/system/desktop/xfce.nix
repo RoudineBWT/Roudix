@@ -179,6 +179,22 @@ in
     # Where Roudix-Xfce (and the xfwm4 themes) are looked up.
     environment.pathsToLink = [ "/share/themes" ];
 
+    # Dark by default for the GTK4 / libadwaita apps (Customizer, Store…):
+    # they ignore the GTK theme below and ask the settings portal, which is
+    # xdg-desktop-portal-xapp (org.x.apps.portal) on Xfce, else the GNOME key.
+    # System dconf DEFAULTS: a user's own choice wins.
+    programs.dconf.profiles.user.databases = [
+      {
+        settings = {
+          "org/x/apps/portal".color-scheme = "prefer-dark";
+          "org/gnome/desktop/interface" = {
+            color-scheme = "prefer-dark";
+            gtk-theme    = "Roudix-Xfce";
+          };
+        };
+      }
+    ];
+
     services.blueman.enable = lib.mkDefault config.hardware.bluetooth.enable;
 
     environment.systemPackages = [
