@@ -1367,6 +1367,19 @@ def wayland_poor_gpu_now() -> bool:
             and get_active_string_option("hardware.nvidiaLegacyBranch", "580") != "580")
 
 
+def offered_environments(current_de):
+    """ENVIRONMENTS, limited to roudix.desktop.switcherChoices when the host sets it."""
+    try:
+        with open("/etc/roudix/switcher-desktops") as f:
+            allowed = set(f.read().split())
+    except OSError:
+        allowed = set()
+    if not allowed:
+        return ENVIRONMENTS
+    # The desktop in use stays listed, so the selection is always shown.
+    return [e for e in ENVIRONMENTS if e["id"] in allowed or e["id"] == current_de]
+
+
 def get_current_de():
     de = get_configured_de()
     if wayland_poor_gpu_now() and de not in ("cinnamon", "xfce"):
@@ -2859,7 +2872,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         self.de_selector = SelectorGroup(
             tr("Desktop environment"),
-            ENVIRONMENTS,
+            offered_environments(current_de),
             current_de,
             dark,
         )

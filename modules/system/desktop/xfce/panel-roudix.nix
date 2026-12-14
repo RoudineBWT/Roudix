@@ -40,14 +40,14 @@ in
           <property name="position" type="string" value="p=8;x=0;y=0"/>
           <property name="position-locked" type="bool" value="true"/>
           <property name="length" type="uint" value="100"/>
-          <property name="size" type="uint" value="48"/>
-          <property name="icon-size" type="uint" value="24"/>
-          <!-- Roudix surface colour (#14100D) -->
+          <property name="size" type="uint" value="40"/>
+          <property name="icon-size" type="uint" value="22"/>
+          <!-- Roudix surface-variant colour (#211A15) -->
           <property name="background-style" type="uint" value="1"/>
           <property name="background-rgba" type="array">
-            <value type="double" value="0.078431"/>
-            <value type="double" value="0.062745"/>
-            <value type="double" value="0.050980"/>
+            <value type="double" value="0.129412"/>
+            <value type="double" value="0.101961"/>
+            <value type="double" value="0.082353"/>
             <value type="double" value="1.000000"/>
           </property>
           <property name="plugin-ids" type="array">
@@ -69,7 +69,7 @@ in
         <property name="plugin-3" type="string" value="docklike"/>
         ${separator 4}
         <property name="plugin-5" type="string" value="systray">
-          <property name="square-icons" type="bool" value="true"/>
+          <property name="square-icons" type="bool" value="false"/>
         </property>
         <property name="plugin-6" type="string" value="pulseaudio"/>
         <property name="plugin-7" type="string" value="power-manager-plugin"/>
@@ -86,7 +86,7 @@ in
     [user]
     pinned=${builtins.concatStringsSep "" (map (a: "${strip a};") apps)}
     forceIconSize=true
-    iconSize=32
+    iconSize=28
     indicatorColorFromTheme=true
   '';
 }

@@ -59,6 +59,13 @@ in
       then "cinnamon"
       else type;
   };
+  # Read by roudix-switcher. Only what the app OFFERS: roudix.desktop.type
+  # itself is not restricted (local.nix can still name any desktop).
+  options.roudix.desktop.switcherChoices = lib.mkOption {
+    description = "Desktops offered by roudix-switcher on this host. Empty: all of them.";
+    type = lib.types.listOf (lib.types.enum [ "niri" "gnome" "kde" "cinnamon" "xfce" "cosmic" "hyprland" "mangowc" "umbriel" ]);
+    default = [ ];
+  };
   # ── Desktop shell option ─────────────────────────────────────────────────
   options.roudix.desktop.shell = lib.mkOption {
     description = "Shell/bar stack for Wayland compositors (niri, hyprland,mangowc). Set in local.nix.";
@@ -91,6 +98,11 @@ in
   };
 
   config = lib.mkMerge [
+    (lib.mkIf (cfg.switcherChoices != [ ]) {
+      environment.etc."roudix/switcher-desktops".text =
+        lib.concatStringsSep " " cfg.switcherChoices + "\n";
+    })
+
     # Greeters: package from nixpkgs unless the shell asked for the latest.
     (lib.mkIf (dp.useNixpkgs "noctalia") {
       services.displayManager.noctalia-greeter.package = pkgs.noctalia-greeter;
