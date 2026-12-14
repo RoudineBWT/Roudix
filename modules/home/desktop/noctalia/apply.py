@@ -217,6 +217,11 @@ def heal_plugin_caches():
     delete the clone (Noctalia clones it again on the next start)."""
     if not os.path.isdir(PLUGIN_SOURCES_DIR):
         return
+    if shutil.which("git") is None:
+        # Home Manager's activation PATH has no git. Without it git_origin() would report
+        # "no origin" for every clone and we would delete healthy ones: do nothing instead.
+        log("plugin caches: git not found in PATH, check skipped")
+        return
     known = {s["name"]: s["location"] for s in declared_sources() + plugin_sources(load_toml(SETTINGS))
              if usable_source(s)}
     for name in sorted(os.listdir(PLUGIN_SOURCES_DIR)):

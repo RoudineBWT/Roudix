@@ -338,7 +338,18 @@ let
       doCheck = false;
     }
     (builtins.readFile ./apply.py);
-  applyBin = "${apply}/bin/roudix-noctalia-apply";
+  # Home Manager's activation runs with a minimal PATH (no git): apply.py shells out to
+  # git to repair plugin-source clones, so give it one.
+  applyWrapped = pkgs.symlinkJoin {
+    name = "roudix-noctalia-apply";
+    paths = [ apply ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/roudix-noctalia-apply \
+        --prefix PATH : ${lib.makeBinPath [ pkgs.git ]}
+    '';
+  };
+  applyBin = "${applyWrapped}/bin/roudix-noctalia-apply";
 in
 {
   options.roudix.noctalia = {

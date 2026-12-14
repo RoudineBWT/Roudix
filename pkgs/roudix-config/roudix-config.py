@@ -29,6 +29,7 @@ for _p in (_here.parent / "lib" / "roudix-config", _here):  # package layout, th
     sys.path.insert(0, str(_p))
 from roudix_config_core import *  # noqa: F401,F403  (shared logic)
 from roudix_config_core import _collect, _run_json  # noqa: F401
+from roudix_config_core import edit_bind as edit_bind_override, delete_bind as delete_bind_override  # noqa: F401
 from roudix_config_backends import GROUPS, _coerce_setting  # noqa: E402
 
 # ───────────────────────── TUI ─────────────────────────
@@ -433,7 +434,11 @@ def make_app():
                     yield Static(tr("e edit (resolution, scale, rotation, position{names}) · r back to the output's defaults").format(names=(tr(", workspace names") if B.workspace_names else "")), classes="hint")
                 with TabPane(tr("Shortcuts"), id="t-binds"):
                     yield DataTable(id="binds", cursor_type="row")
-                    if B.binds_mode == "keys":
+                    if B.binds_mode == "keys" and B.binds_table_fallback:
+                        hint = tr("a add · e edit · d delete · r reset everything\n"
+                                 "Only your changes (✎) are stored. Deleting or moving a default shortcut "
+                                 "freezes the whole table (r to go back).")
+                    elif B.binds_mode == "keys":
                         hint = tr("a add · e change the action · r reset everything\n{label}: moving or "
                                 "deleting a default shortcut is done in the File tab. ✎ = changed by you.").format(label=B.label)
                     else:
@@ -502,9 +507,9 @@ def make_app():
         def render_binds(self) -> None:
             t = self.query_one("#binds", DataTable); t.clear()
             B = backend()
-            mine = get_overrides(self.data).get("keybinds") or {}
+            mine = changed_bind_keys(get_overrides(self.data))
             for k, v in self.binds().items():
-                t.add_row(k + ("  ✎" if B.binds_mode == "keys" and k in mine else ""), bind_action(v), key=k)
+                t.add_row(k + ("  ✎" if k in mine else ""), bind_action(v), key=k)
 
         @staticmethod
         def show_value(sp, v, changed: bool) -> str:
@@ -575,8 +580,11 @@ def make_app():
                     return
                 k = self.cursor_key("#binds")
                 if k:
-                    table = self.binds(); table.pop(k, None)
-                    save_binds_override(table); self.reload()
+                    try:
+                        delete_bind_override(k)
+                    except ValueError as e:
+                        self.status(str(e)); return
+                    self.reload()
                     self.render_binds()
                     self.status(tr("{k} deleted — rebuild required.").format(k=k))
 
@@ -692,13 +700,10 @@ def make_app():
                 if res:
                     k, a = res
                     try:
-                        new = set_bind(table, k, a, old_key=key)
+                        edit_bind_override(k, a, old_key=key)
                     except ValueError as e:
                         self.status(str(e)); return
-                    if B.binds_mode == "keys":           # only what differs from the live config is kept
-                        live = effective_binds(self.live(), {})
-                        new = {kk: vv for kk, vv in new.items() if live.get(kk) != vv}
-                    save_binds_override(new); self.reload(); self.render_binds()
+                    self.reload(); self.render_binds()
                     self.status(tr("{k} → {a} saved — rebuild required.").format(k=k, a=a))
             self.push_screen(BindForm(key or "", action, known), done)
 
