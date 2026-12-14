@@ -36,6 +36,7 @@ from roudix_config_core import (  # noqa: E402
     list_outputs, list_outputs_full, list_windows, load_data, load_live, load_seen, nix_parse_check,
     placement_label, remember_windows, reset_override, rule_preview, rule_summary, save_binds_override,
     save_data, save_output_override, set_bind,
+    changed_bind_keys, delete_bind as delete_bind_override, edit_bind as edit_bind_override, binds_frozen,
 )
 from roudix_config_core import (  # noqa: E402
     effective_settings, reset_setting, set_setting_override, settings_catalog, spawn_rebuild,
@@ -1009,9 +1010,16 @@ class ConfigWindow(Adw.ApplicationWindow):
     def binds_hint() -> str:
         B = backend()
         if B.binds_mode == "keys":
+            if B.binds_table_fallback:
+                frozen = binds_frozen(get_overrides(load_data()))
+                if frozen:
+                    return tr("The shortcut table is frozen (a default shortcut was deleted or moved): new default "
+                              "shortcuts added to the repo won't reach you any more (“Reset everything” to go back).")
+                return tr("{label}: only the shortcuts you change or add are stored (✎ = changed by you), the rest keeps "
+                          "following the repo. Deleting or moving a default shortcut freezes the whole table.").format(label=B.label)
             return tr("{label}: you can change a shortcut's action or add new ones (✎ = "
-                    "changed by you). Moving or deleting a default shortcut is done in the "
-                    "File tab.").format(label=B.label)
+                    "changed by you). Moving or deleting a default shortcut is done in the File "
+                    "tab.").format(label=B.label)
         return tr("Once you change anything, the shortcut table is frozen: new default shortcuts added to the repo "
                  "won't reach you any more (“Reset everything” to go back).")
 
@@ -1265,9 +1273,9 @@ class ConfigWindow(Adw.ApplicationWindow):
         clear(self.binds_list)
         B = backend()
         self._bind_rows: list[tuple[str, Adw.ActionRow]] = []
-        mine = get_overrides(self.data).get("keybinds") or {}
+        mine = changed_bind_keys(get_overrides(self.data))
         for k, v in self.binds().items():
-            title = k + ("  ✎" if B.binds_mode == "keys" and k in mine else "")
+            title = k + ("  ✎" if k in mine else "")
             r = self.row(title, bind_action(v), lambda k=k: self.edit_bind(k),
                          (lambda k=k: self.delete_bind(k)) if B.can_delete_binds else None)
             self.binds_list.append(r)
@@ -1350,14 +1358,10 @@ class ConfigWindow(Adw.ApplicationWindow):
         def done(res):
             k, a = res
             try:
-                new = set_bind(table, k, a, old_key=key)
+                edit_bind_override(k, a, old_key=key)
             except ValueError as e:
                 self.toast(str(e))
                 return
-            if B.binds_mode == "keys":              # only what differs from the live config is kept
-                live = effective_binds(self.live(), {})
-                new = {kk: vv for kk, vv in new.items() if live.get(kk) != vv}
-            save_binds_override(new)
             self.reload()
             self.render_binds()
             self.toast(tr("{k} → {a} saved — rebuild required.").format(k=k, a=a))
@@ -1366,9 +1370,11 @@ class ConfigWindow(Adw.ApplicationWindow):
     def delete_bind(self, key) -> None:
         if self.blocked():
             return
-        table = self.binds()
-        table.pop(key, None)
-        save_binds_override(table)
+        try:
+            delete_bind_override(key)
+        except ValueError as e:
+            self.toast(str(e))
+            return
         self.reload()
         self.render_binds()
         self.toast(tr("{key} deleted — rebuild required.").format(key=key))

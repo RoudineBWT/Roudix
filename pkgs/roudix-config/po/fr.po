@@ -291,6 +291,27 @@ msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "Lance `nh os switch` dans un terminal (applique tes changements)"
 
 #: roudix-config-gui.py
+msgid ""
+"The shortcut table is frozen (a default shortcut was deleted or moved): new "
+"default shortcuts added to the repo won't reach you any more (“Reset "
+"everything” to go back)."
+msgstr ""
+"La table de raccourcis est figée (un raccourci par défaut a été supprimé ou "
+"déplacé) : les nouveaux raccourcis par défaut du dépôt n'arriveront plus "
+"(« Tout remettre par défaut » pour revenir)."
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"{label}: only the shortcuts you change or add are stored (✎ = changed by "
+"you), the rest keeps following the repo. Deleting or moving a default "
+"shortcut freezes the whole table."
+msgstr ""
+"{label} : seuls les raccourcis que tu modifies ou ajoutes sont enregistrés "
+"(✎ = modifié par toi), le reste continue de suivre le dépôt. Supprimer ou "
+"déplacer un raccourci par défaut fige toute la table."
+
+#: roudix-config-gui.py
 #, python-brace-format
 msgid ""
 "{label}: you can change a shortcut's action or add new ones (✎ = changed by "
@@ -614,6 +635,16 @@ msgstr ""
 "valeurs par défaut de la sortie"
 
 #: roudix-config.py
+msgid ""
+"a add · e edit · d delete · r reset everything\n"
+"Only your changes (✎) are stored. Deleting or moving a default shortcut "
+"freezes the whole table (r to go back)."
+msgstr ""
+"a ajouter · e modifier · d supprimer · r tout remettre par défaut\n"
+"Seules tes modifications (✎) sont enregistrées. Supprimer ou déplacer un "
+"raccourci par défaut fige toute la table (r pour revenir)."
+
+#: roudix-config.py
 #, python-brace-format
 msgid ""
 "a add · e change the action · r reset everything\n"
@@ -693,7 +724,7 @@ msgstr "valeur"
 msgid "dynamic"
 msgstr "dynamiques"
 
-#: roudix-config.py
+#: roudix-config.py roudix_config_core.py
 #, python-brace-format
 msgid "{label}: deleting a default shortcut is done in the File tab."
 msgstr ""

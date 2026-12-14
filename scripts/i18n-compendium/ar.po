@@ -1324,3 +1324,17 @@ msgstr ""
 "إطلاقًا: فقط Cinnamon وXfce ‏(X11) يعملان، وأي قيمة أخرى لـ "
 "roudix.desktop.type تصبح Cinnamon ‏(roudix.desktop.forceCinnamonOnLegacyGpu "
 "= false لتعطيل ذلك)"
+
+msgid "The shortcut table is frozen (a default shortcut was deleted or moved): new default shortcuts added to the repo won't reach you any more (“Reset everything” to go back)."
+msgstr "جدول الاختصارات مجمَّد (حُذف اختصار افتراضي أو نُقل): لن تصلك الاختصارات الافتراضية الجديدة المضافة إلى المستودع بعد ذلك (استخدم «إعادة تعيين الكل» للعودة)."
+
+msgid ""
+"a add · e edit · d delete · r reset everything\n"
+"Only your changes (✎) are stored. Deleting or moving a default shortcut freezes the whole table (r to go back)."
+msgstr ""
+"a إضافة · e تعديل · d حذف · r إعادة تعيين الكل\n"
+"تُحفظ تغييراتك فقط (✎). حذف اختصار افتراضي أو نقله يجمّد الجدول كاملًا (r للعودة)."
+
+msgid "{label}: only the shortcuts you change or add are stored (✎ = changed by you), the rest keeps following the repo. Deleting or moving a default shortcut freezes the whole table."
+msgstr "{label}: تُحفظ فقط الاختصارات التي تغيّرها أو تضيفها (✎ = غيّرتَه أنت)، ويستمر الباقي في اتباع المستودع. حذف اختصار افتراضي أو نقله يجمّد الجدول كاملًا."
+

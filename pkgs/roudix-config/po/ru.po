@@ -94,7 +94,9 @@ msgstr "Непрозрачность: число от 0 до 1"
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
 "applied by “Save” then “Rebuild”."
-msgstr "Перетаскивайте экраны, чтобы расположить их (они прилипают к краям друг друга). Изменения применяются кнопкой «Сохранить», затем «Rebuild»."
+msgstr ""
+"Перетаскивайте экраны, чтобы расположить их (они прилипают к краям друг "
+"друга). Изменения применяются кнопкой «Сохранить», затем «Rebuild»."
 
 #: roudix-config-gui.py
 msgid "Unsaved changes"
@@ -122,7 +124,8 @@ msgstr "Свой режим (2560x1440@144)"
 
 #: roudix-config-gui.py
 msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
-msgstr "1× = без масштабирования. Поддерживаются дробные значения (1,25; 1,5…)."
+msgstr ""
+"1× = без масштабирования. Поддерживаются дробные значения (1,25; 1,5…)."
 
 #: roudix-config-gui.py
 msgid "Scale"
@@ -164,7 +167,9 @@ msgstr "FreeSync / G-Sync (монитор должен это поддержив
 msgid ""
 "In logical pixels, from the top-left corner. Drag the screens above, or type "
 "exact values here."
-msgstr "В логических пикселях от верхнего левого угла. Перетаскивайте экраны выше или введите точные значения здесь."
+msgstr ""
+"В логических пикселях от верхнего левого угла. Перетаскивайте экраны выше "
+"или введите точные значения здесь."
 
 #: roudix-config-gui.py
 msgid "Position"
@@ -199,7 +204,8 @@ msgstr "По умолчанию"
 #: roudix-config-gui.py
 msgid ""
 "Not detected — the compositor must be running. Use the custom mode below."
-msgstr "Не обнаружено — композитор должен быть запущен. Используйте свой режим ниже."
+msgstr ""
+"Не обнаружено — композитор должен быть запущен. Используйте свой режим ниже."
 
 #: roudix-config-gui.py roudix-config.py
 #, python-brace-format
@@ -282,6 +288,27 @@ msgstr "Rebuild"
 #: roudix-config-gui.py
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "Запускает `nh os switch` в терминале (применяет ваши изменения)"
+
+#: roudix-config-gui.py
+msgid ""
+"The shortcut table is frozen (a default shortcut was deleted or moved): new "
+"default shortcuts added to the repo won't reach you any more (“Reset "
+"everything” to go back)."
+msgstr ""
+"Таблица сочетаний заморожена (стандартное сочетание было удалено или "
+"перемещено): новые стандартные сочетания, добавленные в репозиторий, до вас "
+"больше не дойдут («Сбросить всё», чтобы вернуться)."
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"{label}: only the shortcuts you change or add are stored (✎ = changed by "
+"you), the rest keeps following the repo. Deleting or moving a default "
+"shortcut freezes the whole table."
+msgstr ""
+"{label}: сохраняются только сочетания, которые вы изменили или добавили (✎ = "
+"изменено вами), остальные продолжают следовать репозиторию. Удаление или "
+"перемещение стандартного сочетания замораживает всю таблицу."
 
 #: roudix-config-gui.py
 #, python-brace-format
@@ -604,7 +631,19 @@ msgstr ", имена workspace"
 msgid ""
 "e edit (resolution, scale, rotation, position{names}) · r back to the "
 "output's defaults"
-msgstr "e изменить (разрешение, масштаб, поворот, положение{names}) · r вернуть значения выхода по умолчанию"
+msgstr ""
+"e изменить (разрешение, масштаб, поворот, положение{names}) · r вернуть "
+"значения выхода по умолчанию"
+
+#: roudix-config.py
+msgid ""
+"a add · e edit · d delete · r reset everything\n"
+"Only your changes (✎) are stored. Deleting or moving a default shortcut "
+"freezes the whole table (r to go back)."
+msgstr ""
+"a добавить · e изменить · d удалить · r сбросить всё\n"
+"Сохраняются только ваши изменения (✎). Удаление или перемещение стандартного "
+"сочетания замораживает всю таблицу (r — вернуться)."
 
 #: roudix-config.py
 #, python-brace-format
@@ -685,7 +724,7 @@ msgstr "значение"
 msgid "dynamic"
 msgstr "динамические"
 
-#: roudix-config.py
+#: roudix-config.py roudix_config_core.py
 #, python-brace-format
 msgid "{label}: deleting a default shortcut is done in the File tab."
 msgstr ""

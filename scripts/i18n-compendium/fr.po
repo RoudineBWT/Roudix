@@ -616,3 +616,17 @@ msgstr ""
 "seuls Cinnamon et Xfce (X11) fonctionnent, tout autre roudix.desktop.type "
 "devient Cinnamon (roudix.desktop.forceCinnamonOnLegacyGpu = false pour "
 "désactiver)"
+
+msgid "The shortcut table is frozen (a default shortcut was deleted or moved): new default shortcuts added to the repo won't reach you any more (“Reset everything” to go back)."
+msgstr "La table de raccourcis est figée (un raccourci par défaut a été supprimé ou déplacé) : les nouveaux raccourcis par défaut du dépôt n'arriveront plus (« Tout remettre par défaut » pour revenir)."
+
+msgid ""
+"a add · e edit · d delete · r reset everything\n"
+"Only your changes (✎) are stored. Deleting or moving a default shortcut freezes the whole table (r to go back)."
+msgstr ""
+"a ajouter · e modifier · d supprimer · r tout remettre par défaut\n"
+"Seules tes modifications (✎) sont enregistrées. Supprimer ou déplacer un raccourci par défaut fige toute la table (r pour revenir)."
+
+msgid "{label}: only the shortcuts you change or add are stored (✎ = changed by you), the rest keeps following the repo. Deleting or moving a default shortcut freezes the whole table."
+msgstr "{label} : seuls les raccourcis que tu modifies ou ajoutes sont enregistrés (✎ = modifié par toi), le reste continue de suivre le dépôt. Supprimer ou déplacer un raccourci par défaut fige toute la table."
+

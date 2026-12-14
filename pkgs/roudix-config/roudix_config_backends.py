@@ -652,6 +652,11 @@ class Backend:
     features = frozenset({"rules", "screens", "binds"})
     workspace_names = False    # can the app rename workspaces?
     binds_mode = "table"       # "table": whole table replaced · "keys": per-key overrides only
+    binds_diff_key = "keybinds"        # overrides.<key> holding ONLY the changed/added binds ("keys" mode)
+    binds_table_key = "keybinds"       # overrides.<key> holding the COMPLETE table (frozen)
+    binds_table_fallback = False       # "keys" mode: may promote to a complete table when a
+                                       # default bind is moved/deleted (Nix can't delete a key
+                                       # from a merged attrset, only replace the whole table)
     can_delete_binds = True
     can_move_binds = True
     modifiers = ["Mod", "Super", "Ctrl", "Alt", "Shift"]
@@ -779,6 +784,10 @@ class Umbriel(Backend):
     custom_name = "umbriel-custom.nix"
     label = "Umbriel"
     workspace_names = True
+    binds_mode = "keys"
+    binds_diff_key = "keybinds_set"    # per-key mkForce: only what the user changed/added
+    binds_table_key = "keybinds"       # legacy / fallback: complete table (mkForce on all)
+    binds_table_fallback = True
     capture_choices = (True, False)
     # "fullscreen" is the value the repo uses; "on"/"off" follow the same naming
     vrr_choices = ("off", "on", "fullscreen")
@@ -791,13 +800,19 @@ class Umbriel(Backend):
       {{
         # window_rule: appended AFTER the repo's rules (Umbriel applies the last match).
         # overrides.output: per-output keys replacing the repo's (mkForce per leaf).
-        # overrides.keybinds: the COMPLETE table replacing the repo's one.
+        # overrides.keybinds_set: ONLY the binds you changed/added (one mkForce per key);
+        #   everything else keeps following the repo's defaults.
+        # overrides.keybinds: the COMPLETE table replacing the repo's one (only written when
+        #   a default bind is deleted or moved: Nix can't remove a key from a merged attrset).
         # native.settings: the Settings tab (one mkForce per changed key).
         programs.umbriel.settings = lib.mkMerge [
           (lib.mkAfter {{ window_rule = data.window_rule or [ ]; }})
           (lib.optionalAttrs (n ? settings) (lib.mapAttrsRecursive (_: lib.mkForce) n.settings))
           (lib.optionalAttrs (ov ? output) {{
             output = lib.mapAttrsRecursive (_: lib.mkForce) ov.output;
+          }})
+          (lib.optionalAttrs (ov ? keybinds_set) {{
+            keybinds = lib.mapAttrs (_: lib.mkForce) ov.keybinds_set;
           }})
           (lib.optionalAttrs (ov ? keybinds) {{ keybinds = lib.mkForce ov.keybinds; }})
         ];
@@ -847,9 +862,11 @@ class Umbriel(Backend):
         return out
 
     def effective_binds(self, live: dict, ov: dict) -> dict:
-        if isinstance(ov.get("keybinds"), dict):
+        if isinstance(ov.get("keybinds"), dict):          # complete (frozen) table
             return json.loads(json.dumps(ov["keybinds"]))
-        return json.loads(json.dumps(live.get("keybinds") or {}))
+        table = json.loads(json.dumps(live.get("keybinds") or {}))
+        table.update(json.loads(json.dumps(ov.get("keybinds_set") or {})))
+        return table
 
     def set_bind(self, table: dict, key: str, action: str, old_key: str | None = None) -> dict:
         self.validate_bind(key, action)

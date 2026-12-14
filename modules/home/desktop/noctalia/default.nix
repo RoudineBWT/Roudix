@@ -297,6 +297,10 @@ let
   # Umbriel-only key, kept out of the shared templates.
   compositorDefaults = lib.optionalAttrs (desktopType == "umbriel") {
     shell.umbriel_audio_provider_enabled = true;
+    # Overview: start typing to open the launcher, and close the overview when an app
+    # is launched from it (see docs.noctalia.dev/noctalia/compositor-settings/umbriel).
+    shell.umbriel_overview_type_to_launch_enabled = true;
+    shell.umbriel_overview_close_on_launch_enabled = true;
   };
 
   defaults = lib.recursiveUpdate
@@ -338,7 +342,18 @@ let
       doCheck = false;
     }
     (builtins.readFile ./apply.py);
-  applyBin = "${apply}/bin/roudix-noctalia-apply";
+  # Home Manager's activation runs with a minimal PATH (no git): apply.py shells out to
+  # git to repair plugin-source clones, so give it one.
+  applyWrapped = pkgs.symlinkJoin {
+    name = "roudix-noctalia-apply";
+    paths = [ apply ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/roudix-noctalia-apply \
+        --prefix PATH : ${lib.makeBinPath [ pkgs.git ]}
+    '';
+  };
+  applyBin = "${applyWrapped}/bin/roudix-noctalia-apply";
 in
 {
   options.roudix.noctalia = {

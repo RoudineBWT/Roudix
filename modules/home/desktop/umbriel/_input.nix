@@ -8,6 +8,10 @@
   input = {
     # middle_click_paste left at its default (true).
 
+    # Drag a tiled window's border / gap / outer edge to resize it, no modifier
+    # (umbriel c03b5af). Double-click a gap to equalize the neighbours.
+    tiled_edge_resize = true;
+
     keyboard = {
       layout = osConfig.roudix.keyboardLayout;
       variant = osConfig.roudix.keyboardVariant;
@@ -31,12 +35,21 @@
       # focuses it; a still pointer never steals focus). "always" would also
       # refocus under a still pointer after layout changes.
       follows_mouse = "sloppy"; # niri: focus-follows-mouse
+      # niri: max-scroll-amount "0%": hovering a window that is only partly visible
+      # does not scroll the strip to reveal it (only fully visible windows take focus).
+      follows_mouse_max_scroll = 0.0;
       # hover_raises (umbriel e57420b): by default hovering a window with
       # follows_mouse also RAISES it, so sweeping the pointer over a larger
       # window underneath buries the one above (the floating ghostty / chat
       # windows over a tiled browser). false = hover only focuses; clicks,
       # keybinds and activation still raise.
       hover_raises = false;
+      # Opt-in (umbriel 2b933e2 / 3f05864):
+      # hover_raise_delay_ms = 500; # focus at once, raise only after 500 ms over the window
+      # refocus_raises (default true): same logic as hover_raises = false above —
+      # a workspace/output switch or a closed floating window refocuses the
+      # window below without raising it over the floating ones.
+      refocus_raises = false;
     };
 
     # `input.window_snapping` is gone (umbriel b95c1ae): edge/corner drop zones
@@ -53,6 +66,14 @@
       max_speed = 1500.0; # px/s at the outer edge
     };
 
+    # ── Opt-in (off by default in Umbriel, uncomment to try) ─────────────────
+    # (tiled_edge_resize is enabled above.)
+    # x11_input_allow = true;          # let any X11 app control the desktop without a prompt (umbriel 7964e21)
+    # touch.map_to_output = "eDP-1";   # confine touch input to one display
+    # mod_right_double_click = "maximize"; # 2nd Mod+right-click toggles maximize
+    # window_drag_toggle = "floating"; # other mouse button during a drag: tile <-> float
+    # keyboard.options = "caps:escape"; # XKB options (see `xkbcli list`)
+    # keyboard.track_layout = "window"; # remember the layout per window
     cursor = {
       theme = roudix-cursor.themeName; # misc.kdl: cursor { xcursor-theme ... }
       size = 24;
@@ -64,6 +85,8 @@
       # direct_scanout, see _output.nix), set this to false: the cursor is then
       # composited into the render (slight extra GPU cost, no stuck cursor).
       hardware_cursor = true;
+      # follows_focus = true;  # the pointer jumps to the window focused from the keyboard
+      # warp_on_open = true;   # ... and to a new window that takes focus as it opens
     };
   };
   };

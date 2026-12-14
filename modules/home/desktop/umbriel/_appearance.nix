@@ -19,6 +19,11 @@
         # behind them. true shares one cached WALLPAPER blur, so a translucent
         # window above another window shows the wallpaper through it. Costs a
         # bit more GPU.
+        # Ignore clients' own blur requests (ext_background_effect_v1): some GTK 4 apps
+        # (Nautilus...) send an EMPTY blur region, which cancels the `blur = true` of the
+        # window rules in _rules.nix. With false, the rules decide; an app that needs to
+        # request its own blur can still opt back in with `blur_client_requests = true`.
+        client_requests = false;
         optimized = false;
         passes = 2;
         noise = 0.03;
