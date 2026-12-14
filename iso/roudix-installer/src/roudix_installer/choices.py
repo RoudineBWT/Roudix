@@ -102,6 +102,7 @@ def _desktops():
         ("gnome", "GNOME"),
         ("kde", "KDE Plasma"),
         ("cinnamon", tr("Cinnamon (X11, older PCs)")),
+        ("xfce", tr("Xfce (X11, lightweight)")),
         ("cosmic", tr("COSMIC (System76, Rust)")),
         ("hyprland", "Hyprland"),
         ("mangowc", "MangoWC"),

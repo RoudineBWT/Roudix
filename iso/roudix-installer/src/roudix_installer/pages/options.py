@@ -2,7 +2,7 @@ from gi.repository import Adw, Gtk
 
 from roudix_installer import existing_nixos, geo_detect, host_defaults, host_profile, multiboot
 from roudix_installer.state import (
-    GAMING_MODE_DESKTOPS, LEGACY_KERNEL, WAYLAND_POOR_DESKTOP, valid_username, wayland_poor_gpu,
+    GAMING_MODE_DESKTOPS, LEGACY_KERNEL, WAYLAND_POOR_DESKTOP, X11_DESKTOPS, valid_username, wayland_poor_gpu,
 )
 from roudix_installer.hardware_detect import detect_cpu, detect_gpu, detect_laptop, detect_nvidia_legacy_branch, detect_thinkpad, detect_vm, detect_main_screen, detect_screen_count, is_bios_boot
 from roudix_installer.i18n import tr, tr_noop
@@ -930,6 +930,7 @@ class OptionsPage(Adw.NavigationPage):
         for _row, _signal in ((self.gpu_row, "notify::selected"), (self.nvidia_legacy_row, "notify::active"),
                               (self.nvidia_legacy_branch_row, "notify::selected")):
             _row.connect(_signal, lambda *_: self._sync_desktop_forced())
+        self.desktop_row.connect("notify::selected", lambda *_: self._sync_desktop_forced())
         # Legacy and open modules exclude each other: one on greys the other out
         self.nvidia_legacy_row.connect("notify::active", lambda *_: self._sync_nvidia_row())
         self.nvidia_open_row.connect("notify::active", lambda *_: self._sync_nvidia_row())
@@ -1239,23 +1240,25 @@ class OptionsPage(Adw.NavigationPage):
 
     def _sync_desktop_forced(self):
         """Old GPU (TeraScale, nouveau, NVIDIA legacy 470 / 390): Wayland compositors run poorly or
-        not at all on them, so the desktop is locked on Cinnamon (X11). Changing to another GPU
-        puts back the desktop that was selected before."""
+        not at all on them, so only Cinnamon and Xfce (X11) can stay selected. Changing to another
+        GPU puts back the desktop that was selected before."""
         forced = wayland_poor_gpu(
             self._selected_value(self.gpu_row),
             self.nvidia_legacy_row.get_active(),
             self._selected_value(self.nvidia_legacy_branch_row),
         )
+        selected = self._selected_value(self.desktop_row)
         pre = getattr(self, "_pre_forced_desktop", None)
-        if forced and pre is None:
-            self._pre_forced_desktop = self._selected_value(self.desktop_row)
+        if forced and selected not in X11_DESKTOPS:
+            if pre is None:
+                self._pre_forced_desktop = selected
             self._set_combo_value(self.desktop_row, WAYLAND_POOR_DESKTOP)
         elif not forced and pre is not None:
             self._pre_forced_desktop = None
             self._set_combo_value(self.desktop_row, pre)
-        self.desktop_row.set_sensitive(not forced)
         self.desktop_row.set_subtitle(
-            tr("This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used.") if forced else ""
+            tr("This GPU runs Wayland compositors poorly or not at all: only Cinnamon and Xfce (X11) work.")
+            if forced else ""
         )
 
     def _sync_mesa_row(self):
@@ -1392,6 +1395,9 @@ class OptionsPage(Adw.NavigationPage):
             self.file_manager_row.set_visible(False)
         elif desktop == "cinnamon":
             self._set_combo_value(self.file_manager_row, "nemo")
+            self.file_manager_row.set_visible(False)
+        elif desktop == "xfce":
+            self._set_combo_value(self.file_manager_row, "thunar")
             self.file_manager_row.set_visible(False)
         elif desktop == "cosmic":
             # COSMIC Files ships with the desktop; Roudix has no choice to make.

@@ -55,8 +55,8 @@
 | Bootloader | Limine (डिफ़ॉल्ट) · systemd-boot |
 | Compositor | Niri (स्क्रोल होने वाली टाइलिंग) · Hyprland (डायनामिक टाइलिंग) · MangoWC · Umbriel (स्क्रोल होने वाली टाइलिंग, Noctalia-नेटिव) |
 | ग्राफ़िकल शेल | Noctalia · Dux Shell · Caelestia |
-| डेस्कटॉप एनवायरनमेंट | KDE Plasma · GNOME · Cinnamon · COSMIC |
-| डिस्प्ले मैनेजर | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · DMS Greeter (DMS / Caelestia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon) · cosmic-greeter (COSMIC) |
+| डेस्कटॉप एनवायरनमेंट | KDE Plasma · GNOME · Cinnamon · Xfce · COSMIC |
+| डिस्प्ले मैनेजर | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · DMS Greeter (DMS / Caelestia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon / Xfce) · cosmic-greeter (COSMIC) |
 | टर्मिनल | कॉन्फ़िगर करने योग्य (Ghostty, Kitty, Alacritty, Foot, WezTerm, Konsole, Ptyxis, Velocitty) |
 | शेल | Fish · Bash |
 | ब्राउज़र | कॉन्फ़िगर करने योग्य (Brave, Helium, Ardia, Vivaldi, Firefox, LibreWolf, Chromium, Ungoogled Chromium, Chrome, Edge — Zen `roudix.zen` के ज़रिए) |
@@ -124,7 +124,7 @@ roudix/
     ├── system/                      # NixOS सिस्टम-स्तर के मॉड्यूल
     │   ├── desktop/                 # हर DE के लिए एक मॉड्यूल + साझा डेस्कटॉप सेटिंग्स
     │   │   ├── default.nix          # roudix.desktop.type / .shell / .latest
-    │   │   ├── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic .nix
+    │   │   ├── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / xfce / cosmic .nix
     │   │   └── keyboard.nix · icon-theme.nix · desktop-integration.nix
     │   ├── boot/                    # बूटलोडर, कर्नेल और CPU
     │   │   └── boot.nix · secure-boot.nix · boot.local.nix (gitignored) · kernel.nix · cpu.nix · bootloader/
@@ -152,7 +152,7 @@ roudix/
         ├── gaming/                  # gaming-home.nix
         └── desktop/                 # हर DE के लिए एक फ़ोल्डर, modules/system/desktop/ का प्रतिबिंब
             ├── default.nix          # सभी आठों को इम्पोर्ट करता है (हर एक lib.mkIf से सुरक्षित)
-            └── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic
+            └── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / xfce / cosmic
 ```
 
 ---

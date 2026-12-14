@@ -45,9 +45,10 @@ in
     elgatoWave3Fix.enable = lib.mkOption {
       description = ''
         Elgato Wave:3 workaround: its microphone captures only silence when
-        playback on the device starts before the capture. Disables the
-        auto-created Wave:3 sink and lets a WirePlumber script start the capture
-        first, then create the sink (jmansar/wavexlr-on-linux-cfg, MIT, see
+        playback on the device starts before the capture. Demotes the
+        auto-created Wave:3 sink to lowest priority (kept as a fallback) and
+        lets a WirePlumber script start the capture first, then create the
+        preferred sink (jmansar/wavexlr-on-linux-cfg, MIT, see
         dotfiles/wireplumber/). Only the Wave:3 is touched; its nodes become
         "Wave3 Sink" and "wave3-source" (re-select them in your apps). Off by
         default.
@@ -121,7 +122,13 @@ in
         "monitor.alsa.rules" = [
           {
             matches = [ { "node.name" = "~alsa_output.usb-Elgato_Systems_Elgato_Wave_3_*"; } ];
-            actions.update-props."node.disabled" = true;
+            # Backup, not disabled: lowest priority, so the custom "Wave3 Sink"
+            # always wins when it exists, but if the script fails the native
+            # sink is still there and becomes the default (sound, not silence).
+            actions.update-props = {
+              "priority.session" = 1;
+              "priority.driver" = 1;
+            };
           }
           {
             matches = [ { "node.name" = "~alsa_input.usb-Elgato_Systems_Elgato_Wave_3_*"; } ];

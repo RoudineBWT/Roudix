@@ -375,13 +375,13 @@ msgstr ""
 
 #: roudix-hw-sync
 msgid ""
-"note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) "
-"is used whatever roudix.desktop.type says "
+"note: this GPU runs Wayland compositors poorly or not at all: only Cinnamon "
+"and Xfce (X11) work, any other roudix.desktop.type becomes Cinnamon "
 "(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr ""
-"नोट: यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता: "
-"roudix.desktop.type में जो भी हो, Cinnamon (X11) इस्तेमाल होता है (इसे बंद करने के "
-"लिए roudix.desktop.forceCinnamonOnLegacyGpu = false)"
+"ध्यान दें: यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता: केवल Cinnamon और "
+"Xfce (X11) काम करते हैं, कोई अन्य roudix.desktop.type Cinnamon बन जाता है (बंद करने "
+"के लिए roudix.desktop.forceCinnamonOnLegacyGpu = false)"
 
 #: roudix-hw-sync
 #, sh-printf-format
@@ -415,6 +415,15 @@ msgid ""
 "Now rebuild: rebuild   (or: nh os boot --accept-flake-config path:$NH_FLAKE)"
 msgstr ""
 "अब रीबिल्ड करें: rebuild   (या: nh os boot --accept-flake-config path:$NH_FLAKE)"
+
+#~ msgid ""
+#~ "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon "
+#~ "(X11) is used whatever roudix.desktop.type says "
+#~ "(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+#~ msgstr ""
+#~ "नोट: यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता: "
+#~ "roudix.desktop.type में जो भी हो, Cinnamon (X11) इस्तेमाल होता है (इसे बंद करने के "
+#~ "लिए roudix.desktop.forceCinnamonOnLegacyGpu = false)"
 
 #~ msgid "NVIDIA — open-source driver (nouveau, GeForce 8 to Fermi)"
 #~ msgstr "NVIDIA — ओपन-सोर्स ड्राइवर (nouveau, GeForce 8 से Fermi तक)"

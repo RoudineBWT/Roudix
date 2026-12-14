@@ -117,6 +117,10 @@ msgid "Cinnamon (X11, older PCs)"
 msgstr ""
 
 #: src/roudix_installer/choices.py
+msgid "Xfce (X11, lightweight)"
+msgstr ""
+
+#: src/roudix_installer/choices.py
 msgid "COSMIC (System76, Rust)"
 msgstr ""
 
@@ -1693,8 +1697,8 @@ msgstr ""
 
 #: src/roudix_installer/pages/options.py
 msgid ""
-"This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
-"used."
+"This GPU runs Wayland compositors poorly or not at all: only Cinnamon and "
+"Xfce (X11) work."
 msgstr ""
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
@@ -1810,9 +1814,9 @@ msgstr ""
 
 #: src/roudix_installer/questions.py
 msgid ""
-"this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
-"session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
-"local.nix to choose another desktop anyway."
+"this GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
+"Xfce (X11 sessions) are offered. Set roudix.desktop.forceCinnamonOnLegacyGpu "
+"= false in local.nix to choose another desktop anyway."
 msgstr ""
 
 #: src/roudix_installer/questions.py

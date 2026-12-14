@@ -106,7 +106,7 @@ function findPort(nodeId, direction)
     return found
 end
 
-function createWaveDeviceSink(sourceNode)
+function createWaveDeviceSink(sourceNode, attempt)
     local deviceInterest = Interest {
         type = "device",
         Constraint { "object.id", "equals", sourceNode.properties["device.id"] }
@@ -165,6 +165,22 @@ function createWaveDeviceSink(sourceNode)
 
         return
     end
+
+    -- Device not enumerated yet (boot race): retry instead of failing silently.
+    attempt = attempt or 1
+    if attempt >= 20 then
+        log:warning("Giving up creating " .. CONFIG_WAVE_DEVICE_DISPLAY_NAME ..
+            " sink: device not found. The native sink (low priority) stays as fallback")
+        return
+    end
+    log:warning(CONFIG_WAVE_DEVICE_DISPLAY_NAME .. " device not found yet, retry " .. attempt .. "/20")
+    Core.timeout_add(500, function()
+        local src = currentWaveDeviceSource()
+        if src and not waveDeviceSinkNode then
+            createWaveDeviceSink(src, attempt + 1)
+        end
+        return false
+    end)
 end
 
 function scheduleWaveDeviceSink(gen)

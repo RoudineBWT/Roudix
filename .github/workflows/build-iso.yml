@@ -76,8 +76,7 @@ jobs:
       - name: Rename ISO
         run: |
           ISO_PATH="${ISO_SRC:-$(readlink -f iso/result/iso/*.iso)}"
-          SHORT_SHA=$(git rev-parse --short HEAD)
-          ISO_NAME="roudix-${SHORT_SHA}.iso"
+          ISO_NAME="roudix-latest.iso"
           cp "$ISO_PATH" "$ISO_NAME"
           echo "ISO_NAME=$ISO_NAME" >> $GITHUB_ENV
           echo "ISO_PATH=$(pwd)/$ISO_NAME" >> $GITHUB_ENV
@@ -88,7 +87,14 @@ jobs:
           aws configure set aws_secret_access_key "${{ secrets.R2_SECRET_ACCESS_KEY }}"
           aws configure set default.region auto
 
-      - name: Remove obsolete ISOs from R2
+      # Seule roudix-latest.iso est gardée sur R2. L'ancienne reste disponible
+      # jusqu'à la fin de l'upload, qui la remplace.
+      - name: Upload roudix-latest.iso to R2
+        run: |
+          aws s3 cp "$ISO_PATH" "s3://${{ secrets.R2_BUCKET_NAME }}/roudix-latest.iso" \
+            --endpoint-url "https://${{ secrets.CF_ACCOUNT_ID }}.r2.cloudflarestorage.com"
+
+      - name: Remove other ISOs from R2
         run: |
           aws s3 rm "s3://${{ secrets.R2_BUCKET_NAME }}/" \
             --recursive \
@@ -97,29 +103,10 @@ jobs:
             --exclude "roudix-latest.iso" \
             --endpoint-url "https://${{ secrets.CF_ACCOUNT_ID }}.r2.cloudflarestorage.com"
 
-      - name: Upload new ISO to R2
-        run: |
-          aws s3 cp "$ISO_PATH" "s3://${{ secrets.R2_BUCKET_NAME }}/$ISO_NAME" \
-            --endpoint-url "https://${{ secrets.CF_ACCOUNT_ID }}.r2.cloudflarestorage.com"
-
       # La release v<date> est créée par sync-main.yml juste avant de lancer ce
       # workflow sur main : on y attache l'ISO. GitHub refuse les fichiers de
       # 2 GiB ou plus ; dans ce cas la release reçoit le lien R2 à la place,
       # pour que la page Releases mène toujours à l'ISO.
-      # Lien stable pour la page et les docs. Copie côté R2 : pas de second upload.
-      - name: Point roudix-latest.iso to the new ISO
-        run: |
-          B="${{ secrets.R2_BUCKET_NAME }}"
-          EP="https://${{ secrets.CF_ACCOUNT_ID }}.r2.cloudflarestorage.com"
-          # R2 n'implémente pas GetObjectTagging, que `aws s3 cp` appelle par défaut
-          # pour copier les tags : --copy-props none l'évite.
-          if ! aws s3 cp "s3://$B/$ISO_NAME" "s3://$B/roudix-latest.iso" \
-                --copy-props none --endpoint-url "$EP"; then
-            echo "::warning::aws s3 cp a échoué, repli sur s3api copy-object (limite 5 GiB)"
-            aws s3api copy-object --bucket "$B" --copy-source "$B/$ISO_NAME" \
-              --key roudix-latest.iso --endpoint-url "$EP"
-          fi
-
       - name: Attach ISO to the GitHub release
         if: github.ref_name == 'main'
         env:
@@ -153,6 +140,4 @@ jobs:
         run: |
           echo "### 💿 Nouvelle ISO Roudix disponible" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "[$ISO_NAME](${{ vars.R2_PUBLIC_URL }}/$ISO_NAME)" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "Lien stable : [roudix-latest.iso](${{ vars.R2_PUBLIC_URL }}/roudix-latest.iso)" >> "$GITHUB_STEP_SUMMARY"
+          echo "[roudix-latest.iso](${{ vars.R2_PUBLIC_URL }}/roudix-latest.iso) (commit \`$(git rev-parse --short HEAD)\`)" >> "$GITHUB_STEP_SUMMARY"

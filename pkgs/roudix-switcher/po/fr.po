@@ -33,6 +33,10 @@ msgid "Cinnamon — classic X11 desktop, ideal for older PCs"
 msgstr "Cinnamon — bureau classique sous X11, idéal pour les vieux PC"
 
 #: roudix-switcher.py
+msgid "Xfce — lightweight X11 desktop for old PCs"
+msgstr "Xfce — bureau X11 léger pour les vieux PC"
+
+#: roudix-switcher.py
 msgid "COSMIC — modern Wayland desktop by System76, written in Rust"
 msgstr "COSMIC — bureau Wayland moderne de System76, écrit en Rust"
 
@@ -1489,13 +1493,14 @@ msgstr "Environnement de bureau"
 
 #: roudix-switcher.py
 msgid ""
-"This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is "
-"used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to "
-"choose another desktop."
+"This GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
+"Xfce (X11) work. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop."
 msgstr ""
-"Ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland, donc "
-"Cinnamon (X11) est utilisé. Mettez roudix.desktop.forceCinnamonOnLegacyGpu = "
-"false dans local.nix pour choisir un autre bureau."
+"Ce GPU fait mal tourner les compositeurs Wayland, ou pas du tout : seuls "
+"Cinnamon et Xfce (X11) fonctionnent. Mets "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false dans local.nix pour choisir "
+"un autre bureau."
 
 #: roudix-switcher.py
 msgid "Graphical shell"
@@ -2544,6 +2549,16 @@ msgstr "✗ Erreur inattendue : {e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Erreur inattendue : {markup_escape_text}</span>"
+
+#~ msgid ""
+#~ "This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) "
+#~ "is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix "
+#~ "to choose another desktop."
+#~ msgstr ""
+#~ "Ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland, "
+#~ "donc Cinnamon (X11) est utilisé. Mettez "
+#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false dans local.nix pour "
+#~ "choisir un autre bureau."
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "Idem, palette Roudix fixe"
