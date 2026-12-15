@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+---
+
+## [2026.12.15] - 2026-12-15
+
 ### ✨ Added
 
 - **Vivaldi Snapshot** · new `roudix.browsers = [ "vivaldi-snapshot" ]`, the weekly snapshot (nightly) channel of Vivaldi, from Roudix-browser (`vivaldi-snapshot`, proprietary codecs and Widevine built in). It has its own binary, profile and `.desktop` file, so it can be installed next to `"vivaldi"`. Also offered by the installer and `roudix-switcher`; x86_64 and aarch64.
