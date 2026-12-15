@@ -19,6 +19,11 @@
 
 ### ✨ Added
 
+- **Installer: bring back your local.nix / \*-custom.nix from a Git repository or a backup archive**, not only from a mounted disk. The "Previous Roudix" block now sits at the top of the Options page (it was on the Summary page): the imported files answer the desktop / apps / system questions, so those are hidden, and only the hardware of the PC being installed is still asked — and *replaces* the hardware lines of the old files, so the same files work on another PC (the Limine `boot.local.nix`, tied to the old disk's PARTUUIDs, is not imported then). Git sources are https-only (a read-only token for a private repo), archives are read file by file (nothing but the personal files is ever extracted).
+- **`roudix-transfer`** (CLI + window): saves those files to a `.tar.gz`, to a folder / USB stick, or into your own Git repository (`roudix-transfer push`), and restores them on an installed system (`roudix-transfer restore`, yours kept as `*.pre-restore.bak`). It ships the installer's own `import_local.py`, so what is saved is exactly what the installer reads.
+
+- **Installer · import of a previous Roudix** · reinstalling (or converting a NixOS that already runs Roudix) no longer loses `hosts/<host>/local.nix`, `firewall.local.nix`, `modules/home/local.nix`, `modules/home/*-custom.nix` and `boot.local.nix`. The installer looks for them (`~/.config/roudix`, `/etc/nixos`, an old disk or USB key mounted on the live ISO) and offers to copy them back as they are, after its own files (which stay next to them as `*.installer.bak`). `--import-from PATH` points it at any folder. They are read before anything is partitioned or moved aside, and force-added to git so a fresh install builds with them. `hardware-configuration.nix` and `username.nix` are never imported.
+
 - **Vivaldi Snapshot** · new `roudix.browsers = [ "vivaldi-snapshot" ]`, the weekly snapshot (nightly) channel of Vivaldi, from Roudix-browser (`vivaldi-snapshot`, proprietary codecs and Widevine built in). It has its own binary, profile and `.desktop` file, so it can be installed next to `"vivaldi"`. Also offered by the installer and `roudix-switcher`; x86_64 and aarch64.
 
 - **Switcher desktop list** · a host can limit the desktops `roudix-switcher` offers (`roudix.desktop.switcherChoices`). `nixie` offers Cinnamon and Xfce only.
@@ -26,6 +31,8 @@
 - **Xfce** · new `roudix.desktop.type = "xfce"`, a lightweight X11 desktop for old PCs: LightDM, dark theme in the Roudix palette, two panel layouts, `classic` and `roudix` (`roudix.desktop.xfce.layout`, seeded at first login only), Roudix icons, cursor, font and wallpaper, compositing off. Available in both installers, `roudix-switcher` and `roudix-switch`.
 
 ### 🔄 Changed
+
+- **Cursor · Material Cursors** · the Roudix cursor is no longer Bibata Modern: it is now [Material Cursors](https://github.com/varlesh/material-cursors) re-coloured with the Roudix palette (orange fill, dark outline, hands, badges and spinners in the Roudix colours). Theme name is now `Material-Roudix` (was `Bibata-Modern-Roudix`); it is rendered from the SVG sources with `rsvg-convert` + `xcursorgen` by one shared builder (`roudix-cursor.builder`), used by the static `pkgs/roudix-cursor` and by the live Noctalia recolour (`modules/home/theming/cursor.nix`, formerly `bibata-cursor.nix`). The `bibata-cursors` package is no longer installed.
 
 - **Old GPUs** · Xfce can be chosen on the GPUs that run Wayland poorly or not at all; Cinnamon stays the default there. The LightDM setup shared by the two desktops moved to `modules/system/desktop/lightdm.nix`.
 

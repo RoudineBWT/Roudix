@@ -3,8 +3,7 @@
 # so a new string only needs its translation added once, in this file.
 # Existing translations in po/*.po are never overwritten.
 msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "Vesktop (standalone Vencord)"
 msgstr "Vesktop (Vencord autonome)"
@@ -19,7 +18,9 @@ msgid "Office suite"
 msgstr "Suite bureautique"
 
 msgid "Office dictionaries (comma-separated: en, fr, es, de, it, pt)"
-msgstr "Dictionnaires de la suite bureautique (séparés par des virgules : en, fr, es, de, it, pt)"
+msgstr ""
+"Dictionnaires de la suite bureautique (séparés par des virgules : en, fr, "
+"es, de, it, pt)"
 
 msgid "Scanners (SANE)"
 msgstr "Scanners (SANE)"
@@ -63,23 +64,42 @@ msgstr "GOverlay (interface pour configurer MangoHud / vkBasalt)"
 msgid "Oversteer (racing wheel configuration)"
 msgstr "Oversteer (configuration des volants de course)"
 
-msgid "Create the sbctl keys at install time if missing (enrolling them stays manual)"
-msgstr "Créer les clés sbctl à l’installation si elles manquent (leur enrôlement reste manuel)"
+msgid ""
+"Create the sbctl keys at install time if missing (enrolling them stays "
+"manual)"
+msgstr ""
+"Créer les clés sbctl à l’installation si elles manquent (leur enrôlement "
+"reste manuel)"
 
-msgid "List “NixOS EAC” in the firmware boot menu (otherwise: sudo eac-reboot)"
-msgstr "Lister « NixOS EAC » dans le menu de démarrage du firmware (sinon : sudo eac-reboot)"
+msgid ""
+"List “NixOS EAC” in the firmware boot menu (otherwise: sudo eac-reboot)"
+msgstr ""
+"Lister « NixOS EAC » dans le menu de démarrage du firmware (sinon : sudo "
+"eac-reboot)"
 
 msgid "Open kernel modules (RTX 20xx and newer — turn off for GTX 10xx/16xx)"
-msgstr "Modules noyau ouverts (RTX 20xx et plus récent — à désactiver pour les GTX 10xx/16xx)"
+msgstr ""
+"Modules noyau ouverts (RTX 20xx et plus récent — à désactiver pour les GTX "
+"10xx/16xx)"
 
-msgid "Hide kernel / initrd messages during boot (turn off to debug a boot problem)"
-msgstr "Masquer les messages du noyau / de l’initrd au démarrage (à désactiver pour diagnostiquer un problème de boot)"
+msgid ""
+"Hide kernel / initrd messages during boot (turn off to debug a boot problem)"
+msgstr ""
+"Masquer les messages du noyau / de l’initrd au démarrage (à désactiver pour "
+"diagnostiquer un problème de boot)"
 
-msgid "Best battery life (default) — disables tuned, so game-performance does nothing"
-msgstr "Meilleure autonomie (par défaut) — désactive tuned, donc game-performance ne fait rien"
+msgid ""
+"Best battery life (default) — disables tuned, so game-performance does "
+"nothing"
+msgstr ""
+"Meilleure autonomie (par défaut) — désactive tuned, donc game-performance ne"
+" fait rien"
 
-msgid "Gaming laptop: keeps game-performance and the desktop power-mode selector"
-msgstr "Portable de jeu : garde game-performance et le sélecteur de mode d’alimentation du bureau"
+msgid ""
+"Gaming laptop: keeps game-performance and the desktop power-mode selector"
+msgstr ""
+"Portable de jeu : garde game-performance et le sélecteur de mode "
+"d’alimentation du bureau"
 
 msgid "Printing (CUPS + network printers)"
 msgstr "Impression (CUPS + imprimantes réseau)"
@@ -93,8 +113,12 @@ msgstr "Mitigations CVE du noyau (modules en liste noire)"
 msgid "  ↳ Blacklist algif_aead (“Copy Fail”)"
 msgstr "  ↳ Mettre algif_aead en liste noire (« Copy Fail »)"
 
-msgid "  ↳ Blacklist esp4/esp6/rxrpc (“Dirty Frag”) — turn off ONLY with IPsec or AFS/Kerberos"
-msgstr "  ↳ Mettre esp4/esp6/rxrpc en liste noire (« Dirty Frag ») — à désactiver UNIQUEMENT avec IPsec ou AFS/Kerberos"
+msgid ""
+"  ↳ Blacklist esp4/esp6/rxrpc (“Dirty Frag”) — turn off ONLY with IPsec or "
+"AFS/Kerberos"
+msgstr ""
+"  ↳ Mettre esp4/esp6/rxrpc en liste noire (« Dirty Frag ») — à désactiver "
+"UNIQUEMENT avec IPsec ou AFS/Kerberos"
 
 msgid "Hibernation (needs swap, off by default)"
 msgstr "Hibernation (nécessite un swap, désactivée par défaut)"
@@ -173,14 +197,23 @@ msgstr "[o/N]"
 msgid "Answer yes or no."
 msgstr "Réponds par oui ou non."
 
-msgid "Toggle: numbers separated by spaces, a = all, n = none, Enter = continue"
-msgstr "Bascule : numéros séparés par des espaces, a = tout, n = rien, Entrée = continuer"
+msgid ""
+"Toggle: numbers separated by spaces, a = all, n = none, Enter = continue"
+msgstr ""
+"Bascule : numéros séparés par des espaces, a = tout, n = rien, Entrée = "
+"continuer"
 
-msgid "Administrator rights are needed and sudo is not available: run the installer as root."
-msgstr "Les droits administrateur sont nécessaires et sudo n'est pas disponible : lance l'installeur en root."
+msgid ""
+"Administrator rights are needed and sudo is not available: run the installer"
+" as root."
+msgstr ""
+"Les droits administrateur sont nécessaires et sudo n'est pas disponible : "
+"lance l'installeur en root."
 
 msgid "Administrator rights are needed: enter your password if asked."
-msgstr "Les droits administrateur sont nécessaires : saisis ton mot de passe si on te le demande."
+msgstr ""
+"Les droits administrateur sont nécessaires : saisis ton mot de passe si on "
+"te le demande."
 
 msgid "No disk found."
 msgstr "Aucun disque trouvé."
@@ -188,11 +221,19 @@ msgstr "Aucun disque trouvé."
 msgid "File not found."
 msgstr "Fichier introuvable."
 
-msgid "Partition it yourself in another terminal (cfdisk, fdisk, parted…), then press Enter."
-msgstr "Partitionne le disque toi-même dans un autre terminal (cfdisk, fdisk, parted…), puis appuie sur Entrée."
+msgid ""
+"Partition it yourself in another terminal (cfdisk, fdisk, parted…), then "
+"press Enter."
+msgstr ""
+"Partitionne le disque toi-même dans un autre terminal (cfdisk, fdisk, "
+"parted…), puis appuie sur Entrée."
 
-msgid "Other systems found in the EFI NVRAM — which ones do you want to add to Limine?"
-msgstr "Autres systèmes trouvés dans la NVRAM EFI — lesquels veux-tu ajouter à Limine ?"
+msgid ""
+"Other systems found in the EFI NVRAM — which ones do you want to add to "
+"Limine?"
+msgstr ""
+"Autres systèmes trouvés dans la NVRAM EFI — lesquels veux-tu ajouter à "
+"Limine ?"
 
 msgid "Edit the options"
 msgstr "Modifier les options"
@@ -224,15 +265,25 @@ msgstr "Autres systèmes"
 msgid "Aborted — nothing was changed."
 msgstr "Abandonné — rien n'a été modifié."
 
-msgid "Found in the EFI NVRAM: switch on the ones to add to Limine's boot menu."
-msgstr "Trouvés dans la NVRAM EFI : active ceux à ajouter au menu de démarrage de Limine."
+msgid ""
+"Found in the EFI NVRAM: switch on the ones to add to Limine's boot menu."
+msgstr ""
+"Trouvés dans la NVRAM EFI : active ceux à ajouter au menu de démarrage de "
+"Limine."
 
 # --- installer: temporary swap for nixos-install (swap.py / runner.py) ---
-msgid "Low memory ({ram} GiB): adding {size} GiB of temporary swap on the target disk for the build…"
-msgstr "Mémoire faible ({ram} Gio) : ajout de {size} Gio de swap temporaire sur le disque cible pour la compilation…"
+msgid ""
+"Low memory ({ram} GiB): adding {size} GiB of temporary swap on the target "
+"disk for the build…"
+msgstr ""
+"Mémoire faible ({ram} Gio) : ajout de {size} Gio de swap temporaire sur le "
+"disque cible pour la compilation…"
 
-msgid "Could not add temporary swap ({reason}) — the build may run out of memory."
-msgstr "Impossible d'ajouter du swap temporaire ({reason}) — la compilation risque de manquer de mémoire."
+msgid ""
+"Could not add temporary swap ({reason}) — the build may run out of memory."
+msgstr ""
+"Impossible d'ajouter du swap temporaire ({reason}) — la compilation risque "
+"de manquer de mémoire."
 
 msgid "not enough free space on the target disk"
 msgstr "pas assez d'espace libre sur le disque cible"
@@ -256,50 +307,91 @@ msgstr "Détecté dans ta config"
 msgid "All options"
 msgstr "Toutes les options"
 
-msgid "Setting “{sid}” no longer exists in the compositor config: your value was removed."
-msgstr "Le réglage « {sid} » n'existe plus dans la config du compositeur : ta valeur a été supprimée."
+msgid ""
+"Setting “{sid}” no longer exists in the compositor config: your value was "
+"removed."
+msgstr ""
+"Le réglage « {sid} » n'existe plus dans la config du compositeur : ta valeur"
+" a été supprimée."
 
-msgid "Setting “{title}” changed type in the compositor config: your old value was removed."
-msgstr "Le réglage « {title} » a changé de type dans la config du compositeur : ton ancienne valeur a été supprimée."
+msgid ""
+"Setting “{title}” changed type in the compositor config: your old value was "
+"removed."
+msgstr ""
+"Le réglage « {title} » a changé de type dans la config du compositeur : ton "
+"ancienne valeur a été supprimée."
 
 msgid "Made for Roudix: orange glyphs on dark tiles, Roudix folders"
-msgstr "Conçu pour Roudix : glyphes orange sur tuiles sombres, dossiers Roudix"
+msgstr ""
+"Conçu pour Roudix : glyphes orange sur tuiles sombres, dossiers Roudix"
 
 msgid "Made for Roudix, on light tiles"
 msgstr "Conçu pour Roudix, sur tuiles claires"
 
-msgid "openSUSE kernel (no MOK; openSUSE's CA goes in the firmware db after the install)"
-msgstr "Kernel openSUSE (pas de MOK ; la CA d'openSUSE est ajoutée à la db du firmware après l'installation)"
+msgid ""
+"openSUSE kernel (no MOK; openSUSE's CA goes in the firmware db after the "
+"install)"
+msgstr ""
+"Kernel openSUSE (pas de MOK ; la CA d'openSUSE est ajoutée à la db du "
+"firmware après l'installation)"
 
 msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
-msgstr "GPU NVIDIA : les modules NVIDIA signés de Bazzite sont les seuls testés"
+msgstr ""
+"GPU NVIDIA : les modules NVIDIA signés de Bazzite sont les seuls testés"
 
-msgid "Separate “NixOS EAC” entry on a Fedora/Bazzite/openSUSE-signed kernel. Needs Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
-msgstr "Entrée « NixOS EAC » séparée, sur un kernel signé par Fedora, Bazzite ou openSUSE. Demande Secure Boot et un TPM 2.0 ; Epic n'a pas encore confirmé que cela soit accepté."
+msgid ""
+"Separate “NixOS EAC” entry on a Fedora/Bazzite/openSUSE-signed kernel. Needs"
+" Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+msgstr ""
+"Entrée « NixOS EAC » séparée, sur un kernel signé par Fedora, Bazzite ou "
+"openSUSE. Demande Secure Boot et un TPM 2.0 ; Epic n'a pas encore confirmé "
+"que cela soit accepté."
 
-msgid "openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see docs/secure-boot-eac.md)"
-msgstr "Kernel openSUSE — pas de MOK, mais la CA d'openSUSE est ajoutée à la db du firmware (voir docs/secure-boot-eac.md)"
+msgid ""
+"openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see "
+"docs/secure-boot-eac.md)"
+msgstr ""
+"Kernel openSUSE — pas de MOK, mais la CA d'openSUSE est ajoutée à la db du "
+"firmware (voir docs/secure-boot-eac.md)"
 
 msgid "Minecraft Bedrock (BedrockOnLinux)"
 msgstr "Minecraft Bedrock (BedrockOnLinux)"
 
-msgid "CachyOS EAC kernel (no MOK; the CachyOS EAC CA goes in the firmware db after the install)"
-msgstr "Kernel CachyOS EAC (pas de MOK ; la CA CachyOS EAC est ajoutée à la db du firmware après l'installation)"
+msgid ""
+"CachyOS EAC kernel (no MOK; the CachyOS EAC CA goes in the firmware db after"
+" the install)"
+msgstr ""
+"Kernel CachyOS EAC (pas de MOK ; la CA CachyOS EAC est ajoutée à la db du "
+"firmware après l'installation)"
 
-msgid "Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
-msgstr "Entrée « NixOS EAC » séparée, sur un kernel signé par openSUSE ou CachyOS. Demande Secure Boot et un TPM 2.0 ; Epic n'a pas encore confirmé que cela soit accepté."
+msgid ""
+"Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs "
+"Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+msgstr ""
+"Entrée « NixOS EAC » séparée, sur un kernel signé par openSUSE ou CachyOS. "
+"Demande Secure Boot et un TPM 2.0 ; Epic n'a pas encore confirmé que cela "
+"soit accepté."
 
-msgid "NVIDIA GPU: openSUSE signs only the open modules (Turing and newer); CachyOS also has the proprietary ones"
-msgstr "GPU NVIDIA : openSUSE ne signe que les modules ouverts (Turing et plus récent) ; CachyOS propose aussi les modules propriétaires"
+msgid ""
+"NVIDIA GPU: openSUSE signs only the open modules (Turing and newer); CachyOS"
+" also has the proprietary ones"
+msgstr ""
+"GPU NVIDIA : openSUSE ne signe que les modules ouverts (Turing et plus "
+"récent) ; CachyOS propose aussi les modules propriétaires"
 
-msgid "CachyOS EAC kernel — no MOK, but the CachyOS EAC CA goes in the firmware db (see docs/secure-boot-eac.md)"
-msgstr "Kernel CachyOS EAC — pas de MOK, mais la CA CachyOS EAC est ajoutée à la db du firmware (voir docs/secure-boot-eac.md)"
+msgid ""
+"CachyOS EAC kernel — no MOK, but the CachyOS EAC CA goes in the firmware db "
+"(see docs/secure-boot-eac.md)"
+msgstr ""
+"Kernel CachyOS EAC — pas de MOK, mais la CA CachyOS EAC est ajoutée à la db "
+"du firmware (voir docs/secure-boot-eac.md)"
 
 msgid "Roudix Dots — logo with five bouncing dots"
 msgstr "Roudix Dots — logo avec cinq points qui rebondissent"
 
 msgid "Roudix Orbit — logo inside a ring of dots, a comet runs around it"
-msgstr "Roudix Orbit — logo dans un anneau de points, une comète tourne autour"
+msgstr ""
+"Roudix Orbit — logo dans un anneau de points, une comète tourne autour"
 
 msgid "Roudix Sonar — rings spreading from the logo"
 msgstr "Roudix Sonar — anneaux qui se propagent depuis le logo"
@@ -325,20 +417,33 @@ msgstr "390 — Fermi (GTX 4xx / 5xx), X11 uniquement"
 msgid "Legacy driver branch"
 msgstr "Branche du pilote legacy"
 
-msgid "Fermi (390) is X11 only and fails to build on the newest kernels: the NVIDIA open-source (nouveau) GPU profile is usually the better choice for it."
-msgstr "Fermi (390) ne fonctionne que sous X11 et ne compile plus sur les noyaux les plus récents : le profil GPU NVIDIA open source (nouveau) est généralement le meilleur choix pour ces cartes."
+msgid ""
+"Fermi (390) is X11 only and fails to build on the newest kernels: the NVIDIA"
+" open-source (nouveau) GPU profile is usually the better choice for it."
+msgstr ""
+"Fermi (390) ne fonctionne que sous X11 et ne compile plus sur les noyaux les"
+" plus récents : le profil GPU NVIDIA open source (nouveau) est généralement "
+"le meilleur choix pour ces cartes."
 
 msgid "Turn off “Open kernel modules” first to use a legacy driver."
-msgstr "Désactive d'abord « Modules noyau ouverts » pour utiliser un pilote legacy."
+msgstr ""
+"Désactive d'abord « Modules noyau ouverts » pour utiliser un pilote legacy."
 
 msgid "Nvidia legacy driver (GTX 4xx - 10xx)"
 msgstr "Pilote Nvidia legacy (GTX 4xx - 10xx)"
 
-msgid "For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the current driver no longer supports them. Closed-source branch, built locally. Replaces the open modules and the beta driver."
-msgstr "Pour les GTX 750 Ti, 9xx, 10xx, Titan V et les cartes Kepler / Fermi plus anciennes : le pilote actuel ne les gère plus. Branche propriétaire, compilée localement. Remplace les modules ouverts et le pilote bêta."
+msgid ""
+"For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the "
+"current driver no longer supports them. Closed-source branch, built locally."
+" Replaces the open modules and the beta driver."
+msgstr ""
+"Pour les GTX 750 Ti, 9xx, 10xx, Titan V et les cartes Kepler / Fermi plus "
+"anciennes : le pilote actuel ne les gère plus. Branche propriétaire, "
+"compilée localement. Remplace les modules ouverts et le pilote bêta."
 
 msgid "GTX 16xx / RTX 20xx and newer. Not available with the legacy driver."
-msgstr "GTX 16xx / RTX 20xx et plus récent. Indisponible avec le pilote legacy."
+msgstr ""
+"GTX 16xx / RTX 20xx et plus récent. Indisponible avec le pilote legacy."
 
 msgid "Logo with five bouncing dots"
 msgstr "Logo avec cinq points qui rebondissent"
@@ -356,7 +461,8 @@ msgid "Kepler (GTX 6xx / 7xx), X11 recommended"
 msgstr "Kepler (GTX 6xx / 7xx), X11 recommandé"
 
 msgid "Fermi (GTX 4xx / 5xx), X11 only, broken on kernel 7.2 and newer"
-msgstr "Fermi (GTX 4xx / 5xx), X11 uniquement, cassé sur le noyau 7.2 et plus récent"
+msgstr ""
+"Fermi (GTX 4xx / 5xx), X11 uniquement, cassé sur le noyau 7.2 et plus récent"
 
 msgid "Roudix — dots"
 msgstr "Roudix — dots"
@@ -388,14 +494,29 @@ msgstr "NVIDIA — pilote open source (nouveau, de la GeForce 8 à Fermi)"
 msgid "NVIDIA legacy driver branch: %s"
 msgstr "Branche du pilote NVIDIA legacy : %s"
 
-msgid "warning: this NVIDIA GPU is Tesla-generation (GeForce 8/9, GT 1xx-3xx) or older: no proprietary driver builds on a recent kernel, hardware.myGpu = nouveau is the profile for it"
-msgstr "avertissement : ce GPU NVIDIA est de génération Tesla (GeForce 8/9, GT 1xx-3xx) ou antérieure : aucun pilote propriétaire ne compile sur un noyau récent, hardware.myGpu = nouveau est le profil qu'il lui faut"
+msgid ""
+"warning: this NVIDIA GPU is Tesla-generation (GeForce 8/9, GT 1xx-3xx) or "
+"older: no proprietary driver builds on a recent kernel, hardware.myGpu = "
+"nouveau is the profile for it"
+msgstr ""
+"avertissement : ce GPU NVIDIA est de génération Tesla (GeForce 8/9, GT "
+"1xx-3xx) ou antérieure : aucun pilote propriétaire ne compile sur un noyau "
+"récent, hardware.myGpu = nouveau est le profil qu'il lui faut"
 
-msgid "warning: Fermi GPU on the proprietary legacy_390 driver: X11 only, broken on kernel >= 7.2, hardware.myGpu = nouveau is the safer choice"
-msgstr "avertissement : GPU Fermi sur le pilote propriétaire legacy_390 : X11 uniquement, cassé sur le noyau >= 7.2, hardware.myGpu = nouveau est le choix le plus sûr"
+msgid ""
+"warning: Fermi GPU on the proprietary legacy_390 driver: X11 only, broken on"
+" kernel >= 7.2, hardware.myGpu = nouveau is the safer choice"
+msgstr ""
+"avertissement : GPU Fermi sur le pilote propriétaire legacy_390 : X11 "
+"uniquement, cassé sur le noyau >= 7.2, hardware.myGpu = nouveau est le choix"
+" le plus sûr"
 
-msgid "Needed for GTX 750 Ti, 9xx, 10xx, Titan V and the older Kepler / Fermi cards: uses a legacy driver."
-msgstr "Nécessaire pour les GTX 750 Ti, 9xx, 10xx, Titan V et les cartes Kepler / Fermi plus anciennes : utilise un pilote legacy."
+msgid ""
+"Needed for GTX 750 Ti, 9xx, 10xx, Titan V and the older Kepler / Fermi "
+"cards: uses a legacy driver."
+msgstr ""
+"Nécessaire pour les GTX 750 Ti, 9xx, 10xx, Titan V et les cartes Kepler / "
+"Fermi plus anciennes : utilise un pilote legacy."
 
 msgid "Older NVIDIA card (GTX 4xx - 10xx)"
 msgstr "Ancienne carte NVIDIA (GTX 4xx - 10xx)"
@@ -406,41 +527,97 @@ msgstr "Valeur --nvidia-branch invalide : %s"
 msgid "NVIDIA GPU: %s (%s), open-source nouveau driver"
 msgstr "GPU NVIDIA : %s (%s), pilote open source nouveau"
 
-msgid "note: this AMD GPU is TeraScale (HD 2xxx-6xxx) or older: amdgpu does not drive it, it stays on the radeon driver (OpenGL only, no Vulkan): profile amd-terascale"
-msgstr "note : ce GPU AMD est de génération TeraScale (HD 2xxx-6xxx) ou antérieure : amdgpu ne le gère pas, il reste sur le pilote radeon (OpenGL uniquement, pas de Vulkan) : profil amd-terascale"
+msgid ""
+"note: this AMD GPU is TeraScale (HD 2xxx-6xxx) or older: amdgpu does not "
+"drive it, it stays on the radeon driver (OpenGL only, no Vulkan): profile "
+"amd-terascale"
+msgstr ""
+"note : ce GPU AMD est de génération TeraScale (HD 2xxx-6xxx) ou antérieure :"
+" amdgpu ne le gère pas, il reste sur le pilote radeon (OpenGL uniquement, "
+"pas de Vulkan) : profil amd-terascale"
 
-msgid "warning: this AMD GPU is not in the known list, check hardware.myGpu (amd / amd-igpu / amd-legacy / amd-terascale) or use --gpu"
-msgstr "avertissement : ce GPU AMD n'est pas dans la liste connue, vérifie hardware.myGpu (amd / amd-igpu / amd-legacy / amd-terascale) ou utilise --gpu"
+msgid ""
+"warning: this AMD GPU is not in the known list, check hardware.myGpu (amd / "
+"amd-igpu / amd-legacy / amd-terascale) or use --gpu"
+msgstr ""
+"avertissement : ce GPU AMD n'est pas dans la liste connue, vérifie "
+"hardware.myGpu (amd / amd-igpu / amd-legacy / amd-terascale) ou utilise "
+"--gpu"
 
 msgid "Nouveau (NVIDIA open source) — GeForce 8 to Fermi"
 msgstr "Nouveau (NVIDIA open source) — de la GeForce 8 à Fermi"
 
-msgid "Fermi (390) is X11 only and fails to build on the newest kernels: the “Nouveau (NVIDIA open source)” GPU profile is usually the better choice for it."
-msgstr "Fermi (390) ne fonctionne que sous X11 et ne compile plus sur les noyaux les plus récents : le profil GPU « Nouveau (NVIDIA open source) » est généralement le meilleur choix pour ces cartes."
+msgid ""
+"Fermi (390) is X11 only and fails to build on the newest kernels: the "
+"“Nouveau (NVIDIA open source)” GPU profile is usually the better choice for "
+"it."
+msgstr ""
+"Fermi (390) ne fonctionne que sous X11 et ne compile plus sur les noyaux les"
+" plus récents : le profil GPU « Nouveau (NVIDIA open source) » est "
+"généralement le meilleur choix pour ces cartes."
 
-msgid "Legacy driver: always xddxdd (plain kernels, the module is built locally)."
-msgstr "Pilote legacy : toujours xddxdd (noyaux standards, le module est compilé localement)."
+msgid ""
+"Legacy driver: always xddxdd (plain kernels, the module is built locally)."
+msgstr ""
+"Pilote legacy : toujours xddxdd (noyaux standards, le module est compilé "
+"localement)."
 
-msgid "Legacy driver: always the nixpkgs driver, built locally against your kernel."
-msgstr "Pilote legacy : toujours le pilote nixpkgs, compilé localement pour ton noyau."
+msgid ""
+"Legacy driver: always the nixpkgs driver, built locally against your kernel."
+msgstr ""
+"Pilote legacy : toujours le pilote nixpkgs, compilé localement pour ton "
+"noyau."
 
-msgid "For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the current driver no longer supports them. Closed-source branch, built locally from nixpkgs on a plain xddxdd / nixpkgs-lts kernel. Replaces the open modules, the beta driver and the Chaotic-Nyx sources."
-msgstr "Pour les GTX 750 Ti, 9xx, 10xx, Titan V et les cartes Kepler / Fermi plus anciennes : le pilote actuel ne les gère plus. Branche propriétaire, compilée localement depuis nixpkgs sur un noyau xddxdd / nixpkgs-lts standard. Remplace les modules ouverts, le pilote bêta et les sources Chaotic-Nyx."
+msgid ""
+"For GTX 750 Ti, 9xx, 10xx, Titan V, and the older Kepler / Fermi cards: the "
+"current driver no longer supports them. Closed-source branch, built locally "
+"from nixpkgs on a plain xddxdd / nixpkgs-lts kernel. Replaces the open "
+"modules, the beta driver and the Chaotic-Nyx sources."
+msgstr ""
+"Pour les GTX 750 Ti, 9xx, 10xx, Titan V et les cartes Kepler / Fermi plus "
+"anciennes : le pilote actuel ne les gère plus. Branche propriétaire, "
+"compilée localement depuis nixpkgs sur un noyau xddxdd / nixpkgs-lts "
+"standard. Remplace les modules ouverts, le pilote bêta et les sources "
+"Chaotic-Nyx."
 
 msgid "Linux Mint's XApp terminal"
 msgstr "Le terminal XApp de Linux Mint"
 
-msgid "This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used."
-msgstr "Ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland : Cinnamon (X11) est utilisé."
+msgid ""
+"This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
+"used."
+msgstr ""
+"Ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland : "
+"Cinnamon (X11) est utilisé."
 
-msgid "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to choose another desktop anyway."
-msgstr "ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland, donc Cinnamon (une session X11) est utilisé. Mettez roudix.desktop.forceCinnamonOnLegacyGpu = false dans local.nix pour choisir quand même un autre bureau."
+msgid ""
+"this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
+"session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop anyway."
+msgstr ""
+"ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland, donc "
+"Cinnamon (une session X11) est utilisé. Mettez "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false dans local.nix pour choisir "
+"quand même un autre bureau."
 
-msgid "This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to choose another desktop."
-msgstr "Ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland, donc Cinnamon (X11) est utilisé. Mettez roudix.desktop.forceCinnamonOnLegacyGpu = false dans local.nix pour choisir un autre bureau."
+msgid ""
+"This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is"
+" used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to "
+"choose another desktop."
+msgstr ""
+"Ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland, donc "
+"Cinnamon (X11) est utilisé. Mettez roudix.desktop.forceCinnamonOnLegacyGpu ="
+" false dans local.nix pour choisir un autre bureau."
 
-msgid "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used whatever roudix.desktop.type says (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
-msgstr "note : ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland : Cinnamon (X11) est utilisé quelle que soit la valeur de roudix.desktop.type (roudix.desktop.forceCinnamonOnLegacyGpu = false pour désactiver ce comportement)"
+msgid ""
+"note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11)"
+" is used whatever roudix.desktop.type says "
+"(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+msgstr ""
+"note : ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland "
+": Cinnamon (X11) est utilisé quelle que soit la valeur de "
+"roudix.desktop.type (roudix.desktop.forceCinnamonOnLegacyGpu = false pour "
+"désactiver ce comportement)"
 
 msgid "Resolution"
 msgstr "Résolution"
@@ -451,8 +628,13 @@ msgstr "Taux de rafraîchissement"
 msgid "Screens reset — rebuild required."
 msgstr "Écrans réinitialisés — reconstruction nécessaire."
 
-msgid "Drag a screen to arrange them (they snap to each other's edges). Changes are applied by “Save” then “Rebuild”."
-msgstr "Faites glisser un écran pour les disposer (ils s'aimantent aux bords des autres). Les changements s'appliquent avec « Enregistrer » puis « Reconstruire »."
+msgid ""
+"Drag a screen to arrange them (they snap to each other's edges). Changes are"
+" applied by “Save” then “Rebuild”."
+msgstr ""
+"Faites glisser un écran pour les disposer (ils s'aimantent aux bords des "
+"autres). Les changements s'appliquent avec « Enregistrer » puis « "
+"Reconstruire »."
 
 msgid "Unsaved changes"
 msgstr "Modifications non enregistrées"
@@ -467,7 +649,9 @@ msgid "Scale"
 msgstr "Échelle"
 
 msgid "1× = no zoom. Fractional values (1.25, 1.5…) are supported."
-msgstr "1× = pas de zoom. Les valeurs fractionnaires (1,25 ; 1,5…) sont prises en charge."
+msgstr ""
+"1× = pas de zoom. Les valeurs fractionnaires (1,25 ; 1,5…) sont prises en "
+"charge."
 
 msgid "Orientation"
 msgstr "Orientation"
@@ -490,11 +674,18 @@ msgstr "FreeSync / G-Sync (l'écran doit le prendre en charge)"
 msgid "Position"
 msgstr "Position"
 
-msgid "In logical pixels, from the top-left corner. Drag the screens above, or type exact values here."
-msgstr "En pixels logiques, depuis le coin supérieur gauche. Faites glisser les écrans ci-dessus, ou saisissez des valeurs exactes ici."
+msgid ""
+"In logical pixels, from the top-left corner. Drag the screens above, or type"
+" exact values here."
+msgstr ""
+"En pixels logiques, depuis le coin supérieur gauche. Faites glisser les "
+"écrans ci-dessus, ou saisissez des valeurs exactes ici."
 
-msgid "Not detected — the compositor must be running. Use the custom mode below."
-msgstr "Non détecté — le compositeur doit tourner. Utilisez le mode personnalisé ci-dessous."
+msgid ""
+"Not detected — the compositor must be running. Use the custom mode below."
+msgstr ""
+"Non détecté — le compositeur doit tourner. Utilisez le mode personnalisé ci-"
+"dessous."
 
 msgid "position"
 msgstr "position"
@@ -505,8 +696,12 @@ msgstr "position : utilisez x,y (ex. 1920,0)"
 msgid "Position x,y (logical pixels, from the top-left corner)"
 msgstr "Position x,y (pixels logiques, depuis le coin supérieur gauche)"
 
-msgid "e edit (resolution, scale, rotation, position{names}) · r back to the output's defaults"
-msgstr "e modifier (résolution, échelle, rotation, position{names}) · r revenir aux valeurs par défaut de la sortie"
+msgid ""
+"e edit (resolution, scale, rotation, position{names}) · r back to the "
+"output's defaults"
+msgstr ""
+"e modifier (résolution, échelle, rotation, position{names}) · r revenir aux "
+"valeurs par défaut de la sortie"
 
 msgid "All apps"
 msgstr "Toutes les applications"
@@ -534,11 +729,21 @@ msgstr ""
 msgid "Needs the Gaming Mode session above"
 msgstr "Nécessite la session Gaming Mode ci-dessus"
 
-msgid "Invalid FPS limits: use whole numbers separated by commas, for example 144, 60."
-msgstr "Limites de FPS invalides : utilise des nombres entiers séparés par des virgules, par exemple 144, 60."
+msgid ""
+"Invalid FPS limits: use whole numbers separated by commas, for example 144, "
+"60."
+msgstr ""
+"Limites de FPS invalides : utilise des nombres entiers séparés par des "
+"virgules, par exemple 144, 60."
 
-msgid "FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = unlimited). Labels replace GPU / CPU in the overlay, leave them empty for the defaults."
-msgstr "Les limites de FPS défilent avec Shift_L+F1 ; la première s’applique au lancement (0 = illimité). Les libellés remplacent GPU / CPU dans l’overlay, laisse-les vides pour garder ceux par défaut."
+msgid ""
+"FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = "
+"unlimited). Labels replace GPU / CPU in the overlay, leave them empty for "
+"the defaults."
+msgstr ""
+"Les limites de FPS défilent avec Shift_L+F1 ; la première s’applique au "
+"lancement (0 = illimité). Les libellés remplacent GPU / CPU dans l’overlay, "
+"laisse-les vides pour garder ceux par défaut."
 
 msgid "FPS limits (comma-separated)"
 msgstr "Limites de FPS (séparées par des virgules)"
@@ -617,8 +822,14 @@ msgstr ""
 "devient Cinnamon (roudix.desktop.forceCinnamonOnLegacyGpu = false pour "
 "désactiver)"
 
-msgid "The shortcut table is frozen (a default shortcut was deleted or moved): new default shortcuts added to the repo won't reach you any more (“Reset everything” to go back)."
-msgstr "La table de raccourcis est figée (un raccourci par défaut a été supprimé ou déplacé) : les nouveaux raccourcis par défaut du dépôt n'arriveront plus (« Tout remettre par défaut » pour revenir)."
+msgid ""
+"The shortcut table is frozen (a default shortcut was deleted or moved): new "
+"default shortcuts added to the repo won't reach you any more (“Reset "
+"everything” to go back)."
+msgstr ""
+"La table de raccourcis est figée (un raccourci par défaut a été supprimé ou "
+"déplacé) : les nouveaux raccourcis par défaut du dépôt n'arriveront plus (« "
+"Tout remettre par défaut » pour revenir)."
 
 msgid ""
 "a add · e edit · d delete · r reset everything\n"
@@ -627,6 +838,587 @@ msgstr ""
 "a ajouter · e modifier · d supprimer · r tout remettre par défaut\n"
 "Seules tes modifications (✎) sont enregistrées. Supprimer ou déplacer un raccourci par défaut fige toute la table (r pour revenir)."
 
-msgid "{label}: only the shortcuts you change or add are stored (✎ = changed by you), the rest keeps following the repo. Deleting or moving a default shortcut freezes the whole table."
-msgstr "{label} : seuls les raccourcis que tu modifies ou ajoutes sont enregistrés (✎ = modifié par toi), le reste continue de suivre le dépôt. Supprimer ou déplacer un raccourci par défaut fige toute la table."
+msgid ""
+"{label}: only the shortcuts you change or add are stored (✎ = changed by "
+"you), the rest keeps following the repo. Deleting or moving a default "
+"shortcut freezes the whole table."
+msgstr ""
+"{label} : seuls les raccourcis que tu modifies ou ajoutes sont enregistrés "
+"(✎ = modifié par toi), le reste continue de suivre le dépôt. Supprimer ou "
+"déplacer un raccourci par défaut fige toute la table."
 
+msgid "Previous Roudix"
+msgstr "Ancienne Roudix"
+
+msgid ""
+"Personal files of an earlier Roudix were found. They are copied back as they"
+" are, after the wizard's own files (kept as *.installer.bak): GPU, CPU, "
+"bootloader… then come from your old local.nix. Use Simulate to check the "
+"result first."
+msgstr ""
+"Des fichiers personnels d'une ancienne Roudix ont été trouvés. Ils sont "
+"recopiés tels quels, après les fichiers générés par l'assistant (conservés "
+"en *.installer.bak) : GPU, CPU, bootloader… viennent alors de ton ancien "
+"local.nix. Utilise Simuler pour vérifier le résultat d'abord."
+
+msgid "Import from"
+msgstr "Importer depuis"
+
+msgid "Import: {path} is not readable — nothing will be imported."
+msgstr "Import : {path} n'est pas lisible — rien ne sera importé."
+
+msgid "Import: no local.nix / *-custom.nix for “{host}” found in {path}."
+msgstr ""
+"Import : aucun local.nix / *-custom.nix pour « {host} » trouvé dans {path}."
+
+msgid "Import: {count} file(s) read from {path}:"
+msgstr "Import : {count} fichier(s) lu(s) depuis {path} :"
+
+msgid ""
+"✓ imported {rel} (the wizard's version is kept as {rel}.installer.bak)."
+msgstr ""
+"✓ {rel} importé (la version de l'assistant est conservée en "
+"{rel}.installer.bak)."
+
+msgid "✓ imported {rel}."
+msgstr "✓ {rel} importé."
+
+msgid ""
+"Imported files are used as they are: options removed or renamed since they "
+"were written make the build fail — Simulate checks it first."
+msgstr ""
+"Les fichiers importés sont utilisés tels quels : une option supprimée ou "
+"renommée depuis leur écriture fait échouer la construction — Simuler le "
+"vérifie d'abord."
+
+msgid "Imported files"
+msgstr "Fichiers importés"
+
+msgid "local.nix, *-custom.nix from {path}"
+msgstr "local.nix, *-custom.nix depuis {path}"
+
+msgid ""
+"Personal files of an earlier Roudix were found. They are gitignored, so a "
+"new install would not have them."
+msgstr ""
+"Des fichiers personnels d'une ancienne Roudix ont été trouvés. Ils sont "
+"ignorés par git : une nouvelle installation ne les aurait pas."
+
+msgid "Don't import anything"
+msgstr "Ne rien importer"
+
+msgid "Import local.nix / *-custom.nix from"
+msgstr "Importer local.nix / *-custom.nix depuis"
+
+msgid ""
+"They are copied back as they are, after the wizard's own files (which are "
+"kept as *.installer.bak). GPU, CPU, bootloader… then come from your old "
+"local.nix, not from the answers below — use Simulate to check the result "
+"before installing."
+msgstr ""
+"Ils sont recopiés tels quels, après les fichiers de l'assistant (conservés "
+"en *.installer.bak). GPU, CPU, bootloader… viennent alors de ton ancien "
+"local.nix, pas des réponses ci-dessous — utilise Simuler pour vérifier le "
+"résultat avant d'installer."
+
+msgid "Also found for another profile (not imported): {hosts}"
+msgstr "Aussi trouvés pour un autre profil (non importés) : {hosts}"
+
+msgid "Import local.nix / *-custom.nix"
+msgstr "Importer local.nix / *-custom.nix"
+
+msgid "invalid repository URL"
+msgstr "URL de dépôt invalide"
+
+msgid "invalid repository URL (expected https://host/owner/repo)"
+msgstr "URL de dépôt invalide (attendu : https://hôte/propriétaire/dépôt)"
+
+msgid "only https:// repositories can be cloned from here"
+msgstr "seuls les dépôts https:// peuvent être clonés d'ici"
+
+msgid "do not put a password in the URL — use the access token field"
+msgstr ""
+"ne mettez pas de mot de passe dans l'URL — utilisez le champ du jeton "
+"d'accès"
+
+msgid "invalid branch name"
+msgstr "nom de branche invalide"
+
+msgid "git is not available on this system"
+msgstr "git n'est pas disponible sur ce système"
+
+msgid "the clone took too long — check the network"
+msgstr "le clonage a pris trop de temps — vérifiez le réseau"
+
+msgid ""
+"repository not found, or private — add an access token (read-only is "
+"enough)"
+msgstr ""
+"dépôt introuvable ou privé — ajoutez un jeton d'accès (lecture seule "
+"suffit)"
+
+msgid "cannot reach the server — check the network"
+msgstr "serveur injoignable — vérifiez le réseau"
+
+msgid "that branch does not exist in the repository"
+msgstr "cette branche n'existe pas dans le dépôt"
+
+msgid "git clone failed"
+msgstr "échec du clonage git"
+
+msgid "archive: too many files"
+msgstr "archive : trop de fichiers"
+
+msgid "Fetch or choose the files to import first, or turn the import off."
+msgstr ""
+"Récupérez ou choisissez d'abord les fichiers à importer, ou désactivez"
+" l'import."
+
+msgid "Fetching the repository…"
+msgstr "Récupération du dépôt…"
+
+msgid ""
+"Bring back the local.nix and *-custom.nix files of an earlier Roudix —"
+" from a disk or USB stick, from your Git repository, or from a backup "
+"archive. They answer the questions below: only the hardware of this PC"
+" is still asked."
+msgstr ""
+"Récupérez les fichiers local.nix et *-custom.nix d'une Roudix "
+"précédente — depuis un disque ou une clé USB, depuis votre dépôt Git "
+"ou depuis une archive de sauvegarde. Ils répondent aux questions "
+"ci-dessous : seul le matériel de ce PC est encore demandé."
+
+msgid "Import my local.nix / *-custom.nix"
+msgstr "Importer mes local.nix / *-custom.nix"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Repository (github.com/you/your-roudix-files)"
+msgstr "Dépôt (github.com/vous/vos-fichiers-roudix)"
+
+msgid "Branch (empty = default)"
+msgstr "Branche (vide = par défaut)"
+
+msgid "Access token — private repository only"
+msgstr "Jeton d'accès — dépôt privé uniquement"
+
+msgid "Fetch"
+msgstr "Récupérer"
+
+msgid "Folder or archive"
+msgstr "Dossier ou archive"
+
+msgid "Nothing chosen yet"
+msgstr "Rien de choisi pour l'instant"
+
+msgid "Folder…"
+msgstr "Dossier…"
+
+msgid "Archive…"
+msgstr "Archive…"
+
+msgid "Keep the hardware of this PC"
+msgstr "Garder le matériel de ce PC"
+
+msgid ""
+"GPU, CPU, laptop, RGB… are asked below and replace the ones of the old"
+" files (leave on if these files come from another PC)."
+msgstr ""
+"GPU, CPU, portable, RGB… sont demandés plus bas et remplacent ceux des"
+" anciens fichiers (laissez activé si ces fichiers viennent d'un autre "
+"PC)."
+
+msgid "A Git repository (GitHub, GitLab…)"
+msgstr "Un dépôt Git (GitHub, GitLab…)"
+
+msgid "A folder or an archive…"
+msgstr "Un dossier ou une archive…"
+
+msgid "Roudix backup (.tar.gz, .zip)"
+msgstr "Sauvegarde Roudix (.tar.gz, .zip)"
+
+#, python-brace-format
+msgid "✓ {count} file(s) will be imported: {names}"
+msgstr "✓ {count} fichier(s) seront importés : {names}"
+
+#, python-brace-format
+msgid "No local.nix / *-custom.nix for “{host}” found there."
+msgstr "Aucun local.nix / *-custom.nix pour « {host} » trouvé à cet endroit."
+
+msgid "Choose the folder"
+msgstr "Choisir le dossier"
+
+msgid "Choose the archive"
+msgstr "Choisir l'archive"
+
+#, python-brace-format
+msgid "Found for: {hosts}"
+msgstr "Trouvés pour : {hosts}"
+
+#, python-brace-format
+msgid ""
+"✓ hardware of this PC applied to {rel} (GPU, CPU, laptop, RGB, boot "
+"disk…)."
+msgstr ""
+"✓ matériel de ce PC appliqué à {rel} (GPU, CPU, portable, RGB, disque "
+"de démarrage…)."
+
+#, python-brace-format
+msgid "✓ hardware settings of {rel} already match this PC."
+msgstr "✓ les réglages matériels de {rel} correspondent déjà à ce PC."
+
+#, python-brace-format
+msgid "Warning: could not apply this PC's hardware to {rel}: {err}"
+msgstr ""
+"Attention : impossible d'appliquer le matériel de ce PC à {rel} : "
+"{err}"
+
+msgid ""
+"Detected on this PC: it replaces the hardware options of the imported "
+"files."
+msgstr ""
+"Détecté sur ce PC : il remplace les options matérielles des fichiers "
+"importés."
+
+msgid ""
+"Personal files of an earlier Roudix are gitignored, so a new install "
+"would not have them."
+msgstr ""
+"Les fichiers personnels d'une Roudix précédente sont ignorés par git :"
+" une nouvelle installation ne les aurait pas."
+
+msgid ""
+"Keep the hardware of this PC (GPU, CPU, laptop…) instead of the one in"
+" the old files?"
+msgstr ""
+"Garder le matériel de ce PC (GPU, CPU, portable…) plutôt que celui des"
+" anciens fichiers ?"
+
+msgid ""
+"They are copied back as they are, after the wizard's own files (which "
+"are kept as *.installer.bak). The questions your files already answer "
+"are skipped — use Simulate to check the result before installing."
+msgstr ""
+"Ils sont recopiés tels quels, après les fichiers de l'assistant "
+"(conservés en *.installer.bak). Les questions auxquelles vos fichiers "
+"répondent déjà sont sautées — utilisez Simuler pour vérifier le "
+"résultat avant d'installer."
+
+msgid "A backup archive or a folder…"
+msgstr "Une archive de sauvegarde ou un dossier…"
+
+msgid ""
+"Say yes if these files come from another PC: the hardware questions "
+"are asked below and their answers replace the old ones. Everything "
+"else is taken from your files, as they are."
+msgstr ""
+"Répondez oui si ces fichiers viennent d'un autre PC : les questions "
+"matérielles sont posées plus bas et leurs réponses remplacent les "
+"anciennes. Tout le reste est pris dans vos fichiers, tel quel."
+
+msgid "Access token — private repository only (Enter to skip)"
+msgstr "Jeton d'accès — dépôt privé uniquement (Entrée pour passer)"
+
+msgid "Try again?"
+msgstr "Réessayer ?"
+
+msgid ""
+"Bring back the personal files of an earlier Roudix (Git repository or "
+"backup archive)?"
+msgstr ""
+"Récupérer les fichiers personnels d'une Roudix précédente (dépôt Git "
+"ou archive de sauvegarde) ?"
+
+#, python-brace-format
+msgid "Found: {names}"
+msgstr "Trouvés : {names}"
+
+msgid "Repository URL (https://github.com/you/your-roudix-files)"
+msgstr "URL du dépôt (https://github.com/vous/vos-fichiers-roudix)"
+
+msgid "Branch (Enter = default)"
+msgstr "Branche (Entrée = par défaut)"
+
+msgid "Path of the backup archive or of the folder"
+msgstr "Chemin de l'archive de sauvegarde ou du dossier"
+
+
+msgid "Borders, corners, blur and shadows of your windows."
+msgstr "Bordures, coins, flou et ombres de tes fenêtres."
+
+msgid "How windows are placed and sized on screen."
+msgstr "Comment les fenêtres sont placées et dimensionnées à l'écran."
+
+msgid "Movement and transitions."
+msgstr "Mouvements et transitions."
+
+msgid "How the desktop reacts to what you do."
+msgstr "Comment le bureau réagit à tes actions."
+
+msgid "Always"
+msgstr "Toujours"
+
+msgid "Never"
+msgstr "Jamais"
+
+msgid "On hover"
+msgstr "Au survol"
+
+msgid "Only when needed"
+msgstr "Seulement si nécessaire"
+
+msgid "Adaptive"
+msgstr "Adaptative"
+
+msgid "Flat"
+msgstr "Constante"
+
+msgid "Dwindle"
+msgstr "Dwindle"
+
+msgid "Scrolling"
+msgstr "Défilement"
+
+msgid "Sloppy"
+msgstr "Souple"
+
+msgid "Stacking"
+msgstr "Empilement"
+
+msgid "Changes saved. Rebuild to apply them."
+msgstr "Modifications enregistrées. Lance un rebuild pour les appliquer."
+
+msgid "Advanced"
+msgstr "Avancé"
+
+msgid "Desktop"
+msgstr "Bureau"
+
+msgid "Search results"
+msgstr "Résultats de recherche"
+
+msgid "These options are for advanced users. Each one says what kind of value it takes; the book icon opens the official documentation. Ctrl+F searches them all."
+msgstr "Ces options s'adressent aux utilisateurs avancés. Chacune indique le type de valeur attendu ; l'icône livre ouvre la documentation officielle. Ctrl+F permet de toutes les parcourir."
+
+msgid "No matching setting"
+msgstr "Aucun réglage correspondant"
+
+msgid "Try another word."
+msgstr "Essaie un autre mot."
+
+msgid "Only the first results are shown — refine your search."
+msgstr "Seuls les premiers résultats sont affichés : précise ta recherche."
+
+msgid "Modified"
+msgstr "Modifié"
+
+msgid "Open the documentation"
+msgstr "Ouvrir la documentation"
+
+msgid "Margin between the windows and the screen edges."
+msgstr "Marge entre les fenêtres et les bords de l'écran."
+
+msgid "Thickness of the window borders."
+msgstr "Épaisseur des bordures de fenêtre."
+
+msgid "Roundness of the window corners. 0 gives square corners."
+msgstr "Arrondi des coins des fenêtres. 0 donne des coins carrés."
+
+msgid "Frosted-glass effect behind translucent windows and panels."
+msgstr "Effet de verre dépoli derrière les fenêtres et panneaux translucides."
+
+msgid "More passes look smoother but use more of the graphics card."
+msgstr "Plus il y a de passes, plus le rendu est lisse, mais plus la carte graphique est sollicitée."
+
+msgid "Strength of the blur."
+msgstr "Intensité du flou."
+
+msgid "Soft shadow around windows."
+msgstr "Ombre douce autour des fenêtres."
+
+msgid "Asks apps to let the desktop draw their title bars, for a consistent look."
+msgstr "Demande aux applications de laisser le bureau dessiner leurs barres de titre, pour un rendu homogène."
+
+msgid "When to show the symbols on the title bar buttons."
+msgstr "Quand afficher les symboles sur les boutons de la barre de titre."
+
+msgid "Opacity of windows that don't have focus (1 = fully opaque)."
+msgstr "Opacité des fenêtres sans le focus (1 = totalement opaque)."
+
+msgid "Opacity of the window that has focus (1 = fully opaque)."
+msgstr "Opacité de la fenêtre qui a le focus (1 = totalement opaque)."
+
+msgid "How new windows are arranged by default."
+msgstr "Disposition par défaut des nouvelles fenêtres."
+
+msgid "Keeps the focused column in the middle of the screen."
+msgstr "Garde la colonne active au centre de l'écran."
+
+msgid "Share of the screen a new column takes (0.5 = half)."
+msgstr "Part de l'écran occupée par une nouvelle colonne (0.5 = la moitié)."
+
+msgid "Share of the screen the main window takes (0.5 = half)."
+msgstr "Part de l'écran occupée par la fenêtre principale (0.5 = la moitié)."
+
+msgid "Share of the screen a new window takes in the scrolling layout (0.5 = half)."
+msgstr "Part de l'écran occupée par une nouvelle fenêtre dans la disposition à défilement (0.5 = la moitié)."
+
+msgid "Removes gaps and margins when a workspace has a single window."
+msgstr "Supprime les espacements et les marges quand un workspace n'a qu'une seule fenêtre."
+
+msgid "Smooth transitions when windows open, close and move."
+msgstr "Transitions fluides à l'ouverture, à la fermeture et au déplacement des fenêtres."
+
+msgid "Fades windows slightly when they lose focus."
+msgstr "Estompe légèrement les fenêtres quand elles perdent le focus."
+
+msgid "Above 1 animations are slower, below 1 they are faster."
+msgstr "Au-dessus de 1, les animations sont plus lentes ; en dessous, plus rapides."
+
+msgid "Tap the touchpad to click."
+msgstr "Tapoter le pavé tactile pour cliquer."
+
+msgid "Content follows your fingers, like on a phone."
+msgstr "Le contenu suit tes doigts, comme sur un téléphone."
+
+msgid "Flat: constant pointer speed. Adaptive: faster movements go further."
+msgstr "Constante : vitesse du pointeur fixe. Adaptative : les mouvements rapides vont plus loin."
+
+msgid "Focus moves to the window under the pointer, without clicking."
+msgstr "Le focus passe à la fenêtre sous le pointeur, sans cliquer."
+
+msgid "Moves the pointer to the window that receives focus."
+msgstr "Déplace le pointeur vers la fenêtre qui reçoit le focus."
+
+msgid "Turns Num Lock on when the session starts."
+msgstr "Active le verrouillage numérique au démarrage de la session."
+
+msgid "How many characters per second a held key repeats."
+msgstr "Nombre de caractères répétés par seconde quand une touche reste enfoncée."
+
+msgid "How long to hold a key before it starts repeating."
+msgstr "Durée d'appui sur une touche avant le début de la répétition."
+
+msgid "Size of the mouse pointer."
+msgstr "Taille du pointeur de la souris."
+
+msgid "Name of an installed cursor theme, for example Bibata-Modern-Ice."
+msgstr "Nom d'un thème de curseur installé, par exemple Bibata-Modern-Ice."
+
+msgid "Switches to a window that asks for attention instead of only flagging it."
+msgstr "Bascule vers une fenêtre qui demande l'attention au lieu de seulement la signaler."
+
+msgid "Selecting the current workspace again goes back to the previous one."
+msgstr "Resélectionner le workspace actuel ramène au précédent."
+
+msgid "Shows the list of shortcuts when the session starts."
+msgstr "Affiche la liste des raccourcis au démarrage de la session."
+
+msgid "Moving the pointer to the top-left corner opens the overview."
+msgstr "Placer le pointeur dans le coin supérieur gauche ouvre la vue d'ensemble."
+
+msgid "Doesn't show the shortcut popup when the session starts."
+msgstr "N'affiche pas la fenêtre des raccourcis au démarrage de la session."
+
+msgid "General"
+msgstr "Général"
+
+msgid "Visual effects"
+msgstr "Effets visuels"
+
+msgid "Input devices (details)"
+msgstr "Périphériques d'entrée (détails)"
+
+msgid "Layout (details)"
+msgstr "Disposition (détails)"
+
+msgid "Overview"
+msgstr "Vue d'ensemble"
+
+msgid "milliseconds"
+msgstr "millisecondes"
+
+msgid "pixels"
+msgstr "pixels"
+
+msgid "seconds"
+msgstr "secondes"
+
+msgid "percent"
+msgstr "pour cent"
+
+msgid "On or off."
+msgstr "Activé ou désactivé."
+
+msgid "A number in {unit}"
+msgstr "Un nombre en {unit}"
+
+msgid ", from {lo} to {hi}"
+msgstr ", de {lo} à {hi}"
+
+msgid "One of: {values}."
+msgstr "Une valeur parmi : {values}."
+
+msgid "Text."
+msgstr "Texte."
+
+msgid "Mouse, touchpad, keyboard and cursor."
+msgstr "Souris, pavé tactile, clavier et curseur."
+
+msgid "Master and stack"
+msgstr "Principale et pile"
+
+msgid "Search settings…"
+msgstr "Rechercher un réglage…"
+
+msgid "Windows and screens"
+msgstr "Fenêtres et écrans"
+
+msgid "Settings you changed"
+msgstr "Réglages que tu as modifiés"
+
+msgid "{n} options"
+msgstr "{n} options"
+
+msgid "Nothing to reset on this page."
+msgstr "Rien à réinitialiser sur cette page."
+
+msgid "Space between tiled windows."
+msgstr "Espace entre les fenêtres en mosaïque."
+
+msgid "Removes the border when a workspace has a single window."
+msgstr "Supprime la bordure quand un workspace n'a qu'une seule fenêtre."
+
+msgid "Hides the pointer while you type."
+msgstr "Masque le pointeur pendant que tu écris."
+
+msgid "Animations (details)"
+msgstr "Animations (détails)"
+
+msgid "Appearance (details)"
+msgstr "Apparence (détails)"
+
+msgid "Hot corners"
+msgstr "Coins actifs"
+
+msgid "Default: {d}."
+msgstr "Par défaut : {d}."
+
+msgid "A number"
+msgstr "Un nombre"
+
+msgid "invalid repository URL (expected host/owner/repo over https://)"
+msgstr "URL de dépôt invalide (format attendu : host/owner/repo en https://)"
+
+msgid "Repository URL ({example})"
+msgstr "URL du dépôt ({example})"
+
+msgid "Give the repository: roudix-transfer push {address}"
+msgstr "Indiquez le dépôt : roudix-transfer push {address}"
+
+msgid "Repository ({address})"
+msgstr "Dépôt ({address})"
+
+msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
+msgstr "URL de dépôt invalide (adresse HTTPS attendue : host/owner/repo)"

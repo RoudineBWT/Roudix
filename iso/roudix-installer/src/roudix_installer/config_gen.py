@@ -238,8 +238,9 @@ def _ensure_bool_line(text: str, key: str, value: bool) -> str:
     return text.rstrip("\n") + "\n" + line
 
 
-def patch_local_nix(state: InstallState, local_nix_text: str) -> str:
-    t = local_nix_text
+def _patch_hardware(state: InstallState, t: str) -> str:
+    """The options that describe THIS machine (GPU, CPU, laptop, RGB, VM…), not the user's taste.
+    Shared by patch_local_nix() and patch_machine()."""
     t = _sub_string(t, "roudix.rgb", state.rgb)
     t = _sub_string(t, "hardware.myGpu", state.gpu)
     t = _sub_bool(t, "hardware.nvidiaLaptop", state.nvidia_laptop)
@@ -267,6 +268,38 @@ def patch_local_nix(state: InstallState, local_nix_text: str) -> str:
         t = _set_bool_option(t, "hardware.nvidiaLegacy", state.nvidia_legacy)
         if state.nvidia_legacy:
             t = _set_string_option(t, "hardware.nvidiaLegacyBranch", state.nvidia_legacy_branch)
+    t = _sub_bool(t, "roudix.vmGuest.enable", state.vm_guest)
+    if state.rgb == "openlinkhub":
+        t = _sub_bool(t, "roudix.memory.enable", state.memory_rgb_enable)
+        t = _sub_string(t, "roudix.memory.type", state.memory_type)
+        if state.memory_rgb_enable:
+            # smBus / sku are still manually entered by the user (i2cdetect -l /
+            # dmidecode), no auto-detect — but now wired through instead of being
+            # left at the local.nix.example placeholder values.
+            t = _sub_string(t, "roudix.memory.smBus", state.memory_smbus)
+            t = _sub_string(t, "roudix.memory.sku", state.memory_sku)
+    return t
+
+
+def _patch_boot_target(state: InstallState, t: str) -> str:
+    """Where the bootloader goes on THIS machine: the BIOS disk, and the hibernation swap."""
+    t = _sub_string(t, _BIOS_KEY, _bios_device(state))
+    t = _ensure_bios_line(t, _bios_device(state))
+    if _hibernation(state):
+        t = _set_bool_option(t, _HIBERNATION_KEY, True)
+        t = _ensure_bool_line(t, _HIBERNATION_KEY, True)
+    return t
+
+
+def patch_machine(state: InstallState, local_nix_text: str) -> str:
+    """Re-apply only what belongs to this machine on a local.nix that comes from somewhere else
+    (a previous Roudix on another PC): hardware, BIOS disk, hibernation. Everything the user chose
+    for themselves — desktop, apps, locale… — is left exactly as they wrote it."""
+    return _patch_boot_target(state, _patch_hardware(state, local_nix_text))
+
+
+def patch_local_nix(state: InstallState, local_nix_text: str) -> str:
+    t = _patch_hardware(state, local_nix_text)
     t = _sub_list_single(t, "roudix.browsers", state.browser)
     t = _sub_bool(t, "roudix.zen.enable", state.zen_browser)
     t = _sub_string(t, "roudix.zen.variant", state.zen_variant)
@@ -282,7 +315,6 @@ def patch_local_nix(state: InstallState, local_nix_text: str) -> str:
     t = _sub_string(t, "roudix.terminal", state.terminal)
     t = _sub_string(t, "roudix.fileManager", _file_manager_value(state))
     t = _sub_string(t, "roudix.shell", state.default_shell)
-    t = _sub_bool(t, "roudix.vmGuest.enable", state.vm_guest)
     t = _sub_bool(t, "roudix.gaming.enable", state.gaming)
     t = _sub_bool(t, "roudix.gaming.ananicy.enable", state.ananicy_enable)
     if state.gaming:
@@ -316,15 +348,11 @@ def patch_local_nix(state: InstallState, local_nix_text: str) -> str:
     t = _sub_string(t, "roudix.autoupdate.interval", state.autoupdate_interval)
     t = _sub_string(t, "roudix.autoupdate.branch", state.branch)
     t = _sub_string(t, "roudix.boot.bootloader", _bootloader(state))
-    t = _sub_string(t, _BIOS_KEY, _bios_device(state))
-    t = _ensure_bios_line(t, _bios_device(state))
     t = _sub_string(t, "roudix.boot.wallpaperAspect", state.boot_aspect)
     t = _sub_string(t, "roudix.boot.menuResolution", state.boot_resolution)
     # Suspend-to-disk: the line ships commented out (off). Only written when asked, so
     # an install without it stays exactly as before; the swap partition is made by disko_gen.
-    if _hibernation(state):
-        t = _set_bool_option(t, _HIBERNATION_KEY, True)
-        t = _ensure_bool_line(t, _HIBERNATION_KEY, True)
+    t = _patch_boot_target(state, t)
     # Secure Boot needs UEFI (Limine or systemd-boot); the EAC entry needs UEFI and
     # Limine (the module asserts it): never written on otherwise. Keys are generated on the target at
     # install time; enrolling them in the firmware stays manual (docs/secure-boot-eac.md).
@@ -387,16 +415,6 @@ def patch_local_nix(state: InstallState, local_nix_text: str) -> str:
         t = _sub_string(t, "roudix.contentCreation.videoEditor", state.video_editor)
         t = _set_bool_option(t, "roudix.contentCreation.virtualCamera.enable", state.virtual_camera_enable)
         t = _set_bool_option(t, "roudix.contentCreation.streaming.chatterino.enable", state.chatterino_enable)
-
-    if state.rgb == "openlinkhub":
-        t = _sub_bool(t, "roudix.memory.enable", state.memory_rgb_enable)
-        t = _sub_string(t, "roudix.memory.type", state.memory_type)
-        if state.memory_rgb_enable:
-            # smBus / sku are still manually entered by the user (i2cdetect -l /
-            # dmidecode), no auto-detect — but now wired through instead of being
-            # left at the local.nix.example placeholder values.
-            t = _sub_string(t, "roudix.memory.smBus", state.memory_smbus)
-            t = _sub_string(t, "roudix.memory.sku", state.memory_sku)
 
     return t
 

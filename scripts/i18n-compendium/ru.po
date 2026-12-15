@@ -1377,3 +1377,465 @@ msgstr ""
 msgid "{label}: only the shortcuts you change or add are stored (✎ = changed by you), the rest keeps following the repo. Deleting or moving a default shortcut freezes the whole table."
 msgstr "{label}: сохраняются только сочетания, которые вы изменили или добавили (✎ = изменено вами), остальные продолжают следовать репозиторию. Удаление или перемещение стандартного сочетания замораживает всю таблицу."
 
+
+msgid "invalid repository URL"
+msgstr "недопустимый URL репозитория"
+
+msgid "invalid repository URL (expected https://host/owner/repo)"
+msgstr "недопустимый URL репозитория (ожидается https://host/owner/repo)"
+
+msgid "only https:// repositories can be cloned from here"
+msgstr "здесь можно клонировать только репозитории https://"
+
+msgid "do not put a password in the URL — use the access token field"
+msgstr "не указывайте пароль в URL — используйте поле токена доступа"
+
+msgid "invalid branch name"
+msgstr "недопустимое имя ветки"
+
+msgid "git is not available on this system"
+msgstr "git недоступен в этой системе"
+
+msgid "the clone took too long — check the network"
+msgstr "клонирование заняло слишком много времени — проверьте сеть"
+
+msgid "repository not found, or private — add an access token (read-only is enough)"
+msgstr "репозиторий не найден или закрыт — добавьте токен доступа (достаточно только чтения)"
+
+msgid "cannot reach the server — check the network"
+msgstr "сервер недоступен — проверьте сеть"
+
+msgid "that branch does not exist in the repository"
+msgstr "такой ветки нет в репозитории"
+
+msgid "git clone failed"
+msgstr "не удалось выполнить git clone"
+
+msgid "archive: too many files"
+msgstr "архив: слишком много файлов"
+
+msgid "Previous Roudix"
+msgstr "Предыдущий Roudix"
+
+msgid "Bring back the local.nix and *-custom.nix files of an earlier Roudix — from a disk or USB stick, from your Git repository, or from a backup archive. They answer the questions below: only the hardware of this PC is still asked."
+msgstr "Верните файлы local.nix и *-custom.nix из прежней установки Roudix — с диска или USB-накопителя, из вашего Git-репозитория или из архива с резервной копией. Они отвечают на вопросы ниже: спрашивается только об оборудовании этого ПК."
+
+msgid "Import my local.nix / *-custom.nix"
+msgstr "Импортировать мои local.nix / *-custom.nix"
+
+msgid "Source"
+msgstr "Источник"
+
+msgid "Repository (github.com/you/your-roudix-files)"
+msgstr "Репозиторий (github.com/you/your-roudix-files)"
+
+msgid "Branch (empty = default)"
+msgstr "Ветка (пусто = по умолчанию)"
+
+msgid "Access token — private repository only"
+msgstr "Токен доступа — только для закрытого репозитория"
+
+msgid "Fetch"
+msgstr "Получить"
+
+msgid "Folder or archive"
+msgstr "Папка или архив"
+
+msgid "Nothing chosen yet"
+msgstr "Пока ничего не выбрано"
+
+msgid "Folder…"
+msgstr "Папка…"
+
+msgid "Archive…"
+msgstr "Архив…"
+
+msgid "Keep the hardware of this PC"
+msgstr "Сохранить оборудование этого ПК"
+
+msgid "GPU, CPU, laptop, RGB… are asked below and replace the ones of the old files (leave on if these files come from another PC)."
+msgstr "GPU, CPU, ноутбук, RGB… спрашиваются ниже и заменяют значения из старых файлов (оставьте включённым, если эти файлы с другого ПК)."
+
+msgid "A Git repository (GitHub, GitLab…)"
+msgstr "Git-репозиторий (GitHub, GitLab…)"
+
+msgid "A folder or an archive…"
+msgstr "Папка или архив…"
+
+msgid "Fetch or choose the files to import first, or turn the import off."
+msgstr "Сначала получите или выберите файлы для импорта либо отключите импорт."
+
+msgid "✓ {count} file(s) will be imported: {names}"
+msgstr "✓ Будет импортировано файлов: {count} ({names})"
+
+msgid "Also found for another profile (not imported): {hosts}"
+msgstr "Также найдены для другого профиля (не импортируются): {hosts}"
+
+msgid "No local.nix / *-custom.nix for “{host}” found there."
+msgstr "Там не найдено local.nix / *-custom.nix для «{host}»."
+
+msgid "Found for: {hosts}"
+msgstr "Найдены для: {hosts}"
+
+msgid "Fetching the repository…"
+msgstr "Получение репозитория…"
+
+msgid "Choose the archive"
+msgstr "Выберите архив"
+
+msgid "Choose the folder"
+msgstr "Выберите папку"
+
+msgid "Roudix backup (.tar.gz, .zip)"
+msgstr "Резервная копия Roudix (.tar.gz, .zip)"
+
+msgid "Import: {path} is not readable — nothing will be imported."
+msgstr "Импорт: не удаётся прочитать {path} — ничего не будет импортировано."
+
+msgid "Import: no local.nix / *-custom.nix for “{host}” found in {path}."
+msgstr "Импорт: в {path} не найдено local.nix / *-custom.nix для «{host}»."
+
+msgid "Import: {count} file(s) read from {path}:"
+msgstr "Импорт: прочитано файлов: {count} из {path}:"
+
+msgid "✓ imported {rel} (the wizard's version is kept as {rel}.installer.bak)."
+msgstr "✓ импортирован {rel} (версия мастера сохранена как {rel}.installer.bak)."
+
+msgid "✓ imported {rel}."
+msgstr "✓ импортирован {rel}."
+
+msgid "Imported files are used as they are: options removed or renamed since they were written make the build fail — Simulate checks it first."
+msgstr "Импортированные файлы используются как есть: параметры, удалённые или переименованные после их создания, приведут к ошибке сборки — симуляция проверит это заранее."
+
+msgid "Warning: could not apply this PC's hardware to {rel}: {err}"
+msgstr "Предупреждение: не удалось применить оборудование этого ПК к {rel}: {err}"
+
+msgid "✓ hardware of this PC applied to {rel} (GPU, CPU, laptop, RGB, boot disk…)."
+msgstr "✓ оборудование этого ПК применено к {rel} (GPU, CPU, ноутбук, RGB, загрузочный диск…)."
+
+msgid "✓ hardware settings of {rel} already match this PC."
+msgstr "✓ настройки оборудования в {rel} уже соответствуют этому ПК."
+
+msgid "Imported files"
+msgstr "Импортированные файлы"
+
+msgid "local.nix, *-custom.nix from {path}"
+msgstr "local.nix, *-custom.nix из {path}"
+
+msgid "Detected on this PC: it replaces the hardware options of the imported files."
+msgstr "Обнаружено на этом ПК: заменяет параметры оборудования из импортированных файлов."
+
+msgid "Repository URL (https://github.com/you/your-roudix-files)"
+msgstr "URL репозитория (https://github.com/you/your-roudix-files)"
+
+msgid "Branch (Enter = default)"
+msgstr "Ветка (Enter = по умолчанию)"
+
+msgid "Access token — private repository only (Enter to skip)"
+msgstr "Токен доступа — только для закрытого репозитория (Enter — пропустить)"
+
+msgid "Try again?"
+msgstr "Повторить попытку?"
+
+msgid "Path of the backup archive or of the folder"
+msgstr "Путь к архиву с резервной копией или к папке"
+
+msgid "Bring back the personal files of an earlier Roudix (Git repository or backup archive)?"
+msgstr "Вернуть личные файлы из прежней установки Roudix (Git-репозиторий или архив с резервной копией)?"
+
+msgid "Personal files of an earlier Roudix are gitignored, so a new install would not have them."
+msgstr "Личные файлы прежней установки Roudix исключены из Git (gitignore), поэтому в новой установке их не будет."
+
+msgid "A backup archive or a folder…"
+msgstr "Архив с резервной копией или папка…"
+
+msgid "Don't import anything"
+msgstr "Ничего не импортировать"
+
+msgid "Import local.nix / *-custom.nix from"
+msgstr "Импортировать local.nix / *-custom.nix из"
+
+msgid "Found: {names}"
+msgstr "Найдено: {names}"
+
+msgid "Keep the hardware of this PC (GPU, CPU, laptop…) instead of the one in the old files?"
+msgstr "Сохранить оборудование этого ПК (GPU, CPU, ноутбук…) вместо указанного в старых файлах?"
+
+msgid "Say yes if these files come from another PC: the hardware questions are asked below and their answers replace the old ones. Everything else is taken from your files, as they are."
+msgstr "Ответьте «да», если эти файлы с другого ПК: вопросы об оборудовании задаются ниже, и ответы заменяют старые значения. Всё остальное берётся из ваших файлов без изменений."
+
+msgid "They are copied back as they are, after the wizard's own files (which are kept as *.installer.bak). The questions your files already answer are skipped — use Simulate to check the result before installing."
+msgstr "Они копируются как есть, после файлов самого мастера (которые сохраняются как *.installer.bak). Вопросы, на которые ваши файлы уже отвечают, пропускаются — проверьте результат симуляцией перед установкой."
+
+msgid "Borders, corners, blur and shadows of your windows."
+msgstr "Рамки, углы, размытие и тени ваших окон."
+
+msgid "How windows are placed and sized on screen."
+msgstr "Как окна располагаются и масштабируются на экране."
+
+msgid "Movement and transitions."
+msgstr "Движение и переходы."
+
+msgid "How the desktop reacts to what you do."
+msgstr "Как рабочий стол реагирует на ваши действия."
+
+msgid "Always"
+msgstr "Всегда"
+
+msgid "Never"
+msgstr "Никогда"
+
+msgid "On hover"
+msgstr "При наведении"
+
+msgid "Only when needed"
+msgstr "Только при необходимости"
+
+msgid "Adaptive"
+msgstr "Адаптивное"
+
+msgid "Flat"
+msgstr "Постоянное"
+
+msgid "Dwindle"
+msgstr "Dwindle"
+
+msgid "Scrolling"
+msgstr "Прокрутка"
+
+msgid "Sloppy"
+msgstr "Мягкий"
+
+msgid "Stacking"
+msgstr "Стопка"
+
+msgid "Changes saved. Rebuild to apply them."
+msgstr "Изменения сохранены. Выполните пересборку, чтобы применить их."
+
+msgid "Advanced"
+msgstr "Дополнительно"
+
+msgid "Desktop"
+msgstr "Рабочий стол"
+
+msgid "Search results"
+msgstr "Результаты поиска"
+
+msgid "These options are for advanced users. Each one says what kind of value it takes; the book icon opens the official documentation. Ctrl+F searches them all."
+msgstr "Эти параметры предназначены для опытных пользователей. Для каждого указан тип значения; значок книги открывает официальную документацию. Ctrl+F ищет по всем."
+
+msgid "No matching setting"
+msgstr "Подходящих настроек нет"
+
+msgid "Try another word."
+msgstr "Попробуйте другое слово."
+
+msgid "Only the first results are shown — refine your search."
+msgstr "Показаны только первые результаты — уточните запрос."
+
+msgid "Modified"
+msgstr "Изменено"
+
+msgid "Open the documentation"
+msgstr "Открыть документацию"
+
+msgid "Margin between the windows and the screen edges."
+msgstr "Отступ между окнами и краями экрана."
+
+msgid "Thickness of the window borders."
+msgstr "Толщина рамок окон."
+
+msgid "Roundness of the window corners. 0 gives square corners."
+msgstr "Скругление углов окон. 0 — прямые углы."
+
+msgid "Frosted-glass effect behind translucent windows and panels."
+msgstr "Эффект матового стекла за полупрозрачными окнами и панелями."
+
+msgid "More passes look smoother but use more of the graphics card."
+msgstr "Чем больше проходов, тем мягче изображение, но выше нагрузка на видеокарту."
+
+msgid "Strength of the blur."
+msgstr "Сила размытия."
+
+msgid "Soft shadow around windows."
+msgstr "Мягкая тень вокруг окон."
+
+msgid "Asks apps to let the desktop draw their title bars, for a consistent look."
+msgstr "Просит приложения позволить рабочему столу рисовать их заголовки для единого вида."
+
+msgid "When to show the symbols on the title bar buttons."
+msgstr "Когда показывать значки на кнопках заголовка окна."
+
+msgid "Opacity of windows that don't have focus (1 = fully opaque)."
+msgstr "Непрозрачность окон без фокуса (1 = полностью непрозрачно)."
+
+msgid "Opacity of the window that has focus (1 = fully opaque)."
+msgstr "Непрозрачность окна в фокусе (1 = полностью непрозрачно)."
+
+msgid "How new windows are arranged by default."
+msgstr "Как новые окна располагаются по умолчанию."
+
+msgid "Keeps the focused column in the middle of the screen."
+msgstr "Удерживает активную колонку в центре экрана."
+
+msgid "Share of the screen a new column takes (0.5 = half)."
+msgstr "Доля экрана, занимаемая новой колонкой (0.5 = половина)."
+
+msgid "Share of the screen the main window takes (0.5 = half)."
+msgstr "Доля экрана, занимаемая главным окном (0.5 = половина)."
+
+msgid "Share of the screen a new window takes in the scrolling layout (0.5 = half)."
+msgstr "Доля экрана, занимаемая новым окном в режиме прокрутки (0.5 = половина)."
+
+msgid "Removes gaps and margins when a workspace has a single window."
+msgstr "Убирает промежутки и отступы, когда на рабочем пространстве одно окно."
+
+msgid "Smooth transitions when windows open, close and move."
+msgstr "Плавные переходы при открытии, закрытии и перемещении окон."
+
+msgid "Fades windows slightly when they lose focus."
+msgstr "Слегка затемняет окна, потерявшие фокус."
+
+msgid "Above 1 animations are slower, below 1 they are faster."
+msgstr "Больше 1 — анимации медленнее, меньше 1 — быстрее."
+
+msgid "Tap the touchpad to click."
+msgstr "Касание тачпада выполняет щелчок."
+
+msgid "Content follows your fingers, like on a phone."
+msgstr "Содержимое следует за пальцами, как на телефоне."
+
+msgid "Flat: constant pointer speed. Adaptive: faster movements go further."
+msgstr "Постоянное: неизменная скорость указателя. Адаптивное: быстрые движения переносят дальше."
+
+msgid "Focus moves to the window under the pointer, without clicking."
+msgstr "Фокус переходит к окну под указателем без щелчка."
+
+msgid "Moves the pointer to the window that receives focus."
+msgstr "Перемещает указатель к окну, получающему фокус."
+
+msgid "Turns Num Lock on when the session starts."
+msgstr "Включает Num Lock при запуске сеанса."
+
+msgid "How many characters per second a held key repeats."
+msgstr "Сколько символов в секунду повторяет удерживаемая клавиша."
+
+msgid "How long to hold a key before it starts repeating."
+msgstr "Сколько нужно удерживать клавишу до начала повтора."
+
+msgid "Size of the mouse pointer."
+msgstr "Размер указателя мыши."
+
+msgid "Name of an installed cursor theme, for example Bibata-Modern-Ice."
+msgstr "Название установленной темы курсора, например Bibata-Modern-Ice."
+
+msgid "Switches to a window that asks for attention instead of only flagging it."
+msgstr "Переключает на окно, требующее внимания, а не просто отмечает его."
+
+msgid "Selecting the current workspace again goes back to the previous one."
+msgstr "Повторный выбор текущего рабочего пространства возвращает к предыдущему."
+
+msgid "Shows the list of shortcuts when the session starts."
+msgstr "Показывает список сочетаний клавиш при запуске сеанса."
+
+msgid "Moving the pointer to the top-left corner opens the overview."
+msgstr "Перемещение указателя в левый верхний угол открывает обзор."
+
+msgid "Doesn't show the shortcut popup when the session starts."
+msgstr "Не показывает окно сочетаний клавиш при запуске сеанса."
+
+msgid "General"
+msgstr "Общие"
+
+msgid "Visual effects"
+msgstr "Визуальные эффекты"
+
+msgid "Input devices (details)"
+msgstr "Устройства ввода (подробно)"
+
+msgid "Layout (details)"
+msgstr "Расположение (подробно)"
+
+msgid "Overview"
+msgstr "Обзор"
+
+msgid "milliseconds"
+msgstr "миллисекундах"
+
+msgid "pixels"
+msgstr "пикселях"
+
+msgid "seconds"
+msgstr "секундах"
+
+msgid "percent"
+msgstr "процентах"
+
+msgid "On or off."
+msgstr "Включено или выключено."
+
+msgid "A number in {unit}"
+msgstr "Число в {unit}"
+
+msgid ", from {lo} to {hi}"
+msgstr ", от {lo} до {hi}"
+
+msgid "One of: {values}."
+msgstr "Одно из: {values}."
+
+msgid "Text."
+msgstr "Текст."
+
+msgid "Mouse, touchpad, keyboard and cursor."
+msgstr "Мышь, тачпад, клавиатура и курсор."
+
+msgid "Master and stack"
+msgstr "Главное окно и стопка"
+
+msgid "Search settings…"
+msgstr "Поиск настроек…"
+
+msgid "Windows and screens"
+msgstr "Окна и экраны"
+
+msgid "Settings you changed"
+msgstr "Изменённые вами настройки"
+
+msgid "{n} options"
+msgstr "Параметров: {n}"
+
+msgid "Nothing to reset on this page."
+msgstr "На этой странице нечего сбрасывать."
+
+msgid "Space between tiled windows."
+msgstr "Промежуток между мозаичными окнами."
+
+msgid "Removes the border when a workspace has a single window."
+msgstr "Убирает рамку, когда на рабочем пространстве одно окно."
+
+msgid "Hides the pointer while you type."
+msgstr "Скрывает указатель во время набора текста."
+
+msgid "Animations (details)"
+msgstr "Анимации (подробно)"
+
+msgid "Appearance (details)"
+msgstr "Внешний вид (подробно)"
+
+msgid "Hot corners"
+msgstr "Активные углы"
+
+msgid "Default: {d}."
+msgstr "По умолчанию: {d}."
+
+msgid "A number"
+msgstr "Число"
+
+msgid "invalid repository URL (expected host/owner/repo over https://)"
+msgstr "недопустимый URL репозитория (ожидается host/owner/repo по https://)"
+
+msgid "Repository URL ({example})"
+msgstr "URL репозитория ({example})"
+
+msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
+msgstr "недопустимый URL репозитория (ожидается HTTPS-адрес: host/owner/repo)"

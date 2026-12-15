@@ -16,6 +16,74 @@ msgstr ""
 msgid "(unchanged)"
 msgstr "(inalterado)"
 
+#: roudix-config-gui.py
+msgid "Borders, corners, blur and shadows of your windows."
+msgstr "Bordas, cantos, desfoque e sombras das suas janelas."
+
+#: roudix-config-gui.py
+msgid "How windows are placed and sized on screen."
+msgstr "Como as janelas são posicionadas e dimensionadas na tela."
+
+#: roudix-config-gui.py
+msgid "Movement and transitions."
+msgstr "Movimento e transições."
+
+#: roudix-config-gui.py
+msgid "Mouse, touchpad, keyboard and cursor."
+msgstr "Mouse, touchpad, teclado e cursor."
+
+#: roudix-config-gui.py
+msgid "How the desktop reacts to what you do."
+msgstr "Como o ambiente reage ao que você faz."
+
+#: roudix-config-gui.py
+msgid "Always"
+msgstr "Sempre"
+
+#: roudix-config-gui.py
+msgid "Never"
+msgstr "Nunca"
+
+#: roudix-config-gui.py
+msgid "On hover"
+msgstr "Ao passar o mouse"
+
+#: roudix-config-gui.py
+msgid "Only when needed"
+msgstr "Somente quando necessário"
+
+#: roudix-config-gui.py
+msgid "Adaptive"
+msgstr "Adaptativa"
+
+#: roudix-config-gui.py
+msgid "Flat"
+msgstr "Constante"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "Off"
+msgstr "Desativado"
+
+#: roudix-config-gui.py
+msgid "Dwindle"
+msgstr "Dwindle"
+
+#: roudix-config-gui.py
+msgid "Scrolling"
+msgstr "Rolagem"
+
+#: roudix-config-gui.py
+msgid "Sloppy"
+msgstr "Suave"
+
+#: roudix-config-gui.py
+msgid "Master and stack"
+msgstr "Principal e pilha"
+
+#: roudix-config-gui.py
+msgid "Stacking"
+msgstr "Empilhamento"
+
 #: roudix-config-gui.py roudix-config.py
 msgid "Cancel"
 msgstr "Cancelar"
@@ -145,10 +213,6 @@ msgid "Fullscreen only"
 msgstr "Somente em tela cheia"
 
 #: roudix-config-gui.py roudix_config_core.py
-msgid "Off"
-msgstr "Desativado"
-
-#: roudix-config-gui.py roudix_config_core.py
 msgid "On"
 msgstr "Ativado"
 
@@ -172,7 +236,7 @@ msgstr ""
 msgid "Position"
 msgstr "Posição"
 
-#: roudix-config-gui.py
+#: roudix-config-gui.py roudix_config_backends.py
 msgid "Workspaces"
 msgstr "Workspaces"
 
@@ -267,6 +331,14 @@ msgstr "Telas"
 msgid "Shortcuts"
 msgstr "Atalhos"
 
+#: roudix-config-gui.py
+msgid "Changes saved. Rebuild to apply them."
+msgstr "Alterações salvas. Faça um rebuild para aplicá-las."
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Rebuild"
+msgstr "Rebuild"
+
 #: roudix-config-gui.py roudix-config.py
 msgid "Add"
 msgstr "Adicionar"
@@ -279,13 +351,41 @@ msgstr "Redefinir tudo"
 msgid "Discards your changes on this page"
 msgstr "Descarta suas alterações nesta página"
 
-#: roudix-config-gui.py roudix-config.py
-msgid "Rebuild"
-msgstr "Rebuild"
-
 #: roudix-config-gui.py
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "Executa `nh os switch` em um terminal (aplica suas alterações)"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Settings"
+msgstr "Configurações"
+
+#: roudix-config-gui.py
+msgid "Search settings…"
+msgstr "Buscar configurações…"
+
+#: roudix-config-gui.py
+msgid "Advanced"
+msgstr "Avançado"
+
+#: roudix-config-gui.py
+msgid "Desktop"
+msgstr "Área de trabalho"
+
+#: roudix-config-gui.py
+msgid "Windows and screens"
+msgstr "Janelas e telas"
+
+#: roudix-config-gui.py
+msgid "All options"
+msgstr "Todas as opções"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "File"
+msgstr "Arquivo"
+
+#: roudix-config-gui.py
+msgid "Settings you changed"
+msgstr "Configurações que você alterou"
 
 #: roudix-config-gui.py
 msgid ""
@@ -341,10 +441,6 @@ msgstr ""
 "app; o resto é seu. Ao salvar, é criada uma cópia .bak e a sintaxe é "
 "verificada."
 
-#: roudix-config-gui.py roudix-config.py
-msgid "File"
-msgstr "Arquivo"
-
 #: roudix-config-gui.py
 msgid "Unsaved changes in “File”: save them first."
 msgstr "Alterações não salvas em “Arquivo”: salve-as primeiro."
@@ -360,29 +456,50 @@ msgid "Saved ({msg}). Rebuild required."
 msgstr "Salvo ({msg}). Rebuild necessário."
 
 #: roudix-config-gui.py
-msgid ""
-"The most common settings. A value you changed is marked ✎ (↶ to restore the "
-"default); the others follow the repo's defaults. Rebuild required to apply."
-msgstr ""
-"As configurações mais comuns. Um valor que você alterou é marcado com ✎ (↶ "
-"para restaurar o padrão); os demais seguem os padrões do repositório. É "
-"necessário um rebuild para aplicar."
-
-#: roudix-config-gui.py roudix-config.py
-msgid "Settings"
-msgstr "Configurações"
+msgid "Search results"
+msgstr "Resultados da busca"
 
 #: roudix-config-gui.py
-msgid "No settings available for this desktop."
-msgstr "Nenhuma configuração disponível para este desktop."
+msgid ""
+"These options are for advanced users. Each one says what kind of value it "
+"takes; the book icon opens the official documentation. Ctrl+F searches them "
+"all."
+msgstr ""
+"Estas opções são para usuários avançados. Cada uma informa que tipo de valor "
+"aceita; o ícone de livro abre a documentação oficial. Ctrl+F busca em todas."
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "{n} options"
+msgstr "{n} opções"
+
+#: roudix-config-gui.py
+msgid "No matching setting"
+msgstr "Nenhuma configuração encontrada"
+
+#: roudix-config-gui.py
+msgid "Try another word."
+msgstr "Tente outra palavra."
+
+#: roudix-config-gui.py
+msgid "Only the first results are shown — refine your search."
+msgstr "Somente os primeiros resultados são exibidos — refine sua busca."
 
 #: roudix-config-gui.py
 msgid "current value unknown (compositor config not read)"
 msgstr "valor atual desconhecido (a configuração do compositor não foi lida)"
 
 #: roudix-config-gui.py
+msgid "Modified"
+msgstr "Modificado"
+
+#: roudix-config-gui.py
 msgid "Restore the default value"
 msgstr "Restaurar o valor padrão"
+
+#: roudix-config-gui.py
+msgid "Open the documentation"
+msgstr "Abrir a documentação"
 
 #: roudix-config-gui.py
 #, python-brace-format
@@ -413,6 +530,10 @@ msgstr "  ·  título: {m}"
 #: roudix-config-gui.py roudix-config.py
 msgid "Shortcuts reset — rebuild required."
 msgstr "Atalhos redefinidos — rebuild necessário."
+
+#: roudix-config-gui.py
+msgid "Nothing to reset on this page."
+msgstr "Nada para redefinir nesta página."
 
 #: roudix-config-gui.py
 msgid "Settings reset — rebuild required."
@@ -572,11 +693,11 @@ msgstr "(nenhuma)"
 msgid "Ctrl+S save · Esc cancel"
 msgstr "Ctrl+S salvar · Esc cancelar"
 
-#: roudix-config.py
+#: roudix-config.py roudix_config_backends.py
 msgid "off"
 msgstr "desativado"
 
-#: roudix-config.py
+#: roudix-config.py roudix_config_backends.py
 msgid "on"
 msgstr "ativado"
 
@@ -798,6 +919,166 @@ msgid "Nothing to do."
 msgstr "Nada a fazer."
 
 #: roudix_config_backends.py
+msgid "Space between tiled windows."
+msgstr "Espaço entre as janelas lado a lado."
+
+#: roudix_config_backends.py
+msgid "Margin between the windows and the screen edges."
+msgstr "Margem entre as janelas e as bordas da tela."
+
+#: roudix_config_backends.py
+msgid "Thickness of the window borders."
+msgstr "Espessura das bordas das janelas."
+
+#: roudix_config_backends.py
+msgid "Roundness of the window corners. 0 gives square corners."
+msgstr "Arredondamento dos cantos das janelas. 0 deixa os cantos retos."
+
+#: roudix_config_backends.py
+msgid "Frosted-glass effect behind translucent windows and panels."
+msgstr "Efeito de vidro fosco atrás de janelas e painéis translúcidos."
+
+#: roudix_config_backends.py
+msgid "More passes look smoother but use more of the graphics card."
+msgstr "Mais passagens ficam mais suaves, mas usam mais a placa de vídeo."
+
+#: roudix_config_backends.py
+msgid "Strength of the blur."
+msgstr "Intensidade do desfoque."
+
+#: roudix_config_backends.py
+msgid "Soft shadow around windows."
+msgstr "Sombra suave ao redor das janelas."
+
+#: roudix_config_backends.py
+msgid ""
+"Asks apps to let the desktop draw their title bars, for a consistent look."
+msgstr ""
+"Pede aos aplicativos que deixem o ambiente desenhar as barras de título, "
+"para um visual consistente."
+
+#: roudix_config_backends.py
+msgid "When to show the symbols on the title bar buttons."
+msgstr "Quando mostrar os símbolos nos botões da barra de título."
+
+#: roudix_config_backends.py
+msgid "Opacity of windows that don't have focus (1 = fully opaque)."
+msgstr "Opacidade das janelas sem foco (1 = totalmente opaca)."
+
+#: roudix_config_backends.py
+msgid "Opacity of the window that has focus (1 = fully opaque)."
+msgstr "Opacidade da janela com foco (1 = totalmente opaca)."
+
+#: roudix_config_backends.py
+msgid "How new windows are arranged by default."
+msgstr "Como as novas janelas são organizadas por padrão."
+
+#: roudix_config_backends.py
+msgid "Keeps the focused column in the middle of the screen."
+msgstr "Mantém a coluna em foco no meio da tela."
+
+#: roudix_config_backends.py
+msgid "Share of the screen a new column takes (0.5 = half)."
+msgstr "Fração da tela que uma nova coluna ocupa (0.5 = metade)."
+
+#: roudix_config_backends.py
+msgid "Share of the screen the main window takes (0.5 = half)."
+msgstr "Fração da tela que a janela principal ocupa (0.5 = metade)."
+
+#: roudix_config_backends.py
+msgid ""
+"Share of the screen a new window takes in the scrolling layout (0.5 = half)."
+msgstr ""
+"Fração da tela que uma nova janela ocupa no layout de rolagem (0.5 = metade)."
+
+#: roudix_config_backends.py
+msgid "Removes gaps and margins when a workspace has a single window."
+msgstr "Remove espaços e margens quando um workspace tem uma única janela."
+
+#: roudix_config_backends.py
+msgid "Removes the border when a workspace has a single window."
+msgstr "Remove a borda quando um workspace tem uma única janela."
+
+#: roudix_config_backends.py
+msgid "Smooth transitions when windows open, close and move."
+msgstr "Transições suaves quando as janelas abrem, fecham e se movem."
+
+#: roudix_config_backends.py
+msgid "Fades windows slightly when they lose focus."
+msgstr "Esmaece levemente as janelas quando perdem o foco."
+
+#: roudix_config_backends.py
+msgid "Above 1 animations are slower, below 1 they are faster."
+msgstr "Acima de 1 as animações ficam mais lentas; abaixo de 1, mais rápidas."
+
+#: roudix_config_backends.py
+msgid "Tap the touchpad to click."
+msgstr "Toque no touchpad para clicar."
+
+#: roudix_config_backends.py
+msgid "Content follows your fingers, like on a phone."
+msgstr "O conteúdo segue seus dedos, como em um celular."
+
+#: roudix_config_backends.py
+msgid "Flat: constant pointer speed. Adaptive: faster movements go further."
+msgstr ""
+"Constante: velocidade fixa do ponteiro. Adaptativa: movimentos rápidos vão "
+"mais longe."
+
+#: roudix_config_backends.py
+msgid "Focus moves to the window under the pointer, without clicking."
+msgstr "O foco vai para a janela sob o ponteiro, sem clicar."
+
+#: roudix_config_backends.py
+msgid "Moves the pointer to the window that receives focus."
+msgstr "Move o ponteiro para a janela que recebe o foco."
+
+#: roudix_config_backends.py
+msgid "Hides the pointer while you type."
+msgstr "Oculta o ponteiro enquanto você digita."
+
+#: roudix_config_backends.py
+msgid "Turns Num Lock on when the session starts."
+msgstr "Ativa o Num Lock quando a sessão inicia."
+
+#: roudix_config_backends.py
+msgid "How many characters per second a held key repeats."
+msgstr "Quantos caracteres por segundo uma tecla pressionada repete."
+
+#: roudix_config_backends.py
+msgid "How long to hold a key before it starts repeating."
+msgstr "Quanto tempo segurar uma tecla antes que ela comece a repetir."
+
+#: roudix_config_backends.py
+msgid "Size of the mouse pointer."
+msgstr "Tamanho do ponteiro do mouse."
+
+#: roudix_config_backends.py
+msgid "Name of an installed cursor theme, for example Bibata-Modern-Ice."
+msgstr "Nome de um tema de cursor instalado, por exemplo Bibata-Modern-Ice."
+
+#: roudix_config_backends.py
+msgid ""
+"Switches to a window that asks for attention instead of only flagging it."
+msgstr "Muda para a janela que pede atenção em vez de apenas sinalizá-la."
+
+#: roudix_config_backends.py
+msgid "Selecting the current workspace again goes back to the previous one."
+msgstr "Selecionar o workspace atual de novo volta ao anterior."
+
+#: roudix_config_backends.py
+msgid "Shows the list of shortcuts when the session starts."
+msgstr "Mostra a lista de atalhos quando a sessão inicia."
+
+#: roudix_config_backends.py
+msgid "Moving the pointer to the top-left corner opens the overview."
+msgstr "Mover o ponteiro para o canto superior esquerdo abre a visão geral."
+
+#: roudix_config_backends.py
+msgid "Doesn't show the shortcut popup when the session starts."
+msgstr "Não mostra a janela de atalhos quando a sessão inicia."
+
+#: roudix_config_backends.py
 msgid "Appearance"
 msgstr "Aparência"
 
@@ -831,8 +1112,84 @@ msgid "empty text or forbidden characters"
 msgstr "texto vazio ou caracteres proibidos"
 
 #: roudix_config_backends.py
-msgid "All options"
-msgstr "Todas as opções"
+msgid "Animations (details)"
+msgstr "Animações (detalhes)"
+
+#: roudix_config_backends.py
+msgid "Appearance (details)"
+msgstr "Aparência (detalhes)"
+
+#: roudix_config_backends.py
+msgid "General"
+msgstr "Geral"
+
+#: roudix_config_backends.py
+msgid "Visual effects"
+msgstr "Efeitos visuais"
+
+#: roudix_config_backends.py
+msgid "Hot corners"
+msgstr "Cantos ativos"
+
+#: roudix_config_backends.py
+msgid "Input devices (details)"
+msgstr "Dispositivos de entrada (detalhes)"
+
+#: roudix_config_backends.py
+msgid "Layout (details)"
+msgstr "Layout (detalhes)"
+
+#: roudix_config_backends.py
+msgid "Overview"
+msgstr "Visão geral"
+
+#: roudix_config_backends.py
+msgid "milliseconds"
+msgstr "milissegundos"
+
+#: roudix_config_backends.py
+msgid "pixels"
+msgstr "pixels"
+
+#: roudix_config_backends.py
+msgid "seconds"
+msgstr "segundos"
+
+#: roudix_config_backends.py
+msgid "percent"
+msgstr "por cento"
+
+#: roudix_config_backends.py
+msgid "On or off."
+msgstr "Ligado ou desligado."
+
+#: roudix_config_backends.py
+#, python-brace-format
+msgid "Default: {d}."
+msgstr "Padrão: {d}."
+
+#: roudix_config_backends.py
+msgid "A number"
+msgstr "Um número"
+
+#: roudix_config_backends.py
+#, python-brace-format
+msgid "A number in {unit}"
+msgstr "Um número em {unit}"
+
+#: roudix_config_backends.py
+#, python-brace-format
+msgid ", from {lo} to {hi}"
+msgstr ", de {lo} a {hi}"
+
+#: roudix_config_backends.py
+#, python-brace-format
+msgid "One of: {values}."
+msgstr "Um destes: {values}."
+
+#: roudix_config_backends.py
+msgid "Text."
+msgstr "Texto."
 
 #: roudix_config_backends.py
 msgid "Gap between windows (px)"
@@ -1182,6 +1539,18 @@ msgstr "sintaxe Nix válida"
 msgid "syntax error"
 msgstr "erro de sintaxe"
 
+#~ msgid ""
+#~ "The most common settings. A value you changed is marked ✎ (↶ to restore "
+#~ "the default); the others follow the repo's defaults. Rebuild required to "
+#~ "apply."
+#~ msgstr ""
+#~ "As configurações mais comuns. Um valor que você alterou é marcado com ✎ "
+#~ "(↶ para restaurar o padrão); os demais seguem os padrões do repositório. "
+#~ "É necessário um rebuild para aplicar."
+
+#~ msgid "No settings available for this desktop."
+#~ msgstr "Nenhuma configuração disponível para este desktop."
+
 #, python-brace-format
 #~ msgid "The mode format is {example}"
 #~ msgstr "O formato do modo é {example}"
@@ -1189,17 +1558,11 @@ msgstr "erro de sintaxe"
 #~ msgid "(pick one)"
 #~ msgstr "(escolha um)"
 
-#~ msgid "Pick a screen"
-#~ msgstr "Escolha uma tela"
-
 #~ msgid "Scale: a number"
 #~ msgstr "Escala: um número"
 
 #~ msgid "Scale between 0.25 and 4"
 #~ msgstr "Escala entre 0.25 e 4"
-
-#~ msgid "Nothing to save"
-#~ msgstr "Nada para salvar"
 
 #, python-brace-format
 #~ msgid "{get} · scale {get2} · rotation {get3}"

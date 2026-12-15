@@ -6,6 +6,7 @@ from roudix_installer.state import (
 )
 from roudix_installer.hardware_detect import detect_cpu, detect_gpu, detect_laptop, detect_nvidia_legacy_branch, detect_thinkpad, detect_vm, detect_main_screen, detect_screen_count, is_bios_boot
 from roudix_installer.i18n import tr, tr_noop
+from roudix_installer.pages.import_group import ImportGroup
 from roudix_installer.ui_helpers import page_with_header
 
 # Option lists: see choices.py (GTK-free, shared with the TUI).
@@ -109,6 +110,12 @@ class OptionsPage(Adw.NavigationPage):
         )
         box.append(user_group)
         box.append(self.password_warning)
+
+        # ── Previous Roudix: bring back local.nix / *-custom.nix ──
+        # Before the questions, because the imported files answer most of them (see
+        # _import_hidden_groups). Hardware stays asked: the files may come from another PC.
+        self.import_group = ImportGroup(state, self._on_import_changed)
+        box.append(self.import_group)
 
         # ── Answers pre-filled from the chosen profile ──
         # For a profile that lists its options (nixie), start from the values
@@ -1120,9 +1127,27 @@ class OptionsPage(Adw.NavigationPage):
                 getattr(self, name)()
             except Exception:
                 pass
+        imported = self._import_hidden_groups()
         for gname, group in self._host_groups.items():
             rows = [getattr(self, r, None) for r in self.HOST_GROUP_ROWS[gname]]
-            group.set_visible(any(r is not None and not getattr(r, "_host_hidden", False) for r in rows))
+            group.set_visible(gname not in imported
+                              and any(r is not None and not getattr(r, "_host_hidden", False) for r in rows))
+
+    # Questions an imported local.nix already answers. The hardware ones stay (the files may come from
+    # another PC) unless the user says the hardware is the same.
+    _IMPORT_ANSWERED = ("browser_group", "desktop_group", "sys_group", "extra_group", "apps_group", "cc_group")
+    _IMPORT_HARDWARE = ("hw_group", "rgb_group")
+
+    def _import_hidden_groups(self) -> set:
+        ig = getattr(self, "import_group", None)
+        if ig is None or not ig.state.import_local:
+            return set()
+        return set(self._IMPORT_ANSWERED) | (set() if ig.keep_hardware else set(self._IMPORT_HARDWARE))
+
+    def _on_import_changed(self):
+        # called by the import block while the page is still being built: nothing to refilter yet
+        if hasattr(self, "_host_groups"):
+            self._on_hostname_changed()
 
     # ── helpers ──────────────────────────────────────────────────────────
 
@@ -1459,6 +1484,11 @@ class OptionsPage(Adw.NavigationPage):
         self.autoupdate_interval_row.set_visible(self.autoupdate_row.get_active())
 
     def _validate(self, _btn):
+        import_error = self.import_group.validate()
+        if import_error:
+            self.password_warning.set_label(import_error)
+            self.password_warning.set_visible(True)
+            return
         password = self.password_row.get_text()
         confirm = self.password_confirm_row.get_text()
         if not valid_username(self.username_row.get_text()):

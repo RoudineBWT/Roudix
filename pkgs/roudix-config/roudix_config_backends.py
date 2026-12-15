@@ -40,11 +40,61 @@ from roudix_config_core import (
 # the -custom.nix block, so it wins over the repo's default without touching
 # the repo. Only values that differ from the live config are kept.
 
+# One-line explanation shown under each curated setting in the GUI (and used by its search).
+# Keyed by Setting id; ids shared by several compositors share the text.
+SETTING_DESCS = {
+    "gap": tr_noop("Space between tiled windows."),
+    "gaps": tr_noop("Space between tiled windows."),
+    "gap_inner": tr_noop("Space between tiled windows."),
+    "gap_outer": tr_noop("Margin between the windows and the screen edges."),
+    "border": tr_noop("Thickness of the window borders."),
+    "corner": tr_noop("Roundness of the window corners. 0 gives square corners."),
+    "blur": tr_noop("Frosted-glass effect behind translucent windows and panels."),
+    "blur_passes": tr_noop("More passes look smoother but use more of the graphics card."),
+    "blur_radius": tr_noop("Strength of the blur."),
+    "shadow": tr_noop("Soft shadow around windows."),
+    "shadows": tr_noop("Soft shadow around windows."),
+    "no_csd": tr_noop("Asks apps to let the desktop draw their title bars, for a consistent look."),
+    "title_glyph": tr_noop("When to show the symbols on the title bar buttons."),
+    "unfocused": tr_noop("Opacity of windows that don't have focus (1 = fully opaque)."),
+    "focused": tr_noop("Opacity of the window that has focus (1 = fully opaque)."),
+    "layout": tr_noop("How new windows are arranged by default."),
+    "center": tr_noop("Keeps the focused column in the middle of the screen."),
+    "col_width": tr_noop("Share of the screen a new column takes (0.5 = half)."),
+    "master_width": tr_noop("Share of the screen the main window takes (0.5 = half)."),
+    "master_factor": tr_noop("Share of the screen the main window takes (0.5 = half)."),
+    "scroller_width": tr_noop("Share of the screen a new window takes in the scrolling layout (0.5 = half)."),
+    "smart_gaps": tr_noop("Removes gaps and margins when a workspace has a single window."),
+    "no_border_single": tr_noop("Removes the border when a workspace has a single window."),
+    "anim": tr_noop("Smooth transitions when windows open, close and move."),
+    "focus_fade": tr_noop("Fades windows slightly when they lose focus."),
+    "slowdown": tr_noop("Above 1 animations are slower, below 1 they are faster."),
+    "tap": tr_noop("Tap the touchpad to click."),
+    "natural": tr_noop("Content follows your fingers, like on a phone."),
+    "accel": tr_noop("Flat: constant pointer speed. Adaptive: faster movements go further."),
+    "follow": tr_noop("Focus moves to the window under the pointer, without clicking."),
+    "warp": tr_noop("Moves the pointer to the window that receives focus."),
+    "hide_typing": tr_noop("Hides the pointer while you type."),
+    "numlock": tr_noop("Turns Num Lock on when the session starts."),
+    "repeat_rate": tr_noop("How many characters per second a held key repeats."),
+    "repeat_delay": tr_noop("How long to hold a key before it starts repeating."),
+    "cursor_size": tr_noop("Size of the mouse pointer."),
+    "cursor_theme": tr_noop("Name of an installed cursor theme, for example Bibata-Modern-Ice."),
+    "activate": tr_noop("Switches to a window that asks for attention instead of only flagging it."),
+    "back_forth": tr_noop("Selecting the current workspace again goes back to the previous one."),
+    "cheatsheet": tr_noop("Shows the list of shortcuts when the session starts."),
+    "hot_corner": tr_noop("Moving the pointer to the top-left corner opens the overview."),
+    "hotkey_overlay": tr_noop("Doesn't show the shortcut popup when the session starts."),
+}
+
+
 class Setting:
     def __init__(self, id, group, title, kind, path="", lo=None, hi=None, step=1,
                  choices=(), keys=(), kdl=(), invert=False, as_int=False, default=None):
         self.id, self.group, self.kind, self.path = id, group, kind, path
         self.title = tr(title)
+        self.desc = tr(SETTING_DESCS[id]) if id in SETTING_DESCS else ""
+        self.doc_url = ""   # page of the upstream docs that explains this option (Advanced page)
         self.lo, self.hi, self.step, self.choices = lo, hi, step, tuple(choices)
         self.keys, self.kdl, self.invert, self.as_int = tuple(keys), tuple(kdl), invert, as_int
         # Compositor's built-in value, used when the live config.toml doesn't set the key
@@ -181,7 +231,7 @@ def _discover(live: dict, known: set) -> list:
             path = ".".join(p)
             if path in known or v is None or isinstance(v, list):
                 continue
-            title = path.replace(".", " › ")
+            title = _humanize(path)
             if isinstance(v, bool):
                 out.append(Setting("x:" + path, "other", title, "bool", path))
             elif isinstance(v, int):
@@ -258,12 +308,127 @@ def _schema_kind(o: dict):
     return None
 
 
+# ── Making raw schema options readable (the schema has types and ranges, but no prose) ──
+_DOCS_BASE = "https://docs.noctalia.dev/umbriel/"
+_DOC_PAGES = {"animation": "animation", "appearance": "appearance", "effects": "effects",
+              "input": "input", "layout": "layout", "general": "configuration",
+              "workspaces": "workspaces-configuration"}
+_SECTION_NAMES = {
+    "animation": tr_noop("Animations (details)"), "appearance": tr_noop("Appearance (details)"),
+    "effects": tr_noop("Visual effects"), "general": tr_noop("General"),
+    "hot_corners": tr_noop("Hot corners"), "input": tr_noop("Input devices (details)"),
+    "layout": tr_noop("Layout (details)"), "overview": tr_noop("Overview"),
+    "workspaces": tr_noop("Workspaces"),
+}
+_UNIT_SUFFIX = {"ms": "ms", "px": "px", "s": "s", "pct": "%", "percent": "%"}
+_UNIT_WORDS = {"ms": tr_noop("milliseconds"), "px": tr_noop("pixels"), "s": tr_noop("seconds"),
+               "pct": tr_noop("percent"), "percent": tr_noop("percent")}
+_docs_mem: dict = {}
+
+
+def _section_name(top: str) -> str:
+    return tr(_SECTION_NAMES[top]) if top in _SECTION_NAMES else top.replace("_", " ").capitalize()
+
+
+def _humanize(path: str) -> str:
+    """appearance.blur.passes_ms → "Blur › Passes (ms)" (the top-level section is the group title)."""
+    parts = path.split(".")
+    out = []
+    for i, seg in enumerate(parts[1:] or parts):
+        words = seg.split("_")
+        unit = ""
+        if i == len(parts[1:] or parts) - 1 and len(words) > 1 and words[-1] in _UNIT_SUFFIX:
+            unit = " (" + _UNIT_SUFFIX[words.pop()] + ")"
+        text = " ".join(words)
+        out.append(text[:1].upper() + text[1:] + unit)
+    return " › ".join(out)
+
+
+def _unit_word(path: str) -> str:
+    last = path.rsplit(".", 1)[-1].split("_")[-1]
+    return tr(_UNIT_WORDS[last]) if last in _UNIT_WORDS else ""
+
+
+def _fmt(v) -> str:
+    return ("%g" % v) if isinstance(v, float) else str(v)
+
+
+def _auto_desc(kind: str, o: dict) -> str:
+    """What the schema itself tells us: kind of value, unit, range, default."""
+    d = o.get("default")
+    has_d = "default" in o and not isinstance(d, (dict, list))
+    if kind == "bool":
+        s = tr("On or off.")
+        if isinstance(d, bool):
+            s += " " + tr("Default: {d}.").format(d=tr("on") if d else tr("off"))
+        return s
+    if kind in ("int", "float"):
+        unit = _unit_word(str(o.get("path", "")))
+        s = tr("A number in {unit}").format(unit=unit) if unit else tr("A number")
+        lo, hi = o.get("min"), o.get("max")
+        if _is_num(lo) and _is_num(hi):
+            s += tr(", from {lo} to {hi}").format(lo=_fmt(lo), hi=_fmt(hi))
+        s += "."
+        if has_d:
+            s += " " + tr("Default: {d}.").format(d=_fmt(d))
+        return s
+    if kind == "choice":
+        s = tr("One of: {values}.").format(values=", ".join(str(v) for v in o.get("values", [])))
+        if has_d:
+            s += " " + tr("Default: {d}.").format(d=d)
+        return s
+    s = tr("Text.")
+    if has_d and d != "":
+        s += " " + tr("Default: {d}.").format(d=d)
+    return s
+
+
+def option_docs() -> dict:
+    """path -> {"d": description, "u": url} from umbriel-option-docs.json, written by
+    scripts/sync-umbriel-docs.py (read next to this file, or in the state dir). Empty if never generated."""
+    if "v" in _docs_mem:
+        return _docs_mem["v"]
+    out: dict = {}
+    for p in (Path(__file__).resolve().parent / "umbriel-option-docs.json", state_dir() / "umbriel-option-docs.json"):
+        try:
+            raw = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(raw.get("options"), dict):
+                out.update(raw["options"])
+        except (OSError, ValueError, AttributeError):
+            continue
+    _docs_mem["v"] = out
+    return out
+
+
+def _doc_url(path: str) -> str:
+    u = (option_docs().get(path) or {}).get("u")
+    if u:
+        return u
+    top = path.split(".")[0]
+    return _DOCS_BASE + _DOC_PAGES.get(top, "configuration") + "/"
+
+
+def _doc_desc(path: str) -> str:
+    return str((option_docs().get(path) or {}).get("d") or "")
+
+
+def _schema_desc(o: dict) -> str:
+    """First line of the option's own documentation, if the schema carries one."""
+    for k in ("description", "doc", "help", "summary"):
+        v = o.get(k)
+        if isinstance(v, str) and v.strip():
+            return v.strip().splitlines()[0]
+    return ""
+
+
 def _from_schema(s: "Setting", o: dict) -> "Setting":
     """Curated setting `s` re-typed / re-ranged / re-defaulted from schema option `o`."""
     kind = _schema_kind(o)
     if kind is None:
         return s
     a = copy.copy(s)
+    a.desc = s.desc or _schema_desc(o) or _doc_desc(s.path)  # ours (translated) first
+    a.doc_url = _doc_url(s.path)
     a.kind = kind
     if kind == "choice":
         a.choices = tuple(str(v) for v in o["values"])
@@ -295,9 +460,12 @@ def _discover_schema(opts: dict, known: set) -> list:
         if kind is None:
             continue
         gid = "all:" + top
-        GROUPS.setdefault(gid, tr("All options") + " · " + top)
-        sp = Setting("x:" + path, gid, path.replace(".", " › "), kind, path)
-        out.append(_from_schema(sp, o))
+        GROUPS.setdefault(gid, _section_name(top))
+        sp = Setting("x:" + path, gid, _humanize(path), kind, path)
+        a = _from_schema(sp, o)
+        if not a.desc:  # no official text for it: at least say what kind of value it takes
+            a.desc = _auto_desc(a.kind, dict(o, path=path))
+        out.append(a)
     return out
 
 

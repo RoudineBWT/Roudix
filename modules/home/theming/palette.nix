@@ -12,7 +12,7 @@
 # Also drops the JSON where other tools can read it:
 #   ~/.config/roudix/palette.json
 #   ~/.config/noctalia/colorschemes/Roudix/Roudix.json
-{ lib, config, ... }:
+{ lib, config, osConfig, ... }:
 
 let
   cfg = config.roudix.palette;
@@ -59,6 +59,8 @@ in
     _module.args.roudixPalette = cfg.active;
 
     #xdg.configFile."roudix/palette.json".source = paletteFile;
-    xdg.configFile."noctalia/palettes/Roudix.json".source = paletteFile;
+    xdg.configFile = lib.mkIf (builtins.elem (osConfig.roudix.desktop.type or "") [ "niri" "hyprland" "mangowc" "umbriel" ]) {
+      "noctalia/palettes/Roudix.json".source = paletteFile;
+    };
   };
 }

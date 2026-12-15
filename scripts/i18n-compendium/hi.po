@@ -1360,3 +1360,465 @@ msgstr ""
 msgid "{label}: only the shortcuts you change or add are stored (✎ = changed by you), the rest keeps following the repo. Deleting or moving a default shortcut freezes the whole table."
 msgstr "{label}: केवल वही शॉर्टकट सहेजे जाते हैं जिन्हें आप बदलते या जोड़ते हैं (✎ = आपके द्वारा बदला गया), बाकी रिपॉज़िटरी का अनुसरण करते रहते हैं। किसी डिफ़ॉल्ट शॉर्टकट को हटाने या हिलाने से पूरी तालिका जम जाती है।"
 
+
+msgid "invalid repository URL"
+msgstr "अमान्य रिपॉज़िटरी URL"
+
+msgid "invalid repository URL (expected https://host/owner/repo)"
+msgstr "अमान्य रिपॉज़िटरी URL (https://host/owner/repo अपेक्षित)"
+
+msgid "only https:// repositories can be cloned from here"
+msgstr "यहाँ से केवल https:// रिपॉज़िटरी ही क्लोन की जा सकती हैं"
+
+msgid "do not put a password in the URL — use the access token field"
+msgstr "URL में पासवर्ड न डालें — एक्सेस टोकन वाला फ़ील्ड इस्तेमाल करें"
+
+msgid "invalid branch name"
+msgstr "अमान्य ब्रांच नाम"
+
+msgid "git is not available on this system"
+msgstr "इस सिस्टम पर git उपलब्ध नहीं है"
+
+msgid "the clone took too long — check the network"
+msgstr "क्लोन में बहुत समय लगा — नेटवर्क जाँचें"
+
+msgid "repository not found, or private — add an access token (read-only is enough)"
+msgstr "रिपॉज़िटरी नहीं मिली, या निजी है — एक्सेस टोकन जोड़ें (केवल-पढ़ने वाला काफ़ी है)"
+
+msgid "cannot reach the server — check the network"
+msgstr "सर्वर तक नहीं पहुँच सके — नेटवर्क जाँचें"
+
+msgid "that branch does not exist in the repository"
+msgstr "वह ब्रांच रिपॉज़िटरी में मौजूद नहीं है"
+
+msgid "git clone failed"
+msgstr "git clone विफल हुआ"
+
+msgid "archive: too many files"
+msgstr "आर्काइव: बहुत ज़्यादा फ़ाइलें"
+
+msgid "Previous Roudix"
+msgstr "पिछला Roudix"
+
+msgid "Bring back the local.nix and *-custom.nix files of an earlier Roudix — from a disk or USB stick, from your Git repository, or from a backup archive. They answer the questions below: only the hardware of this PC is still asked."
+msgstr "किसी पुराने Roudix की local.nix और *-custom.nix फ़ाइलें वापस लाएँ — डिस्क या USB स्टिक से, अपनी Git रिपॉज़िटरी से, या बैकअप आर्काइव से। ये नीचे के सवालों के जवाब देती हैं: केवल इस PC का हार्डवेयर पूछा जाता है।"
+
+msgid "Import my local.nix / *-custom.nix"
+msgstr "मेरी local.nix / *-custom.nix इम्पोर्ट करें"
+
+msgid "Source"
+msgstr "स्रोत"
+
+msgid "Repository (github.com/you/your-roudix-files)"
+msgstr "रिपॉज़िटरी (github.com/you/your-roudix-files)"
+
+msgid "Branch (empty = default)"
+msgstr "ब्रांच (खाली = डिफ़ॉल्ट)"
+
+msgid "Access token — private repository only"
+msgstr "एक्सेस टोकन — केवल निजी रिपॉज़िटरी के लिए"
+
+msgid "Fetch"
+msgstr "प्राप्त करें"
+
+msgid "Folder or archive"
+msgstr "फ़ोल्डर या आर्काइव"
+
+msgid "Nothing chosen yet"
+msgstr "अभी कुछ नहीं चुना गया"
+
+msgid "Folder…"
+msgstr "फ़ोल्डर…"
+
+msgid "Archive…"
+msgstr "आर्काइव…"
+
+msgid "Keep the hardware of this PC"
+msgstr "इस PC का हार्डवेयर रखें"
+
+msgid "GPU, CPU, laptop, RGB… are asked below and replace the ones of the old files (leave on if these files come from another PC)."
+msgstr "GPU, CPU, लैपटॉप, RGB… नीचे पूछे जाते हैं और पुरानी फ़ाइलों वाले मानों की जगह लेते हैं (अगर ये फ़ाइलें किसी दूसरे PC की हैं तो चालू रहने दें)।"
+
+msgid "A Git repository (GitHub, GitLab…)"
+msgstr "Git रिपॉज़िटरी (GitHub, GitLab…)"
+
+msgid "A folder or an archive…"
+msgstr "कोई फ़ोल्डर या आर्काइव…"
+
+msgid "Fetch or choose the files to import first, or turn the import off."
+msgstr "पहले इम्पोर्ट करने वाली फ़ाइलें प्राप्त करें या चुनें, या इम्पोर्ट बंद करें।"
+
+msgid "✓ {count} file(s) will be imported: {names}"
+msgstr "✓ {count} फ़ाइल(ें) इम्पोर्ट होंगी: {names}"
+
+msgid "Also found for another profile (not imported): {hosts}"
+msgstr "दूसरी प्रोफ़ाइल के लिए भी मिलीं (इम्पोर्ट नहीं होंगी): {hosts}"
+
+msgid "No local.nix / *-custom.nix for “{host}” found there."
+msgstr "वहाँ “{host}” के लिए कोई local.nix / *-custom.nix नहीं मिली।"
+
+msgid "Found for: {hosts}"
+msgstr "इनके लिए मिलीं: {hosts}"
+
+msgid "Fetching the repository…"
+msgstr "रिपॉज़िटरी प्राप्त की जा रही है…"
+
+msgid "Choose the archive"
+msgstr "आर्काइव चुनें"
+
+msgid "Choose the folder"
+msgstr "फ़ोल्डर चुनें"
+
+msgid "Roudix backup (.tar.gz, .zip)"
+msgstr "Roudix बैकअप (.tar.gz, .zip)"
+
+msgid "Import: {path} is not readable — nothing will be imported."
+msgstr "इम्पोर्ट: {path} पढ़ा नहीं जा सकता — कुछ भी इम्पोर्ट नहीं होगा।"
+
+msgid "Import: no local.nix / *-custom.nix for “{host}” found in {path}."
+msgstr "इम्पोर्ट: {path} में “{host}” के लिए कोई local.nix / *-custom.nix नहीं मिली।"
+
+msgid "Import: {count} file(s) read from {path}:"
+msgstr "इम्पोर्ट: {count} फ़ाइल(ें) {path} से पढ़ी गईं:"
+
+msgid "✓ imported {rel} (the wizard's version is kept as {rel}.installer.bak)."
+msgstr "✓ {rel} इम्पोर्ट हुई (विज़ार्ड वाला संस्करण {rel}.installer.bak के रूप में रखा गया है)।"
+
+msgid "✓ imported {rel}."
+msgstr "✓ {rel} इम्पोर्ट हुई।"
+
+msgid "Imported files are used as they are: options removed or renamed since they were written make the build fail — Simulate checks it first."
+msgstr "इम्पोर्ट की गई फ़ाइलें जैसी हैं वैसी ही इस्तेमाल होती हैं: उनके लिखे जाने के बाद हटाए या नाम बदले गए विकल्प बिल्ड को विफल कर देते हैं — सिमुलेशन पहले इसकी जाँच करता है।"
+
+msgid "Warning: could not apply this PC's hardware to {rel}: {err}"
+msgstr "चेतावनी: इस PC का हार्डवेयर {rel} पर लागू नहीं हो सका: {err}"
+
+msgid "✓ hardware of this PC applied to {rel} (GPU, CPU, laptop, RGB, boot disk…)."
+msgstr "✓ इस PC का हार्डवेयर {rel} पर लागू किया गया (GPU, CPU, लैपटॉप, RGB, बूट डिस्क…)।"
+
+msgid "✓ hardware settings of {rel} already match this PC."
+msgstr "✓ {rel} की हार्डवेयर सेटिंग्स पहले से इस PC से मेल खाती हैं।"
+
+msgid "Imported files"
+msgstr "इम्पोर्ट की गई फ़ाइलें"
+
+msgid "local.nix, *-custom.nix from {path}"
+msgstr "{path} से local.nix, *-custom.nix"
+
+msgid "Detected on this PC: it replaces the hardware options of the imported files."
+msgstr "इस PC पर पाया गया: यह इम्पोर्ट की गई फ़ाइलों के हार्डवेयर विकल्पों की जगह लेता है।"
+
+msgid "Repository URL (https://github.com/you/your-roudix-files)"
+msgstr "रिपॉज़िटरी URL (https://github.com/you/your-roudix-files)"
+
+msgid "Branch (Enter = default)"
+msgstr "ब्रांच (Enter = डिफ़ॉल्ट)"
+
+msgid "Access token — private repository only (Enter to skip)"
+msgstr "एक्सेस टोकन — केवल निजी रिपॉज़िटरी के लिए (छोड़ने के लिए Enter)"
+
+msgid "Try again?"
+msgstr "फिर कोशिश करें?"
+
+msgid "Path of the backup archive or of the folder"
+msgstr "बैकअप आर्काइव या फ़ोल्डर का पाथ"
+
+msgid "Bring back the personal files of an earlier Roudix (Git repository or backup archive)?"
+msgstr "किसी पुराने Roudix की निजी फ़ाइलें वापस लाएँ (Git रिपॉज़िटरी या बैकअप आर्काइव)?"
+
+msgid "Personal files of an earlier Roudix are gitignored, so a new install would not have them."
+msgstr "पुराने Roudix की निजी फ़ाइलें gitignore में होती हैं, इसलिए नए इंस्टॉल में वे नहीं होंगी।"
+
+msgid "A backup archive or a folder…"
+msgstr "कोई बैकअप आर्काइव या फ़ोल्डर…"
+
+msgid "Don't import anything"
+msgstr "कुछ भी इम्पोर्ट न करें"
+
+msgid "Import local.nix / *-custom.nix from"
+msgstr "local.nix / *-custom.nix यहाँ से इम्पोर्ट करें"
+
+msgid "Found: {names}"
+msgstr "मिलीं: {names}"
+
+msgid "Keep the hardware of this PC (GPU, CPU, laptop…) instead of the one in the old files?"
+msgstr "पुरानी फ़ाइलों के बजाय इस PC का हार्डवेयर (GPU, CPU, लैपटॉप…) रखें?"
+
+msgid "Say yes if these files come from another PC: the hardware questions are asked below and their answers replace the old ones. Everything else is taken from your files, as they are."
+msgstr "अगर ये फ़ाइलें किसी दूसरे PC की हैं तो हाँ कहें: हार्डवेयर के सवाल नीचे पूछे जाते हैं और उनके जवाब पुराने मानों की जगह लेते हैं। बाकी सब आपकी फ़ाइलों से जैसा है वैसा लिया जाता है।"
+
+msgid "They are copied back as they are, after the wizard's own files (which are kept as *.installer.bak). The questions your files already answer are skipped — use Simulate to check the result before installing."
+msgstr "इन्हें विज़ार्ड की अपनी फ़ाइलों के बाद जैसा है वैसा कॉपी किया जाता है (विज़ार्ड वाली *.installer.bak के रूप में रखी जाती हैं)। जिन सवालों के जवाब आपकी फ़ाइलें पहले ही देती हैं, वे छोड़ दिए जाते हैं — इंस्टॉल से पहले नतीजा सिमुलेशन से जाँचें।"
+
+msgid "Borders, corners, blur and shadows of your windows."
+msgstr "आपकी विंडो के बॉर्डर, कोने, ब्लर और शैडो।"
+
+msgid "How windows are placed and sized on screen."
+msgstr "स्क्रीन पर विंडो कैसे रखी और आकार दी जाती हैं।"
+
+msgid "Movement and transitions."
+msgstr "गति और ट्रांज़िशन।"
+
+msgid "How the desktop reacts to what you do."
+msgstr "आपके कामों पर डेस्कटॉप कैसे प्रतिक्रिया देता है।"
+
+msgid "Always"
+msgstr "हमेशा"
+
+msgid "Never"
+msgstr "कभी नहीं"
+
+msgid "On hover"
+msgstr "होवर करने पर"
+
+msgid "Only when needed"
+msgstr "केवल ज़रूरत पड़ने पर"
+
+msgid "Adaptive"
+msgstr "अनुकूली"
+
+msgid "Flat"
+msgstr "स्थिर"
+
+msgid "Dwindle"
+msgstr "Dwindle"
+
+msgid "Scrolling"
+msgstr "स्क्रॉलिंग"
+
+msgid "Sloppy"
+msgstr "ढीला"
+
+msgid "Stacking"
+msgstr "स्टैकिंग"
+
+msgid "Changes saved. Rebuild to apply them."
+msgstr "बदलाव सहेजे गए। लागू करने के लिए rebuild करें।"
+
+msgid "Advanced"
+msgstr "उन्नत"
+
+msgid "Desktop"
+msgstr "डेस्कटॉप"
+
+msgid "Search results"
+msgstr "खोज परिणाम"
+
+msgid "These options are for advanced users. Each one says what kind of value it takes; the book icon opens the official documentation. Ctrl+F searches them all."
+msgstr "ये विकल्प उन्नत उपयोगकर्ताओं के लिए हैं। हर विकल्प बताता है कि वह किस तरह का मान लेता है; पुस्तक आइकन आधिकारिक दस्तावेज़ खोलता है। Ctrl+F इन सभी में खोजता है।"
+
+msgid "No matching setting"
+msgstr "कोई मिलती सेटिंग नहीं"
+
+msgid "Try another word."
+msgstr "कोई दूसरा शब्द आज़माएँ।"
+
+msgid "Only the first results are shown — refine your search."
+msgstr "केवल शुरुआती परिणाम दिख रहे हैं — अपनी खोज को सीमित करें।"
+
+msgid "Modified"
+msgstr "बदला गया"
+
+msgid "Open the documentation"
+msgstr "दस्तावेज़ खोलें"
+
+msgid "Margin between the windows and the screen edges."
+msgstr "विंडो और स्क्रीन के किनारों के बीच का मार्जिन।"
+
+msgid "Thickness of the window borders."
+msgstr "विंडो बॉर्डर की मोटाई।"
+
+msgid "Roundness of the window corners. 0 gives square corners."
+msgstr "विंडो के कोनों की गोलाई। 0 से कोने चौकोर होते हैं।"
+
+msgid "Frosted-glass effect behind translucent windows and panels."
+msgstr "पारभासी विंडो और पैनल के पीछे धुँधले काँच जैसा प्रभाव।"
+
+msgid "More passes look smoother but use more of the graphics card."
+msgstr "ज़्यादा पास से प्रभाव चिकना दिखता है, पर ग्राफ़िक्स कार्ड ज़्यादा इस्तेमाल होता है।"
+
+msgid "Strength of the blur."
+msgstr "ब्लर की तीव्रता।"
+
+msgid "Soft shadow around windows."
+msgstr "विंडो के चारों ओर हल्की शैडो।"
+
+msgid "Asks apps to let the desktop draw their title bars, for a consistent look."
+msgstr "एकरूप रूप के लिए ऐप्स से कहता है कि उनके टाइटल बार डेस्कटॉप को बनाने दें।"
+
+msgid "When to show the symbols on the title bar buttons."
+msgstr "टाइटल बार के बटनों पर चिह्न कब दिखाएँ।"
+
+msgid "Opacity of windows that don't have focus (1 = fully opaque)."
+msgstr "बिना फ़ोकस वाली विंडो की अपारदर्शिता (1 = पूरी तरह अपारदर्शी)।"
+
+msgid "Opacity of the window that has focus (1 = fully opaque)."
+msgstr "फ़ोकस वाली विंडो की अपारदर्शिता (1 = पूरी तरह अपारदर्शी)।"
+
+msgid "How new windows are arranged by default."
+msgstr "नई विंडो डिफ़ॉल्ट रूप से कैसे सजाई जाती हैं।"
+
+msgid "Keeps the focused column in the middle of the screen."
+msgstr "फ़ोकस वाले कॉलम को स्क्रीन के बीच में रखता है।"
+
+msgid "Share of the screen a new column takes (0.5 = half)."
+msgstr "नया कॉलम स्क्रीन का कितना हिस्सा लेता है (0.5 = आधा)।"
+
+msgid "Share of the screen the main window takes (0.5 = half)."
+msgstr "मुख्य विंडो स्क्रीन का कितना हिस्सा लेती है (0.5 = आधा)।"
+
+msgid "Share of the screen a new window takes in the scrolling layout (0.5 = half)."
+msgstr "स्क्रॉलिंग लेआउट में नई विंडो स्क्रीन का कितना हिस्सा लेती है (0.5 = आधा)।"
+
+msgid "Removes gaps and margins when a workspace has a single window."
+msgstr "वर्कस्पेस में एक ही विंडो होने पर गैप और मार्जिन हटाता है।"
+
+msgid "Smooth transitions when windows open, close and move."
+msgstr "विंडो खुलने, बंद होने और हिलने पर सहज ट्रांज़िशन।"
+
+msgid "Fades windows slightly when they lose focus."
+msgstr "फ़ोकस हटने पर विंडो को हल्का फीका करता है।"
+
+msgid "Above 1 animations are slower, below 1 they are faster."
+msgstr "1 से ऊपर एनिमेशन धीमे, 1 से नीचे तेज़ होते हैं।"
+
+msgid "Tap the touchpad to click."
+msgstr "क्लिक करने के लिए टचपैड पर टैप करें।"
+
+msgid "Content follows your fingers, like on a phone."
+msgstr "सामग्री आपकी उँगलियों के साथ चलती है, जैसे फ़ोन पर।"
+
+msgid "Flat: constant pointer speed. Adaptive: faster movements go further."
+msgstr "स्थिर: पॉइंटर की गति एक-सी रहती है। अनुकूली: तेज़ हरकत ज़्यादा दूर ले जाती है।"
+
+msgid "Focus moves to the window under the pointer, without clicking."
+msgstr "बिना क्लिक किए फ़ोकस पॉइंटर के नीचे वाली विंडो पर जाता है।"
+
+msgid "Moves the pointer to the window that receives focus."
+msgstr "फ़ोकस पाने वाली विंडो पर पॉइंटर ले जाता है।"
+
+msgid "Turns Num Lock on when the session starts."
+msgstr "सेशन शुरू होने पर Num Lock चालू करता है।"
+
+msgid "How many characters per second a held key repeats."
+msgstr "दबाकर रखी कुंजी प्रति सेकंड कितने अक्षर दोहराती है।"
+
+msgid "How long to hold a key before it starts repeating."
+msgstr "दोहराव शुरू होने से पहले कुंजी कितनी देर दबाए रखनी है।"
+
+msgid "Size of the mouse pointer."
+msgstr "माउस पॉइंटर का आकार।"
+
+msgid "Name of an installed cursor theme, for example Bibata-Modern-Ice."
+msgstr "इंस्टॉल की गई कर्सर थीम का नाम, जैसे Bibata-Modern-Ice।"
+
+msgid "Switches to a window that asks for attention instead of only flagging it."
+msgstr "ध्यान माँगने वाली विंडो को केवल चिह्नित करने के बजाय उस पर स्विच करता है।"
+
+msgid "Selecting the current workspace again goes back to the previous one."
+msgstr "मौजूदा वर्कस्पेस को फिर चुनने पर पिछले वाले पर लौटता है।"
+
+msgid "Shows the list of shortcuts when the session starts."
+msgstr "सेशन शुरू होने पर शॉर्टकट की सूची दिखाता है।"
+
+msgid "Moving the pointer to the top-left corner opens the overview."
+msgstr "पॉइंटर को ऊपर-बाएँ कोने में ले जाने पर ओवरव्यू खुलता है।"
+
+msgid "Doesn't show the shortcut popup when the session starts."
+msgstr "सेशन शुरू होने पर शॉर्टकट पॉपअप नहीं दिखाता।"
+
+msgid "General"
+msgstr "सामान्य"
+
+msgid "Visual effects"
+msgstr "विज़ुअल इफ़ेक्ट"
+
+msgid "Input devices (details)"
+msgstr "इनपुट डिवाइस (विस्तार)"
+
+msgid "Layout (details)"
+msgstr "लेआउट (विस्तार)"
+
+msgid "Overview"
+msgstr "ओवरव्यू"
+
+msgid "milliseconds"
+msgstr "मिलीसेकंड"
+
+msgid "pixels"
+msgstr "पिक्सेल"
+
+msgid "seconds"
+msgstr "सेकंड"
+
+msgid "percent"
+msgstr "प्रतिशत"
+
+msgid "On or off."
+msgstr "चालू या बंद।"
+
+msgid "A number in {unit}"
+msgstr "{unit} में एक संख्या"
+
+msgid ", from {lo} to {hi}"
+msgstr ", {lo} से {hi} तक"
+
+msgid "One of: {values}."
+msgstr "इनमें से एक: {values}।"
+
+msgid "Text."
+msgstr "टेक्स्ट।"
+
+msgid "Mouse, touchpad, keyboard and cursor."
+msgstr "माउस, टचपैड, कीबोर्ड और कर्सर।"
+
+msgid "Master and stack"
+msgstr "मुख्य विंडो और स्टैक"
+
+msgid "Search settings…"
+msgstr "सेटिंग्स खोजें…"
+
+msgid "Windows and screens"
+msgstr "विंडो और स्क्रीन"
+
+msgid "Settings you changed"
+msgstr "आपकी बदली हुई सेटिंग्स"
+
+msgid "{n} options"
+msgstr "{n} विकल्प"
+
+msgid "Nothing to reset on this page."
+msgstr "इस पेज पर रीसेट करने को कुछ नहीं है।"
+
+msgid "Space between tiled windows."
+msgstr "टाइल की गई विंडो के बीच की जगह।"
+
+msgid "Removes the border when a workspace has a single window."
+msgstr "वर्कस्पेस में एक ही विंडो होने पर बॉर्डर हटाता है।"
+
+msgid "Hides the pointer while you type."
+msgstr "टाइप करते समय पॉइंटर छिपाता है।"
+
+msgid "Animations (details)"
+msgstr "एनिमेशन (विस्तार)"
+
+msgid "Appearance (details)"
+msgstr "रूप-रंग (विस्तार)"
+
+msgid "Hot corners"
+msgstr "हॉट कॉर्नर"
+
+msgid "Default: {d}."
+msgstr "डिफ़ॉल्ट: {d}।"
+
+msgid "A number"
+msgstr "एक संख्या"
+
+msgid "invalid repository URL (expected host/owner/repo over https://)"
+msgstr "अमान्य रिपॉज़िटरी URL (https:// के साथ host/owner/repo अपेक्षित)"
+
+msgid "Repository URL ({example})"
+msgstr "रिपॉज़िटरी URL ({example})"
+
+msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
+msgstr "अमान्य रिपॉज़िटरी URL (HTTPS पता अपेक्षित: host/owner/repo)"

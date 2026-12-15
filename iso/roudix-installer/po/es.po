@@ -931,9 +931,9 @@ msgstr "nixie — portátil ligero, pocas preguntas"
 
 #: src/roudix_installer/choices.py
 msgid ""
-"This machine already runs NixOS. Roudix is built next to your current "
-"system: nothing is wiped, /etc/nixos is backed up first, and your previous "
-"system stays in the boot menu. Two steps: options, then off we go."
+"This machine already runs NixOS. Roudix is built next to your current system:"
+" nothing is wiped, /etc/nixos is backed up first, and your previous system "
+"stays in the boot menu. Two steps: options, then off we go."
 msgstr ""
 "Este equipo ya funciona con NixOS. Roudix se construye junto a tu sistema "
 "actual: no se borra nada, antes se hace una copia de seguridad de /etc/nixos "
@@ -1040,8 +1040,8 @@ msgstr "Hibernación (suspender a disco)"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid ""
-"Needs a swap as big as your RAM; zram stays the first swap in use. NVIDIA "
-"RTX 5000 with driver 580+ cannot resume."
+"Needs a swap as big as your RAM; zram stays the first swap in use. NVIDIA RTX"
+" 5000 with driver 580+ cannot resume."
 msgstr ""
 "Necesita un swap tan grande como la RAM; zram sigue siendo el primer swap en "
 "uso. NVIDIA RTX 5000 con el controlador 580+ no puede reanudar."
@@ -1101,8 +1101,8 @@ msgid ""
 "Uses the partition assigned to swap: it must be at least as big as your RAM "
 "and not encrypted with a random key. zram stays the first swap in use."
 msgstr ""
-"Usa la partición asignada al swap: debe ser al menos tan grande como la RAM "
-"y no estar cifrada con una clave aleatoria. zram sigue siendo el primer swap "
+"Usa la partición asignada al swap: debe ser al menos tan grande como la RAM y"
+" no estar cifrada con una clave aleatoria. zram sigue siendo el primer swap "
 "en uso."
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
@@ -1120,6 +1120,176 @@ msgstr "Cancelar"
 #: src/roudix_installer/pages/disk.py
 msgid "Choose"
 msgstr "Elegir"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "invalid repository URL"
+msgstr "URL de repositorio no válida"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
+msgstr ""
+"URL de repositorio no válida (se esperaba una dirección HTTPS: "
+"host/propietario/repo)"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "only https:// repositories can be cloned from here"
+msgstr "aquí solo se pueden clonar repositorios https://"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "do not put a password in the URL — use the access token field"
+msgstr "no pongas una contraseña en la URL: usa el campo del token de acceso"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "invalid branch name"
+msgstr "nombre de rama no válido"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "git is not available on this system"
+msgstr "git no está disponible en este sistema"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "the clone took too long — check the network"
+msgstr "la clonación tardó demasiado: comprueba la red"
+
+#: src/roudix_installer/pages/import_group.py
+msgid ""
+"repository not found, or private — add an access token (read-only is enough)"
+msgstr ""
+"repositorio no encontrado o privado: añade un token de acceso (basta con solo"
+" lectura)"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "cannot reach the server — check the network"
+msgstr "no se puede conectar con el servidor: comprueba la red"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "that branch does not exist in the repository"
+msgstr "esa rama no existe en el repositorio"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "git clone failed"
+msgstr "git clone falló"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "archive: too many files"
+msgstr "archivo comprimido: demasiados archivos"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+msgid "Previous Roudix"
+msgstr "Roudix anterior"
+
+#: src/roudix_installer/pages/import_group.py
+msgid ""
+"Bring back the local.nix and *-custom.nix files of an earlier Roudix — from a"
+" disk or USB stick, from your Git repository, or from a backup archive. They "
+"answer the questions below: only the hardware of this PC is still asked."
+msgstr ""
+"Recupera los archivos local.nix y *-custom.nix de un Roudix anterior: desde "
+"un disco o una memoria USB, desde tu repositorio Git o desde una copia de "
+"seguridad comprimida. Responden a las preguntas de abajo: solo se pregunta "
+"por el hardware de este PC."
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Import my local.nix / *-custom.nix"
+msgstr "Importar mis local.nix / *-custom.nix"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Source"
+msgstr "Origen"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Repository (github.com/you/your-roudix-files)"
+msgstr "Repositorio (github.com/tu-usuario/tus-archivos-roudix)"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Branch (empty = default)"
+msgstr "Rama (vacío = predeterminada)"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Access token — private repository only"
+msgstr "Token de acceso: solo para repositorios privados"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Fetch"
+msgstr "Obtener"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Folder or archive"
+msgstr "Carpeta o archivo comprimido"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Nothing chosen yet"
+msgstr "Nada elegido todavía"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Folder…"
+msgstr "Carpeta…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Archive…"
+msgstr "Archivo comprimido…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Keep the hardware of this PC"
+msgstr "Conservar el hardware de este PC"
+
+#: src/roudix_installer/pages/import_group.py
+msgid ""
+"GPU, CPU, laptop, RGB… are asked below and replace the ones of the old files "
+"(leave on if these files come from another PC)."
+msgstr ""
+"GPU, CPU, portátil, RGB… se preguntan abajo y sustituyen a los de los "
+"archivos antiguos (déjalo activado si estos archivos vienen de otro PC)."
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+msgid "A Git repository (GitHub, GitLab…)"
+msgstr "Un repositorio Git (GitHub, GitLab…)"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "A folder or an archive…"
+msgstr "Una carpeta o un archivo comprimido…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Fetch or choose the files to import first, or turn the import off."
+msgstr ""
+"Obtén o elige primero los archivos que quieres importar, o desactiva la "
+"importación."
+
+#: src/roudix_installer/pages/import_group.py
+#, python-brace-format
+msgid "✓ {count} file(s) will be imported: {names}"
+msgstr "✓ Se importarán {count} archivo(s): {names}"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+#, python-brace-format
+msgid "Also found for another profile (not imported): {hosts}"
+msgstr "También se encontraron para otro perfil (no se importan): {hosts}"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+#, python-brace-format
+msgid "No local.nix / *-custom.nix for “{host}” found there."
+msgstr "No se encontró ahí ningún local.nix / *-custom.nix para «{host}»."
+
+#: src/roudix_installer/pages/import_group.py
+#, python-brace-format
+msgid "Found for: {hosts}"
+msgstr "Encontrados para: {hosts}"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+msgid "Fetching the repository…"
+msgstr "Obteniendo el repositorio…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Choose the archive"
+msgstr "Elige el archivo comprimido"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Choose the folder"
+msgstr "Elige la carpeta"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Roudix backup (.tar.gz, .zip)"
+msgstr "Copia de seguridad de Roudix (.tar.gz, .zip)"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
 #: src/roudix_installer/tui.py
@@ -1145,6 +1315,7 @@ msgid "Answers pre-filled with the “{hostname}” profile's values."
 msgstr "Respuestas rellenadas con los valores del perfil «{hostname}»."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
 msgid "Hardware"
 msgstr "Hardware"
 
@@ -1167,8 +1338,8 @@ msgid ""
 "On a gaming laptop, pick tuned above instead."
 msgstr ""
 "Desactiva tuned en favor de TLP: si el gaming también está activado, game-"
-"performance seguirá lanzando los juegos con normalidad, pero sin el perfil "
-"de CPU roudix-gaming. En un portátil gaming, elige tuned más arriba."
+"performance seguirá lanzando los juegos con normalidad, pero sin el perfil de"
+" CPU roudix-gaming. En un portátil gaming, elige tuned más arriba."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Laptop power manager"
@@ -1298,10 +1469,10 @@ msgstr "Desactivado: versión de nixpkgs"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid ""
-"⚠ Roudix configurations are written for the flake (latest) versions first. "
-"On the nixpkgs version, a configuration error saying that an option, a "
-"setting or a key \"does not exist\" is normal: it was added after the "
-"nixpkgs version. Wait for nixpkgs to catch up, or turn the latest version on."
+"⚠ Roudix configurations are written for the flake (latest) versions first. On"
+" the nixpkgs version, a configuration error saying that an option, a setting "
+"or a key \"does not exist\" is normal: it was added after the nixpkgs "
+"version. Wait for nixpkgs to catch up, or turn the latest version on."
 msgstr ""
 "⚠ Las configuraciones de Roudix se escriben primero para las versiones flake "
 "(latest). En la versión de nixpkgs, es normal que un error de configuración "
@@ -1542,8 +1713,8 @@ msgstr "Entrada de arranque EAC Linux v2 (experimental)"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid ""
-"Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs "
-"Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+"Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs Secure"
+" Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
 msgstr ""
 "Entrada «NixOS EAC» aparte, con un kernel firmado por openSUSE o CachyOS. "
 "Requiere Secure Boot y un TPM 2.0; Epic aún no ha confirmado que lo acepte."
@@ -1764,8 +1935,8 @@ msgid ""
 "This GPU runs Wayland compositors poorly or not at all: only Cinnamon and "
 "Xfce (X11) work."
 msgstr ""
-"Esta GPU ejecuta mal o nada los compositores Wayland: solo funcionan "
-"Cinnamon y Xfce (X11)."
+"Esta GPU ejecuta mal o nada los compositores Wayland: solo funcionan Cinnamon"
+" y Xfce (X11)."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
@@ -1848,8 +2019,8 @@ msgid ""
 "Generates the configuration in a temporary folder and checks that it "
 "evaluates. Nothing is partitioned, installed or modified."
 msgstr ""
-"Genera la configuración en una carpeta temporal y comprueba que se evalúa. "
-"No se particiona, instala ni modifica nada."
+"Genera la configuración en una carpeta temporal y comprueba que se evalúa. No"
+" se particiona, instala ni modifica nada."
 
 #: src/roudix_installer/pages/summary.py src/roudix_installer/tui.py
 msgid "Convert this NixOS to Roudix"
@@ -1890,10 +2061,9 @@ msgid ""
 "Xfce (X11 sessions) are offered. Set roudix.desktop.forceCinnamonOnLegacyGpu "
 "= false in local.nix to choose another desktop anyway."
 msgstr ""
-"esta GPU ejecuta mal o nada los compositores Wayland, así que solo se "
-"ofrecen Cinnamon y Xfce (sesiones X11). Pon "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false en local.nix para elegir "
-"otro escritorio de todos modos."
+"esta GPU ejecuta mal o nada los compositores Wayland, así que solo se ofrecen"
+" Cinnamon y Xfce (sesiones X11). Pon roudix.desktop.forceCinnamonOnLegacyGpu "
+"= false en local.nix para elegir otro escritorio de todos modos."
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -1905,8 +2075,8 @@ msgstr ""
 "Para GTX 750 Ti, 9xx, 10xx, Titan V y las tarjetas Kepler / Fermi más "
 "antiguas: el driver actual ya no las admite. Rama de código cerrado, "
 "compilada localmente desde nixpkgs sobre un kernel xddxdd / nixpkgs-lts "
-"estándar. Sustituye a los módulos abiertos, al driver beta y a las fuentes "
-"de Chaotic-Nyx."
+"estándar. Sustituye a los módulos abiertos, al driver beta y a las fuentes de"
+" Chaotic-Nyx."
 
 #: src/roudix_installer/questions.py
 msgid "Gaming extras"
@@ -1939,6 +2109,62 @@ msgstr "Error en la instalación"
 #: src/roudix_installer/runner.py
 msgid "Simulation failed"
 msgstr "La simulación ha fallado"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Import: {path} is not readable — nothing will be imported."
+msgstr "Importación: {path} no se puede leer; no se importará nada."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Import: no local.nix / *-custom.nix for “{host}” found in {path}."
+msgstr ""
+"Importación: no se encontró ningún local.nix / *-custom.nix para «{host}» en "
+"{path}."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Import: {count} file(s) read from {path}:"
+msgstr "Importación: {count} archivo(s) leído(s) desde {path}:"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "✓ imported {rel} (the wizard's version is kept as {rel}.installer.bak)."
+msgstr ""
+"✓ {rel} importado (la versión del asistente se conserva como "
+"{rel}.installer.bak)."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "✓ imported {rel}."
+msgstr "✓ {rel} importado."
+
+#: src/roudix_installer/runner.py
+msgid ""
+"Imported files are used as they are: options removed or renamed since they "
+"were written make the build fail — Simulate checks it first."
+msgstr ""
+"Los archivos importados se usan tal cual: las opciones eliminadas o "
+"renombradas desde que se escribieron hacen fallar la compilación. La "
+"simulación lo comprueba antes."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Warning: could not apply this PC's hardware to {rel}: {err}"
+msgstr "Aviso: no se pudo aplicar el hardware de este PC a {rel}: {err}"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"✓ hardware of this PC applied to {rel} (GPU, CPU, laptop, RGB, boot disk…)."
+msgstr ""
+"✓ hardware de este PC aplicado a {rel} (GPU, CPU, portátil, RGB, disco de "
+"arranque…)."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "✓ hardware settings of {rel} already match this PC."
+msgstr "✓ los ajustes de hardware de {rel} ya coinciden con este PC."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2084,8 +2310,8 @@ msgid ""
 "Warning: hibernation was requested but no swap partition is active — "
 "hibernation will not work until a swap partition is declared."
 msgstr ""
-"Aviso: se solicitó la hibernación pero no hay ninguna partición swap activa "
-"— la hibernación no funcionará hasta que se declare una partición swap."
+"Aviso: se solicitó la hibernación pero no hay ninguna partición swap activa —"
+" la hibernación no funcionará hasta que se declare una partición swap."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2134,8 +2360,8 @@ msgstr ""
 msgid ""
 "Warning: only {free} GiB free for the Nix store ({need} GiB recommended)."
 msgstr ""
-"Aviso: solo hay {free} GiB libres para el store de Nix (se recomiendan "
-"{need} GiB)."
+"Aviso: solo hay {free} GiB libres para el store de Nix (se recomiendan {need}"
+" GiB)."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2190,11 +2416,11 @@ msgstr "Construyendo Roudix — puede tardar un rato…"
 
 #: src/roudix_installer/runner.py
 msgid ""
-"✓ Roudix is built. Reboot to start it; your previous system stays in the "
-"boot menu."
+"✓ Roudix is built. Reboot to start it; your previous system stays in the boot"
+" menu."
 msgstr ""
-"✓ Roudix está construido. Reinicia para arrancarlo; tu sistema anterior "
-"sigue en el menú de arranque."
+"✓ Roudix está construido. Reinicia para arrancarlo; tu sistema anterior sigue"
+" en el menú de arranque."
 
 # --- installer: zram during nixos-install ---
 #: src/roudix_installer/runner.py
@@ -2390,6 +2616,22 @@ msgstr "ocultar podcasts"
 msgid "no extensions"
 msgstr "sin extensiones"
 
+#: src/roudix_installer/summary_rows.py
+msgid "Imported files"
+msgstr "Archivos importados"
+
+#: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid "local.nix, *-custom.nix from {path}"
+msgstr "local.nix, *-custom.nix desde {path}"
+
+#: src/roudix_installer/summary_rows.py
+msgid ""
+"Detected on this PC: it replaces the hardware options of the imported files."
+msgstr ""
+"Detectado en este PC: sustituye las opciones de hardware de los archivos "
+"importados."
+
 #: src/roudix_installer/tui.py
 msgid " or type to filter"
 msgstr " o escribe para filtrar"
@@ -2466,6 +2708,88 @@ msgstr ""
 "Intro."
 
 #: src/roudix_installer/tui.py
+#, python-brace-format
+msgid "Repository URL ({example})"
+msgstr "URL del repositorio ({example})"
+
+#: src/roudix_installer/tui.py
+msgid "Branch (Enter = default)"
+msgstr "Rama (Intro = predeterminada)"
+
+#: src/roudix_installer/tui.py
+msgid "Access token — private repository only (Enter to skip)"
+msgstr "Token de acceso: solo para repositorios privados (Intro para omitir)"
+
+#: src/roudix_installer/tui.py
+msgid "Try again?"
+msgstr "¿Volver a intentarlo?"
+
+#: src/roudix_installer/tui.py
+msgid "Path of the backup archive or of the folder"
+msgstr "Ruta de la copia comprimida o de la carpeta"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Bring back the personal files of an earlier Roudix (Git repository or backup "
+"archive)?"
+msgstr ""
+"¿Recuperar los archivos personales de un Roudix anterior (repositorio Git o "
+"copia comprimida)?"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Personal files of an earlier Roudix are gitignored, so a new install would "
+"not have them."
+msgstr ""
+"Los archivos personales de un Roudix anterior están excluidos de Git "
+"(gitignore), así que una instalación nueva no los tendría."
+
+#: src/roudix_installer/tui.py
+msgid "A backup archive or a folder…"
+msgstr "Una copia comprimida o una carpeta…"
+
+#: src/roudix_installer/tui.py
+msgid "Don't import anything"
+msgstr "No importar nada"
+
+#: src/roudix_installer/tui.py
+msgid "Import local.nix / *-custom.nix from"
+msgstr "Importar local.nix / *-custom.nix desde"
+
+#: src/roudix_installer/tui.py
+#, python-brace-format
+msgid "Found: {names}"
+msgstr "Encontrados: {names}"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Keep the hardware of this PC (GPU, CPU, laptop…) instead of the one in the "
+"old files?"
+msgstr ""
+"¿Conservar el hardware de este PC (GPU, CPU, portátil…) en lugar del de los "
+"archivos antiguos?"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Say yes if these files come from another PC: the hardware questions are asked"
+" below and their answers replace the old ones. Everything else is taken from "
+"your files, as they are."
+msgstr ""
+"Responde que sí si estos archivos vienen de otro PC: las preguntas sobre el "
+"hardware se hacen abajo y sus respuestas sustituyen a las antiguas. Todo lo "
+"demás se toma de tus archivos, tal cual."
+
+#: src/roudix_installer/tui.py
+msgid ""
+"They are copied back as they are, after the wizard's own files (which are "
+"kept as *.installer.bak). The questions your files already answer are skipped"
+" — use Simulate to check the result before installing."
+msgstr ""
+"Se copian tal cual, después de los archivos del propio asistente (que se "
+"conservan como *.installer.bak). Se omiten las preguntas que tus archivos ya "
+"responden; usa la simulación para comprobar el resultado antes de instalar."
+
+#: src/roudix_installer/tui.py
 msgid ""
 "Other systems found in the EFI NVRAM — which ones do you want to add to "
 "Limine?"
@@ -2500,35 +2824,32 @@ msgstr "Cancelado — no se ha modificado nada."
 #~ "This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
 #~ "used."
 #~ msgstr ""
-#~ "Esta GPU ejecuta mal o no ejecuta los compositores Wayland: se usa "
-#~ "Cinnamon (X11)."
+#~ "Esta GPU ejecuta mal o no ejecuta los compositores Wayland: se usa Cinnamon "
+#~ "(X11)."
 
 #~ msgid ""
-#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an "
-#~ "X11 session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false "
-#~ "in local.nix to choose another desktop anyway."
+#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
+#~ "session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+#~ "local.nix to choose another desktop anyway."
 #~ msgstr ""
-#~ "esta GPU ejecuta mal o no ejecuta los compositores Wayland, así que se "
-#~ "usa Cinnamon (una sesión X11). Pon "
-#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false en local.nix para elegir "
-#~ "otro escritorio de todos modos."
+#~ "esta GPU ejecuta mal o no ejecuta los compositores Wayland, así que se usa "
+#~ "Cinnamon (una sesión X11). Pon roudix.desktop.forceCinnamonOnLegacyGpu = "
+#~ "false en local.nix para elegir otro escritorio de todos modos."
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Kernel de Fedora (nada que registrar)"
 
-#~ msgid ""
-#~ "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
+#~ msgid "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
 #~ msgstr ""
 #~ "Kernel OGC de Bazzite (clave de Universal Blue que se registra tras la "
 #~ "instalación)"
 
 #~ msgid ""
-#~ "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs "
-#~ "Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+#~ "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs Secure "
+#~ "Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
 #~ msgstr ""
 #~ "Entrada «NixOS EAC» aparte, con un kernel firmado por Fedora o Bazzite. "
-#~ "Requiere Secure Boot y un TPM 2.0; Epic aún no ha confirmado que lo "
-#~ "acepte."
+#~ "Requiere Secure Boot y un TPM 2.0; Epic aún no ha confirmado que lo acepte."
 
 #~ msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
 #~ msgstr ""

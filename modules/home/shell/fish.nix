@@ -28,11 +28,11 @@ in
       update   = "roudix-update";
       rebuild  = "nh os switch --accept-flake-config path:$NH_FLAKE";
       cleanup  = "sudo nix-env --delete-generations +3 --profile /nix/var/nix/profiles/system && sudo nix-collect-garbage";
-    } // lib.optionalAttrs (shellType == "noctalia") {
+    } // lib.optionalAttrs (onTilingDE && shellType == "noctalia") {
       noctalia-reload  = "pkill -f noctalia; sleep 1; noctalia & disown";
-    } // lib.optionalAttrs (shellType == "dms") {
+    } // lib.optionalAttrs (onTilingDE && shellType == "dms") {
       dms-reload       = "dms restart";
-    } // lib.optionalAttrs (shellType == "caelestia") {
+    } // lib.optionalAttrs (onTilingDE && shellType == "caelestia") {
       caelestia-reload = "pkill -f caelestia-shell; sleep 1; caelestia-shell & disown";
     };
 

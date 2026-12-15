@@ -923,12 +923,12 @@ msgstr "nixie — 轻量笔记本，问题很少"
 
 #: src/roudix_installer/choices.py
 msgid ""
-"This machine already runs NixOS. Roudix is built next to your current "
-"system: nothing is wiped, /etc/nixos is backed up first, and your previous "
-"system stays in the boot menu. Two steps: options, then off we go."
+"This machine already runs NixOS. Roudix is built next to your current system:"
+" nothing is wiped, /etc/nixos is backed up first, and your previous system "
+"stays in the boot menu. Two steps: options, then off we go."
 msgstr ""
-"这台机器已在运行 NixOS。Roudix 会在你当前系统旁边构建：不会清除任何内容，会先"
-"备份 /etc/nixos，你之前的系统仍保留在启动菜单中。两个步骤：选项，然后开始。"
+"这台机器已在运行 NixOS。Roudix 会在你当前系统旁边构建：不会清除任何内容，会先备份 "
+"/etc/nixos，你之前的系统仍保留在启动菜单中。两个步骤：选项，然后开始。"
 
 #: src/roudix_installer/choices.py
 msgid ""
@@ -1025,11 +1025,9 @@ msgstr "休眠（挂起到磁盘）"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid ""
-"Needs a swap as big as your RAM; zram stays the first swap in use. NVIDIA "
-"RTX 5000 with driver 580+ cannot resume."
-msgstr ""
-"需要与内存一样大的 swap；zram 仍是首个使用的 swap。搭载 580+ 驱动的 NVIDIA "
-"RTX 5000 无法恢复。"
+"Needs a swap as big as your RAM; zram stays the first swap in use. NVIDIA RTX"
+" 5000 with driver 580+ cannot resume."
+msgstr "需要与内存一样大的 swap；zram 仍是首个使用的 swap。搭载 580+ 驱动的 NVIDIA RTX 5000 无法恢复。"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Choose a disk"
@@ -1083,9 +1081,7 @@ msgstr "分区完成后，请为每个分区分配挂载点。"
 msgid ""
 "Uses the partition assigned to swap: it must be at least as big as your RAM "
 "and not encrypted with a random key. zram stays the first swap in use."
-msgstr ""
-"使用分配给 swap 的分区：它至少要与内存一样大，且不能使用随机密钥加密。zram 仍"
-"是首个使用的 swap。"
+msgstr "使用分配给 swap 的分区：它至少要与内存一样大，且不能使用随机密钥加密。zram 仍是首个使用的 swap。"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
 msgid "Continue"
@@ -1102,6 +1098,166 @@ msgstr "取消"
 #: src/roudix_installer/pages/disk.py
 msgid "Choose"
 msgstr "选择"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "invalid repository URL"
+msgstr "无效的仓库 URL"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
+msgstr "无效的仓库 URL（应为 HTTPS 地址：host/owner/repo）"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "only https:// repositories can be cloned from here"
+msgstr "此处只能克隆 https:// 仓库"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "do not put a password in the URL — use the access token field"
+msgstr "请勿在 URL 中填写密码——请使用访问令牌字段"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "invalid branch name"
+msgstr "无效的分支名称"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "git is not available on this system"
+msgstr "此系统上没有 git"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "the clone took too long — check the network"
+msgstr "克隆耗时过长——请检查网络"
+
+#: src/roudix_installer/pages/import_group.py
+msgid ""
+"repository not found, or private — add an access token (read-only is enough)"
+msgstr "找不到仓库或仓库为私有——请添加访问令牌（只读即可）"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "cannot reach the server — check the network"
+msgstr "无法连接服务器——请检查网络"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "that branch does not exist in the repository"
+msgstr "仓库中不存在该分支"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "git clone failed"
+msgstr "git clone 失败"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "archive: too many files"
+msgstr "压缩包：文件过多"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+msgid "Previous Roudix"
+msgstr "以前的 Roudix"
+
+#: src/roudix_installer/pages/import_group.py
+msgid ""
+"Bring back the local.nix and *-custom.nix files of an earlier Roudix — from a"
+" disk or USB stick, from your Git repository, or from a backup archive. They "
+"answer the questions below: only the hardware of this PC is still asked."
+msgstr ""
+"从磁盘或 U 盘、你的 Git 仓库或备份压缩包中找回以前 Roudix 的 local.nix 和 *-custom.nix "
+"文件。它们会回答下面的问题：只需再询问这台电脑的硬件。"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Import my local.nix / *-custom.nix"
+msgstr "导入我的 local.nix / *-custom.nix"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Source"
+msgstr "来源"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Repository (github.com/you/your-roudix-files)"
+msgstr "仓库（github.com/you/your-roudix-files）"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Branch (empty = default)"
+msgstr "分支（留空 = 默认）"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Access token — private repository only"
+msgstr "访问令牌——仅限私有仓库"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Fetch"
+msgstr "获取"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Folder or archive"
+msgstr "文件夹或压缩包"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Nothing chosen yet"
+msgstr "尚未选择"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Folder…"
+msgstr "文件夹…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Archive…"
+msgstr "压缩包…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Keep the hardware of this PC"
+msgstr "保留这台电脑的硬件设置"
+
+#: src/roudix_installer/pages/import_group.py
+msgid ""
+"GPU, CPU, laptop, RGB… are asked below and replace the ones of the old files "
+"(leave on if these files come from another PC)."
+msgstr "下面会询问 GPU、CPU、笔记本、RGB 等，并替换旧文件中的设置（如果这些文件来自另一台电脑，请保持开启）。"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+msgid "A Git repository (GitHub, GitLab…)"
+msgstr "Git 仓库（GitHub、GitLab…）"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "A folder or an archive…"
+msgstr "文件夹或压缩包…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Fetch or choose the files to import first, or turn the import off."
+msgstr "请先获取或选择要导入的文件，或关闭导入。"
+
+#: src/roudix_installer/pages/import_group.py
+#, python-brace-format
+msgid "✓ {count} file(s) will be imported: {names}"
+msgstr "✓ 将导入 {count} 个文件：{names}"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+#, python-brace-format
+msgid "Also found for another profile (not imported): {hosts}"
+msgstr "同时找到其他配置的文件（不导入）：{hosts}"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+#, python-brace-format
+msgid "No local.nix / *-custom.nix for “{host}” found there."
+msgstr "未在其中找到用于“{host}”的 local.nix / *-custom.nix。"
+
+#: src/roudix_installer/pages/import_group.py
+#, python-brace-format
+msgid "Found for: {hosts}"
+msgstr "找到的配置：{hosts}"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+msgid "Fetching the repository…"
+msgstr "正在获取仓库…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Choose the archive"
+msgstr "选择压缩包"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Choose the folder"
+msgstr "选择文件夹"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Roudix backup (.tar.gz, .zip)"
+msgstr "Roudix 备份（.tar.gz、.zip）"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
 #: src/roudix_installer/tui.py
@@ -1127,6 +1283,7 @@ msgid "Answers pre-filled with the “{hostname}” profile's values."
 msgstr "已用“{hostname}”配置文件的值预先填写答案。"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
 msgid "Hardware"
 msgstr "硬件"
 
@@ -1148,9 +1305,8 @@ msgid ""
 "will still launch games normally but without the roudix-gaming CPU profile. "
 "On a gaming laptop, pick tuned above instead."
 msgstr ""
-"用 TLP 取代 tuned：如果同时启用了游戏功能，game-performance 仍会正常启动游"
-"戏，但不会使用 roudix-gaming 的 CPU 配置。在游戏本上，请改为在上方选择 "
-"tuned。"
+"用 TLP 取代 tuned：如果同时启用了游戏功能，game-performance 仍会正常启动游戏，但不会使用 roudix-gaming 的 "
+"CPU 配置。在游戏本上，请改为在上方选择 tuned。"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Laptop power manager"
@@ -1176,8 +1332,7 @@ msgstr "内核来源（Nvidia）"
 msgid ""
 "Chaotic-Nyx: precompiled Nvidia module. xddxdd: more kernels, Nvidia module "
 "built locally."
-msgstr ""
-"Chaotic-Nyx：预编译的 Nvidia 模块。xddxdd：更多内核，Nvidia 模块在本地编译。"
+msgstr "Chaotic-Nyx：预编译的 Nvidia 模块。xddxdd：更多内核，Nvidia 模块在本地编译。"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Nvidia driver source"
@@ -1197,8 +1352,8 @@ msgid ""
 "current driver no longer supports them. Closed-source branch, built locally. "
 "Replaces the open modules and the beta driver."
 msgstr ""
-"适用于 GTX 750 Ti、9xx、10xx、Titan V 以及更早的 Kepler / Fermi 显卡：当前驱"
-"动已不再支持它们。闭源分支，在本地编译。将替代开源模块和测试版驱动。"
+"适用于 GTX 750 Ti、9xx、10xx、Titan V 以及更早的 Kepler / Fermi "
+"显卡：当前驱动已不再支持它们。闭源分支，在本地编译。将替代开源模块和测试版驱动。"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Legacy driver branch"
@@ -1210,8 +1365,8 @@ msgid ""
 "“Nouveau (NVIDIA open source)” GPU profile is usually the better choice for "
 "it."
 msgstr ""
-"Fermi（390）仅支持 X11，且无法在最新内核上编译：对这些显卡来说，“Nouveau "
-"(NVIDIA open source)”GPU 配置通常是更好的选择。"
+"Fermi（390）仅支持 X11，且无法在最新内核上编译：对这些显卡来说，“Nouveau (NVIDIA open source)”GPU "
+"配置通常是更好的选择。"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Open kernel modules"
@@ -1277,14 +1432,13 @@ msgstr "关闭：使用 nixpkgs 版本"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid ""
-"⚠ Roudix configurations are written for the flake (latest) versions first. "
-"On the nixpkgs version, a configuration error saying that an option, a "
-"setting or a key \"does not exist\" is normal: it was added after the "
-"nixpkgs version. Wait for nixpkgs to catch up, or turn the latest version on."
+"⚠ Roudix configurations are written for the flake (latest) versions first. On"
+" the nixpkgs version, a configuration error saying that an option, a setting "
+"or a key \"does not exist\" is normal: it was added after the nixpkgs "
+"version. Wait for nixpkgs to catch up, or turn the latest version on."
 msgstr ""
-"⚠ Roudix 的配置优先针对 flake（最新）版本编写。使用 nixpkgs 版本时，出现提示"
-"某个选项、设置或键“不存在”的配置错误是正常的：它是在该 nixpkgs 版本之后才加入"
-"的。请等待 nixpkgs 更新，或开启最新版本。"
+"⚠ Roudix 的配置优先针对 flake（最新）版本编写。使用 nixpkgs "
+"版本时，出现提示某个选项、设置或键“不存在”的配置错误是正常的：它是在该 nixpkgs 版本之后才加入的。请等待 nixpkgs 更新，或开启最新版本。"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Default shell"
@@ -1431,8 +1585,8 @@ msgid ""
 "SMBus / RAM SKU aren't auto-detected — find them via \"i2cdetect -l\" and "
 "\"sudo dmidecode -t memory | grep 'Part Number'\"."
 msgstr ""
-"SMBus / 内存 SKU 不会自动检测 — 请通过 \"i2cdetect -l\" 和 \"sudo dmidecode "
-"-t memory | grep 'Part Number'\" 查找。"
+"SMBus / 内存 SKU 不会自动检测 — 请通过 \"i2cdetect -l\" 和 \"sudo dmidecode -t memory | "
+"grep 'Part Number'\" 查找。"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 #: src/roudix_installer/summary_rows.py
@@ -1490,8 +1644,7 @@ msgstr "Limine 菜单分辨率"
 msgid ""
 "{count} screens detected: Limine can use the smaller one — pick your main "
 "screen's resolution."
-msgstr ""
-"检测到 {count} 个屏幕：Limine 可能会使用较小的那个 — 请选择主屏幕的分辨率。"
+msgstr "检测到 {count} 个屏幕：Limine 可能会使用较小的那个 — 请选择主屏幕的分辨率。"
 
 #: src/roudix_installer/pages/options.py
 msgid "Only useful with several screens of different sizes."
@@ -1505,8 +1658,7 @@ msgstr "安全启动 Secure Boot（为引导程序签名）"
 msgid ""
 "Keys are created during the install; enrolling them in the firmware is done "
 "afterwards (docs/secure-boot-eac.md)."
-msgstr ""
-"密钥会在安装过程中创建；之后再将其注册到固件中（docs/secure-boot-eac.md）。"
+msgstr "密钥会在安装过程中创建；之后再将其注册到固件中（docs/secure-boot-eac.md）。"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "EAC Linux v2 boot entry (experimental)"
@@ -1514,11 +1666,11 @@ msgstr "EAC Linux v2 启动项（实验性）"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid ""
-"Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs "
-"Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+"Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs Secure"
+" Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
 msgstr ""
-"单独的“NixOS EAC”启动项，使用由 openSUSE 或 CachyOS 签名的内核。需要 Secure "
-"Boot 和 TPM 2.0；Epic 尚未确认会接受这种方式。"
+"单独的“NixOS EAC”启动项，使用由 openSUSE 或 CachyOS 签名的内核。需要 Secure Boot 和 TPM 2.0；Epic "
+"尚未确认会接受这种方式。"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "EAC kernel"
@@ -1700,9 +1852,7 @@ msgstr "Chatterino2（第三方 Twitch 聊天）"
 msgid ""
 "NVIDIA GPU: openSUSE signs only the open modules (Turing and newer); CachyOS "
 "also has the proprietary ones"
-msgstr ""
-"NVIDIA GPU：openSUSE 只签名开源模块（Turing 及更新架构）；CachyOS 还提供专有"
-"模块"
+msgstr "NVIDIA GPU：openSUSE 只签名开源模块（Turing 及更新架构）；CachyOS 还提供专有模块"
 
 #: src/roudix_installer/pages/options.py
 msgid ""
@@ -1722,9 +1872,7 @@ msgstr "请先关闭“开源内核模块”，再使用旧版驱动。"
 msgid ""
 "This GPU runs Wayland compositors poorly or not at all: only Cinnamon and "
 "Xfce (X11) work."
-msgstr ""
-"此显卡运行 Wayland 合成器效果很差或完全无法运行：只有 Cinnamon 和 Xfce（X11）"
-"可用。"
+msgstr "此显卡运行 Wayland 合成器效果很差或完全无法运行：只有 Cinnamon 和 Xfce（X11）可用。"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
@@ -1738,9 +1886,7 @@ msgstr "Kernel (xddxdd)"
 msgid ""
 "Invalid username: use letters, digits, '_', '-' or '.', starting with a "
 "letter or '_' (max 32)."
-msgstr ""
-"用户名无效：请使用字母、数字、“_”、“-”或“.”，并以字母或“_”开头（最多 32 个字"
-"符）。"
+msgstr "用户名无效：请使用字母、数字、“_”、“-”或“.”，并以字母或“_”开头（最多 32 个字符）。"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/tui.py
 msgid ""
@@ -1804,9 +1950,7 @@ msgstr "模拟（不写入任何内容）"
 msgid ""
 "Generates the configuration in a temporary folder and checks that it "
 "evaluates. Nothing is partitioned, installed or modified."
-msgstr ""
-"在临时文件夹中生成配置并检查其能否通过评估。不会进行分区、安装或修改任何内"
-"容。"
+msgstr "在临时文件夹中生成配置并检查其能否通过评估。不会进行分区、安装或修改任何内容。"
 
 #: src/roudix_installer/pages/summary.py src/roudix_installer/tui.py
 msgid "Convert this NixOS to Roudix"
@@ -1847,9 +1991,8 @@ msgid ""
 "Xfce (X11 sessions) are offered. Set roudix.desktop.forceCinnamonOnLegacyGpu "
 "= false in local.nix to choose another desktop anyway."
 msgstr ""
-"此显卡运行 Wayland 合成器效果很差或完全无法运行，因此仅提供 Cinnamon 和 Xfce"
-"（X11 会话）。如仍要选择其他桌面，请在 local.nix 中设置 "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false。"
+"此显卡运行 Wayland 合成器效果很差或完全无法运行，因此仅提供 Cinnamon 和 Xfce（X11 会话）。如仍要选择其他桌面，请在 "
+"local.nix 中设置 roudix.desktop.forceCinnamonOnLegacyGpu = false。"
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -1858,9 +2001,8 @@ msgid ""
 "from nixpkgs on a plain xddxdd / nixpkgs-lts kernel. Replaces the open "
 "modules, the beta driver and the Chaotic-Nyx sources."
 msgstr ""
-"适用于 GTX 750 Ti、9xx、10xx、Titan V 以及更早的 Kepler / Fermi 显卡：当前驱"
-"动已不再支持它们。闭源分支，在普通的 xddxdd / nixpkgs-lts 内核上从 nixpkgs 本"
-"地编译。将替代开源模块、测试版驱动和 Chaotic-Nyx 源。"
+"适用于 GTX 750 Ti、9xx、10xx、Titan V 以及更早的 Kepler / Fermi 显卡：当前驱动已不再支持它们。闭源分支，在普通的"
+" xddxdd / nixpkgs-lts 内核上从 nixpkgs 本地编译。将替代开源模块、测试版驱动和 Chaotic-Nyx 源。"
 
 #: src/roudix_installer/questions.py
 msgid "Gaming extras"
@@ -1896,6 +2038,53 @@ msgstr "模拟失败"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
+msgid "Import: {path} is not readable — nothing will be imported."
+msgstr "导入：无法读取 {path}——不会导入任何内容。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Import: no local.nix / *-custom.nix for “{host}” found in {path}."
+msgstr "导入：在 {path} 中未找到用于“{host}”的 local.nix / *-custom.nix。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Import: {count} file(s) read from {path}:"
+msgstr "导入：已从 {path} 读取 {count} 个文件："
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "✓ imported {rel} (the wizard's version is kept as {rel}.installer.bak)."
+msgstr "✓ 已导入 {rel}（向导生成的版本保留为 {rel}.installer.bak）。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "✓ imported {rel}."
+msgstr "✓ 已导入 {rel}。"
+
+#: src/roudix_installer/runner.py
+msgid ""
+"Imported files are used as they are: options removed or renamed since they "
+"were written make the build fail — Simulate checks it first."
+msgstr "导入的文件按原样使用：编写之后被删除或重命名的选项会导致构建失败——可先用模拟进行检查。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Warning: could not apply this PC's hardware to {rel}: {err}"
+msgstr "警告：无法将这台电脑的硬件设置应用到 {rel}：{err}"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"✓ hardware of this PC applied to {rel} (GPU, CPU, laptop, RGB, boot disk…)."
+msgstr "✓ 已将这台电脑的硬件设置应用到 {rel}（GPU、CPU、笔记本、RGB、启动磁盘…）。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "✓ hardware settings of {rel} already match this PC."
+msgstr "✓ {rel} 的硬件设置已与这台电脑一致。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
 msgid ""
 "Warning: these options were NOT confirmed in local.nix — review the file "
 "before rebooting: {keys}"
@@ -1914,8 +2103,7 @@ msgstr "试运行 — 不会向磁盘写入任何内容"
 msgid ""
 "hosts/{host}/local.nix.example not found (try ROUDIX_CFG_ROOT=<path to the "
 "repo>)"
-msgstr ""
-"未找到 hosts/{host}/local.nix.example（请尝试 ROUDIX_CFG_ROOT=<仓库路径>）"
+msgstr "未找到 hosts/{host}/local.nix.example（请尝试 ROUDIX_CFG_ROOT=<仓库路径>）"
 
 #: src/roudix_installer/runner.py src/roudix_installer/tui.py
 msgid "Dry run finished — nothing was changed"
@@ -1993,8 +2181,7 @@ msgid ""
 "Warning: hosts/{host}/local.nix.example not found on branch '{branch}' — "
 "local.nix generation may fail."
 msgstr ""
-"警告：在分支“{branch}”上未找到 hosts/{host}/local.nix.example — 生成 "
-"local.nix 可能会失败。"
+"警告：在分支“{branch}”上未找到 hosts/{host}/local.nix.example — 生成 local.nix 可能会失败。"
 
 #: src/roudix_installer/runner.py
 msgid "Copying the configuration…"
@@ -2011,8 +2198,7 @@ msgid ""
 "/iso-cfg not found (ISO not (yet) rebuilt with isoImage.contents, or testing "
 "outside an ISO) — cloning straight from GitHub instead."
 msgstr ""
-"未找到 /iso-cfg（ISO 尚未用 isoImage.contents 重新构建，或正在 ISO 之外测试）"
-"— 直接从 GitHub 克隆。"
+"未找到 /iso-cfg（ISO 尚未用 isoImage.contents 重新构建，或正在 ISO 之外测试）— 直接从 GitHub 克隆。"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2028,17 +2214,14 @@ msgstr "已写入 hosts/{hostname}/local.nix、username.nix 和 home/local.nix�
 msgid ""
 "Warning: hibernation was requested but no swap partition is active — "
 "hibernation will not work until a swap partition is declared."
-msgstr ""
-"警告：已请求休眠，但没有活动的 swap 分区 — 在声明 swap 分区之前休眠将无法使"
-"用。"
+msgstr "警告：已请求休眠，但没有活动的 swap 分区 — 在声明 swap 分区之前休眠将无法使用。"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
 msgid ""
 "Warning: the swap ({swap} GiB) is smaller than the RAM ({ram} GiB) — "
 "hibernation may fail when memory is full."
-msgstr ""
-"警告：swap（{swap} GiB）小于内存（{ram} GiB）— 内存已满时休眠可能失败。"
+msgstr "警告：swap（{swap} GiB）小于内存（{ram} GiB）— 内存已满时休眠可能失败。"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2050,18 +2233,14 @@ msgstr "警告：无法自动声明 swap 分区（{device}）。"
 msgid ""
 "✓ hibernation: swap partition {device} found in hardware-configuration.nix "
 "(zram stays first in line)."
-msgstr ""
-"✓ 休眠：在 hardware-configuration.nix 中找到 swap 分区 {device}（zram 仍排在"
-"首位）。"
+msgstr "✓ 休眠：在 hardware-configuration.nix 中找到 swap 分区 {device}（zram 仍排在首位）。"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
 msgid ""
 "✓ hibernation: swap partition {device} added to hardware-configuration.nix "
 "(zram stays first in line)."
-msgstr ""
-"✓ 休眠：已将 swap 分区 {device} 添加到 hardware-configuration.nix（zram 仍排"
-"在首位）。"
+msgstr "✓ 休眠：已将 swap 分区 {device} 添加到 hardware-configuration.nix（zram 仍排在首位）。"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2069,8 +2248,7 @@ msgid ""
 "Warning: only {free} MiB free in /boot ({need} MiB recommended) — nixos-"
 "rebuild may fail on a small EFI partition."
 msgstr ""
-"警告：/boot 仅剩 {free} MiB 可用空间（建议 {need} MiB）— 在较小的 EFI 分区上 "
-"nixos-rebuild 可能会失败。"
+"警告：/boot 仅剩 {free} MiB 可用空间（建议 {need} MiB）— 在较小的 EFI 分区上 nixos-rebuild 可能会失败。"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2084,8 +2262,8 @@ msgid ""
 "Warning: your configuration uses system.stateVersion {old}, Roudix sets "
 "{new}. Services that keep data (databases…) deserve a look before booting it."
 msgstr ""
-"警告：你的配置使用 system.stateVersion {old}，而 Roudix 设置为 {new}。保存数"
-"据的服务（数据库等）在启动前值得检查一下。"
+"警告：你的配置使用 system.stateVersion {old}，而 Roudix 设置为 "
+"{new}。保存数据的服务（数据库等）在启动前值得检查一下。"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2094,16 +2272,13 @@ msgid ""
 "to start, RESTORE.txt in the backup explains how to put your old "
 "configuration back."
 msgstr ""
-"注意：Roudix 将使用 {new} 引导程序（你当前的是 {old}）。如果无法启动，备份中"
-"的 RESTORE.txt 说明了如何恢复旧配置。"
+"注意：Roudix 将使用 {new} 引导程序（你当前的是 {old}）。如果无法启动，备份中的 RESTORE.txt 说明了如何恢复旧配置。"
 
 #: src/roudix_installer/runner.py
 msgid ""
 "Reusing /etc/nixos/hardware-configuration.nix (the one that boots this "
 "machine)."
-msgstr ""
-"重用 /etc/nixos/hardware-configuration.nix（即让这台机器能够启动的那个文"
-"件）。"
+msgstr "重用 /etc/nixos/hardware-configuration.nix（即让这台机器能够启动的那个文件）。"
 
 #: src/roudix_installer/runner.py
 msgid "Checking this system…"
@@ -2129,8 +2304,8 @@ msgstr "正在构建 Roudix — 可能需要一段时间…"
 
 #: src/roudix_installer/runner.py
 msgid ""
-"✓ Roudix is built. Reboot to start it; your previous system stays in the "
-"boot menu."
+"✓ Roudix is built. Reboot to start it; your previous system stays in the boot"
+" menu."
 msgstr "✓ Roudix 已构建完成。重启即可启动；你之前的系统仍保留在启动菜单中。"
 
 # --- installer: zram during nixos-install ---
@@ -2160,8 +2335,7 @@ msgstr "目标磁盘可用空间不足"
 msgid ""
 "Low memory ({ram} GiB): adding {size} GiB of temporary swap on the target "
 "disk for the build…"
-msgstr ""
-"内存不足（{ram} GiB）：正在目标磁盘上为构建添加 {size} GiB 临时交换空间…"
+msgstr "内存不足（{ram} GiB）：正在目标磁盘上为构建添加 {size} GiB 临时交换空间…"
 
 #: src/roudix_installer/runner.py
 msgid "Installing the system…"
@@ -2237,9 +2411,7 @@ msgstr "模式"
 msgid ""
 "/etc/nixos is copied to {dir} (with a RESTORE.txt), and your current system "
 "stays in the boot menu."
-msgstr ""
-"/etc/nixos 会被复制到 {dir}（附带 RESTORE.txt），你当前的系统仍保留在启动菜单"
-"中。"
+msgstr "/etc/nixos 会被复制到 {dir}（附带 RESTORE.txt），你当前的系统仍保留在启动菜单中。"
 
 #: src/roudix_installer/summary_rows.py
 msgid "Safety net"
@@ -2324,6 +2496,20 @@ msgstr "隐藏播客"
 msgid "no extensions"
 msgstr "无扩展"
 
+#: src/roudix_installer/summary_rows.py
+msgid "Imported files"
+msgstr "导入的文件"
+
+#: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid "local.nix, *-custom.nix from {path}"
+msgstr "来自 {path} 的 local.nix、*-custom.nix"
+
+#: src/roudix_installer/summary_rows.py
+msgid ""
+"Detected on this PC: it replaces the hardware options of the imported files."
+msgstr "在这台电脑上检测到：将替换导入文件中的硬件选项。"
+
 #: src/roudix_installer/tui.py
 msgid " or type to filter"
 msgstr " 或输入以筛选"
@@ -2392,6 +2578,77 @@ msgid ""
 msgstr "请在另一个终端中自行分区（cfdisk、fdisk、parted…），然后按回车。"
 
 #: src/roudix_installer/tui.py
+#, python-brace-format
+msgid "Repository URL ({example})"
+msgstr "仓库 URL（{example}）"
+
+#: src/roudix_installer/tui.py
+msgid "Branch (Enter = default)"
+msgstr "分支（回车 = 默认）"
+
+#: src/roudix_installer/tui.py
+msgid "Access token — private repository only (Enter to skip)"
+msgstr "访问令牌——仅限私有仓库（回车跳过）"
+
+#: src/roudix_installer/tui.py
+msgid "Try again?"
+msgstr "重试吗？"
+
+#: src/roudix_installer/tui.py
+msgid "Path of the backup archive or of the folder"
+msgstr "备份压缩包或文件夹的路径"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Bring back the personal files of an earlier Roudix (Git repository or backup "
+"archive)?"
+msgstr "是否找回以前 Roudix 的个人文件（Git 仓库或备份压缩包）？"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Personal files of an earlier Roudix are gitignored, so a new install would "
+"not have them."
+msgstr "以前 Roudix 的个人文件被 gitignore 忽略，因此全新安装中不会包含它们。"
+
+#: src/roudix_installer/tui.py
+msgid "A backup archive or a folder…"
+msgstr "备份压缩包或文件夹…"
+
+#: src/roudix_installer/tui.py
+msgid "Don't import anything"
+msgstr "不导入任何内容"
+
+#: src/roudix_installer/tui.py
+msgid "Import local.nix / *-custom.nix from"
+msgstr "从以下来源导入 local.nix / *-custom.nix"
+
+#: src/roudix_installer/tui.py
+#, python-brace-format
+msgid "Found: {names}"
+msgstr "找到：{names}"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Keep the hardware of this PC (GPU, CPU, laptop…) instead of the one in the "
+"old files?"
+msgstr "是否保留这台电脑的硬件设置（GPU、CPU、笔记本…），而不使用旧文件中的设置？"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Say yes if these files come from another PC: the hardware questions are asked"
+" below and their answers replace the old ones. Everything else is taken from "
+"your files, as they are."
+msgstr "如果这些文件来自另一台电脑，请选择“是”：下面会询问硬件问题，你的回答将替换旧设置。其他内容均按原样取自你的文件。"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"They are copied back as they are, after the wizard's own files (which are "
+"kept as *.installer.bak). The questions your files already answer are skipped"
+" — use Simulate to check the result before installing."
+msgstr ""
+"它们会在向导自身的文件之后按原样复制（向导的文件保留为 *.installer.bak）。你的文件已回答的问题会被跳过——安装前请用模拟检查结果。"
+
+#: src/roudix_installer/tui.py
 msgid ""
 "Other systems found in the EFI NVRAM — which ones do you want to add to "
 "Limine?"
@@ -2424,31 +2681,28 @@ msgstr "已中止 — 未做任何更改。"
 #~ msgid ""
 #~ "This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
 #~ "used."
-#~ msgstr ""
-#~ "此 GPU 运行 Wayland 合成器效果很差或完全无法运行：将使用 Cinnamon（X11）。"
+#~ msgstr "此 GPU 运行 Wayland 合成器效果很差或完全无法运行：将使用 Cinnamon（X11）。"
 
 #~ msgid ""
-#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an "
-#~ "X11 session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false "
-#~ "in local.nix to choose another desktop anyway."
+#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
+#~ "session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+#~ "local.nix to choose another desktop anyway."
 #~ msgstr ""
-#~ "此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon（X11 "
-#~ "会话）。如仍要选择其他桌面，请在 local.nix 中设置 "
-#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false。"
+#~ "此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon（X11 会话）。如仍要选择其他桌面，请在 local.nix "
+#~ "中设置 roudix.desktop.forceCinnamonOnLegacyGpu = false。"
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Fedora 内核（无需注册密钥）"
 
-#~ msgid ""
-#~ "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
+#~ msgid "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
 #~ msgstr "Bazzite OGC 内核（安装后需注册 Universal Blue 的密钥）"
 
 #~ msgid ""
-#~ "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs "
-#~ "Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+#~ "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs Secure "
+#~ "Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
 #~ msgstr ""
-#~ "单独的“NixOS EAC”启动项，使用由 Fedora 或 Bazzite 签名的内核。需要 Secure "
-#~ "Boot 和 TPM 2.0；Epic 尚未确认会接受这种方式。"
+#~ "单独的“NixOS EAC”启动项，使用由 Fedora 或 Bazzite 签名的内核。需要 Secure Boot 和 TPM 2.0；Epic "
+#~ "尚未确认会接受这种方式。"
 
 #~ msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
 #~ msgstr "NVIDIA 显卡：Bazzite 已签名的 NVIDIA 模块是经过测试的"

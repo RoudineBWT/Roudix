@@ -152,6 +152,11 @@ def summary_rows(s) -> list:
             else tr("disabled"),
         ),
     ]
+    if s.import_local:
+        rows.append((tr("Imported files"),
+                     tr("local.nix, *-custom.nix from {path}").format(path=s.import_label or s.import_source)))
+        if s.import_keep_hardware:
+            rows.append((tr("Hardware"), tr("Detected on this PC: it replaces the hardware options of the imported files.")))
     if s.other_os:
         at = next((i for i, (title, _v) in enumerate(rows) if title == tr("Secure Boot / EAC")), len(rows) - 1)
         rows.insert(at + 1, (tr("Other systems"), ", ".join(label for label, _u, _p in s.other_os)))

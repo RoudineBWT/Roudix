@@ -1,4 +1,4 @@
-{ pkgs, lib, roudixPalette, ... }:
+{ pkgs, lib, osConfig, roudixPalette, ... }:
 let
   papirusIconsOut = "${pkgs.papirus-icon-theme}/share/icons";
 
@@ -104,19 +104,22 @@ let
   '';
 in
 {
-  home.activation.papirusSyncRecolor = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    # Also regenerates themes built before the file-manager icons were added.
-    [ -e "$HOME/.icons/Papirus-Dark-noctalia/48x48/apps/org.kde.dolphin.svg" ] || ${papirusSync}/bin/noctalia-papirus-sync || true
-  '';
+  # Noctalia-based: only meaningful on the compositors (imported by all desktops).
+  config = lib.mkIf (builtins.elem osConfig.roudix.desktop.type [ "niri" "hyprland" "mangowc" "umbriel" ]) {
+    home.activation.papirusSyncRecolor = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      # Also regenerates themes built before the file-manager icons were added.
+      [ -e "$HOME/.icons/Papirus-Dark-noctalia/48x48/apps/org.kde.dolphin.svg" ] || ${papirusSync}/bin/noctalia-papirus-sync || true
+    '';
 
-  home.packages = [ pkgs.papirus-icon-theme papirusSync pkgs.gnused ];
+    home.packages = [ pkgs.papirus-icon-theme papirusSync pkgs.gnused ];
 
-  # Reuses the shared template defined in tela-icon.nix
-  # (~/.config/noctalia/templates/tela-primary.tmpl), with its own post_hook.
-  xdg.configFile."noctalia/51-papirus-icons.toml".text = ''
-    [theme.templates.user.papirus_primary]
-    input_path  = "~/.config/noctalia/templates/tela-primary.tmpl"
-    output_path = "~/.config/noctalia/generated/tela-primary.txt"
-    post_hook   = "${papirusSync}/bin/noctalia-papirus-sync"
-  '';
+    # Reuses the shared template defined in tela-icon.nix
+    # (~/.config/noctalia/templates/tela-primary.tmpl), with its own post_hook.
+    xdg.configFile."noctalia/51-papirus-icons.toml".text = ''
+      [theme.templates.user.papirus_primary]
+      input_path  = "~/.config/noctalia/templates/tela-primary.tmpl"
+      output_path = "~/.config/noctalia/generated/tela-primary.txt"
+      post_hook   = "${papirusSync}/bin/noctalia-papirus-sync"
+    '';
+  };
 }

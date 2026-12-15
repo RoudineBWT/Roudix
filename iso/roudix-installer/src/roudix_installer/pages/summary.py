@@ -22,6 +22,7 @@ class SummaryPage(Adw.NavigationPage):
         box.append(self.group)
 
         existing = state.mode == existing_nixos.MODE_EXISTING
+
         buttons = Gtk.Box(spacing=12, halign=Gtk.Align.END, margin_top=12)
         # "Simulate" = the dry run: every check that can run without touching
         # the system (config generation, option verification, Nix evaluation).

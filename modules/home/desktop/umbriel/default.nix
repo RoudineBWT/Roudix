@@ -40,6 +40,7 @@ in
     ./_output.nix
     ./_binds.nix
     ./_rules.nix
+    ./_cursor-fx-gaming.nix
   ]
   ++ lib.optionals (osConfig.roudix.desktop.type == "umbriel" && isNoctalia) [
     ./_binds-noctalia.nix

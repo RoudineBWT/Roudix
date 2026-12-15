@@ -1392,3 +1392,465 @@ msgstr ""
 msgid "{label}: only the shortcuts you change or add are stored (✎ = changed by you), the rest keeps following the repo. Deleting or moving a default shortcut freezes the whole table."
 msgstr "{label}: solo se guardan los atajos que cambias o añades (✎ = cambiado por ti); el resto sigue al repositorio. Eliminar o mover un atajo predeterminado congela toda la tabla."
 
+
+msgid "invalid repository URL"
+msgstr "URL de repositorio no válida"
+
+msgid "invalid repository URL (expected https://host/owner/repo)"
+msgstr "URL de repositorio no válida (se esperaba https://host/propietario/repo)"
+
+msgid "only https:// repositories can be cloned from here"
+msgstr "aquí solo se pueden clonar repositorios https://"
+
+msgid "do not put a password in the URL — use the access token field"
+msgstr "no pongas una contraseña en la URL: usa el campo del token de acceso"
+
+msgid "invalid branch name"
+msgstr "nombre de rama no válido"
+
+msgid "git is not available on this system"
+msgstr "git no está disponible en este sistema"
+
+msgid "the clone took too long — check the network"
+msgstr "la clonación tardó demasiado: comprueba la red"
+
+msgid "repository not found, or private — add an access token (read-only is enough)"
+msgstr "repositorio no encontrado o privado: añade un token de acceso (basta con solo lectura)"
+
+msgid "cannot reach the server — check the network"
+msgstr "no se puede conectar con el servidor: comprueba la red"
+
+msgid "that branch does not exist in the repository"
+msgstr "esa rama no existe en el repositorio"
+
+msgid "git clone failed"
+msgstr "git clone falló"
+
+msgid "archive: too many files"
+msgstr "archivo comprimido: demasiados archivos"
+
+msgid "Previous Roudix"
+msgstr "Roudix anterior"
+
+msgid "Bring back the local.nix and *-custom.nix files of an earlier Roudix — from a disk or USB stick, from your Git repository, or from a backup archive. They answer the questions below: only the hardware of this PC is still asked."
+msgstr "Recupera los archivos local.nix y *-custom.nix de un Roudix anterior: desde un disco o una memoria USB, desde tu repositorio Git o desde una copia de seguridad comprimida. Responden a las preguntas de abajo: solo se pregunta por el hardware de este PC."
+
+msgid "Import my local.nix / *-custom.nix"
+msgstr "Importar mis local.nix / *-custom.nix"
+
+msgid "Source"
+msgstr "Origen"
+
+msgid "Repository (github.com/you/your-roudix-files)"
+msgstr "Repositorio (github.com/tu-usuario/tus-archivos-roudix)"
+
+msgid "Branch (empty = default)"
+msgstr "Rama (vacío = predeterminada)"
+
+msgid "Access token — private repository only"
+msgstr "Token de acceso: solo para repositorios privados"
+
+msgid "Fetch"
+msgstr "Obtener"
+
+msgid "Folder or archive"
+msgstr "Carpeta o archivo comprimido"
+
+msgid "Nothing chosen yet"
+msgstr "Nada elegido todavía"
+
+msgid "Folder…"
+msgstr "Carpeta…"
+
+msgid "Archive…"
+msgstr "Archivo comprimido…"
+
+msgid "Keep the hardware of this PC"
+msgstr "Conservar el hardware de este PC"
+
+msgid "GPU, CPU, laptop, RGB… are asked below and replace the ones of the old files (leave on if these files come from another PC)."
+msgstr "GPU, CPU, portátil, RGB… se preguntan abajo y sustituyen a los de los archivos antiguos (déjalo activado si estos archivos vienen de otro PC)."
+
+msgid "A Git repository (GitHub, GitLab…)"
+msgstr "Un repositorio Git (GitHub, GitLab…)"
+
+msgid "A folder or an archive…"
+msgstr "Una carpeta o un archivo comprimido…"
+
+msgid "Fetch or choose the files to import first, or turn the import off."
+msgstr "Obtén o elige primero los archivos que quieres importar, o desactiva la importación."
+
+msgid "✓ {count} file(s) will be imported: {names}"
+msgstr "✓ Se importarán {count} archivo(s): {names}"
+
+msgid "Also found for another profile (not imported): {hosts}"
+msgstr "También se encontraron para otro perfil (no se importan): {hosts}"
+
+msgid "No local.nix / *-custom.nix for “{host}” found there."
+msgstr "No se encontró ahí ningún local.nix / *-custom.nix para «{host}»."
+
+msgid "Found for: {hosts}"
+msgstr "Encontrados para: {hosts}"
+
+msgid "Fetching the repository…"
+msgstr "Obteniendo el repositorio…"
+
+msgid "Choose the archive"
+msgstr "Elige el archivo comprimido"
+
+msgid "Choose the folder"
+msgstr "Elige la carpeta"
+
+msgid "Roudix backup (.tar.gz, .zip)"
+msgstr "Copia de seguridad de Roudix (.tar.gz, .zip)"
+
+msgid "Import: {path} is not readable — nothing will be imported."
+msgstr "Importación: {path} no se puede leer; no se importará nada."
+
+msgid "Import: no local.nix / *-custom.nix for “{host}” found in {path}."
+msgstr "Importación: no se encontró ningún local.nix / *-custom.nix para «{host}» en {path}."
+
+msgid "Import: {count} file(s) read from {path}:"
+msgstr "Importación: {count} archivo(s) leído(s) desde {path}:"
+
+msgid "✓ imported {rel} (the wizard's version is kept as {rel}.installer.bak)."
+msgstr "✓ {rel} importado (la versión del asistente se conserva como {rel}.installer.bak)."
+
+msgid "✓ imported {rel}."
+msgstr "✓ {rel} importado."
+
+msgid "Imported files are used as they are: options removed or renamed since they were written make the build fail — Simulate checks it first."
+msgstr "Los archivos importados se usan tal cual: las opciones eliminadas o renombradas desde que se escribieron hacen fallar la compilación. La simulación lo comprueba antes."
+
+msgid "Warning: could not apply this PC's hardware to {rel}: {err}"
+msgstr "Aviso: no se pudo aplicar el hardware de este PC a {rel}: {err}"
+
+msgid "✓ hardware of this PC applied to {rel} (GPU, CPU, laptop, RGB, boot disk…)."
+msgstr "✓ hardware de este PC aplicado a {rel} (GPU, CPU, portátil, RGB, disco de arranque…)."
+
+msgid "✓ hardware settings of {rel} already match this PC."
+msgstr "✓ los ajustes de hardware de {rel} ya coinciden con este PC."
+
+msgid "Imported files"
+msgstr "Archivos importados"
+
+msgid "local.nix, *-custom.nix from {path}"
+msgstr "local.nix, *-custom.nix desde {path}"
+
+msgid "Detected on this PC: it replaces the hardware options of the imported files."
+msgstr "Detectado en este PC: sustituye las opciones de hardware de los archivos importados."
+
+msgid "Repository URL (https://github.com/you/your-roudix-files)"
+msgstr "URL del repositorio (https://github.com/tu-usuario/tus-archivos-roudix)"
+
+msgid "Branch (Enter = default)"
+msgstr "Rama (Intro = predeterminada)"
+
+msgid "Access token — private repository only (Enter to skip)"
+msgstr "Token de acceso: solo para repositorios privados (Intro para omitir)"
+
+msgid "Try again?"
+msgstr "¿Volver a intentarlo?"
+
+msgid "Path of the backup archive or of the folder"
+msgstr "Ruta de la copia comprimida o de la carpeta"
+
+msgid "Bring back the personal files of an earlier Roudix (Git repository or backup archive)?"
+msgstr "¿Recuperar los archivos personales de un Roudix anterior (repositorio Git o copia comprimida)?"
+
+msgid "Personal files of an earlier Roudix are gitignored, so a new install would not have them."
+msgstr "Los archivos personales de un Roudix anterior están excluidos de Git (gitignore), así que una instalación nueva no los tendría."
+
+msgid "A backup archive or a folder…"
+msgstr "Una copia comprimida o una carpeta…"
+
+msgid "Don't import anything"
+msgstr "No importar nada"
+
+msgid "Import local.nix / *-custom.nix from"
+msgstr "Importar local.nix / *-custom.nix desde"
+
+msgid "Found: {names}"
+msgstr "Encontrados: {names}"
+
+msgid "Keep the hardware of this PC (GPU, CPU, laptop…) instead of the one in the old files?"
+msgstr "¿Conservar el hardware de este PC (GPU, CPU, portátil…) en lugar del de los archivos antiguos?"
+
+msgid "Say yes if these files come from another PC: the hardware questions are asked below and their answers replace the old ones. Everything else is taken from your files, as they are."
+msgstr "Responde que sí si estos archivos vienen de otro PC: las preguntas sobre el hardware se hacen abajo y sus respuestas sustituyen a las antiguas. Todo lo demás se toma de tus archivos, tal cual."
+
+msgid "They are copied back as they are, after the wizard's own files (which are kept as *.installer.bak). The questions your files already answer are skipped — use Simulate to check the result before installing."
+msgstr "Se copian tal cual, después de los archivos del propio asistente (que se conservan como *.installer.bak). Se omiten las preguntas que tus archivos ya responden; usa la simulación para comprobar el resultado antes de instalar."
+
+msgid "Borders, corners, blur and shadows of your windows."
+msgstr "Bordes, esquinas, desenfoque y sombras de tus ventanas."
+
+msgid "How windows are placed and sized on screen."
+msgstr "Cómo se colocan y dimensionan las ventanas en pantalla."
+
+msgid "Movement and transitions."
+msgstr "Movimiento y transiciones."
+
+msgid "How the desktop reacts to what you do."
+msgstr "Cómo reacciona el escritorio a lo que haces."
+
+msgid "Always"
+msgstr "Siempre"
+
+msgid "Never"
+msgstr "Nunca"
+
+msgid "On hover"
+msgstr "Al pasar el cursor"
+
+msgid "Only when needed"
+msgstr "Solo cuando sea necesario"
+
+msgid "Adaptive"
+msgstr "Adaptativa"
+
+msgid "Flat"
+msgstr "Constante"
+
+msgid "Dwindle"
+msgstr "Dwindle"
+
+msgid "Scrolling"
+msgstr "Desplazamiento"
+
+msgid "Sloppy"
+msgstr "Suave"
+
+msgid "Stacking"
+msgstr "Apilamiento"
+
+msgid "Changes saved. Rebuild to apply them."
+msgstr "Cambios guardados. Haz un rebuild para aplicarlos."
+
+msgid "Advanced"
+msgstr "Avanzado"
+
+msgid "Desktop"
+msgstr "Escritorio"
+
+msgid "Search results"
+msgstr "Resultados de la búsqueda"
+
+msgid "These options are for advanced users. Each one says what kind of value it takes; the book icon opens the official documentation. Ctrl+F searches them all."
+msgstr "Estas opciones son para usuarios avanzados. Cada una indica qué tipo de valor admite; el icono del libro abre la documentación oficial. Ctrl+F permite buscar en todas."
+
+msgid "No matching setting"
+msgstr "Ningún ajuste coincide"
+
+msgid "Try another word."
+msgstr "Prueba con otra palabra."
+
+msgid "Only the first results are shown — refine your search."
+msgstr "Solo se muestran los primeros resultados: afina tu búsqueda."
+
+msgid "Modified"
+msgstr "Modificado"
+
+msgid "Open the documentation"
+msgstr "Abrir la documentación"
+
+msgid "Margin between the windows and the screen edges."
+msgstr "Margen entre las ventanas y los bordes de la pantalla."
+
+msgid "Thickness of the window borders."
+msgstr "Grosor de los bordes de las ventanas."
+
+msgid "Roundness of the window corners. 0 gives square corners."
+msgstr "Redondez de las esquinas de las ventanas. 0 da esquinas rectas."
+
+msgid "Frosted-glass effect behind translucent windows and panels."
+msgstr "Efecto de vidrio esmerilado tras las ventanas y paneles translúcidos."
+
+msgid "More passes look smoother but use more of the graphics card."
+msgstr "Más pasadas se ven más suaves, pero usan más la tarjeta gráfica."
+
+msgid "Strength of the blur."
+msgstr "Intensidad del desenfoque."
+
+msgid "Soft shadow around windows."
+msgstr "Sombra suave alrededor de las ventanas."
+
+msgid "Asks apps to let the desktop draw their title bars, for a consistent look."
+msgstr "Pide a las aplicaciones que dejen al escritorio dibujar sus barras de título, para un aspecto uniforme."
+
+msgid "When to show the symbols on the title bar buttons."
+msgstr "Cuándo mostrar los símbolos en los botones de la barra de título."
+
+msgid "Opacity of windows that don't have focus (1 = fully opaque)."
+msgstr "Opacidad de las ventanas sin foco (1 = totalmente opaca)."
+
+msgid "Opacity of the window that has focus (1 = fully opaque)."
+msgstr "Opacidad de la ventana con foco (1 = totalmente opaca)."
+
+msgid "How new windows are arranged by default."
+msgstr "Cómo se organizan las ventanas nuevas de forma predeterminada."
+
+msgid "Keeps the focused column in the middle of the screen."
+msgstr "Mantiene la columna con foco en el centro de la pantalla."
+
+msgid "Share of the screen a new column takes (0.5 = half)."
+msgstr "Parte de la pantalla que ocupa una columna nueva (0.5 = la mitad)."
+
+msgid "Share of the screen the main window takes (0.5 = half)."
+msgstr "Parte de la pantalla que ocupa la ventana principal (0.5 = la mitad)."
+
+msgid "Share of the screen a new window takes in the scrolling layout (0.5 = half)."
+msgstr "Parte de la pantalla que ocupa una ventana nueva en la disposición de desplazamiento (0.5 = la mitad)."
+
+msgid "Removes gaps and margins when a workspace has a single window."
+msgstr "Quita los espacios y márgenes cuando un workspace tiene una sola ventana."
+
+msgid "Smooth transitions when windows open, close and move."
+msgstr "Transiciones fluidas al abrir, cerrar y mover ventanas."
+
+msgid "Fades windows slightly when they lose focus."
+msgstr "Atenúa ligeramente las ventanas cuando pierden el foco."
+
+msgid "Above 1 animations are slower, below 1 they are faster."
+msgstr "Por encima de 1 las animaciones son más lentas; por debajo de 1, más rápidas."
+
+msgid "Tap the touchpad to click."
+msgstr "Toca el panel táctil para hacer clic."
+
+msgid "Content follows your fingers, like on a phone."
+msgstr "El contenido sigue tus dedos, como en un teléfono."
+
+msgid "Flat: constant pointer speed. Adaptive: faster movements go further."
+msgstr "Constante: velocidad fija del puntero. Adaptativa: los movimientos rápidos llegan más lejos."
+
+msgid "Focus moves to the window under the pointer, without clicking."
+msgstr "El foco pasa a la ventana bajo el puntero, sin hacer clic."
+
+msgid "Moves the pointer to the window that receives focus."
+msgstr "Mueve el puntero a la ventana que recibe el foco."
+
+msgid "Turns Num Lock on when the session starts."
+msgstr "Activa Bloq Num al iniciar la sesión."
+
+msgid "How many characters per second a held key repeats."
+msgstr "Cuántos caracteres por segundo repite una tecla mantenida."
+
+msgid "How long to hold a key before it starts repeating."
+msgstr "Cuánto tiempo hay que mantener una tecla antes de que empiece a repetirse."
+
+msgid "Size of the mouse pointer."
+msgstr "Tamaño del puntero del ratón."
+
+msgid "Name of an installed cursor theme, for example Bibata-Modern-Ice."
+msgstr "Nombre de un tema de cursor instalado, por ejemplo Bibata-Modern-Ice."
+
+msgid "Switches to a window that asks for attention instead of only flagging it."
+msgstr "Cambia a la ventana que pide atención en lugar de solo señalarla."
+
+msgid "Selecting the current workspace again goes back to the previous one."
+msgstr "Volver a seleccionar el workspace actual regresa al anterior."
+
+msgid "Shows the list of shortcuts when the session starts."
+msgstr "Muestra la lista de atajos al iniciar la sesión."
+
+msgid "Moving the pointer to the top-left corner opens the overview."
+msgstr "Mover el puntero a la esquina superior izquierda abre la vista general."
+
+msgid "Doesn't show the shortcut popup when the session starts."
+msgstr "No muestra la ventana de atajos al iniciar la sesión."
+
+msgid "General"
+msgstr "General"
+
+msgid "Visual effects"
+msgstr "Efectos visuales"
+
+msgid "Input devices (details)"
+msgstr "Dispositivos de entrada (detalles)"
+
+msgid "Layout (details)"
+msgstr "Disposición (detalles)"
+
+msgid "Overview"
+msgstr "Vista general"
+
+msgid "milliseconds"
+msgstr "milisegundos"
+
+msgid "pixels"
+msgstr "píxeles"
+
+msgid "seconds"
+msgstr "segundos"
+
+msgid "percent"
+msgstr "por ciento"
+
+msgid "On or off."
+msgstr "Activado o desactivado."
+
+msgid "A number in {unit}"
+msgstr "Un número en {unit}"
+
+msgid ", from {lo} to {hi}"
+msgstr ", de {lo} a {hi}"
+
+msgid "One of: {values}."
+msgstr "Uno de: {values}."
+
+msgid "Text."
+msgstr "Texto."
+
+msgid "Mouse, touchpad, keyboard and cursor."
+msgstr "Ratón, panel táctil, teclado y cursor."
+
+msgid "Master and stack"
+msgstr "Principal y pila"
+
+msgid "Search settings…"
+msgstr "Buscar ajustes…"
+
+msgid "Windows and screens"
+msgstr "Ventanas y pantallas"
+
+msgid "Settings you changed"
+msgstr "Ajustes que has cambiado"
+
+msgid "{n} options"
+msgstr "{n} opciones"
+
+msgid "Nothing to reset on this page."
+msgstr "No hay nada que restablecer en esta página."
+
+msgid "Space between tiled windows."
+msgstr "Espacio entre las ventanas en mosaico."
+
+msgid "Removes the border when a workspace has a single window."
+msgstr "Quita el borde cuando un workspace tiene una sola ventana."
+
+msgid "Hides the pointer while you type."
+msgstr "Oculta el puntero mientras escribes."
+
+msgid "Animations (details)"
+msgstr "Animaciones (detalles)"
+
+msgid "Appearance (details)"
+msgstr "Apariencia (detalles)"
+
+msgid "Hot corners"
+msgstr "Esquinas activas"
+
+msgid "Default: {d}."
+msgstr "Predeterminado: {d}."
+
+msgid "A number"
+msgstr "Un número"
+
+msgid "invalid repository URL (expected host/owner/repo over https://)"
+msgstr "URL de repositorio no válida (se esperaba host/propietario/repo con https://)"
+
+msgid "Repository URL ({example})"
+msgstr "URL del repositorio ({example})"
+
+msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
+msgstr "URL de repositorio no válida (se esperaba una dirección HTTPS: host/propietario/repo)"

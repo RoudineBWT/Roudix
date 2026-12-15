@@ -1,4 +1,4 @@
-{ pkgs, lib, roudixPalette, ... }:
+{ pkgs, lib, osConfig, roudixPalette, ... }:
 let
   telaIconsOut = "${pkgs.tela-icon-theme}/share/icons";
 
@@ -78,20 +78,23 @@ let
   '';
 in
 {
-  home.activation.telaSyncRecolor = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    # Also regenerates themes built before the file-manager icons were added.
-    [ -e "$HOME/.icons/Tela-dark-noctalia/scalable/apps/file-manager.svg" ] || ${telaSync}/bin/noctalia-tela-sync || true
-  '';
+  # Noctalia-based: only meaningful on the compositors (imported by all desktops).
+  config = lib.mkIf (builtins.elem osConfig.roudix.desktop.type [ "niri" "hyprland" "mangowc" "umbriel" ]) {
+    home.activation.telaSyncRecolor = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      # Also regenerates themes built before the file-manager icons were added.
+      [ -e "$HOME/.icons/Tela-dark-noctalia/scalable/apps/file-manager.svg" ] || ${telaSync}/bin/noctalia-tela-sync || true
+    '';
 
-  home.packages = [ pkgs.tela-icon-theme telaSync pkgs.gnused ];
+    home.packages = [ pkgs.tela-icon-theme telaSync pkgs.gnused ];
 
-  xdg.configFile."noctalia/templates/tela-primary.tmpl".text =
-    "{{colors.primary.default.hex}}";
+    xdg.configFile."noctalia/templates/tela-primary.tmpl".text =
+      "{{colors.primary.default.hex}}";
 
-  xdg.configFile."noctalia/50-tela-icons.toml".text = ''
-    [theme.templates.user.tela_primary]
-    input_path  = "~/.config/noctalia/templates/tela-primary.tmpl"
-    output_path = "~/.config/noctalia/generated/tela-primary.txt"
-    post_hook   = "${telaSync}/bin/noctalia-tela-sync"
-  '';
+    xdg.configFile."noctalia/50-tela-icons.toml".text = ''
+      [theme.templates.user.tela_primary]
+      input_path  = "~/.config/noctalia/templates/tela-primary.tmpl"
+      output_path = "~/.config/noctalia/generated/tela-primary.txt"
+      post_hook   = "${telaSync}/bin/noctalia-tela-sync"
+    '';
+  };
 }

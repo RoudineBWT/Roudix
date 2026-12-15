@@ -16,6 +16,74 @@ msgstr ""
 msgid "(unchanged)"
 msgstr "（不变）"
 
+#: roudix-config-gui.py
+msgid "Borders, corners, blur and shadows of your windows."
+msgstr "窗口的边框、圆角、模糊和阴影。"
+
+#: roudix-config-gui.py
+msgid "How windows are placed and sized on screen."
+msgstr "窗口在屏幕上的摆放方式和大小。"
+
+#: roudix-config-gui.py
+msgid "Movement and transitions."
+msgstr "动态效果与过渡。"
+
+#: roudix-config-gui.py
+msgid "Mouse, touchpad, keyboard and cursor."
+msgstr "鼠标、触摸板、键盘和光标。"
+
+#: roudix-config-gui.py
+msgid "How the desktop reacts to what you do."
+msgstr "桌面如何响应你的操作。"
+
+#: roudix-config-gui.py
+msgid "Always"
+msgstr "始终"
+
+#: roudix-config-gui.py
+msgid "Never"
+msgstr "从不"
+
+#: roudix-config-gui.py
+msgid "On hover"
+msgstr "悬停时"
+
+#: roudix-config-gui.py
+msgid "Only when needed"
+msgstr "仅在需要时"
+
+#: roudix-config-gui.py
+msgid "Adaptive"
+msgstr "自适应"
+
+#: roudix-config-gui.py
+msgid "Flat"
+msgstr "恒定"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "Off"
+msgstr "关闭"
+
+#: roudix-config-gui.py
+msgid "Dwindle"
+msgstr "Dwindle"
+
+#: roudix-config-gui.py
+msgid "Scrolling"
+msgstr "滚动"
+
+#: roudix-config-gui.py
+msgid "Sloppy"
+msgstr "宽松"
+
+#: roudix-config-gui.py
+msgid "Master and stack"
+msgstr "主窗口与堆叠"
+
+#: roudix-config-gui.py
+msgid "Stacking"
+msgstr "堆叠"
+
 #: roudix-config-gui.py roudix-config.py
 msgid "Cancel"
 msgstr "取消"
@@ -144,10 +212,6 @@ msgid "Fullscreen only"
 msgstr "仅全屏时"
 
 #: roudix-config-gui.py roudix_config_core.py
-msgid "Off"
-msgstr "关闭"
-
-#: roudix-config-gui.py roudix_config_core.py
 msgid "On"
 msgstr "开启"
 
@@ -169,7 +233,7 @@ msgstr "以逻辑像素为单位，从左上角算起。可拖动上方的屏幕
 msgid "Position"
 msgstr "位置"
 
-#: roudix-config-gui.py
+#: roudix-config-gui.py roudix_config_backends.py
 msgid "Workspaces"
 msgstr "Workspaces"
 
@@ -261,6 +325,14 @@ msgstr "屏幕"
 msgid "Shortcuts"
 msgstr "快捷键"
 
+#: roudix-config-gui.py
+msgid "Changes saved. Rebuild to apply them."
+msgstr "更改已保存。重新构建后生效。"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Rebuild"
+msgstr "Rebuild"
+
 #: roudix-config-gui.py roudix-config.py
 msgid "Add"
 msgstr "添加"
@@ -273,13 +345,41 @@ msgstr "全部重置"
 msgid "Discards your changes on this page"
 msgstr "放弃此页面上的更改"
 
-#: roudix-config-gui.py roudix-config.py
-msgid "Rebuild"
-msgstr "Rebuild"
-
 #: roudix-config-gui.py
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "在终端中运行 `nh os switch`（应用你的更改）"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Settings"
+msgstr "设置"
+
+#: roudix-config-gui.py
+msgid "Search settings…"
+msgstr "搜索设置…"
+
+#: roudix-config-gui.py
+msgid "Advanced"
+msgstr "高级"
+
+#: roudix-config-gui.py
+msgid "Desktop"
+msgstr "桌面"
+
+#: roudix-config-gui.py
+msgid "Windows and screens"
+msgstr "窗口与屏幕"
+
+#: roudix-config-gui.py
+msgid "All options"
+msgstr "所有选项"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "File"
+msgstr "文件"
+
+#: roudix-config-gui.py
+msgid "Settings you changed"
+msgstr "你更改过的设置"
 
 #: roudix-config-gui.py
 msgid ""
@@ -331,10 +431,6 @@ msgstr ""
 "你完整的 {custom_name} 文件。“roudix-config”块由应用管理，其余部分归你所有。"
 "保存时会创建 .bak 副本并检查语法。"
 
-#: roudix-config-gui.py roudix-config.py
-msgid "File"
-msgstr "文件"
-
 #: roudix-config-gui.py
 msgid "Unsaved changes in “File”: save them first."
 msgstr "“文件”中有未保存的更改：请先保存。"
@@ -350,28 +446,50 @@ msgid "Saved ({msg}). Rebuild required."
 msgstr "已保存（{msg}）。需要 rebuild。"
 
 #: roudix-config-gui.py
-msgid ""
-"The most common settings. A value you changed is marked ✎ (↶ to restore the "
-"default); the others follow the repo's defaults. Rebuild required to apply."
-msgstr ""
-"最常用的设置。你修改过的值会标记为 ✎（↶ 可恢复默认值）；其余的遵循仓库的默认"
-"值。需要 rebuild 才能生效。"
-
-#: roudix-config-gui.py roudix-config.py
-msgid "Settings"
-msgstr "设置"
+msgid "Search results"
+msgstr "搜索结果"
 
 #: roudix-config-gui.py
-msgid "No settings available for this desktop."
-msgstr "此桌面没有可用的设置。"
+msgid ""
+"These options are for advanced users. Each one says what kind of value it "
+"takes; the book icon opens the official documentation. Ctrl+F searches them "
+"all."
+msgstr ""
+"这些选项面向高级用户。每一项都说明了可接受的值类型；书本图标会打开官方文档。"
+"按 Ctrl+F 可搜索全部选项。"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "{n} options"
+msgstr "{n} 个选项"
+
+#: roudix-config-gui.py
+msgid "No matching setting"
+msgstr "没有匹配的设置"
+
+#: roudix-config-gui.py
+msgid "Try another word."
+msgstr "换个词试试。"
+
+#: roudix-config-gui.py
+msgid "Only the first results are shown — refine your search."
+msgstr "仅显示前面的结果——请缩小搜索范围。"
 
 #: roudix-config-gui.py
 msgid "current value unknown (compositor config not read)"
 msgstr "当前值未知（未读取合成器配置）"
 
 #: roudix-config-gui.py
+msgid "Modified"
+msgstr "已修改"
+
+#: roudix-config-gui.py
 msgid "Restore the default value"
 msgstr "恢复默认值"
+
+#: roudix-config-gui.py
+msgid "Open the documentation"
+msgstr "打开文档"
 
 #: roudix-config-gui.py
 #, python-brace-format
@@ -402,6 +520,10 @@ msgstr "  ·  标题：{m}"
 #: roudix-config-gui.py roudix-config.py
 msgid "Shortcuts reset — rebuild required."
 msgstr "快捷键已重置 — 需要 rebuild。"
+
+#: roudix-config-gui.py
+msgid "Nothing to reset on this page."
+msgstr "此页面没有可重置的内容。"
 
 #: roudix-config-gui.py
 msgid "Settings reset — rebuild required."
@@ -559,11 +681,11 @@ msgstr "（无）"
 msgid "Ctrl+S save · Esc cancel"
 msgstr "Ctrl+S 保存 · Esc 取消"
 
-#: roudix-config.py
+#: roudix-config.py roudix_config_backends.py
 msgid "off"
 msgstr "关"
 
-#: roudix-config.py
+#: roudix-config.py roudix_config_backends.py
 msgid "on"
 msgstr "开"
 
@@ -775,6 +897,161 @@ msgid "Nothing to do."
 msgstr "无事可做。"
 
 #: roudix_config_backends.py
+msgid "Space between tiled windows."
+msgstr "平铺窗口之间的间距。"
+
+#: roudix_config_backends.py
+msgid "Margin between the windows and the screen edges."
+msgstr "窗口与屏幕边缘之间的边距。"
+
+#: roudix_config_backends.py
+msgid "Thickness of the window borders."
+msgstr "窗口边框的粗细。"
+
+#: roudix_config_backends.py
+msgid "Roundness of the window corners. 0 gives square corners."
+msgstr "窗口圆角的弧度。0 为直角。"
+
+#: roudix_config_backends.py
+msgid "Frosted-glass effect behind translucent windows and panels."
+msgstr "半透明窗口和面板背后的毛玻璃效果。"
+
+#: roudix_config_backends.py
+msgid "More passes look smoother but use more of the graphics card."
+msgstr "次数越多效果越平滑，但显卡占用越高。"
+
+#: roudix_config_backends.py
+msgid "Strength of the blur."
+msgstr "模糊强度。"
+
+#: roudix_config_backends.py
+msgid "Soft shadow around windows."
+msgstr "窗口周围的柔和阴影。"
+
+#: roudix_config_backends.py
+msgid ""
+"Asks apps to let the desktop draw their title bars, for a consistent look."
+msgstr "要求应用让桌面绘制标题栏，使外观保持一致。"
+
+#: roudix_config_backends.py
+msgid "When to show the symbols on the title bar buttons."
+msgstr "何时在标题栏按钮上显示符号。"
+
+#: roudix_config_backends.py
+msgid "Opacity of windows that don't have focus (1 = fully opaque)."
+msgstr "未获得焦点的窗口的不透明度（1 = 完全不透明）。"
+
+#: roudix_config_backends.py
+msgid "Opacity of the window that has focus (1 = fully opaque)."
+msgstr "焦点窗口的不透明度（1 = 完全不透明）。"
+
+#: roudix_config_backends.py
+msgid "How new windows are arranged by default."
+msgstr "新窗口默认的排列方式。"
+
+#: roudix_config_backends.py
+msgid "Keeps the focused column in the middle of the screen."
+msgstr "让焦点列保持在屏幕中央。"
+
+#: roudix_config_backends.py
+msgid "Share of the screen a new column takes (0.5 = half)."
+msgstr "新列占屏幕的比例（0.5 = 一半）。"
+
+#: roudix_config_backends.py
+msgid "Share of the screen the main window takes (0.5 = half)."
+msgstr "主窗口占屏幕的比例（0.5 = 一半）。"
+
+#: roudix_config_backends.py
+msgid ""
+"Share of the screen a new window takes in the scrolling layout (0.5 = half)."
+msgstr "滚动布局中新窗口占屏幕的比例（0.5 = 一半）。"
+
+#: roudix_config_backends.py
+msgid "Removes gaps and margins when a workspace has a single window."
+msgstr "当工作区只有一个窗口时，去除间隙和边距。"
+
+#: roudix_config_backends.py
+msgid "Removes the border when a workspace has a single window."
+msgstr "当工作区只有一个窗口时去除边框。"
+
+#: roudix_config_backends.py
+msgid "Smooth transitions when windows open, close and move."
+msgstr "窗口打开、关闭和移动时的平滑过渡。"
+
+#: roudix_config_backends.py
+msgid "Fades windows slightly when they lose focus."
+msgstr "窗口失去焦点时略微淡化。"
+
+#: roudix_config_backends.py
+msgid "Above 1 animations are slower, below 1 they are faster."
+msgstr "大于 1 时动画更慢，小于 1 时更快。"
+
+#: roudix_config_backends.py
+msgid "Tap the touchpad to click."
+msgstr "轻触触摸板即可点击。"
+
+#: roudix_config_backends.py
+msgid "Content follows your fingers, like on a phone."
+msgstr "内容跟随手指移动，就像手机一样。"
+
+#: roudix_config_backends.py
+msgid "Flat: constant pointer speed. Adaptive: faster movements go further."
+msgstr "恒定：指针速度固定。自适应：移动越快，距离越远。"
+
+#: roudix_config_backends.py
+msgid "Focus moves to the window under the pointer, without clicking."
+msgstr "焦点移到指针下方的窗口，无需点击。"
+
+#: roudix_config_backends.py
+msgid "Moves the pointer to the window that receives focus."
+msgstr "将指针移到获得焦点的窗口上。"
+
+#: roudix_config_backends.py
+msgid "Hides the pointer while you type."
+msgstr "打字时隐藏指针。"
+
+#: roudix_config_backends.py
+msgid "Turns Num Lock on when the session starts."
+msgstr "会话启动时开启 Num Lock。"
+
+#: roudix_config_backends.py
+msgid "How many characters per second a held key repeats."
+msgstr "按住按键时每秒重复的字符数。"
+
+#: roudix_config_backends.py
+msgid "How long to hold a key before it starts repeating."
+msgstr "按住按键多久后开始重复。"
+
+#: roudix_config_backends.py
+msgid "Size of the mouse pointer."
+msgstr "鼠标指针的大小。"
+
+#: roudix_config_backends.py
+msgid "Name of an installed cursor theme, for example Bibata-Modern-Ice."
+msgstr "已安装的光标主题名称，例如 Bibata-Modern-Ice。"
+
+#: roudix_config_backends.py
+msgid ""
+"Switches to a window that asks for attention instead of only flagging it."
+msgstr "切换到请求注意的窗口，而不只是标记它。"
+
+#: roudix_config_backends.py
+msgid "Selecting the current workspace again goes back to the previous one."
+msgstr "再次选择当前工作区会返回上一个工作区。"
+
+#: roudix_config_backends.py
+msgid "Shows the list of shortcuts when the session starts."
+msgstr "会话启动时显示快捷键列表。"
+
+#: roudix_config_backends.py
+msgid "Moving the pointer to the top-left corner opens the overview."
+msgstr "将指针移到左上角会打开概览。"
+
+#: roudix_config_backends.py
+msgid "Doesn't show the shortcut popup when the session starts."
+msgstr "会话启动时不显示快捷键弹窗。"
+
+#: roudix_config_backends.py
 msgid "Appearance"
 msgstr "外观"
 
@@ -808,8 +1085,84 @@ msgid "empty text or forbidden characters"
 msgstr "文本为空或包含禁用字符"
 
 #: roudix_config_backends.py
-msgid "All options"
-msgstr "所有选项"
+msgid "Animations (details)"
+msgstr "动画（详细）"
+
+#: roudix_config_backends.py
+msgid "Appearance (details)"
+msgstr "外观（详细）"
+
+#: roudix_config_backends.py
+msgid "General"
+msgstr "常规"
+
+#: roudix_config_backends.py
+msgid "Visual effects"
+msgstr "视觉效果"
+
+#: roudix_config_backends.py
+msgid "Hot corners"
+msgstr "触发角"
+
+#: roudix_config_backends.py
+msgid "Input devices (details)"
+msgstr "输入设备（详细）"
+
+#: roudix_config_backends.py
+msgid "Layout (details)"
+msgstr "布局（详细）"
+
+#: roudix_config_backends.py
+msgid "Overview"
+msgstr "概览"
+
+#: roudix_config_backends.py
+msgid "milliseconds"
+msgstr "毫秒"
+
+#: roudix_config_backends.py
+msgid "pixels"
+msgstr "像素"
+
+#: roudix_config_backends.py
+msgid "seconds"
+msgstr "秒"
+
+#: roudix_config_backends.py
+msgid "percent"
+msgstr "百分比"
+
+#: roudix_config_backends.py
+msgid "On or off."
+msgstr "开启或关闭。"
+
+#: roudix_config_backends.py
+#, python-brace-format
+msgid "Default: {d}."
+msgstr "默认值：{d}。"
+
+#: roudix_config_backends.py
+msgid "A number"
+msgstr "数值"
+
+#: roudix_config_backends.py
+#, python-brace-format
+msgid "A number in {unit}"
+msgstr "数值（单位：{unit}）"
+
+#: roudix_config_backends.py
+#, python-brace-format
+msgid ", from {lo} to {hi}"
+msgstr "，范围 {lo} 到 {hi}"
+
+#: roudix_config_backends.py
+#, python-brace-format
+msgid "One of: {values}."
+msgstr "可选值：{values}。"
+
+#: roudix_config_backends.py
+msgid "Text."
+msgstr "文本。"
 
 #: roudix_config_backends.py
 msgid "Gap between windows (px)"
@@ -1149,6 +1502,17 @@ msgstr "Nix 语法有效"
 msgid "syntax error"
 msgstr "语法错误"
 
+#~ msgid ""
+#~ "The most common settings. A value you changed is marked ✎ (↶ to restore "
+#~ "the default); the others follow the repo's defaults. Rebuild required to "
+#~ "apply."
+#~ msgstr ""
+#~ "最常用的设置。你修改过的值会标记为 ✎（↶ 可恢复默认值）；其余的遵循仓库的默"
+#~ "认值。需要 rebuild 才能生效。"
+
+#~ msgid "No settings available for this desktop."
+#~ msgstr "此桌面没有可用的设置。"
+
 #, python-brace-format
 #~ msgid "The mode format is {example}"
 #~ msgstr "模式格式为 {example}"
@@ -1156,17 +1520,11 @@ msgstr "语法错误"
 #~ msgid "(pick one)"
 #~ msgstr "（请选择）"
 
-#~ msgid "Pick a screen"
-#~ msgstr "选择一个屏幕"
-
 #~ msgid "Scale: a number"
 #~ msgstr "缩放：一个数字"
 
 #~ msgid "Scale between 0.25 and 4"
 #~ msgstr "缩放介于 0.25 和 4 之间"
-
-#~ msgid "Nothing to save"
-#~ msgstr "没有需要保存的内容"
 
 #, python-brace-format
 #~ msgid "{get} · scale {get2} · rotation {get3}"

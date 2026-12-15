@@ -34,6 +34,6 @@ in
     enable = true;
     # Only set when the user picked a provider (roudix.sonora.provider);
     # otherwise Sonora keeps its own default.
-    settings = lib.optionalAttrs (sonoraProvider != null) { provider = sonoraProvider; };
+    settings = lib.optionalAttrs (sonoraProvider != null) { general.provider = sonoraProvider; };
   };
 }

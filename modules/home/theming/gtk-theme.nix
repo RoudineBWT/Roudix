@@ -68,7 +68,7 @@ let
     else iconThemes.${iconThemeChoice} or { name = iconThemeChoice; package = null; };
 
   themeName  = "adw-gtk3-dark";
-  cursorName = roudix-cursor.themeName;   # Bibata Modern in the Roudix palette (pkgs/roudix-cursor)
+  cursorName = roudix-cursor.themeName;   # Material Cursors, Roudix palette (pkgs/roudix-cursor)
   cursorSize = 24;
 in
 {
@@ -101,7 +101,7 @@ in
 
     # Not home.pointerCursor: it makes Home Manager own
     # ~/.icons/<name> and ~/.local/share/icons/<name> as store symlinks, which
-    # is exactly where theming/bibata-cursor.nix puts the live-recoloured
+    # is exactly where theming/cursor.nix puts the live-recoloured
     # revision of the same theme name on Noctalia sessions. So set by hand what
     # it would have set (gtk.cursorTheme above already installs the package).
     home.sessionVariables = {
