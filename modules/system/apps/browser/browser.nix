@@ -19,6 +19,8 @@ let
     "ardia-nightly" = { package = pkgs.ardia-nightly;                         command = "ardia";                 extras = []; };
     # From Roudix-browser (codecs and Widevine built in).
     "vivaldi"  = { package = pkgs.vivaldi-stable;                            command = "vivaldi";               extras = []; };
+    # Weekly snapshot (nightly) channel; own binary, profile and .desktop, so it can sit next to "vivaldi".
+    "vivaldi-snapshot" = { package = pkgs.vivaldi-snapshot;                  command = "vivaldi-snapshot";      extras = []; };
     "chromium" = { package = pkgs.chromium;                                  command = "chromium";              extras = []; };
     "firefox"  = { package = pkgs.firefox;                                   command = "firefox";               extras = []; };
     "librewolf"= { package = pkgs.librewolf;                                 command = "librewolf";             extras = []; };

@@ -19,6 +19,8 @@
 
 ### ✨ Added
 
+- **Vivaldi Snapshot** · new `roudix.browsers = [ "vivaldi-snapshot" ]`, the weekly snapshot (nightly) channel of Vivaldi, from Roudix-browser (`vivaldi-snapshot`, proprietary codecs and Widevine built in). It has its own binary, profile and `.desktop` file, so it can be installed next to `"vivaldi"`. Also offered by the installer and `roudix-switcher`; x86_64 and aarch64.
+
 - **Switcher desktop list** · a host can limit the desktops `roudix-switcher` offers (`roudix.desktop.switcherChoices`). `nixie` offers Cinnamon and Xfce only.
 
 - **Xfce** · new `roudix.desktop.type = "xfce"`, a lightweight X11 desktop for old PCs: LightDM, dark theme in the Roudix palette, two panel layouts, `classic` and `roudix` (`roudix.desktop.xfce.layout`, seeded at first login only), Roudix icons, cursor, font and wallpaper, compositing off. Available in both installers, `roudix-switcher` and `roudix-switch`.

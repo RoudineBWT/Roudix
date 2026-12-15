@@ -434,6 +434,7 @@ BROWSERS = [
     {"id": "ardia",                 "name": "Ardia"},
     {"id": "ardia-nightly",         "name": "Ardia Nightly"},
     {"id": "vivaldi",                "name": "Vivaldi"},
+    {"id": "vivaldi-snapshot",       "name": "Vivaldi Snapshot"},
     {"id": "chromium",              "name": "Chromium"},
     {"id": "firefox",               "name": "Firefox"},
     {"id": "librewolf",             "name": "LibreWolf"},

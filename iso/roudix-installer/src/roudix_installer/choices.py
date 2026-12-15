@@ -76,6 +76,7 @@ def _browsers():
         ("ardia", "Ardia"),
         ("ardia-nightly", "Ardia Nightly"),
         ("vivaldi", "Vivaldi"),
+        ("vivaldi-snapshot", "Vivaldi Snapshot"),
         ("firefox", "Firefox"),
         ("librewolf", "LibreWolf"),
         ("google-chrome", "Google Chrome"),

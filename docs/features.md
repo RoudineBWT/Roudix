@@ -232,7 +232,7 @@ Also opt-in (off by default): an office suite via `roudix.office` — `"libreoff
 ## Browser
 
 - Configurable browser list via `roudix.browsers` option
-- Supports `brave` (also `brave-beta`, `brave-nightly`, `brave-origin`, `brave-origin-beta`, `brave-origin-nightly`), `helium` (via Roudix-browser — Helium downloads Widevine itself, on request, when a site needs DRM), `ardia` or `ardia-nightly` (via Roudix-browser, one channel at a time), `vivaldi` (via Roudix-browser, with proprietary codecs and Widevine), `firefox`, `librewolf`, `chromium`, `ungoogled-chromium`, `google-chrome`, `microsoft-edge`, or `[]` for none
+- Supports `brave` (also `brave-beta`, `brave-nightly`, `brave-origin`, `brave-origin-beta`, `brave-origin-nightly`), `helium` (via Roudix-browser — Helium downloads Widevine itself, on request, when a site needs DRM), `ardia` or `ardia-nightly` (via Roudix-browser, one channel at a time), `vivaldi` or `vivaldi-snapshot` (via Roudix-browser, with proprietary codecs and Widevine; `vivaldi-snapshot` is the weekly snapshot / nightly channel and can be installed next to `vivaldi`), `firefox`, `librewolf`, `chromium`, `ungoogled-chromium`, `google-chrome`, `microsoft-edge`, or `[]` for none
 - Zen Browser available separately via `roudix.zen.enable = true` (disabled by default); channel selectable via `roudix.zen.variant` — `"twilight"` (default) or `"beta"`
 
 ## Other

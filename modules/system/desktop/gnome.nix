@@ -39,6 +39,7 @@ let
     "ardia"                = [ "ardia.desktop" ];
     "ardia-nightly"        = [ "ardia.desktop" ];
     "vivaldi"              = [ "vivaldi-stable.desktop" ];
+    "vivaldi-snapshot"     = [ "vivaldi-snapshot.desktop" ];
     "chromium"             = [ "chromium-browser.desktop" ];
     "ungoogled-chromium"   = [ "chromium-browser.desktop" ];
     "firefox"              = [ "firefox.desktop" ];
