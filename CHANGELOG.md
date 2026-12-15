@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+---
+
+## [2026.12.15] - 2026-12-15
+
 ### ✨ Added
 
 - **Installer: bring back your local.nix / \*-custom.nix from a Git repository or a backup archive**, not only from a mounted disk. The "Previous Roudix" block now sits at the top of the Options page (it was on the Summary page): the imported files answer the desktop / apps / system questions, so those are hidden, and only the hardware of the PC being installed is still asked — and *replaces* the hardware lines of the old files, so the same files work on another PC (the Limine `boot.local.nix`, tied to the old disk's PARTUUIDs, is not imported then). Git sources are https-only (a read-only token for a private repo), archives are read file by file (nothing but the personal files is ever extracted).
