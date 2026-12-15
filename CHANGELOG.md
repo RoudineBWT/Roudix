@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+---
+
+## [2026.12.15] - 2026-12-15
+
 ### ✨ Added
 
 - **Switcher desktop list** · a host can limit the desktops `roudix-switcher` offers (`roudix.desktop.switcherChoices`). `nixie` offers Cinnamon and Xfce only.
