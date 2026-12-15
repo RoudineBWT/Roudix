@@ -39,6 +39,7 @@ from roudix_installer.i18n import tr, tr_noop
 from roudix_installer.state import (
     LEGACY_KERNEL, WAYLAND_POOR_DESKTOP, gaming_mode_available, nvidia_uses_chaotic, safe_nix_text,
     wayland_poor_gpu,
+    X11_DESKTOPS,
 )
 
 SHELL_DESKTOPS = ("niri", "hyprland", "mangowc", "umbriel")   # compositors with a separate shell (bar/UI)
@@ -217,18 +218,23 @@ def _set_legacy(s, value):
         s.kernel = LEGACY_KERNEL
 
 
-def _desktop_force(s, _ctx):
-    """Old GPU without decent Wayland: Cinnamon (X11), not asked (see state.wayland_poor_gpu)."""
-    return WAYLAND_POOR_DESKTOP if wayland_poor_gpu(s.gpu, s.nvidia_legacy, s.nvidia_legacy_branch) else None
+def _desktop_choices(s, _ctx):
+    """Old GPU without decent Wayland: only the X11 desktops (see state.wayland_poor_gpu)."""
+    if wayland_poor_gpu(s.gpu, s.nvidia_legacy, s.nvidia_legacy_branch):
+        return [pair for pair in _desktops() if pair[0] in X11_DESKTOPS]
+    return _desktops()
 
 
-def _desktop_force_note(_s, _ctx):
-    return tr("this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 session) is used. "
-              "Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to choose another desktop anyway.")
+def _desktop_note(s, _ctx):
+    if not wayland_poor_gpu(s.gpu, s.nvidia_legacy, s.nvidia_legacy_branch):
+        return None
+    return tr("this GPU runs Wayland compositors poorly or not at all, so only Cinnamon and Xfce (X11 sessions) "
+              "are offered. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to choose another "
+              "desktop anyway.")
 
 
 def _file_manager_force(s, _ctx):
-    return {"gnome": "nautilus", "kde": "dolphin", "cinnamon": "nemo", "cosmic": SKIP}.get(s.desktop)
+    return {"gnome": "nautilus", "kde": "dolphin", "cinnamon": "nemo", "xfce": "thunar", "cosmic": SKIP}.get(s.desktop)
 
 
 def _laptop_gaming_note(s, _ctx):
@@ -346,7 +352,7 @@ def build() -> list:
           validate=_safe_list),
         # ── Desktop ──
         Q("desktop", D, tr_noop("Compositor / desktop"), "choice", "desktop", keys=("roudix.desktop.type",),
-          choices=lambda s, c: _desktops(), force=_desktop_force, note=_desktop_force_note),
+          choices=_desktop_choices, after=_desktop_note),
         Q("shell", D, tr_noop("Graphical shell (bar/UI)"), "choice", "desktop_shell", keys=("roudix.desktop.shell",),
           when=shelled, choices=lambda s, c: _shells(s.desktop)),
         Q("latest_de", D, lambda s: _latest_title(LATEST_DESKTOPS.get(s.desktop, s.desktop)), "bool", keys=(),

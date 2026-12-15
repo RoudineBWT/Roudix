@@ -32,11 +32,12 @@ LEGACY_KERNEL = "nixpkgs-lts"
 
 
 # ── Old GPUs and Wayland ────────────────────────────────────────────────
-# Every desktop but Cinnamon is a Wayland session, which the GPUs below cannot run well
+# Every desktop but Cinnamon and Xfce is a Wayland session, which the GPUs below cannot run well
 # (TeraScale / radeon: OpenGL only, no Vulkan; nouveau: Fermi and older have no Vulkan and
-# crash compositors; NVIDIA legacy 470 / 390: limited / no Wayland). Cinnamon (X11) is forced
-# on them. Keep in sync with modules/system/desktop/legacy-gpu.nix, roudix-hw-sync and the switcher.
+# crash compositors; NVIDIA legacy 470 / 390: limited / no Wayland). Only the X11 desktops
+# are offered on them, Cinnamon by default. Keep in sync with modules/system/desktop/legacy-gpu.nix, roudix-hw-sync and the switcher.
 WAYLAND_POOR_DESKTOP = "cinnamon"
+X11_DESKTOPS = ("cinnamon", "xfce")
 
 
 def wayland_poor_gpu(gpu: str, nvidia_legacy: bool = False, legacy_branch: str = "580") -> bool:
@@ -47,8 +48,10 @@ def wayland_poor_gpu(gpu: str, nvidia_legacy: bool = False, legacy_branch: str =
 
 
 def effective_desktop(s) -> str:
-    """roudix.desktop.type to write: Cinnamon on a GPU without decent Wayland, else the choice."""
-    return WAYLAND_POOR_DESKTOP if wayland_poor_gpu(s.gpu, s.nvidia_legacy, s.nvidia_legacy_branch) else s.desktop
+    """roudix.desktop.type to write: on a GPU without decent Wayland, an X11 desktop."""
+    if wayland_poor_gpu(s.gpu, s.nvidia_legacy, s.nvidia_legacy_branch) and s.desktop not in X11_DESKTOPS:
+        return WAYLAND_POOR_DESKTOP
+    return s.desktop
 
 
 # Desktops that roudix.gaming.gamescopeSession supports (an assertion fails the build on

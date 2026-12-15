@@ -121,4 +121,46 @@ write_settings('[theme]\nmode="dark"\n')
 run("finalize","--mode","home-manager","--signature","t","--overrides",'{"dock.enabled": true}')
 assert "bar" not in settings()
 print("monitors: GPU added by hand is not doubled")
+# --- plugin sources: yours survive a template change, a lost `location` is repaired, a clone with an empty origin is healed
+for f in os.listdir(C): os.remove(os.path.join(C,f))
+open(C+"/50-plugins.toml","w").write('[plugins]\nenabled=["noctalia/notes"]\n[[plugins.source]]\nname="official"\nkind="git"\nlocation="https://example.org/official"\n[[plugins.source]]\nname="community"\nkind="git"\nlocation="https://example.org/community"\n')
+write_settings('[theme]\nmode="dark"\n[plugins]\nenabled=["x/y"]\n[[plugins.source]]\nname="official"\nkind="git"\nlocation="https://example.org/official"\n[[plugins.source]]\nname="community"\nkind="git"\n[[plugins.source]]\nname="mine"\nkind="git"\nlocation="https://example.org/mine"\n[[plugins.source]]\nname="broken"\nkind="git"\n')
+run("finalize","--mode","home-manager","--signature","p1")   # template changed: settings reset
+got={x["name"]:x for x in settings()["plugins"]["source"]}
+assert list(got)==["official","community","mine"], got
+assert got["community"]["location"]=="https://example.org/community" and got["mine"]["location"]=="https://example.org/mine"
+assert "enabled" not in settings()["plugins"] and settings()["theme"]["mode"]=="dark"
+print("plugin sources: yours kept across a template change, lost location repaired, broken one dropped")
+# same signature (no reset): a source written without location is still repaired
+write_settings('[[plugins.source]]\nname="community"\nkind="git"\n[[plugins.source]]\nname="mine"\nkind="git"\nlocation="https://example.org/mine"\n')
+run("finalize","--mode","home-manager","--signature","p1")
+got={x["name"]:x["location"] for x in settings()["plugins"]["source"]}
+# the list in settings.toml replaces the declared one: it stays complete (official comes back)
+assert got=={"official":"https://example.org/official","community":"https://example.org/community","mine":"https://example.org/mine"}, got
+# no extra source: settings.toml is left without plugins.source (the template applies)
+write_settings('[theme]\nmode="dark"\n[plugins]\nenabled=["x/y"]\n')
+run("finalize","--mode","home-manager","--signature","p2")
+assert "plugins" not in settings()
+# clones: empty origin -> set back from the declared location; unknown source -> removed
+SRC=f"{H}/.local/state/noctalia/plugins/sources"
+for name in ("community","stray","fine"):
+    repo=f"{SRC}/{name}/repo"; os.makedirs(repo)
+    subprocess.run(["git","-C",repo,"init","-q"],check=True)
+    subprocess.run(["git","-C",repo,"config","remote.origin.url","https://example.org/fine" if name=="fine" else ""],check=True)
+run("finalize","--mode","home-manager","--signature","p2")
+url=lambda n: subprocess.run(["git","-C",f"{SRC}/{n}/repo","config","--get","remote.origin.url"],capture_output=True,text=True).stdout.strip()
+assert url("community")=="https://example.org/community" and url("fine")=="https://example.org/fine"
+assert not os.path.exists(f"{SRC}/stray")
+print("plugin caches: empty origin healed, unknown broken clone removed")
+# save: `--credentials omit` strips locations, the safe ones are put back
+import importlib.util
+spec=importlib.util.spec_from_file_location("apply_mod",APPLY); mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+fake=ROOT+"/bin-keep"; os.makedirs(fake)
+open(fake+"/noctalia","w").write("#!/bin/sh\ncat <<'EOT'\n[[plugins.source]]\nname=\"official\"\nkind=\"git\"\nlocation=\"https://github.com/o/p\"\n[[plugins.source]]\nname=\"priv\"\nkind=\"git\"\nlocation=\"https://me:tok@host/r\"\n[[plugins.source]]\nname=\"ssh\"\nkind=\"git\"\nlocation=\"git@github.com:me/r.git\"\nEOT\n")
+os.chmod(fake+"/noctalia",0o755); os.environ["PATH"]=fake+":"+os.environ["PATH"]
+data={"plugins":{"source":[{"name":"official","kind":"git"},{"name":"priv","kind":"git"},{"name":"ssh","kind":"git"}]}}
+mod.restore_source_locations(data)
+loc={x["name"]:x.get("location") for x in data["plugins"]["source"]}
+assert loc=={"official":"https://github.com/o/p","priv":None,"ssh":"git@github.com:me/r.git"}, loc
+print("save: locations restored, URLs holding a secret stay out of the template")
 print("ALL SCENARIOS PASS")

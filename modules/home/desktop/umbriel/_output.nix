@@ -10,6 +10,9 @@
 { ... }:
 {
   programs.umbriel.settings = {
+  # X11 games / Wine enumerate resolutions from the X11 *primary* monitor, whatever
+  # Umbriel does with their window. Cleared automatically while the output is absent.
+  general.xwayland_primary_output = "DP-1";
   output = {
     "DP-1" = { # Lenovo Legion 27Q-10, 2560x1440@240
       mode = "2560x1440@240.000";

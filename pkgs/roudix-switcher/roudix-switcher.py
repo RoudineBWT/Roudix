@@ -193,6 +193,12 @@ ENVIRONMENTS = [
         "icon":     "cinnamon.svg",
     },
     {
+        "id":       "xfce",
+        "name":     "Xfce",
+        "subtitle": tr("Xfce — lightweight X11 desktop for old PCs"),
+        "icon":     "xfce.svg",
+    },
+    {
         "id":       "cosmic",
         "name":     "COSMIC",
         "subtitle": tr("COSMIC — modern Wayland desktop by System76, written in Rust"),
@@ -1350,7 +1356,7 @@ def strip_ansi(text):
 
 def wayland_poor_gpu_now() -> bool:
     """True when this host's GPU runs Wayland compositors poorly or not at all (TeraScale, nouveau,
-    NVIDIA legacy 470 / 390): the system then forces Cinnamon (modules/system/desktop/legacy-gpu.nix),
+    NVIDIA legacy 470 / 390): the system then only allows Cinnamon and Xfce (modules/system/desktop/legacy-gpu.nix),
     unless roudix.desktop.forceCinnamonOnLegacyGpu = false. Same list as the installer."""
     if not get_bool_option("roudix.desktop.forceCinnamonOnLegacyGpu", True):
         return False
@@ -1361,9 +1367,32 @@ def wayland_poor_gpu_now() -> bool:
             and get_active_string_option("hardware.nvidiaLegacyBranch", "580") != "580")
 
 
+def switcher_desktops() -> set:
+    """roudix.desktop.switcherChoices of this host (empty set = not limited)."""
+    try:
+        with open("/etc/roudix/switcher-desktops") as f:
+            return set(f.read().split())
+    except OSError:
+        return set()
+
+
+def offered_environments(current_de):
+    """ENVIRONMENTS, limited to roudix.desktop.switcherChoices when the host sets it."""
+    allowed = switcher_desktops()
+    if not allowed:
+        return ENVIRONMENTS
+    # The desktop in use stays listed, so the selection is always shown.
+    return [e for e in ENVIRONMENTS if e["id"] in allowed or e["id"] == current_de]
+
+
 def get_current_de():
-    if wayland_poor_gpu_now():
+    de = get_configured_de()
+    if wayland_poor_gpu_now() and de not in ("cinnamon", "xfce"):
         return "cinnamon"
+    return de
+
+
+def get_configured_de():
     # local.nix first, then the host's own default (hosts/<host>/configuration.nix,
     # e.g. `roudix.desktop.type = lib.mkDefault "cinnamon";` on nixie, which has
     # no desktop line in its local.nix), then niri.
@@ -1726,11 +1755,19 @@ def set_de(de_id):
     try:
         with open(CONFIG_FILE) as f:
             content = f.read()
-        new = re.sub(
-            r'roudix\.desktop\.type\s*=\s*"[^"]*"',
-            f'roudix.desktop.type = "{de_id}"',
+        # Only a real (uncommented) line counts. A local.nix without one (the
+        # host's configuration.nix gives the default, e.g. nixie) gets it added.
+        new, found = re.subn(
+            r'^([ \t]*roudix\.desktop\.type[ \t]*=[ \t]*)"[^"]*"',
+            lambda m: f'{m.group(1)}"{de_id}"',
             content,
+            flags=re.M,
         )
+        if not found:
+            head, brace, tail = content.rpartition("}")
+            if not brace:
+                raise ValueError(f"no closing brace in {CONFIG_FILE}")
+            new = f'{head.rstrip()}\n  roudix.desktop.type = "{de_id}";\n{brace}{tail}'
         write_text_atomic(CONFIG_FILE, new)
         log.info("Configuration updated: desktop type set to '%s'.", de_id)
         return True
@@ -2848,7 +2885,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         self.de_selector = SelectorGroup(
             tr("Desktop environment"),
-            ENVIRONMENTS,
+            offered_environments(current_de),
             current_de,
             dark,
         )
@@ -2856,12 +2893,12 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             check.connect("toggled", self._on_de_toggled)
         desktop_page.append(self.de_selector)
         if wayland_poor_gpu_now():
-            # Old GPU: only Cinnamon (X11) runs, the system forces it anyway
+            # Old GPU: only the X11 desktops run, the system enforces it anyway
             for de_id, check in self.de_selector.rows.items():
-                if de_id != "cinnamon":
+                if de_id not in ("cinnamon", "xfce"):
                     check.set_sensitive(False)
             forced_note = Gtk.Label(
-                label=tr("This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is used. "
+                label=tr("This GPU runs Wayland compositors poorly or not at all, so only Cinnamon and Xfce (X11) work. "
                          "Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to choose another desktop."),
                 wrap=True, xalign=0,
             )
@@ -4305,7 +4342,9 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         # category -> [(widget, shown)]
         pages = {
             "desktop": [
-                (self.de_selector,     host_lists("roudix.desktop.type")),
+                # switcherChoices: the host offers a desktop choice even though
+                # its local.nix.example keeps the line "fixed" for the installer.
+                (self.de_selector,     host_lists("roudix.desktop.type") or bool(switcher_desktops())),
                 (self.shell_selector,  host_lists("roudix.desktop.shell")),
                 (self.scratchpad_row,  host_lists(*scratchpad_keys)),
                 (self.scratchpad_note, host_lists(*scratchpad_keys)),

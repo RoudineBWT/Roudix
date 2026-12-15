@@ -33,6 +33,10 @@ msgid "Cinnamon — classic X11 desktop, ideal for older PCs"
 msgstr "Cinnamon — 经典的 X11 桌面，非常适合老电脑"
 
 #: roudix-switcher.py
+msgid "Xfce — lightweight X11 desktop for old PCs"
+msgstr "Xfce — 适合旧电脑的轻量 X11 桌面"
+
+#: roudix-switcher.py
 msgid "COSMIC — modern Wayland desktop by System76, written in Rust"
 msgstr "COSMIC — System76 推出的现代 Wayland 桌面，使用 Rust 编写"
 
@@ -1436,12 +1440,12 @@ msgstr "桌面环境"
 
 #: roudix-switcher.py
 msgid ""
-"This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is "
-"used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to "
-"choose another desktop."
+"This GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
+"Xfce (X11) work. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop."
 msgstr ""
-"此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon（X11）。"
-"如要选择其他桌面，请在 local.nix 中设置 "
+"此显卡运行 Wayland 合成器效果很差或完全无法运行，因此只有 Cinnamon 和 Xfce"
+"（X11）可用。要选择其他桌面，请在 local.nix 中设置 "
 "roudix.desktop.forceCinnamonOnLegacyGpu = false。"
 
 #: roudix-switcher.py
@@ -2423,6 +2427,15 @@ msgstr "✗ 意外错误：{e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ 意外错误：{markup_escape_text}</span>"
+
+#~ msgid ""
+#~ "This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) "
+#~ "is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix "
+#~ "to choose another desktop."
+#~ msgstr ""
+#~ "此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon"
+#~ "（X11）。如要选择其他桌面，请在 local.nix 中设置 "
+#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false。"
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "同上，固定使用 Roudix 配色"

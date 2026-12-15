@@ -1305,3 +1305,58 @@ msgstr "तितली"
 
 msgid "Butterfly, multi-colour"
 msgstr "बहुरंगी तितली"
+
+msgid "Xfce (X11, lightweight)"
+msgstr "Xfce (X11, हल्का)"
+
+msgid "Xfce — lightweight X11 desktop for old PCs"
+msgstr "Xfce — पुराने PC के लिए हल्का X11 डेस्कटॉप"
+
+msgid ""
+"This GPU runs Wayland compositors poorly or not at all: only Cinnamon and "
+"Xfce (X11) work."
+msgstr ""
+"यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता: केवल Cinnamon और "
+"Xfce (X11) काम करते हैं।"
+
+msgid ""
+"this GPU runs Wayland compositors poorly or not at all, so only Cinnamon and"
+" Xfce (X11 sessions) are offered. Set "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to choose "
+"another desktop anyway."
+msgstr ""
+"यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता, इसलिए केवल Cinnamon "
+"और Xfce (X11 सत्र) दिए जाते हैं। फिर भी दूसरा डेस्कटॉप चुनने के लिए "
+"local.nix में roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
+
+msgid ""
+"This GPU runs Wayland compositors poorly or not at all, so only Cinnamon and"
+" Xfce (X11) work. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop."
+msgstr ""
+"यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता, इसलिए केवल Cinnamon "
+"और Xfce (X11) काम करते हैं। दूसरा डेस्कटॉप चुनने के लिए local.nix में "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
+
+msgid ""
+"note: this GPU runs Wayland compositors poorly or not at all: only Cinnamon "
+"and Xfce (X11) work, any other roudix.desktop.type becomes Cinnamon "
+"(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+msgstr ""
+"ध्यान दें: यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता: केवल "
+"Cinnamon और Xfce (X11) काम करते हैं, कोई अन्य roudix.desktop.type Cinnamon "
+"बन जाता है (बंद करने के लिए roudix.desktop.forceCinnamonOnLegacyGpu = false)"
+
+msgid "The shortcut table is frozen (a default shortcut was deleted or moved): new default shortcuts added to the repo won't reach you any more (“Reset everything” to go back)."
+msgstr "शॉर्टकट तालिका जम गई है (कोई डिफ़ॉल्ट शॉर्टकट हटाया या हिलाया गया): रिपॉज़िटरी में जुड़े नए डिफ़ॉल्ट शॉर्टकट आप तक नहीं पहुँचेंगे (वापस जाने के लिए “सब कुछ रीसेट करें”)।"
+
+msgid ""
+"a add · e edit · d delete · r reset everything\n"
+"Only your changes (✎) are stored. Deleting or moving a default shortcut freezes the whole table (r to go back)."
+msgstr ""
+"a जोड़ें · e संपादित करें · d हटाएँ · r सब कुछ रीसेट करें\n"
+"केवल आपके बदलाव (✎) सहेजे जाते हैं। किसी डिफ़ॉल्ट शॉर्टकट को हटाने या हिलाने से पूरी तालिका जम जाती है (वापस जाने के लिए r)।"
+
+msgid "{label}: only the shortcuts you change or add are stored (✎ = changed by you), the rest keeps following the repo. Deleting or moving a default shortcut freezes the whole table."
+msgstr "{label}: केवल वही शॉर्टकट सहेजे जाते हैं जिन्हें आप बदलते या जोड़ते हैं (✎ = आपके द्वारा बदला गया), बाकी रिपॉज़िटरी का अनुसरण करते रहते हैं। किसी डिफ़ॉल्ट शॉर्टकट को हटाने या हिलाने से पूरी तालिका जम जाती है।"
+

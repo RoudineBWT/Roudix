@@ -514,7 +514,7 @@ def rule_summary(rule: dict) -> str:
 # ───────────────────────── availability (which compositor?) ─────────────────────────
 
 SUPPORTED = {"umbriel", "niri", "mangowc"}
-NATIVE_DE = {"gnome", "kde", "cinnamon", "cosmic"}
+NATIVE_DE = {"gnome", "kde", "cinnamon", "xfce", "cosmic"}
 TRANSFORMS = ["normal", "90", "180", "270", "flipped", "flipped-90", "flipped-180", "flipped-270"]
 
 
@@ -539,7 +539,7 @@ def desktop_type() -> str | None:
     sess = (os.environ.get("XDG_CURRENT_DESKTOP", "") + ":" + os.environ.get("XDG_SESSION_DESKTOP", "")).lower()
     for name, needle in (("umbriel", "umbriel"), ("niri", "niri"), ("hyprland", "hyprland"),
                          ("mangowc", "mango"), ("gnome", "gnome"), ("kde", "kde"),
-                         ("kde", "plasma"), ("cinnamon", "cinnamon"),
+                         ("kde", "plasma"), ("cinnamon", "cinnamon"), ("xfce", "xfce"),
                          ("cosmic", "cosmic")):
         if needle in sess:
             return name
@@ -634,6 +634,9 @@ def reset_override(section: str, name: str | None = None) -> None:
         ov.get("output", {}).pop(name, None)
         if not ov.get("output"):
             ov.pop("output", None)
+    elif section == "keybinds":
+        ov.pop(backend().binds_table_key, None)
+        ov.pop(backend().binds_diff_key, None)
     else:
         ov.pop(section, None)
     if not ov:
@@ -648,6 +651,98 @@ def save_binds_override(table: dict) -> None:
     data = load_data()
     data.setdefault("overrides", {})["keybinds"] = table
     save_data(data)
+
+
+def changed_bind_keys(ov: dict) -> set:
+    """Shortcuts shown with ✎ (changed/added by the user). Only meaningful in "keys" mode,
+    and only while the stored data is the per-key diff (not a complete table)."""
+    B = backend()
+    d = ov.get(B.binds_diff_key) if B.binds_mode == "keys" else None
+    if B.binds_diff_key == B.binds_table_key and not isinstance(d, dict):
+        return set()
+    return set(d) if isinstance(d, dict) else set()
+
+
+def binds_frozen(ov: dict) -> bool:
+    """True when a complete table is stored (new repo defaults no longer reach the user)."""
+    B = backend()
+    return B.binds_mode == "keys" and B.binds_table_fallback and isinstance(ov.get(B.binds_table_key), dict)
+
+
+def _put_binds(data: dict, *, diff: dict | None = None, table: dict | None = None) -> None:
+    """Store EITHER the per-key diff OR the complete table (never both: they'd conflict in Nix)."""
+    B = backend()
+    ov = data.setdefault("overrides", {})
+    ov.pop(B.binds_diff_key, None)
+    ov.pop(B.binds_table_key, None)
+    if table is not None:
+        ov[B.binds_table_key] = table
+    elif diff:
+        ov[B.binds_diff_key] = diff
+    if not ov:
+        data.pop("overrides", None)
+    save_data(data)
+
+
+def edit_bind(key: str, action: str, old_key: str | None = None) -> None:
+    """Add / change / move a shortcut.
+
+    "keys" mode stores only the delta (overrides.<diff_key>): the previous delta is the
+    starting point, NOT the effective table compared to the live config. The live config is
+    the already-built one, so it contains the user's earlier overrides: comparing against it
+    would drop them on the next save.
+    A complete table is only stored when a default bind has to disappear (move/delete)."""
+    B = backend()
+    key, action = key.strip(), action.strip()
+    data = load_data()
+    ov = get_overrides(data)
+    live = B.load_live()
+    base = B.effective_binds(live, ov)
+    if B.binds_mode != "keys" or binds_frozen(ov):
+        _put_binds(data, table=B.set_bind(base, key, action, old_key))
+        return
+    B.set_bind({}, key, action, old_key)        # validation (and Niri's "no move" error)
+    diff = json.loads(json.dumps(ov.get(B.binds_diff_key) or {}))
+    built = B.effective_binds(live, {})
+    if old_key and old_key != key:
+        if old_key in diff and old_key not in built:     # added by the user, never built yet
+            diff.pop(old_key)
+        else:                                            # a default bind goes away -> full table
+            _put_binds(data, table=B.set_bind(base, key, action, old_key))
+            return
+    prev = base.get(key)
+    diff[key] = B.set_bind({key: prev} if prev is not None else {}, key, action)[key]
+    if key in built and _same(built[key], diff[key]) and key not in (ov.get(B.binds_diff_key) or {}):
+        return                                           # no-op: already what runs today
+    _put_binds(data, diff=diff)
+
+
+def delete_bind(key: str) -> None:
+    B = backend()
+    if not B.can_delete_binds:
+        raise ValueError(tr("{label}: deleting a default shortcut is done in the File tab.").format(label=B.label))
+    data = load_data()
+    ov = get_overrides(data)
+    live = B.load_live()
+    table = B.effective_binds(live, ov)
+    if B.binds_mode == "keys" and not binds_frozen(ov):
+        diff = json.loads(json.dumps(ov.get(B.binds_diff_key) or {}))
+        if key in diff and key not in B.effective_binds(live, {}):
+            diff.pop(key)
+            _put_binds(data, diff=diff)
+            return
+    table.pop(key, None)
+    _put_binds(data, table=table)
+
+
+def reset_bind(key: str) -> None:
+    """Drop the user's change of ONE shortcut (back to the repo default)."""
+    B = backend()
+    data = load_data()
+    ov = get_overrides(data)
+    diff = json.loads(json.dumps(ov.get(B.binds_diff_key) or {}))
+    if B.binds_mode == "keys" and not binds_frozen(ov) and diff.pop(key, None) is not None:
+        _put_binds(data, diff=diff)
 
 
 # ── Settings tab (curated knobs, see roudix_config_backends.*_SETTINGS) ──

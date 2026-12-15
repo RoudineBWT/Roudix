@@ -28,6 +28,7 @@ import subprocess
 import sys
 import time
 import tomllib
+import urllib.parse
 
 import tomli_w
 
@@ -41,6 +42,12 @@ BACKUP = os.path.join(ROUDIX_STATE, "unmanaged-backup")
 RESTORED = os.path.join(ROUDIX_STATE, "unmanaged-backup.restored")
 SETTINGS_BACKUPS = os.path.join(ROUDIX_STATE, "settings-backups")
 KEEP_SETTINGS_BACKUPS = 5
+PLUGIN_SOURCES_DIR = os.path.join(STATE_HOME, "noctalia", "plugins", "sources")
+# What Noctalia seeds when no [[plugins.source]] is declared anywhere.
+DEFAULT_PLUGIN_SOURCES = [
+    {"name": "official", "kind": "git", "location": "https://github.com/noctalia-dev/official-plugins"},
+    {"name": "community", "kind": "git", "location": "https://github.com/noctalia-dev/community-plugins"},
+]
 
 
 def log(msg):
@@ -140,11 +147,111 @@ def backup_settings():
         os.remove(os.path.join(SETTINGS_BACKUPS, n))
 
 
+def plugin_sources(data):
+    """The [[plugins.source]] entries of a parsed config (dicts only)."""
+    sources = data.get("plugins", {}).get("source", []) if isinstance(data.get("plugins"), dict) else []
+    return [s for s in sources if isinstance(s, dict)] if isinstance(sources, list) else []
+
+
+def usable_source(source):
+    return bool(source.get("name")) and bool(source.get("location"))
+
+
+def declared_sources():
+    """Plugin sources the Nix side declares (the *.toml in the config dir, last file wins),
+    or Noctalia's defaults when none declares any."""
+    effective = {}
+    if os.path.isdir(CONFIG_DIR):
+        for n in sorted(os.listdir(CONFIG_DIR)):
+            if n.endswith(".toml"):
+                merge(effective, load_toml(os.path.join(CONFIG_DIR, n)))
+    return plugin_sources(effective) or [dict(s) for s in DEFAULT_PLUGIN_SOURCES]
+
+
+def merged_sources(user_sources):
+    """What to keep in settings.toml: every declared source (a settings.toml array REPLACES the
+    declared one, so it must stay complete), a declared source with a lost `location` repaired,
+    and the sources you added yourself. Entries with no location are dropped: git would end up
+    with an `origin` that has no URL and every plugin install would fail."""
+    declared = {s["name"]: s for s in declared_sources() if usable_source(s)}
+    result = [dict(s) for s in declared.values()]
+    seen = set(declared)
+    for s in user_sources:
+        if usable_source(s) and s["name"] not in seen:
+            result.append(s)
+            seen.add(s["name"])
+    return result
+
+
+def user_added_sources(data):
+    declared = {s.get("name") for s in declared_sources()}
+    return [s for s in plugin_sources(data) if usable_source(s) and s["name"] not in declared]
+
+
+def repair_plugin_sources():
+    """settings.toml: a source whose `location` got lost (a template saved with
+    `--credentials omit`, an old GUI write) is repaired from the declared one, else dropped."""
+    if not os.path.isfile(SETTINGS):
+        return
+    data = load_toml(SETTINGS)
+    current = plugin_sources(data)
+    if not current or all(usable_source(s) for s in current):
+        return
+    fixed = merged_sources(current)
+    backup_settings()
+    data["plugins"]["source"] = fixed
+    write_toml_atomic(SETTINGS, data)
+    log("plugins.source: entries without a location repaired or dropped "
+        f"({', '.join(sorted(s.get('name', '?') for s in current if not usable_source(s)))})")
+
+
+def git_origin(repo):
+    r = subprocess.run(["git", "-C", repo, "config", "--get", "remote.origin.url"],
+                       capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+def heal_plugin_caches():
+    """A plugin source clone whose `origin` has no URL makes every install fail with
+    "'origin' does not appear to be a git repository". Fix it from the declared location, or
+    delete the clone (Noctalia clones it again on the next start)."""
+    if not os.path.isdir(PLUGIN_SOURCES_DIR):
+        return
+    if shutil.which("git") is None:
+        # Home Manager's activation PATH has no git. Without it git_origin() would report
+        # "no origin" for every clone and we would delete healthy ones: do nothing instead.
+        log("plugin caches: git not found in PATH, check skipped")
+        return
+    known = {s["name"]: s["location"] for s in declared_sources() + plugin_sources(load_toml(SETTINGS))
+             if usable_source(s)}
+    for name in sorted(os.listdir(PLUGIN_SOURCES_DIR)):
+        repo = os.path.join(PLUGIN_SOURCES_DIR, name, "repo")
+        if not os.path.isdir(os.path.join(repo, ".git")) or git_origin(repo):
+            continue
+        if name in known:
+            subprocess.run(["git", "-C", repo, "remote", "set-url", "origin", known[name]], check=False)
+            log(f"plugin source '{name}': empty git origin set back to {known[name]}")
+        else:
+            shutil.rmtree(os.path.join(PLUGIN_SOURCES_DIR, name), ignore_errors=True)
+            log(f"plugin source '{name}': clone had no origin URL and the source is unknown, removed")
+
+
+def safe_location(location):
+    """False for a URL that carries a secret (https://user:token@host/...)."""
+    parsed = urllib.parse.urlsplit(location)
+    if parsed.password is not None:
+        return False
+    return not (parsed.scheme in ("http", "https") and parsed.username is not None)
+
+
 def reset_settings(gui_owned):
     if not os.path.isfile(SETTINGS):
         return
     data = load_toml(SETTINGS)
     kept = {k: v for k, v in data.items() if k in gui_owned or k == "config_version"}
+    extra = user_added_sources(data)
+    if extra and "plugins" not in kept:
+        kept["plugins"] = {"source": merged_sources(extra)}  # your plugin repos survive a template change
     if kept == data:
         return
     backup_settings()
@@ -337,6 +444,26 @@ def manage(args, home_modules):
         log("local.nix updated, rebuild to apply")
 
 
+def restore_source_locations(data):
+    """`--credentials omit` also strips the `location` of every git plugin source, and a source
+    without a location breaks plugin installs. Put the ones back that carry no secret."""
+    sources = plugin_sources(data)
+    missing = [s for s in sources if s.get("kind", "git") == "git" and not s.get("location")]
+    if not missing:
+        return
+    result = subprocess.run(["noctalia", "config", "export", "--credentials", "keep"],
+                            capture_output=True, text=True)
+    live = {s.get("name"): s.get("location", "") for s in plugin_sources(tomllib.loads(result.stdout))} \
+        if result.returncode == 0 else {}
+    for s in missing:
+        location = live.get(s.get("name"), "")
+        if location and safe_location(location):
+            s["location"] = location
+        else:
+            log(f"plugin source '{s.get('name')}': its URL may hold a secret, not saved in the template "
+                "(add it yourself in the template if it is safe)")
+
+
 def save(args):
     """`noctalia config export` -> modules/home/noctalia-templates/<name>/."""
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.name or "") or args.name == "none":
@@ -358,6 +485,7 @@ def save(args):
     if result.returncode != 0:
         sys.exit(f"noctalia config export failed: {result.stderr.strip()}")
     data = tomllib.loads(result.stdout)
+    restore_source_locations(data)
     # theme and wallpaper stay yours, a template never carries them
     data.pop("theme", None)
     data.pop("wallpaper", None)
@@ -376,6 +504,8 @@ def finalize(args):
         changed = marker.get("mode") != "home-manager" or marker.get("signature") != args.signature
         if changed:
             reset_settings(gui_owned)
+        repair_plugin_sources()
+        heal_plugin_caches()
         dedupe_monitors()
     else:
         if marker.get("mode") == "home-manager" and os.path.isdir(BACKUP):

@@ -46,6 +46,8 @@
   # session for older PCs (GNOME 49 is Wayland-only). Back to GNOME: set
   # roudix.desktop.type = "gnome" in hosts/nixie/local.nix.
   roudix.desktop.type           = lib.mkDefault "cinnamon";
+  # roudix-switcher only offers these two (one installed at a time).
+  roudix.desktop.switcherChoices = lib.mkDefault [ "cinnamon" "xfce" ];
   roudix.flatpak.enable         = lib.mkDefault true;   # easy manual app installs for her, outside of what you maintain
   roudix.fstrim.enable          = lib.mkDefault true;
 

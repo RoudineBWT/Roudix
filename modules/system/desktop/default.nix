@@ -33,7 +33,9 @@ in
     ./gnome.nix
     ./kde.nix
     ./cinnamon.nix
-    ./legacy-gpu.nix   # old GPUs (no decent Wayland): Cinnamon is forced
+    ./xfce.nix
+    ./lightdm.nix      # shared by Cinnamon and Xfce
+    ./legacy-gpu.nix   # old GPUs (no decent Wayland): X11 desktops only
     ./cosmic.nix
     ./hyprland.nix
     ./mangowc.nix
@@ -48,8 +50,21 @@ in
   # ── Desktop environment option ───────────────────────────────────────────
   options.roudix.desktop.type = lib.mkOption {
     description = "Desktop environment selection. Use 'roudix-switch <de>' to change.";
-    type = lib.types.enum [ "niri" "gnome" "kde" "cinnamon" "cosmic" "hyprland" "mangowc" "umbriel" ];
+    type = lib.types.enum [ "niri" "gnome" "kde" "cinnamon" "xfce" "cosmic" "hyprland" "mangowc" "umbriel" ];
     default = "niri";
+    # Old GPU (legacy-gpu.nix): a Wayland desktop becomes Cinnamon, the X11
+    # ones are kept. `apply` covers a local.nix that still says "niri".
+    apply = type:
+      if cfg.x11Only && !(builtins.elem type [ "cinnamon" "xfce" ])
+      then "cinnamon"
+      else type;
+  };
+  # Read by roudix-switcher. Only what the app OFFERS: roudix.desktop.type
+  # itself is not restricted (local.nix can still name any desktop).
+  options.roudix.desktop.switcherChoices = lib.mkOption {
+    description = "Desktops offered by roudix-switcher on this host. Empty: all of them.";
+    type = lib.types.listOf (lib.types.enum [ "niri" "gnome" "kde" "cinnamon" "xfce" "cosmic" "hyprland" "mangowc" "umbriel" ]);
+    default = [ ];
   };
   # ── Desktop shell option ─────────────────────────────────────────────────
   options.roudix.desktop.shell = lib.mkOption {
@@ -83,6 +98,11 @@ in
   };
 
   config = lib.mkMerge [
+    (lib.mkIf (cfg.switcherChoices != [ ]) {
+      environment.etc."roudix/switcher-desktops".text =
+        lib.concatStringsSep " " cfg.switcherChoices + "\n";
+    })
+
     # Greeters: package from nixpkgs unless the shell asked for the latest.
     (lib.mkIf (dp.useNixpkgs "noctalia") {
       services.displayManager.noctalia-greeter.package = pkgs.noctalia-greeter;

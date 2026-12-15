@@ -1,8 +1,8 @@
 { config, lib, ... }:
 
-# Old GPUs and Wayland: Cinnamon (X11) is forced.
+# Old GPUs and Wayland: only the X11 desktops (Cinnamon, Xfce).
 #
-# Every desktop of Roudix except Cinnamon is a Wayland session (niri, Hyprland,
+# Every desktop of Roudix except Cinnamon and Xfce is a Wayland session (niri, Hyprland,
 # MangoWC, Umbriel, COSMIC; GNOME and KDE default to it too), and those
 # compositors want a GPU with a decent GL / GLES (and often Vulkan) stack. Some
 # of the profiles cannot give them that:
@@ -18,7 +18,7 @@
 # Maxwell / Pascal / Volta (legacy 580), amd-legacy (GCN 1.x / 2.x, amdgpu with
 # Vulkan), Intel and everything newer keep the free choice of desktop.
 #
-# Cinnamon is the X11 session Roudix ships for older PCs. The override has
+# Cinnamon and Xfce are the X11 sessions Roudix ships for older PCs. This has
 # priority over roudix.desktop.type in local.nix, so it also covers a host
 # whose local.nix still says "niri" after a GPU change (roudix-hw-sync).
 # Keep the list in sync with the installer (state.wayland_poor_gpu), the
@@ -34,10 +34,11 @@ in
     type = lib.types.bool;
     default = true;
     description = ''
-      Force roudix.desktop.type = "cinnamon" (an X11 session) when
-      hardware.myGpu is a GPU that runs Wayland compositors poorly or not at
-      all: "amd-terascale", "nouveau", or "nvidia" with hardware.nvidiaLegacy
-      on the 470 (Kepler) or 390 (Fermi) branch.
+      Only allow the X11 desktops ("cinnamon" or "xfce") when hardware.myGpu
+      is a GPU that runs Wayland compositors poorly or not at all:
+      "amd-terascale", "nouveau", or "nvidia" with hardware.nvidiaLegacy on the
+      470 (Kepler) or 390 (Fermi) branch. Any other roudix.desktop.type is
+      replaced by "cinnamon".
 
       Set it to false to pick any desktop on such a GPU anyway (a recent
       card on hardware.myGpu = "nouveau", say). Expect an unstable or
@@ -45,7 +46,11 @@ in
     '';
   };
 
-  config = lib.mkIf (cfg.forceCinnamonOnLegacyGpu && poorWayland) {
-    roudix.desktop.type = lib.mkForce "cinnamon";
+  # Read by the `apply` of roudix.desktop.type (default.nix).
+  options.roudix.desktop.x11Only = lib.mkOption {
+    type = lib.types.bool;
+    internal = true;
+    readOnly = true;
+    default = cfg.forceCinnamonOnLegacyGpu && poorWayland;
   };
 }

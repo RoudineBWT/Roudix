@@ -91,7 +91,9 @@ msgstr "不透明度：0 到 1 之间的数字"
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
 "applied by “Save” then “Rebuild”."
-msgstr "拖动屏幕来排列它们（会吸附到其他屏幕的边缘）。先点“保存”，再点“Rebuild”即可应用更改。"
+msgstr ""
+"拖动屏幕来排列它们（会吸附到其他屏幕的边缘）。先点“保存”，再点“Rebuild”即可应"
+"用更改。"
 
 #: roudix-config-gui.py
 msgid "Unsaved changes"
@@ -278,6 +280,25 @@ msgstr "Rebuild"
 #: roudix-config-gui.py
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "在终端中运行 `nh os switch`（应用你的更改）"
+
+#: roudix-config-gui.py
+msgid ""
+"The shortcut table is frozen (a default shortcut was deleted or moved): new "
+"default shortcuts added to the repo won't reach you any more (“Reset "
+"everything” to go back)."
+msgstr ""
+"快捷键表已被冻结（默认快捷键被删除或移动）：添加到仓库的新默认快捷键将不再同"
+"步给你（点击“全部重置”可恢复）。"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"{label}: only the shortcuts you change or add are stored (✎ = changed by "
+"you), the rest keeps following the repo. Deleting or moving a default "
+"shortcut freezes the whole table."
+msgstr ""
+"{label}：仅保存你修改或添加的快捷键（✎ = 由你修改），其余快捷键继续跟随仓库。"
+"删除或移动默认快捷键会冻结整个表。"
 
 #: roudix-config-gui.py
 #, python-brace-format
@@ -595,6 +616,15 @@ msgid ""
 msgstr "e 编辑（分辨率、缩放、旋转、位置{names}）· r 恢复该输出的默认值"
 
 #: roudix-config.py
+msgid ""
+"a add · e edit · d delete · r reset everything\n"
+"Only your changes (✎) are stored. Deleting or moving a default shortcut "
+"freezes the whole table (r to go back)."
+msgstr ""
+"a 添加 · e 编辑 · d 删除 · r 全部重置\n"
+"仅保存你所做的修改（✎）。删除或移动默认快捷键会冻结整个表（按 r 可恢复）。"
+
+#: roudix-config.py
 #, python-brace-format
 msgid ""
 "a add · e change the action · r reset everything\n"
@@ -671,7 +701,7 @@ msgstr "值"
 msgid "dynamic"
 msgstr "动态"
 
-#: roudix-config.py
+#: roudix-config.py roudix_config_core.py
 #, python-brace-format
 msgid "{label}: deleting a default shortcut is done in the File tab."
 msgstr "{label}：删除默认快捷键需在“文件”标签页中进行。"

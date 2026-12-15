@@ -92,7 +92,9 @@ msgstr "अपारदर्शिता: 0 और 1 के बीच की �
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
 "applied by “Save” then “Rebuild”."
-msgstr "स्क्रीन को व्यवस्थित करने के लिए खींचें (वे एक-दूसरे के किनारों से जुड़ जाती हैं)। बदलाव “सहेजें” और फिर “Rebuild” से लागू होते हैं।"
+msgstr ""
+"स्क्रीन को व्यवस्थित करने के लिए खींचें (वे एक-दूसरे के किनारों से जुड़ जाती हैं)। बदलाव “सहेजें” "
+"और फिर “Rebuild” से लागू होते हैं।"
 
 #: roudix-config-gui.py
 msgid "Unsaved changes"
@@ -279,6 +281,26 @@ msgstr "Rebuild"
 #: roudix-config-gui.py
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "टर्मिनल में `nh os switch` चलाता है (आपके बदलाव लागू करता है)"
+
+#: roudix-config-gui.py
+msgid ""
+"The shortcut table is frozen (a default shortcut was deleted or moved): new "
+"default shortcuts added to the repo won't reach you any more (“Reset "
+"everything” to go back)."
+msgstr ""
+"शॉर्टकट तालिका जम गई है (कोई डिफ़ॉल्ट शॉर्टकट हटाया या हिलाया गया): रिपॉज़िटरी में "
+"जुड़े नए डिफ़ॉल्ट शॉर्टकट आप तक नहीं पहुँचेंगे (वापस जाने के लिए “सब कुछ रीसेट करें”)।"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"{label}: only the shortcuts you change or add are stored (✎ = changed by "
+"you), the rest keeps following the repo. Deleting or moving a default "
+"shortcut freezes the whole table."
+msgstr ""
+"{label}: केवल वही शॉर्टकट सहेजे जाते हैं जिन्हें आप बदलते या जोड़ते हैं (✎ = आपके द्वारा बदला "
+"गया), बाकी रिपॉज़िटरी का अनुसरण करते रहते हैं। किसी डिफ़ॉल्ट शॉर्टकट को हटाने या हिलाने "
+"से पूरी तालिका जम जाती है।"
 
 #: roudix-config-gui.py
 #, python-brace-format
@@ -593,7 +615,18 @@ msgstr ", workspace नाम"
 msgid ""
 "e edit (resolution, scale, rotation, position{names}) · r back to the "
 "output's defaults"
-msgstr "e संपादित करें (रिज़ॉल्यूशन, स्केल, रोटेशन, स्थिति{names}) · r आउटपुट के डिफ़ॉल्ट पर लौटें"
+msgstr ""
+"e संपादित करें (रिज़ॉल्यूशन, स्केल, रोटेशन, स्थिति{names}) · r आउटपुट के डिफ़ॉल्ट पर लौटें"
+
+#: roudix-config.py
+msgid ""
+"a add · e edit · d delete · r reset everything\n"
+"Only your changes (✎) are stored. Deleting or moving a default shortcut "
+"freezes the whole table (r to go back)."
+msgstr ""
+"a जोड़ें · e संपादित करें · d हटाएँ · r सब कुछ रीसेट करें\n"
+"केवल आपके बदलाव (✎) सहेजे जाते हैं। किसी डिफ़ॉल्ट शॉर्टकट को हटाने या हिलाने से पूरी "
+"तालिका जम जाती है (वापस जाने के लिए r)।"
 
 #: roudix-config.py
 #, python-brace-format
@@ -673,7 +706,7 @@ msgstr "मान"
 msgid "dynamic"
 msgstr "डायनामिक"
 
-#: roudix-config.py
+#: roudix-config.py roudix_config_core.py
 #, python-brace-format
 msgid "{label}: deleting a default shortcut is done in the File tab."
 msgstr "{label}: डिफ़ॉल्ट शॉर्टकट हटाना “फ़ाइल” टैब में होता है।"

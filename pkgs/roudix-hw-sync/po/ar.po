@@ -380,13 +380,14 @@ msgstr ""
 
 #: roudix-hw-sync
 msgid ""
-"note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) "
-"is used whatever roudix.desktop.type says "
+"note: this GPU runs Wayland compositors poorly or not at all: only Cinnamon "
+"and Xfce (X11) work, any other roudix.desktop.type becomes Cinnamon "
 "(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr ""
-"ملاحظة: يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها "
-"إطلاقًا: يُستخدم Cinnamon (X11) مهما كانت قيمة roudix.desktop.type "
-"(roudix.desktop.forceCinnamonOnLegacyGpu = false لإلغاء ذلك)"
+"ملاحظة: تعمل مُركِّبات Wayland على هذا المعالج الرسومي بشكل سيئ أو لا تعمل "
+"إطلاقًا: فقط Cinnamon وXfce ‏(X11) يعملان، وأي قيمة أخرى لـ "
+"roudix.desktop.type تصبح Cinnamon ‏(roudix.desktop.forceCinnamonOnLegacyGpu = "
+"false لتعطيل ذلك)"
 
 #: roudix-hw-sync
 #, sh-printf-format
@@ -421,6 +422,15 @@ msgid ""
 msgstr ""
 "أعد البناء الآن: rebuild   (أو: nh os boot --accept-flake-config path:"
 "$NH_FLAKE)"
+
+#~ msgid ""
+#~ "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon "
+#~ "(X11) is used whatever roudix.desktop.type says "
+#~ "(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+#~ msgstr ""
+#~ "ملاحظة: يشغّل هذا المعالج الرسومي مركّبات Wayland بشكل سيئ أو لا يشغّلها "
+#~ "إطلاقًا: يُستخدم Cinnamon (X11) مهما كانت قيمة roudix.desktop.type "
+#~ "(roudix.desktop.forceCinnamonOnLegacyGpu = false لإلغاء ذلك)"
 
 #~ msgid "NVIDIA — open-source driver (nouveau, GeForce 8 to Fermi)"
 #~ msgstr "NVIDIA — تعريف مفتوح المصدر (nouveau، من GeForce 8 إلى Fermi)"

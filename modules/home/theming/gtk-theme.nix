@@ -14,7 +14,7 @@ let
   # libcosmic apps, but has no GTK theming of its own, so GTK apps get the
   # same adw-gtk3 / dconf / icon / cursor setup as on the bare compositors.
   # No extra GTK CSS is layered on top: adw-gtk3-dark is left as is.
-  needsGtkTheme = desktopType != "gnome" && desktopType != "kde" && desktopType != "cinnamon";
+  needsGtkTheme = desktopType != "gnome" && desktopType != "kde" && desktopType != "cinnamon" && desktopType != "xfce";
 
   # roudix.iconTheme (modules/system/desktop/icon-theme.nix), set via roudix-switcher
   # ("Icon Theme" page, same non-gnome/kde scope) or hosts/roudix/local.nix.

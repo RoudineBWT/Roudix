@@ -55,8 +55,8 @@
 | Bootloader | Limine (по умолчанию) · systemd-boot |
 | Compositor | Niri (прокручиваемая мозаика) · Hyprland (динамическая мозаика) · MangoWC · Umbriel (прокручиваемая мозаика, нативный для Noctalia) |
 | Графическая оболочка | Noctalia · Dux Shell · Caelestia |
-| Окружение рабочего стола | KDE Plasma · GNOME · Cinnamon · COSMIC |
-| Менеджер входа | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · DMS Greeter (DMS / Caelestia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon) · cosmic-greeter (COSMIC) |
+| Окружение рабочего стола | KDE Plasma · GNOME · Cinnamon · Xfce · COSMIC |
+| Менеджер входа | Noctalia Greeter (Noctalia) · DMS Greeter (DMS) · DMS Greeter (DMS / Caelestia) · plasma-login-manager (KDE) · GDM (GNOME) · LightDM (Cinnamon / Xfce) · cosmic-greeter (COSMIC) |
 | Терминал | Настраивается (Ghostty, Kitty, Alacritty, Foot, WezTerm, Konsole, Ptyxis, Velocitty) |
 | Оболочка | Fish · Bash |
 | Браузер | Настраивается (Brave, Helium, Ardia, Vivaldi, Firefox, LibreWolf, Chromium, Ungoogled Chromium, Chrome, Edge — Zen через `roudix.zen`) |
@@ -124,7 +124,7 @@ roudix/
     ├── system/                      # Модули NixOS системного уровня
     │   ├── desktop/                 # По модулю на каждый DE + общие настройки рабочего стола
     │   │   ├── default.nix          # roudix.desktop.type / .shell / .latest
-    │   │   ├── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic .nix
+    │   │   ├── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / xfce / cosmic .nix
     │   │   └── keyboard.nix · icon-theme.nix · desktop-integration.nix
     │   ├── boot/                    # Загрузчик, ядро и CPU
     │   │   └── boot.nix · secure-boot.nix · boot.local.nix (gitignored) · kernel.nix · cpu.nix · bootloader/
@@ -152,7 +152,7 @@ roudix/
         ├── gaming/                  # gaming-home.nix
         └── desktop/                 # По одной папке на каждый DE, зеркало modules/system/desktop/
             ├── default.nix          # Импортирует все восемь (каждый защищён через lib.mkIf)
-            └── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / cosmic
+            └── niri / hyprland / mangowc / umbriel / gnome / kde / cinnamon / xfce / cosmic
 ```
 
 ---

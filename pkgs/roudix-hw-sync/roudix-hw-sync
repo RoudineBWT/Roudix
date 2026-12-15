@@ -384,7 +384,7 @@ case "$gpu" in amd|amd-igpu|amd-legacy|amd-terascale)
   fi ;;
 esac
 
-# Old GPU without decent Wayland: the system forces Cinnamon (X11), whatever roudix.desktop.type says
+# Old GPU without decent Wayland: the system only allows Cinnamon or Xfce (X11)
 # (modules/system/desktop/legacy-gpu.nix). Same list as the installer's state.wayland_poor_gpu.
 wl_poor=0
 case "$gpu" in
@@ -392,7 +392,7 @@ case "$gpu" in
   nvidia) if [ "$nv_legacy" = true ] && [ -n "$nv_branch" ] && [ "$nv_branch" != 580 ]; then wl_poor=1; fi ;;
 esac
 if [ "$wl_poor" = 1 ]; then
-  echo "$(_t 'note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is used whatever roudix.desktop.type says (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)')" >&2
+  echo "$(_t 'note: this GPU runs Wayland compositors poorly or not at all: only Cinnamon and Xfce (X11) work, any other roudix.desktop.type becomes Cinnamon (roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)')" >&2
 fi
 
 # ── Patch ────────────────────────────────────────────────────────────────

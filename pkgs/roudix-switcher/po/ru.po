@@ -36,6 +36,10 @@ msgstr ""
 "Cinnamon — классический рабочий стол на X11, отлично подходит для старых ПК"
 
 #: roudix-switcher.py
+msgid "Xfce — lightweight X11 desktop for old PCs"
+msgstr "Xfce — лёгкое окружение X11 для старых ПК"
+
+#: roudix-switcher.py
 msgid "COSMIC — modern Wayland desktop by System76, written in Rust"
 msgstr ""
 "COSMIC — современный рабочий стол на Wayland от System76, написанный на Rust"
@@ -1487,12 +1491,12 @@ msgstr "Окружение рабочего стола"
 
 #: roudix-switcher.py
 msgid ""
-"This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is "
-"used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to "
-"choose another desktop."
+"This GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
+"Xfce (X11) work. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop."
 msgstr ""
-"Эта видеокарта плохо работает с композиторами Wayland или не работает вовсе, "
-"поэтому используется Cinnamon (X11). Задайте "
+"На этой видеокарте композиторы Wayland работают плохо или не работают, "
+"поэтому подходят только Cinnamon и Xfce (X11). Задайте "
 "roudix.desktop.forceCinnamonOnLegacyGpu = false в local.nix, чтобы выбрать "
 "другое окружение."
 
@@ -2544,6 +2548,16 @@ msgstr "✗ Непредвиденная ошибка: {e}"
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Непредвиденная ошибка: {markup_escape_text}</span>"
+
+#~ msgid ""
+#~ "This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) "
+#~ "is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix "
+#~ "to choose another desktop."
+#~ msgstr ""
+#~ "Эта видеокарта плохо работает с композиторами Wayland или не работает "
+#~ "вовсе, поэтому используется Cinnamon (X11). Задайте "
+#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false в local.nix, чтобы "
+#~ "выбрать другое окружение."
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "То же, фиксированная палитра Roudix"

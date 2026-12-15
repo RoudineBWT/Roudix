@@ -92,7 +92,9 @@ msgstr "Opacidad: un número entre 0 y 1"
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
 "applied by “Save” then “Rebuild”."
-msgstr "Arrastra una pantalla para organizarlas (se acoplan a los bordes de las demás). Los cambios se aplican con «Guardar» y luego «Rebuild»."
+msgstr ""
+"Arrastra una pantalla para organizarlas (se acoplan a los bordes de las "
+"demás). Los cambios se aplican con «Guardar» y luego «Rebuild»."
 
 #: roudix-config-gui.py
 msgid "Unsaved changes"
@@ -162,7 +164,9 @@ msgstr "FreeSync / G-Sync (el monitor debe ser compatible)"
 msgid ""
 "In logical pixels, from the top-left corner. Drag the screens above, or type "
 "exact values here."
-msgstr "En píxeles lógicos, desde la esquina superior izquierda. Arrastra las pantallas de arriba o escribe valores exactos aquí."
+msgstr ""
+"En píxeles lógicos, desde la esquina superior izquierda. Arrastra las "
+"pantallas de arriba o escribe valores exactos aquí."
 
 #: roudix-config-gui.py
 msgid "Position"
@@ -197,7 +201,9 @@ msgstr "Predeterminado"
 #: roudix-config-gui.py
 msgid ""
 "Not detected — the compositor must be running. Use the custom mode below."
-msgstr "No detectado — el compositor debe estar en ejecución. Usa el modo personalizado de abajo."
+msgstr ""
+"No detectado — el compositor debe estar en ejecución. Usa el modo "
+"personalizado de abajo."
 
 #: roudix-config-gui.py roudix-config.py
 #, python-brace-format
@@ -280,6 +286,27 @@ msgstr "Rebuild"
 #: roudix-config-gui.py
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "Ejecuta `nh os switch` en una terminal (aplica tus cambios)"
+
+#: roudix-config-gui.py
+msgid ""
+"The shortcut table is frozen (a default shortcut was deleted or moved): new "
+"default shortcuts added to the repo won't reach you any more (“Reset "
+"everything” to go back)."
+msgstr ""
+"La tabla de atajos está congelada (se eliminó o movió un atajo "
+"predeterminado): los nuevos atajos predeterminados que se añadan al "
+"repositorio ya no te llegarán («Restablecer todo» para volver)."
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"{label}: only the shortcuts you change or add are stored (✎ = changed by "
+"you), the rest keeps following the repo. Deleting or moving a default "
+"shortcut freezes the whole table."
+msgstr ""
+"{label}: solo se guardan los atajos que cambias o añades (✎ = cambiado por "
+"ti); el resto sigue al repositorio. Eliminar o mover un atajo predeterminado "
+"congela toda la tabla."
 
 #: roudix-config-gui.py
 #, python-brace-format
@@ -601,7 +628,19 @@ msgstr ", nombres de workspaces"
 msgid ""
 "e edit (resolution, scale, rotation, position{names}) · r back to the "
 "output's defaults"
-msgstr "e editar (resolución, escala, rotación, posición{names}) · r volver a los valores predeterminados de la salida"
+msgstr ""
+"e editar (resolución, escala, rotación, posición{names}) · r volver a los "
+"valores predeterminados de la salida"
+
+#: roudix-config.py
+msgid ""
+"a add · e edit · d delete · r reset everything\n"
+"Only your changes (✎) are stored. Deleting or moving a default shortcut "
+"freezes the whole table (r to go back)."
+msgstr ""
+"a añadir · e editar · d eliminar · r restablecer todo\n"
+"Solo se guardan tus cambios (✎). Eliminar o mover un atajo predeterminado "
+"congela toda la tabla (r para volver)."
 
 #: roudix-config.py
 #, python-brace-format
@@ -685,7 +724,7 @@ msgstr "valor"
 msgid "dynamic"
 msgstr "dinámicos"
 
-#: roudix-config.py
+#: roudix-config.py roudix_config_core.py
 #, python-brace-format
 msgid "{label}: deleting a default shortcut is done in the File tab."
 msgstr ""

@@ -132,7 +132,7 @@ let
   # DEFAULT (dconf / kdeglobals / cosmic-config): the user's own pick in the
   # desktop's settings app wins. The bare compositors go through
   # modules/home/theming/gtk-theme.nix instead.
-  nativeDesktops = [ "gnome" "kde" "cinnamon" "cosmic" ];
+  nativeDesktops = [ "gnome" "kde" "cinnamon" "xfce" "cosmic" ];
 in
 {
   options.roudix.iconTheme = lib.mkOption {

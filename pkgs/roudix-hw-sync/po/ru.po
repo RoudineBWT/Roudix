@@ -383,14 +383,14 @@ msgstr ""
 
 #: roudix-hw-sync
 msgid ""
-"note: this GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) "
-"is used whatever roudix.desktop.type says "
+"note: this GPU runs Wayland compositors poorly or not at all: only Cinnamon "
+"and Xfce (X11) work, any other roudix.desktop.type becomes Cinnamon "
 "(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
 msgstr ""
-"примечание: эта видеокарта плохо работает с композиторами Wayland или не "
-"работает вовсе: используется Cinnamon (X11) независимо от значения "
-"roudix.desktop.type (roudix.desktop.forceCinnamonOnLegacyGpu = false, чтобы "
-"отключить это)"
+"примечание: на этой видеокарте композиторы Wayland работают плохо или не "
+"работают: подходят только Cinnamon и Xfce (X11), любое другое значение "
+"roudix.desktop.type заменяется на Cinnamon "
+"(roudix.desktop.forceCinnamonOnLegacyGpu = false, чтобы отключить)"
 
 #: roudix-hw-sync
 #, sh-printf-format
@@ -425,6 +425,16 @@ msgid ""
 msgstr ""
 "Теперь выполните пересборку: rebuild   (или: nh os boot --accept-flake-"
 "config path:$NH_FLAKE)"
+
+#~ msgid ""
+#~ "note: this GPU runs Wayland compositors poorly or not at all: Cinnamon "
+#~ "(X11) is used whatever roudix.desktop.type says "
+#~ "(roudix.desktop.forceCinnamonOnLegacyGpu = false to opt out)"
+#~ msgstr ""
+#~ "примечание: эта видеокарта плохо работает с композиторами Wayland или не "
+#~ "работает вовсе: используется Cinnamon (X11) независимо от значения "
+#~ "roudix.desktop.type (roudix.desktop.forceCinnamonOnLegacyGpu = false, "
+#~ "чтобы отключить это)"
 
 #~ msgid "NVIDIA — open-source driver (nouveau, GeForce 8 to Fermi)"
 #~ msgstr ""
