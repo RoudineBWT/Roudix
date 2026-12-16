@@ -1862,3 +1862,18 @@ msgstr "Tela com as pastas laranja do Roudix"
 
 msgid "Icon themes to install"
 msgstr "Temas de ícones a instalar"
+
+msgid "Changing the desktop is applied at the next boot only: the new generation is prepared now, nothing changes until you restart."
+msgstr "A troca de ambiente só é aplicada na próxima inicialização: a nova geração é preparada agora e nada muda até você reiniciar."
+
+msgid "The new generation is ready. Restart now to apply your changes, or later — nothing changes until you restart."
+msgstr "A nova geração está pronta. Reinicie agora para aplicar as alterações, ou mais tarde — nada muda até você reiniciar."
+
+msgid "Later"
+msgstr "Mais tarde"
+
+msgid "Restart now?"
+msgstr "Reiniciar agora?"
+
+msgid "Restart Now"
+msgstr "Reiniciar agora"

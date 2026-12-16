@@ -1837,3 +1837,18 @@ msgstr "Roudix के नारंगी फ़ोल्डरों वाल�
 
 msgid "Icon themes to install"
 msgstr "इंस्टॉल करने के लिए आइकन थीम"
+
+msgid "Changing the desktop is applied at the next boot only: the new generation is prepared now, nothing changes until you restart."
+msgstr "डेस्कटॉप बदलना केवल अगले बूट पर लागू होता है: नई जनरेशन अभी तैयार की जाती है, रीस्टार्ट करने तक कुछ नहीं बदलता।"
+
+msgid "The new generation is ready. Restart now to apply your changes, or later — nothing changes until you restart."
+msgstr "नई जनरेशन तैयार है। बदलाव लागू करने के लिए अभी रीस्टार्ट करें, या बाद में — रीस्टार्ट करने तक कुछ नहीं बदलता।"
+
+msgid "Later"
+msgstr "बाद में"
+
+msgid "Restart now?"
+msgstr "अभी रीस्टार्ट करें?"
+
+msgid "Restart Now"
+msgstr "अभी रीस्टार्ट करें"

@@ -1437,3 +1437,18 @@ msgstr "Tela avec les dossiers orange de Roudix"
 
 msgid "Icon themes to install"
 msgstr "Thèmes d'icônes à installer"
+
+msgid "Changing the desktop is applied at the next boot only: the new generation is prepared now, nothing changes until you restart."
+msgstr "Le changement de bureau ne s'applique qu'au prochain démarrage : la nouvelle génération est préparée maintenant, rien ne change tant que tu n'as pas redémarré."
+
+msgid "The new generation is ready. Restart now to apply your changes, or later — nothing changes until you restart."
+msgstr "La nouvelle génération est prête. Redémarre maintenant pour appliquer tes changements, ou plus tard : rien ne change avant le redémarrage."
+
+msgid "Later"
+msgstr "Plus tard"
+
+msgid "Restart now?"
+msgstr "Redémarrer maintenant ?"
+
+msgid "Restart Now"
+msgstr "Redémarrer maintenant"

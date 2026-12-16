@@ -1715,3 +1715,18 @@ msgstr "带 Roudix 橙色文件夹的 Tela"
 
 msgid "Icon themes to install"
 msgstr "要安装的图标主题"
+
+msgid "Changing the desktop is applied at the next boot only: the new generation is prepared now, nothing changes until you restart."
+msgstr "更换桌面仅在下次启动时生效：现在准备新的系统版本，重启之前不会有任何变化。"
+
+msgid "The new generation is ready. Restart now to apply your changes, or later — nothing changes until you restart."
+msgstr "新的系统版本已就绪。立即重启以应用更改，或稍后重启——重启之前不会有任何变化。"
+
+msgid "Later"
+msgstr "稍后"
+
+msgid "Restart now?"
+msgstr "现在重启吗？"
+
+msgid "Restart Now"
+msgstr "立即重启"

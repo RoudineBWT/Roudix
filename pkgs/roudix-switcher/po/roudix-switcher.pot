@@ -2100,6 +2100,12 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid ""
+"Changing the desktop is applied at the next boot only: the new generation is "
+"prepared now, nothing changes until you restart."
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
 "Apply now switches your running session immediately (a few things, like the "
 "desktop/shell, only fully take effect after you log out). Apply at next boot "
 "just prepares the new generation — nothing changes until you restart."
@@ -2299,6 +2305,29 @@ msgid "No issues currently reported."
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Restart now?"
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
+"The new generation is ready. Restart now to apply your changes, or later — "
+"nothing changes until you restart."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Later"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Restart Now"
+msgstr ""
+
+#: roudix-switcher.py
+#, python-brace-format
+msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Running"
 msgstr ""
 
@@ -2365,9 +2394,4 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid "✗ Unexpected error: {e}"
-msgstr ""
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr ""

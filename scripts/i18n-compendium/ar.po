@@ -1815,3 +1815,18 @@ msgstr "Tela بمجلدات Roudix البرتقالية"
 
 msgid "Icon themes to install"
 msgstr "سمات الأيقونات المراد تثبيتها"
+
+msgid "Changing the desktop is applied at the next boot only: the new generation is prepared now, nothing changes until you restart."
+msgstr "لا يُطبَّق تغيير سطح المكتب إلا عند الإقلاع التالي: يُجهَّز الجيل الجديد الآن، ولا يتغير شيء حتى تعيد التشغيل."
+
+msgid "The new generation is ready. Restart now to apply your changes, or later — nothing changes until you restart."
+msgstr "الجيل الجديد جاهز. أعد التشغيل الآن لتطبيق تغييراتك، أو لاحقًا — لا يتغير شيء حتى تعيد التشغيل."
+
+msgid "Later"
+msgstr "لاحقًا"
+
+msgid "Restart now?"
+msgstr "إعادة التشغيل الآن؟"
+
+msgid "Restart Now"
+msgstr "إعادة التشغيل الآن"

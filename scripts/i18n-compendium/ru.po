@@ -1854,3 +1854,18 @@ msgstr "Tela с оранжевыми папками Roudix"
 
 msgid "Icon themes to install"
 msgstr "Темы значков для установки"
+
+msgid "Changing the desktop is applied at the next boot only: the new generation is prepared now, nothing changes until you restart."
+msgstr "Смена рабочего стола применяется только при следующей загрузке: новое поколение готовится сейчас, и до перезагрузки ничего не изменится."
+
+msgid "The new generation is ready. Restart now to apply your changes, or later — nothing changes until you restart."
+msgstr "Новое поколение готово. Перезагрузитесь сейчас, чтобы применить изменения, или позже — до перезагрузки ничего не изменится."
+
+msgid "Later"
+msgstr "Позже"
+
+msgid "Restart now?"
+msgstr "Перезагрузить сейчас?"
+
+msgid "Restart Now"
+msgstr "Перезагрузить сейчас"

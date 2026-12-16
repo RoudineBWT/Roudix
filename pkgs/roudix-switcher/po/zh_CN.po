@@ -2123,6 +2123,12 @@ msgstr "应用更改？"
 
 #: roudix-switcher.py
 msgid ""
+"Changing the desktop is applied at the next boot only: the new generation is "
+"prepared now, nothing changes until you restart."
+msgstr "更换桌面仅在下次启动时生效：现在准备新的系统版本，重启之前不会有任何变化。"
+
+#: roudix-switcher.py
+msgid ""
 "Apply now switches your running session immediately (a few things, like the "
 "desktop/shell, only fully take effect after you log out). Apply at next boot "
 "just prepares the new generation — nothing changes until you restart."
@@ -2324,6 +2330,29 @@ msgid "No issues currently reported."
 msgstr "目前没有已报告的问题。"
 
 #: roudix-switcher.py
+msgid "Restart now?"
+msgstr "现在重启吗？"
+
+#: roudix-switcher.py
+msgid ""
+"The new generation is ready. Restart now to apply your changes, or later — "
+"nothing changes until you restart."
+msgstr "新的系统版本已就绪。立即重启以应用更改，或稍后重启——重启之前不会有任何变化。"
+
+#: roudix-switcher.py
+msgid "Later"
+msgstr "稍后"
+
+#: roudix-switcher.py
+msgid "Restart Now"
+msgstr "立即重启"
+
+#: roudix-switcher.py
+#, python-brace-format
+msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
+msgstr "<span color='red'>✗ 意外错误：{markup_escape_text}</span>"
+
+#: roudix-switcher.py
 msgid "Running"
 msgstr "运行中"
 
@@ -2393,11 +2422,6 @@ msgstr ""
 #, python-brace-format
 msgid "✗ Unexpected error: {e}"
 msgstr "✗ 意外错误：{e}"
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
-msgstr "<span color='red'>✗ 意外错误：{markup_escape_text}</span>"
 
 #~ msgid ""
 #~ "This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is "
