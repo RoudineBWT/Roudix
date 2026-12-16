@@ -963,6 +963,7 @@ SPICETIFY_TOGGLES = [
 ZEN_TWEAKS = [
     {"id": "tweaks",              "name": tr("Roudix Zen tweaks (user.js + policies.json)"),     "key": "roudix.zen.tweaks.enable",              "default": False},
     {"id": "performance",         "name": tr("Performance (HW decoding, GPU, caches)"),          "key": "roudix.zen.tweaks.performance",         "default": True},
+    {"id": "lowMemory",           "name": tr("Low memory (smaller caches, fewer processes)"),    "key": "roudix.zen.tweaks.lowMemory",           "default": False},
     {"id": "privacy",             "name": tr("Privacy (no telemetry or Mozilla extras)"),        "key": "roudix.zen.tweaks.privacy",             "default": True},
     {"id": "disableSafeBrowsing", "name": tr("Disable Google Safe Browsing"),                    "key": "roudix.zen.tweaks.disableSafeBrowsing", "default": True},
     {"id": "ui",                  "name": tr("UI (smooth scrolling, masonry)"),                  "key": "roudix.zen.tweaks.ui",                  "default": True},

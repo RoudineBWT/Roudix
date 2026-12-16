@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **Zen · low memory** · new `roudix.zen.tweaks.lowMemory` (off by default, also a toggle in `roudix-switcher`): a lighter-on-RAM set of prefs applied on top of `performance` (256 MiB memory cache instead of 1 GiB, smaller media and canvas caches, disk cache back on, 4 content processes, 2 back/forward pages). `performance` itself is unchanged.
+
 ---
 
 ## [2026.12.15] - 2026-12-15

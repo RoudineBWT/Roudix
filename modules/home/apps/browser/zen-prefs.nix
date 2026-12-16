@@ -65,6 +65,27 @@
     ];
   };
 
+  # ── lowMemory — roudix.zen.tweaks.lowMemory ────────────────────────
+  # Opt-in, meant to be stacked on top of `performance` (browser.nix applies
+  # it right after, and the later category wins on a duplicate name): it swaps
+  # the 1 GB / 3 GB RAM caches for small ones and gives the cache back to the
+  # disk, at the cost of some responsiveness. Units: *.capacity and
+  # *_cache_max_size / *_limit_kb are in KiB.
+  lowMemory = {
+    prefs = {
+      "browser.cache.disk.enable" = true; # performance turns it off
+      "browser.cache.memory.capacity" = 262144; # 256 MiB (performance: 1 GiB)
+      "media.memory_cache_max_size" = 65536; # 64 MiB (performance: 1 GiB)
+      "media.memory_caches_combined_limit_kb" = 524288; # 512 MiB (performance: 3 GiB)
+      "gfx.canvas.accelerated.cache-size" = 512; # performance: 4096
+      "gfx.canvas.accelerated.cache-items" = 4096; # performance: 32768
+      "dom.ipc.processCount" = 4; # fewer content processes
+      "browser.sessionhistory.max_total_viewers" = 2; # back/forward cache: 2 pages kept alive
+    };
+    locked = [
+    ];
+  };
+
   # ── privacy — roudix.zen.tweaks.privacy (debloat + telemetry + hardening) ──
   privacy = {
     prefs = {

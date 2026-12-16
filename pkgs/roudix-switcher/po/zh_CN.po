@@ -846,6 +846,10 @@ msgid "Performance (HW decoding, GPU, caches)"
 msgstr "性能（硬件解码、GPU、缓存）"
 
 #: roudix-switcher.py
+msgid "Low memory (smaller caches, fewer processes)"
+msgstr "低内存（更小的缓存、更少的进程）"
+
+#: roudix-switcher.py
 msgid "Privacy (no telemetry or Mozilla extras)"
 msgstr "隐私（无遥测，无 Mozilla 附加功能）"
 

@@ -134,6 +134,21 @@ in {
         '';
       };
 
+      lowMemory = lib.mkOption {
+        type    = lib.types.bool;
+        default = false;
+        description = ''
+          Makes Zen less hungry for RAM, at the cost of some responsiveness:
+          memory cache 256 MiB (instead of 1 GiB), media caches 64 MiB / 512 MiB
+          combined (instead of 1 GiB / 3 GiB), smaller canvas caches, disk
+          cache back on, 4 content processes, 2 pages kept for back/forward.
+          Applied right after `performance` and overrides its cache sizes, so
+          it is meant to be combined with it. To check the gain, compare
+          about:memory before and after with the same tabs open: if it is
+          small, the cause is more likely the uBlock lists or extensions.
+        '';
+      };
+
       privacy = lib.mkOption {
         type    = lib.types.bool;
         default = true;

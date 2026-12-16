@@ -32,6 +32,8 @@ SLIDES = [
     ("kde-plasma.png", "KDE Plasma"),
     ("cosmic.png", "COSMIC"),
     ("cinnamon.png", "Cinnamon"),
+    ("xfce-classic.png", "Xfce · Classic"),
+    ("xfce-roudix.png", "Xfce · Roudix"),
 ]
 
 W, H = 1600, 900          # image area (16:9)

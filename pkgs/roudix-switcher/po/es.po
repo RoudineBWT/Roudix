@@ -890,6 +890,10 @@ msgid "Performance (HW decoding, GPU, caches)"
 msgstr "Rendimiento (decodificación por hardware, GPU, cachés)"
 
 #: roudix-switcher.py
+msgid "Low memory (smaller caches, fewer processes)"
+msgstr "Poca memoria (cachés más pequeñas, menos procesos)"
+
+#: roudix-switcher.py
 msgid "Privacy (no telemetry or Mozilla extras)"
 msgstr "Privacidad (sin telemetría ni extras de Mozilla)"
 
