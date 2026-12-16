@@ -5387,22 +5387,37 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         dialog = Adw.AlertDialog()
         dialog.set_heading(tr("Apply changes?"))
-        dialog.set_body(
-            f"{body_changes}\n\n"
-            + tr("Apply now switches your running session immediately (a few things, "
-                "like the desktop/shell, only fully take effect after you log out). "
-                "Apply at next boot just prepares the new generation — nothing "
-                "changes until you restart.")
-        )
+        if de_changed:
+            # Changing the desktop environment is never applied live: swapping
+            # the display manager / compositor under a running session is what
+            # breaks it. Force `nh os boot`; everything else stays `nh os switch`.
+            dialog.set_body(
+                f"{body_changes}\n\n"
+                + tr("Changing the desktop is applied at the next boot only: the new "
+                    "generation is prepared now, nothing changes until you restart.")
+            )
+        else:
+            dialog.set_body(
+                f"{body_changes}\n\n"
+                + tr("Apply now switches your running session immediately (a few things, "
+                    "like the desktop/shell, only fully take effect after you log out). "
+                    "Apply at next boot just prepares the new generation — nothing "
+                    "changes until you restart.")
+            )
         # body_changes contains Pango markup (<b>...</b>) to highlight the
         # values that change — without this, AlertDialog would display the
         # tags literally instead of interpreting them.
         dialog.set_body_use_markup(True)
         dialog.add_response("cancel", tr("Cancel"))
         dialog.add_response("boot", tr("Apply at Next Boot"))
-        dialog.add_response("switch", tr("Apply Now"))
-        dialog.set_response_appearance("switch", Adw.ResponseAppearance.SUGGESTED)
-        dialog.set_default_response("switch")
+        if de_changed:
+            # Desktop change: "Apply Now" is not offered, boot is the only way.
+            dialog.set_response_appearance("boot", Adw.ResponseAppearance.SUGGESTED)
+            dialog.set_default_response("boot")
+        else:
+            dialog.add_response("switch", tr("Apply Now"))
+            dialog.set_response_appearance("switch", Adw.ResponseAppearance.SUGGESTED)
+            dialog.set_default_response("switch")
         dialog.set_close_response("cancel")
         dialog.connect("response", self.on_confirm_response, pending)
         dialog.present(self)
@@ -5412,6 +5427,8 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             log.info("User cancelled the rebuild dialog.")
             return
         mode = response  # "boot" (next reboot) or "switch" (right now)
+        if pending["de_changed"]:
+            mode = "boot"  # desktop change: always `nh os boot`, never a live switch
 
         if pending["de_changed"]:
             result = set_de(pending["new_de"])
@@ -5779,6 +5796,35 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         import threading
         threading.Thread(target=self.run_rebuild, args=(mode,), daemon=True).start()
 
+    def _offer_reboot(self):
+        """After a successful `nh os boot`: offer to restart right away."""
+        dialog = Adw.AlertDialog()
+        dialog.set_heading(tr("Restart now?"))
+        dialog.set_body(tr("The new generation is ready. Restart now to apply your changes, "
+                           "or later — nothing changes until you restart."))
+        dialog.add_response("later", tr("Later"))
+        dialog.add_response("reboot", tr("Restart Now"))
+        dialog.set_response_appearance("reboot", Adw.ResponseAppearance.SUGGESTED)
+        dialog.set_default_response("reboot")
+        dialog.set_close_response("later")
+        dialog.connect("response", self._on_reboot_response)
+        dialog.present(self)
+        return False  # one-shot for GLib.idle_add
+
+    def _on_reboot_response(self, dialog, response):
+        if response != "reboot":
+            log.info("User postponed the reboot.")
+            return
+        log.info("User asked to restart now.")
+        try:
+            subprocess.Popen(["systemctl", "reboot"])
+        except Exception as e:
+            log.exception("Could not start the reboot.")
+            self.status.set_markup(
+                tr("<span color='red'>✗ Unexpected error: {markup_escape_text}</span>")
+                .format(markup_escape_text=GLib.markup_escape_text(str(e)))
+            )
+
     def run_rebuild(self, mode: str = "boot"):
         try:
             cmd_str = (
@@ -5863,6 +5909,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                     self.status.set_markup,
                     tr("<span color='green'>✓ Done! Reboot to apply changes.</span>"),
                 )
+                GLib.idle_add(self._offer_reboot)
             GLib.idle_add(self._stop_progress)
 
         except subprocess.CalledProcessError as e:
