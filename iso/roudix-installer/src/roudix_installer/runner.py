@@ -632,6 +632,10 @@ class InstallRunner:
             "--accept-flake-config", "--no-write-lock-file",
         ])
         self.log(tr("✓ Roudix is built. Reboot to start it; your previous system stays in the boot menu."))
+        if config_gen._hibernation_swapfile(s):
+            self.log(tr("Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the number in "
+                        "roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), then rebuild "
+                        "once more and reboot.").format(hostname=host))
 
     # ── Install ───────────────────────────────────────────────────────────
 

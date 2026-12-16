@@ -1877,3 +1877,18 @@ msgstr "Reiniciar agora?"
 
 msgid "Restart Now"
 msgstr "Reiniciar agora"
+
+msgid "Hibernation (swap file)"
+msgstr "Hibernação (arquivo swap)"
+
+msgid "Creates a swap file as big as your RAM to hold the hibernation image. It takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and rebuild."
+msgstr "Cria um arquivo swap do tamanho da sua RAM para guardar a imagem de hibernação. São dois passos: após a reinicialização, execute `sudo roudix-hibernation offset`, coloque o número em roudix.boot.hibernation.swapFile.resumeOffset (local.nix) e reconstrua."
+
+msgid "Hibernation"
+msgstr "Hibernação"
+
+msgid "swap file ({size} GiB)"
+msgstr "arquivo swap ({size} GiB)"
+
+msgid "Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), then rebuild once more and reboot."
+msgstr "Hibernação: após a reinicialização, execute `sudo roudix-hibernation offset`, coloque o número em roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), reconstrua mais uma vez e reinicie."

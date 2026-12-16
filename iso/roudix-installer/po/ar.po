@@ -2796,3 +2796,38 @@ msgstr "أُلغي — لم يتم تغيير أي شيء."
 #~ msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
 #~ msgstr ""
 #~ "بطاقة NVIDIA: وحدات NVIDIA الموقّعة من Bazzite هي الوحيدة التي جرى اختبارها"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Hibernation (swap file)"
+msgstr "السبات (ملف swap)"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid ""
+"Creates a swap file as big as your RAM to hold the hibernation image. It "
+"takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put "
+"the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and "
+"rebuild."
+msgstr ""
+"ينشئ ملف swap بحجم ذاكرة RAM لديك ليحتفظ بصورة السبات. يتم ذلك على خطوتين: "
+"بعد إعادة التشغيل شغّل `sudo roudix-hibernation offset`، وضع الرقم الناتج في "
+"roudix.boot.hibernation.swapFile.resumeOffset (local.nix) ثم أعد البناء."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the "
+"number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/"
+"local.nix), then rebuild once more and reboot."
+msgstr ""
+"السبات: بعد إعادة التشغيل شغّل `sudo roudix-hibernation offset`، وضع الرقم "
+"الناتج في roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/"
+"local.nix)، ثم أعد البناء مرة أخرى وأعد التشغيل."
+
+#: src/roudix_installer/summary_rows.py
+msgid "Hibernation"
+msgstr "السبات"
+
+#: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid "swap file ({size} GiB)"
+msgstr "ملف swap ({size} GiB)"

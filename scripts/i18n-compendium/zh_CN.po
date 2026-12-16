@@ -1730,3 +1730,18 @@ msgstr "现在重启吗？"
 
 msgid "Restart Now"
 msgstr "立即重启"
+
+msgid "Hibernation (swap file)"
+msgstr "休眠（swap 文件）"
+
+msgid "Creates a swap file as big as your RAM to hold the hibernation image. It takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and rebuild."
+msgstr "创建一个与内存（RAM）同样大小的 swap 文件，用来存放休眠映像。需要两步：重启后运行 `sudo roudix-hibernation offset`，把得到的数字填入 roudix.boot.hibernation.swapFile.resumeOffset（local.nix），然后重新构建。"
+
+msgid "Hibernation"
+msgstr "休眠"
+
+msgid "swap file ({size} GiB)"
+msgstr "swap 文件（{size} GiB）"
+
+msgid "Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), then rebuild once more and reboot."
+msgstr "休眠：重启后运行 `sudo roudix-hibernation offset`，把得到的数字填入 roudix.boot.hibernation.swapFile.resumeOffset（hosts/{hostname}/local.nix），再重新构建一次并重启。"

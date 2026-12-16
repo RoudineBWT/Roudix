@@ -8,7 +8,7 @@ import re
 import shutil
 from pathlib import Path
 
-from roudix_installer import multiboot
+from roudix_installer import multiboot, swap
 from roudix_installer.hardware_detect import detect_prime_bus_ids
 from roudix_installer.host_profile import FIXED, restore_fixed_lines
 from roudix_installer.state import (
@@ -79,6 +79,18 @@ def _set_bool_option(text: str, key: str, value: bool) -> str:
     def repl(m):
         indent, _hash, assign, _old, tail = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5)
         return f'{indent}{assign}{"true" if value else "false"}{tail}'
+
+    return pattern.sub(repl, text)
+
+
+def _set_int_option(text: str, key: str, value: int) -> str:
+    """Same idea as _set_bool_option but for a `key = 16;` number option that ships
+    commented-out in local.nix.example (e.g. roudix.boot.hibernation.swapFile.size)."""
+    pattern = re.compile(rf'^(\s*)(#\s*)?({re.escape(key)}\s*=\s*)\d+(.*)$', re.MULTILINE)
+
+    def repl(m):
+        indent, _hash, assign, tail = m.group(1), m.group(2), m.group(3), m.group(4)
+        return f'{indent}{assign}{int(value)}{tail}'
 
     return pattern.sub(repl, text)
 
@@ -224,18 +236,39 @@ def _hibernation(state: InstallState) -> bool:
     return True
 
 
-def _ensure_bool_line(text: str, key: str, value: bool) -> str:
-    """_set_bool_option is a silent no-op when the line is missing from the host's
+def _ensure_line(text: str, key: str, literal: str, comment: str) -> str:
+    """_set_*_option is a silent no-op when the line is missing from the host's
     local.nix.example (a profile that does not list it, an example older than the option).
-    For hibernation that would mean a swap partition nobody resumes from, so add the line
+    For hibernation that would mean a swap nobody resumes from, so add the line
     after the bootloader one (last resort: at the end — a bare option line is valid in a module)."""
     if re.search(rf"^[ \t]*#?[ \t]*{re.escape(key)}[ \t]*=", text, re.M):
         return text
-    line = f"  {key} = {'true' if value else 'false'};  # suspend-to-disk: swap partition >= RAM, set by the installer\n"
+    line = f"  {key} = {literal};  # {comment}\n"
     pattern = re.compile(r"^([ \t]*roudix\.boot\.bootloader[ \t]*=[^\n]*\n)", re.M)
     if pattern.search(text):
         return pattern.sub(lambda m: m.group(1) + line, text, count=1)
     return text.rstrip("\n") + "\n" + line
+
+
+def _ensure_bool_line(text: str, key: str, value: bool) -> str:
+    return _ensure_line(text, key, "true" if value else "false",
+                        "suspend-to-disk: swap partition >= RAM, set by the installer")
+
+
+_SWAPFILE_ENABLE_KEY = "roudix.boot.hibernation.swapFile.enable"
+_SWAPFILE_SIZE_KEY = "roudix.boot.hibernation.swapFile.size"
+
+
+def _hibernation_swapfile(state: InstallState) -> bool:
+    """Hibernation into a swap FILE: only for an already-installed NixOS (a fresh install makes
+    a swap partition instead, see _hibernation) and only when the user switched it on."""
+    return state.mode == "existing" and state.hibernation_swapfile
+
+
+def _swapfile_gb(state: InstallState) -> int:
+    """swapFile.size in GiB: what the state says, else the RAM rounded up (the image can
+    approach the whole RAM, see swap.hibernation_swap_gb)."""
+    return state.hibernation_swapfile_gb or swap.hibernation_swap_gb(swap.read_meminfo()[0])
 
 
 def _patch_hardware(state: InstallState, t: str) -> str:
@@ -285,9 +318,15 @@ def _patch_boot_target(state: InstallState, t: str) -> str:
     """Where the bootloader goes on THIS machine: the BIOS disk, and the hibernation swap."""
     t = _sub_string(t, _BIOS_KEY, _bios_device(state))
     t = _ensure_bios_line(t, _bios_device(state))
-    if _hibernation(state):
+    if _hibernation(state) or _hibernation_swapfile(state):
         t = _set_bool_option(t, _HIBERNATION_KEY, True)
         t = _ensure_bool_line(t, _HIBERNATION_KEY, True)
+    if _hibernation_swapfile(state):
+        gb = _swapfile_gb(state)
+        t = _set_bool_option(t, _SWAPFILE_ENABLE_KEY, True)
+        t = _ensure_line(t, _SWAPFILE_ENABLE_KEY, "true", "hibernation image in a swap file, set by the installer")
+        t = _set_int_option(t, _SWAPFILE_SIZE_KEY, gb)
+        t = _ensure_line(t, _SWAPFILE_SIZE_KEY, str(gb), "GiB, at least your RAM")
     return t
 
 
@@ -461,8 +500,10 @@ def _expected_values(state: InstallState) -> list:
     }
     # only the options patch_local_nix() actually writes (they ship commented
     # out in local.nix.example, so an unwritten one would not match)
-    if _hibernation(state):
+    if _hibernation(state) or _hibernation_swapfile(state):
         bools[_HIBERNATION_KEY] = True
+    if _hibernation_swapfile(state):
+        bools[_SWAPFILE_ENABLE_KEY] = True
     if state.mesa_use_git:
         strings["roudix.mesa.gitSource"] = state.mesa_git_source
     if state.gpu == "nvidia":
@@ -478,6 +519,8 @@ def _expected_values(state: InstallState) -> list:
     out = [(k, "str", v) for k, v in strings.items()]
     out += [(k, "bool", v) for k, v in bools.items()]
     out.append(("roudix.browsers", "list1", state.browser))
+    if _hibernation_swapfile(state):
+        out.append((_SWAPFILE_SIZE_KEY, "int", _swapfile_gb(state)))
     return out
 
 
@@ -499,6 +542,8 @@ def verify_local_nix(state: InstallState, example_text: str, result_text: str) -
             rhs = f'"{re.escape(value)}"'
         elif kind == "bool":
             rhs = "true" if value else "false"
+        elif kind == "int":
+            rhs = str(int(value))
         else:  # list1 — "none" / "" -> []
             rhs = r"\[\]" if value in ("", "none") else rf'\["{re.escape(value)}"\]'
         if not re.search(rf"^[ \t]*#?[ \t]*{re.escape(key)}[ \t]*=[ \t]*{rhs}", result_text, re.M):

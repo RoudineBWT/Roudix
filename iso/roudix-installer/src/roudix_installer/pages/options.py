@@ -1,6 +1,6 @@
 from gi.repository import Adw, Gtk
 
-from roudix_installer import existing_nixos, geo_detect, host_defaults, host_profile, multiboot
+from roudix_installer import existing_nixos, geo_detect, hibernation, host_defaults, host_profile, multiboot
 from roudix_installer.state import (
     GAMING_MODE_DESKTOPS, LEGACY_KERNEL, WAYLAND_POOR_DESKTOP, X11_DESKTOPS, valid_username, wayland_poor_gpu,
 )
@@ -686,6 +686,17 @@ class OptionsPage(Adw.NavigationPage):
         )
         extra_group.add(self.eac_vendor_row)
 
+        # Hibernation into a swap FILE: only for an already-installed NixOS (a fresh install makes a
+        # swap partition with the disk page's switch) that has no swap partition yet.
+        self.hibernation_swapfile_row = Adw.SwitchRow(title=tr("Hibernation (swap file)"))
+        self.hibernation_swapfile_row.set_subtitle(
+            tr("Creates a swap file as big as your RAM to hold the hibernation image. It takes two "
+               "steps: after the reboot, run `sudo roudix-hibernation offset`, put the number in "
+               "roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and rebuild.")
+        )
+        self.hibernation_swapfile_row.set_active(state.hibernation_swapfile)
+        extra_group.add(self.hibernation_swapfile_row)
+
         # Other systems found in the firmware boot menu (EFI NVRAM), offered to Limine.
         # Same detection as the terminal wizard (multiboot.py); nothing is shown when
         # there is nothing to offer (BIOS boot, no efibootmgr, only Roudix installed).
@@ -1032,6 +1043,7 @@ class OptionsPage(Adw.NavigationPage):
         "boot_resolution_row": ["roudix.boot.menuResolution"],
         "secure_boot_row": ["roudix.boot.secureBoot.enable"],
         "eac_row": ["roudix.boot.eac.enable"], "eac_vendor_row": ["roudix.boot.eac.vendor"],
+        "hibernation_swapfile_row": ["roudix.boot.hibernation.swapFile.enable"],
         "matrix_row": ["roudix.matrixClient"], "discord_row": ["roudix.discord"],
         "telegram_row": ["roudix.telegram"], "video_player_row": ["roudix.videoPlayer"],
         "torrent_client_row": ["roudix.torrentClient"], "music_player_row": ["roudix.musicPlayer"],
@@ -1065,7 +1077,7 @@ class OptionsPage(Adw.NavigationPage):
         "desktop_group": ["desktop_row", "shell_row", "latest_de_row", "latest_shell_row", "latest_note", "default_shell_row", "terminal_row", "file_manager_row", "editor_row", "desktop_integration_row"],
         "sys_group": ["vm_guest_row", "gaming_row", "ananicy_row", "millennium_row", "gamescope_session_row", "gamescope_autostart_row", "mesa_git_row", "mesa_git_source_row", "timezone_row", "locale_row", "keymap_row", "gfx_keyboard_row"],
         "rgb_group": ["rgb_row", "memory_rgb_row", "memory_type_row", "memory_smbus_row", "memory_sku_row"],
-        "extra_group": ["gta_fix_row", "flatpak_row", "virt_row", "autoupdate_row", "autoupdate_interval_row", "branch_row", "bootloader_row", "plymouth_row", "boot_aspect_row", "boot_resolution_row", "secure_boot_row", "eac_row", "eac_vendor_row", "matrix_row", "discord_row", "telegram_row", "video_player_row", "torrent_client_row", "music_player_row", "mail_client_row", "password_manager_row", "office_row", "office_dictionaries_row", "printing_enable_row", "printing_scanners_row", "vpn_openvpn_row", "waydroid_row"],
+        "extra_group": ["gta_fix_row", "flatpak_row", "virt_row", "autoupdate_row", "autoupdate_interval_row", "branch_row", "bootloader_row", "plymouth_row", "boot_aspect_row", "boot_resolution_row", "secure_boot_row", "eac_row", "eac_vendor_row", "hibernation_swapfile_row", "matrix_row", "discord_row", "telegram_row", "video_player_row", "torrent_client_row", "music_player_row", "mail_client_row", "password_manager_row", "office_row", "office_dictionaries_row", "printing_enable_row", "printing_scanners_row", "vpn_openvpn_row", "waydroid_row"],
         "apps_group": ["app_gimp_row", "app_inkscape_row", "spicetify_theme_row", "spicetify_color_scheme_row", "spicetify_adblock_row", "spicetify_hide_podcasts_row", "spicetify_marketplace_row", "app_songrec_row", "app_easyeffects_row", "app_signal_row", "app_zapzap_row", "app_fluxer_row", "app_fluxer_channel_row", "app_cressida_row"],
         "cc_group": ["content_creation_row", "obs_row", "video_editor_row", "virtual_camera_row", "chatterino_row"],
     }
@@ -1187,6 +1199,10 @@ class OptionsPage(Adw.NavigationPage):
         self.secure_boot_row.set_visible(not bios)
         self.eac_row.set_visible(limine and not bios)
         self.eac_vendor_row.set_visible(limine and not bios and self.eac_row.get_active())
+        # Swap file for hibernation: converting an installed NixOS that has no swap partition yet.
+        if self._existing and not hasattr(self, "_disk_swap"):
+            self._disk_swap = hibernation.has_disk_swap()
+        self.hibernation_swapfile_row.set_visible(self._existing and not getattr(self, "_disk_swap", False))
         # Both vendors sign NVIDIA modules; openSUSE only the open ones (Turing and newer).
         nvidia = self._selected_value(self.gpu_row) == "nvidia"
         self.eac_vendor_row.set_subtitle(
@@ -1610,6 +1626,8 @@ class OptionsPage(Adw.NavigationPage):
         # Hidden (so never wanted) in legacy BIOS mode, whatever the host defaults say.
         s.secure_boot = self.secure_boot_row.get_active() and not is_bios_boot()
         s.eac_enable = self.eac_row.get_active() and not is_bios_boot()
+        # Only offered (visible) when converting an installed NixOS without a swap partition.
+        s.hibernation_swapfile = self.hibernation_swapfile_row.get_active() and self.hibernation_swapfile_row.get_visible()
         s.eac_vendor = self._selected_value(self.eac_vendor_row)
         # Only the entries actually on offer (Limine, UEFI, not hidden by the profile).
         s.other_os = [tuple(entry) for entry, row in self.other_os_rows

@@ -1,7 +1,9 @@
 """Hibernation next to zram: sizing, hardware-configuration patch, local.nix."""
+import re
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -124,6 +126,66 @@ class LocalNix(unittest.TestCase):
         s.disk.hibernation = True
         out = config_gen.patch_local_nix(s, self.example)
         self.assertNotIn("roudix.boot.hibernation.enable", config_gen.verify_local_nix(s, self.example, out))
+
+
+class SwapFileOnInstalledNixos(unittest.TestCase):
+    """The installer's "Hibernation (swap file)" answer, for a NixOS that is already installed."""
+
+    def setUp(self):
+        self.example = (ROOT / "hosts/roudix/local.nix.example").read_text()
+
+    def state(self, **kw):
+        return InstallState(mode=kw.pop("mode", "existing"), **kw)
+
+    def test_writes_the_three_lines_and_leaves_the_offset_alone(self):
+        s = self.state(hibernation_swapfile=True, hibernation_swapfile_gb=24)
+        out = config_gen.patch_local_nix(s, self.example)
+        self.assertRegex(out, r"(?m)^\s*roudix\.boot\.hibernation\.enable\s*=\s*true;")
+        self.assertRegex(out, r"(?m)^\s*roudix\.boot\.hibernation\.swapFile\.enable\s*=\s*true;")
+        self.assertRegex(out, r"(?m)^\s*roudix\.boot\.hibernation\.swapFile\.size\s*=\s*24;")
+        # unknown until the file exists: the user fills it in after `roudix-hibernation offset`
+        self.assertRegex(out, r"(?m)^\s*#\s*roudix\.boot\.hibernation\.swapFile\.resumeOffset")
+
+    def test_size_defaults_to_the_ram_rounded_up(self):
+        s = self.state(hibernation_swapfile=True)
+        with mock.patch.object(swap, "read_meminfo", return_value=(int(15.4 * KIB_GIB), 0)):
+            out = config_gen.patch_local_nix(s, self.example)
+        self.assertRegex(out, r"(?m)^\s*roudix\.boot\.hibernation\.swapFile\.size\s*=\s*16;")
+
+    def test_off_by_default(self):
+        out = config_gen.patch_local_nix(self.state(), self.example)
+        self.assertNotRegex(out, r"(?m)^\s*roudix\.boot\.hibernation\.swapFile\.enable\s*=\s*true")
+        self.assertNotRegex(out, r"(?m)^\s*roudix\.boot\.hibernation\.enable\s*=\s*true")
+
+    def test_a_fresh_install_uses_a_partition_never_the_file(self):
+        out = config_gen.patch_local_nix(self.state(mode="fresh", hibernation_swapfile=True), self.example)
+        self.assertNotRegex(out, r"(?m)^\s*roudix\.boot\.hibernation\.swapFile\.enable\s*=\s*true")
+
+    def test_profile_without_the_lines_gets_them_added(self):
+        bare = "\n".join(l for l in self.example.splitlines() if "roudix.boot.hibernation" not in l) + "\n"
+        s = self.state(hibernation_swapfile=True, hibernation_swapfile_gb=8)
+        out = config_gen.patch_local_nix(s, bare)
+        for key, value in (("enable", "true"), ("swapFile.enable", "true"), ("swapFile.size", "8")):
+            self.assertRegex(out, rf"(?m)^\s*roudix\.boot\.hibernation\.{re.escape(key)}\s*=\s*{value};")
+
+    def test_verification_sees_it_and_flags_a_miss(self):
+        s = self.state(hibernation_swapfile=True, hibernation_swapfile_gb=16)
+        out = config_gen.patch_local_nix(s, self.example)
+        missing = config_gen.verify_local_nix(s, self.example, out)
+        for key in ("roudix.boot.hibernation.swapFile.enable", "roudix.boot.hibernation.swapFile.size"):
+            self.assertNotIn(key, missing)
+        broken = out.replace("swapFile.size = 16;", "swapFile.size = 4;")
+        self.assertIn("roudix.boot.hibernation.swapFile.size", config_gen.verify_local_nix(s, self.example, broken))
+
+
+class DiskSwapDetection(unittest.TestCase):
+    def test_partition_means_no_swap_file_needed(self):
+        self.assertTrue(hibernation.has_disk_swap(SWAPS))
+
+    def test_zram_and_files_do_not_count(self):
+        only_zram = "\n".join(SWAPS.splitlines()[:2]) + "\n"
+        self.assertFalse(hibernation.has_disk_swap(only_zram))
+        self.assertFalse(hibernation.has_disk_swap(only_zram + "/var/lib/swapfile  file\t\t4194304\t\t0\t\t-3\n"))
 
 
 if __name__ == "__main__":

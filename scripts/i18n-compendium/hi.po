@@ -1852,3 +1852,18 @@ msgstr "अभी रीस्टार्ट करें?"
 
 msgid "Restart Now"
 msgstr "अभी रीस्टार्ट करें"
+
+msgid "Hibernation (swap file)"
+msgstr "हाइबरनेशन (swap फ़ाइल)"
+
+msgid "Creates a swap file as big as your RAM to hold the hibernation image. It takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and rebuild."
+msgstr "हाइबरनेशन इमेज रखने के लिए आपकी RAM जितनी बड़ी swap फ़ाइल बनाता है। इसमें दो चरण हैं: रीबूट के बाद `sudo roudix-hibernation offset` चलाएँ, मिली संख्या को roudix.boot.hibernation.swapFile.resumeOffset (local.nix) में डालें और दोबारा रीबिल्ड करें।"
+
+msgid "Hibernation"
+msgstr "हाइबरनेशन"
+
+msgid "swap file ({size} GiB)"
+msgstr "swap फ़ाइल ({size} GiB)"
+
+msgid "Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), then rebuild once more and reboot."
+msgstr "हाइबरनेशन: रीबूट के बाद `sudo roudix-hibernation offset` चलाएँ, मिली संख्या को roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix) में डालें, फिर एक बार और रीबिल्ड करें और रीबूट करें।"

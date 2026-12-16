@@ -1855,3 +1855,18 @@ msgstr "Vitesse du pavé tactile"
 
 msgid "Not set in your config: the default applies."
 msgstr "Non défini dans ta config : la valeur par défaut s'applique."
+
+msgid "Hibernation (swap file)"
+msgstr "Hibernation (fichier swap)"
+
+msgid "Creates a swap file as big as your RAM to hold the hibernation image. It takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and rebuild."
+msgstr "Crée un fichier swap aussi grand que ta RAM pour stocker l'image d'hibernation. Cela se fait en deux étapes : après le redémarrage, lance `sudo roudix-hibernation offset`, mets le nombre obtenu dans roudix.boot.hibernation.swapFile.resumeOffset (local.nix) et reconstruis."
+
+msgid "Hibernation"
+msgstr "Hibernation"
+
+msgid "swap file ({size} GiB)"
+msgstr "fichier swap ({size} Gio)"
+
+msgid "Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), then rebuild once more and reboot."
+msgstr "Hibernation : après le redémarrage, lance `sudo roudix-hibernation offset`, mets le nombre obtenu dans roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), puis reconstruis une dernière fois et redémarre."

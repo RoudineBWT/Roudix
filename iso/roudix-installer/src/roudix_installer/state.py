@@ -259,6 +259,11 @@ class InstallState:
     secure_boot: bool = False        # roudix.boot.secureBoot.enable — sign the bootloader (Limine with sbctl, systemd-boot with lanzaboote; UEFI only). Keys are created at install, enrolling them in the firmware stays manual
     eac_enable: bool = False         # roudix.boot.eac.enable — separate "NixOS EAC" boot entry for EAC Linux v2 (experimental, Limine only)
     eac_vendor: str = "opensuse"     # roudix.boot.eac.vendor — opensuse | cachyos
+    # Already-installed NixOS only (nothing is partitioned for it): hibernate into a swap FILE
+    # (roudix.boot.hibernation.enable + swapFile.enable/size, written by config_gen.py). Needs a
+    # second rebuild once the file exists (its resume offset) — runner._run_existing says so.
+    hibernation_swapfile: bool = False
+    hibernation_swapfile_gb: int = 0  # swapFile.size in GiB; 0 = the RAM rounded up (swap.hibernation_swap_gb)
     plymouth_theme: str = "roudix"   # roudix.boot.plymouth.theme — roudix | roudix-spin | roudix-gradient | roudix-ember | roudix-panda | roudix-dots | roudix-orbit | roudix-sonar | roudix-light | none (= plymouth.enable false)
     matrix_client: str = "none"      # none | element | cinny
     discord: str = "none"            # roudix.discord — vencord | vanilla | vesktop | none

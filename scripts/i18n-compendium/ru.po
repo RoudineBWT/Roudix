@@ -1869,3 +1869,18 @@ msgstr "Перезагрузить сейчас?"
 
 msgid "Restart Now"
 msgstr "Перезагрузить сейчас"
+
+msgid "Hibernation (swap file)"
+msgstr "Гибернация (файл подкачки)"
+
+msgid "Creates a swap file as big as your RAM to hold the hibernation image. It takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and rebuild."
+msgstr "Создаёт файл подкачки размером с вашу RAM для хранения образа гибернации. Это делается в два шага: после перезагрузки выполните `sudo roudix-hibernation offset`, укажите полученное число в roudix.boot.hibernation.swapFile.resumeOffset (local.nix) и пересоберите систему."
+
+msgid "Hibernation"
+msgstr "Гибернация"
+
+msgid "swap file ({size} GiB)"
+msgstr "файл подкачки ({size} ГиБ)"
+
+msgid "Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), then rebuild once more and reboot."
+msgstr "Гибернация: после перезагрузки выполните `sudo roudix-hibernation offset`, укажите полученное число в roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), затем пересоберите систему ещё раз и перезагрузитесь."
