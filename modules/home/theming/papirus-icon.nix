@@ -2,6 +2,10 @@
 let
   papirusIconsOut = "${pkgs.papirus-icon-theme}/share/icons";
 
+  # Only when Papirus is the theme picked in roudix.iconTheme (compositors
+  # switch themes through roudix-switcher, nothing else is installed).
+  wanted = lib.toLower (osConfig.roudix.iconTheme or "papirus") == "papirus";
+
   # File-manager app icons recolored next to the folders (same list as
   # modules/system/desktop/icon-theme.nix): system-file-manager is Papirus'
   # 3-tab cabinet, org.kde.dolphin is the blue folder the Dolphin launcher uses.
@@ -105,7 +109,7 @@ let
 in
 {
   # Noctalia-based: only meaningful on the compositors (imported by all desktops).
-  config = lib.mkIf (builtins.elem osConfig.roudix.desktop.type [ "niri" "hyprland" "mangowc" "umbriel" ]) {
+  config = lib.mkIf (wanted && builtins.elem osConfig.roudix.desktop.type [ "niri" "hyprland" "mangowc" "umbriel" ]) {
     home.activation.papirusSyncRecolor = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       # Also regenerates themes built before the file-manager icons were added.
       [ -e "$HOME/.icons/Papirus-Dark-noctalia/48x48/apps/org.kde.dolphin.svg" ] || ${papirusSync}/bin/noctalia-papirus-sync || true

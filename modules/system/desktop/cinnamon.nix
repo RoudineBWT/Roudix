@@ -194,7 +194,6 @@ in
         Icon=roudix-logo
       '')
       (lib.hiPrio roudixBranding)
-      papirus-icon-theme
       capitaine-cursors
       roudix-cursor
 

@@ -19,7 +19,14 @@
 
 ### ✨ Added
 
+- **Icon themes · `roudix.iconThemeInstall`** (every desktop): a list of curated icon themes (`"tela"`, `"papirus"`, `"qogir"`, `"whitesur"`, `"colloid"`, `"roudix"`, `"roudix-light"`) to install next to the default one, so you can switch between them in the desktop's own settings (GNOME Tweaks, KDE System Settings, nwg-look...) with no rebuild. Empty by default, and a new *Icon themes to install* list on the *Icon Theme* page of `roudix-switcher`, shown on every desktop.
+
 - **Zen · low memory** · new `roudix.zen.tweaks.lowMemory` (off by default, also a toggle in `roudix-switcher`): a lighter-on-RAM set of prefs applied on top of `performance` (256 MiB memory cache instead of 1 GiB, smaller media and canvas caches, disk cache back on, 4 content processes, 2 back/forward pages). `performance` itself is unchanged.
+
+### 🔄 Changed
+
+- **Icon themes are no longer all pre-installed**: only `roudix.iconTheme` is installed, plus what it needs to work (Papirus for the Roudix themes, which inherit from it). Papirus-Roudix, Tela-Roudix, Papirus and Tela are no longer added on every install, nor are the Noctalia recolor scripts of Papirus / Tela unless that theme is the one in use. The others you want go in `roudix.iconThemeInstall` (*Icon Theme* page of `roudix-switcher`). The default theme itself is chosen in `roudix-switcher` on niri / Hyprland / MangoWC / Umbriel; on the other desktops it is only where the desktop starts, you then switch in its own settings.
+- **Default icon theme is now `roudix`** (the native Roudix theme) instead of `papirus`.
 
 ---
 

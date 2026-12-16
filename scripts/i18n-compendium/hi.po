@@ -1822,3 +1822,18 @@ msgstr "रिपॉज़िटरी URL ({example})"
 
 msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
 msgstr "अमान्य रिपॉज़िटरी URL (HTTPS पता अपेक्षित: host/owner/repo)"
+
+msgid "Papirus with the Roudix orange folders"
+msgstr "Roudix के नारंगी फ़ोल्डरों वाला Papirus"
+
+msgid "Installed next to the default one so you can switch between them in your desktop's own settings (GNOME Tweaks, System Settings, nwg-look...) without a rebuild. The default theme is always installed."
+msgstr "डिफ़ॉल्ट थीम के साथ इंस्टॉल होती हैं, ताकि आप rebuild किए बिना अपने डेस्कटॉप की सेटिंग्स (GNOME Tweaks, System Settings, nwg-look...) में इनके बीच बदल सकें। डिफ़ॉल्ट थीम हमेशा इंस्टॉल होती है।"
+
+msgid "Fixed theme, Papirus' own blue accent"
+msgstr "स्थिर थीम, Papirus का अपना नीला एक्सेंट"
+
+msgid "Tela with the Roudix orange folders"
+msgstr "Roudix के नारंगी फ़ोल्डरों वाला Tela"
+
+msgid "Icon themes to install"
+msgstr "इंस्टॉल करने के लिए आइकन थीम"

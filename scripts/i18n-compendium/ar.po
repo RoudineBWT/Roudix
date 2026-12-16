@@ -1800,3 +1800,18 @@ msgstr "رابط المستودع ({example})"
 
 msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
 msgstr "رابط مستودع غير صالح (المتوقع عنوان HTTPS: host/owner/repo)"
+
+msgid "Papirus with the Roudix orange folders"
+msgstr "Papirus بمجلدات Roudix البرتقالية"
+
+msgid "Installed next to the default one so you can switch between them in your desktop's own settings (GNOME Tweaks, System Settings, nwg-look...) without a rebuild. The default theme is always installed."
+msgstr "تُثبَّت إلى جانب السمة الافتراضية لتتمكن من التبديل بينها من إعدادات سطح المكتب (GNOME Tweaks وإعدادات النظام و nwg-look...) دون إعادة بناء. تُثبَّت السمة الافتراضية دائمًا."
+
+msgid "Fixed theme, Papirus' own blue accent"
+msgstr "سمة ثابتة، بلون Papirus الأزرق المميز"
+
+msgid "Tela with the Roudix orange folders"
+msgstr "Tela بمجلدات Roudix البرتقالية"
+
+msgid "Icon themes to install"
+msgstr "سمات الأيقونات المراد تثبيتها"

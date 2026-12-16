@@ -1854,3 +1854,18 @@ msgstr "URL del repositorio ({example})"
 
 msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
 msgstr "URL de repositorio no válida (se esperaba una dirección HTTPS: host/propietario/repo)"
+
+msgid "Papirus with the Roudix orange folders"
+msgstr "Papirus con las carpetas naranjas de Roudix"
+
+msgid "Installed next to the default one so you can switch between them in your desktop's own settings (GNOME Tweaks, System Settings, nwg-look...) without a rebuild. The default theme is always installed."
+msgstr "Se instalan junto al predeterminado para que puedas alternar entre ellos en los ajustes de tu escritorio (GNOME Tweaks, Preferencias del sistema, nwg-look...) sin rebuild. El tema predeterminado siempre se instala."
+
+msgid "Fixed theme, Papirus' own blue accent"
+msgstr "Tema fijo, con el acento azul propio de Papirus"
+
+msgid "Tela with the Roudix orange folders"
+msgstr "Tela con las carpetas naranjas de Roudix"
+
+msgid "Icon themes to install"
+msgstr "Temas de iconos que instalar"

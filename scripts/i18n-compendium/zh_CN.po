@@ -1700,3 +1700,18 @@ msgstr "仓库 URL（{example}）"
 
 msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
 msgstr "无效的仓库 URL（应为 HTTPS 地址：host/owner/repo）"
+
+msgid "Papirus with the Roudix orange folders"
+msgstr "带 Roudix 橙色文件夹的 Papirus"
+
+msgid "Installed next to the default one so you can switch between them in your desktop's own settings (GNOME Tweaks, System Settings, nwg-look...) without a rebuild. The default theme is always installed."
+msgstr "与默认主题一起安装，这样无需重新构建即可在桌面自带的设置（GNOME Tweaks、系统设置、nwg-look...）中切换。默认主题始终会安装。"
+
+msgid "Fixed theme, Papirus' own blue accent"
+msgstr "固定主题，使用 Papirus 自带的蓝色强调色"
+
+msgid "Tela with the Roudix orange folders"
+msgstr "带 Roudix 橙色文件夹的 Tela"
+
+msgid "Icon themes to install"
+msgstr "要安装的图标主题"

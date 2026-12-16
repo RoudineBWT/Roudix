@@ -10,8 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: roudix-switcher.py
 msgid "Scrollable tiling Wayland compositor"
@@ -51,12 +50,12 @@ msgstr "Лёгкий Wayland-композитор с динамической м
 #: roudix-switcher.py
 msgid ""
 "a Wayland compositor designed for daily use, with scrolling, dwindle, and "
-"master layouts, per-output workspaces, window rules, blur, shadows, and "
-"fluid animations."
+"master layouts, per-output workspaces, window rules, blur, shadows, and fluid"
+" animations."
 msgstr ""
-"Wayland-композитор для повседневной работы: раскладки со скроллингом, "
-"dwindle и master, рабочие пространства для каждого вывода, правила окон, "
-"размытие, тени и плавные анимации."
+"Wayland-композитор для повседневной работы: раскладки со скроллингом, dwindle"
+" и master, рабочие пространства для каждого вывода, правила окон, размытие, "
+"тени и плавные анимации."
 
 #: roudix-switcher.py
 msgid "Roudix default shell — sleek and feature-complete"
@@ -72,9 +71,8 @@ msgstr "Элегантная оболочка Roudix с упором на эст
 
 #: roudix-switcher.py
 msgid ""
-"MangoWC only — Discord/Telegram/Element and Spotify live in named "
-"scratchpads (each with its own shortcut) instead of staying tiled on a fixed "
-"tag."
+"MangoWC only — Discord/Telegram/Element and Spotify live in named scratchpads"
+" (each with its own shortcut) instead of staying tiled on a fixed tag."
 msgstr ""
 "Только MangoWC — Discord/Telegram/Element и Spotify живут в именованных "
 "scratchpad (у каждого своё сочетание клавиш), а не закрепляются мозаикой на "
@@ -82,8 +80,9 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid ""
-"Umbriel only — Discord/Telegram and Spotify live in named scratchpads (shown/"
-"hidden with a shortcut) instead of staying tiled on a fixed output/workspace."
+"Umbriel only — Discord/Telegram and Spotify live in named scratchpads "
+"(shown/hidden with a shortcut) instead of staying tiled on a fixed "
+"output/workspace."
 msgstr ""
 "Только Umbriel — Discord/Telegram и Spotify живут в именованных scratchpad "
 "(показываются и скрываются сочетанием клавиш), а не закрепляются мозаикой на "
@@ -98,12 +97,12 @@ msgid ""
 "the nixpkgs version). Wait for nixpkgs to catch up, or turn the latest "
 "version on."
 msgstr ""
-"Выкл. (по умолчанию): версия из nixpkgs. Вкл.: самая свежая версия, "
-"собранная из собственного flake проекта. ⚠ Конфигурации Roudix сначала "
-"пишутся под версии из flake: в версии из nixpkgs ошибка конфигурации о том, "
-"что опция, параметр или ключ «не существует», — это нормально (они появились "
-"позже версии из nixpkgs). Дождитесь, пока nixpkgs обновится, или включите "
-"последнюю версию."
+"Выкл. (по умолчанию): версия из nixpkgs. Вкл.: самая свежая версия, собранная"
+" из собственного flake проекта. ⚠ Конфигурации Roudix сначала пишутся под "
+"версии из flake: в версии из nixpkgs ошибка конфигурации о том, что опция, "
+"параметр или ключ «не существует», — это нормально (они появились позже "
+"версии из nixpkgs). Дождитесь, пока nixpkgs обновится, или включите последнюю"
+" версию."
 
 #: roudix-switcher.py
 #, python-brace-format
@@ -143,8 +142,8 @@ msgid "Made for Roudix, on light tiles"
 msgstr "Создано для Roudix, на светлых плитках"
 
 #: roudix-switcher.py
-msgid "Fixed theme, Papirus' own blue accent (default)"
-msgstr "Фиксированная тема с фирменным синим акцентом Papirus (по умолчанию)"
+msgid "Fixed theme, Papirus' own blue accent"
+msgstr "Фиксированная тема с собственным синим акцентом Papirus"
 
 #: roudix-switcher.py
 msgid ""
@@ -165,6 +164,14 @@ msgstr "В духе macOS Big Sur (pkgs.whitesur-icon-theme)"
 #: roudix-switcher.py
 msgid "Flat, soft-toned set (pkgs.colloid-icon-theme)"
 msgstr "Плоский набор в мягких тонах (pkgs.colloid-icon-theme)"
+
+#: roudix-switcher.py
+msgid "Papirus with the Roudix orange folders"
+msgstr "Papirus с оранжевыми папками Roudix"
+
+#: roudix-switcher.py
+msgid "Tela with the Roudix orange folders"
+msgstr "Tela с оранжевыми папками Roudix"
 
 #: roudix-switcher.py
 msgid "GOverlay (GUI to configure MangoHud / vkBasalt)"
@@ -376,8 +383,8 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"Local branch '{branch}' has commits origin doesn't have (unpushed?) — kept "
-"as is, not updated."
+"Local branch '{branch}' has commits origin doesn't have (unpushed?) — kept as"
+" is, not updated."
 msgstr ""
 "В локальной ветке '{branch}' есть коммиты, которых нет в origin (не "
 "отправлены?) — оставлена как есть, не обновлена."
@@ -698,8 +705,8 @@ msgid ""
 "Create the sbctl keys at install time if missing (enrolling them stays "
 "manual)"
 msgstr ""
-"Создавать ключи sbctl при установке, если их нет (регистрация ключей "
-"остаётся ручной)"
+"Создавать ключи sbctl при установке, если их нет (регистрация ключей остаётся"
+" ручной)"
 
 #: roudix-switcher.py
 msgid "EAC Linux v2 — separate “NixOS EAC” boot entry (experimental)"
@@ -715,8 +722,8 @@ msgid ""
 "openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see "
 "docs/secure-boot-eac.md)"
 msgstr ""
-"Ядро openSUSE — без MOK, но CA openSUSE добавляется в db прошивки (см. docs/"
-"secure-boot-eac.md)"
+"Ядро openSUSE — без MOK, но CA openSUSE добавляется в db прошивки (см. "
+"docs/secure-boot-eac.md)"
 
 #: roudix-switcher.py
 msgid ""
@@ -779,8 +786,8 @@ msgstr "Низкая задержка (48 кГц, quantum 128) — работа 
 #: roudix-switcher.py
 msgid "Realtime tweaks (rtprio/nice for the “audio” group — you must be in it)"
 msgstr ""
-"Настройки реального времени (rtprio/nice для группы «audio» — вы должны в "
-"ней состоять)"
+"Настройки реального времени (rtprio/nice для группы «audio» — вы должны в ней"
+" состоять)"
 
 #: roudix-switcher.py
 msgid ""
@@ -1132,8 +1139,8 @@ msgid ""
 "  ↳ Blacklist esp4/esp6/rxrpc (“Dirty Frag”) — turn off ONLY with IPsec or "
 "AFS/Kerberos"
 msgstr ""
-"  ↳ Внести esp4/esp6/rxrpc в чёрный список («Dirty Frag») — отключайте "
-"ТОЛЬКО при использовании IPsec или AFS/Kerberos"
+"  ↳ Внести esp4/esp6/rxrpc в чёрный список («Dirty Frag») — отключайте ТОЛЬКО"
+" при использовании IPsec или AFS/Kerberos"
 
 #: roudix-switcher.py
 msgid "Hibernation (needs swap, off by default)"
@@ -1185,9 +1192,9 @@ msgid ""
 "Noctalia settings (theme and wallpapers are kept). Your own config is backed "
 "up first."
 msgstr ""
-"Шаблон — это ваша конфигурация. Применение нового шаблона или режима "
-"заменяет ваши настройки Noctalia (тема и обои сохраняются). Сначала "
-"создаётся резервная копия вашей конфигурации."
+"Шаблон — это ваша конфигурация. Применение нового шаблона или режима заменяет"
+" ваши настройки Noctalia (тема и обои сохраняются). Сначала создаётся "
+"резервная копия вашей конфигурации."
 
 #: roudix-switcher.py
 msgid "Traditional (not managed)"
@@ -1315,8 +1322,8 @@ msgid ""
 "Invalid FPS limits: use whole numbers separated by commas, for example 144, "
 "60."
 msgstr ""
-"Недопустимые ограничения FPS: используйте целые числа через запятую, "
-"например 144, 60."
+"Недопустимые ограничения FPS: используйте целые числа через запятую, например"
+" 144, 60."
 
 #: roudix-switcher.py
 msgid "Read from your compositor config, *-custom.nix files included"
@@ -1366,8 +1373,8 @@ msgstr "Тема и обои Roudix"
 #: roudix-switcher.py
 msgid "Starting look only: what you pick in Noctalia's Settings always wins"
 msgstr ""
-"Только начальный вид: то, что вы выберете в настройках Noctalia, всегда "
-"имеет приоритет"
+"Только начальный вид: то, что вы выберете в настройках Noctalia, всегда имеет"
+" приоритет"
 
 #: roudix-switcher.py
 msgid "Desktop widgets"
@@ -1429,13 +1436,11 @@ msgstr "Roudix — Настройка"
 msgid ""
 "<b>Customize your Roudix</b>\n"
 "<span size='small'>Pick your desktop, shell and tweaks below.\n"
-"The system will rebuild after your selection — this may take a few minutes.</"
-"span>"
+"The system will rebuild after your selection — this may take a few minutes.</span>"
 msgstr ""
 "<b>Настройте свой Roudix</b>\n"
 "<span size='small'>Выберите ниже рабочий стол, оболочку и параметры.\n"
-"После выбора система будет пересобрана — это может занять несколько минут.</"
-"span>"
+"После выбора система будет пересобрана — это может занять несколько минут.</span>"
 
 #: roudix-switcher.py
 msgid "Desktop"
@@ -1548,8 +1553,8 @@ msgstr "MangoHud — ограничения FPS и подписи"
 #: roudix-switcher.py
 msgid ""
 "FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = "
-"unlimited). Labels replace GPU / CPU in the overlay, leave them empty for "
-"the defaults."
+"unlimited). Labels replace GPU / CPU in the overlay, leave them empty for the"
+" defaults."
 msgstr ""
 "Ограничения FPS переключаются по кругу клавишами Shift_L+F1; первое "
 "применяется при запуске (0 = без ограничения). Подписи заменяют GPU / CPU в "
@@ -1588,8 +1593,8 @@ msgid ""
 "Pick any number — the first one checked below becomes the default (niri's "
 "MOD+B shortcut)."
 msgstr ""
-"Выберите любое количество — первый отмеченный ниже станет основным "
-"(сочетание MOD+B в niri)."
+"Выберите любое количество — первый отмеченный ниже станет основным (сочетание"
+" MOD+B в niri)."
 
 #: roudix-switcher.py
 msgid "Zen channel"
@@ -1868,6 +1873,20 @@ msgstr ""
 "редактор, просмотр изображений, утилита дисков, файловый менеджер по "
 "умолчанию) заменяются на Kate, Gwenview, Partition Manager и Dolphin; adw-"
 "gtk3 остаётся установленным."
+
+#: roudix-switcher.py
+msgid "Icon themes to install"
+msgstr "Темы значков для установки"
+
+#: roudix-switcher.py
+msgid ""
+"Installed next to the default one so you can switch between them in your "
+"desktop's own settings (GNOME Tweaks, System Settings, nwg-look...) without a"
+" rebuild. The default theme is always installed."
+msgstr ""
+"Устанавливаются рядом с темой по умолчанию, чтобы вы могли переключаться "
+"между ними в настройках рабочего стола (GNOME Tweaks, «Параметры системы», "
+"nwg-look...) без пересборки. Тема по умолчанию устанавливается всегда."
 
 #: roudix-switcher.py
 msgid "Icon theme"
@@ -2242,14 +2261,14 @@ msgstr ""
 msgid ""
 "<span color='red'>Error writing shell config: {markup_escape_text}</span>"
 msgstr ""
-"<span color='red'>Ошибка записи конфигурации оболочки: {markup_escape_text}</"
-"span>"
+"<span color='red'>Ошибка записи конфигурации оболочки: "
+"{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing keyring/portal config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing keyring/portal config: "
+"{markup_escape_text}</span>"
 msgstr ""
 "<span color='red'>Ошибка записи конфигурации связки ключей/портала: "
 "{markup_escape_text}</span>"
@@ -2259,30 +2278,30 @@ msgstr ""
 msgid ""
 "<span color='red'>Error writing editor config: {markup_escape_text}</span>"
 msgstr ""
-"<span color='red'>Ошибка записи конфигурации редактора: {markup_escape_text}"
-"</span>"
+"<span color='red'>Ошибка записи конфигурации редактора: "
+"{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
 "<span color='red'>Error writing terminal config: {markup_escape_text}</span>"
 msgstr ""
-"<span color='red'>Ошибка записи конфигурации терминала: {markup_escape_text}"
-"</span>"
+"<span color='red'>Ошибка записи конфигурации терминала: "
+"{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
 "<span color='red'>Error writing browsers config: {markup_escape_text}</span>"
 msgstr ""
-"<span color='red'>Ошибка записи конфигурации браузеров: {markup_escape_text}"
-"</span>"
+"<span color='red'>Ошибка записи конфигурации браузеров: "
+"{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing Zen Browser config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing Zen Browser config: "
+"{markup_escape_text}</span>"
 msgstr ""
 "<span color='red'>Ошибка записи конфигурации Zen Browser: "
 "{markup_escape_text}</span>"
@@ -2290,33 +2309,33 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing Zen channel config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing Zen channel config: "
+"{markup_escape_text}</span>"
 msgstr ""
-"<span color='red'>Ошибка записи конфигурации канала Zen: {markup_escape_text}"
-"</span>"
+"<span color='red'>Ошибка записи конфигурации канала Zen: "
+"{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
 "<span color='red'>Error writing Sine config: {markup_escape_text}</span>"
 msgstr ""
-"<span color='red'>Ошибка записи конфигурации Sine: {markup_escape_text}</"
-"span>"
+"<span color='red'>Ошибка записи конфигурации Sine: "
+"{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
 "<span color='red'>Error writing Zen mods config: {markup_escape_text}</span>"
 msgstr ""
-"<span color='red'>Ошибка записи конфигурации модов Zen: {markup_escape_text}"
-"</span>"
+"<span color='red'>Ошибка записи конфигурации модов Zen: "
+"{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing scratchpad config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing scratchpad config: "
+"{markup_escape_text}</span>"
 msgstr ""
 "<span color='red'>Ошибка записи конфигурации scratchpad-приложений: "
 "{markup_escape_text}</span>"
@@ -2333,8 +2352,8 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing login shell config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing login shell config: "
+"{markup_escape_text}</span>"
 msgstr ""
 "<span color='red'>Ошибка записи конфигурации оболочки входа: "
 "{markup_escape_text}</span>"
@@ -2342,8 +2361,8 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing file manager config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing file manager config: "
+"{markup_escape_text}</span>"
 msgstr ""
 "<span color='red'>Ошибка записи конфигурации файлового менеджера: "
 "{markup_escape_text}</span>"
@@ -2351,8 +2370,8 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing Matrix client config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing Matrix client config: "
+"{markup_escape_text}</span>"
 msgstr ""
 "<span color='red'>Ошибка записи конфигурации клиента Matrix: "
 "{markup_escape_text}</span>"
@@ -2362,22 +2381,22 @@ msgstr ""
 msgid ""
 "<span color='red'>Error writing Discord config: {markup_escape_text}</span>"
 msgstr ""
-"<span color='red'>Ошибка записи конфигурации Discord: {markup_escape_text}</"
-"span>"
+"<span color='red'>Ошибка записи конфигурации Discord: "
+"{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
 "<span color='red'>Error writing Telegram config: {markup_escape_text}</span>"
 msgstr ""
-"<span color='red'>Ошибка записи конфигурации Telegram: {markup_escape_text}</"
-"span>"
+"<span color='red'>Ошибка записи конфигурации Telegram: "
+"{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing RGB backend config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing RGB backend config: "
+"{markup_escape_text}</span>"
 msgstr ""
 "<span color='red'>Ошибка записи конфигурации RGB-бэкенда: "
 "{markup_escape_text}</span>"
@@ -2385,8 +2404,8 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing video player config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing video player config: "
+"{markup_escape_text}</span>"
 msgstr ""
 "<span color='red'>Ошибка записи конфигурации видеоплеера: "
 "{markup_escape_text}</span>"
@@ -2394,8 +2413,8 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing torrent client config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing torrent client config: "
+"{markup_escape_text}</span>"
 msgstr ""
 "<span color='red'>Ошибка записи конфигурации торрент-клиента: "
 "{markup_escape_text}</span>"
@@ -2403,8 +2422,8 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing music player config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing music player config: "
+"{markup_escape_text}</span>"
 msgstr ""
 "<span color='red'>Ошибка записи конфигурации музыкального плеера: "
 "{markup_escape_text}</span>"
@@ -2412,8 +2431,8 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing mail client config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing mail client config: "
+"{markup_escape_text}</span>"
 msgstr ""
 "<span color='red'>Ошибка записи конфигурации почтового клиента: "
 "{markup_escape_text}</span>"
@@ -2421,8 +2440,8 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing icon theme config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing icon theme config: "
+"{markup_escape_text}</span>"
 msgstr ""
 "<span color='red'>Ошибка записи конфигурации темы значков: "
 "{markup_escape_text}</span>"
@@ -2440,14 +2459,14 @@ msgstr ""
 msgid ""
 "<span color='red'>Error writing {name} config: {markup_escape_text}</span>"
 msgstr ""
-"<span color='red'>Ошибка записи конфигурации {name}: {markup_escape_text}</"
-"span>"
+"<span color='red'>Ошибка записи конфигурации {name}: "
+"{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing Content Creation config: {markup_escape_text}"
-"</span>"
+"<span color='red'>Error writing Content Creation config: "
+"{markup_escape_text}</span>"
 msgstr ""
 "<span color='red'>Ошибка записи конфигурации создания контента: "
 "{markup_escape_text}</span>"
@@ -2455,8 +2474,8 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing video editor config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing video editor config: "
+"{markup_escape_text}</span>"
 msgstr ""
 "<span color='red'>Ошибка записи конфигурации видеоредактора: "
 "{markup_escape_text}</span>"
@@ -2515,9 +2534,9 @@ msgid ""
 "<span color='green'>✓ Done! Applied now — some things (desktop/shell) may "
 "still need a logout to fully take effect.</span>"
 msgstr ""
-"<span color='green'>✓ Готово! Применено сейчас — для некоторых вещей "
-"(рабочий стол/оболочка) может потребоваться выход из системы, чтобы они "
-"полностью вступили в силу.</span>"
+"<span color='green'>✓ Готово! Применено сейчас — для некоторых вещей (рабочий"
+" стол/оболочка) может потребоваться выход из системы, чтобы они полностью "
+"вступили в силу.</span>"
 
 #: roudix-switcher.py
 msgid "✓ Rebuild completed successfully. Reboot to apply changes."
@@ -2527,8 +2546,8 @@ msgstr ""
 #: roudix-switcher.py
 msgid "<span color='green'>✓ Done! Reboot to apply changes.</span>"
 msgstr ""
-"<span color='green'>✓ Готово! Перезагрузитесь, чтобы применить изменения.</"
-"span>"
+"<span color='green'>✓ Готово! Перезагрузитесь, чтобы применить "
+"изменения.</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
@@ -2537,11 +2556,11 @@ msgstr "✗ Пересборка не удалась (код выхода {retur
 
 #: roudix-switcher.py
 msgid ""
-"<span color='red'>✗ Rebuild failed. Check <tt>~/.local/share/roudix-switcher/"
-"switcher.log</tt> for details.</span>"
+"<span color='red'>✗ Rebuild failed. Check <tt>~/.local/share/roudix-"
+"switcher/switcher.log</tt> for details.</span>"
 msgstr ""
-"<span color='red'>✗ Пересборка не удалась. Подробности см. в <tt>~/.local/"
-"share/roudix-switcher/switcher.log</tt>.</span>"
+"<span color='red'>✗ Пересборка не удалась. Подробности см. в "
+"<tt>~/.local/share/roudix-switcher/switcher.log</tt>.</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
@@ -2554,14 +2573,14 @@ msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Непредвиденная ошибка: {markup_escape_text}</span>"
 
 #~ msgid ""
-#~ "This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) "
-#~ "is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix "
-#~ "to choose another desktop."
+#~ "This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is "
+#~ "used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to "
+#~ "choose another desktop."
 #~ msgstr ""
-#~ "Эта видеокарта плохо работает с композиторами Wayland или не работает "
-#~ "вовсе, поэтому используется Cinnamon (X11). Задайте "
-#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false в local.nix, чтобы "
-#~ "выбрать другое окружение."
+#~ "Эта видеокарта плохо работает с композиторами Wayland или не работает вовсе, "
+#~ "поэтому используется Cinnamon (X11). Задайте "
+#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false в local.nix, чтобы выбрать "
+#~ "другое окружение."
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "То же, фиксированная палитра Roudix"
@@ -2576,8 +2595,8 @@ msgstr "<span color='red'>✗ Непредвиденная ошибка: {markup
 #~ msgstr "Ядро Fedora — ничего регистрировать не нужно"
 
 #~ msgid ""
-#~ "Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo "
-#~ "eacnix-enroll-mok)"
+#~ "Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo eacnix-"
+#~ "enroll-mok)"
 #~ msgstr ""
 #~ "Ядро OGC от Bazzite — ключ Universal Blue нужно один раз зарегистрировать "
 #~ "(sudo eacnix-enroll-mok)"

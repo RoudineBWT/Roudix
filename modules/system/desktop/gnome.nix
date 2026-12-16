@@ -352,7 +352,6 @@ in
       gtk3
       gsettings-desktop-schemas
       adw-gtk3
-      papirus-icon-theme
       capitaine-cursors
       roudix-cursor
     ] ++ cfg.extraExtensions;

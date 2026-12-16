@@ -1839,3 +1839,18 @@ msgstr "URL репозитория ({example})"
 
 msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
 msgstr "недопустимый URL репозитория (ожидается HTTPS-адрес: host/owner/repo)"
+
+msgid "Papirus with the Roudix orange folders"
+msgstr "Papirus с оранжевыми папками Roudix"
+
+msgid "Installed next to the default one so you can switch between them in your desktop's own settings (GNOME Tweaks, System Settings, nwg-look...) without a rebuild. The default theme is always installed."
+msgstr "Устанавливаются рядом с темой по умолчанию, чтобы вы могли переключаться между ними в настройках рабочего стола (GNOME Tweaks, «Параметры системы», nwg-look...) без пересборки. Тема по умолчанию устанавливается всегда."
+
+msgid "Fixed theme, Papirus' own blue accent"
+msgstr "Фиксированная тема с собственным синим акцентом Papirus"
+
+msgid "Tela with the Roudix orange folders"
+msgstr "Tela с оранжевыми папками Roudix"
+
+msgid "Icon themes to install"
+msgstr "Темы значков для установки"

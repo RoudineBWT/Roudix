@@ -128,7 +128,7 @@ msgid "Made for Roudix, on light tiles"
 msgstr ""
 
 #: roudix-switcher.py
-msgid "Fixed theme, Papirus' own blue accent (default)"
+msgid "Fixed theme, Papirus' own blue accent"
 msgstr ""
 
 #: roudix-switcher.py
@@ -147,6 +147,14 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "Flat, soft-toned set (pkgs.colloid-icon-theme)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Papirus with the Roudix orange folders"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Tela with the Roudix orange folders"
 msgstr ""
 
 #: roudix-switcher.py
@@ -1750,6 +1758,17 @@ msgid ""
 "keep their own native stack. With KDE, the GNOME apps (text editor, image "
 "viewer, disk utility, default file manager) are swapped for Kate, Gwenview, "
 "Partition Manager and Dolphin; adw-gtk3 stays installed."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Icon themes to install"
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
+"Installed next to the default one so you can switch between them in your "
+"desktop's own settings (GNOME Tweaks, System Settings, nwg-look...) without "
+"a rebuild. The default theme is always installed."
 msgstr ""
 
 #: roudix-switcher.py
