@@ -1867,3 +1867,417 @@ msgstr "swap फ़ाइल ({size} GiB)"
 
 msgid "Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), then rebuild once more and reboot."
 msgstr "हाइबरनेशन: रीबूट के बाद `sudo roudix-hibernation offset` चलाएँ, मिली संख्या को roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix) में डालें, फिर एक बार और रीबिल्ड करें और रीबूट करें।"
+
+msgid "Button areas"
+msgstr "बटन क्षेत्र"
+
+msgid "Number of fingers"
+msgstr "उंगलियों की संख्या"
+
+msgid "No scrolling"
+msgstr "कोई स्क्रॉलिंग नहीं"
+
+msgid "Two fingers"
+msgstr "दो उंगलियाँ"
+
+msgid "Along the edge"
+msgstr "किनारे के साथ"
+
+msgid "With a button held"
+msgstr "बटन दबाए रखकर"
+
+msgid "Left, middle, right"
+msgstr "बायाँ, मध्य, दायाँ"
+
+msgid "Left, right, middle"
+msgstr "बायाँ, दायाँ, मध्य"
+
+msgid "Normal"
+msgstr "सामान्य"
+
+msgid "Slide"
+msgstr "स्लाइड"
+
+msgid "Tabbed"
+msgstr "टैब वाला"
+
+msgid "Zoom"
+msgstr "ज़ूम"
+
+msgid "Horizontal"
+msgstr "क्षैतिज"
+
+msgid "Vertical"
+msgstr "लंबवत"
+
+msgid "Not set in your config: the default applies."
+msgstr "आपकी कॉन्फ़िग में सेट नहीं है: डिफ़ॉल्ट लागू होता है।"
+
+msgid "Thickness of the ring drawn around the focused window."
+msgstr "फ़ोकस वाली विंडो के चारों ओर बनी रिंग की मोटाई।"
+
+msgid "Centers the column when it is the only one on the workspace."
+msgstr "वर्कस्पेस पर अकेला कॉलम होने पर उसे बीच में रखता है।"
+
+msgid "Ignores the touchpad while you type."
+msgstr "टाइप करते समय टचपैड को अनदेखा करता है।"
+
+msgid "Touchpad pointer speed, from -1 (slowest) to 1 (fastest)."
+msgstr "टचपैड पॉइंटर की गति, -1 (सबसे धीमी) से 1 (सबसे तेज़) तक।"
+
+msgid "Size of the window shadows."
+msgstr "विंडो की छायाओं का आकार।"
+
+msgid "Square corners when a workspace has a single window."
+msgstr "वर्कस्पेस में एक ही विंडो होने पर चौकोर कोने।"
+
+msgid "New windows become the main window instead of joining the stack."
+msgstr "नई विंडो स्टैक में जुड़ने के बजाय मुख्य विंडो बन जाती हैं।"
+
+msgid "How long the window opening animation lasts, in milliseconds."
+msgstr "विंडो खुलने का एनिमेशन कितनी देर चलता है, मिलीसेकंड में।"
+
+msgid "How long the window closing animation lasts, in milliseconds."
+msgstr "विंडो बंद होने का एनिमेशन कितनी देर चलता है, मिलीसेकंड में।"
+
+msgid "How long the animation when a window moves lasts, in milliseconds."
+msgstr "विंडो हिलने पर एनिमेशन कितनी देर चलता है, मिलीसेकंड में।"
+
+msgid ""
+"How long the animation when you switch workspace lasts, in milliseconds."
+msgstr "वर्कस्पेस बदलने पर एनिमेशन कितनी देर चलता है, मिलीसेकंड में।"
+
+msgid "Style of the window opening and closing animation."
+msgstr "विंडो खुलने और बंद होने के एनिमेशन की शैली।"
+
+msgid "Natural scrolling for the mouse wheel."
+msgstr "माउस व्हील के लिए नेचुरल स्क्रॉलिंग।"
+
+msgid "Focuses a window that asks for attention."
+msgstr "ध्यान माँगने वाली विंडो पर फ़ोकस करता है।"
+
+msgid "Lets focus moves by direction go to another monitor."
+msgstr "दिशा के अनुसार फ़ोकस को दूसरे मॉनिटर पर जाने देता है।"
+
+msgid "Keeps the screen on while a window is fullscreen."
+msgstr "किसी विंडो के फ़ुलस्क्रीन रहने तक स्क्रीन चालू रखता है।"
+
+msgid "Floating windows snap to the screen edges and to other windows."
+msgstr "फ़्लोटिंग विंडो स्क्रीन के किनारों और दूसरी विंडो से चिपक जाती हैं।"
+
+msgid "How close (in pixels) a floating window must get to snap."
+msgstr "फ़्लोटिंग विंडो को चिपकने के लिए कितना पास (पिक्सेल में) आना चाहिए।"
+
+msgid "Keyboard"
+msgstr "कीबोर्ड"
+
+msgid "Mouse"
+msgstr "माउस"
+
+msgid "Touchpad"
+msgstr "टचपैड"
+
+msgid "Trackball"
+msgstr "ट्रैकबॉल"
+
+msgid "Trackpoint"
+msgstr "ट्रैकपॉइंट"
+
+msgid "Drawing tablet"
+msgstr "ड्रॉइंग टैबलेट"
+
+msgid "Touchscreen"
+msgstr "टचस्क्रीन"
+
+msgid "Cursor"
+msgstr "कर्सर"
+
+msgid "Clipboard"
+msgstr "क्लिपबोर्ड"
+
+msgid "Gestures"
+msgstr "जेस्चर"
+
+msgid "Shortcut popup"
+msgstr "शॉर्टकट पॉपअप"
+
+msgid "Config notification"
+msgstr "कॉन्फ़िग सूचना"
+
+msgid "Recent windows"
+msgstr "हाल की विंडो"
+
+msgid "Screenshots"
+msgstr "स्क्रीनशॉट"
+
+msgid "Overview and hot corner"
+msgstr "ओवरव्यू और हॉट कॉर्नर"
+
+msgid "Colors"
+msgstr "रंग"
+
+msgid "Focus and floating windows"
+msgstr "फ़ोकस और फ़्लोटिंग विंडो"
+
+msgid "Other options"
+msgstr "अन्य विकल्प"
+
+msgid "Ignores the touchpad while you use the trackpoint."
+msgstr "ट्रैकपॉइंट इस्तेमाल करते समय टचपैड को अनदेखा करता है।"
+
+msgid "Turns the touchpad off while an external mouse is connected."
+msgstr "बाहरी माउस जुड़ा होने पर टचपैड बंद कर देता है।"
+
+msgid "Pressing the left and right buttons together acts as a middle click."
+msgstr "बाएँ और दाएँ बटन को एक साथ दबाना मिडल क्लिक का काम करता है।"
+
+msgid "Tap, then drag, to move things."
+msgstr "चीज़ें खिसकाने के लिए टैप करें, फिर ड्रैग करें।"
+
+msgid "Keeps a tap-drag going for a moment after you lift your finger."
+msgstr "उंगली उठाने के बाद भी टैप-ड्रैग को कुछ पल जारी रखता है।"
+
+msgid "Swaps the left and right buttons."
+msgstr "बाएँ और दाएँ बटन की अदला-बदली करता है।"
+
+msgid "Flat: constant speed. Adaptive: faster movements go further."
+msgstr ""
+"फ़्लैट: एक समान गति। अडैप्टिव: तेज़ हरकत पर पॉइंटर ज़्यादा दूर जाता है।"
+
+msgid ""
+"How a click is read: by areas at the bottom of the touchpad, or by the "
+"number of fingers."
+msgstr ""
+"क्लिक कैसे पहचाना जाए: टचपैड के निचले क्षेत्रों से या उंगलियों की संख्या से।"
+
+msgid ""
+"How the touchpad scrolls: with two fingers, along the edge, or with a button"
+" held."
+msgstr ""
+"टचपैड कैसे स्क्रॉल करे: दो उंगलियों से, किनारे के साथ, या बटन दबाए रखकर।"
+
+msgid "Which button a tap with one, two or three fingers gives."
+msgstr "एक, दो या तीन उंगलियों के टैप से कौन-सा बटन मिलता है।"
+
+msgid "Mouse pointer speed, from -1 (slowest) to 1 (fastest)."
+msgstr "माउस पॉइंटर की गति, -1 (सबसे धीमी) से 1 (सबसे तेज़) तक।"
+
+msgid "Natural scrolling for the trackpoint."
+msgstr "ट्रैकपॉइंट के लिए नेचुरल स्क्रॉलिंग।"
+
+msgid "Thickness of the border drawn around windows."
+msgstr "विंडो के चारों ओर बने बॉर्डर की मोटाई।"
+
+msgid "Keeps an empty workspace above the first one."
+msgstr "पहले वर्कस्पेस के ऊपर एक खाली वर्कस्पेस रखता है।"
+
+msgid ""
+"How columns show their windows by default: stacked normally, or as tabs."
+msgstr ""
+"कॉलम डिफ़ॉल्ट रूप से विंडो कैसे दिखाएँ: सामान्य स्टैक में या टैब के रूप में।"
+
+msgid "Hides the pointer after this many milliseconds without moving."
+msgstr "इतने मिलीसेकंड तक न हिलने पर पॉइंटर छिपा देता है।"
+
+msgid "Hides the actions that have no shortcut from the shortcut popup."
+msgstr ""
+"जिन क्रियाओं का कोई शॉर्टकट नहीं है, उन्हें शॉर्टकट पॉपअप से छिपाता है।"
+
+msgid "Turns off the primary (middle-click) clipboard."
+msgstr "प्राइमरी (मिडल-क्लिक) क्लिपबोर्ड बंद करता है।"
+
+msgid "Doesn't show a notification when the config fails to load."
+msgstr "कॉन्फ़िग लोड न होने पर सूचना नहीं दिखाता।"
+
+msgid "How far the overview zooms the workspaces out."
+msgstr "ओवरव्यू वर्कस्पेस को कितना ज़ूम आउट करता है।"
+
+msgid "Also blurs what is behind panels and menus."
+msgstr "पैनल और मेन्यू के पीछे की चीज़ों को भी धुंधला करता है।"
+
+msgid "Caches the blurred background to use less of the graphics card."
+msgstr ""
+"ग्राफ़िक्स कार्ड का कम उपयोग करने के लिए धुंधली पृष्ठभूमि को कैश करता है।"
+
+msgid "Amount of noise added to the blurred background."
+msgstr "धुंधली पृष्ठभूमि में जोड़े गए नॉइज़ की मात्रा।"
+
+msgid "Brightness applied to the blurred background."
+msgstr "धुंधली पृष्ठभूमि पर लागू ब्राइटनेस।"
+
+msgid "Contrast applied to the blurred background."
+msgstr "धुंधली पृष्ठभूमि पर लागू कंट्रास्ट।"
+
+msgid "Color saturation applied to the blurred background."
+msgstr "धुंधली पृष्ठभूमि पर लागू रंग संतृप्ति।"
+
+msgid "Shadows under panels and menus."
+msgstr "पैनल और मेन्यू के नीचे छायाएँ।"
+
+msgid "Draws shadows only under floating windows."
+msgstr "केवल फ़्लोटिंग विंडो के नीचे छाया बनाता है।"
+
+msgid "Softness of the window shadows."
+msgstr "विंडो की छायाओं की कोमलता।"
+
+msgid "Horizontal offset of the window shadows."
+msgstr "विंडो की छायाओं का क्षैतिज ऑफ़सेट।"
+
+msgid "Vertical offset of the window shadows."
+msgstr "विंडो की छायाओं का लंबवत ऑफ़सेट।"
+
+msgid "Color of the window shadows, as 0xRRGGBBAA."
+msgstr "विंडो की छायाओं का रंग, 0xRRGGBBAA के रूप में।"
+
+msgid "Overlays a color on windows to dim them."
+msgstr "विंडो को मंद करने के लिए उन पर रंग की परत चढ़ाता है।"
+
+msgid "Animations for panels and menus."
+msgstr "पैनल और मेन्यू के एनिमेशन।"
+
+msgid "Fades windows in as they open."
+msgstr "विंडो खुलते समय धीरे-धीरे उभरती हैं।"
+
+msgid "Fades windows out as they close."
+msgstr "विंडो बंद होते समय धीरे-धीरे ओझल होती हैं।"
+
+msgid "Style of the window opening animation."
+msgstr "विंडो खुलने के एनिमेशन की शैली।"
+
+msgid "Style of the window closing animation."
+msgstr "विंडो बंद होने के एनिमेशन की शैली।"
+
+msgid "How long the focus change animation lasts, in milliseconds."
+msgstr "फ़ोकस बदलने का एनिमेशन कितनी देर चलता है, मिलीसेकंड में।"
+
+msgid "Opacity a window starts from when it fades in."
+msgstr "फ़ेड इन के समय विंडो की शुरुआती अपारदर्शिता।"
+
+msgid "Opacity a window starts from when it fades out."
+msgstr "फ़ेड आउट के समय विंडो की शुरुआती अपारदर्शिता।"
+
+msgid "Size a window starts from in the zoom animation (1 = full size)."
+msgstr "ज़ूम एनिमेशन में विंडो का शुरुआती आकार (1 = पूरा आकार)।"
+
+msgid "Keeps the focused window centered in the scroller layout."
+msgstr "scroller लेआउट में फ़ोकस वाली विंडो को बीच में रखता है।"
+
+msgid "Number of main windows by default."
+msgstr "मुख्य विंडो की डिफ़ॉल्ट संख्या।"
+
+msgid "Turns on the hot corner."
+msgstr "हॉट कॉर्नर चालू करता है।"
+
+msgid "Size of the hot corner area, in pixels."
+msgstr "हॉट कॉर्नर क्षेत्र का आकार, पिक्सेल में।"
+
+msgid "Turns the hot corner off while a window is fullscreen."
+msgstr "किसी विंडो के फ़ुलस्क्रीन रहने तक हॉट कॉर्नर बंद रखता है।"
+
+msgid "Space between windows in the overview, in pixels."
+msgstr "ओवरव्यू में विंडो के बीच की जगह, पिक्सेल में।"
+
+msgid "Margin around the overview, in pixels."
+msgstr "ओवरव्यू के चारों ओर मार्जिन, पिक्सेल में।"
+
+msgid "Border width in the workspace overview, in pixels."
+msgstr "वर्कस्पेस ओवरव्यू में बॉर्डर की चौड़ाई, पिक्सेल में।"
+
+msgid "Space between workspaces in the overview, in pixels."
+msgstr "ओवरव्यू में वर्कस्पेस के बीच की जगह, पिक्सेल में।"
+
+msgid "Direction in which the workspace overview scrolls."
+msgstr "वर्कस्पेस ओवरव्यू के स्क्रॉल होने की दिशा।"
+
+msgid "Lets focus moves by direction go to another workspace."
+msgstr "दिशा के अनुसार फ़ोकस को दूसरे वर्कस्पेस पर जाने देता है।"
+
+msgid "Only counts windows that are visible when keeping the screen on."
+msgstr "स्क्रीन चालू रखते समय केवल दिखाई देने वाली विंडो गिनता है।"
+
+msgid "Turns the touchpad off."
+msgstr "टचपैड बंद करता है।"
+
+msgid "Swaps the left and right touchpad buttons."
+msgstr "टचपैड के बाएँ और दाएँ बटन की अदला-बदली करता है।"
+
+msgid "Pressing both touchpad buttons together acts as a middle click."
+msgstr "टचपैड के दोनों बटन एक साथ दबाना मिडल क्लिक का काम करता है।"
+
+msgid "Keyboard layout, for example us or fr."
+msgstr "कीबोर्ड लेआउट, उदाहरण के लिए us या fr।"
+
+msgid "Share of the screen width a scratchpad window takes."
+msgstr "scratchpad विंडो स्क्रीन की चौड़ाई का कितना हिस्सा लेती है।"
+
+msgid "Share of the screen height a scratchpad window takes."
+msgstr "scratchpad विंडो स्क्रीन की ऊँचाई का कितना हिस्सा लेती है।"
+
+msgid "Background color behind windows, as 0xRRGGBBAA."
+msgstr "विंडो के पीछे का पृष्ठभूमि रंग, 0xRRGGBBAA के रूप में।"
+
+msgid "Border color of windows without focus, as 0xRRGGBBAA."
+msgstr "बिना फ़ोकस वाली विंडो के बॉर्डर का रंग, 0xRRGGBBAA के रूप में।"
+
+msgid "Border color of the focused window, as 0xRRGGBBAA."
+msgstr "फ़ोकस वाली विंडो के बॉर्डर का रंग, 0xRRGGBBAA के रूप में।"
+
+msgid "Border color of a window asking for attention, as 0xRRGGBBAA."
+msgstr "ध्यान माँगने वाली विंडो के बॉर्डर का रंग, 0xRRGGBBAA के रूप में।"
+
+msgid "Border color of scratchpad windows, as 0xRRGGBBAA."
+msgstr "scratchpad विंडो के बॉर्डर का रंग, 0xRRGGBBAA के रूप में।"
+
+msgid "Border color of a maximized window, as 0xRRGGBBAA."
+msgstr "मैक्सिमाइज़ की गई विंडो के बॉर्डर का रंग, 0xRRGGBBAA के रूप में।"
+
+msgid "Shadow size (px)"
+msgstr "छाया का आकार (px)"
+
+msgid "Square corners with a single window"
+msgstr "एक ही विंडो होने पर चौकोर कोने"
+
+msgid "New windows become the master"
+msgstr "नई विंडो मुख्य बनें"
+
+msgid "Window opening animation (ms)"
+msgstr "विंडो खुलने का एनिमेशन (ms)"
+
+msgid "Window closing animation (ms)"
+msgstr "विंडो बंद होने का एनिमेशन (ms)"
+
+msgid "Window move animation (ms)"
+msgstr "विंडो हिलने का एनिमेशन (ms)"
+
+msgid "Workspace switch animation (ms)"
+msgstr "वर्कस्पेस बदलने का एनिमेशन (ms)"
+
+msgid "Window animation style"
+msgstr "विंडो एनिमेशन शैली"
+
+msgid "Disable touchpad while typing"
+msgstr "टाइप करते समय टचपैड बंद करें"
+
+msgid "Natural scrolling (mouse)"
+msgstr "नेचुरल स्क्रॉलिंग (माउस)"
+
+msgid "Focus can cross to another monitor"
+msgstr "फ़ोकस दूसरे मॉनिटर पर जा सकता है"
+
+msgid "Keep the screen on in fullscreen"
+msgstr "फ़ुलस्क्रीन में स्क्रीन चालू रखें"
+
+msgid "Floating windows snap to edges"
+msgstr "फ़्लोटिंग विंडो किनारों से चिपकें"
+
+msgid "Snap distance (px)"
+msgstr "चिपकने की दूरी (px)"
+
+msgid "Focus ring width (px)"
+msgstr "फ़ोकस रिंग की चौड़ाई (px)"
+
+msgid "Center a lone column"
+msgstr "अकेले कॉलम को बीच में रखें"
+
+msgid "Touchpad speed"
+msgstr "टचपैड की गति"

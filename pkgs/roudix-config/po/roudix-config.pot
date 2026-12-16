@@ -1984,6 +1984,18 @@ msgid "`nh` not found: run the rebuild by hand (the `rebuild` alias)."
 msgstr ""
 
 #: roudix_config_core.py
+msgid "Rebuild done ✔ — reload the compositor config if needed."
+msgstr ""
+
+#: roudix_config_core.py
+msgid "Rebuild failed ✘ (code $rc) — read the messages above."
+msgstr ""
+
+#: roudix_config_core.py
+msgid "Press Enter to close… "
+msgstr ""
+
+#: roudix_config_core.py
 msgid "No terminal found: run the rebuild by hand (the `rebuild` alias)."
 msgstr ""
 

@@ -192,8 +192,8 @@ msgstr "GNOME keyring + xdg-desktop-portal-gtk/-gnome (recomendado)"
 #: src/roudix_installer/choices.py
 msgid "KWallet + xdg-desktop-portal-kde (useful if you mainly run Qt/KDE apps)"
 msgstr ""
-"KWallet + xdg-desktop-portal-kde (útil se você usa principalmente apps "
-"Qt/KDE)"
+"KWallet + xdg-desktop-portal-kde (útil se você usa principalmente apps Qt/"
+"KDE)"
 
 #: src/roudix_installer/choices.py
 msgid "OpenRGB — mixed brands (Razer, ASUS, MSI...)"
@@ -934,9 +934,9 @@ msgstr "nixie — notebook leve, poucas perguntas"
 
 #: src/roudix_installer/choices.py
 msgid ""
-"This machine already runs NixOS. Roudix is built next to your current system:"
-" nothing is wiped, /etc/nixos is backed up first, and your previous system "
-"stays in the boot menu. Two steps: options, then off we go."
+"This machine already runs NixOS. Roudix is built next to your current "
+"system: nothing is wiped, /etc/nixos is backed up first, and your previous "
+"system stays in the boot menu. Two steps: options, then off we go."
 msgstr ""
 "Esta máquina já roda NixOS. O Roudix é construído ao lado do seu sistema "
 "atual: nada é apagado, o /etc/nixos passa antes por um backup e seu sistema "
@@ -947,8 +947,8 @@ msgid ""
 "We're about to install Roudix on this machine. Three steps: disk, options, "
 "then off we go."
 msgstr ""
-"Vamos instalar o Roudix neste computador. Três etapas: disco, opções e mãos à"
-" obra."
+"Vamos instalar o Roudix neste computador. Três etapas: disco, opções e mãos "
+"à obra."
 
 #: src/roudix_installer/choices.py
 msgid ""
@@ -1041,8 +1041,8 @@ msgstr "Hibernação (suspender em disco)"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid ""
-"Needs a swap as big as your RAM; zram stays the first swap in use. NVIDIA RTX"
-" 5000 with driver 580+ cannot resume."
+"Needs a swap as big as your RAM; zram stays the first swap in use. NVIDIA "
+"RTX 5000 with driver 580+ cannot resume."
 msgstr ""
 "Precisa de um swap tão grande quanto a RAM; o zram continua sendo o primeiro "
 "swap em uso. NVIDIA RTX 5000 com o driver 580+ não consegue retomar."
@@ -1103,9 +1103,9 @@ msgid ""
 "Uses the partition assigned to swap: it must be at least as big as your RAM "
 "and not encrypted with a random key. zram stays the first swap in use."
 msgstr ""
-"Usa a partição atribuída ao swap: ela deve ser pelo menos tão grande quanto a"
-" RAM e não estar criptografada com uma chave aleatória. O zram continua sendo"
-" o primeiro swap em uso."
+"Usa a partição atribuída ao swap: ela deve ser pelo menos tão grande quanto "
+"a RAM e não estar criptografada com uma chave aleatória. O zram continua "
+"sendo o primeiro swap em uso."
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
 msgid "Continue"
@@ -1181,9 +1181,9 @@ msgstr "Roudix anterior"
 
 #: src/roudix_installer/pages/import_group.py
 msgid ""
-"Bring back the local.nix and *-custom.nix files of an earlier Roudix — from a"
-" disk or USB stick, from your Git repository, or from a backup archive. They "
-"answer the questions below: only the hardware of this PC is still asked."
+"Bring back the local.nix and *-custom.nix files of an earlier Roudix — from "
+"a disk or USB stick, from your Git repository, or from a backup archive. "
+"They answer the questions below: only the hardware of this PC is still asked."
 msgstr ""
 "Recupere os arquivos local.nix e *-custom.nix de um Roudix anterior — de um "
 "disco ou pendrive, do seu repositório Git ou de um backup compactado. Eles "
@@ -1365,8 +1365,8 @@ msgid ""
 "Chaotic-Nyx: precompiled Nvidia module. xddxdd: more kernels, Nvidia module "
 "built locally."
 msgstr ""
-"Chaotic-Nyx: módulo Nvidia pré-compilado. xddxdd: mais kernels, módulo Nvidia"
-" compilado localmente."
+"Chaotic-Nyx: módulo Nvidia pré-compilado. xddxdd: mais kernels, módulo "
+"Nvidia compilado localmente."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Nvidia driver source"
@@ -1468,16 +1468,16 @@ msgstr "Desativado: versão do nixpkgs"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid ""
-"⚠ Roudix configurations are written for the flake (latest) versions first. On"
-" the nixpkgs version, a configuration error saying that an option, a setting "
-"or a key \"does not exist\" is normal: it was added after the nixpkgs "
-"version. Wait for nixpkgs to catch up, or turn the latest version on."
+"⚠ Roudix configurations are written for the flake (latest) versions first. "
+"On the nixpkgs version, a configuration error saying that an option, a "
+"setting or a key \"does not exist\" is normal: it was added after the "
+"nixpkgs version. Wait for nixpkgs to catch up, or turn the latest version on."
 msgstr ""
 "⚠ As configurações do Roudix são escritas primeiro para as versões flake "
-"(latest). Na versão do nixpkgs, é normal que um erro de configuração diga que"
-" uma opção, um ajuste ou uma chave \"não existe\": ela foi adicionada depois "
-"da versão do nixpkgs. Espere o nixpkgs se atualizar ou ative a versão mais "
-"recente."
+"(latest). Na versão do nixpkgs, é normal que um erro de configuração diga "
+"que uma opção, um ajuste ou uma chave \"não existe\": ela foi adicionada "
+"depois da versão do nixpkgs. Espere o nixpkgs se atualizar ou ative a versão "
+"mais recente."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Default shell"
@@ -1684,8 +1684,8 @@ msgid ""
 "{count} screens detected: Limine can use the smaller one — pick your main "
 "screen's resolution."
 msgstr ""
-"{count} telas detectadas: o Limine pode usar a menor — escolha a resolução da"
-" sua tela principal."
+"{count} telas detectadas: o Limine pode usar a menor — escolha a resolução "
+"da sua tela principal."
 
 #: src/roudix_installer/pages/options.py
 msgid "Only useful with several screens of different sizes."
@@ -1709,8 +1709,8 @@ msgstr "Entrada de inicialização EAC Linux v2 (experimental)"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid ""
-"Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs Secure"
-" Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+"Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs "
+"Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
 msgstr ""
 "Entrada “NixOS EAC” separada, com um kernel assinado pelo openSUSE ou pelo "
 "CachyOS. Requer Secure Boot e TPM 2.0; a Epic ainda não confirmou que aceita "
@@ -1719,6 +1719,22 @@ msgstr ""
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "EAC kernel"
 msgstr "Kernel do EAC"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Hibernation (swap file)"
+msgstr "Hibernação (arquivo swap)"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid ""
+"Creates a swap file as big as your RAM to hold the hibernation image. It "
+"takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put "
+"the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and "
+"rebuild."
+msgstr ""
+"Cria um arquivo swap do tamanho da sua RAM para guardar a imagem de "
+"hibernação. São dois passos: após a reinicialização, execute `sudo roudix-"
+"hibernation offset`, coloque o número em "
+"roudix.boot.hibernation.swapFile.resumeOffset (local.nix) e reconstrua."
 
 # --- installer terminal wizard (tui.py) ---
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
@@ -1948,8 +1964,8 @@ msgid ""
 "Invalid username: use letters, digits, '_', '-' or '.', starting with a "
 "letter or '_' (max 32)."
 msgstr ""
-"Nome de usuário inválido: use letras, dígitos, «_», «-» ou «.», começando por"
-" uma letra ou «_» (máx. 32)."
+"Nome de usuário inválido: use letras, dígitos, «_», «-» ou «.», começando "
+"por uma letra ou «_» (máx. 32)."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/tui.py
 msgid ""
@@ -2071,9 +2087,9 @@ msgid ""
 "modules, the beta driver and the Chaotic-Nyx sources."
 msgstr ""
 "Para GTX 750 Ti, 9xx, 10xx, Titan V e as placas Kepler / Fermi mais antigas: "
-"o driver atual não as suporta mais. Branch proprietário, compilado localmente"
-" a partir do nixpkgs em um kernel xddxdd / nixpkgs-lts padrão. Substitui os "
-"módulos abertos, o driver beta e as fontes do Chaotic-Nyx."
+"o driver atual não as suporta mais. Branch proprietário, compilado "
+"localmente a partir do nixpkgs em um kernel xddxdd / nixpkgs-lts padrão. "
+"Substitui os módulos abertos, o driver beta e as fontes do Chaotic-Nyx."
 
 #: src/roudix_installer/questions.py
 msgid "Gaming extras"
@@ -2186,8 +2202,8 @@ msgid ""
 "hosts/{host}/local.nix.example not found (try ROUDIX_CFG_ROOT=<path to the "
 "repo>)"
 msgstr ""
-"hosts/{host}/local.nix.example não encontrado (tente ROUDIX_CFG_ROOT=<caminho"
-" do repositório>)"
+"hosts/{host}/local.nix.example não encontrado (tente "
+"ROUDIX_CFG_ROOT=<caminho do repositório>)"
 
 #: src/roudix_installer/runner.py src/roudix_installer/tui.py
 msgid "Dry run finished — nothing was changed"
@@ -2267,8 +2283,8 @@ msgid ""
 "Warning: hosts/{host}/local.nix.example not found on branch '{branch}' — "
 "local.nix generation may fail."
 msgstr ""
-"Aviso: hosts/{host}/local.nix.example não encontrado no branch '{branch}' — a"
-" geração do local.nix pode falhar."
+"Aviso: hosts/{host}/local.nix.example não encontrado no branch '{branch}' — "
+"a geração do local.nix pode falhar."
 
 #: src/roudix_installer/runner.py
 msgid "Copying the configuration…"
@@ -2286,8 +2302,8 @@ msgid ""
 "/iso-cfg not found (ISO not (yet) rebuilt with isoImage.contents, or testing "
 "outside an ISO) — cloning straight from GitHub instead."
 msgstr ""
-"/iso-cfg não encontrado (ISO ainda não reconstruída com isoImage.contents, ou"
-" teste fora de uma ISO) — clonando direto do GitHub."
+"/iso-cfg não encontrado (ISO ainda não reconstruída com isoImage.contents, "
+"ou teste fora de uma ISO) — clonando direto do GitHub."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2330,8 +2346,8 @@ msgid ""
 "✓ hibernation: swap partition {device} found in hardware-configuration.nix "
 "(zram stays first in line)."
 msgstr ""
-"✓ hibernação: partição swap {device} encontrada em hardware-configuration.nix"
-" (o zram continua em primeiro lugar)."
+"✓ hibernação: partição swap {device} encontrada em hardware-"
+"configuration.nix (o zram continua em primeiro lugar)."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2366,8 +2382,8 @@ msgid ""
 "{new}. Services that keep data (databases…) deserve a look before booting it."
 msgstr ""
 "Aviso: sua configuração usa system.stateVersion {old}, e o Roudix define "
-"{new}. Serviços que guardam dados (bancos de dados…) merecem uma olhada antes"
-" de iniciar."
+"{new}. Serviços que guardam dados (bancos de dados…) merecem uma olhada "
+"antes de iniciar."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2376,8 +2392,8 @@ msgid ""
 "to start, RESTORE.txt in the backup explains how to put your old "
 "configuration back."
 msgstr ""
-"Nota: o Roudix usará o bootloader {new} (o seu: {old}). Se ele não iniciar, o"
-" RESTORE.txt no backup explica como restaurar sua configuração anterior."
+"Nota: o Roudix usará o bootloader {new} (o seu: {old}). Se ele não iniciar, "
+"o RESTORE.txt no backup explica como restaurar sua configuração anterior."
 
 #: src/roudix_installer/runner.py
 msgid ""
@@ -2411,11 +2427,22 @@ msgstr "Construindo o Roudix — pode demorar um pouco…"
 
 #: src/roudix_installer/runner.py
 msgid ""
-"✓ Roudix is built. Reboot to start it; your previous system stays in the boot"
-" menu."
+"✓ Roudix is built. Reboot to start it; your previous system stays in the "
+"boot menu."
 msgstr ""
 "✓ O Roudix foi construído. Reinicie para iniciá-lo; seu sistema anterior "
 "continua no menu de boot."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the "
+"number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/"
+"local.nix), then rebuild once more and reboot."
+msgstr ""
+"Hibernação: após a reinicialização, execute `sudo roudix-hibernation "
+"offset`, coloque o número em roudix.boot.hibernation.swapFile.resumeOffset "
+"(hosts/{hostname}/local.nix), reconstrua mais uma vez e reinicie."
 
 # --- installer: zram during nixos-install ---
 #: src/roudix_installer/runner.py
@@ -2447,8 +2474,8 @@ msgid ""
 "Low memory ({ram} GiB): adding {size} GiB of temporary swap on the target "
 "disk for the build…"
 msgstr ""
-"Pouca memória ({ram} GiB): adicionando {size} GiB de swap temporário no disco"
-" de destino para a compilação…"
+"Pouca memória ({ram} GiB): adicionando {size} GiB de swap temporário no "
+"disco de destino para a compilação…"
 
 #: src/roudix_installer/runner.py
 msgid "Installing the system…"
@@ -2597,6 +2624,15 @@ msgstr "Secure Boot"
 msgctxt "summary, Secure Boot / EAC row: nothing selected"
 msgid "off"
 msgstr "desativado"
+
+#: src/roudix_installer/summary_rows.py
+msgid "Hibernation"
+msgstr "Hibernação"
+
+#: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid "swap file ({size} GiB)"
+msgstr "arquivo swap ({size} GiB)"
 
 #: src/roudix_installer/summary_rows.py
 msgctxt "summary, Apps row: nothing selected"
@@ -2764,9 +2800,9 @@ msgstr ""
 
 #: src/roudix_installer/tui.py
 msgid ""
-"Say yes if these files come from another PC: the hardware questions are asked"
-" below and their answers replace the old ones. Everything else is taken from "
-"your files, as they are."
+"Say yes if these files come from another PC: the hardware questions are "
+"asked below and their answers replace the old ones. Everything else is taken "
+"from your files, as they are."
 msgstr ""
 "Responda sim se esses arquivos vierem de outro PC: as perguntas de hardware "
 "são feitas abaixo e as respostas substituem as antigas. Todo o resto vem dos "
@@ -2775,8 +2811,8 @@ msgstr ""
 #: src/roudix_installer/tui.py
 msgid ""
 "They are copied back as they are, after the wizard's own files (which are "
-"kept as *.installer.bak). The questions your files already answer are skipped"
-" — use Simulate to check the result before installing."
+"kept as *.installer.bak). The questions your files already answer are "
+"skipped — use Simulate to check the result before installing."
 msgstr ""
 "Eles são copiados como estão, depois dos arquivos do próprio assistente (que "
 "são mantidos como *.installer.bak). As perguntas que seus arquivos já "
@@ -2819,69 +2855,36 @@ msgstr "Cancelado — nada foi alterado."
 #~ "This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
 #~ "used."
 #~ msgstr ""
-#~ "Esta GPU executa mal ou não executa os compositores Wayland: o Cinnamon (X11)"
-#~ " é usado."
+#~ "Esta GPU executa mal ou não executa os compositores Wayland: o Cinnamon "
+#~ "(X11) é usado."
 
 #~ msgid ""
-#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
-#~ "session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
-#~ "local.nix to choose another desktop anyway."
+#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an "
+#~ "X11 session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false "
+#~ "in local.nix to choose another desktop anyway."
 #~ msgstr ""
-#~ "esta GPU executa mal ou não executa os compositores Wayland, então o Cinnamon"
-#~ " (uma sessão X11) é usado. Defina roudix.desktop.forceCinnamonOnLegacyGpu = "
-#~ "false no local.nix para escolher outro desktop mesmo assim."
+#~ "esta GPU executa mal ou não executa os compositores Wayland, então o "
+#~ "Cinnamon (uma sessão X11) é usado. Defina "
+#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false no local.nix para "
+#~ "escolher outro desktop mesmo assim."
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Kernel do Fedora (nada para registrar)"
 
-#~ msgid "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
+#~ msgid ""
+#~ "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
 #~ msgstr ""
-#~ "Kernel OGC do Bazzite (chave da Universal Blue a registrar após a instalação)"
+#~ "Kernel OGC do Bazzite (chave da Universal Blue a registrar após a "
+#~ "instalação)"
 
 #~ msgid ""
-#~ "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs Secure "
-#~ "Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+#~ "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs "
+#~ "Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
 #~ msgstr ""
 #~ "Entrada “NixOS EAC” separada, com um kernel assinado pelo Fedora ou pelo "
-#~ "Bazzite. Requer Secure Boot e TPM 2.0; a Epic ainda não confirmou que aceita "
-#~ "isso."
+#~ "Bazzite. Requer Secure Boot e TPM 2.0; a Epic ainda não confirmou que "
+#~ "aceita isso."
 
 #~ msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
 #~ msgstr ""
 #~ "GPU NVIDIA: os módulos NVIDIA assinados do Bazzite são os únicos testados"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "Hibernation (swap file)"
-msgstr "Hibernação (arquivo swap)"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid ""
-"Creates a swap file as big as your RAM to hold the hibernation image. It "
-"takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put "
-"the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and "
-"rebuild."
-msgstr ""
-"Cria um arquivo swap do tamanho da sua RAM para guardar a imagem de "
-"hibernação. São dois passos: após a reinicialização, execute `sudo roudix-"
-"hibernation offset`, coloque o número em roudix.boot.hibernation.swapFile."
-"resumeOffset (local.nix) e reconstrua."
-
-#: src/roudix_installer/runner.py
-#, python-brace-format
-msgid ""
-"Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the "
-"number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/"
-"local.nix), then rebuild once more and reboot."
-msgstr ""
-"Hibernação: após a reinicialização, execute `sudo roudix-hibernation "
-"offset`, coloque o número em roudix.boot.hibernation.swapFile.resumeOffset "
-"(hosts/{hostname}/local.nix), reconstrua mais uma vez e reinicie."
-
-#: src/roudix_installer/summary_rows.py
-msgid "Hibernation"
-msgstr "Hibernação"
-
-#: src/roudix_installer/summary_rows.py
-#, python-brace-format
-msgid "swap file ({size} GiB)"
-msgstr "arquivo swap ({size} GiB)"

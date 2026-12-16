@@ -11,7 +11,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: src/roudix_installer/choices.py
 msgid "Standard latest CachyOS kernel"
@@ -932,9 +933,9 @@ msgstr "nixie — лёгкий ноутбук, минимум вопросов"
 
 #: src/roudix_installer/choices.py
 msgid ""
-"This machine already runs NixOS. Roudix is built next to your current system:"
-" nothing is wiped, /etc/nixos is backed up first, and your previous system "
-"stays in the boot menu. Two steps: options, then off we go."
+"This machine already runs NixOS. Roudix is built next to your current "
+"system: nothing is wiped, /etc/nixos is backed up first, and your previous "
+"system stays in the boot menu. Two steps: options, then off we go."
 msgstr ""
 "Эта машина уже работает на NixOS. Roudix собирается рядом с вашей текущей "
 "системой: ничего не стирается, сначала создаётся резервная копия /etc/nixos, "
@@ -1039,8 +1040,8 @@ msgstr "Гибернация (приостановка на диск)"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid ""
-"Needs a swap as big as your RAM; zram stays the first swap in use. NVIDIA RTX"
-" 5000 with driver 580+ cannot resume."
+"Needs a swap as big as your RAM; zram stays the first swap in use. NVIDIA "
+"RTX 5000 with driver 580+ cannot resume."
 msgstr ""
 "Требуется swap размером не меньше объёма ОЗУ; zram по-прежнему используется "
 "первым. NVIDIA RTX 5000 с драйвером 580+ не может возобновить работу."
@@ -1176,9 +1177,9 @@ msgstr "Предыдущий Roudix"
 
 #: src/roudix_installer/pages/import_group.py
 msgid ""
-"Bring back the local.nix and *-custom.nix files of an earlier Roudix — from a"
-" disk or USB stick, from your Git repository, or from a backup archive. They "
-"answer the questions below: only the hardware of this PC is still asked."
+"Bring back the local.nix and *-custom.nix files of an earlier Roudix — from "
+"a disk or USB stick, from your Git repository, or from a backup archive. "
+"They answer the questions below: only the hardware of this PC is still asked."
 msgstr ""
 "Верните файлы local.nix и *-custom.nix из прежней установки Roudix — с диска "
 "или USB-накопителя, из вашего Git-репозитория или из архива с резервной "
@@ -1464,10 +1465,10 @@ msgstr "Выкл.: версия из nixpkgs"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid ""
-"⚠ Roudix configurations are written for the flake (latest) versions first. On"
-" the nixpkgs version, a configuration error saying that an option, a setting "
-"or a key \"does not exist\" is normal: it was added after the nixpkgs "
-"version. Wait for nixpkgs to catch up, or turn the latest version on."
+"⚠ Roudix configurations are written for the flake (latest) versions first. "
+"On the nixpkgs version, a configuration error saying that an option, a "
+"setting or a key \"does not exist\" is normal: it was added after the "
+"nixpkgs version. Wait for nixpkgs to catch up, or turn the latest version on."
 msgstr ""
 "⚠ Конфигурации Roudix сначала пишутся под версии из flake (latest). В версии "
 "из nixpkgs ошибка конфигурации о том, что опция, параметр или ключ «не "
@@ -1704,8 +1705,8 @@ msgstr "Пункт загрузки EAC Linux v2 (экспериментальн
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid ""
-"Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs Secure"
-" Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+"Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs "
+"Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
 msgstr ""
 "Отдельный пункт «NixOS EAC» с ядром, подписанным openSUSE или CachyOS. Нужны "
 "Secure Boot и TPM 2.0; Epic пока не подтвердила, что это будет принято."
@@ -1713,6 +1714,23 @@ msgstr ""
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "EAC kernel"
 msgstr "Ядро для EAC"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Hibernation (swap file)"
+msgstr "Гибернация (файл подкачки)"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid ""
+"Creates a swap file as big as your RAM to hold the hibernation image. It "
+"takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put "
+"the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and "
+"rebuild."
+msgstr ""
+"Создаёт файл подкачки размером с вашу RAM для хранения образа гибернации. "
+"Это делается в два шага: после перезагрузки выполните `sudo roudix-"
+"hibernation offset`, укажите полученное число в "
+"roudix.boot.hibernation.swapFile.resumeOffset (local.nix) и пересоберите "
+"систему."
 
 # --- installer terminal wizard (tui.py) ---
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
@@ -2251,8 +2269,8 @@ msgid ""
 "Warning: hosts/{host}/local.nix.example not found on branch '{branch}' — "
 "local.nix generation may fail."
 msgstr ""
-"Предупреждение: hosts/{host}/local.nix.example не найден в ветке '{branch}' —"
-" генерация local.nix может завершиться ошибкой."
+"Предупреждение: hosts/{host}/local.nix.example не найден в ветке '{branch}' "
+"— генерация local.nix может завершиться ошибкой."
 
 #: src/roudix_installer/runner.py
 msgid "Copying the configuration…"
@@ -2397,11 +2415,23 @@ msgstr "Сборка Roudix — это может занять некоторо�
 
 #: src/roudix_installer/runner.py
 msgid ""
-"✓ Roudix is built. Reboot to start it; your previous system stays in the boot"
-" menu."
+"✓ Roudix is built. Reboot to start it; your previous system stays in the "
+"boot menu."
 msgstr ""
 "✓ Roudix собран. Перезагрузитесь, чтобы запустить его; прежняя система "
 "остаётся в меню загрузки."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the "
+"number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/"
+"local.nix), then rebuild once more and reboot."
+msgstr ""
+"Гибернация: после перезагрузки выполните `sudo roudix-hibernation offset`, "
+"укажите полученное число в roudix.boot.hibernation.swapFile.resumeOffset "
+"(hosts/{hostname}/local.nix), затем пересоберите систему ещё раз и "
+"перезагрузитесь."
 
 # --- installer: zram during nixos-install ---
 #: src/roudix_installer/runner.py
@@ -2585,6 +2615,15 @@ msgid "off"
 msgstr "выкл."
 
 #: src/roudix_installer/summary_rows.py
+msgid "Hibernation"
+msgstr "Гибернация"
+
+#: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid "swap file ({size} GiB)"
+msgstr "файл подкачки ({size} ГиБ)"
+
+#: src/roudix_installer/summary_rows.py
 msgctxt "summary, Apps row: nothing selected"
 msgid "none"
 msgstr "нет"
@@ -2711,16 +2750,16 @@ msgid ""
 "Bring back the personal files of an earlier Roudix (Git repository or backup "
 "archive)?"
 msgstr ""
-"Вернуть личные файлы из прежней установки Roudix (Git-репозиторий или архив с"
-" резервной копией)?"
+"Вернуть личные файлы из прежней установки Roudix (Git-репозиторий или архив "
+"с резервной копией)?"
 
 #: src/roudix_installer/tui.py
 msgid ""
 "Personal files of an earlier Roudix are gitignored, so a new install would "
 "not have them."
 msgstr ""
-"Личные файлы прежней установки Roudix исключены из Git (gitignore), поэтому в"
-" новой установке их не будет."
+"Личные файлы прежней установки Roudix исключены из Git (gitignore), поэтому "
+"в новой установке их не будет."
 
 #: src/roudix_installer/tui.py
 msgid "A backup archive or a folder…"
@@ -2749,9 +2788,9 @@ msgstr ""
 
 #: src/roudix_installer/tui.py
 msgid ""
-"Say yes if these files come from another PC: the hardware questions are asked"
-" below and their answers replace the old ones. Everything else is taken from "
-"your files, as they are."
+"Say yes if these files come from another PC: the hardware questions are "
+"asked below and their answers replace the old ones. Everything else is taken "
+"from your files, as they are."
 msgstr ""
 "Ответьте «да», если эти файлы с другого ПК: вопросы об оборудовании задаются "
 "ниже, и ответы заменяют старые значения. Всё остальное берётся из ваших "
@@ -2760,12 +2799,12 @@ msgstr ""
 #: src/roudix_installer/tui.py
 msgid ""
 "They are copied back as they are, after the wizard's own files (which are "
-"kept as *.installer.bak). The questions your files already answer are skipped"
-" — use Simulate to check the result before installing."
+"kept as *.installer.bak). The questions your files already answer are "
+"skipped — use Simulate to check the result before installing."
 msgstr ""
-"Они копируются как есть, после файлов самого мастера (которые сохраняются как"
-" *.installer.bak). Вопросы, на которые ваши файлы уже отвечают, пропускаются "
-"— проверьте результат симуляцией перед установкой."
+"Они копируются как есть, после файлов самого мастера (которые сохраняются "
+"как *.installer.bak). Вопросы, на которые ваши файлы уже отвечают, "
+"пропускаются — проверьте результат симуляцией перед установкой."
 
 #: src/roudix_installer/tui.py
 msgid ""
@@ -2801,70 +2840,36 @@ msgstr "Отменено — ничего не изменено."
 #~ "This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
 #~ "used."
 #~ msgstr ""
-#~ "Эта видеокарта плохо работает с композиторами Wayland или не работает вовсе: "
-#~ "используется Cinnamon (X11)."
+#~ "Эта видеокарта плохо работает с композиторами Wayland или не работает "
+#~ "вовсе: используется Cinnamon (X11)."
 
 #~ msgid ""
-#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
-#~ "session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
-#~ "local.nix to choose another desktop anyway."
+#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an "
+#~ "X11 session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false "
+#~ "in local.nix to choose another desktop anyway."
 #~ msgstr ""
-#~ "эта видеокарта плохо работает с композиторами Wayland или не работает вовсе, "
-#~ "поэтому используется Cinnamon (сеанс X11). Задайте "
+#~ "эта видеокарта плохо работает с композиторами Wayland или не работает "
+#~ "вовсе, поэтому используется Cinnamon (сеанс X11). Задайте "
 #~ "roudix.desktop.forceCinnamonOnLegacyGpu = false в local.nix, чтобы всё же "
 #~ "выбрать другое окружение."
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Ядро Fedora (ничего регистрировать не нужно)"
 
-#~ msgid "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
+#~ msgid ""
+#~ "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
 #~ msgstr ""
 #~ "Ядро OGC от Bazzite (ключ Universal Blue нужно зарегистрировать после "
 #~ "установки)"
 
 #~ msgid ""
-#~ "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs Secure "
-#~ "Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+#~ "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs "
+#~ "Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
 #~ msgstr ""
-#~ "Отдельный пункт «NixOS EAC» с ядром, подписанным Fedora или Bazzite. Нужны "
-#~ "Secure Boot и TPM 2.0; Epic пока не подтвердила, что это будет принято."
+#~ "Отдельный пункт «NixOS EAC» с ядром, подписанным Fedora или Bazzite. "
+#~ "Нужны Secure Boot и TPM 2.0; Epic пока не подтвердила, что это будет "
+#~ "принято."
 
 #~ msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
-#~ msgstr "Видеокарта NVIDIA: протестированы подписанные модули NVIDIA от Bazzite"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "Hibernation (swap file)"
-msgstr "Гибернация (файл подкачки)"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid ""
-"Creates a swap file as big as your RAM to hold the hibernation image. It "
-"takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put "
-"the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and "
-"rebuild."
-msgstr ""
-"Создаёт файл подкачки размером с вашу RAM для хранения образа гибернации. "
-"Это делается в два шага: после перезагрузки выполните `sudo roudix-"
-"hibernation offset`, укажите полученное число в roudix.boot.hibernation."
-"swapFile.resumeOffset (local.nix) и пересоберите систему."
-
-#: src/roudix_installer/runner.py
-#, python-brace-format
-msgid ""
-"Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the "
-"number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/"
-"local.nix), then rebuild once more and reboot."
-msgstr ""
-"Гибернация: после перезагрузки выполните `sudo roudix-hibernation offset`, "
-"укажите полученное число в roudix.boot.hibernation.swapFile.resumeOffset "
-"(hosts/{hostname}/local.nix), затем пересоберите систему ещё раз и "
-"перезагрузитесь."
-
-#: src/roudix_installer/summary_rows.py
-msgid "Hibernation"
-msgstr "Гибернация"
-
-#: src/roudix_installer/summary_rows.py
-#, python-brace-format
-msgid "swap file ({size} GiB)"
-msgstr "файл подкачки ({size} ГиБ)"
+#~ msgstr ""
+#~ "Видеокарта NVIDIA: протестированы подписанные модули NVIDIA от Bazzite"

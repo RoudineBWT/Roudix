@@ -87,8 +87,7 @@ msgstr "nixpkgs का डिफ़ॉल्ट LTS — लोकल रूप �
 
 #: src/roudix_installer/choices.py
 msgid "nixpkgs latest mainline — locally-rebuilt nvidia module"
-msgstr ""
-"nixpkgs का नवीनतम mainline — लोकल रूप से दोबारा बनाया गया nvidia मॉड्यूल"
+msgstr "nixpkgs का नवीनतम mainline — लोकल रूप से दोबारा बनाया गया nvidia मॉड्यूल"
 
 #: src/roudix_installer/choices.py
 msgid "nixpkgs testing (RC/mainline) — locally-rebuilt nvidia module"
@@ -101,8 +100,7 @@ msgstr "XanMod LTS (nixpkgs) — लोकल रूप से दोबार�
 
 #: src/roudix_installer/choices.py
 msgid "XanMod main branch (nixpkgs) — locally-rebuilt nvidia module"
-msgstr ""
-"XanMod मुख्य ब्रांच (nixpkgs) — लोकल रूप से दोबारा बनाया गया nvidia मॉड्यूल"
+msgstr "XanMod मुख्य ब्रांच (nixpkgs) — लोकल रूप से दोबारा बनाया गया nvidia मॉड्यूल"
 
 #: src/roudix_installer/choices.py
 msgid "None"
@@ -192,8 +190,7 @@ msgstr "GNOME keyring + xdg-desktop-portal-gtk/-gnome (अनुशंसित)
 #: src/roudix_installer/choices.py
 msgid "KWallet + xdg-desktop-portal-kde (useful if you mainly run Qt/KDE apps)"
 msgstr ""
-"KWallet + xdg-desktop-portal-kde (उपयोगी यदि आप ज़्यादातर Qt/KDE ऐप चलाते "
-"हैं)"
+"KWallet + xdg-desktop-portal-kde (उपयोगी यदि आप ज़्यादातर Qt/KDE ऐप चलाते हैं)"
 
 #: src/roudix_installer/choices.py
 msgid "OpenRGB — mixed brands (Razer, ASUS, MSI...)"
@@ -233,8 +230,7 @@ msgstr "Roudix Dots — पाँच उछलते बिंदुओं व�
 
 #: src/roudix_installer/choices.py
 msgid "Roudix Orbit — logo inside a ring of dots, a comet runs around it"
-msgstr ""
-"Roudix Orbit — बिंदुओं के घेरे के भीतर लोगो, उसके चारों ओर घूमता धूमकेतु"
+msgstr "Roudix Orbit — बिंदुओं के घेरे के भीतर लोगो, उसके चारों ओर घूमता धूमकेतु"
 
 #: src/roudix_installer/choices.py
 msgid "Roudix Sonar — rings spreading from the logo"
@@ -253,16 +249,16 @@ msgid ""
 "openSUSE kernel (no MOK; openSUSE's CA goes in the firmware db after the "
 "install)"
 msgstr ""
-"openSUSE कर्नेल (MOK नहीं चाहिए; इंस्टॉल के बाद openSUSE का CA फ़र्मवेयर db "
-"में जोड़ा जाता है)"
+"openSUSE कर्नेल (MOK नहीं चाहिए; इंस्टॉल के बाद openSUSE का CA फ़र्मवेयर db में जोड़ा "
+"जाता है)"
 
 #: src/roudix_installer/choices.py
 msgid ""
 "CachyOS EAC kernel (no MOK; the CachyOS EAC CA goes in the firmware db after "
 "the install)"
 msgstr ""
-"CachyOS EAC कर्नेल (MOK नहीं चाहिए; इंस्टॉल के बाद CachyOS EAC का CA "
-"फ़र्मवेयर db में जोड़ा जाता है)"
+"CachyOS EAC कर्नेल (MOK नहीं चाहिए; इंस्टॉल के बाद CachyOS EAC का CA फ़र्मवेयर db में "
+"जोड़ा जाता है)"
 
 #: src/roudix_installer/choices.py
 msgid "Automatic (Limine decides)"
@@ -933,21 +929,19 @@ msgstr "nixie — हल्का लैपटॉप, कम सवाल"
 
 #: src/roudix_installer/choices.py
 msgid ""
-"This machine already runs NixOS. Roudix is built next to your current system:"
-" nothing is wiped, /etc/nixos is backed up first, and your previous system "
-"stays in the boot menu. Two steps: options, then off we go."
+"This machine already runs NixOS. Roudix is built next to your current "
+"system: nothing is wiped, /etc/nixos is backed up first, and your previous "
+"system stays in the boot menu. Two steps: options, then off we go."
 msgstr ""
-"यह मशीन पहले से NixOS चला रही है। Roudix आपके मौजूदा सिस्टम के बगल में बनाया "
-"जाता है: कुछ भी नहीं मिटाया जाता, पहले /etc/nixos का बैकअप लिया जाता है, और "
-"आपका पिछला सिस्टम बूट मेनू में बना रहता है। दो चरण: विकल्प, फिर शुरू।"
+"यह मशीन पहले से NixOS चला रही है। Roudix आपके मौजूदा सिस्टम के बगल में बनाया जाता है: "
+"कुछ भी नहीं मिटाया जाता, पहले /etc/nixos का बैकअप लिया जाता है, और आपका पिछला "
+"सिस्टम बूट मेनू में बना रहता है। दो चरण: विकल्प, फिर शुरू।"
 
 #: src/roudix_installer/choices.py
 msgid ""
 "We're about to install Roudix on this machine. Three steps: disk, options, "
 "then off we go."
-msgstr ""
-"हम इस मशीन पर Roudix इंस्टॉल करने जा रहे हैं। तीन चरण: डिस्क, विकल्प, फिर "
-"शुरू।"
+msgstr "हम इस मशीन पर Roudix इंस्टॉल करने जा रहे हैं। तीन चरण: डिस्क, विकल्प, फिर शुरू।"
 
 #: src/roudix_installer/choices.py
 msgid ""
@@ -1038,8 +1032,8 @@ msgstr "हाइबरनेशन (डिस्क पर सस्पें�
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid ""
-"Needs a swap as big as your RAM; zram stays the first swap in use. NVIDIA RTX"
-" 5000 with driver 580+ cannot resume."
+"Needs a swap as big as your RAM; zram stays the first swap in use. NVIDIA "
+"RTX 5000 with driver 580+ cannot resume."
 msgstr ""
 "RAM जितना बड़ा swap चाहिए; zram पहला swap बना रहता है। ड्राइवर 580+ के साथ "
 "NVIDIA RTX 5000 resume नहीं कर सकता।"
@@ -1090,17 +1084,15 @@ msgstr "माउंट पॉइंट असाइन करें"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Once partitioning is done, assign each partition to a mountpoint."
-msgstr ""
-"पार्टिशनिंग पूरी होने के बाद, हर पार्टिशन को एक माउंट पॉइंट असाइन करें।"
+msgstr "पार्टिशनिंग पूरी होने के बाद, हर पार्टिशन को एक माउंट पॉइंट असाइन करें।"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid ""
 "Uses the partition assigned to swap: it must be at least as big as your RAM "
 "and not encrypted with a random key. zram stays the first swap in use."
 msgstr ""
-"swap को सौंपे गए पार्टिशन का उपयोग करता है: वह कम से कम RAM जितना बड़ा होना "
-"चाहिए और रैंडम कुंजी से एन्क्रिप्ट नहीं होना चाहिए। zram पहला swap बना रहता "
-"है।"
+"swap को सौंपे गए पार्टिशन का उपयोग करता है: वह कम से कम RAM जितना बड़ा होना चाहिए "
+"और रैंडम कुंजी से एन्क्रिप्ट नहीं होना चाहिए। zram पहला swap बना रहता है।"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
 msgid "Continue"
@@ -1149,9 +1141,7 @@ msgstr "क्लोन में बहुत समय लगा — नेट
 #: src/roudix_installer/pages/import_group.py
 msgid ""
 "repository not found, or private — add an access token (read-only is enough)"
-msgstr ""
-"रिपॉज़िटरी नहीं मिली, या निजी है — एक्सेस टोकन जोड़ें (केवल-पढ़ने वाला काफ़ी "
-"है)"
+msgstr "रिपॉज़िटरी नहीं मिली, या निजी है — एक्सेस टोकन जोड़ें (केवल-पढ़ने वाला काफ़ी है)"
 
 #: src/roudix_installer/pages/import_group.py
 msgid "cannot reach the server — check the network"
@@ -1175,13 +1165,13 @@ msgstr "पिछला Roudix"
 
 #: src/roudix_installer/pages/import_group.py
 msgid ""
-"Bring back the local.nix and *-custom.nix files of an earlier Roudix — from a"
-" disk or USB stick, from your Git repository, or from a backup archive. They "
-"answer the questions below: only the hardware of this PC is still asked."
+"Bring back the local.nix and *-custom.nix files of an earlier Roudix — from "
+"a disk or USB stick, from your Git repository, or from a backup archive. "
+"They answer the questions below: only the hardware of this PC is still asked."
 msgstr ""
-"किसी पुराने Roudix की local.nix और *-custom.nix फ़ाइलें वापस लाएँ — डिस्क या "
-"USB स्टिक से, अपनी Git रिपॉज़िटरी से, या बैकअप आर्काइव से। ये नीचे के सवालों "
-"के जवाब देती हैं: केवल इस PC का हार्डवेयर पूछा जाता है।"
+"किसी पुराने Roudix की local.nix और *-custom.nix फ़ाइलें वापस लाएँ — डिस्क या USB "
+"स्टिक से, अपनी Git रिपॉज़िटरी से, या बैकअप आर्काइव से। ये नीचे के सवालों के जवाब देती हैं: "
+"केवल इस PC का हार्डवेयर पूछा जाता है।"
 
 #: src/roudix_installer/pages/import_group.py
 msgid "Import my local.nix / *-custom.nix"
@@ -1232,8 +1222,8 @@ msgid ""
 "GPU, CPU, laptop, RGB… are asked below and replace the ones of the old files "
 "(leave on if these files come from another PC)."
 msgstr ""
-"GPU, CPU, लैपटॉप, RGB… नीचे पूछे जाते हैं और पुरानी फ़ाइलों वाले मानों की जगह"
-" लेते हैं (अगर ये फ़ाइलें किसी दूसरे PC की हैं तो चालू रहने दें)।"
+"GPU, CPU, लैपटॉप, RGB… नीचे पूछे जाते हैं और पुरानी फ़ाइलों वाले मानों की जगह लेते हैं (अगर "
+"ये फ़ाइलें किसी दूसरे PC की हैं तो चालू रहने दें)।"
 
 #: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
 msgid "A Git repository (GitHub, GitLab…)"
@@ -1245,8 +1235,7 @@ msgstr "कोई फ़ोल्डर या आर्काइव…"
 
 #: src/roudix_installer/pages/import_group.py
 msgid "Fetch or choose the files to import first, or turn the import off."
-msgstr ""
-"पहले इम्पोर्ट करने वाली फ़ाइलें प्राप्त करें या चुनें, या इम्पोर्ट बंद करें।"
+msgstr "पहले इम्पोर्ट करने वाली फ़ाइलें प्राप्त करें या चुनें, या इम्पोर्ट बंद करें।"
 
 #: src/roudix_installer/pages/import_group.py
 #, python-brace-format
@@ -1330,9 +1319,9 @@ msgid ""
 "will still launch games normally but without the roudix-gaming CPU profile. "
 "On a gaming laptop, pick tuned above instead."
 msgstr ""
-"tuned को बंद करके TLP इस्तेमाल करता है: अगर गेमिंग भी चालू है, तो game-"
-"performance खेल सामान्य रूप से चलाएगा, लेकिन roudix-gaming CPU प्रोफ़ाइल के "
-"बिना। गेमिंग लैपटॉप पर इसके बजाय ऊपर tuned चुनें।"
+"tuned को बंद करके TLP इस्तेमाल करता है: अगर गेमिंग भी चालू है, तो game-performance खेल "
+"सामान्य रूप से चलाएगा, लेकिन roudix-gaming CPU प्रोफ़ाइल के बिना। गेमिंग लैपटॉप पर इसके "
+"बजाय ऊपर tuned चुनें।"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Laptop power manager"
@@ -1359,8 +1348,8 @@ msgid ""
 "Chaotic-Nyx: precompiled Nvidia module. xddxdd: more kernels, Nvidia module "
 "built locally."
 msgstr ""
-"Chaotic-Nyx: पहले से कंपाइल किया हुआ Nvidia मॉड्यूल। xddxdd: अधिक कर्नेल, "
-"Nvidia मॉड्यूल स्थानीय रूप से बनता है।"
+"Chaotic-Nyx: पहले से कंपाइल किया हुआ Nvidia मॉड्यूल। xddxdd: अधिक कर्नेल, Nvidia "
+"मॉड्यूल स्थानीय रूप से बनता है।"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Nvidia driver source"
@@ -1381,8 +1370,8 @@ msgid ""
 "Replaces the open modules and the beta driver."
 msgstr ""
 "GTX 750 Ti, 9xx, 10xx, Titan V और पुराने Kepler / Fermi कार्ड के लिए: मौजूदा "
-"ड्राइवर अब इन्हें सपोर्ट नहीं करता। क्लोज़्ड-सोर्स ब्रांच, लोकल रूप से बिल्ड "
-"होती है। ओपन मॉड्यूल और बीटा ड्राइवर की जगह लेती है।"
+"ड्राइवर अब इन्हें सपोर्ट नहीं करता। क्लोज़्ड-सोर्स ब्रांच, लोकल रूप से बिल्ड होती है। ओपन "
+"मॉड्यूल और बीटा ड्राइवर की जगह लेती है।"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Legacy driver branch"
@@ -1394,9 +1383,8 @@ msgid ""
 "“Nouveau (NVIDIA open source)” GPU profile is usually the better choice for "
 "it."
 msgstr ""
-"Fermi (390) केवल X11 पर चलता है और नवीनतम कर्नेल पर बिल्ड नहीं होता: इन "
-"कार्डों के लिए “Nouveau (NVIDIA open source)” GPU प्रोफ़ाइल आमतौर पर बेहतर "
-"विकल्प है।"
+"Fermi (390) केवल X11 पर चलता है और नवीनतम कर्नेल पर बिल्ड नहीं होता: इन कार्डों के "
+"लिए “Nouveau (NVIDIA open source)” GPU प्रोफ़ाइल आमतौर पर बेहतर विकल्प है।"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Open kernel modules"
@@ -1462,15 +1450,15 @@ msgstr "बंद: nixpkgs संस्करण"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid ""
-"⚠ Roudix configurations are written for the flake (latest) versions first. On"
-" the nixpkgs version, a configuration error saying that an option, a setting "
-"or a key \"does not exist\" is normal: it was added after the nixpkgs "
-"version. Wait for nixpkgs to catch up, or turn the latest version on."
+"⚠ Roudix configurations are written for the flake (latest) versions first. "
+"On the nixpkgs version, a configuration error saying that an option, a "
+"setting or a key \"does not exist\" is normal: it was added after the "
+"nixpkgs version. Wait for nixpkgs to catch up, or turn the latest version on."
 msgstr ""
-"⚠ Roudix कॉन्फ़िगरेशन पहले flake (नवीनतम) संस्करणों के लिए लिखे जाते हैं। "
-"nixpkgs संस्करण पर, यह कहने वाली कॉन्फ़िगरेशन त्रुटि कि कोई विकल्प, सेटिंग या"
-" कुंजी \"मौजूद नहीं है\", सामान्य है: उसे nixpkgs संस्करण के बाद जोड़ा गया "
-"था। nixpkgs के अपडेट होने तक रुकें, या नवीनतम संस्करण चालू करें।"
+"⚠ Roudix कॉन्फ़िगरेशन पहले flake (नवीनतम) संस्करणों के लिए लिखे जाते हैं। nixpkgs संस्करण "
+"पर, यह कहने वाली कॉन्फ़िगरेशन त्रुटि कि कोई विकल्प, सेटिंग या कुंजी \"मौजूद नहीं है\", "
+"सामान्य है: उसे nixpkgs संस्करण के बाद जोड़ा गया था। nixpkgs के अपडेट होने तक रुकें, या "
+"नवीनतम संस्करण चालू करें।"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Default shell"
@@ -1677,8 +1665,8 @@ msgid ""
 "{count} screens detected: Limine can use the smaller one — pick your main "
 "screen's resolution."
 msgstr ""
-"{count} स्क्रीन मिलीं: Limine छोटी स्क्रीन चुन सकता है — अपनी मुख्य स्क्रीन "
-"का रिज़ॉल्यूशन चुनें।"
+"{count} स्क्रीन मिलीं: Limine छोटी स्क्रीन चुन सकता है — अपनी मुख्य स्क्रीन का रिज़ॉल्यूशन "
+"चुनें।"
 
 #: src/roudix_installer/pages/options.py
 msgid "Only useful with several screens of different sizes."
@@ -1693,8 +1681,8 @@ msgid ""
 "Keys are created during the install; enrolling them in the firmware is done "
 "afterwards (docs/secure-boot-eac.md)."
 msgstr ""
-"कुंजियाँ इंस्टॉल के दौरान बनाई जाती हैं; उन्हें फ़र्मवेयर में दर्ज करने का "
-"काम बाद में किया जाता है (docs/secure-boot-eac.md)।"
+"कुंजियाँ इंस्टॉल के दौरान बनाई जाती हैं; उन्हें फ़र्मवेयर में दर्ज करने का काम बाद में किया जाता "
+"है (docs/secure-boot-eac.md)।"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "EAC Linux v2 boot entry (experimental)"
@@ -1702,16 +1690,32 @@ msgstr "EAC Linux v2 बूट एंट्री (प्रायोगिक)"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid ""
-"Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs Secure"
-" Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+"Separate “NixOS EAC” entry on an openSUSE/CachyOS-signed kernel. Needs "
+"Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
 msgstr ""
-"openSUSE या CachyOS द्वारा हस्ताक्षरित कर्नेल पर अलग “NixOS EAC” एंट्री। इसके"
-" लिए Secure Boot और TPM 2.0 चाहिए; Epic ने अभी तक पुष्टि नहीं की है कि वह इसे"
-" स्वीकार करेगा।"
+"openSUSE या CachyOS द्वारा हस्ताक्षरित कर्नेल पर अलग “NixOS EAC” एंट्री। इसके लिए "
+"Secure Boot और TPM 2.0 चाहिए; Epic ने अभी तक पुष्टि नहीं की है कि वह इसे स्वीकार "
+"करेगा।"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "EAC kernel"
 msgstr "EAC कर्नेल"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Hibernation (swap file)"
+msgstr "हाइबरनेशन (swap फ़ाइल)"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid ""
+"Creates a swap file as big as your RAM to hold the hibernation image. It "
+"takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put "
+"the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and "
+"rebuild."
+msgstr ""
+"हाइबरनेशन इमेज रखने के लिए आपकी RAM जितनी बड़ी swap फ़ाइल बनाता है। इसमें दो चरण हैं: "
+"रीबूट के बाद `sudo roudix-hibernation offset` चलाएँ, मिली संख्या को "
+"roudix.boot.hibernation.swapFile.resumeOffset (local.nix) में डालें और दोबारा "
+"रीबिल्ड करें।"
 
 # --- installer terminal wizard (tui.py) ---
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
@@ -1721,9 +1725,7 @@ msgstr "अन्य सिस्टम"
 #: src/roudix_installer/pages/options.py
 msgid ""
 "Found in the EFI NVRAM: switch on the ones to add to Limine's boot menu."
-msgstr ""
-"EFI NVRAM में मिले: जिन्हें Limine के बूट मेनू में जोड़ना है उन्हें चालू "
-"करें।"
+msgstr "EFI NVRAM में मिले: जिन्हें Limine के बूट मेनू में जोड़ना है उन्हें चालू करें।"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Matrix client"
@@ -1816,9 +1818,7 @@ msgstr "WhatsApp का अनाधिकारिक क्लाइंट"
 #: src/roudix_installer/pages/options.py
 msgid ""
 "Self-hostable Discord alternative (independent of the Discord choice above)"
-msgstr ""
-"खुद होस्ट किया जा सकने वाला Discord का विकल्प (ऊपर के Discord चुनाव से "
-"स्वतंत्र)"
+msgstr "खुद होस्ट किया जा सकने वाला Discord का विकल्प (ऊपर के Discord चुनाव से स्वतंत्र)"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Fluxer channel"
@@ -1894,35 +1894,31 @@ msgid ""
 "NVIDIA GPU: openSUSE signs only the open modules (Turing and newer); CachyOS "
 "also has the proprietary ones"
 msgstr ""
-"NVIDIA GPU: openSUSE केवल ओपन मॉड्यूल (Turing और नए) पर हस्ताक्षर करता है; "
-"CachyOS में प्रोप्राइटरी मॉड्यूल भी उपलब्ध हैं"
+"NVIDIA GPU: openSUSE केवल ओपन मॉड्यूल (Turing और नए) पर हस्ताक्षर करता है; CachyOS "
+"में प्रोप्राइटरी मॉड्यूल भी उपलब्ध हैं"
 
 #: src/roudix_installer/pages/options.py
 msgid ""
 "Legacy driver: always xddxdd (plain kernels, the module is built locally)."
-msgstr ""
-"लेगेसी ड्राइवर: हमेशा xddxdd (सामान्य कर्नेल, मॉड्यूल लोकल रूप से बिल्ड होता "
-"है)।"
+msgstr "लेगेसी ड्राइवर: हमेशा xddxdd (सामान्य कर्नेल, मॉड्यूल लोकल रूप से बिल्ड होता है)।"
 
 #: src/roudix_installer/pages/options.py
 msgid ""
 "Legacy driver: always the nixpkgs driver, built locally against your kernel."
 msgstr ""
-"लेगेसी ड्राइवर: हमेशा nixpkgs का ड्राइवर, आपके कर्नेल के लिए लोकल रूप से "
-"बिल्ड होता है।"
+"लेगेसी ड्राइवर: हमेशा nixpkgs का ड्राइवर, आपके कर्नेल के लिए लोकल रूप से बिल्ड होता है।"
 
 #: src/roudix_installer/pages/options.py
 msgid "Turn off “Open kernel modules” first to use a legacy driver."
-msgstr ""
-"लेगेसी ड्राइवर इस्तेमाल करने के लिए पहले “ओपन कर्नेल मॉड्यूल” बंद करें।"
+msgstr "लेगेसी ड्राइवर इस्तेमाल करने के लिए पहले “ओपन कर्नेल मॉड्यूल” बंद करें।"
 
 #: src/roudix_installer/pages/options.py
 msgid ""
 "This GPU runs Wayland compositors poorly or not at all: only Cinnamon and "
 "Xfce (X11) work."
 msgstr ""
-"यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता: केवल Cinnamon और Xfce"
-" (X11) काम करते हैं।"
+"यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता: केवल Cinnamon और Xfce (X11) "
+"काम करते हैं।"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Kernel (Chaotic-Nyx)"
@@ -1937,16 +1933,16 @@ msgid ""
 "Invalid username: use letters, digits, '_', '-' or '.', starting with a "
 "letter or '_' (max 32)."
 msgstr ""
-"अमान्य उपयोगकर्ता नाम: अक्षर, अंक, '_', '-' या '.' का उपयोग करें, और नाम "
-"अक्षर या '_' से शुरू होना चाहिए (अधिकतम 32)।"
+"अमान्य उपयोगकर्ता नाम: अक्षर, अंक, '_', '-' या '.' का उपयोग करें, और नाम अक्षर या "
+"'_' से शुरू होना चाहिए (अधिकतम 32)।"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/tui.py
 msgid ""
 "This user doesn't exist on this system — run the installer from the account "
 "you want to keep."
 msgstr ""
-"यह उपयोगकर्ता इस सिस्टम पर मौजूद नहीं है — इंस्टॉलर को उस खाते से चलाएँ जिसे "
-"आप रखना चाहते हैं।"
+"यह उपयोगकर्ता इस सिस्टम पर मौजूद नहीं है — इंस्टॉलर को उस खाते से चलाएँ जिसे आप रखना "
+"चाहते हैं।"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/tui.py
 msgid "Password can't be empty."
@@ -2005,8 +2001,8 @@ msgid ""
 "Generates the configuration in a temporary folder and checks that it "
 "evaluates. Nothing is partitioned, installed or modified."
 msgstr ""
-"एक अस्थायी फ़ोल्डर में कॉन्फ़िगरेशन बनाता है और जाँचता है कि उसका मूल्यांकन "
-"होता है। कुछ भी पार्टिशन, इंस्टॉल या संशोधित नहीं किया जाता।"
+"एक अस्थायी फ़ोल्डर में कॉन्फ़िगरेशन बनाता है और जाँचता है कि उसका मूल्यांकन होता है। कुछ भी "
+"पार्टिशन, इंस्टॉल या संशोधित नहीं किया जाता।"
 
 #: src/roudix_installer/pages/summary.py src/roudix_installer/tui.py
 msgid "Convert this NixOS to Roudix"
@@ -2047,9 +2043,9 @@ msgid ""
 "Xfce (X11 sessions) are offered. Set roudix.desktop.forceCinnamonOnLegacyGpu "
 "= false in local.nix to choose another desktop anyway."
 msgstr ""
-"यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता, इसलिए केवल Cinnamon "
-"और Xfce (X11 सत्र) दिए जाते हैं। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix"
-" में roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
+"यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता, इसलिए केवल Cinnamon और Xfce "
+"(X11 सत्र) दिए जाते हैं। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -2059,9 +2055,9 @@ msgid ""
 "modules, the beta driver and the Chaotic-Nyx sources."
 msgstr ""
 "GTX 750 Ti, 9xx, 10xx, Titan V और पुराने Kepler / Fermi कार्ड के लिए: मौजूदा "
-"ड्राइवर अब इन्हें सपोर्ट नहीं करता। क्लोज़्ड-सोर्स ब्रांच, सामान्य xddxdd / "
-"nixpkgs-lts कर्नेल पर nixpkgs से लोकल रूप से बिल्ड होती है। ओपन मॉड्यूल, बीटा"
-" ड्राइवर और Chaotic-Nyx स्रोतों की जगह लेती है।"
+"ड्राइवर अब इन्हें सपोर्ट नहीं करता। क्लोज़्ड-सोर्स ब्रांच, सामान्य xddxdd / nixpkgs-lts "
+"कर्नेल पर nixpkgs से लोकल रूप से बिल्ड होती है। ओपन मॉड्यूल, बीटा ड्राइवर और Chaotic-"
+"Nyx स्रोतों की जगह लेती है।"
 
 #: src/roudix_installer/questions.py
 msgid "Gaming extras"
@@ -2103,8 +2099,7 @@ msgstr "इम्पोर्ट: {path} पढ़ा नहीं जा सक
 #: src/roudix_installer/runner.py
 #, python-brace-format
 msgid "Import: no local.nix / *-custom.nix for “{host}” found in {path}."
-msgstr ""
-"इम्पोर्ट: {path} में “{host}” के लिए कोई local.nix / *-custom.nix नहीं मिली।"
+msgstr "इम्पोर्ट: {path} में “{host}” के लिए कोई local.nix / *-custom.nix नहीं मिली।"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2115,8 +2110,7 @@ msgstr "इम्पोर्ट: {count} फ़ाइल(ें) {path} से 
 #, python-brace-format
 msgid "✓ imported {rel} (the wizard's version is kept as {rel}.installer.bak)."
 msgstr ""
-"✓ {rel} इम्पोर्ट हुई (विज़ार्ड वाला संस्करण {rel}.installer.bak के रूप में "
-"रखा गया है)।"
+"✓ {rel} इम्पोर्ट हुई (विज़ार्ड वाला संस्करण {rel}.installer.bak के रूप में रखा गया है)।"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2128,9 +2122,8 @@ msgid ""
 "Imported files are used as they are: options removed or renamed since they "
 "were written make the build fail — Simulate checks it first."
 msgstr ""
-"इम्पोर्ट की गई फ़ाइलें जैसी हैं वैसी ही इस्तेमाल होती हैं: उनके लिखे जाने के "
-"बाद हटाए या नाम बदले गए विकल्प बिल्ड को विफल कर देते हैं — सिमुलेशन पहले इसकी"
-" जाँच करता है।"
+"इम्पोर्ट की गई फ़ाइलें जैसी हैं वैसी ही इस्तेमाल होती हैं: उनके लिखे जाने के बाद हटाए या नाम "
+"बदले गए विकल्प बिल्ड को विफल कर देते हैं — सिमुलेशन पहले इसकी जाँच करता है।"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2142,8 +2135,7 @@ msgstr "चेतावनी: इस PC का हार्डवेयर {rel
 msgid ""
 "✓ hardware of this PC applied to {rel} (GPU, CPU, laptop, RGB, boot disk…)."
 msgstr ""
-"✓ इस PC का हार्डवेयर {rel} पर लागू किया गया (GPU, CPU, लैपटॉप, RGB, बूट "
-"डिस्क…)।"
+"✓ इस PC का हार्डवेयर {rel} पर लागू किया गया (GPU, CPU, लैपटॉप, RGB, बूट डिस्क…)।"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2156,8 +2148,7 @@ msgid ""
 "Warning: these options were NOT confirmed in local.nix — review the file "
 "before rebooting: {keys}"
 msgstr ""
-"चेतावनी: ये विकल्प local.nix में पुष्ट नहीं हुए — रीबूट करने से पहले फ़ाइल "
-"जाँच लें: {keys}"
+"चेतावनी: ये विकल्प local.nix में पुष्ट नहीं हुए — रीबूट करने से पहले फ़ाइल जाँच लें: {keys}"
 
 #: src/roudix_installer/runner.py
 msgid "✓ every chosen option was written to local.nix."
@@ -2173,8 +2164,8 @@ msgid ""
 "hosts/{host}/local.nix.example not found (try ROUDIX_CFG_ROOT=<path to the "
 "repo>)"
 msgstr ""
-"hosts/{host}/local.nix.example नहीं मिला (ROUDIX_CFG_ROOT=<रिपॉज़िटरी का पाथ>"
-" आज़माएँ)"
+"hosts/{host}/local.nix.example नहीं मिला (ROUDIX_CFG_ROOT=<रिपॉज़िटरी का पाथ> "
+"आज़माएँ)"
 
 #: src/roudix_installer/runner.py src/roudix_installer/tui.py
 msgid "Dry run finished — nothing was changed"
@@ -2264,16 +2255,15 @@ msgstr "कॉन्फ़िगरेशन कॉपी हो रहा ह�
 msgid ""
 "Branch '{branch}' selected — cloning from GitHub (the ISO only embeds main)."
 msgstr ""
-"ब्रांच '{branch}' चुनी गई — GitHub से क्लोन हो रहा है (ISO में केवल main "
-"शामिल है)।"
+"ब्रांच '{branch}' चुनी गई — GitHub से क्लोन हो रहा है (ISO में केवल main शामिल है)।"
 
 #: src/roudix_installer/runner.py
 msgid ""
 "/iso-cfg not found (ISO not (yet) rebuilt with isoImage.contents, or testing "
 "outside an ISO) — cloning straight from GitHub instead."
 msgstr ""
-"/iso-cfg नहीं मिला (ISO अभी isoImage.contents के साथ दोबारा नहीं बनी, या ISO "
-"के बाहर टेस्ट हो रहा है) — सीधे GitHub से क्लोन हो रहा है।"
+"/iso-cfg नहीं मिला (ISO अभी isoImage.contents के साथ दोबारा नहीं बनी, या ISO के "
+"बाहर टेस्ट हो रहा है) — सीधे GitHub से क्लोन हो रहा है।"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2290,8 +2280,8 @@ msgid ""
 "Warning: hibernation was requested but no swap partition is active — "
 "hibernation will not work until a swap partition is declared."
 msgstr ""
-"चेतावनी: हाइबरनेशन माँगा गया था, लेकिन कोई swap पार्टिशन सक्रिय नहीं है — "
-"swap पार्टिशन घोषित किए जाने तक हाइबरनेशन काम नहीं करेगा।"
+"चेतावनी: हाइबरनेशन माँगा गया था, लेकिन कोई swap पार्टिशन सक्रिय नहीं है — swap "
+"पार्टिशन घोषित किए जाने तक हाइबरनेशन काम नहीं करेगा।"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2313,8 +2303,8 @@ msgid ""
 "✓ hibernation: swap partition {device} found in hardware-configuration.nix "
 "(zram stays first in line)."
 msgstr ""
-"✓ हाइबरनेशन: swap पार्टिशन {device} hardware-configuration.nix में मिला (zram"
-" पहले स्थान पर बना रहता है)।"
+"✓ हाइबरनेशन: swap पार्टिशन {device} hardware-configuration.nix में मिला (zram "
+"पहले स्थान पर बना रहता है)।"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2331,15 +2321,14 @@ msgid ""
 "Warning: only {free} MiB free in /boot ({need} MiB recommended) — nixos-"
 "rebuild may fail on a small EFI partition."
 msgstr ""
-"चेतावनी: /boot में केवल {free} MiB खाली हैं ({need} MiB अनुशंसित) — छोटे EFI "
-"पार्टिशन पर nixos-rebuild विफल हो सकता है।"
+"चेतावनी: /boot में केवल {free} MiB खाली हैं ({need} MiB अनुशंसित) — छोटे EFI पार्टिशन "
+"पर nixos-rebuild विफल हो सकता है।"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
 msgid ""
 "Warning: only {free} GiB free for the Nix store ({need} GiB recommended)."
-msgstr ""
-"चेतावनी: Nix स्टोर के लिए केवल {free} GiB खाली हैं ({need} GiB अनुशंसित)।"
+msgstr "चेतावनी: Nix स्टोर के लिए केवल {free} GiB खाली हैं ({need} GiB अनुशंसित)।"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2347,9 +2336,9 @@ msgid ""
 "Warning: your configuration uses system.stateVersion {old}, Roudix sets "
 "{new}. Services that keep data (databases…) deserve a look before booting it."
 msgstr ""
-"चेतावनी: आपका कॉन्फ़िगरेशन system.stateVersion {old} इस्तेमाल करता है, जबकि "
-"Roudix {new} सेट करता है। डेटा रखने वाली सेवाओं (डेटाबेस…) को बूट करने से "
-"पहले एक बार देख लेना चाहिए।"
+"चेतावनी: आपका कॉन्फ़िगरेशन system.stateVersion {old} इस्तेमाल करता है, जबकि Roudix "
+"{new} सेट करता है। डेटा रखने वाली सेवाओं (डेटाबेस…) को बूट करने से पहले एक बार देख लेना "
+"चाहिए।"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2358,17 +2347,16 @@ msgid ""
 "to start, RESTORE.txt in the backup explains how to put your old "
 "configuration back."
 msgstr ""
-"सूचना: Roudix {new} बूटलोडर इस्तेमाल करेगा (आपका: {old})। यदि यह कभी शुरू न "
-"हो, तो बैकअप में मौजूद RESTORE.txt बताती है कि अपना पुराना कॉन्फ़िगरेशन कैसे "
-"वापस लाएँ।"
+"सूचना: Roudix {new} बूटलोडर इस्तेमाल करेगा (आपका: {old})। यदि यह कभी शुरू न हो, तो "
+"बैकअप में मौजूद RESTORE.txt बताती है कि अपना पुराना कॉन्फ़िगरेशन कैसे वापस लाएँ।"
 
 #: src/roudix_installer/runner.py
 msgid ""
 "Reusing /etc/nixos/hardware-configuration.nix (the one that boots this "
 "machine)."
 msgstr ""
-"/etc/nixos/hardware-configuration.nix दोबारा इस्तेमाल हो रहा है (वही जिससे यह"
-" मशीन बूट होती है)।"
+"/etc/nixos/hardware-configuration.nix दोबारा इस्तेमाल हो रहा है (वही जिससे यह "
+"मशीन बूट होती है)।"
 
 #: src/roudix_installer/runner.py
 msgid "Checking this system…"
@@ -2394,11 +2382,22 @@ msgstr "Roudix बनाया जा रहा है — इसमें स�
 
 #: src/roudix_installer/runner.py
 msgid ""
-"✓ Roudix is built. Reboot to start it; your previous system stays in the boot"
-" menu."
+"✓ Roudix is built. Reboot to start it; your previous system stays in the "
+"boot menu."
 msgstr ""
-"✓ Roudix बन गया है। इसे शुरू करने के लिए रीबूट करें; आपका पिछला सिस्टम बूट "
-"मेनू में बना रहेगा।"
+"✓ Roudix बन गया है। इसे शुरू करने के लिए रीबूट करें; आपका पिछला सिस्टम बूट मेनू में बना "
+"रहेगा।"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the "
+"number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/"
+"local.nix), then rebuild once more and reboot."
+msgstr ""
+"हाइबरनेशन: रीबूट के बाद `sudo roudix-hibernation offset` चलाएँ, मिली संख्या को "
+"roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix) में "
+"डालें, फिर एक बार और रीबिल्ड करें और रीबूट करें।"
 
 # --- installer: zram during nixos-install ---
 #: src/roudix_installer/runner.py
@@ -2415,8 +2414,7 @@ msgstr "zram चालू नहीं हो सका ({reason})।"
 #, python-brace-format
 msgid ""
 "Could not add temporary swap ({reason}) — the build may run out of memory."
-msgstr ""
-"अस्थायी स्वैप नहीं जोड़ा जा सका ({reason}) — बिल्ड में मेमोरी कम पड़ सकती है।"
+msgstr "अस्थायी स्वैप नहीं जोड़ा जा सका ({reason}) — बिल्ड में मेमोरी कम पड़ सकती है।"
 
 #: src/roudix_installer/runner.py
 msgid "not enough free space on the target disk"
@@ -2429,8 +2427,8 @@ msgid ""
 "Low memory ({ram} GiB): adding {size} GiB of temporary swap on the target "
 "disk for the build…"
 msgstr ""
-"मेमोरी कम है ({ram} GiB): बिल्ड के लिए टारगेट डिस्क पर {size} GiB अस्थायी "
-"स्वैप जोड़ा जा रहा है…"
+"मेमोरी कम है ({ram} GiB): बिल्ड के लिए टारगेट डिस्क पर {size} GiB अस्थायी स्वैप जोड़ा "
+"जा रहा है…"
 
 #: src/roudix_installer/runner.py
 msgid "Installing the system…"
@@ -2507,8 +2505,8 @@ msgid ""
 "/etc/nixos is copied to {dir} (with a RESTORE.txt), and your current system "
 "stays in the boot menu."
 msgstr ""
-"/etc/nixos को {dir} में कॉपी किया जाता है (RESTORE.txt के साथ), और आपका "
-"मौजूदा सिस्टम बूट मेनू में बना रहता है।"
+"/etc/nixos को {dir} में कॉपी किया जाता है (RESTORE.txt के साथ), और आपका मौजूदा "
+"सिस्टम बूट मेनू में बना रहता है।"
 
 #: src/roudix_installer/summary_rows.py
 msgid "Safety net"
@@ -2581,6 +2579,15 @@ msgid "off"
 msgstr "बंद"
 
 #: src/roudix_installer/summary_rows.py
+msgid "Hibernation"
+msgstr "हाइबरनेशन"
+
+#: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid "swap file ({size} GiB)"
+msgstr "swap फ़ाइल ({size} GiB)"
+
+#: src/roudix_installer/summary_rows.py
 msgctxt "summary, Apps row: nothing selected"
 msgid "none"
 msgstr "कोई नहीं"
@@ -2606,8 +2613,7 @@ msgstr "{path} से local.nix, *-custom.nix"
 msgid ""
 "Detected on this PC: it replaces the hardware options of the imported files."
 msgstr ""
-"इस PC पर पाया गया: यह इम्पोर्ट की गई फ़ाइलों के हार्डवेयर विकल्पों की जगह "
-"लेता है।"
+"इस PC पर पाया गया: यह इम्पोर्ट की गई फ़ाइलों के हार्डवेयर विकल्पों की जगह लेता है।"
 
 #: src/roudix_installer/tui.py
 msgid " or type to filter"
@@ -2646,16 +2652,14 @@ msgstr "हाँ या नहीं में उत्तर दें।"
 #: src/roudix_installer/tui.py
 msgid ""
 "Toggle: numbers separated by spaces, a = all, n = none, Enter = continue"
-msgstr ""
-"टॉगल: स्पेस से अलग किए गए नंबर, a = सभी, n = कोई नहीं, Enter = आगे बढ़ें"
+msgstr "टॉगल: स्पेस से अलग किए गए नंबर, a = सभी, n = कोई नहीं, Enter = आगे बढ़ें"
 
 #: src/roudix_installer/tui.py
 msgid ""
 "Administrator rights are needed and sudo is not available: run the installer "
 "as root."
 msgstr ""
-"एडमिनिस्ट्रेटर अधिकार चाहिए और sudo उपलब्ध नहीं है: इंस्टॉलर को root के रूप "
-"में चलाएँ।"
+"एडमिनिस्ट्रेटर अधिकार चाहिए और sudo उपलब्ध नहीं है: इंस्टॉलर को root के रूप में चलाएँ।"
 
 #: src/roudix_installer/tui.py
 msgid "Administrator rights are needed: enter your password if asked."
@@ -2678,8 +2682,7 @@ msgid ""
 "Partition it yourself in another terminal (cfdisk, fdisk, parted…), then "
 "press Enter."
 msgstr ""
-"किसी दूसरे टर्मिनल में खुद पार्टीशन करें (cfdisk, fdisk, parted…), फिर Enter "
-"दबाएँ।"
+"किसी दूसरे टर्मिनल में खुद पार्टीशन करें (cfdisk, fdisk, parted…), फिर Enter दबाएँ।"
 
 #: src/roudix_installer/tui.py
 #, python-brace-format
@@ -2706,17 +2709,14 @@ msgstr "बैकअप आर्काइव या फ़ोल्डर क�
 msgid ""
 "Bring back the personal files of an earlier Roudix (Git repository or backup "
 "archive)?"
-msgstr ""
-"किसी पुराने Roudix की निजी फ़ाइलें वापस लाएँ (Git रिपॉज़िटरी या बैकअप "
-"आर्काइव)?"
+msgstr "किसी पुराने Roudix की निजी फ़ाइलें वापस लाएँ (Git रिपॉज़िटरी या बैकअप आर्काइव)?"
 
 #: src/roudix_installer/tui.py
 msgid ""
 "Personal files of an earlier Roudix are gitignored, so a new install would "
 "not have them."
 msgstr ""
-"पुराने Roudix की निजी फ़ाइलें gitignore में होती हैं, इसलिए नए इंस्टॉल में वे"
-" नहीं होंगी।"
+"पुराने Roudix की निजी फ़ाइलें gitignore में होती हैं, इसलिए नए इंस्टॉल में वे नहीं होंगी।"
 
 #: src/roudix_installer/tui.py
 msgid "A backup archive or a folder…"
@@ -2743,31 +2743,28 @@ msgstr "पुरानी फ़ाइलों के बजाय इस PC �
 
 #: src/roudix_installer/tui.py
 msgid ""
-"Say yes if these files come from another PC: the hardware questions are asked"
-" below and their answers replace the old ones. Everything else is taken from "
-"your files, as they are."
+"Say yes if these files come from another PC: the hardware questions are "
+"asked below and their answers replace the old ones. Everything else is taken "
+"from your files, as they are."
 msgstr ""
-"अगर ये फ़ाइलें किसी दूसरे PC की हैं तो हाँ कहें: हार्डवेयर के सवाल नीचे पूछे "
-"जाते हैं और उनके जवाब पुराने मानों की जगह लेते हैं। बाकी सब आपकी फ़ाइलों से "
-"जैसा है वैसा लिया जाता है।"
+"अगर ये फ़ाइलें किसी दूसरे PC की हैं तो हाँ कहें: हार्डवेयर के सवाल नीचे पूछे जाते हैं और उनके "
+"जवाब पुराने मानों की जगह लेते हैं। बाकी सब आपकी फ़ाइलों से जैसा है वैसा लिया जाता है।"
 
 #: src/roudix_installer/tui.py
 msgid ""
 "They are copied back as they are, after the wizard's own files (which are "
-"kept as *.installer.bak). The questions your files already answer are skipped"
-" — use Simulate to check the result before installing."
+"kept as *.installer.bak). The questions your files already answer are "
+"skipped — use Simulate to check the result before installing."
 msgstr ""
-"इन्हें विज़ार्ड की अपनी फ़ाइलों के बाद जैसा है वैसा कॉपी किया जाता है "
-"(विज़ार्ड वाली *.installer.bak के रूप में रखी जाती हैं)। जिन सवालों के जवाब "
-"आपकी फ़ाइलें पहले ही देती हैं, वे छोड़ दिए जाते हैं — इंस्टॉल से पहले नतीजा "
-"सिमुलेशन से जाँचें।"
+"इन्हें विज़ार्ड की अपनी फ़ाइलों के बाद जैसा है वैसा कॉपी किया जाता है (विज़ार्ड वाली "
+"*.installer.bak के रूप में रखी जाती हैं)। जिन सवालों के जवाब आपकी फ़ाइलें पहले ही देती हैं, "
+"वे छोड़ दिए जाते हैं — इंस्टॉल से पहले नतीजा सिमुलेशन से जाँचें।"
 
 #: src/roudix_installer/tui.py
 msgid ""
 "Other systems found in the EFI NVRAM — which ones do you want to add to "
 "Limine?"
-msgstr ""
-"EFI NVRAM में मिले अन्य सिस्टम — इनमें से किन्हें Limine में जोड़ना है?"
+msgstr "EFI NVRAM में मिले अन्य सिस्टम — इनमें से किन्हें Limine में जोड़ना है?"
 
 #: src/roudix_installer/tui.py
 msgid "Edit the options"
@@ -2797,67 +2794,33 @@ msgstr "रद्द किया गया — कुछ भी नहीं �
 #~ "This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "
 #~ "used."
 #~ msgstr ""
-#~ "यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता: Cinnamon "
-#~ "(X11) इस्तेमाल होता है।"
+#~ "यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता: Cinnamon (X11) "
+#~ "इस्तेमाल होता है।"
 
 #~ msgid ""
-#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an X11 "
-#~ "session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
-#~ "local.nix to choose another desktop anyway."
+#~ "this GPU runs Wayland compositors poorly or not at all, so Cinnamon (an "
+#~ "X11 session) is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false "
+#~ "in local.nix to choose another desktop anyway."
 #~ msgstr ""
-#~ "यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता, इसलिए "
-#~ "Cinnamon (X11 सत्र) इस्तेमाल होता है। फिर भी दूसरा डेस्कटॉप चुनने के लिए "
-#~ "local.nix में roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
+#~ "यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता, इसलिए Cinnamon "
+#~ "(X11 सत्र) इस्तेमाल होता है। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में "
+#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Fedora कर्नेल (कुछ दर्ज करने की ज़रूरत नहीं)"
 
-#~ msgid "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
+#~ msgid ""
+#~ "Bazzite OGC kernel (Universal Blue's key to enroll after the install)"
 #~ msgstr ""
 #~ "Bazzite का OGC कर्नेल (इंस्टॉल के बाद Universal Blue की कुंजी दर्ज करनी होगी)"
 
 #~ msgid ""
-#~ "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs Secure "
-#~ "Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
+#~ "Separate “NixOS EAC” entry on a Fedora/Bazzite-signed kernel. Needs "
+#~ "Secure Boot and a TPM 2.0; Epic has not confirmed it accepts this yet."
 #~ msgstr ""
-#~ "Fedora या Bazzite द्वारा हस्ताक्षरित कर्नेल पर अलग “NixOS EAC” एंट्री। इसके "
-#~ "लिए Secure Boot और TPM 2.0 चाहिए; Epic ने अभी तक पुष्टि नहीं की है कि वह इसे "
-#~ "स्वीकार करेगा।"
+#~ "Fedora या Bazzite द्वारा हस्ताक्षरित कर्नेल पर अलग “NixOS EAC” एंट्री। इसके लिए "
+#~ "Secure Boot और TPM 2.0 चाहिए; Epic ने अभी तक पुष्टि नहीं की है कि वह इसे स्वीकार "
+#~ "करेगा।"
 
 #~ msgid "NVIDIA GPU: Bazzite's signed NVIDIA modules are the tested ones"
 #~ msgstr "NVIDIA GPU: Bazzite के हस्ताक्षरित NVIDIA मॉड्यूल ही परखे गए हैं"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "Hibernation (swap file)"
-msgstr "हाइबरनेशन (swap फ़ाइल)"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid ""
-"Creates a swap file as big as your RAM to hold the hibernation image. It "
-"takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put "
-"the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and "
-"rebuild."
-msgstr ""
-"हाइबरनेशन इमेज रखने के लिए आपकी RAM जितनी बड़ी swap फ़ाइल बनाता है। इसमें दो चरण हैं: "
-"रीबूट के बाद `sudo roudix-hibernation offset` चलाएँ, मिली संख्या को roudix.boot."
-"hibernation.swapFile.resumeOffset (local.nix) में डालें और दोबारा रीबिल्ड करें।"
-
-#: src/roudix_installer/runner.py
-#, python-brace-format
-msgid ""
-"Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the "
-"number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/"
-"local.nix), then rebuild once more and reboot."
-msgstr ""
-"हाइबरनेशन: रीबूट के बाद `sudo roudix-hibernation offset` चलाएँ, मिली संख्या को "
-"roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix) में "
-"डालें, फिर एक बार और रीबिल्ड करें और रीबूट करें।"
-
-#: src/roudix_installer/summary_rows.py
-msgid "Hibernation"
-msgstr "हाइबरनेशन"
-
-#: src/roudix_installer/summary_rows.py
-#, python-brace-format
-msgid "swap file ({size} GiB)"
-msgstr "swap फ़ाइल ({size} GiB)"

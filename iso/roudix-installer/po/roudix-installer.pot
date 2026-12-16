@@ -1663,6 +1663,18 @@ msgstr ""
 msgid "EAC kernel"
 msgstr ""
 
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Hibernation (swap file)"
+msgstr ""
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid ""
+"Creates a swap file as big as your RAM to hold the hibernation image. It "
+"takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put "
+"the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and "
+"rebuild."
+msgstr ""
+
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
 msgid "Other systems"
 msgstr ""
@@ -2286,6 +2298,14 @@ msgstr ""
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
+msgid ""
+"Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the "
+"number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/"
+"local.nix), then rebuild once more and reboot."
+msgstr ""
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
 msgid "Compressed RAM swap (zram) enabled: {size} GiB."
 msgstr ""
 
@@ -2455,6 +2475,15 @@ msgstr ""
 #: src/roudix_installer/summary_rows.py
 msgctxt "summary, Secure Boot / EAC row: nothing selected"
 msgid "off"
+msgstr ""
+
+#: src/roudix_installer/summary_rows.py
+msgid "Hibernation"
+msgstr ""
+
+#: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid "swap file ({size} GiB)"
 msgstr ""
 
 #: src/roudix_installer/summary_rows.py
@@ -2649,33 +2678,4 @@ msgstr ""
 
 #: src/roudix_installer/tui.py
 msgid "Aborted — nothing was changed."
-msgstr ""
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "Hibernation (swap file)"
-msgstr ""
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid ""
-"Creates a swap file as big as your RAM to hold the hibernation image. It "
-"takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put "
-"the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and "
-"rebuild."
-msgstr ""
-
-#: src/roudix_installer/runner.py
-#, python-brace-format
-msgid ""
-"Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the "
-"number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/"
-"local.nix), then rebuild once more and reboot."
-msgstr ""
-
-#: src/roudix_installer/summary_rows.py
-msgid "Hibernation"
-msgstr ""
-
-#: src/roudix_installer/summary_rows.py
-#, python-brace-format
-msgid "swap file ({size} GiB)"
 msgstr ""
