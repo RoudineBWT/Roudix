@@ -1,0 +1,651 @@
+{
+ "source": "epireyn/niri-flake",
+ "rev": "f6945b4bffe8d9401815ae38d0a9b31dfceaeb39",
+ "generated": "2026-12-16",
+ "options": {
+  "animations.slowdown": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "blur.noise": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "blur.offset": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "blur.passes": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "blur.saturation": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "clipboard.disable-primary": {
+   "nullable": true,
+   "kind": "bool"
+  },
+  "config-notification.disable-failed": {
+   "nullable": true,
+   "kind": "bool"
+  },
+  "cursor.hide-after-inactive-ms": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "cursor.hide-when-typing": {
+   "nullable": true,
+   "kind": "bool"
+  },
+  "cursor.size": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "cursor.theme": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "gestures.dnd-edge-view-scroll.delay-ms": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "gestures.dnd-edge-view-scroll.max-speed": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "gestures.dnd-edge-view-scroll.trigger-width": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "gestures.dnd-edge-workspace-switch.delay-ms": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "gestures.dnd-edge-workspace-switch.max-speed": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "gestures.dnd-edge-workspace-switch.trigger-height": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "gestures.hot-corners.bottom-left": {
+   "nullable": false,
+   "kind": "bool"
+  },
+  "gestures.hot-corners.bottom-right": {
+   "nullable": false,
+   "kind": "bool"
+  },
+  "gestures.hot-corners.top-left": {
+   "nullable": false,
+   "kind": "bool"
+  },
+  "gestures.hot-corners.top-right": {
+   "nullable": false,
+   "kind": "bool"
+  },
+  "hotkey-overlay.hide-not-bound": {
+   "nullable": true,
+   "kind": "bool"
+  },
+  "hotkey-overlay.skip-at-startup": {
+   "nullable": true,
+   "kind": "bool"
+  },
+  "input.focus-follows-mouse.max-scroll-amount": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "input.keyboard.numlock": {
+   "nullable": true,
+   "kind": "bool"
+  },
+  "input.keyboard.repeat-delay": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "input.keyboard.repeat-rate": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "input.keyboard.track-layout": {
+   "nullable": true,
+   "kind": "choice",
+   "choices": [
+    "global",
+    "window"
+   ]
+  },
+  "input.keyboard.xkb.file": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "input.keyboard.xkb.layout": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "input.keyboard.xkb.model": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "input.keyboard.xkb.options": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "input.keyboard.xkb.rules": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "input.keyboard.xkb.variant": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "input.mod-key": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "input.mod-key-nested": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "input.mouse.accel-profile": {
+   "nullable": true,
+   "kind": "choice",
+   "choices": [
+    "adaptive",
+    "flat"
+   ]
+  },
+  "input.mouse.accel-speed": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "input.mouse.left-handed": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.mouse.middle-emulation": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.mouse.natural-scroll": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.mouse.scroll-button": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "input.mouse.scroll-button-lock": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.mouse.scroll-method": {
+   "nullable": true,
+   "kind": "choice",
+   "choices": [
+    "no-scroll",
+    "two-finger",
+    "edge",
+    "on-button-down"
+   ]
+  },
+  "input.tablet.left-handed": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.tablet.map-to-focused-output": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.tablet.map-to-focused-window": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.tablet.map-to-output": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "input.touch.map-to-output": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "input.touchpad.accel-profile": {
+   "nullable": true,
+   "kind": "choice",
+   "choices": [
+    "adaptive",
+    "flat"
+   ]
+  },
+  "input.touchpad.accel-speed": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "input.touchpad.click-method": {
+   "nullable": true,
+   "kind": "choice",
+   "choices": [
+    "button-areas",
+    "clickfinger"
+   ]
+  },
+  "input.touchpad.disabled-on-external-mouse": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.touchpad.drag": {
+   "nullable": true,
+   "kind": "bool"
+  },
+  "input.touchpad.drag-lock": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.touchpad.dwt": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.touchpad.dwtp": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.touchpad.left-handed": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.touchpad.middle-emulation": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.touchpad.natural-scroll": {
+   "nullable": false,
+   "kind": "bool",
+   "default": true
+  },
+  "input.touchpad.pinch-sensitivity": {
+   "nullable": false,
+   "kind": "float",
+   "default": 1.0
+  },
+  "input.touchpad.scroll-button": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "input.touchpad.scroll-button-lock": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.touchpad.scroll-method": {
+   "nullable": true,
+   "kind": "choice",
+   "choices": [
+    "no-scroll",
+    "two-finger",
+    "edge",
+    "on-button-down"
+   ]
+  },
+  "input.touchpad.tap": {
+   "nullable": false,
+   "kind": "bool",
+   "default": true
+  },
+  "input.touchpad.tap-button-map": {
+   "nullable": true,
+   "kind": "choice",
+   "choices": [
+    "left-middle-right",
+    "left-right-middle"
+   ]
+  },
+  "input.trackball.accel-profile": {
+   "nullable": true,
+   "kind": "choice",
+   "choices": [
+    "adaptive",
+    "flat"
+   ]
+  },
+  "input.trackball.accel-speed": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "input.trackball.left-handed": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.trackball.middle-emulation": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.trackball.natural-scroll": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.trackball.scroll-button": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "input.trackball.scroll-button-lock": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.trackball.scroll-method": {
+   "nullable": true,
+   "kind": "choice",
+   "choices": [
+    "no-scroll",
+    "two-finger",
+    "edge",
+    "on-button-down"
+   ]
+  },
+  "input.trackpoint.accel-profile": {
+   "nullable": true,
+   "kind": "choice",
+   "choices": [
+    "adaptive",
+    "flat"
+   ]
+  },
+  "input.trackpoint.accel-speed": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "input.trackpoint.left-handed": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.trackpoint.middle-emulation": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.trackpoint.natural-scroll": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.trackpoint.scroll-button": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "input.trackpoint.scroll-button-lock": {
+   "nullable": false,
+   "kind": "bool",
+   "default": false
+  },
+  "input.trackpoint.scroll-method": {
+   "nullable": true,
+   "kind": "choice",
+   "choices": [
+    "no-scroll",
+    "two-finger",
+    "edge",
+    "on-button-down"
+   ]
+  },
+  "input.warp-mouse-to-focus.mode": {
+   "nullable": true,
+   "kind": "choice",
+   "choices": [
+    "center-xy",
+    "center-xy-always"
+   ]
+  },
+  "input.workspace-auto-back-and-forth": {
+   "nullable": true,
+   "kind": "bool"
+  },
+  "layout.always-center-single-column": {
+   "nullable": true,
+   "kind": "bool"
+  },
+  "layout.background-color": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "layout.border.width": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "layout.center-focused-column": {
+   "nullable": true,
+   "kind": "choice",
+   "choices": [
+    "never",
+    "always",
+    "on-overflow"
+   ]
+  },
+  "layout.default-column-display": {
+   "nullable": true,
+   "kind": "choice",
+   "choices": [
+    "normal",
+    "tabbed"
+   ]
+  },
+  "layout.default-column-width.fixed": {
+   "nullable": false,
+   "kind": "int"
+  },
+  "layout.default-column-width.proportion": {
+   "nullable": false,
+   "kind": "float"
+  },
+  "layout.empty-workspace-above-first": {
+   "nullable": true,
+   "kind": "bool"
+  },
+  "layout.focus-ring.width": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "layout.fullscreen-backdrop-color": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "layout.gaps": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "layout.preset-column-widths.*.fixed": {
+   "nullable": false,
+   "kind": "int"
+  },
+  "layout.preset-column-widths.*.proportion": {
+   "nullable": false,
+   "kind": "float"
+  },
+  "layout.preset-window-heights.*.fixed": {
+   "nullable": false,
+   "kind": "int"
+  },
+  "layout.preset-window-heights.*.proportion": {
+   "nullable": false,
+   "kind": "float"
+  },
+  "layout.shadow.color": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "layout.shadow.draw-behind-window": {
+   "nullable": true,
+   "kind": "bool"
+  },
+  "layout.shadow.inactive-color": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "layout.shadow.offset.x": {
+   "nullable": false,
+   "kind": "float"
+  },
+  "layout.shadow.offset.y": {
+   "nullable": false,
+   "kind": "float"
+  },
+  "layout.shadow.softness": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "layout.shadow.spread": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "layout.struts.bottom": {
+   "nullable": false,
+   "kind": "float",
+   "default": 0
+  },
+  "layout.struts.left": {
+   "nullable": false,
+   "kind": "float",
+   "default": 0
+  },
+  "layout.struts.right": {
+   "nullable": false,
+   "kind": "float",
+   "default": 0
+  },
+  "layout.struts.top": {
+   "nullable": false,
+   "kind": "float",
+   "default": 0
+  },
+  "layout.tab-indicator.corner-radius": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "layout.tab-indicator.gap": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "layout.tab-indicator.gaps-between-tabs": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "layout.tab-indicator.hide-when-single-tab": {
+   "nullable": true,
+   "kind": "bool"
+  },
+  "layout.tab-indicator.length.total-proportion": {
+   "nullable": false,
+   "kind": "float"
+  },
+  "layout.tab-indicator.place-within-column": {
+   "nullable": true,
+   "kind": "bool"
+  },
+  "layout.tab-indicator.position": {
+   "nullable": true,
+   "kind": "choice",
+   "choices": [
+    "left",
+    "right",
+    "top",
+    "bottom"
+   ]
+  },
+  "layout.tab-indicator.width": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "overview.backdrop-color": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "overview.workspace-shadow.color": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "overview.workspace-shadow.draw-behind-window": {
+   "nullable": true,
+   "kind": "bool"
+  },
+  "overview.workspace-shadow.offset.x": {
+   "nullable": false,
+   "kind": "float"
+  },
+  "overview.workspace-shadow.offset.y": {
+   "nullable": false,
+   "kind": "float"
+  },
+  "overview.workspace-shadow.softness": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "overview.workspace-shadow.spread": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "overview.zoom": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "prefer-no-csd": {
+   "nullable": true,
+   "kind": "bool"
+  },
+  "recent-windows.debounce-ms": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "recent-windows.highlight.active-color": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "recent-windows.highlight.corner-radius": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "recent-windows.highlight.padding": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "recent-windows.highlight.urgent-color": {
+   "nullable": true,
+   "kind": "text"
+  },
+  "recent-windows.open-delay-ms": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "recent-windows.previews.max-height": {
+   "nullable": true,
+   "kind": "int"
+  },
+  "recent-windows.previews.max-scale": {
+   "nullable": true,
+   "kind": "float"
+  },
+  "screenshot.path": {
+   "nullable": true,
+   "kind": "text"
+  }
+ }
+}

@@ -85,6 +85,24 @@ SETTING_DESCS = {
     "cheatsheet": tr_noop("Shows the list of shortcuts when the session starts."),
     "hot_corner": tr_noop("Moving the pointer to the top-left corner opens the overview."),
     "hotkey_overlay": tr_noop("Doesn't show the shortcut popup when the session starts."),
+    "focus_ring": tr_noop("Thickness of the ring drawn around the focused window."),
+    "always_center": tr_noop("Centers the column when it is the only one on the workspace."),
+    "dwt": tr_noop("Ignores the touchpad while you type."),
+    "accel_speed": tr_noop("Touchpad pointer speed, from -1 (slowest) to 1 (fastest)."),
+    "shadow_size": tr_noop("Size of the window shadows."),
+    "no_radius_single": tr_noop("Square corners when a workspace has a single window."),
+    "new_is_master": tr_noop("New windows become the main window instead of joining the stack."),
+    "anim_open": tr_noop("How long the window opening animation lasts, in milliseconds."),
+    "anim_close": tr_noop("How long the window closing animation lasts, in milliseconds."),
+    "anim_move": tr_noop("How long the animation when a window moves lasts, in milliseconds."),
+    "anim_tag": tr_noop("How long the animation when you switch workspace lasts, in milliseconds."),
+    "anim_type": tr_noop("Style of the window opening and closing animation."),
+    "natural_mouse": tr_noop("Natural scrolling for the mouse wheel."),
+    "focus_activate": tr_noop("Focuses a window that asks for attention."),
+    "focus_cross_monitor": tr_noop("Lets focus moves by direction go to another monitor."),
+    "idle_fullscreen": tr_noop("Keeps the screen on while a window is fullscreen."),
+    "float_snap": tr_noop("Floating windows snap to the screen edges and to other windows."),
+    "snap_distance": tr_noop("How close (in pixels) a floating window must get to snap."),
 }
 
 
@@ -330,14 +348,16 @@ def _section_name(top: str) -> str:
     return tr(_SECTION_NAMES[top]) if top in _SECTION_NAMES else top.replace("_", " ").capitalize()
 
 
-def _humanize(path: str) -> str:
-    """appearance.blur.passes_ms → "Blur › Passes (ms)" (the top-level section is the group title)."""
+def _humanize(path: str, drop: int = 1) -> str:
+    """appearance.blur.passes_ms → "Blur › Passes (ms)" (the first `drop` segments are the group title)."""
     parts = path.split(".")
+    keep = parts[drop:] or parts[-1:]
     out = []
-    for i, seg in enumerate(parts[1:] or parts):
+    for i, seg in enumerate(keep):
+        seg = seg.replace("-", "_")
         words = seg.split("_")
         unit = ""
-        if i == len(parts[1:] or parts) - 1 and len(words) > 1 and words[-1] in _UNIT_SUFFIX:
+        if i == len(keep) - 1 and len(words) > 1 and words[-1] in _UNIT_SUFFIX:
             unit = " (" + _UNIT_SUFFIX[words.pop()] + ")"
         text = " ".join(words)
         out.append(text[:1].upper() + text[1:] + unit)
@@ -345,8 +365,12 @@ def _humanize(path: str) -> str:
 
 
 def _unit_word(path: str) -> str:
-    last = path.rsplit(".", 1)[-1].split("_")[-1]
-    return tr(_UNIT_WORDS[last]) if last in _UNIT_WORDS else ""
+    words = path.rsplit(".", 1)[-1].replace("-", "_").split("_")
+    if words[-1] in _UNIT_WORDS:
+        return tr(_UNIT_WORDS[words[-1]])
+    if {"duration", "timeout", "delay"} & set(words):
+        return tr(_UNIT_WORDS["ms"])
+    return ""
 
 
 def _fmt(v) -> str:
@@ -410,6 +434,204 @@ def _doc_url(path: str) -> str:
 
 def _doc_desc(path: str) -> str:
     return str((option_docs().get(path) or {}).get("d") or "")
+
+
+# ── Long tail for Niri and MangoWC: neither binary has a schema, so scripts/sync-niri-options.py and
+# scripts/sync-mango-options.py write niri-options.json / mango-options.json from the revisions
+# flake.lock pins (names, types, defaults). Plain-language text below is ours; the rest of the
+# options get the automatic "kind of value, range, default" line.
+_NIRI_WIKI = "https://github.com/YaLTeR/niri/wiki/Configuration:-"
+_NIRI_PAGES = {"input": "Input", "layout": "Layout", "animations": "Animations", "gestures": "Gestures"}
+_MANGO_WIKI = "https://github.com/DreamMaoMao/mango/wiki/"
+_NIRI_SECTIONS = {
+    "input.keyboard": tr_noop("Keyboard"), "input.mouse": tr_noop("Mouse"), "input.touchpad": tr_noop("Touchpad"),
+    "input.trackpoint": tr_noop("Trackpoint"), "input.trackball": tr_noop("Trackball"),
+    "input.touch": tr_noop("Touchscreen"), "input.tablet": tr_noop("Drawing tablet"),
+    "input": tr_noop("Input devices (details)"), "layout": tr_noop("Layout (details)"),
+    "cursor": tr_noop("Cursor"), "animations": tr_noop("Animations (details)"), "overview": tr_noop("Overview"),
+    "gestures": tr_noop("Gestures"), "hotkey-overlay": tr_noop("Shortcut popup"), "clipboard": tr_noop("Clipboard"),
+    "config-notification": tr_noop("Config notification"), "blur": tr_noop("Blur"),
+    "recent-windows": tr_noop("Recent windows"), "screenshot": tr_noop("Screenshots"), "general": tr_noop("General"),
+}
+_MANGO_SECTIONS = {
+    "effects": tr_noop("Visual effects"), "animation": tr_noop("Animations (details)"),
+    "overview": tr_noop("Overview and hot corner"), "layout": tr_noop("Layout (details)"),
+    "colors": tr_noop("Colors"), "input": tr_noop("Input devices (details)"),
+    "behavior": tr_noop("Focus and floating windows"), "other": tr_noop("Other options"),
+}
+_MANGO_RULES = (
+    (r"^(blur|shadow|layer_shadow|dim_|focused_opacity|unfocused_opacity|border_radius|no_radius)", "effects"),
+    (r"^(animation|layer_animations|tag_animation|zoom_|fade_)", "animation"),
+    (r"^(workspace_overview|overview_|overcircle|hotarea|enable_hotarea|title_message)", "overview"),
+    (r"^(scroller|edge_scroller|dwindle|monocle|deck|new_is_master|default_master|smart_gaps|no_border|gap_|tag_num|scratchpad)", "layout"),
+    (r"_color$", "colors"),
+    (r"^(trackpad|mouse|tap_|disable_trackpad|drag_lock|swipe|axis_bind|repeat|xkb|numlock|cursor)", "input"),
+    (r"^(focus|sloppy|warp|enable_floating|snap|float|idle_inhibit)", "behavior"),
+)
+_MANGO_SKIP = {"bind", "mousebind", "axisbind", "gesturebind", "switchbind", "windowrule", "monitorrule",
+               "tag_rule", "layer_rule", "env", "exec", "exec-once", "keymode"}
+
+NIRI_DESCS = {
+    "input.touchpad.dwtp": tr_noop("Ignores the touchpad while you use the trackpoint."),
+    "input.touchpad.disabled-on-external-mouse": tr_noop("Turns the touchpad off while an external mouse is connected."),
+    "input.touchpad.middle-emulation": tr_noop("Pressing the left and right buttons together acts as a middle click."),
+    "input.touchpad.drag": tr_noop("Tap, then drag, to move things."),
+    "input.touchpad.drag-lock": tr_noop("Keeps a tap-drag going for a moment after you lift your finger."),
+    "input.touchpad.left-handed": tr_noop("Swaps the left and right buttons."),
+    "input.touchpad.accel-profile": tr_noop("Flat: constant speed. Adaptive: faster movements go further."),
+    "input.touchpad.click-method": tr_noop("How a click is read: by areas at the bottom of the touchpad, or by the number of fingers."),
+    "input.touchpad.scroll-method": tr_noop("How the touchpad scrolls: with two fingers, along the edge, or with a button held."),
+    "input.touchpad.tap-button-map": tr_noop("Which button a tap with one, two or three fingers gives."),
+    "input.mouse.natural-scroll": tr_noop("Natural scrolling for the mouse wheel."),
+    "input.mouse.accel-speed": tr_noop("Mouse pointer speed, from -1 (slowest) to 1 (fastest)."),
+    "input.mouse.left-handed": tr_noop("Swaps the left and right buttons."),
+    "input.trackpoint.natural-scroll": tr_noop("Natural scrolling for the trackpoint."),
+    "layout.focus-ring.width": tr_noop("Thickness of the ring drawn around the focused window."),
+    "layout.border.width": tr_noop("Thickness of the border drawn around windows."),
+    "layout.empty-workspace-above-first": tr_noop("Keeps an empty workspace above the first one."),
+    "layout.default-column-display": tr_noop("How columns show their windows by default: stacked normally, or as tabs."),
+    "cursor.hide-after-inactive-ms": tr_noop("Hides the pointer after this many milliseconds without moving."),
+    "hotkey-overlay.hide-not-bound": tr_noop("Hides the actions that have no shortcut from the shortcut popup."),
+    "clipboard.disable-primary": tr_noop("Turns off the primary (middle-click) clipboard."),
+    "config-notification.disable-failed": tr_noop("Doesn't show a notification when the config fails to load."),
+    "overview.zoom": tr_noop("How far the overview zooms the workspaces out."),
+}
+MANGO_DESCS = {
+    "blur_layer": tr_noop("Also blurs what is behind panels and menus."),
+    "blur_optimized": tr_noop("Caches the blurred background to use less of the graphics card."),
+    "blur_params_noise": tr_noop("Amount of noise added to the blurred background."),
+    "blur_params_brightness": tr_noop("Brightness applied to the blurred background."),
+    "blur_params_contrast": tr_noop("Contrast applied to the blurred background."),
+    "blur_params_saturation": tr_noop("Color saturation applied to the blurred background."),
+    "layer_shadows": tr_noop("Shadows under panels and menus."),
+    "shadow_only_floating": tr_noop("Draws shadows only under floating windows."),
+    "shadows_blur": tr_noop("Softness of the window shadows."),
+    "shadows_position_x": tr_noop("Horizontal offset of the window shadows."),
+    "shadows_position_y": tr_noop("Vertical offset of the window shadows."),
+    "shadows_color": tr_noop("Color of the window shadows, as 0xRRGGBBAA."),
+    "dim_enable": tr_noop("Overlays a color on windows to dim them."),
+    "layer_animations": tr_noop("Animations for panels and menus."),
+    "animation_fade_in": tr_noop("Fades windows in as they open."),
+    "animation_fade_out": tr_noop("Fades windows out as they close."),
+    "animation_type_open": tr_noop("Style of the window opening animation."),
+    "animation_type_close": tr_noop("Style of the window closing animation."),
+    "animation_duration_focus": tr_noop("How long the focus change animation lasts, in milliseconds."),
+    "fade_in_begin_opacity": tr_noop("Opacity a window starts from when it fades in."),
+    "fade_out_begin_opacity": tr_noop("Opacity a window starts from when it fades out."),
+    "zoom_initial_ratio": tr_noop("Size a window starts from in the zoom animation (1 = full size)."),
+    "scroller_focus_center": tr_noop("Keeps the focused window centered in the scroller layout."),
+    "default_master_count": tr_noop("Number of main windows by default."),
+    "enable_hotarea": tr_noop("Turns on the hot corner."),
+    "hotarea_size": tr_noop("Size of the hot corner area, in pixels."),
+    "hotarea_disable_on_fullscreen": tr_noop("Turns the hot corner off while a window is fullscreen."),
+    "overview_gap_inner": tr_noop("Space between windows in the overview, in pixels."),
+    "overview_gap_outer": tr_noop("Margin around the overview, in pixels."),
+    "workspace_overview_border_width": tr_noop("Border width in the workspace overview, in pixels."),
+    "workspace_overview_gap": tr_noop("Space between workspaces in the overview, in pixels."),
+    "workspace_overview_scroll_direction": tr_noop("Direction in which the workspace overview scrolls."),
+    "focus_cross_tag": tr_noop("Lets focus moves by direction go to another workspace."),
+    "idle_inhibit_ignore_visible": tr_noop("Only counts windows that are visible when keeping the screen on."),
+    "disable_trackpad": tr_noop("Turns the touchpad off."),
+    "tap_and_drag": tr_noop("Tap, then drag, to move things."),
+    "drag_lock": tr_noop("Keeps a tap-drag going for a moment after you lift your finger."),
+    "trackpad_left_handed": tr_noop("Swaps the left and right touchpad buttons."),
+    "trackpad_middle_button_emulation": tr_noop("Pressing both touchpad buttons together acts as a middle click."),
+    "xkb_rules_layout": tr_noop("Keyboard layout, for example us or fr."),
+    "scratchpad_width_ratio": tr_noop("Share of the screen width a scratchpad window takes."),
+    "scratchpad_height_ratio": tr_noop("Share of the screen height a scratchpad window takes."),
+    "root_color": tr_noop("Background color behind windows, as 0xRRGGBBAA."),
+    "border_color": tr_noop("Border color of windows without focus, as 0xRRGGBBAA."),
+    "focus_color": tr_noop("Border color of the focused window, as 0xRRGGBBAA."),
+    "urgent_color": tr_noop("Border color of a window asking for attention, as 0xRRGGBBAA."),
+    "scratchpad_color": tr_noop("Border color of scratchpad windows, as 0xRRGGBBAA."),
+    "maximized_screen_color": tr_noop("Border color of a maximized window, as 0xRRGGBBAA."),
+}
+
+
+def _json_options(name: str) -> dict:
+    """The "options" table of a generated JSON (next to this file, or in the state dir)."""
+    k = "j:" + name
+    if k not in _docs_mem:
+        out: dict = {}
+        for p in (Path(__file__).resolve().parent / name, state_dir() / name):
+            try:
+                raw = json.loads(p.read_text(encoding="utf-8"))
+                if isinstance(raw.get("options"), dict):
+                    out.update(raw["options"])
+            except (OSError, ValueError, AttributeError):
+                continue
+        _docs_mem[k] = out
+    return _docs_mem[k]
+
+
+def _extra_bounds(kind: str, d, key: str) -> tuple:
+    """(lo, hi, step) for a long-tail number, guessed from its name and default."""
+    leaf = key.rsplit(".", 1)[-1].replace("-", "_")
+    num = isinstance(d, (int, float)) and not isinstance(d, bool)
+    if "accel_speed" in leaf:
+        return -1.0, 1.0, 0.1
+    if kind == "int":
+        if {"duration", "delay", "timeout", "interval", "ms"} & set(leaf.split("_")):
+            return 0, 60000, 10
+        return 0, max(200, int(abs(d)) * 10) if num else 200, 1
+    if (num and 0 <= d <= 1) or {"opacity", "ratio", "proportion", "factor"} & set(leaf.split("_")):
+        return 0.0, 1.0, 0.05
+    hi = max(10.0, abs(float(d)) * 10) if num else 100.0
+    return (-hi if "offset" in leaf or leaf in ("x", "y") else 0.0), hi, 0.1
+
+
+def _niri_extra(known: set) -> list:
+    out: list = []
+    for path, o in _json_options("niri-options.json").items():
+        if path in known or "custom-shader" in path or o.get("kind") not in ("bool", "int", "float", "text", "choice"):
+            continue
+        parts = path.split(".")
+        sec = ".".join(parts[:2]) if parts[0] == "input" and len(parts) >= 3 else (parts[0] if len(parts) >= 2 else "general")
+        gid = "all:" + sec
+        GROUPS.setdefault(gid, tr(_NIRI_SECTIONS[sec]) if sec in _NIRI_SECTIONS else sec.rsplit(".", 1)[-1].replace("-", " ").capitalize())
+        kind, d = o["kind"], o.get("default")
+        lo = hi = None
+        step = 1
+        if kind in ("int", "float"):
+            lo, hi, step = _extra_bounds(kind, d, path)
+        sp = Setting("x:" + path, gid, _humanize(path, 2 if parts[0] == "input" and len(parts) >= 3 else min(1, len(parts) - 1)),
+                     kind, path, lo, hi, step, choices=o.get("choices") or (), kdl=tuple(parts), default=d)
+        sp.desc = tr(NIRI_DESCS[path]) if path in NIRI_DESCS else _auto_desc(
+            kind, {"path": path, "default": d, "min": lo, "max": hi, "values": o.get("choices", [])})
+        sp.doc_url = _NIRI_WIKI + _NIRI_PAGES.get(parts[0], "Miscellaneous")
+        out.append(sp)
+    return out
+
+
+def _mango_extra(live: dict, known: set) -> list:
+    opts = dict(_json_options("mango-options.json"))
+    for k, vals in live.items():          # keys of your config the list doesn't know: a newer mango
+        if k in opts or k in _MANGO_SKIP or len(vals) != 1 or not _KEY_OK.fullmatch(k):
+            continue
+        v = vals[0].strip()
+        opts[k] = ({"kind": "int", "default": int(v)} if re.fullmatch(r"-?\d+", v)
+                   else {"kind": "float", "default": float(v)} if re.fullmatch(r"-?\d*\.\d+", v)
+                   else {"kind": "text", "default": v})
+    out: list = []
+    for key in sorted(opts):
+        o = opts[key]
+        if key in known or key in _MANGO_SKIP or o.get("kind") not in ("bool", "int", "float", "text", "choice"):
+            continue
+        sec = next((sid for pat, sid in _MANGO_RULES if re.search(pat, key)), "other")
+        gid = "all:" + sec
+        GROUPS.setdefault(gid, tr(_MANGO_SECTIONS[sec]))
+        kind, d = o["kind"], o.get("default")
+        lo = hi = None
+        step = 1
+        if kind in ("int", "float"):
+            lo, hi, step = _extra_bounds(kind, d, key)
+        sp = Setting("x:" + key, gid, _humanize(key), kind, key, lo, hi, step, choices=o.get("choices") or (),
+                     keys=(key,), as_int=(kind == "bool"), default=d)
+        sp.desc = tr(MANGO_DESCS[key]) if key in MANGO_DESCS else _auto_desc(
+            kind, {"path": key, "default": d, "min": lo, "max": hi, "values": o.get("choices", [])})
+        sp.doc_url = _MANGO_WIKI
+        out.append(sp)
+    return out
 
 
 def _schema_desc(o: dict) -> str:
@@ -520,6 +742,22 @@ MANGO_SETTINGS = [
     _S("repeat_delay", "input", tr_noop("Key repeat delay (ms)"), "int", "", 150, 1000, 50, keys=("repeat_delay",)),
     _S("cursor_size", "input", tr_noop("Cursor size"), "int", "", 16, 64, keys=("cursor_size",)),
     _S("cursor_theme", "input", tr_noop("Cursor theme"), "text", "", keys=("cursor_theme",)),
+    _S("shadow_size", "look", tr_noop("Shadow size (px)"), "int", "", 0, 60, keys=("shadows_size",)),
+    _S("blur_passes", "look", tr_noop("Blur: passes"), "int", "", 1, 8, keys=("blur_params_num_passes",)),
+    _S("no_radius_single", "look", tr_noop("Square corners with a single window"), "bool", "", keys=("no_radius_when_single",), as_int=True),
+    _S("new_is_master", "layout", tr_noop("New windows become the master"), "bool", "", keys=("new_is_master",), as_int=True),
+    _S("anim_open", "anim", tr_noop("Window opening animation (ms)"), "int", "", 0, 2000, 10, keys=("animation_duration_open",)),
+    _S("anim_close", "anim", tr_noop("Window closing animation (ms)"), "int", "", 0, 2000, 10, keys=("animation_duration_close",)),
+    _S("anim_move", "anim", tr_noop("Window move animation (ms)"), "int", "", 0, 2000, 10, keys=("animation_duration_move",)),
+    _S("anim_tag", "anim", tr_noop("Workspace switch animation (ms)"), "int", "", 0, 2000, 10, keys=("animation_duration_tag",)),
+    _S("anim_type", "anim", tr_noop("Window animation style"), "choice", "", choices=("slide", "zoom"), keys=("animation_type_open", "animation_type_close")),
+    _S("dwt", "input", tr_noop("Disable touchpad while typing"), "bool", "", keys=("trackpad_disable_while_typing",), as_int=True),
+    _S("natural_mouse", "input", tr_noop("Natural scrolling (mouse)"), "bool", "", keys=("mouse_natural_scrolling",), as_int=True),
+    _S("focus_activate", "behavior", tr_noop("Focus windows that ask for attention"), "bool", "", keys=("focus_on_activate",), as_int=True),
+    _S("focus_cross_monitor", "behavior", tr_noop("Focus can cross to another monitor"), "bool", "", keys=("focus_cross_monitor",), as_int=True),
+    _S("idle_fullscreen", "behavior", tr_noop("Keep the screen on in fullscreen"), "bool", "", keys=("idle_inhibit_when_fullscreen",), as_int=True),
+    _S("float_snap", "behavior", tr_noop("Floating windows snap to edges"), "bool", "", keys=("enable_floating_snap",), as_int=True),
+    _S("snap_distance", "behavior", tr_noop("Snap distance (px)"), "int", "", 0, 100, keys=("snap_distance",)),
 ]
 
 NIRI_SETTINGS = [
@@ -536,8 +774,17 @@ NIRI_SETTINGS = [
     _S("cursor_size", "input", tr_noop("Cursor size"), "int", "cursor.size", 16, 64, kdl=("cursor", "xcursor-size")),
     _S("cursor_theme", "input", tr_noop("Cursor theme"), "text", "cursor.theme", kdl=("cursor", "xcursor-theme")),
     _S("back_forth", "behavior", tr_noop("Workspace back-and-forth"), "bool", "input.workspace-auto-back-and-forth", kdl=("input", "workspace-auto-back-and-forth")),
-    _S("hot_corner", "behavior", tr_noop("Hot corner (overview)"), "bool", "gestures.hot-corners.enable", kdl=("gestures", "hot-corners", "off"), invert=True),
+    # niri-flake has no `gestures.hot-corners.enable`: the corners are booleans of a submodule, and
+    # niri's own default is "top-left on" (hence default=True when the config doesn't mention it).
+    _S("hot_corner", "behavior", tr_noop("Hot corner (overview)"), "bool", "gestures.hot-corners.top-left", kdl=("gestures", "hot-corners", "top-left"), default=True),
     _S("hotkey_overlay", "behavior", tr_noop("Hide the shortcut overlay at startup"), "bool", "hotkey-overlay.skip-at-startup", kdl=("hotkey-overlay", "skip-at-startup")),
+    _S("focus_ring", "look", tr_noop("Focus ring width (px)"), "int", "layout.focus-ring.width", 0, 20, kdl=("layout", "focus-ring", "width")),
+    _S("always_center", "layout", tr_noop("Center a lone column"), "bool", "layout.always-center-single-column", kdl=("layout", "always-center-single-column")),
+    _S("dwt", "input", tr_noop("Disable touchpad while typing"), "bool", "input.touchpad.dwt", kdl=("input", "touchpad", "dwt")),
+    _S("accel_speed", "input", tr_noop("Touchpad speed"), "float", "input.touchpad.accel-speed", -1.0, 1.0, 0.1, kdl=("input", "touchpad", "accel-speed")),
+    _S("repeat_rate", "input", tr_noop("Key repeat rate (per second)"), "int", "input.keyboard.repeat-rate", 10, 80, kdl=("input", "keyboard", "repeat-rate")),
+    _S("repeat_delay", "input", tr_noop("Key repeat delay (ms)"), "int", "input.keyboard.repeat-delay", 150, 1000, 50, kdl=("input", "keyboard", "repeat-delay")),
+    _S("hide_typing", "input", tr_noop("Hide the cursor while typing"), "bool", "cursor.hide-when-typing", kdl=("cursor", "hide-when-typing")),
 ]
 
 
@@ -1236,12 +1483,13 @@ class Mango(Backend):
         return self._conf()
 
     def settings_catalog(self) -> list:
-        return MANGO_SETTINGS
+        known = {k for s in MANGO_SETTINGS for k in s.keys}
+        return MANGO_SETTINGS + _mango_extra(self.load_live(), known)
 
     def live_setting(self, live: dict, s):
         vals = live.get(s.keys[0]) if s.keys else None
         if not vals:
-            return None
+            return s.default
         raw = vals[-1].strip()
         try:
             if s.kind == "bool":
@@ -1553,7 +1801,7 @@ class Niri(Backend):
         return live
 
     def settings_catalog(self) -> list:
-        return NIRI_SETTINGS
+        return NIRI_SETTINGS + _niri_extra({s.path for s in NIRI_SETTINGS})
 
     def live_setting(self, live: dict, s):
         nodes = live.get("nodes") or []
@@ -1561,15 +1809,19 @@ class Niri(Backend):
             return None                # no config.kdl read: absence would be meaningless
         cur = None
         level = nodes
-        for name in s.kdl:
+        parent_missing = False
+        for i, name in enumerate(s.kdl):
             cur = next((n for n in level if n.name == name), None)
             if cur is None:
+                parent_missing = i < len(s.kdl) - 1
                 break
             level = cur.children
         if s.kind == "bool":
+            if cur is None and not s.invert and parent_missing and s.default is not None:
+                return s.default       # the section isn't in the config: niri's own default applies
             return (cur is None) if s.invert else (cur is not None)
         if cur is None or not cur.args:
-            return None
+            return s.default
         v = cur.args[0]
         try:
             if s.kind == "int":

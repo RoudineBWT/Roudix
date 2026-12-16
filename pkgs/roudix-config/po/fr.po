@@ -84,6 +84,63 @@ msgstr "Principale et pile"
 msgid "Stacking"
 msgstr "Empilement"
 
+# roudix-config: Settings page redesign + Niri / MangoWC options
+#: roudix-config-gui.py
+msgid "Button areas"
+msgstr "Zones de boutons"
+
+#: roudix-config-gui.py
+msgid "Number of fingers"
+msgstr "Nombre de doigts"
+
+#: roudix-config-gui.py
+msgid "No scrolling"
+msgstr "Pas de défilement"
+
+#: roudix-config-gui.py
+msgid "Two fingers"
+msgstr "Deux doigts"
+
+#: roudix-config-gui.py
+msgid "Along the edge"
+msgstr "Le long du bord"
+
+#: roudix-config-gui.py
+msgid "With a button held"
+msgstr "Avec un bouton maintenu"
+
+#: roudix-config-gui.py
+msgid "Left, middle, right"
+msgstr "Gauche, milieu, droite"
+
+#: roudix-config-gui.py
+msgid "Left, right, middle"
+msgstr "Gauche, droite, milieu"
+
+#: roudix-config-gui.py
+msgid "Normal"
+msgstr "Normal"
+
+#: roudix-config-gui.py
+msgid "Slide"
+msgstr "Glissement"
+
+#: roudix-config-gui.py
+msgid "Tabbed"
+msgstr "Par onglets"
+
+#: roudix-config-gui.py
+msgid "Zoom"
+msgstr "Zoom"
+
+#: roudix-config-gui.py
+msgid "Horizontal"
+msgstr "Horizontal"
+
+#: roudix-config-gui.py
+msgid "Vertical"
+msgstr "Vertical"
+
 #: roudix-config-gui.py roudix-config.py
 msgid "Cancel"
 msgstr "Annuler"
@@ -490,6 +547,10 @@ msgstr "Essaie un autre mot."
 #: roudix-config-gui.py
 msgid "Only the first results are shown — refine your search."
 msgstr "Seuls les premiers résultats sont affichés : précise ta recherche."
+
+#: roudix-config-gui.py
+msgid "Not set in your config: the default applies."
+msgstr "Non défini dans ta config : la valeur par défaut s'applique."
 
 #: roudix-config-gui.py
 msgid "current value unknown (compositor config not read)"
@@ -1096,6 +1157,89 @@ msgid "Doesn't show the shortcut popup when the session starts."
 msgstr "N'affiche pas la fenêtre des raccourcis au démarrage de la session."
 
 #: roudix_config_backends.py
+msgid "Thickness of the ring drawn around the focused window."
+msgstr "Épaisseur de l'anneau tracé autour de la fenêtre active."
+
+#: roudix_config_backends.py
+msgid "Centers the column when it is the only one on the workspace."
+msgstr "Centre la colonne quand elle est seule sur l'espace de travail."
+
+#: roudix_config_backends.py
+msgid "Ignores the touchpad while you type."
+msgstr "Ignore le pavé tactile pendant la frappe."
+
+#: roudix_config_backends.py
+msgid "Touchpad pointer speed, from -1 (slowest) to 1 (fastest)."
+msgstr ""
+"Vitesse du pointeur du pavé tactile, de -1 (le plus lent) à 1 (le plus "
+"rapide)."
+
+#: roudix_config_backends.py
+msgid "Size of the window shadows."
+msgstr "Taille des ombres des fenêtres."
+
+#: roudix_config_backends.py
+msgid "Square corners when a workspace has a single window."
+msgstr "Coins carrés quand un espace de travail n'a qu'une fenêtre."
+
+#: roudix_config_backends.py
+msgid "New windows become the main window instead of joining the stack."
+msgstr ""
+"Les nouvelles fenêtres deviennent la fenêtre principale au lieu de rejoindre "
+"la pile."
+
+#: roudix_config_backends.py
+msgid "How long the window opening animation lasts, in milliseconds."
+msgstr "Durée de l'animation d'ouverture des fenêtres, en millisecondes."
+
+#: roudix_config_backends.py
+msgid "How long the window closing animation lasts, in milliseconds."
+msgstr "Durée de l'animation de fermeture des fenêtres, en millisecondes."
+
+#: roudix_config_backends.py
+msgid "How long the animation when a window moves lasts, in milliseconds."
+msgstr "Durée de l'animation quand une fenêtre se déplace, en millisecondes."
+
+#: roudix_config_backends.py
+msgid ""
+"How long the animation when you switch workspace lasts, in milliseconds."
+msgstr ""
+"Durée de l'animation quand vous changez d'espace de travail, en "
+"millisecondes."
+
+#: roudix_config_backends.py
+msgid "Style of the window opening and closing animation."
+msgstr "Style de l'animation d'ouverture et de fermeture des fenêtres."
+
+#: roudix_config_backends.py
+msgid "Natural scrolling for the mouse wheel."
+msgstr "Défilement naturel pour la molette de la souris."
+
+#: roudix_config_backends.py
+msgid "Focuses a window that asks for attention."
+msgstr "Donne le focus à une fenêtre qui réclame l'attention."
+
+#: roudix_config_backends.py
+msgid "Lets focus moves by direction go to another monitor."
+msgstr ""
+"Permet aux changements de focus directionnels de passer à un autre écran."
+
+#: roudix_config_backends.py
+msgid "Keeps the screen on while a window is fullscreen."
+msgstr "Garde l'écran allumé tant qu'une fenêtre est en plein écran."
+
+#: roudix_config_backends.py
+msgid "Floating windows snap to the screen edges and to other windows."
+msgstr ""
+"Les fenêtres flottantes s'aimantent aux bords de l'écran et aux autres "
+"fenêtres."
+
+#: roudix_config_backends.py
+msgid "How close (in pixels) a floating window must get to snap."
+msgstr ""
+"Distance (en pixels) à partir de laquelle une fenêtre flottante s'aimante."
+
+#: roudix_config_backends.py
 msgid "Appearance"
 msgstr "Apparence"
 
@@ -1207,6 +1351,364 @@ msgstr "Une valeur parmi : {values}."
 #: roudix_config_backends.py
 msgid "Text."
 msgstr "Texte."
+
+#: roudix_config_backends.py
+msgid "Keyboard"
+msgstr "Clavier"
+
+#: roudix_config_backends.py
+msgid "Mouse"
+msgstr "Souris"
+
+#: roudix_config_backends.py
+msgid "Touchpad"
+msgstr "Pavé tactile"
+
+#: roudix_config_backends.py
+msgid "Trackball"
+msgstr "Trackball"
+
+#: roudix_config_backends.py
+msgid "Trackpoint"
+msgstr "Trackpoint"
+
+#: roudix_config_backends.py
+msgid "Drawing tablet"
+msgstr "Tablette graphique"
+
+#: roudix_config_backends.py
+msgid "Touchscreen"
+msgstr "Écran tactile"
+
+#: roudix_config_backends.py
+msgid "Cursor"
+msgstr "Curseur"
+
+#: roudix_config_backends.py
+msgid "Clipboard"
+msgstr "Presse-papiers"
+
+#: roudix_config_backends.py
+msgid "Gestures"
+msgstr "Gestes"
+
+#: roudix_config_backends.py
+msgid "Shortcut popup"
+msgstr "Fenêtre des raccourcis"
+
+#: roudix_config_backends.py
+msgid "Config notification"
+msgstr "Notification de config"
+
+#: roudix_config_backends.py
+msgid "Recent windows"
+msgstr "Fenêtres récentes"
+
+#: roudix_config_backends.py
+msgid "Screenshots"
+msgstr "Captures d'écran"
+
+#: roudix_config_backends.py
+msgid "Overview and hot corner"
+msgstr "Vue d'ensemble et coin actif"
+
+#: roudix_config_backends.py
+msgid "Colors"
+msgstr "Couleurs"
+
+#: roudix_config_backends.py
+msgid "Focus and floating windows"
+msgstr "Focus et fenêtres flottantes"
+
+#: roudix_config_backends.py
+msgid "Other options"
+msgstr "Autres options"
+
+#: roudix_config_backends.py
+msgid "Ignores the touchpad while you use the trackpoint."
+msgstr "Ignore le pavé tactile pendant l'utilisation du trackpoint."
+
+#: roudix_config_backends.py
+msgid "Turns the touchpad off while an external mouse is connected."
+msgstr "Désactive le pavé tactile tant qu'une souris externe est branchée."
+
+#: roudix_config_backends.py
+msgid "Pressing the left and right buttons together acts as a middle click."
+msgstr ""
+"Appuyer ensemble sur les boutons gauche et droit équivaut à un clic du "
+"milieu."
+
+#: roudix_config_backends.py
+msgid "Tap, then drag, to move things."
+msgstr "Tapoter puis glisser pour déplacer des éléments."
+
+#: roudix_config_backends.py
+msgid "Keeps a tap-drag going for a moment after you lift your finger."
+msgstr "Maintient un glissement un instant après avoir levé le doigt."
+
+#: roudix_config_backends.py
+msgid "Swaps the left and right buttons."
+msgstr "Échange les boutons gauche et droit."
+
+#: roudix_config_backends.py
+msgid "Flat: constant speed. Adaptive: faster movements go further."
+msgstr ""
+"Constante : vitesse fixe. Adaptative : les mouvements rapides vont plus loin."
+
+#: roudix_config_backends.py
+msgid ""
+"How a click is read: by areas at the bottom of the touchpad, or by the "
+"number of fingers."
+msgstr ""
+"Comment un clic est interprété : par zones en bas du pavé tactile, ou selon "
+"le nombre de doigts."
+
+#: roudix_config_backends.py
+msgid ""
+"How the touchpad scrolls: with two fingers, along the edge, or with a button "
+"held."
+msgstr ""
+"Comment le pavé tactile fait défiler : à deux doigts, le long du bord, ou "
+"avec un bouton maintenu."
+
+#: roudix_config_backends.py
+msgid "Which button a tap with one, two or three fingers gives."
+msgstr "Quel bouton donne un tapotement à un, deux ou trois doigts."
+
+#: roudix_config_backends.py
+msgid "Mouse pointer speed, from -1 (slowest) to 1 (fastest)."
+msgstr ""
+"Vitesse du pointeur de la souris, de -1 (le plus lent) à 1 (le plus rapide)."
+
+#: roudix_config_backends.py
+msgid "Natural scrolling for the trackpoint."
+msgstr "Défilement naturel pour le trackpoint."
+
+#: roudix_config_backends.py
+msgid "Thickness of the border drawn around windows."
+msgstr "Épaisseur de la bordure tracée autour des fenêtres."
+
+#: roudix_config_backends.py
+msgid "Keeps an empty workspace above the first one."
+msgstr "Garde un espace de travail vide au-dessus du premier."
+
+#: roudix_config_backends.py
+msgid ""
+"How columns show their windows by default: stacked normally, or as tabs."
+msgstr ""
+"Comment les colonnes affichent leurs fenêtres par défaut : empilées "
+"normalement, ou en onglets."
+
+#: roudix_config_backends.py
+msgid "Hides the pointer after this many milliseconds without moving."
+msgstr "Masque le pointeur après ce nombre de millisecondes sans mouvement."
+
+#: roudix_config_backends.py
+msgid "Hides the actions that have no shortcut from the shortcut popup."
+msgstr "Masque de la fenêtre des raccourcis les actions qui n'en ont pas."
+
+#: roudix_config_backends.py
+msgid "Turns off the primary (middle-click) clipboard."
+msgstr "Désactive le presse-papiers primaire (clic du milieu)."
+
+#: roudix_config_backends.py
+msgid "Doesn't show a notification when the config fails to load."
+msgstr "N'affiche pas de notification quand la config ne se charge pas."
+
+#: roudix_config_backends.py
+msgid "How far the overview zooms the workspaces out."
+msgstr "De combien la vue d'ensemble dézoome les espaces de travail."
+
+#: roudix_config_backends.py
+msgid "Also blurs what is behind panels and menus."
+msgstr "Floute aussi ce qui se trouve derrière les panneaux et les menus."
+
+#: roudix_config_backends.py
+msgid "Caches the blurred background to use less of the graphics card."
+msgstr "Met le fond flouté en cache pour solliciter moins la carte graphique."
+
+#: roudix_config_backends.py
+msgid "Amount of noise added to the blurred background."
+msgstr "Quantité de bruit ajoutée au fond flouté."
+
+#: roudix_config_backends.py
+msgid "Brightness applied to the blurred background."
+msgstr "Luminosité appliquée au fond flouté."
+
+#: roudix_config_backends.py
+msgid "Contrast applied to the blurred background."
+msgstr "Contraste appliqué au fond flouté."
+
+#: roudix_config_backends.py
+msgid "Color saturation applied to the blurred background."
+msgstr "Saturation des couleurs appliquée au fond flouté."
+
+#: roudix_config_backends.py
+msgid "Shadows under panels and menus."
+msgstr "Ombres sous les panneaux et les menus."
+
+#: roudix_config_backends.py
+msgid "Draws shadows only under floating windows."
+msgstr "Ne dessine des ombres que sous les fenêtres flottantes."
+
+#: roudix_config_backends.py
+msgid "Softness of the window shadows."
+msgstr "Douceur des ombres des fenêtres."
+
+#: roudix_config_backends.py
+msgid "Horizontal offset of the window shadows."
+msgstr "Décalage horizontal des ombres des fenêtres."
+
+#: roudix_config_backends.py
+msgid "Vertical offset of the window shadows."
+msgstr "Décalage vertical des ombres des fenêtres."
+
+#: roudix_config_backends.py
+msgid "Color of the window shadows, as 0xRRGGBBAA."
+msgstr "Couleur des ombres des fenêtres, au format 0xRRGGBBAA."
+
+#: roudix_config_backends.py
+msgid "Overlays a color on windows to dim them."
+msgstr "Superpose une couleur aux fenêtres pour les assombrir."
+
+#: roudix_config_backends.py
+msgid "Animations for panels and menus."
+msgstr "Animations des panneaux et des menus."
+
+#: roudix_config_backends.py
+msgid "Fades windows in as they open."
+msgstr "Fait apparaître les fenêtres en fondu à l'ouverture."
+
+#: roudix_config_backends.py
+msgid "Fades windows out as they close."
+msgstr "Fait disparaître les fenêtres en fondu à la fermeture."
+
+#: roudix_config_backends.py
+msgid "Style of the window opening animation."
+msgstr "Style de l'animation d'ouverture des fenêtres."
+
+#: roudix_config_backends.py
+msgid "Style of the window closing animation."
+msgstr "Style de l'animation de fermeture des fenêtres."
+
+#: roudix_config_backends.py
+msgid "How long the focus change animation lasts, in milliseconds."
+msgstr "Durée de l'animation de changement de focus, en millisecondes."
+
+#: roudix_config_backends.py
+msgid "Opacity a window starts from when it fades in."
+msgstr "Opacité de départ d'une fenêtre qui apparaît en fondu."
+
+#: roudix_config_backends.py
+msgid "Opacity a window starts from when it fades out."
+msgstr "Opacité de départ d'une fenêtre qui disparaît en fondu."
+
+#: roudix_config_backends.py
+msgid "Size a window starts from in the zoom animation (1 = full size)."
+msgstr ""
+"Taille de départ d'une fenêtre dans l'animation de zoom (1 = taille réelle)."
+
+#: roudix_config_backends.py
+msgid "Keeps the focused window centered in the scroller layout."
+msgstr "Garde la fenêtre active centrée dans la disposition défilante."
+
+#: roudix_config_backends.py
+msgid "Number of main windows by default."
+msgstr "Nombre de fenêtres principales par défaut."
+
+#: roudix_config_backends.py
+msgid "Turns on the hot corner."
+msgstr "Active le coin actif."
+
+#: roudix_config_backends.py
+msgid "Size of the hot corner area, in pixels."
+msgstr "Taille de la zone du coin actif, en pixels."
+
+#: roudix_config_backends.py
+msgid "Turns the hot corner off while a window is fullscreen."
+msgstr "Désactive le coin actif quand une fenêtre est en plein écran."
+
+#: roudix_config_backends.py
+msgid "Space between windows in the overview, in pixels."
+msgstr "Espace entre les fenêtres dans la vue d'ensemble, en pixels."
+
+#: roudix_config_backends.py
+msgid "Margin around the overview, in pixels."
+msgstr "Marge autour de la vue d'ensemble, en pixels."
+
+#: roudix_config_backends.py
+msgid "Border width in the workspace overview, in pixels."
+msgstr "Largeur des bordures dans la vue des espaces de travail, en pixels."
+
+#: roudix_config_backends.py
+msgid "Space between workspaces in the overview, in pixels."
+msgstr "Espace entre les espaces de travail dans la vue d'ensemble, en pixels."
+
+#: roudix_config_backends.py
+msgid "Direction in which the workspace overview scrolls."
+msgstr "Sens de défilement de la vue des espaces de travail."
+
+#: roudix_config_backends.py
+msgid "Lets focus moves by direction go to another workspace."
+msgstr ""
+"Permet aux changements de focus directionnels de passer à un autre espace de "
+"travail."
+
+#: roudix_config_backends.py
+msgid "Only counts windows that are visible when keeping the screen on."
+msgstr "Ne compte que les fenêtres visibles pour garder l'écran allumé."
+
+#: roudix_config_backends.py
+msgid "Turns the touchpad off."
+msgstr "Désactive le pavé tactile."
+
+#: roudix_config_backends.py
+msgid "Swaps the left and right touchpad buttons."
+msgstr "Échange les boutons gauche et droit du pavé tactile."
+
+#: roudix_config_backends.py
+msgid "Pressing both touchpad buttons together acts as a middle click."
+msgstr ""
+"Appuyer ensemble sur les deux boutons du pavé tactile équivaut à un clic du "
+"milieu."
+
+#: roudix_config_backends.py
+msgid "Keyboard layout, for example us or fr."
+msgstr "Disposition du clavier, par exemple us ou fr."
+
+#: roudix_config_backends.py
+msgid "Share of the screen width a scratchpad window takes."
+msgstr "Part de la largeur de l'écran occupée par une fenêtre scratchpad."
+
+#: roudix_config_backends.py
+msgid "Share of the screen height a scratchpad window takes."
+msgstr "Part de la hauteur de l'écran occupée par une fenêtre scratchpad."
+
+#: roudix_config_backends.py
+msgid "Background color behind windows, as 0xRRGGBBAA."
+msgstr "Couleur de fond derrière les fenêtres, au format 0xRRGGBBAA."
+
+#: roudix_config_backends.py
+msgid "Border color of windows without focus, as 0xRRGGBBAA."
+msgstr "Couleur de bordure des fenêtres sans focus, au format 0xRRGGBBAA."
+
+#: roudix_config_backends.py
+msgid "Border color of the focused window, as 0xRRGGBBAA."
+msgstr "Couleur de bordure de la fenêtre active, au format 0xRRGGBBAA."
+
+#: roudix_config_backends.py
+msgid "Border color of a window asking for attention, as 0xRRGGBBAA."
+msgstr ""
+"Couleur de bordure d'une fenêtre qui réclame l'attention, au format "
+"0xRRGGBBAA."
+
+#: roudix_config_backends.py
+msgid "Border color of scratchpad windows, as 0xRRGGBBAA."
+msgstr "Couleur de bordure des fenêtres scratchpad, au format 0xRRGGBBAA."
+
+#: roudix_config_backends.py
+msgid "Border color of a maximized window, as 0xRRGGBBAA."
+msgstr "Couleur de bordure d'une fenêtre maximisée, au format 0xRRGGBBAA."
 
 #: roudix_config_backends.py
 msgid "Gap between windows (px)"
@@ -1341,6 +1843,62 @@ msgid "Key repeat delay (ms)"
 msgstr "Délai avant répétition (ms)"
 
 #: roudix_config_backends.py
+msgid "Shadow size (px)"
+msgstr "Taille de l'ombre (px)"
+
+#: roudix_config_backends.py
+msgid "Square corners with a single window"
+msgstr "Coins carrés avec une seule fenêtre"
+
+#: roudix_config_backends.py
+msgid "New windows become the master"
+msgstr "Les nouvelles fenêtres deviennent la principale"
+
+#: roudix_config_backends.py
+msgid "Window opening animation (ms)"
+msgstr "Animation d'ouverture des fenêtres (ms)"
+
+#: roudix_config_backends.py
+msgid "Window closing animation (ms)"
+msgstr "Animation de fermeture des fenêtres (ms)"
+
+#: roudix_config_backends.py
+msgid "Window move animation (ms)"
+msgstr "Animation de déplacement des fenêtres (ms)"
+
+#: roudix_config_backends.py
+msgid "Workspace switch animation (ms)"
+msgstr "Animation de changement d'espace de travail (ms)"
+
+#: roudix_config_backends.py
+msgid "Window animation style"
+msgstr "Style d'animation des fenêtres"
+
+#: roudix_config_backends.py
+msgid "Disable touchpad while typing"
+msgstr "Désactiver le pavé tactile pendant la frappe"
+
+#: roudix_config_backends.py
+msgid "Natural scrolling (mouse)"
+msgstr "Défilement naturel (souris)"
+
+#: roudix_config_backends.py
+msgid "Focus can cross to another monitor"
+msgstr "Le focus peut passer à un autre écran"
+
+#: roudix_config_backends.py
+msgid "Keep the screen on in fullscreen"
+msgstr "Garder l'écran allumé en plein écran"
+
+#: roudix_config_backends.py
+msgid "Floating windows snap to edges"
+msgstr "Les fenêtres flottantes s'aimantent aux bords"
+
+#: roudix_config_backends.py
+msgid "Snap distance (px)"
+msgstr "Distance d'aimantation (px)"
+
+#: roudix_config_backends.py
 msgid "Animation slowdown (×)"
 msgstr "Ralentir les animations (×)"
 
@@ -1351,6 +1909,18 @@ msgstr "Coin actif (overview)"
 #: roudix_config_backends.py
 msgid "Hide the shortcut overlay at startup"
 msgstr "Masquer l'aide des raccourcis au démarrage"
+
+#: roudix_config_backends.py
+msgid "Focus ring width (px)"
+msgstr "Épaisseur de l'anneau de focus (px)"
+
+#: roudix_config_backends.py
+msgid "Center a lone column"
+msgstr "Centrer une colonne seule"
+
+#: roudix_config_backends.py
+msgid "Touchpad speed"
+msgstr "Vitesse du pavé tactile"
 
 #: roudix_config_backends.py
 msgid "Mode: use 2560x1440 or 2560x1440@240"
@@ -1528,18 +2098,6 @@ msgid "`nh` not found: run the rebuild by hand (the `rebuild` alias)."
 msgstr "`nh` est introuvable : lance le rebuild à la main (alias `rebuild`)."
 
 #: roudix_config_core.py
-msgid "Rebuild done ✔ — reload the compositor config if needed."
-msgstr "Rebuild terminé ✔ — recharge la config du compositeur si besoin."
-
-#: roudix_config_core.py
-msgid "Rebuild failed ✘ (code $rc) — read the messages above."
-msgstr "Rebuild en échec ✘ (code $rc) — lis les messages ci-dessus."
-
-#: roudix_config_core.py
-msgid "Press Enter to close… "
-msgstr "Entrée pour fermer… "
-
-#: roudix_config_core.py
 msgid "No terminal found: run the rebuild by hand (the `rebuild` alias)."
 msgstr "Aucun terminal trouvé : lance le rebuild à la main (alias `rebuild`)."
 
@@ -1554,6 +2112,15 @@ msgstr "syntaxe Nix valide"
 #: roudix_config_core.py
 msgid "syntax error"
 msgstr "erreur de syntaxe"
+
+#~ msgid "Rebuild done ✔ — reload the compositor config if needed."
+#~ msgstr "Rebuild terminé ✔ — recharge la config du compositeur si besoin."
+
+#~ msgid "Rebuild failed ✘ (code $rc) — read the messages above."
+#~ msgstr "Rebuild en échec ✘ (code $rc) — lis les messages ci-dessus."
+
+#~ msgid "Press Enter to close… "
+#~ msgstr "Entrée pour fermer… "
 
 #~ msgid ""
 #~ "The most common settings. A value you changed is marked ✎ (↶ to restore "

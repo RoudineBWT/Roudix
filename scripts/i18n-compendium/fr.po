@@ -1143,7 +1143,6 @@ msgstr "Branche (Entrée = par défaut)"
 msgid "Path of the backup archive or of the folder"
 msgstr "Chemin de l'archive de sauvegarde ou du dossier"
 
-
 msgid "Borders, corners, blur and shadows of your windows."
 msgstr "Bordures, coins, flou et ombres de tes fenêtres."
 
@@ -1452,3 +1451,407 @@ msgstr "Redémarrer maintenant ?"
 
 msgid "Restart Now"
 msgstr "Redémarrer maintenant"
+
+# roudix-config: Settings page redesign + Niri / MangoWC options
+
+msgid "Button areas"
+msgstr "Zones de boutons"
+
+msgid "Number of fingers"
+msgstr "Nombre de doigts"
+
+msgid "No scrolling"
+msgstr "Pas de défilement"
+
+msgid "Two fingers"
+msgstr "Deux doigts"
+
+msgid "Along the edge"
+msgstr "Le long du bord"
+
+msgid "With a button held"
+msgstr "Avec un bouton maintenu"
+
+msgid "Left, middle, right"
+msgstr "Gauche, milieu, droite"
+
+msgid "Left, right, middle"
+msgstr "Gauche, droite, milieu"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Slide"
+msgstr "Glissement"
+
+msgid "Tabbed"
+msgstr "Par onglets"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "Horizontal"
+msgstr "Horizontal"
+
+msgid "Vertical"
+msgstr "Vertical"
+
+msgid "Thickness of the ring drawn around the focused window."
+msgstr "Épaisseur de l'anneau tracé autour de la fenêtre active."
+
+msgid "Centers the column when it is the only one on the workspace."
+msgstr "Centre la colonne quand elle est seule sur l'espace de travail."
+
+msgid "Ignores the touchpad while you type."
+msgstr "Ignore le pavé tactile pendant la frappe."
+
+msgid "Touchpad pointer speed, from -1 (slowest) to 1 (fastest)."
+msgstr "Vitesse du pointeur du pavé tactile, de -1 (le plus lent) à 1 (le plus rapide)."
+
+msgid "Size of the window shadows."
+msgstr "Taille des ombres des fenêtres."
+
+msgid "Square corners when a workspace has a single window."
+msgstr "Coins carrés quand un espace de travail n'a qu'une fenêtre."
+
+msgid "New windows become the main window instead of joining the stack."
+msgstr "Les nouvelles fenêtres deviennent la fenêtre principale au lieu de rejoindre la pile."
+
+msgid "How long the window opening animation lasts, in milliseconds."
+msgstr "Durée de l'animation d'ouverture des fenêtres, en millisecondes."
+
+msgid "How long the window closing animation lasts, in milliseconds."
+msgstr "Durée de l'animation de fermeture des fenêtres, en millisecondes."
+
+msgid "How long the animation when a window moves lasts, in milliseconds."
+msgstr "Durée de l'animation quand une fenêtre se déplace, en millisecondes."
+
+msgid "How long the animation when you switch workspace lasts, in milliseconds."
+msgstr "Durée de l'animation quand vous changez d'espace de travail, en millisecondes."
+
+msgid "Style of the window opening and closing animation."
+msgstr "Style de l'animation d'ouverture et de fermeture des fenêtres."
+
+msgid "Natural scrolling for the mouse wheel."
+msgstr "Défilement naturel pour la molette de la souris."
+
+msgid "Focuses a window that asks for attention."
+msgstr "Donne le focus à une fenêtre qui réclame l'attention."
+
+msgid "Lets focus moves by direction go to another monitor."
+msgstr "Permet aux changements de focus directionnels de passer à un autre écran."
+
+msgid "Keeps the screen on while a window is fullscreen."
+msgstr "Garde l'écran allumé tant qu'une fenêtre est en plein écran."
+
+msgid "Floating windows snap to the screen edges and to other windows."
+msgstr "Les fenêtres flottantes s'aimantent aux bords de l'écran et aux autres fenêtres."
+
+msgid "How close (in pixels) a floating window must get to snap."
+msgstr "Distance (en pixels) à partir de laquelle une fenêtre flottante s'aimante."
+
+msgid "Keyboard"
+msgstr "Clavier"
+
+msgid "Mouse"
+msgstr "Souris"
+
+msgid "Touchpad"
+msgstr "Pavé tactile"
+
+msgid "Trackball"
+msgstr "Trackball"
+
+msgid "Trackpoint"
+msgstr "Trackpoint"
+
+msgid "Drawing tablet"
+msgstr "Tablette graphique"
+
+msgid "Touchscreen"
+msgstr "Écran tactile"
+
+msgid "Cursor"
+msgstr "Curseur"
+
+msgid "Clipboard"
+msgstr "Presse-papiers"
+
+msgid "Gestures"
+msgstr "Gestes"
+
+msgid "Shortcut popup"
+msgstr "Fenêtre des raccourcis"
+
+msgid "Config notification"
+msgstr "Notification de config"
+
+msgid "Recent windows"
+msgstr "Fenêtres récentes"
+
+msgid "Screenshots"
+msgstr "Captures d'écran"
+
+msgid "Overview and hot corner"
+msgstr "Vue d'ensemble et coin actif"
+
+msgid "Colors"
+msgstr "Couleurs"
+
+msgid "Focus and floating windows"
+msgstr "Focus et fenêtres flottantes"
+
+msgid "Other options"
+msgstr "Autres options"
+
+msgid "Ignores the touchpad while you use the trackpoint."
+msgstr "Ignore le pavé tactile pendant l'utilisation du trackpoint."
+
+msgid "Turns the touchpad off while an external mouse is connected."
+msgstr "Désactive le pavé tactile tant qu'une souris externe est branchée."
+
+msgid "Pressing the left and right buttons together acts as a middle click."
+msgstr "Appuyer ensemble sur les boutons gauche et droit équivaut à un clic du milieu."
+
+msgid "Tap, then drag, to move things."
+msgstr "Tapoter puis glisser pour déplacer des éléments."
+
+msgid "Keeps a tap-drag going for a moment after you lift your finger."
+msgstr "Maintient un glissement un instant après avoir levé le doigt."
+
+msgid "Swaps the left and right buttons."
+msgstr "Échange les boutons gauche et droit."
+
+msgid "Flat: constant speed. Adaptive: faster movements go further."
+msgstr "Constante : vitesse fixe. Adaptative : les mouvements rapides vont plus loin."
+
+msgid "How a click is read: by areas at the bottom of the touchpad, or by the number of fingers."
+msgstr "Comment un clic est interprété : par zones en bas du pavé tactile, ou selon le nombre de doigts."
+
+msgid "How the touchpad scrolls: with two fingers, along the edge, or with a button held."
+msgstr "Comment le pavé tactile fait défiler : à deux doigts, le long du bord, ou avec un bouton maintenu."
+
+msgid "Which button a tap with one, two or three fingers gives."
+msgstr "Quel bouton donne un tapotement à un, deux ou trois doigts."
+
+msgid "Mouse pointer speed, from -1 (slowest) to 1 (fastest)."
+msgstr "Vitesse du pointeur de la souris, de -1 (le plus lent) à 1 (le plus rapide)."
+
+msgid "Natural scrolling for the trackpoint."
+msgstr "Défilement naturel pour le trackpoint."
+
+msgid "Thickness of the border drawn around windows."
+msgstr "Épaisseur de la bordure tracée autour des fenêtres."
+
+msgid "Keeps an empty workspace above the first one."
+msgstr "Garde un espace de travail vide au-dessus du premier."
+
+msgid "How columns show their windows by default: stacked normally, or as tabs."
+msgstr "Comment les colonnes affichent leurs fenêtres par défaut : empilées normalement, ou en onglets."
+
+msgid "Hides the pointer after this many milliseconds without moving."
+msgstr "Masque le pointeur après ce nombre de millisecondes sans mouvement."
+
+msgid "Hides the actions that have no shortcut from the shortcut popup."
+msgstr "Masque de la fenêtre des raccourcis les actions qui n'en ont pas."
+
+msgid "Turns off the primary (middle-click) clipboard."
+msgstr "Désactive le presse-papiers primaire (clic du milieu)."
+
+msgid "Doesn't show a notification when the config fails to load."
+msgstr "N'affiche pas de notification quand la config ne se charge pas."
+
+msgid "How far the overview zooms the workspaces out."
+msgstr "De combien la vue d'ensemble dézoome les espaces de travail."
+
+msgid "Also blurs what is behind panels and menus."
+msgstr "Floute aussi ce qui se trouve derrière les panneaux et les menus."
+
+msgid "Caches the blurred background to use less of the graphics card."
+msgstr "Met le fond flouté en cache pour solliciter moins la carte graphique."
+
+msgid "Amount of noise added to the blurred background."
+msgstr "Quantité de bruit ajoutée au fond flouté."
+
+msgid "Brightness applied to the blurred background."
+msgstr "Luminosité appliquée au fond flouté."
+
+msgid "Contrast applied to the blurred background."
+msgstr "Contraste appliqué au fond flouté."
+
+msgid "Color saturation applied to the blurred background."
+msgstr "Saturation des couleurs appliquée au fond flouté."
+
+msgid "Shadows under panels and menus."
+msgstr "Ombres sous les panneaux et les menus."
+
+msgid "Draws shadows only under floating windows."
+msgstr "Ne dessine des ombres que sous les fenêtres flottantes."
+
+msgid "Softness of the window shadows."
+msgstr "Douceur des ombres des fenêtres."
+
+msgid "Horizontal offset of the window shadows."
+msgstr "Décalage horizontal des ombres des fenêtres."
+
+msgid "Vertical offset of the window shadows."
+msgstr "Décalage vertical des ombres des fenêtres."
+
+msgid "Color of the window shadows, as 0xRRGGBBAA."
+msgstr "Couleur des ombres des fenêtres, au format 0xRRGGBBAA."
+
+msgid "Overlays a color on windows to dim them."
+msgstr "Superpose une couleur aux fenêtres pour les assombrir."
+
+msgid "Animations for panels and menus."
+msgstr "Animations des panneaux et des menus."
+
+msgid "Fades windows in as they open."
+msgstr "Fait apparaître les fenêtres en fondu à l'ouverture."
+
+msgid "Fades windows out as they close."
+msgstr "Fait disparaître les fenêtres en fondu à la fermeture."
+
+msgid "Style of the window opening animation."
+msgstr "Style de l'animation d'ouverture des fenêtres."
+
+msgid "Style of the window closing animation."
+msgstr "Style de l'animation de fermeture des fenêtres."
+
+msgid "How long the focus change animation lasts, in milliseconds."
+msgstr "Durée de l'animation de changement de focus, en millisecondes."
+
+msgid "Opacity a window starts from when it fades in."
+msgstr "Opacité de départ d'une fenêtre qui apparaît en fondu."
+
+msgid "Opacity a window starts from when it fades out."
+msgstr "Opacité de départ d'une fenêtre qui disparaît en fondu."
+
+msgid "Size a window starts from in the zoom animation (1 = full size)."
+msgstr "Taille de départ d'une fenêtre dans l'animation de zoom (1 = taille réelle)."
+
+msgid "Keeps the focused window centered in the scroller layout."
+msgstr "Garde la fenêtre active centrée dans la disposition défilante."
+
+msgid "Number of main windows by default."
+msgstr "Nombre de fenêtres principales par défaut."
+
+msgid "Turns on the hot corner."
+msgstr "Active le coin actif."
+
+msgid "Size of the hot corner area, in pixels."
+msgstr "Taille de la zone du coin actif, en pixels."
+
+msgid "Turns the hot corner off while a window is fullscreen."
+msgstr "Désactive le coin actif quand une fenêtre est en plein écran."
+
+msgid "Space between windows in the overview, in pixels."
+msgstr "Espace entre les fenêtres dans la vue d'ensemble, en pixels."
+
+msgid "Margin around the overview, in pixels."
+msgstr "Marge autour de la vue d'ensemble, en pixels."
+
+msgid "Border width in the workspace overview, in pixels."
+msgstr "Largeur des bordures dans la vue des espaces de travail, en pixels."
+
+msgid "Space between workspaces in the overview, in pixels."
+msgstr "Espace entre les espaces de travail dans la vue d'ensemble, en pixels."
+
+msgid "Direction in which the workspace overview scrolls."
+msgstr "Sens de défilement de la vue des espaces de travail."
+
+msgid "Lets focus moves by direction go to another workspace."
+msgstr "Permet aux changements de focus directionnels de passer à un autre espace de travail."
+
+msgid "Only counts windows that are visible when keeping the screen on."
+msgstr "Ne compte que les fenêtres visibles pour garder l'écran allumé."
+
+msgid "Turns the touchpad off."
+msgstr "Désactive le pavé tactile."
+
+msgid "Swaps the left and right touchpad buttons."
+msgstr "Échange les boutons gauche et droit du pavé tactile."
+
+msgid "Pressing both touchpad buttons together acts as a middle click."
+msgstr "Appuyer ensemble sur les deux boutons du pavé tactile équivaut à un clic du milieu."
+
+msgid "Keyboard layout, for example us or fr."
+msgstr "Disposition du clavier, par exemple us ou fr."
+
+msgid "Share of the screen width a scratchpad window takes."
+msgstr "Part de la largeur de l'écran occupée par une fenêtre scratchpad."
+
+msgid "Share of the screen height a scratchpad window takes."
+msgstr "Part de la hauteur de l'écran occupée par une fenêtre scratchpad."
+
+msgid "Background color behind windows, as 0xRRGGBBAA."
+msgstr "Couleur de fond derrière les fenêtres, au format 0xRRGGBBAA."
+
+msgid "Border color of windows without focus, as 0xRRGGBBAA."
+msgstr "Couleur de bordure des fenêtres sans focus, au format 0xRRGGBBAA."
+
+msgid "Border color of the focused window, as 0xRRGGBBAA."
+msgstr "Couleur de bordure de la fenêtre active, au format 0xRRGGBBAA."
+
+msgid "Border color of a window asking for attention, as 0xRRGGBBAA."
+msgstr "Couleur de bordure d'une fenêtre qui réclame l'attention, au format 0xRRGGBBAA."
+
+msgid "Border color of scratchpad windows, as 0xRRGGBBAA."
+msgstr "Couleur de bordure des fenêtres scratchpad, au format 0xRRGGBBAA."
+
+msgid "Border color of a maximized window, as 0xRRGGBBAA."
+msgstr "Couleur de bordure d'une fenêtre maximisée, au format 0xRRGGBBAA."
+
+msgid "Shadow size (px)"
+msgstr "Taille de l'ombre (px)"
+
+msgid "Square corners with a single window"
+msgstr "Coins carrés avec une seule fenêtre"
+
+msgid "New windows become the master"
+msgstr "Les nouvelles fenêtres deviennent la principale"
+
+msgid "Window opening animation (ms)"
+msgstr "Animation d'ouverture des fenêtres (ms)"
+
+msgid "Window closing animation (ms)"
+msgstr "Animation de fermeture des fenêtres (ms)"
+
+msgid "Window move animation (ms)"
+msgstr "Animation de déplacement des fenêtres (ms)"
+
+msgid "Workspace switch animation (ms)"
+msgstr "Animation de changement d'espace de travail (ms)"
+
+msgid "Window animation style"
+msgstr "Style d'animation des fenêtres"
+
+msgid "Disable touchpad while typing"
+msgstr "Désactiver le pavé tactile pendant la frappe"
+
+msgid "Natural scrolling (mouse)"
+msgstr "Défilement naturel (souris)"
+
+msgid "Focus can cross to another monitor"
+msgstr "Le focus peut passer à un autre écran"
+
+msgid "Keep the screen on in fullscreen"
+msgstr "Garder l'écran allumé en plein écran"
+
+msgid "Floating windows snap to edges"
+msgstr "Les fenêtres flottantes s'aimantent aux bords"
+
+msgid "Snap distance (px)"
+msgstr "Distance d'aimantation (px)"
+
+msgid "Focus ring width (px)"
+msgstr "Épaisseur de l'anneau de focus (px)"
+
+msgid "Center a lone column"
+msgstr "Centrer une colonne seule"
+
+msgid "Touchpad speed"
+msgstr "Vitesse du pavé tactile"
+
+msgid "Not set in your config: the default applies."
+msgstr "Non défini dans ta config : la valeur par défaut s'applique."

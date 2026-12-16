@@ -71,11 +71,23 @@ VALUE_LABELS = {
     "flat": tr_noop("Flat"), "adaptive": tr_noop("Adaptive"), "off": tr_noop("Off"),
     "sloppy": tr_noop("Sloppy"), "scrolling": tr_noop("Scrolling"), "dwindle": tr_noop("Dwindle"),
     "master": tr_noop("Master and stack"), "stacking": tr_noop("Stacking"),
+    "button-areas": tr_noop("Button areas"), "clickfinger": tr_noop("Number of fingers"),
+    "no-scroll": tr_noop("No scrolling"), "two-finger": tr_noop("Two fingers"),
+    "edge": tr_noop("Along the edge"), "on-button-down": tr_noop("With a button held"),
+    "left-middle-right": tr_noop("Left, middle, right"), "left-right-middle": tr_noop("Left, right, middle"),
+    "normal": tr_noop("Normal"), "tabbed": tr_noop("Tabbed"), "slide": tr_noop("Slide"), "zoom": tr_noop("Zoom"),
+    "vertical": tr_noop("Vertical"), "horizontal": tr_noop("Horizontal"),
 }
 
 
 def value_label(v) -> str:
-    return tr(VALUE_LABELS[v]) if v in VALUE_LABELS else str(v)
+    if v in VALUE_LABELS:
+        return tr(VALUE_LABELS[v])
+    s = str(v)
+    if isinstance(v, str) and v[:1].isalpha():       # raw config word: "some-value" -> "Some value"
+        s = s.replace("-", " ").replace("_", " ")
+        return s[:1].upper() + s[1:]
+    return s
 
 
 CSS = """
@@ -1021,6 +1033,7 @@ class ConfigWindow(Adw.ApplicationWindow):
         self.pending = False          # something was saved since the last rebuild
         self._syncing = False         # guards sidebar/search feedback loops
         self._building = False
+        self._live_ok = False         # the compositor's config was read (so "unknown" means "not set")
         self._before_search = ""
         self._set_rows: dict = {}     # setting id -> [(row, badge, undo)] on the category pages
         self._search_rows: dict = {}  # same, for the search-results page
@@ -1350,7 +1363,9 @@ class ConfigWindow(Adw.ApplicationWindow):
     def render_settings(self) -> None:
         ov = get_overrides(self.data)
         mine = ov.get("settings") or {}
-        eff = effective_settings(self.live(), ov)
+        live = self.live()
+        self._live_ok = bool(live)
+        eff = effective_settings(live, ov)
         self._set_rows = {}
         by_group: dict[str, list] = {}
         for sp in settings_catalog():
@@ -1399,7 +1414,9 @@ class ConfigWindow(Adw.ApplicationWindow):
                 state["done"] = True
                 ov = get_overrides(self.data)
                 now_mine = ov.get("settings") or {}
-                eff = effective_settings(self.live(), ov)
+                live = self.live()
+                self._live_ok = bool(live)
+                eff = effective_settings(live, ov)
                 for sp in specs:
                     r.add_row(self.setting_row(sp, eff.get(sp.id), sp.id in now_mine, self._set_rows))
             exp.connect("notify::expanded", fill)
@@ -1415,7 +1432,9 @@ class ConfigWindow(Adw.ApplicationWindow):
             return
         ov = get_overrides(self.data)
         mine = ov.get("settings") or {}
-        eff = effective_settings(self.live(), ov)
+        live = self.live()
+        self._live_ok = bool(live)
+        eff = effective_settings(live, ov)
         words = q.split()
         hits: dict[str, list] = {}
         n = 0
@@ -1462,10 +1481,17 @@ class ConfigWindow(Adw.ApplicationWindow):
                               digits=2 if sp.kind == "float" else 0)
             row.connect("notify::value", lambda r, *_: self.on_setting(sp, r.get_value()))
         elif sp.kind == "choice":
-            row = combo(sp.title, [value_label(c) for c in sp.choices], subtitle=desc)
-            if value in sp.choices:
-                row.set_selected(sp.choices.index(value))
-            row.connect("notify::selected", lambda r, *_: self.on_setting(sp, sp.choices[r.get_selected()]))
+            # Unknown current value: a leading "(unchanged)" entry, so the list doesn't pretend
+            # that the first choice is what the compositor runs with.
+            off = 1 if value not in sp.choices else 0
+            row = combo(sp.title, ([UNSET] if off else []) + [value_label(c) for c in sp.choices], subtitle=desc)
+            row.set_selected(sp.choices.index(value) if not off else 0)
+
+            def picked(r, *_, off=off) -> None:
+                i = r.get_selected() - off
+                if 0 <= i < len(sp.choices):
+                    self.on_setting(sp, sp.choices[i])
+            row.connect("notify::selected", picked)
         else:
             row = Adw.EntryRow(title=sp.title)
             row.set_text(str(value or ""))
@@ -1480,7 +1506,8 @@ class ConfigWindow(Adw.ApplicationWindow):
         if tip:  # technical key, for people who know the config file
             row.set_tooltip_text(tip)
         if value is None and sp.kind != "bool" and hasattr(row, "set_subtitle"):
-            unknown = tr("current value unknown (compositor config not read)")
+            unknown = (tr("Not set in your config: the default applies.") if self._live_ok
+                       else tr("current value unknown (compositor config not read)"))
             row.set_subtitle((desc + "\n" if desc else "") + unknown)
         badge = Gtk.Label(label=tr("Modified"), valign=Gtk.Align.CENTER, visible=changed)
         badge.add_css_class("roudix-badge")
