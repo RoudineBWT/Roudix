@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+---
+
+## [2026.12.17] - 2026-12-17
+
 ### ✨ Added
 
 - **Icon themes · `roudix.iconThemeInstall`** (every desktop): a list of curated icon themes (`"tela"`, `"papirus"`, `"qogir"`, `"whitesur"`, `"colloid"`, `"roudix"`, `"roudix-light"`) to install next to the default one, so you can switch between them in the desktop's own settings (GNOME Tweaks, KDE System Settings, nwg-look...) with no rebuild. Empty by default, and a new *Icon themes to install* list on the *Icon Theme* page of `roudix-switcher`, shown on every desktop.
