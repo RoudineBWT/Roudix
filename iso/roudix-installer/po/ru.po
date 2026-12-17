@@ -1108,17 +1108,13 @@ msgstr ""
 msgid "Continue"
 msgstr "Продолжить"
 
-#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
-msgid "Select a disko.nix"
-msgstr "Выберите disko.nix"
-
-#: src/roudix_installer/pages/disk.py
-msgid "Cancel"
-msgstr "Отмена"
-
 #: src/roudix_installer/pages/disk.py
 msgid "Choose"
 msgstr "Выбрать"
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
+msgid "Select a disko.nix"
+msgstr "Выберите disko.nix"
 
 #: src/roudix_installer/pages/import_group.py
 msgid "invalid repository URL"
@@ -2835,6 +2831,9 @@ msgstr "Прервано — установка может быть неполн
 #: src/roudix_installer/tui.py
 msgid "Aborted — nothing was changed."
 msgstr "Отменено — ничего не изменено."
+
+#~ msgid "Cancel"
+#~ msgstr "Отмена"
 
 #~ msgid ""
 #~ "This GPU runs Wayland compositors poorly or not at all: Cinnamon (X11) is "

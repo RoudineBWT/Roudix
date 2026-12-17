@@ -1088,16 +1088,12 @@ msgstr ""
 msgid "Continue"
 msgstr ""
 
-#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
-msgid "Select a disko.nix"
-msgstr ""
-
-#: src/roudix_installer/pages/disk.py
-msgid "Cancel"
-msgstr ""
-
 #: src/roudix_installer/pages/disk.py
 msgid "Choose"
+msgstr ""
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
+msgid "Select a disko.nix"
 msgstr ""
 
 #: src/roudix_installer/pages/import_group.py

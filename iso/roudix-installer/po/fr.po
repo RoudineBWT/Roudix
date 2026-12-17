@@ -1106,17 +1106,13 @@ msgstr ""
 msgid "Continue"
 msgstr "Continuer"
 
-#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
-msgid "Select a disko.nix"
-msgstr "Sélectionner un disko.nix"
-
-#: src/roudix_installer/pages/disk.py
-msgid "Cancel"
-msgstr "Annuler"
-
 #: src/roudix_installer/pages/disk.py
 msgid "Choose"
 msgstr "Choisir"
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
+msgid "Select a disko.nix"
+msgstr "Sélectionner un disko.nix"
 
 #: src/roudix_installer/pages/import_group.py
 msgid "invalid repository URL"
@@ -2849,6 +2845,9 @@ msgstr "Interrompu — l'installation est peut-être incomplète."
 #: src/roudix_installer/tui.py
 msgid "Aborted — nothing was changed."
 msgstr "Abandonné — rien n'a été modifié."
+
+#~ msgid "Cancel"
+#~ msgstr "Annuler"
 
 #~ msgid ""
 #~ "Personal files of an earlier Roudix were found. They are copied back as "
