@@ -24,6 +24,10 @@ in
     shellInit = ''
     set -gx GTK_IM_MODULE simple
     '';
+    # Alt+X: run the typed (or pasted) line with bash, without leaving fish.
+    interactiveShellInit = ''
+      bind \ex __roudix_run_in_bash
+    '';
     shellAliases = {
       update   = "roudix-update";
       rebuild  = "nh os switch --accept-flake-config path:$NH_FLAKE";
@@ -37,6 +41,12 @@ in
     };
 
     functions = {
+      __roudix_run_in_bash.body = ''
+        set -l cmd (commandline | string collect)
+        test -n "$cmd"; or return
+        commandline -r -- "bash -c "(string escape -- $cmd)
+        commandline -f execute
+      '';
       roudix-switch.body        = switchFn.fish;
       roudix-kernel-switch.body = kernelSwitchFn.fish;
     } // lib.optionalAttrs onTilingDE {
