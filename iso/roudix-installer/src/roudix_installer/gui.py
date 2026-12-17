@@ -12,7 +12,14 @@ Flow:
     Welcome -> Options -> Summary -> Progress               (already on NixOS:
                                                               no disk page, see existing_nixos.py)
 """
+import os
 import sys
+
+# Started with sudo on the live ISO: the desktop portal refuses (or cannot reach) a root
+# process, so GTK's file dialogs never open. Make GTK draw them itself. Must be set
+# before GTK is loaded.
+if os.geteuid() == 0:
+    os.environ["GDK_DEBUG"] = ",".join(filter(None, [os.environ.get("GDK_DEBUG"), "no-portals"]))
 
 import gi
 

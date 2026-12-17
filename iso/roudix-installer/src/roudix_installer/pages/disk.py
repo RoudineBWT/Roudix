@@ -1,13 +1,13 @@
 import subprocess
 import threading
 
-from gi.repository import Adw, GLib, Gtk
+from gi.repository import Adw, Gio, GLib, Gtk
 
 from roudix_installer import swap as swap_helpers
 from roudix_installer.choices import _filesystems
 from roudix_installer.hardware_detect import is_bios_boot
 from roudix_installer.i18n import tr
-from roudix_installer.ui_helpers import page_with_header
+from roudix_installer.ui_helpers import dialog_start_folder, page_with_header
 
 from roudix_installer.disks import MOUNTPOINT_VALUES, list_disks, list_partitions  # noqa: F401 — shared with the TUI
 
@@ -215,20 +215,19 @@ class DiskPage(Adw.NavigationPage):
             self.state.disk.device = path
 
     def _pick_disko_file(self, _btn):
-        dialog = Gtk.FileChooserNative.new(
-            tr("Select a disko.nix"), self.get_root(),
-            Gtk.FileChooserAction.OPEN, tr("Choose"), tr("Cancel"),
-        )
+        dialog = Gtk.FileDialog(title=tr("Select a disko.nix"), accept_label=tr("Choose"))
+        dialog.set_initial_folder(Gio.File.new_for_path(dialog_start_folder()))
 
-        def on_response(dlg, response):
-            if response == Gtk.ResponseType.ACCEPT:
-                path = dlg.get_file().get_path()
+        def on_chosen(dlg, res):
+            try:
+                path = dlg.open_finish(res).get_path()
+            except GLib.Error:
+                return   # closed without choosing
+            if path:
                 self.state.disk.advanced_disko_path = path
                 self.advanced_row.set_title(path)
-            dlg.destroy()
 
-        dialog.connect("response", on_response)
-        dialog.show()
+        dialog.open(self.get_root(), None, on_chosen)
 
     def _on_manual_disk_selected(self, row, _pspec):
         idx = row.get_selected()
