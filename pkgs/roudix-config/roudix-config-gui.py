@@ -33,7 +33,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 from roudix_config_core import (  # noqa: E402
     PLACEMENTS, TRANSFORMS, availability, tr, backend, bind_action, blur_label, bootstrap, build_rule, capture_label,
     build_sources, custom_path, effective_binds, effective_outputs, get_overrides, list_desktop_apps,
-    list_outputs, list_outputs_full, list_windows, load_data, load_live, load_seen, nix_parse_check,
+    list_outputs, list_outputs_full, list_windows, load_data, load_live, load_seen, nix_parse_check, screen_names,
     placement_label, remember_windows, reset_override, rule_preview, rule_summary, save_binds_override,
     save_data, save_output_override, set_bind,
     changed_bind_keys, delete_bind as delete_bind_override, edit_bind as edit_bind_override, binds_frozen,
@@ -1294,11 +1294,7 @@ class ConfigWindow(Adw.ApplicationWindow):
         return effective_binds(self.live(), get_overrides(self.data))
 
     def screen_names(self) -> list[str]:
-        names = list(effective_outputs(self.live(), get_overrides(self.data)))
-        for n in list_outputs_full():
-            if n not in names:
-                names.append(n)
-        return names
+        return screen_names(effective_outputs(self.live(), get_overrides(self.data)), list_outputs_full())
 
     # ── nix page ──
     def nix_buffer_text(self) -> str:
