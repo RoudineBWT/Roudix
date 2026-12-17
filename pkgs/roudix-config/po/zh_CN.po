@@ -16,6 +16,130 @@ msgstr ""
 msgid "(unchanged)"
 msgstr "（不变）"
 
+#: roudix-config-gui.py
+msgid "Borders, corners, blur and shadows of your windows."
+msgstr "窗口的边框、圆角、模糊和阴影。"
+
+#: roudix-config-gui.py
+msgid "How windows are placed and sized on screen."
+msgstr "窗口在屏幕上的摆放方式和大小。"
+
+#: roudix-config-gui.py
+msgid "Movement and transitions."
+msgstr "动态效果与过渡。"
+
+#: roudix-config-gui.py
+msgid "Mouse, touchpad, keyboard and cursor."
+msgstr "鼠标、触摸板、键盘和光标。"
+
+#: roudix-config-gui.py
+msgid "How the desktop reacts to what you do."
+msgstr "桌面如何响应你的操作。"
+
+#: roudix-config-gui.py
+msgid "Always"
+msgstr "始终"
+
+#: roudix-config-gui.py
+msgid "Never"
+msgstr "从不"
+
+#: roudix-config-gui.py
+msgid "On hover"
+msgstr "悬停时"
+
+#: roudix-config-gui.py
+msgid "Only when needed"
+msgstr "仅在需要时"
+
+#: roudix-config-gui.py
+msgid "Adaptive"
+msgstr "自适应"
+
+#: roudix-config-gui.py
+msgid "Flat"
+msgstr "恒定"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "Off"
+msgstr "关闭"
+
+#: roudix-config-gui.py
+msgid "Dwindle"
+msgstr "Dwindle"
+
+#: roudix-config-gui.py
+msgid "Scrolling"
+msgstr "滚动"
+
+#: roudix-config-gui.py
+msgid "Sloppy"
+msgstr "宽松"
+
+#: roudix-config-gui.py
+msgid "Master and stack"
+msgstr "主窗口与堆叠"
+
+#: roudix-config-gui.py
+msgid "Stacking"
+msgstr "堆叠"
+
+#: roudix-config-gui.py
+msgid "Button areas"
+msgstr "按键区域"
+
+#: roudix-config-gui.py
+msgid "Number of fingers"
+msgstr "手指数量"
+
+#: roudix-config-gui.py
+msgid "No scrolling"
+msgstr "不滚动"
+
+#: roudix-config-gui.py
+msgid "Two fingers"
+msgstr "双指"
+
+#: roudix-config-gui.py
+msgid "Along the edge"
+msgstr "沿边缘"
+
+#: roudix-config-gui.py
+msgid "With a button held"
+msgstr "按住按键时"
+
+#: roudix-config-gui.py
+msgid "Left, middle, right"
+msgstr "左键、中键、右键"
+
+#: roudix-config-gui.py
+msgid "Left, right, middle"
+msgstr "左键、右键、中键"
+
+#: roudix-config-gui.py
+msgid "Normal"
+msgstr "常规"
+
+#: roudix-config-gui.py
+msgid "Slide"
+msgstr "滑动"
+
+#: roudix-config-gui.py
+msgid "Tabbed"
+msgstr "标签页"
+
+#: roudix-config-gui.py
+msgid "Zoom"
+msgstr "缩放"
+
+#: roudix-config-gui.py
+msgid "Horizontal"
+msgstr "水平"
+
+#: roudix-config-gui.py
+msgid "Vertical"
+msgstr "垂直"
+
 #: roudix-config-gui.py roudix-config.py
 msgid "Cancel"
 msgstr "取消"
@@ -144,10 +268,6 @@ msgid "Fullscreen only"
 msgstr "仅全屏时"
 
 #: roudix-config-gui.py roudix_config_core.py
-msgid "Off"
-msgstr "关闭"
-
-#: roudix-config-gui.py roudix_config_core.py
 msgid "On"
 msgstr "开启"
 
@@ -169,7 +289,7 @@ msgstr "以逻辑像素为单位，从左上角算起。可拖动上方的屏幕
 msgid "Position"
 msgstr "位置"
 
-#: roudix-config-gui.py
+#: roudix-config-gui.py roudix_config_backends.py
 msgid "Workspaces"
 msgstr "Workspaces"
 
@@ -261,6 +381,14 @@ msgstr "屏幕"
 msgid "Shortcuts"
 msgstr "快捷键"
 
+#: roudix-config-gui.py
+msgid "Changes saved. Rebuild to apply them."
+msgstr "更改已保存。重新构建后生效。"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Rebuild"
+msgstr "Rebuild"
+
 #: roudix-config-gui.py roudix-config.py
 msgid "Add"
 msgstr "添加"
@@ -273,13 +401,41 @@ msgstr "全部重置"
 msgid "Discards your changes on this page"
 msgstr "放弃此页面上的更改"
 
-#: roudix-config-gui.py roudix-config.py
-msgid "Rebuild"
-msgstr "Rebuild"
-
 #: roudix-config-gui.py
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "在终端中运行 `nh os switch`（应用你的更改）"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Settings"
+msgstr "设置"
+
+#: roudix-config-gui.py
+msgid "Search settings…"
+msgstr "搜索设置…"
+
+#: roudix-config-gui.py
+msgid "Advanced"
+msgstr "高级"
+
+#: roudix-config-gui.py
+msgid "Desktop"
+msgstr "桌面"
+
+#: roudix-config-gui.py
+msgid "Windows and screens"
+msgstr "窗口与屏幕"
+
+#: roudix-config-gui.py
+msgid "All options"
+msgstr "所有选项"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "File"
+msgstr "文件"
+
+#: roudix-config-gui.py
+msgid "Settings you changed"
+msgstr "你更改过的设置"
 
 #: roudix-config-gui.py
 msgid ""
@@ -331,10 +487,6 @@ msgstr ""
 "你完整的 {custom_name} 文件。“roudix-config”块由应用管理，其余部分归你所有。"
 "保存时会创建 .bak 副本并检查语法。"
 
-#: roudix-config-gui.py roudix-config.py
-msgid "File"
-msgstr "文件"
-
 #: roudix-config-gui.py
 msgid "Unsaved changes in “File”: save them first."
 msgstr "“文件”中有未保存的更改：请先保存。"
@@ -350,28 +502,54 @@ msgid "Saved ({msg}). Rebuild required."
 msgstr "已保存（{msg}）。需要 rebuild。"
 
 #: roudix-config-gui.py
-msgid ""
-"The most common settings. A value you changed is marked ✎ (↶ to restore the "
-"default); the others follow the repo's defaults. Rebuild required to apply."
-msgstr ""
-"最常用的设置。你修改过的值会标记为 ✎（↶ 可恢复默认值）；其余的遵循仓库的默认"
-"值。需要 rebuild 才能生效。"
-
-#: roudix-config-gui.py roudix-config.py
-msgid "Settings"
-msgstr "设置"
+msgid "Search results"
+msgstr "搜索结果"
 
 #: roudix-config-gui.py
-msgid "No settings available for this desktop."
-msgstr "此桌面没有可用的设置。"
+msgid ""
+"These options are for advanced users. Each one says what kind of value it "
+"takes; the book icon opens the official documentation. Ctrl+F searches them "
+"all."
+msgstr ""
+"这些选项面向高级用户。每一项都说明了可接受的值类型；书本图标会打开官方文档。"
+"按 Ctrl+F 可搜索全部选项。"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "{n} options"
+msgstr "{n} 个选项"
+
+#: roudix-config-gui.py
+msgid "No matching setting"
+msgstr "没有匹配的设置"
+
+#: roudix-config-gui.py
+msgid "Try another word."
+msgstr "换个词试试。"
+
+#: roudix-config-gui.py
+msgid "Only the first results are shown — refine your search."
+msgstr "仅显示前面的结果——请缩小搜索范围。"
+
+#: roudix-config-gui.py
+msgid "Not set in your config: the default applies."
+msgstr "配置中未设置：使用默认值。"
 
 #: roudix-config-gui.py
 msgid "current value unknown (compositor config not read)"
 msgstr "当前值未知（未读取合成器配置）"
 
 #: roudix-config-gui.py
+msgid "Modified"
+msgstr "已修改"
+
+#: roudix-config-gui.py
 msgid "Restore the default value"
 msgstr "恢复默认值"
+
+#: roudix-config-gui.py
+msgid "Open the documentation"
+msgstr "打开文档"
 
 #: roudix-config-gui.py
 #, python-brace-format
@@ -402,6 +580,10 @@ msgstr "  ·  标题：{m}"
 #: roudix-config-gui.py roudix-config.py
 msgid "Shortcuts reset — rebuild required."
 msgstr "快捷键已重置 — 需要 rebuild。"
+
+#: roudix-config-gui.py
+msgid "Nothing to reset on this page."
+msgstr "此页面没有可重置的内容。"
 
 #: roudix-config-gui.py
 msgid "Settings reset — rebuild required."
@@ -559,11 +741,11 @@ msgstr "（无）"
 msgid "Ctrl+S save · Esc cancel"
 msgstr "Ctrl+S 保存 · Esc 取消"
 
-#: roudix-config.py
+#: roudix-config.py roudix_config_backends.py
 msgid "off"
 msgstr "关"
 
-#: roudix-config.py
+#: roudix-config.py roudix_config_backends.py
 msgid "on"
 msgstr "开"
 
@@ -775,6 +957,234 @@ msgid "Nothing to do."
 msgstr "无事可做。"
 
 #: roudix_config_backends.py
+msgid "Space between tiled windows."
+msgstr "平铺窗口之间的间距。"
+
+#: roudix_config_backends.py
+msgid "Margin between the windows and the screen edges."
+msgstr "窗口与屏幕边缘之间的边距。"
+
+#: roudix_config_backends.py
+msgid "Thickness of the window borders."
+msgstr "窗口边框的粗细。"
+
+#: roudix_config_backends.py
+msgid "Roundness of the window corners. 0 gives square corners."
+msgstr "窗口圆角的弧度。0 为直角。"
+
+#: roudix_config_backends.py
+msgid "Frosted-glass effect behind translucent windows and panels."
+msgstr "半透明窗口和面板背后的毛玻璃效果。"
+
+#: roudix_config_backends.py
+msgid "More passes look smoother but use more of the graphics card."
+msgstr "次数越多效果越平滑，但显卡占用越高。"
+
+#: roudix_config_backends.py
+msgid "Strength of the blur."
+msgstr "模糊强度。"
+
+#: roudix_config_backends.py
+msgid "Soft shadow around windows."
+msgstr "窗口周围的柔和阴影。"
+
+#: roudix_config_backends.py
+msgid ""
+"Asks apps to let the desktop draw their title bars, for a consistent look."
+msgstr "要求应用让桌面绘制标题栏，使外观保持一致。"
+
+#: roudix_config_backends.py
+msgid "When to show the symbols on the title bar buttons."
+msgstr "何时在标题栏按钮上显示符号。"
+
+#: roudix_config_backends.py
+msgid "Opacity of windows that don't have focus (1 = fully opaque)."
+msgstr "未获得焦点的窗口的不透明度（1 = 完全不透明）。"
+
+#: roudix_config_backends.py
+msgid "Opacity of the window that has focus (1 = fully opaque)."
+msgstr "焦点窗口的不透明度（1 = 完全不透明）。"
+
+#: roudix_config_backends.py
+msgid "How new windows are arranged by default."
+msgstr "新窗口默认的排列方式。"
+
+#: roudix_config_backends.py
+msgid "Keeps the focused column in the middle of the screen."
+msgstr "让焦点列保持在屏幕中央。"
+
+#: roudix_config_backends.py
+msgid "Share of the screen a new column takes (0.5 = half)."
+msgstr "新列占屏幕的比例（0.5 = 一半）。"
+
+#: roudix_config_backends.py
+msgid "Share of the screen the main window takes (0.5 = half)."
+msgstr "主窗口占屏幕的比例（0.5 = 一半）。"
+
+#: roudix_config_backends.py
+msgid ""
+"Share of the screen a new window takes in the scrolling layout (0.5 = half)."
+msgstr "滚动布局中新窗口占屏幕的比例（0.5 = 一半）。"
+
+#: roudix_config_backends.py
+msgid "Removes gaps and margins when a workspace has a single window."
+msgstr "当工作区只有一个窗口时，去除间隙和边距。"
+
+#: roudix_config_backends.py
+msgid "Removes the border when a workspace has a single window."
+msgstr "当工作区只有一个窗口时去除边框。"
+
+#: roudix_config_backends.py
+msgid "Smooth transitions when windows open, close and move."
+msgstr "窗口打开、关闭和移动时的平滑过渡。"
+
+#: roudix_config_backends.py
+msgid "Fades windows slightly when they lose focus."
+msgstr "窗口失去焦点时略微淡化。"
+
+#: roudix_config_backends.py
+msgid "Above 1 animations are slower, below 1 they are faster."
+msgstr "大于 1 时动画更慢，小于 1 时更快。"
+
+#: roudix_config_backends.py
+msgid "Tap the touchpad to click."
+msgstr "轻触触摸板即可点击。"
+
+#: roudix_config_backends.py
+msgid "Content follows your fingers, like on a phone."
+msgstr "内容跟随手指移动，就像手机一样。"
+
+#: roudix_config_backends.py
+msgid "Flat: constant pointer speed. Adaptive: faster movements go further."
+msgstr "恒定：指针速度固定。自适应：移动越快，距离越远。"
+
+#: roudix_config_backends.py
+msgid "Focus moves to the window under the pointer, without clicking."
+msgstr "焦点移到指针下方的窗口，无需点击。"
+
+#: roudix_config_backends.py
+msgid "Moves the pointer to the window that receives focus."
+msgstr "将指针移到获得焦点的窗口上。"
+
+#: roudix_config_backends.py
+msgid "Hides the pointer while you type."
+msgstr "打字时隐藏指针。"
+
+#: roudix_config_backends.py
+msgid "Turns Num Lock on when the session starts."
+msgstr "会话启动时开启 Num Lock。"
+
+#: roudix_config_backends.py
+msgid "How many characters per second a held key repeats."
+msgstr "按住按键时每秒重复的字符数。"
+
+#: roudix_config_backends.py
+msgid "How long to hold a key before it starts repeating."
+msgstr "按住按键多久后开始重复。"
+
+#: roudix_config_backends.py
+msgid "Size of the mouse pointer."
+msgstr "鼠标指针的大小。"
+
+#: roudix_config_backends.py
+msgid "Name of an installed cursor theme, for example Bibata-Modern-Ice."
+msgstr "已安装的光标主题名称，例如 Bibata-Modern-Ice。"
+
+#: roudix_config_backends.py
+msgid ""
+"Switches to a window that asks for attention instead of only flagging it."
+msgstr "切换到请求注意的窗口，而不只是标记它。"
+
+#: roudix_config_backends.py
+msgid "Selecting the current workspace again goes back to the previous one."
+msgstr "再次选择当前工作区会返回上一个工作区。"
+
+#: roudix_config_backends.py
+msgid "Shows the list of shortcuts when the session starts."
+msgstr "会话启动时显示快捷键列表。"
+
+#: roudix_config_backends.py
+msgid "Moving the pointer to the top-left corner opens the overview."
+msgstr "将指针移到左上角会打开概览。"
+
+#: roudix_config_backends.py
+msgid "Doesn't show the shortcut popup when the session starts."
+msgstr "会话启动时不显示快捷键弹窗。"
+
+#: roudix_config_backends.py
+msgid "Thickness of the ring drawn around the focused window."
+msgstr "焦点窗口周围所绘圆环的粗细。"
+
+#: roudix_config_backends.py
+msgid "Centers the column when it is the only one on the workspace."
+msgstr "当工作区只有一列时将其居中。"
+
+#: roudix_config_backends.py
+msgid "Ignores the touchpad while you type."
+msgstr "打字时忽略触摸板。"
+
+#: roudix_config_backends.py
+msgid "Touchpad pointer speed, from -1 (slowest) to 1 (fastest)."
+msgstr "触摸板指针速度，从 -1（最慢）到 1（最快）。"
+
+#: roudix_config_backends.py
+msgid "Size of the window shadows."
+msgstr "窗口阴影的大小。"
+
+#: roudix_config_backends.py
+msgid "Square corners when a workspace has a single window."
+msgstr "工作区只有一个窗口时使用直角。"
+
+#: roudix_config_backends.py
+msgid "New windows become the main window instead of joining the stack."
+msgstr "新窗口成为主窗口，而不是加入堆叠。"
+
+#: roudix_config_backends.py
+msgid "How long the window opening animation lasts, in milliseconds."
+msgstr "窗口打开动画的时长（毫秒）。"
+
+#: roudix_config_backends.py
+msgid "How long the window closing animation lasts, in milliseconds."
+msgstr "窗口关闭动画的时长（毫秒）。"
+
+#: roudix_config_backends.py
+msgid "How long the animation when a window moves lasts, in milliseconds."
+msgstr "窗口移动动画的时长（毫秒）。"
+
+#: roudix_config_backends.py
+msgid ""
+"How long the animation when you switch workspace lasts, in milliseconds."
+msgstr "切换工作区动画的时长（毫秒）。"
+
+#: roudix_config_backends.py
+msgid "Style of the window opening and closing animation."
+msgstr "窗口打开和关闭动画的样式。"
+
+#: roudix_config_backends.py
+msgid "Natural scrolling for the mouse wheel."
+msgstr "鼠标滚轮使用自然滚动。"
+
+#: roudix_config_backends.py
+msgid "Focuses a window that asks for attention."
+msgstr "聚焦请求注意的窗口。"
+
+#: roudix_config_backends.py
+msgid "Lets focus moves by direction go to another monitor."
+msgstr "允许按方向移动焦点时切换到另一台显示器。"
+
+#: roudix_config_backends.py
+msgid "Keeps the screen on while a window is fullscreen."
+msgstr "窗口全屏时保持屏幕常亮。"
+
+#: roudix_config_backends.py
+msgid "Floating windows snap to the screen edges and to other windows."
+msgstr "浮动窗口吸附到屏幕边缘和其他窗口。"
+
+#: roudix_config_backends.py
+msgid "How close (in pixels) a floating window must get to snap."
+msgstr "浮动窗口靠近到多少像素时吸附。"
+
+#: roudix_config_backends.py
 msgid "Appearance"
 msgstr "外观"
 
@@ -808,8 +1218,425 @@ msgid "empty text or forbidden characters"
 msgstr "文本为空或包含禁用字符"
 
 #: roudix_config_backends.py
-msgid "All options"
-msgstr "所有选项"
+msgid "Animations (details)"
+msgstr "动画（详细）"
+
+#: roudix_config_backends.py
+msgid "Appearance (details)"
+msgstr "外观（详细）"
+
+#: roudix_config_backends.py
+msgid "General"
+msgstr "常规"
+
+#: roudix_config_backends.py
+msgid "Visual effects"
+msgstr "视觉效果"
+
+#: roudix_config_backends.py
+msgid "Hot corners"
+msgstr "触发角"
+
+#: roudix_config_backends.py
+msgid "Input devices (details)"
+msgstr "输入设备（详细）"
+
+#: roudix_config_backends.py
+msgid "Layout (details)"
+msgstr "布局（详细）"
+
+#: roudix_config_backends.py
+msgid "Overview"
+msgstr "概览"
+
+#: roudix_config_backends.py
+msgid "milliseconds"
+msgstr "毫秒"
+
+#: roudix_config_backends.py
+msgid "pixels"
+msgstr "像素"
+
+#: roudix_config_backends.py
+msgid "seconds"
+msgstr "秒"
+
+#: roudix_config_backends.py
+msgid "percent"
+msgstr "百分比"
+
+#: roudix_config_backends.py
+msgid "On or off."
+msgstr "开启或关闭。"
+
+#: roudix_config_backends.py
+#, python-brace-format
+msgid "Default: {d}."
+msgstr "默认值：{d}。"
+
+#: roudix_config_backends.py
+msgid "A number"
+msgstr "数值"
+
+#: roudix_config_backends.py
+#, python-brace-format
+msgid "A number in {unit}"
+msgstr "数值（单位：{unit}）"
+
+#: roudix_config_backends.py
+#, python-brace-format
+msgid ", from {lo} to {hi}"
+msgstr "，范围 {lo} 到 {hi}"
+
+#: roudix_config_backends.py
+#, python-brace-format
+msgid "One of: {values}."
+msgstr "可选值：{values}。"
+
+#: roudix_config_backends.py
+msgid "Text."
+msgstr "文本。"
+
+#: roudix_config_backends.py
+msgid "Keyboard"
+msgstr "键盘"
+
+#: roudix_config_backends.py
+msgid "Mouse"
+msgstr "鼠标"
+
+#: roudix_config_backends.py
+msgid "Touchpad"
+msgstr "触摸板"
+
+#: roudix_config_backends.py
+msgid "Trackball"
+msgstr "轨迹球"
+
+#: roudix_config_backends.py
+msgid "Trackpoint"
+msgstr "指点杆"
+
+#: roudix_config_backends.py
+msgid "Drawing tablet"
+msgstr "数位板"
+
+#: roudix_config_backends.py
+msgid "Touchscreen"
+msgstr "触摸屏"
+
+#: roudix_config_backends.py
+msgid "Cursor"
+msgstr "光标"
+
+#: roudix_config_backends.py
+msgid "Clipboard"
+msgstr "剪贴板"
+
+#: roudix_config_backends.py
+msgid "Gestures"
+msgstr "手势"
+
+#: roudix_config_backends.py
+msgid "Shortcut popup"
+msgstr "快捷键弹窗"
+
+#: roudix_config_backends.py
+msgid "Config notification"
+msgstr "配置通知"
+
+#: roudix_config_backends.py
+msgid "Recent windows"
+msgstr "最近的窗口"
+
+#: roudix_config_backends.py
+msgid "Screenshots"
+msgstr "截图"
+
+#: roudix_config_backends.py
+msgid "Overview and hot corner"
+msgstr "概览与触发角"
+
+#: roudix_config_backends.py
+msgid "Colors"
+msgstr "颜色"
+
+#: roudix_config_backends.py
+msgid "Focus and floating windows"
+msgstr "焦点与浮动窗口"
+
+#: roudix_config_backends.py
+msgid "Other options"
+msgstr "其他选项"
+
+#: roudix_config_backends.py
+msgid "Ignores the touchpad while you use the trackpoint."
+msgstr "使用指点杆时忽略触摸板。"
+
+#: roudix_config_backends.py
+msgid "Turns the touchpad off while an external mouse is connected."
+msgstr "连接外接鼠标时关闭触摸板。"
+
+#: roudix_config_backends.py
+msgid "Pressing the left and right buttons together acts as a middle click."
+msgstr "同时按下左键和右键相当于中键单击。"
+
+#: roudix_config_backends.py
+msgid "Tap, then drag, to move things."
+msgstr "轻触后拖动即可移动内容。"
+
+#: roudix_config_backends.py
+msgid "Keeps a tap-drag going for a moment after you lift your finger."
+msgstr "抬起手指后，轻触拖动仍会保持片刻。"
+
+#: roudix_config_backends.py
+msgid "Swaps the left and right buttons."
+msgstr "交换左键和右键。"
+
+#: roudix_config_backends.py
+msgid "Flat: constant speed. Adaptive: faster movements go further."
+msgstr "平直：速度恒定。自适应：移动越快，指针走得越远。"
+
+#: roudix_config_backends.py
+msgid ""
+"How a click is read: by areas at the bottom of the touchpad, or by the "
+"number of fingers."
+msgstr "点击的识别方式：按触摸板底部区域，或按手指数量。"
+
+#: roudix_config_backends.py
+msgid ""
+"How the touchpad scrolls: with two fingers, along the edge, or with a button "
+"held."
+msgstr "触摸板的滚动方式：双指、沿边缘，或按住按键时。"
+
+#: roudix_config_backends.py
+msgid "Which button a tap with one, two or three fingers gives."
+msgstr "用一指、两指或三指轻触时触发哪个按键。"
+
+#: roudix_config_backends.py
+msgid "Mouse pointer speed, from -1 (slowest) to 1 (fastest)."
+msgstr "鼠标指针速度，从 -1（最慢）到 1（最快）。"
+
+#: roudix_config_backends.py
+msgid "Natural scrolling for the trackpoint."
+msgstr "指点杆使用自然滚动。"
+
+#: roudix_config_backends.py
+msgid "Thickness of the border drawn around windows."
+msgstr "窗口边框的粗细。"
+
+#: roudix_config_backends.py
+msgid "Keeps an empty workspace above the first one."
+msgstr "在第一个工作区上方保留一个空工作区。"
+
+#: roudix_config_backends.py
+msgid ""
+"How columns show their windows by default: stacked normally, or as tabs."
+msgstr "列默认如何显示窗口：正常堆叠或标签页。"
+
+#: roudix_config_backends.py
+msgid "Hides the pointer after this many milliseconds without moving."
+msgstr "指针静止达到此毫秒数后隐藏。"
+
+#: roudix_config_backends.py
+msgid "Hides the actions that have no shortcut from the shortcut popup."
+msgstr "在快捷键弹窗中隐藏没有快捷键的操作。"
+
+#: roudix_config_backends.py
+msgid "Turns off the primary (middle-click) clipboard."
+msgstr "关闭主选区剪贴板（中键粘贴）。"
+
+#: roudix_config_backends.py
+msgid "Doesn't show a notification when the config fails to load."
+msgstr "配置加载失败时不显示通知。"
+
+#: roudix_config_backends.py
+msgid "How far the overview zooms the workspaces out."
+msgstr "概览中工作区缩小的程度。"
+
+#: roudix_config_backends.py
+msgid "Also blurs what is behind panels and menus."
+msgstr "同时模糊面板和菜单后面的内容。"
+
+#: roudix_config_backends.py
+msgid "Caches the blurred background to use less of the graphics card."
+msgstr "缓存模糊背景以减少显卡占用。"
+
+#: roudix_config_backends.py
+msgid "Amount of noise added to the blurred background."
+msgstr "添加到模糊背景的噪点量。"
+
+#: roudix_config_backends.py
+msgid "Brightness applied to the blurred background."
+msgstr "应用于模糊背景的亮度。"
+
+#: roudix_config_backends.py
+msgid "Contrast applied to the blurred background."
+msgstr "应用于模糊背景的对比度。"
+
+#: roudix_config_backends.py
+msgid "Color saturation applied to the blurred background."
+msgstr "应用于模糊背景的色彩饱和度。"
+
+#: roudix_config_backends.py
+msgid "Shadows under panels and menus."
+msgstr "面板和菜单下方的阴影。"
+
+#: roudix_config_backends.py
+msgid "Draws shadows only under floating windows."
+msgstr "仅在浮动窗口下方绘制阴影。"
+
+#: roudix_config_backends.py
+msgid "Softness of the window shadows."
+msgstr "窗口阴影的柔和度。"
+
+#: roudix_config_backends.py
+msgid "Horizontal offset of the window shadows."
+msgstr "窗口阴影的水平偏移。"
+
+#: roudix_config_backends.py
+msgid "Vertical offset of the window shadows."
+msgstr "窗口阴影的垂直偏移。"
+
+#: roudix_config_backends.py
+msgid "Color of the window shadows, as 0xRRGGBBAA."
+msgstr "窗口阴影的颜色，格式为 0xRRGGBBAA。"
+
+#: roudix_config_backends.py
+msgid "Overlays a color on windows to dim them."
+msgstr "在窗口上叠加颜色使其变暗。"
+
+#: roudix_config_backends.py
+msgid "Animations for panels and menus."
+msgstr "面板和菜单的动画。"
+
+#: roudix_config_backends.py
+msgid "Fades windows in as they open."
+msgstr "窗口打开时淡入。"
+
+#: roudix_config_backends.py
+msgid "Fades windows out as they close."
+msgstr "窗口关闭时淡出。"
+
+#: roudix_config_backends.py
+msgid "Style of the window opening animation."
+msgstr "窗口打开动画的样式。"
+
+#: roudix_config_backends.py
+msgid "Style of the window closing animation."
+msgstr "窗口关闭动画的样式。"
+
+#: roudix_config_backends.py
+msgid "How long the focus change animation lasts, in milliseconds."
+msgstr "焦点切换动画的时长（毫秒）。"
+
+#: roudix_config_backends.py
+msgid "Opacity a window starts from when it fades in."
+msgstr "窗口淡入时的起始不透明度。"
+
+#: roudix_config_backends.py
+msgid "Opacity a window starts from when it fades out."
+msgstr "窗口淡出时的起始不透明度。"
+
+#: roudix_config_backends.py
+msgid "Size a window starts from in the zoom animation (1 = full size)."
+msgstr "缩放动画中窗口的起始大小（1 = 原始大小）。"
+
+#: roudix_config_backends.py
+msgid "Keeps the focused window centered in the scroller layout."
+msgstr "在 scroller 布局中使焦点窗口保持居中。"
+
+#: roudix_config_backends.py
+msgid "Number of main windows by default."
+msgstr "默认的主窗口数量。"
+
+#: roudix_config_backends.py
+msgid "Turns on the hot corner."
+msgstr "开启触发角。"
+
+#: roudix_config_backends.py
+msgid "Size of the hot corner area, in pixels."
+msgstr "触发角区域的大小（像素）。"
+
+#: roudix_config_backends.py
+msgid "Turns the hot corner off while a window is fullscreen."
+msgstr "窗口全屏时关闭触发角。"
+
+#: roudix_config_backends.py
+msgid "Space between windows in the overview, in pixels."
+msgstr "概览中窗口之间的间距（像素）。"
+
+#: roudix_config_backends.py
+msgid "Margin around the overview, in pixels."
+msgstr "概览四周的边距（像素）。"
+
+#: roudix_config_backends.py
+msgid "Border width in the workspace overview, in pixels."
+msgstr "工作区概览中的边框宽度（像素）。"
+
+#: roudix_config_backends.py
+msgid "Space between workspaces in the overview, in pixels."
+msgstr "概览中工作区之间的间距（像素）。"
+
+#: roudix_config_backends.py
+msgid "Direction in which the workspace overview scrolls."
+msgstr "工作区概览的滚动方向。"
+
+#: roudix_config_backends.py
+msgid "Lets focus moves by direction go to another workspace."
+msgstr "允许按方向移动焦点时切换到另一个工作区。"
+
+#: roudix_config_backends.py
+msgid "Only counts windows that are visible when keeping the screen on."
+msgstr "保持屏幕常亮时仅计入可见窗口。"
+
+#: roudix_config_backends.py
+msgid "Turns the touchpad off."
+msgstr "关闭触摸板。"
+
+#: roudix_config_backends.py
+msgid "Swaps the left and right touchpad buttons."
+msgstr "交换触摸板的左键和右键。"
+
+#: roudix_config_backends.py
+msgid "Pressing both touchpad buttons together acts as a middle click."
+msgstr "同时按下触摸板的两个按键相当于中键单击。"
+
+#: roudix_config_backends.py
+msgid "Keyboard layout, for example us or fr."
+msgstr "键盘布局，例如 us 或 fr。"
+
+#: roudix_config_backends.py
+msgid "Share of the screen width a scratchpad window takes."
+msgstr "scratchpad 窗口占屏幕宽度的比例。"
+
+#: roudix_config_backends.py
+msgid "Share of the screen height a scratchpad window takes."
+msgstr "scratchpad 窗口占屏幕高度的比例。"
+
+#: roudix_config_backends.py
+msgid "Background color behind windows, as 0xRRGGBBAA."
+msgstr "窗口后面的背景颜色，格式为 0xRRGGBBAA。"
+
+#: roudix_config_backends.py
+msgid "Border color of windows without focus, as 0xRRGGBBAA."
+msgstr "无焦点窗口的边框颜色，格式为 0xRRGGBBAA。"
+
+#: roudix_config_backends.py
+msgid "Border color of the focused window, as 0xRRGGBBAA."
+msgstr "焦点窗口的边框颜色，格式为 0xRRGGBBAA。"
+
+#: roudix_config_backends.py
+msgid "Border color of a window asking for attention, as 0xRRGGBBAA."
+msgstr "请求注意的窗口的边框颜色，格式为 0xRRGGBBAA。"
+
+#: roudix_config_backends.py
+msgid "Border color of scratchpad windows, as 0xRRGGBBAA."
+msgstr "scratchpad 窗口的边框颜色，格式为 0xRRGGBBAA。"
+
+#: roudix_config_backends.py
+msgid "Border color of a maximized window, as 0xRRGGBBAA."
+msgstr "最大化窗口的边框颜色，格式为 0xRRGGBBAA。"
 
 #: roudix_config_backends.py
 msgid "Gap between windows (px)"
@@ -944,6 +1771,62 @@ msgid "Key repeat delay (ms)"
 msgstr "按键重复延迟（毫秒）"
 
 #: roudix_config_backends.py
+msgid "Shadow size (px)"
+msgstr "阴影大小（px）"
+
+#: roudix_config_backends.py
+msgid "Square corners with a single window"
+msgstr "单个窗口时使用直角"
+
+#: roudix_config_backends.py
+msgid "New windows become the master"
+msgstr "新窗口成为主窗口"
+
+#: roudix_config_backends.py
+msgid "Window opening animation (ms)"
+msgstr "窗口打开动画（毫秒）"
+
+#: roudix_config_backends.py
+msgid "Window closing animation (ms)"
+msgstr "窗口关闭动画（毫秒）"
+
+#: roudix_config_backends.py
+msgid "Window move animation (ms)"
+msgstr "窗口移动动画（毫秒）"
+
+#: roudix_config_backends.py
+msgid "Workspace switch animation (ms)"
+msgstr "工作区切换动画（毫秒）"
+
+#: roudix_config_backends.py
+msgid "Window animation style"
+msgstr "窗口动画样式"
+
+#: roudix_config_backends.py
+msgid "Disable touchpad while typing"
+msgstr "打字时禁用触摸板"
+
+#: roudix_config_backends.py
+msgid "Natural scrolling (mouse)"
+msgstr "自然滚动（鼠标）"
+
+#: roudix_config_backends.py
+msgid "Focus can cross to another monitor"
+msgstr "焦点可跨到另一台显示器"
+
+#: roudix_config_backends.py
+msgid "Keep the screen on in fullscreen"
+msgstr "全屏时保持屏幕常亮"
+
+#: roudix_config_backends.py
+msgid "Floating windows snap to edges"
+msgstr "浮动窗口吸附到边缘"
+
+#: roudix_config_backends.py
+msgid "Snap distance (px)"
+msgstr "吸附距离（px）"
+
+#: roudix_config_backends.py
 msgid "Animation slowdown (×)"
 msgstr "放慢动画（×）"
 
@@ -954,6 +1837,18 @@ msgstr "热角（overview）"
 #: roudix_config_backends.py
 msgid "Hide the shortcut overlay at startup"
 msgstr "启动时隐藏快捷键提示层"
+
+#: roudix_config_backends.py
+msgid "Focus ring width (px)"
+msgstr "焦点环宽度（px）"
+
+#: roudix_config_backends.py
+msgid "Center a lone column"
+msgstr "单独一列时居中"
+
+#: roudix_config_backends.py
+msgid "Touchpad speed"
+msgstr "触摸板速度"
 
 #: roudix_config_backends.py
 msgid "Mode: use 2560x1440 or 2560x1440@240"
@@ -1149,6 +2044,17 @@ msgstr "Nix 语法有效"
 msgid "syntax error"
 msgstr "语法错误"
 
+#~ msgid ""
+#~ "The most common settings. A value you changed is marked ✎ (↶ to restore "
+#~ "the default); the others follow the repo's defaults. Rebuild required to "
+#~ "apply."
+#~ msgstr ""
+#~ "最常用的设置。你修改过的值会标记为 ✎（↶ 可恢复默认值）；其余的遵循仓库的默"
+#~ "认值。需要 rebuild 才能生效。"
+
+#~ msgid "No settings available for this desktop."
+#~ msgstr "此桌面没有可用的设置。"
+
 #, python-brace-format
 #~ msgid "The mode format is {example}"
 #~ msgstr "模式格式为 {example}"
@@ -1156,17 +2062,11 @@ msgstr "语法错误"
 #~ msgid "(pick one)"
 #~ msgstr "（请选择）"
 
-#~ msgid "Pick a screen"
-#~ msgstr "选择一个屏幕"
-
 #~ msgid "Scale: a number"
 #~ msgstr "缩放：一个数字"
 
 #~ msgid "Scale between 0.25 and 4"
 #~ msgstr "缩放介于 0.25 和 4 之间"
-
-#~ msgid "Nothing to save"
-#~ msgstr "没有需要保存的内容"
 
 #, python-brace-format
 #~ msgid "{get} · scale {get2} · rotation {get3}"

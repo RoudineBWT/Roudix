@@ -17,6 +17,7 @@ go back over every option ("Edit the options") with the answers as defaults.
 """
 import getpass
 import os
+from pathlib import Path
 import re
 import shutil
 import subprocess
@@ -37,7 +38,7 @@ except ImportError:   # pragma: no cover
 
 import unicodedata
 
-from roudix_installer import existing_nixos, geo_detect, host_profile, i18n, multiboot, questions
+from roudix_installer import existing_nixos, geo_detect, host_profile, i18n, import_local, multiboot, questions
 from roudix_installer import swap as swap_helpers
 from roudix_installer.choices import _filesystems, host_label, host_note, welcome_text
 from roudix_installer.disks import MOUNTPOINT_VALUES, list_disks, list_partitions
@@ -503,6 +504,111 @@ def step_user(con: Console, state: InstallState):
         return
 
 
+def _source_label(s) -> str:
+    names = ", ".join(Path(f).name for f in s.files)
+    return f"{s.path} — {names}"
+
+
+_GIT, _FILE = "\0git", "\0file"     # menu values that cannot be a path
+
+
+def _fetch_git_tui(con: Console, state: InstallState):
+    """Ask for a repository and clone it. Returns the Source, or None when the user gives up."""
+    while True:
+        url = con.text(tr("Repository URL ({example})").format(example="https://github.com/you/your-roudix-files"), "").strip()
+        if not url:
+            return None
+        branch = con.text(tr("Branch (Enter = default)"), "").strip()
+        token = con.secret(tr("Access token — private repository only (Enter to skip)") + ": ")
+        con.say(tr("Fetching the repository…"), "dim")
+        try:
+            path = import_local.git_clone(url, branch=branch, token=token)
+        except import_local.ImportSourceError as exc:
+            con.say(tr(str(exc)), "red")
+            if con.yes_no(tr("Try again?"), True):
+                continue
+            return None
+        state.import_label = url
+        return import_local.inspect(path, state.hostname, kind="git")
+
+
+def _open_file_tui(con: Console, state: InstallState):
+    """An archive (.tar.gz / .zip) or a folder, typed as a path."""
+    while True:
+        raw = con.text(tr("Path of the backup archive or of the folder"), "").strip()
+        if not raw:
+            return None
+        path = os.path.abspath(os.path.expanduser(raw))
+        try:
+            if import_local.is_archive(path):
+                src = import_local.inspect(import_local.extract_archive(path), state.hostname, kind="archive")
+                state.import_label = Path(path).name
+            else:
+                src = import_local.resolve_folder(path, state.hostname) or import_local.inspect(path, state.hostname)
+                state.import_label = str(src.path)
+        except import_local.ImportSourceError as exc:
+            con.say(tr(str(exc)), "red")
+            src = None
+        if src is not None and src.files:
+            return src
+        if src is not None:
+            con.say(tr("No local.nix / *-custom.nix for “{host}” found there.").format(host=state.hostname), "red")
+        if not con.yes_no(tr("Try again?"), True):
+            return None
+
+
+def step_import(con: Console, state: InstallState):
+    """Reinstalling over / after a previous Roudix: offer to bring back local.nix and the
+    *-custom.nix files (import_local.py), from a mounted disk, a Git repository or a backup archive.
+    Nothing found locally = one yes/no question; the old disk may not be mounted on the ISO, and the
+    point of the Git / archive sources is exactly a USB stick one cannot write to."""
+    state.import_local, state.import_source = False, ""
+    state.import_kind, state.import_label, state.import_cleanup = "dir", "", ""
+    existing = state.mode == existing_nixos.MODE_EXISTING
+    found = import_local.find_sources(
+        state.hostname, existing_nixos.config_dir_for(state.username) if existing else None)
+    if not found and not con.yes_no(
+            tr("Bring back the personal files of an earlier Roudix (Git repository or backup archive)?"), False):
+        return
+    con.heading(tr("Previous Roudix"))
+    con.say(tr("Personal files of an earlier Roudix are gitignored, so a new install would not have them."))
+    forced = import_local.forced_source()
+    keep_new = "-"
+    pairs = [(str(s.path), _source_label(s)) for s in found]
+    pairs += [(_GIT, tr("A Git repository (GitHub, GitLab…)")), (_FILE, tr("A backup archive or a folder…")),
+              (keep_new, tr("Don't import anything"))]
+    # Converting a NixOS: the old checkout is moved aside, so yes is the safe default.
+    # Fresh install: a mounted old disk is only offered, never taken for granted — unless asked.
+    default = str(found[0].path) if found and (existing or forced) else keep_new
+    choice = con.choice(tr("Import local.nix / *-custom.nix from"), pairs, default=default)
+    if choice == keep_new:
+        return
+    if choice == _GIT:
+        chosen = _fetch_git_tui(con, state)
+    elif choice == _FILE:
+        chosen = _open_file_tui(con, state)
+    else:
+        chosen = next(s for s in found if str(s.path) == choice)
+        state.import_label = choice
+    if chosen is None or not chosen.files:
+        if chosen is not None and chosen.kind in ("git", "archive"):
+            shutil.rmtree(chosen.path, ignore_errors=True)
+        return
+    state.import_local, state.import_source, state.import_kind = True, str(chosen.path), chosen.kind
+    if chosen.kind in ("git", "archive"):
+        state.import_cleanup = str(chosen.path)
+    con.note(tr("Found: {names}").format(names=", ".join(Path(f).name for f in chosen.files)))
+    state.import_keep_hardware = con.yes_no(
+        tr("Keep the hardware of this PC (GPU, CPU, laptop…) instead of the one in the old files?"), True,
+        hint=tr("Say yes if these files come from another PC: the hardware questions are asked below and "
+                "their answers replace the old ones. Everything else is taken from your files, as they are."))
+    con.note(tr("They are copied back as they are, after the wizard's own files (which are kept as "
+                "*.installer.bak). The questions your files already answer are skipped — use Simulate to "
+                "check the result before installing."))
+    if chosen.other_hosts:
+        con.note(tr("Also found for another profile (not imported): {hosts}").format(hosts=", ".join(chosen.other_hosts)))
+
+
 def step_other_systems(con: Console, state: InstallState, ctx: questions.Ctx):
     """Other systems found in the firmware boot menu, offered to Limine (efibootmgr)."""
     if (state.bootloader != "limine" or ctx.bios
@@ -519,12 +625,19 @@ def step_other_systems(con: Console, state: InstallState, ctx: questions.Ctx):
     state.other_os = [tuple(found[i]) for i, on in picked.items() if on]
 
 
+# Sections still asked when personal files are imported (msgids of questions.build()).
+IMPORT_ASKED_SECTIONS = ("Hardware", "RGB")
+
+
 def ask_options(con: Console, state: InstallState, ctx: questions.Ctx):
     """Walk every question; the answers already in `state` are the defaults."""
     section = None
     ctx.asked.clear()
     for q in questions.build():
         if not questions.applicable(q, state, ctx):
+            continue
+        # Imported files answer the question already; only this PC's hardware is still asked.
+        if state.import_local and not (state.import_keep_hardware and q.section in IMPORT_ASKED_SECTIONS):
             continue
         if q.force:
             forced = q.force(state, ctx)
@@ -685,6 +798,7 @@ def _run(con: Console, lang: Optional[str], privileges: Callable[[Console], bool
     if not existing:
         step_disk(con, state)
     step_user(con, state)
+    step_import(con, state)
     ctx = questions.make_ctx(state, existing)
     seeded = questions.prepare(state, ctx)
     if seeded:

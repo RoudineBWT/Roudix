@@ -28,12 +28,12 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, GLib, Gtk, Pango  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
 from roudix_config_core import (  # noqa: E402
     PLACEMENTS, TRANSFORMS, availability, tr, backend, bind_action, blur_label, bootstrap, build_rule, capture_label,
     build_sources, custom_path, effective_binds, effective_outputs, get_overrides, list_desktop_apps,
-    list_outputs, list_outputs_full, list_windows, load_data, load_live, load_seen, nix_parse_check,
+    list_outputs, list_outputs_full, list_windows, load_data, load_live, load_seen, nix_parse_check, screen_names,
     placement_label, remember_windows, reset_override, rule_preview, rule_summary, save_binds_override,
     save_data, save_output_override, set_bind,
     changed_bind_keys, delete_bind as delete_bind_override, edit_bind as edit_bind_override, binds_frozen,
@@ -42,10 +42,77 @@ from roudix_config_core import (  # noqa: E402
     effective_settings, reset_setting, set_setting_override, settings_catalog, spawn_rebuild,
 )
 from roudix_config_backends import GROUPS, mode_from_string  # noqa: E402
-from roudix_config_core import _same  # noqa: E402
+from roudix_config_core import _same, tr_noop  # noqa: E402
 
 APP_ID = "io.roudix.config"
 UNSET = tr("(unchanged)")
+
+# Sidebar categories of the Settings pages: (catalog group id, icon).
+CATEGORIES = [
+    ("look", "preferences-desktop-appearance-symbolic"),
+    ("layout", "view-grid-symbolic"),
+    ("anim", "media-playback-start-symbolic"),
+    ("input", "input-mouse-symbolic"),
+    ("behavior", "preferences-system-symbolic"),
+]
+GROUP_HINTS = {
+    "look": tr_noop("Borders, corners, blur and shadows of your windows."),
+    "layout": tr_noop("How windows are placed and sized on screen."),
+    "anim": tr_noop("Movement and transitions."),
+    "input": tr_noop("Mouse, touchpad, keyboard and cursor."),
+    "behavior": tr_noop("How the desktop reacts to what you do."),
+}
+SEARCH_LIMIT = 60
+
+# Friendly names for the raw values of "choice" settings.
+VALUE_LABELS = {
+    "never": tr_noop("Never"), "always": tr_noop("Always"), "hover": tr_noop("On hover"),
+    "on_overflow": tr_noop("Only when needed"), "on-overflow": tr_noop("Only when needed"),
+    "flat": tr_noop("Flat"), "adaptive": tr_noop("Adaptive"), "off": tr_noop("Off"),
+    "sloppy": tr_noop("Sloppy"), "scrolling": tr_noop("Scrolling"), "dwindle": tr_noop("Dwindle"),
+    "master": tr_noop("Master and stack"), "stacking": tr_noop("Stacking"),
+    "button-areas": tr_noop("Button areas"), "clickfinger": tr_noop("Number of fingers"),
+    "no-scroll": tr_noop("No scrolling"), "two-finger": tr_noop("Two fingers"),
+    "edge": tr_noop("Along the edge"), "on-button-down": tr_noop("With a button held"),
+    "left-middle-right": tr_noop("Left, middle, right"), "left-right-middle": tr_noop("Left, right, middle"),
+    "normal": tr_noop("Normal"), "tabbed": tr_noop("Tabbed"), "slide": tr_noop("Slide"), "zoom": tr_noop("Zoom"),
+    "vertical": tr_noop("Vertical"), "horizontal": tr_noop("Horizontal"),
+}
+
+
+def value_label(v) -> str:
+    if v in VALUE_LABELS:
+        return tr(VALUE_LABELS[v])
+    s = str(v)
+    if isinstance(v, str) and v[:1].isalpha():       # raw config word: "some-value" -> "Some value"
+        s = s.replace("-", " ").replace("_", " ")
+        return s[:1].upper() + s[1:]
+    return s
+
+
+CSS = """
+.roudix-badge {
+    background: alpha(@accent_bg_color, 0.2);
+    color: @accent_color;
+    border-radius: 99px;
+    padding: 1px 8px;
+    font-size: 0.8em;
+    font-weight: 600;
+}
+"""
+
+
+def load_css() -> None:
+    display = Gdk.Display.get_default()
+    if display is None:
+        return
+    provider = Gtk.CssProvider()
+    try:
+        provider.load_from_string(CSS)                 # GTK ≥ 4.12
+    except AttributeError:
+        provider.load_from_data(CSS.encode(), -1)
+    Gtk.StyleContext.add_provider_for_display(display, provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
 
 
 # ───────────────────────── small widget helpers ─────────────────────────
@@ -959,24 +1026,33 @@ class BindDialog(FormDialog):
 class ConfigWindow(Adw.ApplicationWindow):
     def __init__(self, app: Adw.Application, messages: list[str]):
         super().__init__(application=app, title=f"Roudix Config — {backend().label}",
-                         default_width=920, default_height=720)
+                         default_width=1020, default_height=720, width_request=360, height_request=420)
+        load_css()
         self.data = load_data()
         self.nix_text = ""
+        self.pending = False          # something was saved since the last rebuild
+        self._syncing = False         # guards sidebar/search feedback loops
+        self._building = False
+        self._live_ok = False         # the compositor's config was read (so "unknown" means "not set")
+        self._before_search = ""
+        self._set_rows: dict = {}     # setting id -> [(row, badge, undo)] on the category pages
+        self._search_rows: dict = {}  # same, for the search-results page
+        self._pages: dict = {}        # prefs page name -> (page, [groups])
+        self._nav_rows: dict = {}
         self.overlay = Adw.ToastOverlay()
 
-        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
+        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, hexpand=True, vexpand=True)
         self.rules_list = self.make_list_page("rules", tr("Rules"))
         self.screens_page = ScreensPage(self)
         self.stack.add_titled(self.screens_page, "screens", tr("Screens"))
         self.binds_list = self.make_list_page("binds", tr("Shortcuts"), searchable=True,
                                               hint=self.binds_hint())
-        self.make_settings_page()
+        self.make_settings_pages()
         self.make_nix_page()
 
-        # Text-only tabs: AdwViewSwitcher always draws an icon (a "missing image"
-        # placeholder when the page has none), so use a plain StackSwitcher.
-        switcher = Gtk.StackSwitcher(stack=self.stack)
-        header = Adw.HeaderBar(title_widget=switcher)
+        # ── content side: header, “changes pending” banner, pages ──
+        self.banner = Adw.Banner(title=tr("Changes saved. Rebuild to apply them."), button_label=tr("Rebuild"))
+        self.banner.connect("button-clicked", lambda *_: self.on_rebuild())
         self.add_btn = Gtk.Button(icon_name="list-add-symbolic", tooltip_text=tr("Add"))
         self.add_btn.connect("clicked", lambda *_: self.on_add())
         self.reset_btn = Gtk.Button(label=tr("Reset everything"),
@@ -989,22 +1065,135 @@ class ConfigWindow(Adw.ApplicationWindow):
                                                               label=tr("Rebuild")),
                                       tooltip_text=tr("Runs `nh os switch` in a terminal (applies your changes)"))
         self.rebuild_btn.connect("clicked", lambda *_: self.on_rebuild())
+        header = Adw.HeaderBar()
         header.pack_start(self.add_btn)
         header.pack_start(self.reset_btn)
         header.pack_end(self.rebuild_btn)
         header.pack_end(self.save_btn)
+        content_view = Adw.ToolbarView(content=self.stack)
+        content_view.add_top_bar(header)
+        content_view.add_top_bar(self.banner)
+        self.content_page = Adw.NavigationPage(title=tr("Settings"), child=content_view)
 
-        view = Adw.ToolbarView(content=self.stack)
-        view.add_top_bar(header)
-        self.overlay.set_child(view)
+        # ── sidebar: search + categories ──
+        self.search = Gtk.SearchEntry(placeholder_text=tr("Search settings…"), hexpand=True)
+        self.search.connect("search-changed", self.on_search)
+        self.search.connect("activate", lambda *_: self.split.set_show_content(True))
+        self.search.connect("stop-search", lambda e: e.set_text(""))
+        self.nav = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
+        self.nav.add_css_class("navigation-sidebar")
+        self.nav.set_header_func(self._nav_header)
+        self.build_nav()
+        self.nav.connect("row-selected", self.on_nav_selected)
+        side_head = Adw.HeaderBar(title_widget=Adw.WindowTitle(title="Roudix Config", subtitle=backend().label))
+        search_box = Gtk.Box(margin_start=8, margin_end=8, margin_bottom=8)
+        search_box.append(self.search)
+        side_view = Adw.ToolbarView()
+        side_view.add_top_bar(side_head)
+        side_view.add_top_bar(search_box)
+        side_view.set_content(Gtk.ScrolledWindow(child=self.nav, hscrollbar_policy=Gtk.PolicyType.NEVER))
+        sidebar_page = Adw.NavigationPage(title="Roudix Config", child=side_view)
+
+        self.split = Adw.NavigationSplitView(sidebar=sidebar_page, content=self.content_page,
+                                             min_sidebar_width=230, max_sidebar_width=300,
+                                             sidebar_width_fraction=0.27)
+        self.overlay.set_child(self.split)
         self.set_content(self.overlay)
+        try:  # narrow window: the sidebar becomes a page of its own (libadwaita ≥ 1.4)
+            bp = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 720sp"))
+            bp.add_setter(self.split, "collapsed", True)
+            self.add_breakpoint(bp)
+        except Exception:  # noqa: BLE001 - older libadwaita: keep the wide layout
+            pass
+        ctl = Gtk.ShortcutController()
+        ctl.add_shortcut(Gtk.Shortcut(trigger=Gtk.ShortcutTrigger.parse_string("<Control>f"),
+                                      action=Gtk.CallbackAction.new(self._focus_search)))
+        self.add_controller(ctl)
 
         self.render_all()
         self.refresh_nix()
-        self.on_page()
         self.stack.connect("notify::visible-child-name", self.on_page)
+        self.stack.set_visible_child_name(self._first_page)
+        self.on_page()
         for m in messages:
             self.toast(m)
+
+    # ── sidebar ──
+    def build_nav(self) -> None:
+        present = {sp.group for sp in settings_catalog()}
+        desktop, windows, advanced = tr("Desktop"), tr("Windows and screens"), tr("Advanced")
+        items = [("set-" + g, GROUPS.get(g, g), icon, desktop) for g, icon in CATEGORIES if g in present]
+        items += [("screens", tr("Screens"), "video-display-symbolic", windows),
+                  ("rules", tr("Rules"), "view-list-symbolic", windows),
+                  ("binds", tr("Shortcuts"), "input-keyboard-symbolic", windows)]
+        if any(g == "other" or g.startswith("all:") for g in present):
+            items.append(("advanced", tr("All options"), "preferences-other-symbolic", advanced))
+        items.append(("nix", tr("File"), "text-x-generic-symbolic", advanced))
+        for name, title, icon, section in items:
+            box = Gtk.Box(spacing=12, margin_top=8, margin_bottom=8, margin_start=6, margin_end=6)
+            box.append(Gtk.Image.new_from_icon_name(icon))
+            box.append(Gtk.Label(label=title, xalign=0, hexpand=True, ellipsize=Pango.EllipsizeMode.END))
+            count = Gtk.Label(visible=False, valign=Gtk.Align.CENTER, tooltip_text=tr("Settings you changed"))
+            count.add_css_class("roudix-badge")
+            box.append(count)
+            row = Gtk.ListBoxRow(child=box)
+            row.nav_name, row.nav_section, row.nav_count = name, section, count
+            self.nav.append(row)
+            self._nav_rows[name] = row
+        self._first_page = items[0][0]
+
+    def _nav_header(self, row, before) -> None:
+        if before is None or before.nav_section != row.nav_section:
+            lab = Gtk.Label(label=row.nav_section, xalign=0, margin_start=12, margin_bottom=4,
+                            margin_top=14 if before is not None else 6)
+            lab.add_css_class("dim-label")
+            lab.add_css_class("caption-heading")
+            row.set_header(lab)
+        else:
+            row.set_header(None)
+
+    def _sync_nav(self) -> None:
+        """Per-category count of the settings you changed."""
+        mine = get_overrides(self.data).get("settings") or {}
+        page_of = {sp.id: self._page_of(sp.group) for sp in settings_catalog()}
+        counts: dict = {}
+        for sid in mine:
+            if sid in page_of:
+                counts[page_of[sid]] = counts.get(page_of[sid], 0) + 1
+        for name, row in self._nav_rows.items():
+            n = counts.get(name, 0)
+            row.nav_count.set_label(str(n))
+            row.nav_count.set_visible(n > 0)
+
+    def on_nav_selected(self, _lb, row) -> None:
+        if row is None or self._syncing:
+            return
+        if self.search.get_text():
+            self._syncing = True
+            self.search.set_text("")
+            self._syncing = False
+        self.stack.set_visible_child_name(row.nav_name)
+        self.split.set_show_content(True)
+
+    def _focus_search(self, *_) -> bool:
+        self.split.set_show_content(False)
+        self.search.grab_focus()
+        return True
+
+    def on_search(self, entry) -> None:
+        if self._syncing:
+            return
+        q = entry.get_text().strip()
+        if q:
+            if self.page_name() != "search":
+                self._before_search = self.page_name()
+                self._syncing = True
+                self.nav.unselect_all()
+                self._syncing = False
+            self.render_search()
+            self.stack.set_visible_child_name("search")
+        elif self.page_name() == "search":
+            self.stack.set_visible_child_name(self._before_search or self._first_page)
 
     @staticmethod
     def binds_hint() -> str:
@@ -1067,15 +1256,28 @@ class ConfigWindow(Adw.ApplicationWindow):
 
     def on_page(self, *_) -> None:
         p = self.page_name()
+        child = self.stack.get_visible_child()
+        if child is not None:
+            self.content_page.set_title(self.stack.get_page(child).get_title() or "")
         self.add_btn.set_visible(p in ("rules", "binds"))
-        self.reset_btn.set_visible(p in ("binds", "settings", "screens"))
+        self.reset_btn.set_visible(p in ("binds", "screens", "advanced") or p.startswith("set-"))
         self.save_btn.set_visible(p == "nix")
         if p == "nix":
             self.refresh_nix()
+        row = self._nav_rows.get(p)
+        if row is not None and self.nav.get_selected_row() is not row:
+            self._syncing = True
+            self.nav.select_row(row)
+            self._syncing = False
+
+    def set_pending(self, value: bool) -> None:
+        self.pending = value
+        self.banner.set_revealed(value)
 
     def reload(self) -> None:
         self.data = load_data()
         self.refresh_nix()
+        self.set_pending(True)
 
     def rules(self) -> list[dict]:
         return self.data.setdefault("window_rule", [])
@@ -1083,6 +1285,7 @@ class ConfigWindow(Adw.ApplicationWindow):
     def persist(self) -> None:
         save_data(self.data)
         self.refresh_nix()
+        self.set_pending(True)
 
     def live(self) -> dict:
         return load_live()
@@ -1091,11 +1294,7 @@ class ConfigWindow(Adw.ApplicationWindow):
         return effective_binds(self.live(), get_overrides(self.data))
 
     def screen_names(self) -> list[str]:
-        names = list(effective_outputs(self.live(), get_overrides(self.data)))
-        for n in list_outputs_full():
-            if n not in names:
-                names.append(n)
-        return names
+        return screen_names(effective_outputs(self.live(), get_overrides(self.data)), list_outputs_full())
 
     # ── nix page ──
     def nix_buffer_text(self) -> str:
@@ -1132,82 +1331,204 @@ class ConfigWindow(Adw.ApplicationWindow):
         self.nix_text = text
         self.data = load_data()
         self.render_all()
+        self.set_pending(True)
         self.toast(tr("Saved ({msg}). Rebuild required.").format(msg=msg))
 
-    # ── settings page ──
-    def make_settings_page(self) -> None:
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12,
-                      margin_top=12, margin_bottom=12, margin_start=12, margin_end=12)
-        hint = Gtk.Label(xalign=0, wrap=True, label=tr("The most common settings. A value you changed is marked ✎ (↶ to restore the default); "
-            "the others follow the repo's defaults. Rebuild required to apply."))
-        hint.add_css_class("dim-label")
-        box.append(hint)
-        self.settings_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
-        self.settings_scroll = Gtk.ScrolledWindow(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER)
-        self.settings_scroll.set_child(Adw.Clamp(maximum_size=760, child=self.settings_box, valign=Gtk.Align.START))
-        box.append(self.settings_scroll)
-        self._set_rows: dict = {}
-        self._building = False
-        self.stack.add_titled(box, "settings", tr("Settings"))
+    # ── settings pages ──
+    def _page_of(self, gid: str) -> str:
+        return "set-" + gid if gid in dict(CATEGORIES) else "advanced"
+
+    def make_settings_pages(self) -> None:
+        for gid, _icon in CATEGORIES:
+            self._add_prefs_page("set-" + gid, GROUPS.get(gid, gid))
+        self._add_prefs_page("advanced", tr("All options"))
+        self._add_prefs_page("search", tr("Search results"))
+
+    def _add_prefs_page(self, name: str, title: str) -> None:
+        page = Adw.PreferencesPage()
+        self.stack.add_titled(page, name, title)
+        self._pages[name] = (page, [])
+
+    def _empty_page(self, name: str):
+        page, groups = self._pages[name]
+        for g in groups:
+            page.remove(g)
+        groups.clear()
+        return page, groups
 
     def render_settings(self) -> None:
-        vadj = self.settings_scroll.get_vadjustment()
-        pos = vadj.get_value()
-        while (child := self.settings_box.get_first_child()) is not None:
-            self.settings_box.remove(child)
+        ov = get_overrides(self.data)
+        mine = ov.get("settings") or {}
+        live = self.live()
+        self._live_ok = bool(live)
+        eff = effective_settings(live, ov)
         self._set_rows = {}
-        cat = settings_catalog()
-        if not cat:
-            self.settings_box.append(Gtk.Label(label=tr("No settings available for this desktop."), xalign=0))
+        by_group: dict[str, list] = {}
+        for sp in settings_catalog():
+            by_group.setdefault(sp.group, []).append(sp)
+        self._building = True
+        try:
+            for gid, _icon in CATEGORIES:
+                page, groups = self._empty_page("set-" + gid)
+                specs = by_group.get(gid, [])
+                if not specs:
+                    continue
+                grp = Adw.PreferencesGroup(description=tr(GROUP_HINTS[gid]) if gid in GROUP_HINTS else "")
+                for sp in specs:
+                    grp.add(self.setting_row(sp, eff.get(sp.id), sp.id in mine, self._set_rows))
+                page.add(grp)
+                groups.append(grp)
+            self.render_advanced(by_group, mine)
+        finally:
+            self._building = False
+        self._sync_nav()
+        if self.search.get_text().strip():
+            self.render_search()
+
+    def render_advanced(self, by_group: dict, mine: dict) -> None:
+        """Detected / schema-only options: one collapsed section per group, rows built on first open."""
+        page, groups = self._empty_page("advanced")
+        adv = [g for g in by_group if g == "other" or g.startswith("all:")]
+        if not adv:
+            return
+        intro = Adw.PreferencesGroup(description=tr(
+            "These options are for advanced users. Each one says what kind of value it takes; "
+            "the book icon opens the official documentation. Ctrl+F searches them all."))
+        grp = Adw.PreferencesGroup()
+        for g in (intro, grp):
+            page.add(g)
+            groups.append(g)
+        for gid in adv:
+            specs = by_group[gid]
+            exp = Adw.ExpanderRow(title=GROUPS.get(gid, gid), subtitle=tr("{n} options").format(n=len(specs)))
+            plain(exp)
+            state = {"done": False}
+
+            def fill(r, _p, specs=specs, state=state) -> None:
+                if state["done"] or not r.get_expanded():
+                    return
+                state["done"] = True
+                ov = get_overrides(self.data)
+                now_mine = ov.get("settings") or {}
+                live = self.live()
+                self._live_ok = bool(live)
+                eff = effective_settings(live, ov)
+                for sp in specs:
+                    r.add_row(self.setting_row(sp, eff.get(sp.id), sp.id in now_mine, self._set_rows))
+            exp.connect("notify::expanded", fill)
+            grp.add(exp)
+            if any(sp.id in mine for sp in specs):
+                exp.set_expanded(True)
+
+    def render_search(self) -> None:
+        q = self.search.get_text().strip().lower()
+        self._search_rows = {}
+        page, groups = self._empty_page("search")
+        if not q:
             return
         ov = get_overrides(self.data)
         mine = ov.get("settings") or {}
-        eff = effective_settings(self.live(), ov)
-        self._building = True
-        try:
-            groups: dict[str, list] = {}
-            for sp in cat:
-                groups.setdefault(sp.group, []).append(sp)
-            for gid, specs in groups.items():
-                grp = Adw.PreferencesGroup(title=GROUPS.get(gid, gid))
+        live = self.live()
+        self._live_ok = bool(live)
+        eff = effective_settings(live, ov)
+        words = q.split()
+        hits: dict[str, list] = {}
+        n = 0
+        for sp in settings_catalog():
+            hay = " ".join([sp.title, sp.desc, sp.id, sp.path or "", GROUPS.get(sp.group, ""),
+                            " ".join(value_label(c) for c in sp.choices or ())]).lower()
+            if all(w in hay for w in words):
+                hits.setdefault(sp.group, []).append(sp)
+                n += 1
+                if n >= SEARCH_LIMIT:
+                    break
+        if not hits:
+            grp = Adw.PreferencesGroup()
+            grp.add(Adw.ActionRow(title=tr("No matching setting"), subtitle=tr("Try another word.")))
+            page.add(grp)
+            groups.append(grp)
+            return
+        for gid, specs in hits.items():
+            grp = Adw.PreferencesGroup(title=GROUPS.get(gid, gid))
+            self._building = True
+            try:
                 for sp in specs:
-                    grp.add(self.setting_row(sp, eff.get(sp.id), sp.id in mine))
-                self.settings_box.append(grp)
-        finally:
-            self._building = False
-        GLib.idle_add(lambda: vadj.set_value(pos) and False)
+                    grp.add(self.setting_row(sp, eff.get(sp.id), sp.id in mine, self._search_rows))
+            finally:
+                self._building = False
+            page.add(grp)
+            groups.append(grp)
+        if n >= SEARCH_LIMIT:
+            note = Adw.PreferencesGroup(description=tr("Only the first results are shown — refine your search."))
+            page.add(note)
+            groups.append(note)
 
-    def setting_row(self, sp, value, changed: bool):
-        unknown = tr("current value unknown (compositor config not read)")
+    def setting_row(self, sp, value, changed: bool, bucket: dict):
+        desc = sp.desc
         if sp.kind == "bool":
-            row = Adw.SwitchRow(title=sp.title)
+            row = Adw.SwitchRow(title=sp.title, subtitle=desc)
             row.set_active(bool(value))
             row.connect("notify::active", lambda r, *_: self.on_setting(sp, r.get_active()))
         elif sp.kind in ("int", "float"):
             start = value if value is not None else sp.lo
             adj = Gtk.Adjustment(value=start, lower=sp.lo, upper=sp.hi, step_increment=sp.step,
                                  page_increment=sp.step * 5)
-            row = Adw.SpinRow(title=sp.title, adjustment=adj, digits=2 if sp.kind == "float" else 0)
+            row = Adw.SpinRow(title=sp.title, subtitle=desc, adjustment=adj,
+                              digits=2 if sp.kind == "float" else 0)
             row.connect("notify::value", lambda r, *_: self.on_setting(sp, r.get_value()))
         elif sp.kind == "choice":
-            row = combo(sp.title, list(sp.choices))
-            if value in sp.choices:
-                row.set_selected(sp.choices.index(value))
-            row.connect("notify::selected", lambda r, *_: self.on_setting(sp, sp.choices[r.get_selected()]))
+            # Unknown current value: a leading "(unchanged)" entry, so the list doesn't pretend
+            # that the first choice is what the compositor runs with.
+            off = 1 if value not in sp.choices else 0
+            row = combo(sp.title, ([UNSET] if off else []) + [value_label(c) for c in sp.choices], subtitle=desc)
+            row.set_selected(sp.choices.index(value) if not off else 0)
+
+            def picked(r, *_, off=off) -> None:
+                i = r.get_selected() - off
+                if 0 <= i < len(sp.choices):
+                    self.on_setting(sp, sp.choices[i])
+            row.connect("notify::selected", picked)
         else:
             row = Adw.EntryRow(title=sp.title)
             row.set_text(str(value or ""))
             row.set_show_apply_button(True)
             row.connect("apply", lambda r, *_: self.on_setting(sp, r.get_text()))
-        if value is None and sp.kind != "bool":
-            row.set_subtitle(unknown) if hasattr(row, "set_subtitle") else None
+            if desc:
+                row.set_tooltip_text(desc)
+        plain(row)
+        if hasattr(row, "set_subtitle_lines"):
+            row.set_subtitle_lines(3)
+        tip = "\n".join(x for x in ((desc if sp.kind == "text" else ""), sp.path) if x)
+        if tip:  # technical key, for people who know the config file
+            row.set_tooltip_text(tip)
+        if value is None and sp.kind != "bool" and hasattr(row, "set_subtitle"):
+            unknown = (tr("Not set in your config: the default applies.") if self._live_ok
+                       else tr("current value unknown (compositor config not read)"))
+            row.set_subtitle((desc + "\n" if desc else "") + unknown)
+        badge = Gtk.Label(label=tr("Modified"), valign=Gtk.Align.CENTER, visible=changed)
+        badge.add_css_class("roudix-badge")
         undo = icon_button("edit-undo-symbolic", tr("Restore the default value"),
                            lambda: self.on_setting_reset(sp))
         undo.set_visible(changed)
+        if sp.doc_url and sp.id.startswith("x:"):  # the long tail: point to the official explanation
+            row.add_suffix(icon_button("help-browser-symbolic", tr("Open the documentation"),
+                                       lambda u=sp.doc_url: self.open_doc(u)))
+        row.add_suffix(badge)
         row.add_suffix(undo)
-        self._set_rows[sp.id] = (row, undo, sp.title)
-        row.set_title(sp.title + ("  ✎" if changed else ""))
+        bucket.setdefault(sp.id, []).append((row, badge, undo))
         return row
+
+    def open_doc(self, url: str) -> None:
+        try:
+            Gio.AppInfo.launch_default_for_uri(url, None)
+        except GLib.Error as e:
+            self.toast(str(e.message))
+
+    def _sync_badges(self, sid: str, changed: bool) -> None:
+        for bucket in (self._set_rows, self._search_rows):
+            for _row, badge, undo in bucket.get(sid, []):
+                badge.set_visible(changed)
+                undo.set_visible(changed)
 
     def on_setting(self, sp, value) -> None:
         if self._building:
@@ -1222,10 +1543,8 @@ class ConfigWindow(Adw.ApplicationWindow):
             self.render_settings()
             return
         self.reload()
-        changed = sp.id in (get_overrides(self.data).get("settings") or {})
-        row, undo, base = self._set_rows[sp.id]
-        row.set_title(base + ("  ✎" if changed else ""))
-        undo.set_visible(changed)
+        self._sync_badges(sp.id, sp.id in (get_overrides(self.data).get("settings") or {}))
+        self._sync_nav()
 
     def on_setting_reset(self, sp) -> None:
         if self.blocked():
@@ -1298,15 +1617,22 @@ class ConfigWindow(Adw.ApplicationWindow):
     def on_reset(self) -> None:
         if self.blocked():
             return
-        if self.page_name() == "binds":
+        p = self.page_name()
+        if p == "binds":
             reset_override("keybinds")
             self.reload()
             self.render_binds()
             self.toast(tr("Shortcuts reset — rebuild required."))
-        elif self.page_name() == "screens":
+        elif p == "screens":
             self.screens_page.reset_all()
-        elif self.page_name() == "settings":
-            reset_override("settings")
+        elif p.startswith("set-") or p == "advanced":
+            mine = get_overrides(self.data).get("settings") or {}
+            ids = [sp.id for sp in settings_catalog() if self._page_of(sp.group) == p and sp.id in mine]
+            if not ids:
+                self.toast(tr("Nothing to reset on this page."))
+                return
+            for sid in ids:
+                reset_setting(sid)
             self.reload()
             self.render_settings()
             self.toast(tr("Settings reset — rebuild required."))
@@ -1319,6 +1645,7 @@ class ConfigWindow(Adw.ApplicationWindow):
         except (ValueError, OSError) as e:
             self.toast(str(e))
             return
+        self.set_pending(False)
         self.toast(tr("Rebuild started in {term}.").format(term=term))
 
     def edit_rule(self, index) -> None:

@@ -110,7 +110,7 @@ in
     environment.systemPackages = with pkgs; [
       vulkan-tools             # vulkaninfo --summary, vkcube
       intel-gpu-tools          # intel_gpu_top
-      nvtopPackages.intel      # nvtop, supports i915 and xe
+      nvtop     # nvtop, supports i915 and xe
     ];
   };
 }

@@ -14,13 +14,16 @@ its main loop (GLib.idle_add) inside its callbacks.
 import contextlib
 import os
 import pwd
+import shlex
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 from typing import Callable, Optional
 
-from roudix_installer import btrfs_patch, config_gen, disko_gen, existing_nixos, hibernation, host_profile, swap
+from roudix_installer import (
+    btrfs_patch, config_gen, disko_gen, existing_nixos, hibernation, host_profile, import_local, swap,
+)
 from roudix_installer.i18n import tr
 
 
@@ -48,6 +51,8 @@ class InstallRunner:
         self.status = status
         self.use_pkexec = use_pkexec
         self.existing = state.mode == existing_nixos.MODE_EXISTING
+        self._import_dir = None     # snapshot of the files to import (import_local.snapshot)
+        self._import_rels: list = []
 
     # ── Entry point ───────────────────────────────────────────────────────
 
@@ -59,6 +64,7 @@ class InstallRunner:
             # Before anything destructive (partitioning): the username/hostname reach
             # root shell commands, chpasswd input and generated Nix files.
             config_gen.check_identity(self.state)
+            self._snapshot_local()
             if dry:
                 (self._dry_run_existing if self.existing else self._dry_run)()
                 return True
@@ -74,6 +80,79 @@ class InstallRunner:
             self.log(tr("Error") + f": {exc}")
             self.status(tr("Simulation failed") if dry else tr("Installation failed"), 0.0)
             return False
+        finally:
+            if self._import_dir:
+                shutil.rmtree(self._import_dir, ignore_errors=True)
+                self._import_dir = None
+            # clone / extracted archive made by the wizard for this run
+            if self.state.import_cleanup:
+                shutil.rmtree(self.state.import_cleanup, ignore_errors=True)
+                self.state.import_cleanup = ""
+
+    # ── Import of a previous Roudix's local.nix / *-custom.nix ────────────
+
+    def _import_source(self) -> Optional[Path]:
+        s = self.state
+        if s.import_source:
+            return Path(s.import_source).expanduser()
+        if self.existing:   # default: the checkout that is about to be moved aside
+            return existing_nixos.config_dir_for(s.username)
+        return None
+
+    def _snapshot_local(self):
+        """Read-only, and BEFORE partitioning / moving ~/.config/roudix aside: the source
+        may be on the disk that is about to be wiped. A source with nothing in it is a
+        warning, never a failure — the install goes on with the wizard's own files."""
+        if not self.state.import_local:
+            return
+        src = self._import_source()
+        if src is None or not src.is_dir():
+            self.log(tr("Import: {path} is not readable — nothing will be imported.").format(path=src or "?"))
+            return
+        self._import_dir, self._import_rels = import_local.snapshot(src, self.state.hostname)
+        if self.state.import_keep_hardware:
+            # PARTUUIDs of the old disk mean nothing here; the wizard detects this PC's own.
+            self._import_rels = import_local.without_machine_files(self._import_rels)
+        if not self._import_rels:
+            self.log(tr("Import: no local.nix / *-custom.nix for “{host}” found in {path}.")
+                     .format(host=self.state.hostname, path=src))
+            return
+        self.log(tr("Import: {count} file(s) read from {path}:").format(
+            count=len(self._import_rels), path=self.state.import_label or src))
+        for rel in self._import_rels:
+            self.log(f"  {rel}")
+
+    def _apply_local(self, root: Path):
+        """After config_gen.write_config(): the user's files win over the generated ones."""
+        if not (self._import_dir and self._import_rels):
+            return
+        for rel, replaced in import_local.restore(self._import_dir, self._import_rels, root):
+            self.log(tr("✓ imported {rel} (the wizard's version is kept as {rel}.installer.bak).").format(rel=rel)
+                     if replaced else tr("✓ imported {rel}.").format(rel=rel))
+        self._keep_machine_options(root)
+        self.log(tr("Imported files are used as they are: options removed or renamed since "
+                    "they were written make the build fail — Simulate checks it first."))
+
+    def _keep_machine_options(self, root: Path):
+        """The imported local.nix may describe another PC: re-apply what the wizard asked / detected
+        for THIS one (GPU, CPU, laptop, RGB, VM, BIOS disk, hibernation). Nothing else is touched."""
+        if not self.state.import_keep_hardware:
+            return
+        rel = f"hosts/{self.state.hostname}/local.nix"
+        if rel not in self._import_rels:
+            return
+        path = root / rel
+        try:
+            before = path.read_text()
+            after = config_gen.patch_machine(self.state, before)
+        except OSError as exc:
+            self.log(tr("Warning: could not apply this PC's hardware to {rel}: {err}").format(rel=rel, err=exc))
+            return
+        if after != before:
+            path.write_text(after)
+            self.log(tr("✓ hardware of this PC applied to {rel} (GPU, CPU, laptop, RGB, boot disk…).").format(rel=rel))
+        else:
+            self.log(tr("✓ hardware settings of {rel} already match this PC.").format(rel=rel))
 
     def priv(self, cmd: list[str], root: bool = True) -> list[str]:
         """
@@ -150,6 +229,7 @@ class InstallRunner:
             config_gen.write_config(self.state, tmp)
             example_text = (tmp / f"hosts/{host}/local.nix.example").read_text()
             self._report_config(tmp, host, example_text)
+            self._apply_local(tmp)
         self.status(tr("Dry run finished — nothing was changed"), 1.0)
 
     def _dry_run_existing(self):
@@ -186,6 +266,7 @@ class InstallRunner:
             config_gen.write_config(s, repo)
             example_text = (repo / f"hosts/{host}/local.nix.example").read_text()
             self._report_config(repo, host, example_text)
+            self._apply_local(repo)
 
             self.status(tr("Evaluating the whole system with Nix…"), 0.6)
             self._run_cmd([
@@ -391,6 +472,7 @@ class InstallRunner:
         self.status(tr("Generating local.nix / username.nix…"), 0.6)
         config_gen.write_config(self.state, Path("/mnt/etc/nixos"))
         self.log(tr("hosts/{hostname}/local.nix, username.nix, home/local.nix written.").format(hostname=self.state.hostname))
+        self._apply_local(Path("/mnt/etc/nixos"))
 
         # nixos-install --flake resolves /mnt/etc/nixos through Nix's
         # git+file fetcher whenever that directory is a git repo (always
@@ -400,16 +482,27 @@ class InstallRunner:
         # repo very likely ignores hardware-configuration.nix on purpose
         # (it's machine-specific) — so it gets silently skipped unless we
         # force-add the exact generated files.
+        force_add = self._force_add_files()
         self._run_cmd([
             "bash", "-c",
             "if [ -d /mnt/etc/nixos/.git ]; then "
             "git -C /mnt/etc/nixos add -A; "
-            f"for f in hosts/{self.state.hostname}/hardware-configuration.nix hosts/{self.state.hostname}/local.nix "
-            f"hosts/{self.state.hostname}/username.nix modules/home/local.nix modules/system/boot/boot.local.nix; do "
+            f"for f in {' '.join(shlex.quote(f) for f in force_add)}; do "
             "[ -f \"/mnt/etc/nixos/$f\" ] && git -C /mnt/etc/nixos add -f \"$f\"; "
             "done; "
             "fi",
         ])
+
+    def _force_add_files(self) -> list:
+        """Files `git add -f` must track for nixos-install to see them (all gitignored)."""
+        host = self.state.hostname
+        files = [
+            f"hosts/{host}/hardware-configuration.nix", f"hosts/{host}/local.nix",
+            f"hosts/{host}/username.nix", "modules/home/local.nix", "modules/system/boot/boot.local.nix",
+        ]
+        # Imported files are gitignored too (*-custom.nix, firewall.local.nix…): without
+        # `add -f` Nix's git fetcher would not see them and the build would silently skip them.
+        return files + [r for r in self._import_rels if r not in files]
 
     def _ensure_hibernation_swap(self, hw_config: Path):
         """Hibernation needs the swap partition in hardware-configuration.nix (the module
@@ -511,6 +604,7 @@ class InstallRunner:
         example_text = (cfg / f"hosts/{host}/local.nix.example").read_text()
         self._log_verification(example_text, (cfg / f"hosts/{host}/local.nix").read_text())
         self.log(tr("hosts/{hostname}/local.nix, username.nix, home/local.nix written.").format(hostname=host))
+        self._apply_local(cfg)
         if os.geteuid() == 0:  # started with sudo: the checkout must belong to the user
             pw = pwd.getpwnam(s.username)
             self._run_cmd(["chown", "-R", f"{pw.pw_uid}:{pw.pw_gid}", str(cfg)])
@@ -538,6 +632,10 @@ class InstallRunner:
             "--accept-flake-config", "--no-write-lock-file",
         ])
         self.log(tr("✓ Roudix is built. Reboot to start it; your previous system stays in the boot menu."))
+        if config_gen._hibernation_swapfile(s):
+            self.log(tr("Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the number in "
+                        "roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), then rebuild "
+                        "once more and reboot.").format(hostname=host))
 
     # ── Install ───────────────────────────────────────────────────────────
 

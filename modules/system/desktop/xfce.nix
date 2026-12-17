@@ -206,7 +206,6 @@ in
       pkgs.xfce4-docklike-plugin
       pkgs.xfce4-pulseaudio-plugin
       pkgs.xfce4-power-manager
-      pkgs.papirus-icon-theme
       roudix-cursor
       setWallpaper
 

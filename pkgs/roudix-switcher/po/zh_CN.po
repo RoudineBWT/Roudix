@@ -47,11 +47,10 @@ msgstr "轻量的动态平铺 Wayland 合成器"
 #: roudix-switcher.py
 msgid ""
 "a Wayland compositor designed for daily use, with scrolling, dwindle, and "
-"master layouts, per-output workspaces, window rules, blur, shadows, and "
-"fluid animations."
+"master layouts, per-output workspaces, window rules, blur, shadows, and fluid"
+" animations."
 msgstr ""
-"专为日常使用设计的 Wayland 合成器，支持滚动、dwindle 和 master 布局、按输出划"
-"分的工作区、窗口规则、模糊、阴影以及流畅的动画。"
+"专为日常使用设计的 Wayland 合成器，支持滚动、dwindle 和 master 布局、按输出划分的工作区、窗口规则、模糊、阴影以及流畅的动画。"
 
 #: roudix-switcher.py
 msgid "Roudix default shell — sleek and feature-complete"
@@ -67,20 +66,20 @@ msgstr "注重美观的优雅 Roudix shell"
 
 #: roudix-switcher.py
 msgid ""
-"MangoWC only — Discord/Telegram/Element and Spotify live in named "
-"scratchpads (each with its own shortcut) instead of staying tiled on a fixed "
-"tag."
+"MangoWC only — Discord/Telegram/Element and Spotify live in named scratchpads"
+" (each with its own shortcut) instead of staying tiled on a fixed tag."
 msgstr ""
-"仅限 MangoWC — Discord/Telegram/Element 和 Spotify 位于具名 scratchpad 中（各"
-"有自己的快捷键），而不是平铺在固定标签上。"
+"仅限 MangoWC — Discord/Telegram/Element 和 Spotify 位于具名 scratchpad "
+"中（各有自己的快捷键），而不是平铺在固定标签上。"
 
 #: roudix-switcher.py
 msgid ""
-"Umbriel only — Discord/Telegram and Spotify live in named scratchpads (shown/"
-"hidden with a shortcut) instead of staying tiled on a fixed output/workspace."
+"Umbriel only — Discord/Telegram and Spotify live in named scratchpads "
+"(shown/hidden with a shortcut) instead of staying tiled on a fixed "
+"output/workspace."
 msgstr ""
-"仅限 Umbriel — Discord/Telegram 和 Spotify 位于具名 scratchpad 中（通过快捷键"
-"显示/隐藏），而不是平铺在固定的输出/工作区上。"
+"仅限 Umbriel — Discord/Telegram 和 Spotify 位于具名 scratchpad "
+"中（通过快捷键显示/隐藏），而不是平铺在固定的输出/工作区上。"
 
 #: roudix-switcher.py
 msgid ""
@@ -91,10 +90,9 @@ msgid ""
 "the nixpkgs version). Wait for nixpkgs to catch up, or turn the latest "
 "version on."
 msgstr ""
-"关闭（默认）：使用 nixpkgs 版本。开启：使用最新版本，由项目自己的 flake 构"
-"建。⚠ Roudix 的配置优先针对 flake 版本编写：使用 nixpkgs 版本时，出现提示某个"
-"选项、设置或键“不存在”的配置错误是正常的（它是在该 nixpkgs 版本之后才加入"
-"的）。请等待 nixpkgs 更新，或开启最新版本。"
+"关闭（默认）：使用 nixpkgs 版本。开启：使用最新版本，由项目自己的 flake 构建。⚠ Roudix 的配置优先针对 flake 版本编写：使用"
+" nixpkgs 版本时，出现提示某个选项、设置或键“不存在”的配置错误是正常的（它是在该 nixpkgs 版本之后才加入的）。请等待 nixpkgs "
+"更新，或开启最新版本。"
 
 #: roudix-switcher.py
 #, python-brace-format
@@ -134,16 +132,14 @@ msgid "Made for Roudix, on light tiles"
 msgstr "专为 Roudix 打造，浅色图块"
 
 #: roudix-switcher.py
-msgid "Fixed theme, Papirus' own blue accent (default)"
-msgstr "固定主题，使用 Papirus 自带的蓝色强调色（默认）"
+msgid "Fixed theme, Papirus' own blue accent"
+msgstr "固定主题，使用 Papirus 自带的蓝色强调色"
 
 #: roudix-switcher.py
 msgid ""
 "Auto-recolored to the current Noctalia accent if roudix.desktop.shell = "
 "\"noctalia\"; plain Tela otherwise"
-msgstr ""
-"当 roudix.desktop.shell = \"noctalia\" 时自动按当前 Noctalia 强调色重新着色；"
-"否则为普通 Tela"
+msgstr "当 roudix.desktop.shell = \"noctalia\" 时自动按当前 Noctalia 强调色重新着色；否则为普通 Tela"
 
 #: roudix-switcher.py
 msgid "Flat, colorful Material-style set (pkgs.qogir-icon-theme)"
@@ -156,6 +152,14 @@ msgstr "灵感来自 macOS Big Sur (pkgs.whitesur-icon-theme)"
 #: roudix-switcher.py
 msgid "Flat, soft-toned set (pkgs.colloid-icon-theme)"
 msgstr "扁平、柔和色调的图标集 (pkgs.colloid-icon-theme)"
+
+#: roudix-switcher.py
+msgid "Papirus with the Roudix orange folders"
+msgstr "带 Roudix 橙色文件夹的 Papirus"
+
+#: roudix-switcher.py
+msgid "Tela with the Roudix orange folders"
+msgstr "带 Roudix 橙色文件夹的 Tela"
 
 #: roudix-switcher.py
 msgid "GOverlay (GUI to configure MangoHud / vkBasalt)"
@@ -366,10 +370,9 @@ msgstr "~/.config/roudix 不是 git 仓库 — 无法切换分支。"
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"Local branch '{branch}' has commits origin doesn't have (unpushed?) — kept "
-"as is, not updated."
-msgstr ""
-"本地分支“{branch}”有 origin 上没有的提交（尚未推送？）— 保持原样，不更新。"
+"Local branch '{branch}' has commits origin doesn't have (unpushed?) — kept as"
+" is, not updated."
+msgstr "本地分支“{branch}”有 origin 上没有的提交（尚未推送？）— 保持原样，不更新。"
 
 #: roudix-switcher.py
 msgid "+ Spicetify"
@@ -675,9 +678,7 @@ msgstr "更新的构建，更容易出问题"
 msgid ""
 "Secure Boot — sign the bootloader with sbctl (the keys must exist: roudix-"
 "secureboot create-keys)"
-msgstr ""
-"Secure Boot — 用 sbctl 为引导程序签名（密钥必须已存在：roudix-secureboot "
-"create-keys）"
+msgstr "Secure Boot — 用 sbctl 为引导程序签名（密钥必须已存在：roudix-secureboot create-keys）"
 
 #: roudix-switcher.py
 msgid ""
@@ -698,16 +699,15 @@ msgid ""
 "openSUSE kernel — no MOK, but openSUSE's CA goes in the firmware db (see "
 "docs/secure-boot-eac.md)"
 msgstr ""
-"openSUSE 内核——无需 MOK，但 openSUSE 的 CA 会写入固件 db（参见 docs/secure-"
-"boot-eac.md）"
+"openSUSE 内核——无需 MOK，但 openSUSE 的 CA 会写入固件 db（参见 docs/secure-boot-eac.md）"
 
 #: roudix-switcher.py
 msgid ""
 "CachyOS EAC kernel — no MOK, but the CachyOS EAC CA goes in the firmware db "
 "(see docs/secure-boot-eac.md)"
 msgstr ""
-"CachyOS EAC 内核——无需 MOK，但 CachyOS EAC 的 CA 会写入固件 db（参见 docs/"
-"secure-boot-eac.md）"
+"CachyOS EAC 内核——无需 MOK，但 CachyOS EAC 的 CA 会写入固件 db（参见 docs/secure-boot-"
+"eac.md）"
 
 #: roudix-switcher.py
 msgid "Mesa-git (bleeding-edge GPU drivers)"
@@ -771,8 +771,7 @@ msgstr "从不自动挂起 USB 设备（修复 USB 音频中断，会消耗笔�
 msgid ""
 "Elgato Wave:3 mic fix (mic silent when playback starts first; renames its "
 "devices)"
-msgstr ""
-"Elgato Wave:3 麦克风修复（播放先于录音启动时麦克风无声；会重命名其设备）"
+msgstr "Elgato Wave:3 麦克风修复（播放先于录音启动时麦克风无声；会重命名其设备）"
 
 #: roudix-switcher.py
 msgid "Boot splash (Plymouth) — off = plain text boot"
@@ -844,6 +843,10 @@ msgstr "Roudix 的 Zen 调优（user.js + policies.json）"
 #: roudix-switcher.py
 msgid "Performance (HW decoding, GPU, caches)"
 msgstr "性能（硬件解码、GPU、缓存）"
+
+#: roudix-switcher.py
+msgid "Low memory (smaller caches, fewer processes)"
+msgstr "低内存（更小的缓存、更少的进程）"
 
 #: roudix-switcher.py
 msgid "Privacy (no telemetry or Mozilla extras)"
@@ -1087,8 +1090,7 @@ msgid ""
 "  ↳ Blacklist esp4/esp6/rxrpc (“Dirty Frag”) — turn off ONLY with IPsec or "
 "AFS/Kerberos"
 msgstr ""
-"  ↳ 将 esp4/esp6/rxrpc 加入黑名单（“Dirty Frag”）——仅在使用 IPsec 或 AFS/"
-"Kerberos 时才关闭"
+"  ↳ 将 esp4/esp6/rxrpc 加入黑名单（“Dirty Frag”）——仅在使用 IPsec 或 AFS/Kerberos 时才关闭"
 
 #: roudix-switcher.py
 msgid "Hibernation (needs swap, off by default)"
@@ -1137,9 +1139,7 @@ msgid ""
 "The template is your config. Applying a new template or mode replaces your "
 "Noctalia settings (theme and wallpapers are kept). Your own config is backed "
 "up first."
-msgstr ""
-"模板即你的配置。应用新模板或模式会替换你的 Noctalia 设置（主题和壁纸会保"
-"留）。你自己的配置会先被备份。"
+msgstr "模板即你的配置。应用新模板或模式会替换你的 Noctalia 设置（主题和壁纸会保留）。你自己的配置会先被备份。"
 
 #: roudix-switcher.py
 msgid "Traditional (not managed)"
@@ -1149,9 +1149,7 @@ msgstr "传统（不托管）"
 msgid ""
 "The template is copied once as normal files you edit yourself. The config "
 "backed up earlier comes back if you had one."
-msgstr ""
-"模板只会被复制一次，成为你自行编辑的普通文件。之前备份的配置（如果有）会恢"
-"复。"
+msgstr "模板只会被复制一次，成为你自行编辑的普通文件。之前备份的配置（如果有）会恢复。"
 
 #: roudix-switcher.py
 msgid "Roudix fastfetch config"
@@ -1375,8 +1373,7 @@ msgstr "Roudix — 定制器"
 msgid ""
 "<b>Customize your Roudix</b>\n"
 "<span size='small'>Pick your desktop, shell and tweaks below.\n"
-"The system will rebuild after your selection — this may take a few minutes.</"
-"span>"
+"The system will rebuild after your selection — this may take a few minutes.</span>"
 msgstr ""
 "<b>定制你的 Roudix</b>\n"
 "<span size='small'>请在下方选择桌面、shell 和调整项。\n"
@@ -1444,9 +1441,8 @@ msgid ""
 "Xfce (X11) work. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
 "local.nix to choose another desktop."
 msgstr ""
-"此显卡运行 Wayland 合成器效果很差或完全无法运行，因此只有 Cinnamon 和 Xfce"
-"（X11）可用。要选择其他桌面，请在 local.nix 中设置 "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false。"
+"此显卡运行 Wayland 合成器效果很差或完全无法运行，因此只有 Cinnamon 和 Xfce（X11）可用。要选择其他桌面，请在 local.nix"
+" 中设置 roudix.desktop.forceCinnamonOnLegacyGpu = false。"
 
 #: roudix-switcher.py
 msgid "Graphical shell"
@@ -1468,9 +1464,7 @@ msgstr "Umbriel — 禁用效果"
 msgid ""
 "Checked = switched off, on top of the effects chosen above. If a game flips "
 "between composition and direct scanout, turn off “Screen” and “Cursor”."
-msgstr ""
-"勾选 = 关闭，在上方所选效果的基础上生效。如果游戏在合成和 direct scanout 之间"
-"来回切换，请关闭“屏幕”和“光标”。"
+msgstr "勾选 = 关闭，在上方所选效果的基础上生效。如果游戏在合成和 direct scanout 之间来回切换，请关闭“屏幕”和“光标”。"
 
 #: roudix-switcher.py
 msgid "Versions"
@@ -1491,11 +1485,10 @@ msgstr "MangoHud — FPS 限制和标签"
 #: roudix-switcher.py
 msgid ""
 "FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = "
-"unlimited). Labels replace GPU / CPU in the overlay, leave them empty for "
-"the defaults."
+"unlimited). Labels replace GPU / CPU in the overlay, leave them empty for the"
+" defaults."
 msgstr ""
-"FPS 限制可通过 Shift_L+F1 循环切换；第一个值在启动时生效（0 = 不限制）。标签"
-"会替换悬浮显示中的 GPU / CPU，留空则使用默认值。"
+"FPS 限制可通过 Shift_L+F1 循环切换；第一个值在启动时生效（0 = 不限制）。标签会替换悬浮显示中的 GPU / CPU，留空则使用默认值。"
 
 #: roudix-switcher.py
 msgid "FPS limits (comma-separated)"
@@ -1543,8 +1536,7 @@ msgstr "Sine 模组加载器"
 msgid ""
 "Native Zen mods and Sine mods can't be active at the same time — the list "
 "below always targets whichever is on."
-msgstr ""
-"Zen 原生模组和 Sine 模组不能同时启用 — 下方列表始终针对当前启用的那一种。"
+msgstr "Zen 原生模组和 Sine 模组不能同时启用 — 下方列表始终针对当前启用的那一种。"
 
 #: roudix-switcher.py
 msgid "Mods"
@@ -1586,8 +1578,7 @@ msgstr "登录 shell"
 msgid ""
 "This is your terminal login shell — not the graphical shell under Desktop "
 "(noctalia/dms/caelestia)."
-msgstr ""
-"这是你终端的登录 shell — 不是“桌面”下的图形 shell（noctalia/dms/caelestia）。"
+msgstr "这是你终端的登录 shell — 不是“桌面”下的图形 shell（noctalia/dms/caelestia）。"
 
 #: roudix-switcher.py
 msgid "File manager"
@@ -1598,9 +1589,7 @@ msgid ""
 "Which app opens links, folders, text files, images and videos. The file "
 "manager, video player, mail client and torrent client follow the choice made "
 "on their own page."
-msgstr ""
-"由哪个应用打开链接、文件夹、文本文件、图片和视频。文件管理器、视频播放器、邮"
-"件客户端和种子客户端遵循各自页面中的选择。"
+msgstr "由哪个应用打开链接、文件夹、文本文件、图片和视频。文件管理器、视频播放器、邮件客户端和种子客户端遵循各自页面中的选择。"
 
 #: roudix-switcher.py
 msgid "Browser for links"
@@ -1687,9 +1676,7 @@ msgstr "启动壁纸格式 (Limine)"
 msgid ""
 "Your main screen ({res}) looks like {aspect}, but the boot wallpaper is "
 "{current} — pick {aspect} if you changed screens."
-msgstr ""
-"你的主屏幕（{res}）是 {aspect}，但启动壁纸是 {current} — 如果你换了屏幕，请选"
-"择 {aspect}。"
+msgstr "你的主屏幕（{res}）是 {aspect}，但启动壁纸是 {current} — 如果你换了屏幕，请选择 {aspect}。"
 
 #: roudix-switcher.py
 #, python-brace-format
@@ -1711,17 +1698,13 @@ msgstr "Limine 菜单分辨率"
 msgid ""
 "{count} screens detected: Limine can use the smaller one — pick {res} (your "
 "main screen) to force the menu and its wallpaper to it."
-msgstr ""
-"检测到 {count} 个屏幕：Limine 可能会使用较小的那个 — 请选择 {res}（你的主屏"
-"幕），让菜单和壁纸使用该分辨率。"
+msgstr "检测到 {count} 个屏幕：Limine 可能会使用较小的那个 — 请选择 {res}（你的主屏幕），让菜单和壁纸使用该分辨率。"
 
 #: roudix-switcher.py
 msgid ""
 "Only useful with several screens of different sizes. If the firmware doesn't "
 "offer the resolution, Limine falls back to another one."
-msgstr ""
-"仅在有多个不同尺寸的屏幕时有用。如果固件不支持该分辨率，Limine 会自动改用其他"
-"分辨率。"
+msgstr "仅在有多个不同尺寸的屏幕时有用。如果固件不支持该分辨率，Limine 会自动改用其他分辨率。"
 
 #: roudix-switcher.py
 msgid "Boot splash (Plymouth)"
@@ -1741,8 +1724,8 @@ msgid ""
 "firmware (docs/secure-boot-eac.md). Epic has not confirmed that EAC accepts "
 "this setup yet."
 msgstr ""
-"请先创建并注册 sbctl 密钥，再在固件中开启 Secure Boot（docs/secure-boot-"
-"eac.md）。Epic 尚未确认 EAC 会接受这种配置。"
+"请先创建并注册 sbctl 密钥，再在固件中开启 Secure Boot（docs/secure-boot-eac.md）。Epic 尚未确认 EAC "
+"会接受这种配置。"
 
 #: roudix-switcher.py
 msgid "Audio (PipeWire)"
@@ -1779,9 +1762,8 @@ msgid ""
 "the module is built locally and rebuilds take longer. The kernel itself is "
 "chosen in Roudix Kernel Switcher."
 msgstr ""
-"预编译的 Nvidia 模块仅适用于使用稳定版驱动的 Chaotic-Nyx 内核。使用其他内核、"
-"测试版驱动或 nixpkgs 来源时，模块会在本地编译，重新构建耗时更长。内核本身在 "
-"Roudix Kernel Switcher 中选择。"
+"预编译的 Nvidia 模块仅适用于使用稳定版驱动的 Chaotic-Nyx 内核。使用其他内核、测试版驱动或 nixpkgs "
+"来源时，模块会在本地编译，重新构建耗时更长。内核本身在 Roudix Kernel Switcher 中选择。"
 
 #: roudix-switcher.py
 msgid "Keyring & portal backend"
@@ -1794,10 +1776,21 @@ msgid ""
 "viewer, disk utility, default file manager) are swapped for Kate, Gwenview, "
 "Partition Manager and Dolphin; adw-gtk3 stays installed."
 msgstr ""
-"仅适用于 niri、Hyprland、MangoWC 和 Umbriel — GNOME 和 KDE 始终保留各自的原生"
-"栈。使用 KDE 时，GNOME 应用（文本编辑器、图片查看器、磁盘工具、默认文件管理"
-"器）会被替换为 Kate、Gwenview、Partition Manager 和 Dolphin；adw-gtk3 仍会保"
-"留安装。"
+"仅适用于 niri、Hyprland、MangoWC 和 Umbriel — GNOME 和 KDE 始终保留各自的原生栈。使用 KDE 时，GNOME "
+"应用（文本编辑器、图片查看器、磁盘工具、默认文件管理器）会被替换为 Kate、Gwenview、Partition Manager 和 "
+"Dolphin；adw-gtk3 仍会保留安装。"
+
+#: roudix-switcher.py
+msgid "Icon themes to install"
+msgstr "要安装的图标主题"
+
+#: roudix-switcher.py
+msgid ""
+"Installed next to the default one so you can switch between them in your "
+"desktop's own settings (GNOME Tweaks, System Settings, nwg-look...) without a"
+" rebuild. The default theme is always installed."
+msgstr ""
+"与默认主题一起安装，这样无需重新构建即可在桌面自带的设置（GNOME Tweaks、系统设置、nwg-look...）中切换。默认主题始终会安装。"
 
 #: roudix-switcher.py
 msgid "Icon theme"
@@ -1808,8 +1801,7 @@ msgstr "图标主题"
 msgid ""
 "{len} additional theme(s) detected on the system (a package you added by "
 "hand, or dropped into ~/.icons)."
-msgstr ""
-"系统上检测到 {len} 个额外主题（手动添加的软件包，或放入 ~/.icons 的主题）。"
+msgstr "系统上检测到 {len} 个额外主题（手动添加的软件包，或放入 ~/.icons 的主题）。"
 
 #: roudix-switcher.py
 msgid ""
@@ -1817,8 +1809,8 @@ msgid ""
 "their own native icon picker. With Tela, the first recolor happens on the "
 "next Noctalia theme/accent change."
 msgstr ""
-"仅适用于 niri、Hyprland、MangoWC 和 Umbriel — GNOME 和 KDE 保留各自的原生图标"
-"选择器。使用 Tela 时，首次重新着色会在下一次 Noctalia 主题/强调色更改时发生。"
+"仅适用于 niri、Hyprland、MangoWC 和 Umbriel — GNOME 和 KDE 保留各自的原生图标选择器。使用 Tela "
+"时，首次重新着色会在下一次 Noctalia 主题/强调色更改时发生。"
 
 #: roudix-switcher.py
 msgid "Fastfetch"
@@ -1828,9 +1820,7 @@ msgstr "Fastfetch"
 msgid ""
 "Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then "
 "only installs fastfetch."
-msgstr ""
-"关闭后可保留你自己的 ~/.config/fastfetch/config.jsonc:此时 Roudix 只会安装 "
-"fastfetch。"
+msgstr "关闭后可保留你自己的 ~/.config/fastfetch/config.jsonc:此时 Roudix 只会安装 fastfetch。"
 
 #: roudix-switcher.py
 msgid "Layout preset"
@@ -1939,9 +1929,7 @@ msgstr "模板更改时保留"
 msgid ""
 "Theme and wallpapers are not part of the template: change them live in "
 "Noctalia's Settings, no rebuild needed, and a rebuild never overwrites them."
-msgstr ""
-"主题和壁纸不属于模板：请在 Noctalia 设置中实时更改，无需重新构建，重新构建也"
-"不会覆盖它们。"
+msgstr "主题和壁纸不属于模板：请在 Noctalia 设置中实时更改，无需重新构建，重新构建也不会覆盖它们。"
 
 #: roudix-switcher.py
 msgid "Default browser"
@@ -2135,13 +2123,18 @@ msgstr "应用更改？"
 
 #: roudix-switcher.py
 msgid ""
+"Changing the desktop is applied at the next boot only: the new generation is "
+"prepared now, nothing changes until you restart."
+msgstr "更换桌面仅在下次启动时生效：现在准备新的系统版本，重启之前不会有任何变化。"
+
+#: roudix-switcher.py
+msgid ""
 "Apply now switches your running session immediately (a few things, like the "
 "desktop/shell, only fully take effect after you log out). Apply at next boot "
 "just prepares the new generation — nothing changes until you restart."
 msgstr ""
-"“立即应用”会立刻切换你正在运行的会话（有些内容，例如桌面或 shell，需要注销后"
-"才会完全生效）。“下次启动时应用”只是准备好新的系统世代 — 在你重启之前不会有任"
-"何改变。"
+"“立即应用”会立刻切换你正在运行的会话（有些内容，例如桌面或 shell，需要注销后才会完全生效）。“下次启动时应用”只是准备好新的系统世代 — "
+"在你重启之前不会有任何改变。"
 
 #: roudix-switcher.py
 msgid "Apply at Next Boot"
@@ -2165,10 +2158,9 @@ msgstr "<span color='red'>写入shell配置时出错：{markup_escape_text}</spa
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing keyring/portal config: {markup_escape_text}</"
-"span>"
-msgstr ""
-"<span color='red'>写入密钥环/portal配置时出错：{markup_escape_text}</span>"
+"<span color='red'>Error writing keyring/portal config: "
+"{markup_escape_text}</span>"
+msgstr "<span color='red'>写入密钥环/portal配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
@@ -2191,16 +2183,15 @@ msgstr "<span color='red'>写入浏览器配置时出错：{markup_escape_text}<
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing Zen Browser config: {markup_escape_text}</"
-"span>"
-msgstr ""
-"<span color='red'>写入Zen Browser配置时出错：{markup_escape_text}</span>"
+"<span color='red'>Error writing Zen Browser config: "
+"{markup_escape_text}</span>"
+msgstr "<span color='red'>写入Zen Browser配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing Zen channel config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing Zen channel config: "
+"{markup_escape_text}</span>"
 msgstr "<span color='red'>写入Zen 通道配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
@@ -2218,43 +2209,37 @@ msgstr "<span color='red'>写入Zen 模组配置时出错：{markup_escape_text}
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing scratchpad config: {markup_escape_text}</"
-"span>"
-msgstr ""
-"<span color='red'>写入scratchpad配置时出错：{markup_escape_text}</span>"
+"<span color='red'>Error writing scratchpad config: "
+"{markup_escape_text}</span>"
+msgstr "<span color='red'>写入scratchpad配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
 "<span color='red'>Error writing nixpkgs/flake version config: "
 "{markup_escape_text}</span>"
-msgstr ""
-"<span color='red'>写入nixpkgs/flake 版本配置时出错：{markup_escape_text}</"
-"span>"
+msgstr "<span color='red'>写入nixpkgs/flake 版本配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing login shell config: {markup_escape_text}</"
-"span>"
-msgstr ""
-"<span color='red'>写入登录 shell配置时出错：{markup_escape_text}</span>"
+"<span color='red'>Error writing login shell config: "
+"{markup_escape_text}</span>"
+msgstr "<span color='red'>写入登录 shell配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing file manager config: {markup_escape_text}</"
-"span>"
-msgstr ""
-"<span color='red'>写入文件管理器配置时出错：{markup_escape_text}</span>"
+"<span color='red'>Error writing file manager config: "
+"{markup_escape_text}</span>"
+msgstr "<span color='red'>写入文件管理器配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing Matrix client config: {markup_escape_text}</"
-"span>"
-msgstr ""
-"<span color='red'>写入Matrix 客户端配置时出错：{markup_escape_text}</span>"
+"<span color='red'>Error writing Matrix client config: "
+"{markup_escape_text}</span>"
+msgstr "<span color='red'>写入Matrix 客户端配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
@@ -2271,47 +2256,43 @@ msgstr "<span color='red'>写入Telegram配置时出错：{markup_escape_text}</
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing RGB backend config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing RGB backend config: "
+"{markup_escape_text}</span>"
 msgstr "<span color='red'>写入RGB 后端配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing video player config: {markup_escape_text}</"
-"span>"
-msgstr ""
-"<span color='red'>写入视频播放器配置时出错：{markup_escape_text}</span>"
+"<span color='red'>Error writing video player config: "
+"{markup_escape_text}</span>"
+msgstr "<span color='red'>写入视频播放器配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing torrent client config: {markup_escape_text}</"
-"span>"
-msgstr ""
-"<span color='red'>写入BT 下载客户端配置时出错：{markup_escape_text}</span>"
+"<span color='red'>Error writing torrent client config: "
+"{markup_escape_text}</span>"
+msgstr "<span color='red'>写入BT 下载客户端配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing music player config: {markup_escape_text}</"
-"span>"
-msgstr ""
-"<span color='red'>写入音乐播放器配置时出错：{markup_escape_text}</span>"
+"<span color='red'>Error writing music player config: "
+"{markup_escape_text}</span>"
+msgstr "<span color='red'>写入音乐播放器配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing mail client config: {markup_escape_text}</"
-"span>"
-msgstr ""
-"<span color='red'>写入邮件客户端配置时出错：{markup_escape_text}</span>"
+"<span color='red'>Error writing mail client config: "
+"{markup_escape_text}</span>"
+msgstr "<span color='red'>写入邮件客户端配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing icon theme config: {markup_escape_text}</"
-"span>"
+"<span color='red'>Error writing icon theme config: "
+"{markup_escape_text}</span>"
 msgstr "<span color='red'>写入图标主题配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
@@ -2329,17 +2310,16 @@ msgstr "<span color='red'>写入{name}配置时出错：{markup_escape_text}</sp
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing Content Creation config: {markup_escape_text}"
-"</span>"
+"<span color='red'>Error writing Content Creation config: "
+"{markup_escape_text}</span>"
 msgstr "<span color='red'>写入内容创作配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing video editor config: {markup_escape_text}</"
-"span>"
-msgstr ""
-"<span color='red'>写入视频编辑器配置时出错：{markup_escape_text}</span>"
+"<span color='red'>Error writing video editor config: "
+"{markup_escape_text}</span>"
+msgstr "<span color='red'>写入视频编辑器配置时出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 msgid "Important Notices:"
@@ -2348,6 +2328,29 @@ msgstr "重要通知："
 #: roudix-switcher.py
 msgid "No issues currently reported."
 msgstr "目前没有已报告的问题。"
+
+#: roudix-switcher.py
+msgid "Restart now?"
+msgstr "现在重启吗？"
+
+#: roudix-switcher.py
+msgid ""
+"The new generation is ready. Restart now to apply your changes, or later — "
+"nothing changes until you restart."
+msgstr "新的系统版本已就绪。立即重启以应用更改，或稍后重启——重启之前不会有任何变化。"
+
+#: roudix-switcher.py
+msgid "Later"
+msgstr "稍后"
+
+#: roudix-switcher.py
+msgid "Restart Now"
+msgstr "立即重启"
+
+#: roudix-switcher.py
+#, python-brace-format
+msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
+msgstr "<span color='red'>✗ 意外错误：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 msgid "Running"
@@ -2372,8 +2375,7 @@ msgstr "✗ 无法切换到 {new_branch}：{msg}"
 msgid ""
 "<span color='red'>✗ Branch switch failed — nothing was changed. "
 "{markup_escape_text}</span>"
-msgstr ""
-"<span color='red'>✗ 切换分支失败 — 未作任何更改。{markup_escape_text}</span>"
+msgstr "<span color='red'>✗ 切换分支失败 — 未作任何更改。{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format
@@ -2393,9 +2395,7 @@ msgstr "✓ 重新构建完成，并已应用到你正在运行的会话。"
 msgid ""
 "<span color='green'>✓ Done! Applied now — some things (desktop/shell) may "
 "still need a logout to fully take effect.</span>"
-msgstr ""
-"<span color='green'>✓ 完成！已立即应用 — 有些内容（桌面/shell）可能仍需注销后"
-"才能完全生效。</span>"
+msgstr "<span color='green'>✓ 完成！已立即应用 — 有些内容（桌面/shell）可能仍需注销后才能完全生效。</span>"
 
 #: roudix-switcher.py
 msgid "✓ Rebuild completed successfully. Reboot to apply changes."
@@ -2412,8 +2412,8 @@ msgstr "✗ 重新构建失败（退出码 {returncode}）。"
 
 #: roudix-switcher.py
 msgid ""
-"<span color='red'>✗ Rebuild failed. Check <tt>~/.local/share/roudix-switcher/"
-"switcher.log</tt> for details.</span>"
+"<span color='red'>✗ Rebuild failed. Check <tt>~/.local/share/roudix-"
+"switcher/switcher.log</tt> for details.</span>"
 msgstr ""
 "<span color='red'>✗ 重新构建失败。详情请查看 <tt>~/.local/share/roudix-"
 "switcher/switcher.log</tt>。</span>"
@@ -2423,18 +2423,12 @@ msgstr ""
 msgid "✗ Unexpected error: {e}"
 msgstr "✗ 意外错误：{e}"
 
-#: roudix-switcher.py
-#, python-brace-format
-msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
-msgstr "<span color='red'>✗ 意外错误：{markup_escape_text}</span>"
-
 #~ msgid ""
-#~ "This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) "
-#~ "is used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix "
-#~ "to choose another desktop."
+#~ "This GPU runs Wayland compositors poorly or not at all, so Cinnamon (X11) is "
+#~ "used. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in local.nix to "
+#~ "choose another desktop."
 #~ msgstr ""
-#~ "此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon"
-#~ "（X11）。如要选择其他桌面，请在 local.nix 中设置 "
+#~ "此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon（X11）。如要选择其他桌面，请在 local.nix 中设置 "
 #~ "roudix.desktop.forceCinnamonOnLegacyGpu = false。"
 
 #~ msgid "Same, fixed Roudix palette"
@@ -2450,8 +2444,6 @@ msgstr "<span color='red'>✗ 意外错误：{markup_escape_text}</span>"
 #~ msgstr "Fedora 内核 — 无需注册密钥"
 
 #~ msgid ""
-#~ "Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo "
-#~ "eacnix-enroll-mok)"
-#~ msgstr ""
-#~ "Bazzite OGC 内核 — 需要先注册一次 Universal Blue 的密钥（sudo eacnix-"
-#~ "enroll-mok）"
+#~ "Bazzite OGC kernel — Universal Blue's key must be enrolled once (sudo eacnix-"
+#~ "enroll-mok)"
+#~ msgstr "Bazzite OGC 内核 — 需要先注册一次 Universal Blue 的密钥（sudo eacnix-enroll-mok）"

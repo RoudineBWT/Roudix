@@ -2,7 +2,7 @@
 What the "check before starting" screen lists — one function for every front-end
 (GTK summary page, TUI). No GTK here.
 """
-from roudix_installer import existing_nixos
+from roudix_installer import existing_nixos, swap
 from roudix_installer.i18n import tr, trc
 from roudix_installer.state import gaming_mode_available, nvidia_uses_chaotic
 
@@ -110,6 +110,9 @@ def summary_rows(s) -> list:
             tr("Secure Boot") if s.secure_boot else "",
             f"EAC ({s.eac_vendor})" if s.eac_enable and s.bootloader == "limine" else "",
         ])) or trc("summary, Secure Boot / EAC row: nothing selected", "off")),
+        *(((tr("Hibernation"), tr("swap file ({size} GiB)").format(
+            size=s.hibernation_swapfile_gb or swap.hibernation_swap_gb(swap.read_meminfo()[0]))),)
+          if s.mode == existing_nixos.MODE_EXISTING and s.hibernation_swapfile else ()),
         ("Matrix", s.matrix_client),
         ("Discord", s.discord),
         ("Telegram", s.telegram),
@@ -152,6 +155,11 @@ def summary_rows(s) -> list:
             else tr("disabled"),
         ),
     ]
+    if s.import_local:
+        rows.append((tr("Imported files"),
+                     tr("local.nix, *-custom.nix from {path}").format(path=s.import_label or s.import_source)))
+        if s.import_keep_hardware:
+            rows.append((tr("Hardware"), tr("Detected on this PC: it replaces the hardware options of the imported files.")))
     if s.other_os:
         at = next((i for i, (title, _v) in enumerate(rows) if title == tr("Secure Boot / EAC")), len(rows) - 1)
         rows.insert(at + 1, (tr("Other systems"), ", ".join(label for label, _u, _p in s.other_os)))

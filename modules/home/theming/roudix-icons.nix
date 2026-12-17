@@ -5,7 +5,13 @@ let
   desktopType = osConfig.roudix.desktop.type;
   shellType   = osConfig.roudix.desktop.shell or "noctalia";
 
-  usesRoudixIcons = lib.hasPrefix "roudix" iconChoice;
+  # The Roudix theme can also be installed through roudix.iconThemeInstall
+  # (and picked in the desktop's settings / nwg-look): it needs the app icons
+  # drawn just like when it is the default.
+  installed = map lib.toLower (osConfig.roudix.iconThemeInstall or [ ]);
+  usesRoudixIcons =
+    lib.hasPrefix "roudix" iconChoice
+    || builtins.any (lib.hasPrefix "roudix") installed;
 
   # Only on the bare compositors with Noctalia: elsewhere nothing renders the
   # palette template, and gtk-theme.nix does not apply the theme.

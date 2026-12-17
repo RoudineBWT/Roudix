@@ -128,6 +128,11 @@ let
   };
   chosen = curated.${cfg} or { name = cfg; packages = [ ]; };
 
+  # roudix.iconThemeInstall: the packages of the additional curated themes.
+  installPackages = lib.concatMap
+    (id: (curated.${id} or curated.${lib.toLower id} or { packages = [ ]; }).packages)
+    config.roudix.iconThemeInstall;
+
   # Desktops with their own native icon setting, seeded from this option as a
   # DEFAULT (dconf / kdeglobals / cosmic-config): the user's own pick in the
   # desktop's settings app wins. The bare compositors go through
@@ -143,7 +148,7 @@ in
     # never a package reference, so a typo/unknown name can't break a
     # rebuild, it just falls back to hicolor icons at runtime.
     type    = lib.types.str;
-    default = "papirus";
+    default = "roudix";
     description = ''
       Curated choices (each pulls in its own package):
         "roudix"       : Roudix (github:RoudineBWT/roudix-icon-theme): the theme drawn for Roudix — brand
@@ -164,11 +169,37 @@ in
         "whitesur" : WhiteSur-dark (pkgs.whitesur-icon-theme).
         "colloid"  : Colloid-dark (pkgs.colloid-icon-theme).
 
+      Only the theme you pick (plus what it needs to work, e.g. Papirus for
+      the Roudix themes) is installed. Want others available too? List them
+      in roudix.iconThemeInstall (roudix-switcher, "Icon Theme" page). On
+      GNOME / KDE / Cinnamon / XFCE / COSMIC the default is only where the
+      desktop starts: you then switch in its own settings app. On niri /
+      Hyprland / MangoWC / Umbriel this option is the theme in use, changed
+      through roudix-switcher.
+
       Any other value is taken as a literal icon-theme name (the folder's
       own name, e.g. "Numix-Circle") that you've made available yourself —
       via home.packages in modules/home/local.nix, or sitting in ~/.icons.
       roudix-switcher's "Icon Theme" page scans both locations and lists
       whatever it finds beyond the curated set above.
+    '';
+  };
+
+  options.roudix.iconThemeInstall = lib.mkOption {
+    type    = lib.types.listOf lib.types.str;
+    default = [ ];
+    example = [ "tela" "qogir" "papirus" ];
+    description = ''
+      Curated icon themes (same ids as roudix.iconTheme) to install next to
+      the default one, on every desktop, so you can switch between them
+      without touching this config: in the desktop's own settings app
+      (GNOME Tweaks, KDE System Settings, Cinnamon, XFCE Appearance...) or,
+      on niri / Hyprland / MangoWC / Umbriel, in nwg-look. The default theme
+      (roudix.iconTheme) is always installed, no need to list it. The
+      installed variants of "papirus" and "tela" are the Roudix-recolored
+      ones (Papirus-Roudix / Tela-Roudix). Ids that are not curated are
+      ignored here (install those yourself via home.packages in
+      modules/home/local.nix).
     '';
   };
 
@@ -181,16 +212,16 @@ in
     description = "Resolved icon-theme name for roudix.iconTheme (GNOME / KDE / Cinnamon / COSMIC defaults).";
   };
 
-  config = lib.mkIf (builtins.elem config.roudix.desktop.type nativeDesktops) {
-    # All the Roudix themes (+ their stock base) are always installed on these
-    # desktops, not only the one picked by roudix.iconTheme: the option just
-    # seeds the DEFAULT, and the desktop's own settings app (KDE System
-    # Settings, GNOME Tweaks, Cinnamon...) can only list what is on the system.
+  config = {
+    # The default theme (+ the stock base it inherits from) is installed here
+    # on the desktops with a native icon setting (GNOME / KDE / Cinnamon /
+    # XFCE / COSMIC); the bare compositors get it through
+    # modules/home/theming/gtk-theme.nix. The themes of roudix.iconThemeInstall
+    # are installed everywhere: the desktop's settings app (KDE System
+    # Settings, GNOME Tweaks...) or nwg-look can only list what is on the system.
     environment.systemPackages = lib.unique (
-      chosen.packages
-      ++ curated.papirus.packages
-      ++ curated.tela.packages
-      ++ curated.roudix.packages
+      lib.optionals (builtins.elem config.roudix.desktop.type nativeDesktops) chosen.packages
+      ++ installPackages
     );
   };
 }

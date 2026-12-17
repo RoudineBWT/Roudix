@@ -46,6 +46,7 @@ let
     "ardia"                = [ "ardia" ];
     "ardia-nightly"        = [ "ardia" ];
     "vivaldi"              = [ "vivaldi-stable" ];
+    "vivaldi-snapshot"     = [ "vivaldi-snapshot" ];
     "chromium"             = [ "chromium-browser" ];
     "ungoogled-chromium"   = [ "chromium-browser" ];
     "firefox"              = [ "firefox" ];

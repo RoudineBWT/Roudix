@@ -42,6 +42,19 @@ def disk_swap_partitions(text: str) -> list[dict]:
     return sorted(rows, key=lambda r: r["size_kib"], reverse=True)
 
 
+def has_disk_swap(proc_swaps: Optional[str] = None) -> bool:
+    """True when the running system already swaps on a disk partition (zram and swap files
+    do not count): then hibernation only needs `roudix.boot.hibernation.enable`, no swap
+    file. Unreadable /proc/swaps -> False (the swap file question is simply offered)."""
+    if proc_swaps is None:
+        try:
+            with open("/proc/swaps", encoding="utf-8") as f:
+                proc_swaps = f.read()
+        except OSError:
+            return False
+    return bool(disk_swap_partitions(proc_swaps))
+
+
 def swap_declared(hw_text: str, device: str) -> bool:
     """True when `device` already appears in hardware-configuration.nix."""
     return device in hw_text

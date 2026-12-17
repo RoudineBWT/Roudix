@@ -1103,6 +1103,168 @@ msgstr "取消"
 msgid "Choose"
 msgstr "选择"
 
+#: src/roudix_installer/pages/import_group.py
+msgid "invalid repository URL"
+msgstr "无效的仓库 URL"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
+msgstr "无效的仓库 URL（应为 HTTPS 地址：host/owner/repo）"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "only https:// repositories can be cloned from here"
+msgstr "此处只能克隆 https:// 仓库"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "do not put a password in the URL — use the access token field"
+msgstr "请勿在 URL 中填写密码——请使用访问令牌字段"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "invalid branch name"
+msgstr "无效的分支名称"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "git is not available on this system"
+msgstr "此系统上没有 git"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "the clone took too long — check the network"
+msgstr "克隆耗时过长——请检查网络"
+
+#: src/roudix_installer/pages/import_group.py
+msgid ""
+"repository not found, or private — add an access token (read-only is enough)"
+msgstr "找不到仓库或仓库为私有——请添加访问令牌（只读即可）"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "cannot reach the server — check the network"
+msgstr "无法连接服务器——请检查网络"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "that branch does not exist in the repository"
+msgstr "仓库中不存在该分支"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "git clone failed"
+msgstr "git clone 失败"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "archive: too many files"
+msgstr "压缩包：文件过多"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+msgid "Previous Roudix"
+msgstr "以前的 Roudix"
+
+#: src/roudix_installer/pages/import_group.py
+msgid ""
+"Bring back the local.nix and *-custom.nix files of an earlier Roudix — from "
+"a disk or USB stick, from your Git repository, or from a backup archive. "
+"They answer the questions below: only the hardware of this PC is still asked."
+msgstr ""
+"从磁盘或 U 盘、你的 Git 仓库或备份压缩包中找回以前 Roudix 的 local.nix 和 *-"
+"custom.nix 文件。它们会回答下面的问题：只需再询问这台电脑的硬件。"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Import my local.nix / *-custom.nix"
+msgstr "导入我的 local.nix / *-custom.nix"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Source"
+msgstr "来源"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Repository (github.com/you/your-roudix-files)"
+msgstr "仓库（github.com/you/your-roudix-files）"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Branch (empty = default)"
+msgstr "分支（留空 = 默认）"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Access token — private repository only"
+msgstr "访问令牌——仅限私有仓库"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Fetch"
+msgstr "获取"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Folder or archive"
+msgstr "文件夹或压缩包"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Nothing chosen yet"
+msgstr "尚未选择"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Folder…"
+msgstr "文件夹…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Archive…"
+msgstr "压缩包…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Keep the hardware of this PC"
+msgstr "保留这台电脑的硬件设置"
+
+#: src/roudix_installer/pages/import_group.py
+msgid ""
+"GPU, CPU, laptop, RGB… are asked below and replace the ones of the old files "
+"(leave on if these files come from another PC)."
+msgstr ""
+"下面会询问 GPU、CPU、笔记本、RGB 等，并替换旧文件中的设置（如果这些文件来自另"
+"一台电脑，请保持开启）。"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+msgid "A Git repository (GitHub, GitLab…)"
+msgstr "Git 仓库（GitHub、GitLab…）"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "A folder or an archive…"
+msgstr "文件夹或压缩包…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Fetch or choose the files to import first, or turn the import off."
+msgstr "请先获取或选择要导入的文件，或关闭导入。"
+
+#: src/roudix_installer/pages/import_group.py
+#, python-brace-format
+msgid "✓ {count} file(s) will be imported: {names}"
+msgstr "✓ 将导入 {count} 个文件：{names}"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+#, python-brace-format
+msgid "Also found for another profile (not imported): {hosts}"
+msgstr "同时找到其他配置的文件（不导入）：{hosts}"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+#, python-brace-format
+msgid "No local.nix / *-custom.nix for “{host}” found there."
+msgstr "未在其中找到用于“{host}”的 local.nix / *-custom.nix。"
+
+#: src/roudix_installer/pages/import_group.py
+#, python-brace-format
+msgid "Found for: {hosts}"
+msgstr "找到的配置：{hosts}"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+msgid "Fetching the repository…"
+msgstr "正在获取仓库…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Choose the archive"
+msgstr "选择压缩包"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Choose the folder"
+msgstr "选择文件夹"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Roudix backup (.tar.gz, .zip)"
+msgstr "Roudix 备份（.tar.gz、.zip）"
+
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
 #: src/roudix_installer/tui.py
 msgid "User"
@@ -1127,6 +1289,7 @@ msgid "Answers pre-filled with the “{hostname}” profile's values."
 msgstr "已用“{hostname}”配置文件的值预先填写答案。"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
 msgid "Hardware"
 msgstr "硬件"
 
@@ -1524,6 +1687,21 @@ msgstr ""
 msgid "EAC kernel"
 msgstr "EAC 内核"
 
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Hibernation (swap file)"
+msgstr "休眠（swap 文件）"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid ""
+"Creates a swap file as big as your RAM to hold the hibernation image. It "
+"takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put "
+"the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and "
+"rebuild."
+msgstr ""
+"创建一个与内存（RAM）同样大小的 swap 文件，用来存放休眠映像。需要两步：重启后"
+"运行 `sudo roudix-hibernation offset`，把得到的数字填入 "
+"roudix.boot.hibernation.swapFile.resumeOffset（local.nix），然后重新构建。"
+
 # --- installer terminal wizard (tui.py) ---
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
 msgid "Other systems"
@@ -1896,6 +2074,56 @@ msgstr "模拟失败"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
+msgid "Import: {path} is not readable — nothing will be imported."
+msgstr "导入：无法读取 {path}——不会导入任何内容。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Import: no local.nix / *-custom.nix for “{host}” found in {path}."
+msgstr "导入：在 {path} 中未找到用于“{host}”的 local.nix / *-custom.nix。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Import: {count} file(s) read from {path}:"
+msgstr "导入：已从 {path} 读取 {count} 个文件："
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "✓ imported {rel} (the wizard's version is kept as {rel}.installer.bak)."
+msgstr "✓ 已导入 {rel}（向导生成的版本保留为 {rel}.installer.bak）。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "✓ imported {rel}."
+msgstr "✓ 已导入 {rel}。"
+
+#: src/roudix_installer/runner.py
+msgid ""
+"Imported files are used as they are: options removed or renamed since they "
+"were written make the build fail — Simulate checks it first."
+msgstr ""
+"导入的文件按原样使用：编写之后被删除或重命名的选项会导致构建失败——可先用模拟"
+"进行检查。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Warning: could not apply this PC's hardware to {rel}: {err}"
+msgstr "警告：无法将这台电脑的硬件设置应用到 {rel}：{err}"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"✓ hardware of this PC applied to {rel} (GPU, CPU, laptop, RGB, boot disk…)."
+msgstr ""
+"✓ 已将这台电脑的硬件设置应用到 {rel}（GPU、CPU、笔记本、RGB、启动磁盘…）。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "✓ hardware settings of {rel} already match this PC."
+msgstr "✓ {rel} 的硬件设置已与这台电脑一致。"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
 msgid ""
 "Warning: these options were NOT confirmed in local.nix — review the file "
 "before rebooting: {keys}"
@@ -2133,6 +2361,17 @@ msgid ""
 "boot menu."
 msgstr "✓ Roudix 已构建完成。重启即可启动；你之前的系统仍保留在启动菜单中。"
 
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the "
+"number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/"
+"local.nix), then rebuild once more and reboot."
+msgstr ""
+"休眠：重启后运行 `sudo roudix-hibernation offset`，把得到的数字填入 "
+"roudix.boot.hibernation.swapFile.resumeOffset（hosts/{hostname}/local.nix），"
+"再重新构建一次并重启。"
+
 # --- installer: zram during nixos-install ---
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2312,6 +2551,15 @@ msgid "off"
 msgstr "关闭"
 
 #: src/roudix_installer/summary_rows.py
+msgid "Hibernation"
+msgstr "休眠"
+
+#: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid "swap file ({size} GiB)"
+msgstr "swap 文件（{size} GiB）"
+
+#: src/roudix_installer/summary_rows.py
 msgctxt "summary, Apps row: nothing selected"
 msgid "none"
 msgstr "无"
@@ -2323,6 +2571,20 @@ msgstr "隐藏播客"
 #: src/roudix_installer/summary_rows.py
 msgid "no extensions"
 msgstr "无扩展"
+
+#: src/roudix_installer/summary_rows.py
+msgid "Imported files"
+msgstr "导入的文件"
+
+#: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid "local.nix, *-custom.nix from {path}"
+msgstr "来自 {path} 的 local.nix、*-custom.nix"
+
+#: src/roudix_installer/summary_rows.py
+msgid ""
+"Detected on this PC: it replaces the hardware options of the imported files."
+msgstr "在这台电脑上检测到：将替换导入文件中的硬件选项。"
 
 #: src/roudix_installer/tui.py
 msgid " or type to filter"
@@ -2390,6 +2652,81 @@ msgid ""
 "Partition it yourself in another terminal (cfdisk, fdisk, parted…), then "
 "press Enter."
 msgstr "请在另一个终端中自行分区（cfdisk、fdisk、parted…），然后按回车。"
+
+#: src/roudix_installer/tui.py
+#, python-brace-format
+msgid "Repository URL ({example})"
+msgstr "仓库 URL（{example}）"
+
+#: src/roudix_installer/tui.py
+msgid "Branch (Enter = default)"
+msgstr "分支（回车 = 默认）"
+
+#: src/roudix_installer/tui.py
+msgid "Access token — private repository only (Enter to skip)"
+msgstr "访问令牌——仅限私有仓库（回车跳过）"
+
+#: src/roudix_installer/tui.py
+msgid "Try again?"
+msgstr "重试吗？"
+
+#: src/roudix_installer/tui.py
+msgid "Path of the backup archive or of the folder"
+msgstr "备份压缩包或文件夹的路径"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Bring back the personal files of an earlier Roudix (Git repository or backup "
+"archive)?"
+msgstr "是否找回以前 Roudix 的个人文件（Git 仓库或备份压缩包）？"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Personal files of an earlier Roudix are gitignored, so a new install would "
+"not have them."
+msgstr "以前 Roudix 的个人文件被 gitignore 忽略，因此全新安装中不会包含它们。"
+
+#: src/roudix_installer/tui.py
+msgid "A backup archive or a folder…"
+msgstr "备份压缩包或文件夹…"
+
+#: src/roudix_installer/tui.py
+msgid "Don't import anything"
+msgstr "不导入任何内容"
+
+#: src/roudix_installer/tui.py
+msgid "Import local.nix / *-custom.nix from"
+msgstr "从以下来源导入 local.nix / *-custom.nix"
+
+#: src/roudix_installer/tui.py
+#, python-brace-format
+msgid "Found: {names}"
+msgstr "找到：{names}"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Keep the hardware of this PC (GPU, CPU, laptop…) instead of the one in the "
+"old files?"
+msgstr ""
+"是否保留这台电脑的硬件设置（GPU、CPU、笔记本…），而不使用旧文件中的设置？"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Say yes if these files come from another PC: the hardware questions are "
+"asked below and their answers replace the old ones. Everything else is taken "
+"from your files, as they are."
+msgstr ""
+"如果这些文件来自另一台电脑，请选择“是”：下面会询问硬件问题，你的回答将替换旧"
+"设置。其他内容均按原样取自你的文件。"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"They are copied back as they are, after the wizard's own files (which are "
+"kept as *.installer.bak). The questions your files already answer are "
+"skipped — use Simulate to check the result before installing."
+msgstr ""
+"它们会在向导自身的文件之后按原样复制（向导的文件保留为 *.installer.bak）。你"
+"的文件已回答的问题会被跳过——安装前请用模拟检查结果。"
 
 #: src/roudix_installer/tui.py
 msgid ""

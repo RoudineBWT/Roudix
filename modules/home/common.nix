@@ -1,4 +1,4 @@
-{ pkgs, lib, username, osConfig, roudixSwitcher, roudixBranding, roudix-kernel-switcher, roudix-hw-sync, roudix-disk, roudix-firewall, roudixStore, ... }:
+{ pkgs, lib, username, osConfig, roudixSwitcher, roudixBranding, roudix-kernel-switcher, roudix-hw-sync, roudix-disk, roudix-firewall, roudix-transfer, roudixStore, ... }:
 let
   desktopType = osConfig.roudix.desktop.type;
   shellType = osConfig.roudix.desktop.shell or "noctalia";
@@ -27,7 +27,7 @@ in
     ./theming/roudix-icons.nix
     # Live recolour of the cursor from the Noctalia palette (bare compositors +
     # Noctalia only; no-op elsewhere). Static theme: pkgs/roudix-cursor.
-    ./theming/bibata-cursor.nix
+    ./theming/cursor.nix
     # App-selection implementations (which package for each roudix.*
     # choice — discord, terminal, editor, browsers, content creation...).
     # Mirrors modules/system/apps/, which only declares the options.
@@ -85,13 +85,13 @@ in
     roudix-hw-sync
     roudix-disk
     roudix-firewall
+    roudix-transfer
     roudixStore
     btop
     ffmpeg
     nh
     nvd
     capitaine-cursors
-    bibata-cursors
     starship
   ])
   ++ [ pkgs.xdg-user-dirs ]

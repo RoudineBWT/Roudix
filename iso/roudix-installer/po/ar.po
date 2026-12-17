@@ -1113,6 +1113,169 @@ msgstr "إلغاء"
 msgid "Choose"
 msgstr "اختيار"
 
+#: src/roudix_installer/pages/import_group.py
+msgid "invalid repository URL"
+msgstr "رابط مستودع غير صالح"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
+msgstr "رابط مستودع غير صالح (المتوقع عنوان HTTPS: host/owner/repo)"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "only https:// repositories can be cloned from here"
+msgstr "يمكن استنساخ مستودعات https:// فقط من هنا"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "do not put a password in the URL — use the access token field"
+msgstr "لا تضع كلمة مرور في الرابط — استخدم حقل رمز الوصول"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "invalid branch name"
+msgstr "اسم فرع غير صالح"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "git is not available on this system"
+msgstr "git غير متوفر على هذا النظام"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "the clone took too long — check the network"
+msgstr "استغرق الاستنساخ وقتًا طويلًا — تحقق من الشبكة"
+
+#: src/roudix_installer/pages/import_group.py
+msgid ""
+"repository not found, or private — add an access token (read-only is enough)"
+msgstr "المستودع غير موجود أو خاص — أضف رمز وصول (تكفي صلاحية القراءة فقط)"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "cannot reach the server — check the network"
+msgstr "تعذر الوصول إلى الخادم — تحقق من الشبكة"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "that branch does not exist in the repository"
+msgstr "هذا الفرع غير موجود في المستودع"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "git clone failed"
+msgstr "فشل git clone"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "archive: too many files"
+msgstr "الأرشيف: ملفات كثيرة جدًا"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+msgid "Previous Roudix"
+msgstr "نسخة Roudix السابقة"
+
+#: src/roudix_installer/pages/import_group.py
+msgid ""
+"Bring back the local.nix and *-custom.nix files of an earlier Roudix — from "
+"a disk or USB stick, from your Git repository, or from a backup archive. "
+"They answer the questions below: only the hardware of this PC is still asked."
+msgstr ""
+"استرجع ملفات local.nix و *-custom.nix من نسخة Roudix سابقة — من قرص أو ذاكرة "
+"USB، أو من مستودع Git الخاص بك، أو من أرشيف نسخة احتياطية. فهي تجيب عن "
+"الأسئلة أدناه: لن يُسأل إلا عن عتاد هذا الحاسوب."
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Import my local.nix / *-custom.nix"
+msgstr "استيراد ملفاتي local.nix / *-custom.nix"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Source"
+msgstr "المصدر"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Repository (github.com/you/your-roudix-files)"
+msgstr "المستودع (github.com/you/your-roudix-files)"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Branch (empty = default)"
+msgstr "الفرع (فارغ = الافتراضي)"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Access token — private repository only"
+msgstr "رمز الوصول — للمستودع الخاص فقط"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Fetch"
+msgstr "جلب"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Folder or archive"
+msgstr "مجلد أو أرشيف"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Nothing chosen yet"
+msgstr "لم يُختر شيء بعد"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Folder…"
+msgstr "مجلد…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Archive…"
+msgstr "أرشيف…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Keep the hardware of this PC"
+msgstr "الإبقاء على عتاد هذا الحاسوب"
+
+#: src/roudix_installer/pages/import_group.py
+msgid ""
+"GPU, CPU, laptop, RGB… are asked below and replace the ones of the old files "
+"(leave on if these files come from another PC)."
+msgstr ""
+"يُسأل أدناه عن GPU و CPU والحاسوب المحمول و RGB… وتحل الإجابات محل ما في "
+"الملفات القديمة (اتركه مفعلًا إذا كانت هذه الملفات من حاسوب آخر)."
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+msgid "A Git repository (GitHub, GitLab…)"
+msgstr "مستودع Git (GitHub أو GitLab…)"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "A folder or an archive…"
+msgstr "مجلد أو أرشيف…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Fetch or choose the files to import first, or turn the import off."
+msgstr "اجلب أو اختر الملفات المراد استيرادها أولًا، أو عطّل الاستيراد."
+
+#: src/roudix_installer/pages/import_group.py
+#, python-brace-format
+msgid "✓ {count} file(s) will be imported: {names}"
+msgstr "✓ سيتم استيراد {count} من الملفات: {names}"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+#, python-brace-format
+msgid "Also found for another profile (not imported): {hosts}"
+msgstr "عُثر أيضًا على ملفات لملف تعريف آخر (لن تُستورد): {hosts}"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+#, python-brace-format
+msgid "No local.nix / *-custom.nix for “{host}” found there."
+msgstr "لم يُعثر هناك على local.nix / *-custom.nix لـ “{host}”."
+
+#: src/roudix_installer/pages/import_group.py
+#, python-brace-format
+msgid "Found for: {hosts}"
+msgstr "عُثر على ملفات لـ: {hosts}"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+msgid "Fetching the repository…"
+msgstr "جارٍ جلب المستودع…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Choose the archive"
+msgstr "اختر الأرشيف"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Choose the folder"
+msgstr "اختر المجلد"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Roudix backup (.tar.gz, .zip)"
+msgstr "نسخة Roudix الاحتياطية (.tar.gz, .zip)"
+
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
 #: src/roudix_installer/tui.py
 msgid "User"
@@ -1137,6 +1300,7 @@ msgid "Answers pre-filled with the “{hostname}” profile's values."
 msgstr "تمت تعبئة الإجابات مسبقًا بقيم ملف التعريف “{hostname}”."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
 msgid "Hardware"
 msgstr "العتاد"
 
@@ -1540,6 +1704,21 @@ msgstr ""
 msgid "EAC kernel"
 msgstr "نواة EAC"
 
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Hibernation (swap file)"
+msgstr "السبات (ملف swap)"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid ""
+"Creates a swap file as big as your RAM to hold the hibernation image. It "
+"takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put "
+"the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and "
+"rebuild."
+msgstr ""
+"ينشئ ملف swap بحجم ذاكرة RAM لديك ليحتفظ بصورة السبات. يتم ذلك على خطوتين: "
+"بعد إعادة التشغيل شغّل `sudo roudix-hibernation offset`، وضع الرقم الناتج في "
+"roudix.boot.hibernation.swapFile.resumeOffset (local.nix) ثم أعد البناء."
+
 # --- installer terminal wizard (tui.py) ---
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
 msgid "Other systems"
@@ -1917,6 +2096,56 @@ msgstr "فشلت المحاكاة"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
+msgid "Import: {path} is not readable — nothing will be imported."
+msgstr "الاستيراد: تعذرت قراءة {path} — لن يُستورد شيء."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Import: no local.nix / *-custom.nix for “{host}” found in {path}."
+msgstr "الاستيراد: لم يُعثر على local.nix / *-custom.nix لـ “{host}” في {path}."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Import: {count} file(s) read from {path}:"
+msgstr "الاستيراد: قُرئ {count} من الملفات من {path}:"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "✓ imported {rel} (the wizard's version is kept as {rel}.installer.bak)."
+msgstr "✓ تم استيراد {rel} (حُفظت نسخة المعالج باسم {rel}.installer.bak)."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "✓ imported {rel}."
+msgstr "✓ تم استيراد {rel}."
+
+#: src/roudix_installer/runner.py
+msgid ""
+"Imported files are used as they are: options removed or renamed since they "
+"were written make the build fail — Simulate checks it first."
+msgstr ""
+"تُستخدم الملفات المستوردة كما هي: الخيارات التي أُزيلت أو أُعيدت تسميتها منذ "
+"كتابتها تؤدي إلى فشل البناء — تتحقق المحاكاة من ذلك أولًا."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Warning: could not apply this PC's hardware to {rel}: {err}"
+msgstr "تحذير: تعذر تطبيق عتاد هذا الحاسوب على {rel}: {err}"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"✓ hardware of this PC applied to {rel} (GPU, CPU, laptop, RGB, boot disk…)."
+msgstr ""
+"✓ طُبّق عتاد هذا الحاسوب على {rel} (GPU و CPU والمحمول و RGB وقرص الإقلاع…)."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "✓ hardware settings of {rel} already match this PC."
+msgstr "✓ إعدادات العتاد في {rel} تطابق هذا الحاسوب بالفعل."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
 msgid ""
 "Warning: these options were NOT confirmed in local.nix — review the file "
 "before rebooting: {keys}"
@@ -2164,6 +2393,17 @@ msgstr ""
 "✓ تم بناء Roudix. أعد التشغيل لبدء استخدامه؛ سيبقى نظامك السابق في قائمة "
 "الإقلاع."
 
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the "
+"number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/"
+"local.nix), then rebuild once more and reboot."
+msgstr ""
+"السبات: بعد إعادة التشغيل شغّل `sudo roudix-hibernation offset`، وضع الرقم "
+"الناتج في roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/"
+"local.nix)، ثم أعد البناء مرة أخرى وأعد التشغيل."
+
 # --- installer: zram during nixos-install ---
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2345,6 +2585,15 @@ msgid "off"
 msgstr "متوقف"
 
 #: src/roudix_installer/summary_rows.py
+msgid "Hibernation"
+msgstr "السبات"
+
+#: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid "swap file ({size} GiB)"
+msgstr "ملف swap ({size} GiB)"
+
+#: src/roudix_installer/summary_rows.py
 msgctxt "summary, Apps row: nothing selected"
 msgid "none"
 msgstr "لا شيء"
@@ -2356,6 +2605,20 @@ msgstr "إخفاء البودكاست"
 #: src/roudix_installer/summary_rows.py
 msgid "no extensions"
 msgstr "بدون إضافات"
+
+#: src/roudix_installer/summary_rows.py
+msgid "Imported files"
+msgstr "الملفات المستوردة"
+
+#: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid "local.nix, *-custom.nix from {path}"
+msgstr "local.nix و *-custom.nix من {path}"
+
+#: src/roudix_installer/summary_rows.py
+msgid ""
+"Detected on this PC: it replaces the hardware options of the imported files."
+msgstr "اكتُشف على هذا الحاسوب: يحل محل خيارات العتاد في الملفات المستوردة."
 
 #: src/roudix_installer/tui.py
 msgid " or type to filter"
@@ -2423,6 +2686,87 @@ msgid ""
 "Partition it yourself in another terminal (cfdisk, fdisk, parted…), then "
 "press Enter."
 msgstr "قسّم القرص بنفسك في طرفية أخرى (cfdisk وfdisk وparted…) ثم اضغط Enter."
+
+#: src/roudix_installer/tui.py
+#, python-brace-format
+msgid "Repository URL ({example})"
+msgstr "رابط المستودع ({example})"
+
+#: src/roudix_installer/tui.py
+msgid "Branch (Enter = default)"
+msgstr "الفرع (Enter = الافتراضي)"
+
+#: src/roudix_installer/tui.py
+msgid "Access token — private repository only (Enter to skip)"
+msgstr "رمز الوصول — للمستودع الخاص فقط (Enter للتخطي)"
+
+#: src/roudix_installer/tui.py
+msgid "Try again?"
+msgstr "هل تريد المحاولة مجددًا؟"
+
+#: src/roudix_installer/tui.py
+msgid "Path of the backup archive or of the folder"
+msgstr "مسار أرشيف النسخة الاحتياطية أو المجلد"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Bring back the personal files of an earlier Roudix (Git repository or backup "
+"archive)?"
+msgstr ""
+"هل تريد استرجاع الملفات الشخصية من نسخة Roudix سابقة (مستودع Git أو أرشيف "
+"احتياطي)؟"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Personal files of an earlier Roudix are gitignored, so a new install would "
+"not have them."
+msgstr ""
+"الملفات الشخصية لنسخة Roudix السابقة مستثناة عبر gitignore، لذا لن تكون "
+"موجودة في تثبيت جديد."
+
+#: src/roudix_installer/tui.py
+msgid "A backup archive or a folder…"
+msgstr "أرشيف احتياطي أو مجلد…"
+
+#: src/roudix_installer/tui.py
+msgid "Don't import anything"
+msgstr "عدم استيراد أي شيء"
+
+#: src/roudix_installer/tui.py
+msgid "Import local.nix / *-custom.nix from"
+msgstr "استيراد local.nix / *-custom.nix من"
+
+#: src/roudix_installer/tui.py
+#, python-brace-format
+msgid "Found: {names}"
+msgstr "عُثر على: {names}"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Keep the hardware of this PC (GPU, CPU, laptop…) instead of the one in the "
+"old files?"
+msgstr ""
+"هل تريد الإبقاء على عتاد هذا الحاسوب (GPU و CPU والمحمول…) بدلًا من المذكور "
+"في الملفات القديمة؟"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Say yes if these files come from another PC: the hardware questions are "
+"asked below and their answers replace the old ones. Everything else is taken "
+"from your files, as they are."
+msgstr ""
+"أجب بنعم إذا كانت هذه الملفات من حاسوب آخر: تُطرح أسئلة العتاد أدناه وتحل "
+"إجاباتها محل القديمة. كل ما عدا ذلك يؤخذ من ملفاتك كما هو."
+
+#: src/roudix_installer/tui.py
+msgid ""
+"They are copied back as they are, after the wizard's own files (which are "
+"kept as *.installer.bak). The questions your files already answer are "
+"skipped — use Simulate to check the result before installing."
+msgstr ""
+"تُنسخ كما هي بعد ملفات المعالج نفسه (التي تُحفظ باسم *.installer.bak). تُتخطى "
+"الأسئلة التي تجيب عنها ملفاتك بالفعل — استخدم المحاكاة للتحقق من النتيجة قبل "
+"التثبيت."
 
 #: src/roudix_installer/tui.py
 msgid ""

@@ -1,25 +1,30 @@
-# roudix-cursor — Bibata Modern recoloured with the Roudix palette.
+# roudix-cursor — Material Cursors recoloured with the Roudix palette.
 #
-# Not a rebuild from the SVGs (that needs cbmp/Puppeteer): it takes the
-# pre-rendered Bibata-Modern-Ice bitmaps shipped by nixpkgs (white fill, black
-# outline, alpha preserved) and maps black -> outline colour, white -> accent
-# colour with ImageMagick, then repacks them into an XCursor theme with ctgen.
+# Base: varlesh/material-cursors (GPL-3.0). Its SVG sources are re-coloured
+# (blue-grey fill -> Roudix accent, black outline -> Roudix outline, badges and
+# hands' skin tones -> Roudix palette), then everything is rendered with
+# rsvg-convert and packed with xcursorgen. The recipe lives in ./build.sh.
 #
 # This is the *static* theme (system closure: greeter, GNOME, KDE, Cinnamon, and
 # the fallback everywhere else). Colours come from assets/palette/Roudix.json.
-# On Noctalia sessions modules/home/theming/bibata-cursor.nix regenerates the
-# same theme at runtime from the live Noctalia palette and shadows this one in
-# ~/.local/share/icons.
+# On Noctalia sessions modules/home/theming/cursor.nix runs the very same
+# builder (`passthru.builder`) at runtime with the live Noctalia palette and
+# shadows this theme in ~/.local/share/icons.
 #
-#   nix build .#roudix-cursor        # -> result/share/icons/Bibata-Modern-Roudix
+#   nix build .#roudix-cursor        # -> result/share/icons/Material-Roudix
 #
 # Approach borrowed from Ly-sec's cursor module.
 {
   lib,
   stdenvNoCC,
-  bibata-cursors,
-  clickgen,
-  imagemagick,
+  fetchFromGitHub,
+  makeWrapper,
+  librsvg,
+  xcursorgen,
+  findutils,
+  gawk,
+  gnused,
+  coreutils,
   # Override to build another colourway, e.g.
   #   callPackage ./. { accentColor = "#E0661A"; outlineColor = "#14100D"; }
   # NOT named `accent` / `outline`: callPackage fills any argument that exists
@@ -30,45 +35,81 @@
 
 let
   palette = (builtins.fromJSON (builtins.readFile ../../assets/palette/Roudix.json)).dark;
+  term = palette.terminal.normal;
 
-  accent' = if accentColor != null then accentColor else palette.mPrimary;
-  outline' = if outlineColor != null then outlineColor else palette.terminal.background;
+  strip = lib.removePrefix "#";
+  accent' = strip (if accentColor != null then accentColor else palette.mPrimary);
+  outline' = strip (if outlineColor != null then outlineColor else palette.terminal.background);
 
-  themeName = "Bibata-Modern-Roudix";
+  themeName = "Material-Roudix";
+
+  materialSrc = fetchFromGitHub {
+    owner = "varlesh";
+    repo = "material-cursors";
+    rev = "2a5f302fefe04678c421473bed636b4d87774b4a";
+    # If this ever mismatches, Nix prints the right one: paste it here.
+    hash = "sha256-uC2qx3jF4d2tGLPnXEpogm0vyC053MvDVVdVXX8AZ60=";
+  };
+
+  # roudix-cursor-build ACCENT OUTLINE DEST [NAME]
+  # Shared by the static theme below and by the live Noctalia sync.
+  builder = stdenvNoCC.mkDerivation {
+    pname = "roudix-cursor-build";
+    version = "1";
+
+    dontUnpack = true;
+    dontConfigure = true;
+    dontBuild = true;
+
+    nativeBuildInputs = [ makeWrapper ];
+
+    installPhase = ''
+      runHook preInstall
+
+      install -Dm755 ${./build.sh} $out/bin/roudix-cursor-build
+      substituteInPlace $out/bin/roudix-cursor-build \
+        --subst-var-by materialSrc ${materialSrc} \
+        --subst-var-by themeName ${themeName} \
+        --subst-var-by amber '${palette.mSecondary}' \
+        --subst-var-by orange '${palette.mPrimary}' \
+        --subst-var-by red '${palette.mError}' \
+        --subst-var-by purple '${term.magenta}' \
+        --subst-var-by blue '${term.blue}' \
+        --subst-var-by teal '${term.cyan}' \
+        --subst-var-by hover '${palette.mHover}' \
+        --subst-var-by sun '${palette.terminal.bright.yellow}'
+
+      wrapProgram $out/bin/roudix-cursor-build \
+        --prefix PATH : ${lib.makeBinPath [
+          coreutils
+          findutils
+          gawk
+          gnused
+          librsvg
+          xcursorgen
+        ]}
+
+      runHook postInstall
+    '';
+
+    meta = {
+      description = "Builds the Roudix cursor theme (Material Cursors, Roudix colours) for a given accent/outline colour";
+      mainProgram = "roudix-cursor-build";
+      platforms = lib.platforms.linux;
+    };
+  };
 in
 stdenvNoCC.mkDerivation {
   pname = "roudix-cursor";
-  inherit (bibata-cursors) version src;
+  version = "0-unstable-2022-08-17";
 
-  nativeBuildInputs = [
-    clickgen
-    imagemagick
-  ];
-
+  dontUnpack = true;
   dontConfigure = true;
 
   buildPhase = ''
     runHook preBuild
 
-    install -dm0755 "bitmaps/${themeName}"
-    cp -r ${bibata-cursors.bitmaps}/Bibata-Modern-Ice/. "bitmaps/${themeName}/"
-    chmod -R u+w "bitmaps/${themeName}"
-
-    # Ice = white fill (#FFFFFF) + black outline (#000000): +level-colors maps
-    # black -> first colour, white -> second colour; anti-aliased edges are
-    # interpolated and the alpha channel is left alone (-channel RGB).
-    magick mogrify \
-      -channel RGB \
-      +level-colors '${outline'},${accent'}' \
-      -type TrueColorAlpha \
-      -define png:color-type=6 \
-      "bitmaps/${themeName}"/*.png
-
-    ctgen configs/normal/x.build.toml \
-      -p x11 \
-      -d "bitmaps/${themeName}" \
-      -n '${themeName}' \
-      -c 'Bibata Modern cursor in the Roudix palette'
+    ${lib.getExe builder} '${accent'}' '${outline'}' "$PWD/${themeName}" '${themeName}'
 
     runHook postBuild
   '';
@@ -77,16 +118,16 @@ stdenvNoCC.mkDerivation {
     runHook preInstall
 
     install -dm0755 "$out/share/icons"
-    cp -r "themes/${themeName}" "$out/share/icons/"
+    cp -r "${themeName}" "$out/share/icons/"
 
     runHook postInstall
   '';
 
-  passthru = { inherit themeName; };
+  passthru = { inherit themeName builder; };
 
   meta = {
-    description = "Bibata Modern cursor recoloured with the Roudix palette";
-    homepage = "https://github.com/ful1e5/Bibata_Cursor";
+    description = "Material Cursors recoloured with the Roudix palette";
+    homepage = "https://github.com/varlesh/material-cursors";
     license = lib.licenses.gpl3Only;
     platforms = lib.platforms.linux;
   };

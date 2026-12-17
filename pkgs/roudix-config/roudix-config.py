@@ -481,11 +481,7 @@ def make_app():
 
         def screen_names(self) -> list[str]:
             ov = get_overrides(self.data)
-            names = list(effective_outputs(self.live(), ov))
-            for n in list_outputs_full():
-                if n not in names:
-                    names.append(n)
-            return names
+            return screen_names(effective_outputs(self.live(), ov), list_outputs_full())
 
         def render_screens(self) -> None:
             t = self.query_one("#screens", DataTable); t.clear()

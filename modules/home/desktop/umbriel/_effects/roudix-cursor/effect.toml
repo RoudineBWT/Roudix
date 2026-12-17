@@ -1,0 +1,32 @@
+# Roudix — cursor effects for Umbriel.
+# Included by _animation.nix when roudix.umbriel.cursorEffect is not "default".
+# Shader paths are relative to THIS file.
+#
+# Umbriel's cursor effect is drawn over the screen and never shades the cursor
+# image itself (docs: "Effects" -> cursor), so the pointer can't be scaled:
+# "shake" draws a growing arrow UNDER the real pointer instead.
+
+# A comet trail that follows the pointer (2 s of path, ~0.9 s visible).
+# Original work for Roudix.
+[effects.preset.roudix-trail]
+kind = "cursor"
+shader = "trail.glsl"
+palette = true
+radius = 24
+
+# Shake Grow by Barrulus (MIT, see LICENSE-Barrulus-MIT.txt): shaking the
+# pointer reveals an arrow that grows with each back-and-forth, up to 18x.
+# The arrow takes the theme's primary accent (palette = true), like the pointer.
+# radius = ceil(35 * kMaxScale) in shake-grow.glsl: raise it with kMaxScale.
+[effects.preset.roudix-shake]
+kind = "cursor"
+shader = "shake-grow.glsl"
+palette = true
+radius = 632
+
+# Both at once (a cursor slot holds a single preset, so they share a shader).
+[effects.preset.roudix-trail-shake]
+kind = "cursor"
+shader = "trail-shake.glsl"
+palette = true
+radius = 632

@@ -213,7 +213,6 @@ in
       # GTK theming
       nwg-look
       adw-gtk3
-      papirus-icon-theme
       papirus-folders
 
       # Qt theming

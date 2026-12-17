@@ -15,6 +15,7 @@
     ./niri/default.nix
     ./gnome/default.nix
     ./kde/default.nix
+    ./cosmic/default.nix
     ./cinnamon/default.nix
     ./hyprland/default.nix
     ./mangowc/default.nix

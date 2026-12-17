@@ -161,7 +161,7 @@ in
     }
     # Games (Steam/Proton, Heroic, Minecraft): games workspace, fullscreen.
     {
-      match.app_id = [ "^steam_app_.*$" "^heroic$" "^Minecraft$" ];
+      match.app_id = [ "^steam_app_.*$" "^com.heroicgameslauncher.hgl$" "^com.mojang.minecraft$" "^EpicGamesLauncher$" ];
       default_output = "DP-1";
       default_workspace = 4;
       default_fullscreen = true;

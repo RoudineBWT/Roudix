@@ -128,7 +128,7 @@ msgid "Made for Roudix, on light tiles"
 msgstr ""
 
 #: roudix-switcher.py
-msgid "Fixed theme, Papirus' own blue accent (default)"
+msgid "Fixed theme, Papirus' own blue accent"
 msgstr ""
 
 #: roudix-switcher.py
@@ -147,6 +147,14 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "Flat, soft-toned set (pkgs.colloid-icon-theme)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Papirus with the Roudix orange folders"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Tela with the Roudix orange folders"
 msgstr ""
 
 #: roudix-switcher.py
@@ -827,6 +835,10 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "Performance (HW decoding, GPU, caches)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Low memory (smaller caches, fewer processes)"
 msgstr ""
 
 #: roudix-switcher.py
@@ -1749,6 +1761,17 @@ msgid ""
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Icon themes to install"
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
+"Installed next to the default one so you can switch between them in your "
+"desktop's own settings (GNOME Tweaks, System Settings, nwg-look...) without "
+"a rebuild. The default theme is always installed."
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Icon theme"
 msgstr ""
 
@@ -2077,6 +2100,12 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid ""
+"Changing the desktop is applied at the next boot only: the new generation is "
+"prepared now, nothing changes until you restart."
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
 "Apply now switches your running session immediately (a few things, like the "
 "desktop/shell, only fully take effect after you log out). Apply at next boot "
 "just prepares the new generation — nothing changes until you restart."
@@ -2276,6 +2305,29 @@ msgid "No issues currently reported."
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Restart now?"
+msgstr ""
+
+#: roudix-switcher.py
+msgid ""
+"The new generation is ready. Restart now to apply your changes, or later — "
+"nothing changes until you restart."
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Later"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Restart Now"
+msgstr ""
+
+#: roudix-switcher.py
+#, python-brace-format
+msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Running"
 msgstr ""
 
@@ -2342,9 +2394,4 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid "✗ Unexpected error: {e}"
-msgstr ""
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr ""

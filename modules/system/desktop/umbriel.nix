@@ -62,6 +62,39 @@ in
       '';
     };
 
+    cursorEffect = lib.mkOption {
+      type = lib.types.enum [ "default" "trail" "shake" "trail-shake" ];
+      default = "default";
+      example = "trail-shake";
+      description = ''
+        Umbriel only. Picks the cursor effect whatever the `effects` setup is
+        (it replaces the setup's own cursor slot; "default" keeps it):
+          "default"     : the cursor effect of the selected setup, if any.
+          "trail"       : a comet trail that follows the pointer.
+          "shake"       : Shake Grow (by Barrulus, MIT): shaking the mouse
+                          reveals an arrow that grows with each back-and-forth
+                          and shrinks away when you stop. It is drawn under the
+                          real pointer, which Umbriel cannot scale.
+          "trail-shake" : both.
+        The trail follows Noctalia's palette (Roudix orange without it); Shake
+        Grow has its own ice/cyan colours (kFill / kAccent in its shader).
+        `disabledEffects = [ "cursor" ]` still switches it off.
+      '';
+    };
+
+    cursorEffectOffInGames = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = ''
+        Umbriel only. While a game is open (Steam/Proton, Heroic, Minecraft, or
+        any window that declares content_type "game") the cursor effect is
+        switched off, and restored when the last game closes. Umbriel has no
+        per-window override for the cursor effect, so a small user service
+        (roudix-cursor-fx-gaming) drives it over IPC. Does nothing when no
+        cursor effect is selected.
+      '';
+    };
+
     disabledEffects = lib.mkOption {
       type = lib.types.listOf (lib.types.enum [
         "border" "window" "screen" "cursor"

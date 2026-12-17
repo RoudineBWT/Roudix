@@ -1121,6 +1121,176 @@ msgstr "Cancelar"
 msgid "Choose"
 msgstr "Elegir"
 
+#: src/roudix_installer/pages/import_group.py
+msgid "invalid repository URL"
+msgstr "URL de repositorio no válida"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
+msgstr ""
+"URL de repositorio no válida (se esperaba una dirección HTTPS: host/"
+"propietario/repo)"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "only https:// repositories can be cloned from here"
+msgstr "aquí solo se pueden clonar repositorios https://"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "do not put a password in the URL — use the access token field"
+msgstr "no pongas una contraseña en la URL: usa el campo del token de acceso"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "invalid branch name"
+msgstr "nombre de rama no válido"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "git is not available on this system"
+msgstr "git no está disponible en este sistema"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "the clone took too long — check the network"
+msgstr "la clonación tardó demasiado: comprueba la red"
+
+#: src/roudix_installer/pages/import_group.py
+msgid ""
+"repository not found, or private — add an access token (read-only is enough)"
+msgstr ""
+"repositorio no encontrado o privado: añade un token de acceso (basta con "
+"solo lectura)"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "cannot reach the server — check the network"
+msgstr "no se puede conectar con el servidor: comprueba la red"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "that branch does not exist in the repository"
+msgstr "esa rama no existe en el repositorio"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "git clone failed"
+msgstr "git clone falló"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "archive: too many files"
+msgstr "archivo comprimido: demasiados archivos"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+msgid "Previous Roudix"
+msgstr "Roudix anterior"
+
+#: src/roudix_installer/pages/import_group.py
+msgid ""
+"Bring back the local.nix and *-custom.nix files of an earlier Roudix — from "
+"a disk or USB stick, from your Git repository, or from a backup archive. "
+"They answer the questions below: only the hardware of this PC is still asked."
+msgstr ""
+"Recupera los archivos local.nix y *-custom.nix de un Roudix anterior: desde "
+"un disco o una memoria USB, desde tu repositorio Git o desde una copia de "
+"seguridad comprimida. Responden a las preguntas de abajo: solo se pregunta "
+"por el hardware de este PC."
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Import my local.nix / *-custom.nix"
+msgstr "Importar mis local.nix / *-custom.nix"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Source"
+msgstr "Origen"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Repository (github.com/you/your-roudix-files)"
+msgstr "Repositorio (github.com/tu-usuario/tus-archivos-roudix)"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Branch (empty = default)"
+msgstr "Rama (vacío = predeterminada)"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Access token — private repository only"
+msgstr "Token de acceso: solo para repositorios privados"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Fetch"
+msgstr "Obtener"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Folder or archive"
+msgstr "Carpeta o archivo comprimido"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Nothing chosen yet"
+msgstr "Nada elegido todavía"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Folder…"
+msgstr "Carpeta…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Archive…"
+msgstr "Archivo comprimido…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Keep the hardware of this PC"
+msgstr "Conservar el hardware de este PC"
+
+#: src/roudix_installer/pages/import_group.py
+msgid ""
+"GPU, CPU, laptop, RGB… are asked below and replace the ones of the old files "
+"(leave on if these files come from another PC)."
+msgstr ""
+"GPU, CPU, portátil, RGB… se preguntan abajo y sustituyen a los de los "
+"archivos antiguos (déjalo activado si estos archivos vienen de otro PC)."
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+msgid "A Git repository (GitHub, GitLab…)"
+msgstr "Un repositorio Git (GitHub, GitLab…)"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "A folder or an archive…"
+msgstr "Una carpeta o un archivo comprimido…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Fetch or choose the files to import first, or turn the import off."
+msgstr ""
+"Obtén o elige primero los archivos que quieres importar, o desactiva la "
+"importación."
+
+#: src/roudix_installer/pages/import_group.py
+#, python-brace-format
+msgid "✓ {count} file(s) will be imported: {names}"
+msgstr "✓ Se importarán {count} archivo(s): {names}"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+#, python-brace-format
+msgid "Also found for another profile (not imported): {hosts}"
+msgstr "También se encontraron para otro perfil (no se importan): {hosts}"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+#, python-brace-format
+msgid "No local.nix / *-custom.nix for “{host}” found there."
+msgstr "No se encontró ahí ningún local.nix / *-custom.nix para «{host}»."
+
+#: src/roudix_installer/pages/import_group.py
+#, python-brace-format
+msgid "Found for: {hosts}"
+msgstr "Encontrados para: {hosts}"
+
+#: src/roudix_installer/pages/import_group.py src/roudix_installer/tui.py
+msgid "Fetching the repository…"
+msgstr "Obteniendo el repositorio…"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Choose the archive"
+msgstr "Elige el archivo comprimido"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Choose the folder"
+msgstr "Elige la carpeta"
+
+#: src/roudix_installer/pages/import_group.py
+msgid "Roudix backup (.tar.gz, .zip)"
+msgstr "Copia de seguridad de Roudix (.tar.gz, .zip)"
+
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
 #: src/roudix_installer/tui.py
 msgid "User"
@@ -1145,6 +1315,7 @@ msgid "Answers pre-filled with the “{hostname}” profile's values."
 msgstr "Respuestas rellenadas con los valores del perfil «{hostname}»."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
 msgid "Hardware"
 msgstr "Hardware"
 
@@ -1552,6 +1723,22 @@ msgstr ""
 msgid "EAC kernel"
 msgstr "Kernel para EAC"
 
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "Hibernation (swap file)"
+msgstr "Hibernación (archivo swap)"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid ""
+"Creates a swap file as big as your RAM to hold the hibernation image. It "
+"takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put "
+"the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and "
+"rebuild."
+msgstr ""
+"Crea un archivo swap tan grande como tu RAM para guardar la imagen de "
+"hibernación. Se hace en dos pasos: tras el reinicio, ejecuta `sudo roudix-"
+"hibernation offset`, pon el número en "
+"roudix.boot.hibernation.swapFile.resumeOffset (local.nix) y reconstruye."
+
 # --- installer terminal wizard (tui.py) ---
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
 msgid "Other systems"
@@ -1942,6 +2129,62 @@ msgstr "La simulación ha fallado"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
+msgid "Import: {path} is not readable — nothing will be imported."
+msgstr "Importación: {path} no se puede leer; no se importará nada."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Import: no local.nix / *-custom.nix for “{host}” found in {path}."
+msgstr ""
+"Importación: no se encontró ningún local.nix / *-custom.nix para «{host}» en "
+"{path}."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Import: {count} file(s) read from {path}:"
+msgstr "Importación: {count} archivo(s) leído(s) desde {path}:"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "✓ imported {rel} (the wizard's version is kept as {rel}.installer.bak)."
+msgstr ""
+"✓ {rel} importado (la versión del asistente se conserva como "
+"{rel}.installer.bak)."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "✓ imported {rel}."
+msgstr "✓ {rel} importado."
+
+#: src/roudix_installer/runner.py
+msgid ""
+"Imported files are used as they are: options removed or renamed since they "
+"were written make the build fail — Simulate checks it first."
+msgstr ""
+"Los archivos importados se usan tal cual: las opciones eliminadas o "
+"renombradas desde que se escribieron hacen fallar la compilación. La "
+"simulación lo comprueba antes."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Warning: could not apply this PC's hardware to {rel}: {err}"
+msgstr "Aviso: no se pudo aplicar el hardware de este PC a {rel}: {err}"
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"✓ hardware of this PC applied to {rel} (GPU, CPU, laptop, RGB, boot disk…)."
+msgstr ""
+"✓ hardware de este PC aplicado a {rel} (GPU, CPU, portátil, RGB, disco de "
+"arranque…)."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "✓ hardware settings of {rel} already match this PC."
+msgstr "✓ los ajustes de hardware de {rel} ya coinciden con este PC."
+
+#: src/roudix_installer/runner.py
+#, python-brace-format
 msgid ""
 "Warning: these options were NOT confirmed in local.nix — review the file "
 "before rebooting: {keys}"
@@ -2196,6 +2439,17 @@ msgstr ""
 "✓ Roudix está construido. Reinicia para arrancarlo; tu sistema anterior "
 "sigue en el menú de arranque."
 
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid ""
+"Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the "
+"number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/"
+"local.nix), then rebuild once more and reboot."
+msgstr ""
+"Hibernación: tras el reinicio, ejecuta `sudo roudix-hibernation offset`, pon "
+"el número en roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/"
+"local.nix), reconstruye una vez más y reinicia."
+
 # --- installer: zram during nixos-install ---
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2378,6 +2632,15 @@ msgid "off"
 msgstr "desactivado"
 
 #: src/roudix_installer/summary_rows.py
+msgid "Hibernation"
+msgstr "Hibernación"
+
+#: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid "swap file ({size} GiB)"
+msgstr "archivo swap ({size} GiB)"
+
+#: src/roudix_installer/summary_rows.py
 msgctxt "summary, Apps row: nothing selected"
 msgid "none"
 msgstr "ninguno"
@@ -2389,6 +2652,22 @@ msgstr "ocultar podcasts"
 #: src/roudix_installer/summary_rows.py
 msgid "no extensions"
 msgstr "sin extensiones"
+
+#: src/roudix_installer/summary_rows.py
+msgid "Imported files"
+msgstr "Archivos importados"
+
+#: src/roudix_installer/summary_rows.py
+#, python-brace-format
+msgid "local.nix, *-custom.nix from {path}"
+msgstr "local.nix, *-custom.nix desde {path}"
+
+#: src/roudix_installer/summary_rows.py
+msgid ""
+"Detected on this PC: it replaces the hardware options of the imported files."
+msgstr ""
+"Detectado en este PC: sustituye las opciones de hardware de los archivos "
+"importados."
 
 #: src/roudix_installer/tui.py
 msgid " or type to filter"
@@ -2464,6 +2743,88 @@ msgid ""
 msgstr ""
 "Particiónalo tú mismo en otra terminal (cfdisk, fdisk, parted…) y pulsa "
 "Intro."
+
+#: src/roudix_installer/tui.py
+#, python-brace-format
+msgid "Repository URL ({example})"
+msgstr "URL del repositorio ({example})"
+
+#: src/roudix_installer/tui.py
+msgid "Branch (Enter = default)"
+msgstr "Rama (Intro = predeterminada)"
+
+#: src/roudix_installer/tui.py
+msgid "Access token — private repository only (Enter to skip)"
+msgstr "Token de acceso: solo para repositorios privados (Intro para omitir)"
+
+#: src/roudix_installer/tui.py
+msgid "Try again?"
+msgstr "¿Volver a intentarlo?"
+
+#: src/roudix_installer/tui.py
+msgid "Path of the backup archive or of the folder"
+msgstr "Ruta de la copia comprimida o de la carpeta"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Bring back the personal files of an earlier Roudix (Git repository or backup "
+"archive)?"
+msgstr ""
+"¿Recuperar los archivos personales de un Roudix anterior (repositorio Git o "
+"copia comprimida)?"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Personal files of an earlier Roudix are gitignored, so a new install would "
+"not have them."
+msgstr ""
+"Los archivos personales de un Roudix anterior están excluidos de Git "
+"(gitignore), así que una instalación nueva no los tendría."
+
+#: src/roudix_installer/tui.py
+msgid "A backup archive or a folder…"
+msgstr "Una copia comprimida o una carpeta…"
+
+#: src/roudix_installer/tui.py
+msgid "Don't import anything"
+msgstr "No importar nada"
+
+#: src/roudix_installer/tui.py
+msgid "Import local.nix / *-custom.nix from"
+msgstr "Importar local.nix / *-custom.nix desde"
+
+#: src/roudix_installer/tui.py
+#, python-brace-format
+msgid "Found: {names}"
+msgstr "Encontrados: {names}"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Keep the hardware of this PC (GPU, CPU, laptop…) instead of the one in the "
+"old files?"
+msgstr ""
+"¿Conservar el hardware de este PC (GPU, CPU, portátil…) en lugar del de los "
+"archivos antiguos?"
+
+#: src/roudix_installer/tui.py
+msgid ""
+"Say yes if these files come from another PC: the hardware questions are "
+"asked below and their answers replace the old ones. Everything else is taken "
+"from your files, as they are."
+msgstr ""
+"Responde que sí si estos archivos vienen de otro PC: las preguntas sobre el "
+"hardware se hacen abajo y sus respuestas sustituyen a las antiguas. Todo lo "
+"demás se toma de tus archivos, tal cual."
+
+#: src/roudix_installer/tui.py
+msgid ""
+"They are copied back as they are, after the wizard's own files (which are "
+"kept as *.installer.bak). The questions your files already answer are "
+"skipped — use Simulate to check the result before installing."
+msgstr ""
+"Se copian tal cual, después de los archivos del propio asistente (que se "
+"conservan como *.installer.bak). Se omiten las preguntas que tus archivos ya "
+"responden; usa la simulación para comprobar el resultado antes de instalar."
 
 #: src/roudix_installer/tui.py
 msgid ""

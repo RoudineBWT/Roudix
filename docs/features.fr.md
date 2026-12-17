@@ -56,7 +56,7 @@
 - La synchronisation de thème en direct Noctalia/DMS (couleurs générées par matugen/DMS, alt-tab, flou) est préservée en ajoutant un `include` à la config générée plutôt qu'en la figeant statiquement
 - Shell moderne Noctalia (v5)
 - xdg-desktop-portal-gnome + gtk (portails screencast + bureau à distance configurés)
-- Curseur Bibata Modern Ice (24 px)
+- Curseur Roudix : Material Cursors aux couleurs de Roudix (24 px)
 - adw-gtk3 + icônes Papirus + Papirus Folders
 - Element Desktop avec gnome-libsecret / kwallet6 (détecté automatiquement selon l'environnement)
 - Agent Polkit GNOME
@@ -67,7 +67,7 @@
 - Compositeur Wayland MangoWC
 - Noctalia / Dux Shell
 - xdg-desktop-portal-gtk
-- Curseur Bibata Modern Ice (24 px)
+- Curseur Roudix : Material Cursors aux couleurs de Roudix (24 px)
 - Agent Polkit GNOME
 - Écran de connexion : Noctalia Greeter avec Noctalia, Greeter DMS (greetd) avec Dux Shell
 - adw-gtk3 + icônes Papirus + Papirus Folders
@@ -90,7 +90,7 @@
 - Compositeur Wayland en tuilage défilant Umbriel — le compositeur natif de Noctalia, fourni via [noctalia-dev/umbriel](https://github.com/noctalia-dev/umbriel) (Noctalia par défaut, Dux Shell/DMS en alternative)
 - Config native en Nix (`programs.umbriel.settings`), découpée par thème (général, apparence, animation, input, layout, sorties, raccourcis, règles) et validée au build (`validateConfig = true`)
 - La synchronisation de thème en direct de Noctalia (couleurs générées par matugen) est préservée via le mécanisme natif `include.files` d'Umbriel, pas de snapshot de couleurs statique
-- Curseur Bibata Modern Ice (24 px)
+- Curseur Roudix : Material Cursors aux couleurs de Roudix (24 px)
 - adw-gtk3 + icônes Papirus + Papirus Folders
 - Coins actifs (vue d'ensemble en amenant la souris dans un coin) et vue d'ensemble des espaces de travail (Mod+O)
 - Support du scratchpad (déplacer/basculer/restaurer une fenêtre flottante à la demande)
@@ -101,7 +101,7 @@
 - Compositeur Wayland en tuilage dynamique Hyprland, lancé via UWSM
 - Noctalia (défaut), Dux Shell ou Caelestia — un seul arbre de config Lua (`dotfiles/hyprland/`), le shell est choisi par `roudix.desktop.shell`
 - xdg-desktop-portal-hyprland + portail gtk
-- Curseur Bibata Modern Ice (24 px)
+- Curseur Roudix : Material Cursors aux couleurs de Roudix (24 px)
 - Agent Polkit GNOME (démarré via un service utilisateur systemd)
 - Démon de fond d'écran awww
 - Captures d'écran via l'outil du shell (Noctalia, DMS ou Caelestia) — 3 raccourcis ; satty est installé pour l'annotation
@@ -115,7 +115,7 @@
 - Débloatage via `environment.gnome.excludePackages`
 - Thème d'icônes Papirus-Roudix (Papirus-Dark avec dossiers aux couleurs de Roudix — voir `roudix.iconTheme`)
 - Thème GTK adw-gtk3-dark (mode sombre par défaut)
-- Curseur Bibata Modern Ice (24 px)
+- Curseur Roudix : Material Cursors aux couleurs de Roudix (24 px)
 - Fond d'écran Roudix (clair/sombre selon le thème système)
 - `color-scheme = prefer-dark` appliqué via dconf
 - Réglages d'extensions (ArcMenu, Dash to Dock, Dash to Panel, Blur My Shell...) pré-configurés via `modules/home/desktop/gnome/_extensions.nix`
@@ -233,7 +233,7 @@ pas encore dans nixpkgs) ou `"geary"` (client léger GNOME) ;
 ## Navigateur
 
 - Liste de navigateurs configurable via l'option `roudix.browsers` (aussi `brave-beta`, `brave-nightly`, `brave-origin*`, `ungoogled-chromium`, `google-chrome`, `microsoft-edge`)
-- Supporte `brave`, `helium` (via Roudix-browser — Helium télécharge lui-même Widevine, à la demande, quand un site a besoin du DRM), `ardia` ou `ardia-nightly` (via Roudix-browser, un seul canal à la fois), `vivaldi` (via Roudix-browser, avec les codecs propriétaires et Widevine), `firefox`, `librewolf`, `chromium`, ou `[]` pour aucun
+- Supporte `brave`, `helium` (via Roudix-browser — Helium télécharge lui-même Widevine, à la demande, quand un site a besoin du DRM), `ardia` ou `ardia-nightly` (via Roudix-browser, un seul canal à la fois), `vivaldi` ou `vivaldi-snapshot` (via Roudix-browser, avec les codecs propriétaires et Widevine ; `vivaldi-snapshot` est le canal snapshot hebdomadaire / nightly et s'installe à côté de `vivaldi`), `firefox`, `librewolf`, `chromium`, ou `[]` pour aucun
 - Zen Browser disponible séparément via `roudix.zen.enable = true` (désactivé par défaut) ; canal sélectionnable via `roudix.zen.variant` — `"twilight"` (défaut) ou `"beta"`
 
 ## Autre

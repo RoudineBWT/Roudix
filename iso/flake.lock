@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796912355,
-        "narHash": "sha256-wqU68YYaaIq4x24qBe3IrlnOwxrB5DPYrHY2gbDIcWs=",
+        "lastModified": 1797255597,
+        "narHash": "sha256-JmALrym7jFLg1smW4prFfy1QQRjbe61HKHvqlVOuNlk=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "e1bafa5eb173b5449fd61e5cb39ec175418fb15e",
+        "rev": "6a4d8dfe4ae5803b9a16c7312cd37376afe2cdcb",
         "type": "github"
       },
       "original": {
@@ -28,11 +28,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796912355,
-        "narHash": "sha256-wqU68YYaaIq4x24qBe3IrlnOwxrB5DPYrHY2gbDIcWs=",
+        "lastModified": 1797255597,
+        "narHash": "sha256-JmALrym7jFLg1smW4prFfy1QQRjbe61HKHvqlVOuNlk=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "e1bafa5eb173b5449fd61e5cb39ec175418fb15e",
+        "rev": "6a4d8dfe4ae5803b9a16c7312cd37376afe2cdcb",
         "type": "github"
       },
       "original": {
@@ -134,11 +134,11 @@
     "roudix-wallpapers": {
       "flake": false,
       "locked": {
-        "lastModified": 1796925154,
-        "narHash": "sha256-ONdwz1Bo5U6TyGWpyJnBAOCcOXYy7qfFH+any8jqqp0=",
+        "lastModified": 1797219120,
+        "narHash": "sha256-fhwzHUV7uw51tY5zeG0oP7e4v2Cxp+zM2czeXEFHb08=",
         "owner": "RoudineBWT",
         "repo": "roudix-wallpapers",
-        "rev": "e5a40641a5a0cd4314e804d99e79a0edcc989556",
+        "rev": "df695c6184a25a357df5a98c4e97aab57fbc0cf8",
         "type": "github"
       },
       "original": {

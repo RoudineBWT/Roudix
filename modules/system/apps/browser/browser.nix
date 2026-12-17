@@ -19,6 +19,8 @@ let
     "ardia-nightly" = { package = pkgs.ardia-nightly;                         command = "ardia";                 extras = []; };
     # From Roudix-browser (codecs and Widevine built in).
     "vivaldi"  = { package = pkgs.vivaldi-stable;                            command = "vivaldi";               extras = []; };
+    # Weekly snapshot (nightly) channel; own binary, profile and .desktop, so it can sit next to "vivaldi".
+    "vivaldi-snapshot" = { package = pkgs.vivaldi-snapshot;                  command = "vivaldi-snapshot";      extras = []; };
     "chromium" = { package = pkgs.chromium;                                  command = "chromium";              extras = []; };
     "firefox"  = { package = pkgs.firefox;                                   command = "firefox";               extras = []; };
     "librewolf"= { package = pkgs.librewolf;                                 command = "librewolf";             extras = []; };
@@ -129,6 +131,21 @@ in {
           Hardware video decoding, WebRender / GPU process, JIT thresholds,
           bigger memory caches (media cache up to 1 GB / 3 GB combined),
           disk cache off, network connection tuning.
+        '';
+      };
+
+      lowMemory = lib.mkOption {
+        type    = lib.types.bool;
+        default = false;
+        description = ''
+          Makes Zen less hungry for RAM, at the cost of some responsiveness:
+          memory cache 256 MiB (instead of 1 GiB), media caches 64 MiB / 512 MiB
+          combined (instead of 1 GiB / 3 GiB), smaller canvas caches, disk
+          cache back on, 4 content processes, 2 pages kept for back/forward.
+          Applied right after `performance` and overrides its cache sizes, so
+          it is meant to be combined with it. To check the gain, compare
+          about:memory before and after with the same tabs open: if it is
+          small, the cause is more likely the uBlock lists or extensions.
         '';
       };
 

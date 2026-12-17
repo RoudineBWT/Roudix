@@ -86,7 +86,16 @@ CHECKED_SUFFIXES = (".nix", ".example", ".svg", ".policy", ".png", ".md")
 # by looking at the tree on disk (generated at build/install time, or a
 # template path pattern rather than a literal one). Add an entry here
 # with a one-line reason if check-path-refs flags a legitimate case.
-ALLOWLIST: set[str] = set()
+ALLOWLIST: set[str] = {
+    # import_local.py: docstring examples of the glob semantics, not real paths.
+    "hosts/*/local.nix",
+    "hosts/a/b/local.nix",
+    # test_import_local.py: fixtures created at runtime in a temp dir (path
+    # traversal tarball member / synthetic files), never expected in the tree.
+    "hosts/roudix/../../evil/local.nix",
+    "modules/home/big-custom.nix",
+    "modules/home/hyprland-custom.nix",
+}
 
 DEFAULT_SCAN_DIRS = ("pkgs", "iso/roudix-installer")
 

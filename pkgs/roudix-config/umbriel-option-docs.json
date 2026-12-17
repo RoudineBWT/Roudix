@@ -1,0 +1,790 @@
+{
+ "generated": "2026-12-15",
+ "umbriel_version": "1.1.0",
+ "options": {
+  "animation.layers.curve": {
+   "d": "Default easing curve.",
+   "u": "https://docs.noctalia.dev/umbriel/animation/#defaults"
+  },
+  "animation.layers.duration_ms": {
+   "d": "Default duration for non-spring curves.",
+   "u": "https://docs.noctalia.dev/umbriel/animation/#defaults"
+  },
+  "animation.layers.enabled": {
+   "d": "Master switch for every transition.",
+   "u": "https://docs.noctalia.dev/umbriel/animation/#defaults"
+  },
+  "animation.windows_drag.coupling": {
+   "d": "Rigidity between neighbouring points; low values make the sheet jelly-like.",
+   "u": "https://docs.noctalia.dev/umbriel/animation/#drag-physics"
+  },
+  "animation.windows_drag.damping": {
+   "d": "How fast the wobble decays; low values keep the sheet springy.",
+   "u": "https://docs.noctalia.dev/umbriel/animation/#drag-physics"
+  },
+  "animation.windows_drag.max_displacement_px": {
+   "d": "Excursion cap in logical pixels.",
+   "u": "https://docs.noctalia.dev/umbriel/animation/#drag-physics"
+  },
+  "animation.windows_drag.pointer_response": {
+   "d": "How far a pointer motion loads the sheet; 0 keeps the window rigid.",
+   "u": "https://docs.noctalia.dev/umbriel/animation/#drag-physics"
+  },
+  "animation.windows_drag.settle_after_pause_s": {
+   "d": "Rendering pause after which the sheet snaps back to rest. Ordinary frames never trigger it at any refresh rate.",
+   "u": "https://docs.noctalia.dev/umbriel/animation/#drag-physics"
+  },
+  "animation.windows_drag.stiffness": {
+   "d": "How strongly each point of the sheet returns to rest.",
+   "u": "https://docs.noctalia.dev/umbriel/animation/#drag-physics"
+  },
+  "appearance.blur.brightness": {
+   "d": "Brightness multiplier from 0.0 to 2.0.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#blur"
+  },
+  "appearance.blur.client_requests": {
+   "d": "Default for honoring client blur requests; window rules can override it.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#blur"
+  },
+  "appearance.blur.contrast": {
+   "d": "Contrast multiplier from 0.0 to 2.0.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#blur"
+  },
+  "appearance.blur.enabled": {
+   "d": "Enable blur rendering.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#blur"
+  },
+  "appearance.blur.noise": {
+   "d": "Noise overlay from 0.0 to 1.0.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#blur"
+  },
+  "appearance.blur.optimized": {
+   "d": "Share one cached background blur across surfaces on an output.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#blur"
+  },
+  "appearance.blur.passes": {
+   "d": "Blur passes from 0 to 8.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#blur"
+  },
+  "appearance.blur.radius": {
+   "d": "Blur radius from 0 to 100.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#blur"
+  },
+  "appearance.blur.saturation": {
+   "d": "Saturation multiplier from 0.0 to 2.0.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#blur"
+  },
+  "appearance.border_width": {
+   "d": "Inner border width in logical pixels.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#windows"
+  },
+  "appearance.corner_radius": {
+   "d": "Radius of the whole decorated window; 0 keeps it square.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#windows"
+  },
+  "appearance.drag_opacity": {
+   "d": "Opacity while dragging a window.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#windows"
+  },
+  "appearance.opaque_fullscreen": {
+   "d": "Draw fullscreen windows over the backdrop and ignore window rule opacity.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#windows"
+  },
+  "appearance.outer_border_width": {
+   "d": "Outer ring width in logical pixels.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#windows"
+  },
+  "appearance.prefer_no_csd": {
+   "d": "Ask applications to leave decorations to Umbriel. The title bar is set separately.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#windows"
+  },
+  "appearance.shadow.enabled": {
+   "d": "Draw shadows behind tiled and floating windows.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#shadow"
+  },
+  "appearance.shadow.offset_x": {
+   "d": "Horizontal offset from -200 to 200.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#shadow"
+  },
+  "appearance.shadow.offset_y": {
+   "d": "Vertical offset from -200 to 200.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#shadow"
+  },
+  "appearance.shadow.softness": {
+   "d": "Blur softness from 0 to 200.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#shadow"
+  },
+  "appearance.tab_bar.corner_radius": {
+   "d": "Slot corner radius; -1 follows corner_radius.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
+  },
+  "appearance.tab_bar.font": {
+   "d": "Title font as a Pango description, such as \"Inter Bold 9\".",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
+  },
+  "appearance.tab_bar.gap": {
+   "d": "Space between the bar and its window, from 0 to 500; -1 follows the layout gap.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
+  },
+  "appearance.tab_bar.height": {
+   "d": "Thickness in logical pixels, from 2 to 400: the bar's height on the top or bottom, its width on the left or right. The group reserves the bar and its gap beside it. Give a side bar with titles room for them, such as 160.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
+  },
+  "appearance.tab_bar.hide_when_single": {
+   "d": "Draw no bar, and reserve no space, while a tab group holds one window. It stays a group, so the next window to join becomes a tab.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
+  },
+  "appearance.tab_bar.max_tabs": {
+   "d": "Slots the bar shows at once, from 0 to 64; 0 shows every tab.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
+  },
+  "appearance.tab_bar.overflow": {
+   "d": "What a bar does with more tabs than max_tabs. \"scroll\" keeps the slots at their size and shows a run of tabs that follows the active one, with a ‹ and a › button at the ends that select the previous and next tab.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
+  },
+  "appearance.tab_bar.padding": {
+   "d": "Space a title keeps from either end of its slot.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
+  },
+  "appearance.tab_bar.position": {
+   "d": "The group edge the bar sits on: \"top\", \"bottom\", \"left\", or \"right\". On the top or bottom the slots sit side by side; on the left or right they stack, a vertical tab list whose titles still read across.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
+  },
+  "appearance.tab_bar.style": {
+   "d": "\"titles\" shows each tab's title in its slot. \"indicator\" draws the slots alone; pair it with a small height for a thin strip.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
+  },
+  "appearance.tab_bar.tab_gap": {
+   "d": "Space between neighbouring slots.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
+  },
+  "appearance.tab_bar.title_align": {
+   "d": "\"left\", \"center\", or \"right\" within the slot.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
+  },
+  "appearance.tab_bar.title_format": {
+   "d": "Slot label. {title}, {app_id}, and {index} (from 1) are replaced; a window without a title shows its app id.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
+  },
+  "appearance.tab_bar.visible": {
+   "d": "Draw bars. false hides the bar of every group that has not shown its own with column-show-tab-bar or column-toggle-tab-bar; the tabs take its space and keep working from the keyboard.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
+  },
+  "appearance.title_bar.button_background": {
+   "d": "Draw colored button backgrounds; false leaves only the symbols.",
+   "u": "https://docs.noctalia.dev/umbriel/title-bars/#settings"
+  },
+  "appearance.title_bar.button_corner_radius": {
+   "d": "Button corner radius, 0 to 100; -1 follows the window's corner_radius. Large values make circles.",
+   "u": "https://docs.noctalia.dev/umbriel/title-bars/#settings"
+  },
+  "appearance.title_bar.button_gap": {
+   "d": "Space between buttons, 0 to 100.",
+   "u": "https://docs.noctalia.dev/umbriel/title-bars/#settings"
+  },
+  "appearance.title_bar.button_glyph": {
+   "d": "When to draw the button symbols: \"always\", \"hover\" (while hovered or pressed), or \"never\".",
+   "u": "https://docs.noctalia.dev/umbriel/title-bars/#settings"
+  },
+  "appearance.title_bar.button_glyph_size": {
+   "d": "Symbol size in logical pixels, 1 to 128; -1 is half the button.",
+   "u": "https://docs.noctalia.dev/umbriel/title-bars/#settings"
+  },
+  "appearance.title_bar.button_glyph_stroke": {
+   "d": "Symbol line width, 0.5 to 16; -1 is a twelfth of the button.",
+   "u": "https://docs.noctalia.dev/umbriel/title-bars/#settings"
+  },
+  "appearance.title_bar.button_padding": {
+   "d": "Space between the buttons and the bar's edge, 0 to 100; -1 matches the space above the buttons.",
+   "u": "https://docs.noctalia.dev/umbriel/title-bars/#settings"
+  },
+  "appearance.title_bar.button_position": {
+   "d": "\"left\" or \"right\".",
+   "u": "https://docs.noctalia.dev/umbriel/title-bars/#settings"
+  },
+  "appearance.title_bar.button_size": {
+   "d": "Button size in logical pixels, 1 to height; -1 derives it from height.",
+   "u": "https://docs.noctalia.dev/umbriel/title-bars/#settings"
+  },
+  "appearance.title_bar.buttons": {
+   "d": "Buttons from the title outward; the last sits at the edge. Each may appear once; [] for none.",
+   "u": "https://docs.noctalia.dev/umbriel/title-bars/#settings"
+  },
+  "appearance.title_bar.font": {
+   "d": "Pango font description.",
+   "u": "https://docs.noctalia.dev/umbriel/title-bars/#settings"
+  },
+  "appearance.title_bar.height": {
+   "d": "Bar height in logical pixels, 16 to 128.",
+   "u": "https://docs.noctalia.dev/umbriel/title-bars/#settings"
+  },
+  "appearance.title_bar.mode": {
+   "d": "See Modes.",
+   "u": "https://docs.noctalia.dev/umbriel/title-bars/#settings"
+  },
+  "appearance.title_bar.title_align": {
+   "d": "\"left\", \"center\", or \"right\". Centered titles move aside only as far as needed to clear the buttons.",
+   "u": "https://docs.noctalia.dev/umbriel/title-bars/#settings"
+  },
+  "colors.accent_primary": {
+   "d": "Titles, key chords, and primary emphasis.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#colors"
+  },
+  "colors.accent_secondary": {
+   "d": "Secondary emphasis and group headings.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#colors"
+  },
+  "colors.backdrop": {
+   "d": "Fullscreen background and RGB color of the opaque emergency lock blank.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#colors"
+  },
+  "colors.background": {
+   "d": "Background for Umbriel panels and banners.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#colors"
+  },
+  "colors.error": {
+   "d": "Error text and confirmation borders.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#colors"
+  },
+  "colors.insert_hint": {
+   "d": "Drop-target preview during dragging.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#colors"
+  },
+  "colors.overview.background_tint": {
+   "d": "Tint over the desktop behind the overview.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#overview-colors"
+  },
+  "colors.overview.badge": {
+   "d": "Shortcut badge color.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#overview-colors"
+  },
+  "colors.overview.workspace_background": {
+   "d": "Background behind each workspace preview.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#overview-colors"
+  },
+  "colors.shadow": {
+   "d": "Window shadow color.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#colors"
+  },
+  "colors.tab_bar.active": {
+   "d": "The active tab's slot in the focused column.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar-colors"
+  },
+  "colors.tab_bar.active_text": {
+   "d": "Its title.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar-colors"
+  },
+  "colors.tab_bar.active_unfocused": {
+   "d": "The active tab's slot in any other column.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar-colors"
+  },
+  "colors.tab_bar.active_unfocused_text": {
+   "d": "Its title.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar-colors"
+  },
+  "colors.tab_bar.background": {
+   "d": "Slots of tabs that are neither active nor urgent.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar-colors"
+  },
+  "colors.tab_bar.text": {
+   "d": "Their titles.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar-colors"
+  },
+  "colors.tab_bar.urgent": {
+   "d": "The slot of a hidden tab that asks for attention.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar-colors"
+  },
+  "colors.tab_bar.urgent_text": {
+   "d": "Its title.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar-colors"
+  },
+  "colors.text_muted": {
+   "d": "Secondary help and status text.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#colors"
+  },
+  "colors.text_primary": {
+   "d": "Primary text.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#colors"
+  },
+  "colors.warning": {
+   "d": "Warning text and borders.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#colors"
+  },
+  "drm.ignored_devices": {
+   "d": "Absolute card or render-node paths. Prefer stable /dev/dri/by-path links.",
+   "u": "https://docs.noctalia.dev/umbriel/configuration/#drm-devices"
+  },
+  "drm.ignored_pci_addresses": {
+   "d": "PCI addresses in domain:bus:slot.function form.",
+   "u": "https://docs.noctalia.dev/umbriel/configuration/#drm-devices"
+  },
+  "effects.border": {
+   "d": "Border preset or pool for the focused window, and for eligible unfocused windows allowed by border_unfocused or a window rule's border_effect_unfocused.",
+   "u": "https://docs.noctalia.dev/umbriel/effects/#settings"
+  },
+  "effects.border_unfocused": {
+   "d": "Draw the border effect on decorated, non-urgent, non-fullscreen windows without focus. Window rules can override this with the boolean border_effect_unfocused.",
+   "u": "https://docs.noctalia.dev/umbriel/effects/#settings"
+  },
+  "effects.cursor": {
+   "d": "Cursor preset or pool, shared across outputs.",
+   "u": "https://docs.noctalia.dev/umbriel/effects/#settings"
+  },
+  "effects.in_capture": {
+   "d": "Include backdrop, window, screen, and cursor effects in screencopy and image-copy captures. Border effects always appear. Raw export-DMA-BUF is not advertised; use screencopy or image-copy clients.",
+   "u": "https://docs.noctalia.dev/umbriel/effects/#settings"
+  },
+  "effects.max_fps": {
+   "d": "Cap, 0 to 240, for frames drawn only because an effect animates. 0 follows each output's refresh rate.",
+   "u": "https://docs.noctalia.dev/umbriel/effects/#settings"
+  },
+  "effects.screen": {
+   "d": "Screen preset or pool applied to every output.",
+   "u": "https://docs.noctalia.dev/umbriel/effects/#settings"
+  },
+  "effects.screen_cast": {
+   "d": "Screen preset or pool that replaces screen on an output while a client captures that output whole, as a portal screen share does. Other outputs keep theirs. It reaches viewers only with in_capture.",
+   "u": "https://docs.noctalia.dev/umbriel/effects/#settings"
+  },
+  "effects.window": {
+   "d": "Window preset or pool applied to every window.",
+   "u": "https://docs.noctalia.dev/umbriel/effects/#settings"
+  },
+  "general.attach_modal_dialogs": {
+   "d": "Attach a modal dialog to its parent, so it follows the parent and holds its input. See Dialogs.",
+   "u": "https://docs.noctalia.dev/umbriel/configuration/#general"
+  },
+  "general.autostart": {
+   "d": "Commands started once with the session. Changes require a restart.",
+   "u": "https://docs.noctalia.dev/umbriel/configuration/#general"
+  },
+  "general.focus_on_activate": {
+   "d": "Let application activation requests focus and reveal their target.",
+   "u": "https://docs.noctalia.dev/umbriel/configuration/#general"
+  },
+  "general.honor_restored_maximize": {
+   "d": "Honor maximize requests an application makes while its window opens, until it acknowledges its opening layout.",
+   "u": "https://docs.noctalia.dev/umbriel/configuration/#general"
+  },
+  "general.mod_key": {
+   "d": "Modifier represented by Mod in keybinds.",
+   "u": "https://docs.noctalia.dev/umbriel/configuration/#general"
+  },
+  "general.nvidia_sync_workaround": {
+   "d": "Wait for GPU completion on composed NVIDIA outputs without explicit synchronization. Applies on reload. See NVIDIA synchronization.",
+   "u": "https://docs.noctalia.dev/umbriel/configuration/#general"
+  },
+  "general.show_cheatsheet": {
+   "d": "Show the keybind cheatsheet when Umbriel starts.",
+   "u": "https://docs.noctalia.dev/umbriel/configuration/#general"
+  },
+  "general.xwayland": {
+   "d": "Start Xwayland lazily for X11 applications. Changes require a restart.",
+   "u": "https://docs.noctalia.dev/umbriel/configuration/#general"
+  },
+  "general.xwayland_native_resolution": {
+   "d": "Show outputs to X11 applications at their physical resolution, so they render sharp on scaled outputs. Changes require a restart.",
+   "u": "https://docs.noctalia.dev/umbriel/configuration/#general"
+  },
+  "general.xwayland_primary_output": {
+   "d": "Connector or monitor identity to publish as the X11 primary monitor. Applies on reload. Empty leaves primary selection unmanaged.",
+   "u": "https://docs.noctalia.dev/umbriel/configuration/#general"
+  },
+  "general.xwayland_xsettings": {
+   "d": "Announce the interface scale and cursor theme to X11 applications through XSETTINGS. Turn it off to run your own XSETTINGS manager, such as xsettingsd. Changes require a restart.",
+   "u": "https://docs.noctalia.dev/umbriel/configuration/#general"
+  },
+  "hot_corners.top_left.action": {
+   "d": "Any action accepted by a keybind.",
+   "u": "https://docs.noctalia.dev/umbriel/keybinds/#hot-corners"
+  },
+  "hot_corners.top_left.delay_ms": {
+   "d": "Delay from 0 to 10000 milliseconds.",
+   "u": "https://docs.noctalia.dev/umbriel/keybinds/#hot-corners"
+  },
+  "hot_corners.top_left.enabled": {
+   "d": "Enable this corner.",
+   "u": "https://docs.noctalia.dev/umbriel/keybinds/#hot-corners"
+  },
+  "input.cursor.follows_focus": {
+   "d": "Move the cursor to the window focused from the keyboard.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#cursor"
+  },
+  "input.cursor.hardware_cursor": {
+   "d": "Use a hardware cursor plane when available.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#cursor"
+  },
+  "input.cursor.hide_on_touch": {
+   "d": "Hide the cursor while using the touchscreen.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#cursor"
+  },
+  "input.cursor.hide_timeout_ms": {
+   "d": "Hide after this many idle milliseconds, up to 3600000; 0 never.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#cursor"
+  },
+  "input.cursor.hide_when_typing": {
+   "d": "Hide the cursor after a non-modifier key press.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#cursor"
+  },
+  "input.cursor.size": {
+   "d": "Cursor size in logical pixels, 1 to 512.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#cursor"
+  },
+  "input.cursor.theme": {
+   "d": "Xcursor theme; empty uses the environment default.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#cursor"
+  },
+  "input.cursor.warp_on_open": {
+   "d": "Move the cursor to a new window that takes focus as it opens.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#cursor"
+  },
+  "input.drag_edge_scroll.delay_ms": {
+   "d": "Time in the zone before scrolling starts, 0 to 10000.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#drag-edge-scroll"
+  },
+  "input.drag_edge_scroll.enabled": {
+   "d": "Turn edge scrolling on or off.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#drag-edge-scroll"
+  },
+  "input.drag_edge_scroll.max_speed": {
+   "d": "Peak speed in logical pixels per second, 1.0 to 100000.0.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#drag-edge-scroll"
+  },
+  "input.drag_edge_scroll.trigger_zone": {
+   "d": "Width of the zone at each end in logical pixels, 1 to 1000.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#drag-edge-scroll"
+  },
+  "input.focus.follows_mouse": {
+   "d": "One of the values above.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#focus-follows-mouse"
+  },
+  "input.focus.follows_mouse_max_scroll": {
+   "d": "How far, in viewport widths, the layout may scroll to reveal a hovered window. 0.0 allows only fully visible windows. Unset means no limit.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#focus-follows-mouse"
+  },
+  "input.focus.hover_raise_delay_ms": {
+   "d": "Milliseconds to stay over a window before raising it, 0 to 10000. Focus still changes immediately. Ignored when hover raising is disabled.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#focus-follows-mouse"
+  },
+  "input.focus.hover_raises": {
+   "d": "Raise the hovered window above its neighbors. false keeps hover to focus only; clicks and keybinds still raise.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#focus-follows-mouse"
+  },
+  "input.focus.refocus_raises": {
+   "d": "Raise the refocused window above its neighbors. Applies on workspace/output switch, layer unfocus, or closing a floating window. false keeps refocus to focus only.",
+   "u": "https://docs.noctalia.dev/umbriel/pointer-and-focus/#focus-follows-mouse"
+  },
+  "input.keyboard.layout": {
+   "d": "XKB layouts, comma-separated for several. Empty uses the system keymap.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#keyboard"
+  },
+  "input.keyboard.model": {
+   "d": "XKB keyboard model.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#keyboard"
+  },
+  "input.keyboard.numlock_toggle": {
+   "d": "Turn NumLock on for the first keyboard.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#keyboard"
+  },
+  "input.keyboard.options": {
+   "d": "XKB options, such as caps:escape or compose:ralt.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#keyboard"
+  },
+  "input.keyboard.repeat_delay": {
+   "d": "Milliseconds before a held key repeats, 0 to 10000.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#keyboard"
+  },
+  "input.keyboard.repeat_rate": {
+   "d": "Key repeats per second, 0 to 1000; 0 disables repeat.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#keyboard"
+  },
+  "input.keyboard.track_layout": {
+   "d": "\"global\" for one layout for the session, or \"window\" to remember the layout per focused window.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#keyboard"
+  },
+  "input.keyboard.variant": {
+   "d": "XKB variants, one per layout.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#keyboard"
+  },
+  "input.mouse.accel_profile": {
+   "d": "\"flat\", \"adaptive\", or a custom libinput curve such as \"custom 0.2 0.0 0.5 1.0 2.0\".",
+   "u": "https://docs.noctalia.dev/umbriel/input/#mouse"
+  },
+  "input.mouse.left_handed": {
+   "d": "Swap the primary and secondary buttons.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#mouse"
+  },
+  "input.mouse.natural_scroll": {
+   "d": "Reverse wheel direction.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#mouse"
+  },
+  "input.mouse.scroll_button": {
+   "d": "Scroll by moving the mouse while this button is held: MouseLeft, MouseRight, MouseMiddle, MouseBack, or MouseForward.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#mouse"
+  },
+  "input.mouse.scroll_button_lock": {
+   "d": "Toggle scroll_button scrolling with a press instead of holding.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#mouse"
+  },
+  "input.mouse.scroll_factor": {
+   "d": "Application wheel scroll multiplier, 0.1 to 10.0, or per axis: { horizontal = 2.0, vertical = 1.5 }.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#mouse"
+  },
+  "input.mouse.sensitivity": {
+   "d": "Pointer speed, -1.0 to 1.0.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#mouse"
+  },
+  "input.tablet.calibration_matrix": {
+   "d": "Pass a six-number calibration matrix to libinput.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#tablet"
+  },
+  "input.tablet.enabled": {
+   "d": "Enable tablet and pad input.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#tablet"
+  },
+  "input.tablet.left_handed": {
+   "d": "Flip the tablet orientation.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#tablet"
+  },
+  "input.tablet.map_to_focused_output": {
+   "d": "Follow the output holding keyboard focus.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#tablet"
+  },
+  "input.tablet.map_to_focused_window": {
+   "d": "Map the tablet area to the focused window.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#tablet"
+  },
+  "input.tablet.map_to_output": {
+   "d": "Confine the tablet to a connector or monitor name.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#tablet"
+  },
+  "input.touch.enabled": {
+   "d": "Enable or disable touch input.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touch"
+  },
+  "input.touch.map_to_output": {
+   "d": "Confine touch input to a connector or monitor name.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touch"
+  },
+  "input.touchpad.accel_profile": {
+   "d": "\"flat\", \"adaptive\", or a custom curve, as for the mouse.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touchpad"
+  },
+  "input.touchpad.click_method": {
+   "d": "\"button_areas\" or \"clickfinger\".",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touchpad"
+  },
+  "input.touchpad.disable_on_external_mouse": {
+   "d": "Ignore the touchpad while an external mouse is connected.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touchpad"
+  },
+  "input.touchpad.disable_while_typing": {
+   "d": "Ignore the touchpad during keyboard input.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touchpad"
+  },
+  "input.touchpad.drag_lock": {
+   "d": "After a tap-and-drag: \"off\", \"timeout\" to end shortly after lifting, or \"sticky\" to hold until the next tap.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touchpad"
+  },
+  "input.touchpad.enabled": {
+   "d": "Enable touchpad input.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touchpad"
+  },
+  "input.touchpad.left_handed": {
+   "d": "Swap the primary and secondary buttons.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touchpad"
+  },
+  "input.touchpad.natural_scroll": {
+   "d": "Reverse scrolling and the content direction of \"workspaces\" swipes.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touchpad"
+  },
+  "input.touchpad.scroll_factor": {
+   "d": "Application scroll multiplier, 0.1 to 10.0, or per axis: { horizontal = 2.0, vertical = 1.5 }.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touchpad"
+  },
+  "input.touchpad.scroll_method": {
+   "d": "\"two_finger\", \"edge\", or \"none\".",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touchpad"
+  },
+  "input.touchpad.sensitivity": {
+   "d": "Pointer speed, -1.0 to 1.0.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touchpad"
+  },
+  "input.touchpad.tap": {
+   "d": "Tap to click.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touchpad"
+  },
+  "input.touchpad.tap_and_drag": {
+   "d": "Keep dragging after a tap when the finger stays down and moves.",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touchpad"
+  },
+  "input.touchpad.tap_button_map": {
+   "d": "Buttons for one-, two-, and three-finger taps: \"left_right_middle\" or \"left_middle_right\".",
+   "u": "https://docs.noctalia.dev/umbriel/input/#touchpad"
+  },
+  "layout.client_maximize": {
+   "d": "What a tiled or stacking window's own maximize button does: \"column\" uses normal layout maximize like window-toggle-maximize, \"edges\" fills the usable area without struts, gaps, or borders like window-toggle-maximize-to-edges.",
+   "u": "https://docs.noctalia.dev/umbriel/layout/#settings-for-every-layout"
+  },
+  "layout.dwindle.new_toward_cursor": {
+   "d": "Place a new window on the half of the focused tile nearer the pointer.",
+   "u": "https://docs.noctalia.dev/umbriel/layout-dwindle/#settings"
+  },
+  "layout.dwindle.preserve_split": {
+   "d": "Keep each split direction fixed after creation.",
+   "u": "https://docs.noctalia.dev/umbriel/layout-dwindle/#settings"
+  },
+  "layout.extent_presets": {
+   "d": "Fractions used by primary and secondary extent cycle actions, in any order; cycling steps by size. Values run 0.1 to 4.0; above 1.0 they apply only to scrolling columns (see Wide columns).",
+   "u": "https://docs.noctalia.dev/umbriel/layout/#settings-for-every-layout"
+  },
+  "layout.gap": {
+   "d": "Gap between windows in logical pixels.",
+   "u": "https://docs.noctalia.dev/umbriel/layout/#settings-for-every-layout"
+  },
+  "layout.master.default_width_fraction": {
+   "d": "Initial master-area fraction.",
+   "u": "https://docs.noctalia.dev/umbriel/layout-master/#settings"
+  },
+  "layout.master.new_becomes_master": {
+   "d": "Give the master slot to each new window.",
+   "u": "https://docs.noctalia.dev/umbriel/layout-master/#settings"
+  },
+  "layout.master.new_on_top": {
+   "d": "Put new stack windows at the top.",
+   "u": "https://docs.noctalia.dev/umbriel/layout-master/#settings"
+  },
+  "layout.master.position": {
+   "d": "Use \"left\", \"right\", or \"center\".",
+   "u": "https://docs.noctalia.dev/umbriel/layout-master/#settings"
+  },
+  "layout.mode": {
+   "d": "Use \"scrolling\", \"dwindle\", \"master\", or \"stacking\".",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces-configuration/#available-fields"
+  },
+  "layout.new_exits_fullscreen": {
+   "d": "Kinds of arriving window that make a fullscreen window on the workspace leave fullscreen. See Leaving fullscreen.",
+   "u": "https://docs.noctalia.dev/umbriel/layout/#settings-for-every-layout"
+  },
+  "layout.scrolling.center_focused": {
+   "d": "Use \"never\", \"always\", or \"on_overflow\" to control focus centering.",
+   "u": "https://docs.noctalia.dev/umbriel/layout-scrolling/#settings"
+  },
+  "layout.scrolling.center_on_overview_select": {
+   "d": "Center the column picked in the overview on close, like column-center, whatever center_focused says.",
+   "u": "https://docs.noctalia.dev/umbriel/layout-scrolling/#settings"
+  },
+  "layout.scrolling.center_underfull_strip": {
+   "d": "Center a strip narrower than the viewport.",
+   "u": "https://docs.noctalia.dev/umbriel/layout-scrolling/#settings"
+  },
+  "layout.scrolling.default_extent_fraction": {
+   "d": "Initial column extent from 0.1 to 4.0 (above 1.0 spans several viewports; see Wide columns). The packaged config uses 0.5.",
+   "u": "https://docs.noctalia.dev/umbriel/layout-scrolling/#settings"
+  },
+  "layout.scrolling.scroll_step": {
+   "d": "Logical pixels the strip moves per layout-scroll-* action, 1 to 1000. Global only. Scrolling inside applications is unaffected.",
+   "u": "https://docs.noctalia.dev/umbriel/layout-scrolling/#settings"
+  },
+  "layout.stacking.drop_zones": {
+   "d": "Enable edge and corner drag previews and placement in stacking; defaults to true.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces-configuration/#available-fields"
+  },
+  "layout.tabs.default_display": {
+   "d": "How new columns and master areas show their windows: \"normal\", or \"tabbed\" to start each as a tab group.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/"
+  },
+  "layout.tabs.middle_click_closes": {
+   "d": "Close a tab with a middle click on its slot.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/"
+  },
+  "layout.tabs.new_tab_position": {
+   "d": "Where a consumed, pulled, or dropped window joins a tab group: \"end\", or \"after_active\" beside the active tab.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/"
+  },
+  "layout.tabs.scroll_switches_tabs": {
+   "d": "Step through tabs with the wheel over the bar.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/"
+  },
+  "layout.tabs.wrap_focus": {
+   "d": "Wrap column-focus-tab-next and column-focus-tab-previous at the ends.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/"
+  },
+  "output": {
+   "d": "Restrict an index rule to a connector or monitor name.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces-configuration/#available-fields"
+  },
+  "overview.background_blur": {
+   "d": "Blur the desktop behind the overview.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces-overview/#settings-and-behavior"
+  },
+  "overview.close_buttons": {
+   "d": "Show a close button on each card.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces-overview/#settings-and-behavior"
+  },
+  "overview.right_button_pan": {
+   "d": "Also navigate the overview with a right-button drag.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces-overview/#settings-and-behavior"
+  },
+  "overview.scroll_factor_horizontal": {
+   "d": "Horizontal gesture and wheel sensitivity.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces-overview/#settings-and-behavior"
+  },
+  "overview.scroll_factor_vertical": {
+   "d": "Vertical gesture and wheel sensitivity.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces-overview/#settings-and-behavior"
+  },
+  "overview.shortcut_keys": {
+   "d": "Preferred keys for shortcut badges.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces-overview/#settings-and-behavior"
+  },
+  "overview.shortcuts": {
+   "d": "Show and accept keyboard shortcut badges.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces-overview/#settings-and-behavior"
+  },
+  "overview.spread.all_outputs": {
+   "d": "Gather windows from every output onto the invoking one. false spreads each output's windows on that output.",
+   "u": "https://docs.noctalia.dev/umbriel/spread-overview/#settings"
+  },
+  "overview.spread.all_workspaces": {
+   "d": "Include every workspace. false includes only the active workspace on each output, with its pinned windows.",
+   "u": "https://docs.noctalia.dev/umbriel/spread-overview/#settings"
+  },
+  "overview.spread.workspace_strip": {
+   "d": "Show a live miniature of each of the output's workspaces along its edge.",
+   "u": "https://docs.noctalia.dev/umbriel/spread-overview/#settings"
+  },
+  "overview.titles": {
+   "d": "Show each window's title along the bottom of its card.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces-overview/#settings-and-behavior"
+  },
+  "overview.workspace_wallpaper": {
+   "d": "Show each output's background inside its workspace previews.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces-overview/#settings-and-behavior"
+  },
+  "overview.zoom": {
+   "d": "Workspace preview scale from 0.1 to 0.75.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces-overview/#settings-and-behavior"
+  },
+  "screencast.disable_dynamic_confirmation": {
+   "d": "Apply set and follow actions immediately without first confirming them. This can expose another window or output after an accidental key press.",
+   "u": "https://docs.noctalia.dev/umbriel/configuration/#screencast"
+  },
+  "workspaces": {
+   "d": "What this output holds; see Workspace setups.",
+   "u": "https://docs.noctalia.dev/umbriel/outputs/#settings"
+  },
+  "workspaces.back_and_forth": {
+   "d": "Selecting the active workspace returns to the previous one.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces/#global-workspace-settings"
+  },
+  "workspaces.cross_output_switch": {
+   "d": "Switching to a named workspace on another monitor: \"focus\" moves focus there; \"pull\" moves the workspace onto the current one.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces/#global-workspace-settings"
+  },
+  "workspaces.empty_above": {
+   "d": "Keep a leading empty workspace on dynamic outputs.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces/#global-workspace-settings"
+  }
+ }
+}

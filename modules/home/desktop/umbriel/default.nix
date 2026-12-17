@@ -40,6 +40,7 @@ in
     ./_output.nix
     ./_binds.nix
     ./_rules.nix
+    ./_cursor-fx-gaming.nix
   ]
   ++ lib.optionals (osConfig.roudix.desktop.type == "umbriel" && isNoctalia) [
     ./_binds-noctalia.nix
@@ -105,7 +106,6 @@ in
 
       nwg-look
       adw-gtk3
-      papirus-icon-theme
       papirus-folders
 
       qt6Packages.qt6ct

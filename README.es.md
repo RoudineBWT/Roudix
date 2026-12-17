@@ -16,7 +16,7 @@
 
 | Vista previa |
 |:---:|
-| <img src="assets/screenshot/preview-slideshow.webp" alt="Presentación de Roudix: Umbriel, GNOME, KDE Plasma, COSMIC y Cinnamon" width="900"/> |
+| <img src="assets/screenshot/preview-slideshow.webp" alt="Presentación de Roudix: Umbriel, GNOME, KDE Plasma, COSMIC, Cinnamon y Xfce" width="900"/> |
 
 <sub>Personalización propia — la tuya se verá distinta según tu configuración 👀</sub><br/>
 <sub>Los compositores Wayland quedan a tu criterio para personalizarlos: Roudix solo incluye la configuración por defecto de Noctalia, Dux Shell y (solo Hyprland) Caelestia.</sub>

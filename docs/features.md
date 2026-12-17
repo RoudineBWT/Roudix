@@ -57,7 +57,7 @@
 - Noctalia/DMS live theme sync (matugen/DMS-generated colors, alt-tab, blur) is preserved by appending an `include` to the generated config rather than baking it in statically
 - Noctalia (v5) modern shell
 - xdg-desktop-portal-gnome + gtk (screencast + remote desktop portals configured)
-- Bibata Modern Ice cursor (24 px)
+- Roudix cursor: Material Cursors in the Roudix colours (24 px)
 - adw-gtk3 + Papirus icons + Papirus Folders
 - Element Desktop with gnome-libsecret / kwallet6 (auto-detected per DE)
 - GNOME Polkit agent
@@ -68,7 +68,7 @@
 - MangoWC Wayland compositor
 - Noctalia / Dux Shell
 - xdg-desktop-portal-gtk
-- Bibata Modern Ice cursor (24 px)
+- Roudix cursor: Material Cursors in the Roudix colours (24 px)
 - GNOME Polkit agent
 - Login screen: Noctalia Greeter with Noctalia, DMS Greeter (greetd) with Dux Shell
 - adw-gtk3 + Papirus icons + Papirus Folders
@@ -90,7 +90,7 @@
 - Umbriel scrollable tiling Wayland compositor — Noctalia's own native compositor, provided via [noctalia-dev/umbriel](https://github.com/noctalia-dev/umbriel) (Noctalia by default, Dux Shell/DMS as an alternative)
 - Config is Nix-native (`programs.umbriel.settings`), split by topic (general, appearance, animation, input, layout, outputs, binds, rules) and validated at build time (`validateConfig = true`)
 - Noctalia's live theme sync (matugen-generated colors) preserved via Umbriel's native `include.files` mechanism, no static color snapshot
-- Bibata Modern Ice cursor (24 px)
+- Roudix cursor: Material Cursors in the Roudix colours (24 px)
 - adw-gtk3 + Papirus icons + Papirus Folders
 - Hot corners (overview on mouse-to-corner) and a workspace overview (Mod+O)
 - Scratchpad support (move/toggle/restore a floating window on demand)
@@ -101,7 +101,7 @@
 - Hyprland dynamic tiling Wayland compositor launched via UWSM
 - Noctalia (default), Dux Shell or Caelestia — one Lua config tree (`dotfiles/hyprland/`), the shell is picked from `roudix.desktop.shell`
 - xdg-desktop-portal-hyprland + gtk portal
-- Bibata Modern Ice cursor (24 px)
+- Roudix cursor: Material Cursors in the Roudix colours (24 px)
 - GNOME Polkit agent (started via systemd user service)
 - awww wallpaper daemon
 - Screenshots through the shell's own tool (Noctalia, DMS or Caelestia) — 3 keybinds; satty is installed for annotation
@@ -115,7 +115,7 @@
 - Bloat removed via `environment.gnome.excludePackages`
 - Papirus-Roudix icon theme (Papirus-Dark with folders in the Roudix colour — see `roudix.iconTheme`)
 - adw-gtk3-dark GTK theme (dark mode by default)
-- Bibata Modern Ice cursor (24 px)
+- Roudix cursor: Material Cursors in the Roudix colours (24 px)
 - Roudix wallpaper (light/dark based on system theme)
 - `color-scheme = prefer-dark` applied via dconf
 - Extension settings (ArcMenu, Dash to Dock, Dash to Panel, Blur My Shell...) pre-configured via `modules/home/desktop/gnome/_extensions.nix`
@@ -232,7 +232,7 @@ Also opt-in (off by default): an office suite via `roudix.office` — `"libreoff
 ## Browser
 
 - Configurable browser list via `roudix.browsers` option
-- Supports `brave` (also `brave-beta`, `brave-nightly`, `brave-origin`, `brave-origin-beta`, `brave-origin-nightly`), `helium` (via Roudix-browser — Helium downloads Widevine itself, on request, when a site needs DRM), `ardia` or `ardia-nightly` (via Roudix-browser, one channel at a time), `vivaldi` (via Roudix-browser, with proprietary codecs and Widevine), `firefox`, `librewolf`, `chromium`, `ungoogled-chromium`, `google-chrome`, `microsoft-edge`, or `[]` for none
+- Supports `brave` (also `brave-beta`, `brave-nightly`, `brave-origin`, `brave-origin-beta`, `brave-origin-nightly`), `helium` (via Roudix-browser — Helium downloads Widevine itself, on request, when a site needs DRM), `ardia` or `ardia-nightly` (via Roudix-browser, one channel at a time), `vivaldi` or `vivaldi-snapshot` (via Roudix-browser, with proprietary codecs and Widevine; `vivaldi-snapshot` is the weekly snapshot / nightly channel and can be installed next to `vivaldi`), `firefox`, `librewolf`, `chromium`, `ungoogled-chromium`, `google-chrome`, `microsoft-edge`, or `[]` for none
 - Zen Browser available separately via `roudix.zen.enable = true` (disabled by default); channel selectable via `roudix.zen.variant` — `"twilight"` (default) or `"beta"`
 
 ## Other

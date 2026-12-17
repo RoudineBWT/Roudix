@@ -51,7 +51,7 @@
 - تُحفَظ مزامنة السمة الحية في Noctalia/DMS (ألوان مولَّدة من matugen/DMS، وalt-tab، والتمويه) بإلحاق `include` بالإعداد المولَّد بدلًا من تثبيتها بشكل ثابت
 - واجهة Noctalia (الإصدار 5) الحديثة
 - xdg-desktop-portal-gnome + gtk (بوابتا تسجيل الشاشة وسطح المكتب البعيد مضبوطتان)
-- مؤشر Bibata Modern Ice (24 بكسل)
+- مؤشر Roudix: Material Cursors بألوان Roudix (24 بكسل)
 - adw-gtk3 + أيقونات Papirus + Papirus Folders
 - Element Desktop مع gnome-libsecret / kwallet6 (يُكتشف تلقائيًا بحسب بيئة سطح المكتب)
 - وكيل Polkit الخاص بـ GNOME
@@ -62,7 +62,7 @@
 - مُركِّب Wayland من نوع MangoWC
 - Noctalia / Dux Shell
 - xdg-desktop-portal-gtk
-- مؤشر Bibata Modern Ice (24 بكسل)
+- مؤشر Roudix: Material Cursors بألوان Roudix (24 بكسل)
 - وكيل Polkit الخاص بـ GNOME
 - مدير العرض Ly
 - adw-gtk3 + أيقونات Papirus + Papirus Folders
@@ -84,7 +84,7 @@
 - Umbriel، مُركِّب Wayland بنظام تبليط قابل للتمرير — هو المُركِّب الأصلي الخاص بـ Noctalia، ويُوفَّر عبر [noctalia-dev/umbriel](https://github.com/noctalia-dev/umbriel) (لـ Noctalia فقط، دون تبديل الواجهة)
 - الإعداد أصيل في Nix (`programs.umbriel.settings`)، مقسَّم بحسب الموضوع (general وappearance وanimation وinput وlayout وoutputs وbinds وrules) ويُتحقق منه وقت البناء (`validateConfig = true`)
 - تُحفَظ مزامنة السمة الحية في Noctalia (ألوان مولَّدة من matugen) عبر آلية `include.files` الأصلية في Umbriel، دون لقطة ألوان ثابتة
-- مؤشر Bibata Modern Ice (24 بكسل)
+- مؤشر Roudix: Material Cursors بألوان Roudix (24 بكسل)
 - adw-gtk3 + أيقونات Papirus + Papirus Folders
 - Hot corners (overview عند تحريك الفأرة إلى الزاوية) ونظرة عامة على مساحات العمل (Mod+O)
 - دعم scratchpad (نقل/تبديل/استعادة نافذة عائمة عند الطلب)
@@ -95,7 +95,7 @@
 - Hyprland، مُركِّب Wayland بتبليط ديناميكي يُشغَّل عبر UWSM
 - واجهة Noctalia الحديثة
 - xdg-desktop-portal-hyprland + بوابة gtk
-- مؤشر Bibata Modern Ice (24 بكسل)
+- مؤشر Roudix: Material Cursors بألوان Roudix (24 بكسل)
 - وكيل Polkit الخاص بـ GNOME (يبدأ عبر خدمة مستخدم في systemd)
 - خدمة خلفيات awww
 - لقطات الشاشة عبر grim + slurp + satty (للتعليق التوضيحي) — 3 اختصارات مفاتيح
@@ -108,7 +108,7 @@
 - إزالة البرمجيات الزائدة عبر `environment.gnome.excludePackages`
 - سمة أيقونات Papirus-Dark
 - سمة GTK من نوع adw-gtk3-dark (الوضع الداكن افتراضيًا)
-- مؤشر Bibata Modern Ice (24 بكسل)
+- مؤشر Roudix: Material Cursors بألوان Roudix (24 بكسل)
 - خلفية Roudix (فاتحة/داكنة بحسب سمة النظام)
 - يُطبَّق `color-scheme = prefer-dark` عبر dconf
 - إعدادات الإضافات (ArcMenu وDash to Dock وDash to Panel وBlur My Shell...) مضبوطة مسبقًا عبر `modules/home/desktop/gnome/_extensions.nix`
