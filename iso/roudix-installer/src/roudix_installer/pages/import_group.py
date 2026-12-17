@@ -23,6 +23,7 @@ from gi.repository import Adw, Gio, GLib, Gtk
 
 from roudix_installer import existing_nixos, import_local
 from roudix_installer.i18n import tr, tr_noop
+from roudix_installer.ui_helpers import dialog_start_folder
 
 # Messages of import_local (English, GTK-free): marked here so they are translated where shown.
 _MESSAGES = (
@@ -257,6 +258,7 @@ class ImportGroup(Gtk.Box):
             filters = Gio.ListStore.new(Gtk.FileFilter)
             filters.append(flt)
             dialog.set_filters(filters)
+        dialog.set_initial_folder(Gio.File.new_for_path(dialog_start_folder()))
         parent = self.get_root()
         done = (lambda d, res: self._picked(d.select_folder_finish(res))) if folder \
             else (lambda d, res: self._picked(d.open_finish(res)))
@@ -264,8 +266,10 @@ class ImportGroup(Gtk.Box):
         def cb(d, res):
             try:
                 done(d, res)
-            except GLib.Error:
-                pass     # cancelled
+            except GLib.Error as exc:
+                if not (exc.matches(Gtk.DialogError.quark(), Gtk.DialogError.DISMISSED)
+                        or exc.matches(Gtk.DialogError.quark(), Gtk.DialogError.CANCELLED)):
+                    self._error(exc.message)
 
         (dialog.select_folder if folder else dialog.open)(parent, None, cb)
 
