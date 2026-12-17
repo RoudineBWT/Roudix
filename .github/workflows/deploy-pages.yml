@@ -50,6 +50,8 @@ jobs:
           cp pkgs/roudix-hw-sync/roudix-hw-sync.svg                      $A/hw-sync.svg
           cp pkgs/roudix-config/io.roudix.config.svg                     $A/config.svg
           cp pkgs/roudix-config/io.roudix.config-light.svg               $A/config-light.svg
+          cp pkgs/roudix-transfer/io.roudix.transfer.svg                 $A/transfer.svg
+          cp pkgs/roudix-transfer/io.roudix.transfer-light.svg           $A/transfer-light.svg
 
       - uses: actions/configure-pages@v5
 

@@ -154,7 +154,6 @@ lib.mkIf isKde {
     kdePackages.kpmcore
     kdePackages.kcalc
     kdePackages.qtwebengine
-    papirus-icon-theme
     capitaine-cursors
     roudix-cursor
     vlc

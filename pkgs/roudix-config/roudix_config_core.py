@@ -835,6 +835,15 @@ def list_outputs_full() -> dict[str, dict]:
     return backend().outputs_runtime()
 
 
+def screen_names(effective: dict, detected: dict) -> list[str]:
+    """Screens to show: only the detected ones, configured ones first. The config may
+    name screens this machine doesn't have (repo defaults, VM, other cabling). If
+    detection returns nothing, fall back to the config so the page isn't empty."""
+    if not detected:
+        return list(effective)
+    return [n for n in effective if n in detected] + [n for n in detected if n not in effective]
+
+
 def nix_parse_check(text: str) -> tuple[bool, str]:
     """(ok, message). Checks the managed block's JSON, then `nix-instantiate --parse`
     (unchecked if nix is absent)."""

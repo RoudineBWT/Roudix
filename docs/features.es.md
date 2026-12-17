@@ -51,7 +51,7 @@
 - La sincronización de tema en vivo de Noctalia/DMS (colores generados por matugen/DMS, alt-tab, blur) se conserva añadiendo un `include` a la configuración generada en lugar de incrustarla de forma estática
 - Shell moderno Noctalia (v5)
 - xdg-desktop-portal-gnome + gtk (portales de screencast y escritorio remoto configurados)
-- Cursor Bibata Modern Ice (24 px)
+- Cursor Roudix: Material Cursors con los colores de Roudix (24 px)
 - adw-gtk3 + iconos Papirus + Papirus Folders
 - Element Desktop con gnome-libsecret / kwallet6 (detectado automáticamente según el entorno de escritorio)
 - Agente Polkit de GNOME
@@ -62,7 +62,7 @@
 - MangoWC, compositor Wayland
 - Noctalia / Dux Shell
 - xdg-desktop-portal-gtk
-- Cursor Bibata Modern Ice (24 px)
+- Cursor Roudix: Material Cursors con los colores de Roudix (24 px)
 - Agente Polkit de GNOME
 - Gestor de inicio de sesión Ly
 - adw-gtk3 + iconos Papirus + Papirus Folders
@@ -84,7 +84,7 @@
 - Umbriel, compositor Wayland de tiling con scroll — el compositor nativo propio de Noctalia, proporcionado mediante [noctalia-dev/umbriel](https://github.com/noctalia-dev/umbriel) (solo con Noctalia, sin cambio de shell)
 - La configuración es nativa de Nix (`programs.umbriel.settings`), dividida por temas (general, appearance, animation, input, layout, outputs, binds, rules) y validada en tiempo de compilación (`validateConfig = true`)
 - La sincronización de tema en vivo de Noctalia (colores generados por matugen) se conserva gracias al mecanismo nativo `include.files` de Umbriel, sin instantánea estática de colores
-- Cursor Bibata Modern Ice (24 px)
+- Cursor Roudix: Material Cursors con los colores de Roudix (24 px)
 - adw-gtk3 + iconos Papirus + Papirus Folders
 - Hot corners (overview al llevar el ratón a la esquina) y una vista general de workspaces (Mod+O)
 - Soporte de scratchpad (mover/alternar/restaurar una ventana flotante bajo demanda)
@@ -95,7 +95,7 @@
 - Hyprland, compositor Wayland de tiling dinámico lanzado mediante UWSM
 - Shell moderno Noctalia
 - xdg-desktop-portal-hyprland + portal gtk
-- Cursor Bibata Modern Ice (24 px)
+- Cursor Roudix: Material Cursors con los colores de Roudix (24 px)
 - Agente Polkit de GNOME (iniciado mediante un servicio de usuario de systemd)
 - Demonio de fondos de pantalla awww
 - Capturas de pantalla con grim + slurp + satty (anotación) — 3 atajos de teclado
@@ -108,7 +108,7 @@
 - Bloatware eliminado mediante `environment.gnome.excludePackages`
 - Tema de iconos Papirus-Dark
 - Tema GTK adw-gtk3-dark (modo oscuro por defecto)
-- Cursor Bibata Modern Ice (24 px)
+- Cursor Roudix: Material Cursors con los colores de Roudix (24 px)
 - Fondo de pantalla de Roudix (claro/oscuro según el tema del sistema)
 - `color-scheme = prefer-dark` aplicado mediante dconf
 - Ajustes de las extensiones (ArcMenu, Dash to Dock, Dash to Panel, Blur My Shell...) preconfigurados mediante `modules/home/desktop/gnome/_extensions.nix`

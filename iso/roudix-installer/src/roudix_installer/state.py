@@ -133,6 +133,23 @@ class InstallState:
     # True = the "Simulate" button on the Summary page: go through every step
     # that can be checked, write nothing to the real system.
     dry_run: bool = False
+    # Reinstalling: bring back local.nix / *-custom.nix of a previous Roudix
+    # (import_local.py). `import_source` = the tree to read them from; they are
+    # copied to a temp dir before anything destructive and written back after
+    # the wizard's own files.
+    import_local: bool = False
+    import_source: str = ""
+    # "dir" | "git" | "archive": only for display / the log (a git clone and an extracted archive
+    # are plain temp directories by the time the runner reads them).
+    import_kind: str = "dir"
+    import_label: str = ""         # what the user picked ("github.com/me/dotfiles", "backup.tar.gz"…)
+    # Temp dir made by the wizard for a git / archive source: removed by the runner once the files
+    # have been copied, or at exit when the install never starts.
+    import_cleanup: str = ""
+    # The files may come from ANOTHER PC: the hardware questions are still asked on this one, and
+    # their answers (GPU, CPU, laptop, RGB, BIOS disk…) win over what the old local.nix says. The
+    # Limine "other systems" file (PARTUUIDs of the old disk) is not imported then either.
+    import_keep_hardware: bool = True
     username: str = "roudine"
     password: str = ""  # plaintext, in-memory only — only the hash is ever written to disk
     hostname: str = "roudix"  # matches hosts/<hostname>/ in the repo AND becomes
@@ -242,6 +259,11 @@ class InstallState:
     secure_boot: bool = False        # roudix.boot.secureBoot.enable — sign the bootloader (Limine with sbctl, systemd-boot with lanzaboote; UEFI only). Keys are created at install, enrolling them in the firmware stays manual
     eac_enable: bool = False         # roudix.boot.eac.enable — separate "NixOS EAC" boot entry for EAC Linux v2 (experimental, Limine only)
     eac_vendor: str = "opensuse"     # roudix.boot.eac.vendor — opensuse | cachyos
+    # Already-installed NixOS only (nothing is partitioned for it): hibernate into a swap FILE
+    # (roudix.boot.hibernation.enable + swapFile.enable/size, written by config_gen.py). Needs a
+    # second rebuild once the file exists (its resume offset) — runner._run_existing says so.
+    hibernation_swapfile: bool = False
+    hibernation_swapfile_gb: int = 0  # swapFile.size in GiB; 0 = the RAM rounded up (swap.hibernation_swap_gb)
     plymouth_theme: str = "roudix"   # roudix.boot.plymouth.theme — roudix | roudix-spin | roudix-gradient | roudix-ember | roudix-panda | roudix-dots | roudix-orbit | roudix-sonar | roudix-light | none (= plymouth.enable false)
     matrix_client: str = "none"      # none | element | cinny
     discord: str = "none"            # roudix.discord — vencord | vanilla | vesktop | none

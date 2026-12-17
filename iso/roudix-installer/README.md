@@ -44,6 +44,7 @@ src/roudix_installer/
   btrfs_patch.py       # adaptation du layout btrfs
   config_gen.py        # InstallState -> bloc roudix.* pour configuration.nix
   existing_nixos.py    # mode « NixOS déjà installé » (sauvegarde /etc/nixos, pré-vérifs)
+  import_local.py      # réinstallation : reprend local.nix / *-custom.nix d'une ancienne Roudix (sans GTK)
   hardware_detect.py   # détection GPU / CPU / VM / écrans / SMBus et référence de la RAM
   host_defaults.py / host_profile.py   # valeurs par défaut et profil d'hôte
   ui_helpers.py
@@ -67,6 +68,35 @@ po/
 - **Sans les fonctionnalités expérimentales de Nix** (`experimental Nix feature 'nix-command' is disabled`) : `nix --extra-experimental-features 'nix-command flakes' run "github:RoudineBWT/Roudix?dir=iso/roudix-installer"` (branche par défaut, pas de `ref=`) ; ajoutez `-- --tui` pour la version terminal.
 - Bouton *Simuler* sur la page de résumé : génère la config dans un dossier temporaire et fait évaluer le système par Nix, sans rien modifier.
 - Voir [Installation](../../docs/installation.fr.md) pour le détail côté utilisateur.
+
+## Réinstaller : récupérer `local.nix` et les `*-custom.nix` (`import_local.py`)
+
+Ces fichiers sont dans le `.gitignore` : un clone neuf ne les a pas, donc une réinstallation (ou une
+conversion d'un NixOS qui tourne déjà sous Roudix) les perdait. L'installeur peut maintenant les reprendre.
+
+| Importé (relatif à la racine du dépôt) | |
+|---|---|
+| `hosts/<hôte>/local.nix`, `hosts/<hôte>/firewall.local.nix` | options système, pare-feu |
+| `modules/home/local.nix`, `modules/home/*-custom.nix` | home-manager, blocs niri / mango / umbriel / hyprland |
+| `modules/system/boot/boot.local.nix` | autres systèmes du menu Limine |
+
+Jamais importés : `hardware-configuration.nix` (propre à la machine, régénéré) et `username.nix` (vient de l'assistant).
+
+- **Où il cherche** : `~/.config/roudix`, `/etc/nixos`, `/mnt/etc/nixos`, `/mnt/home/*/.config/roudix`, et les supports
+  montés (`/run/media`, `/media`, `/mnt/*`). Sur l'ISO, monte l'ancien disque ou la clé **avant** de lancer l'installeur,
+  ou donne le dossier : `roudix-installer --import-from /chemin/vers/roudix`.
+- **Question** : le TUI la pose après l'utilisateur, la GUI affiche un groupe « Ancienne Roudix » sur la page Résumé.
+  Rien n'est demandé s'il n'y a rien à reprendre. Défaut **oui** sur un NixOS existant (l'ancien checkout est déplacé
+  de côté), **non** sur l'ISO (un vieux disque monté est proposé, pas présumé).
+- **Ordre** : les fichiers sont copiés dans un dossier temporaire **avant** tout partitionnement / déplacement
+  (la source peut être sur le disque qui va être effacé), puis écrits **après** `config_gen.write_config()`.
+  La version générée par l'assistant reste à côté en `<fichier>.installer.bak` (ignoré par git via `*.bak`).
+- **Conséquence à connaître** : l'ancien `local.nix` remplace celui des réponses — GPU, CPU, bootloader… viennent donc de
+  l'ancien fichier. Une option supprimée ou renommée depuis fait échouer la construction : *Simuler* évalue le système
+  avec les fichiers importés avant d'installer.
+- **Installation fraîche** : les fichiers importés sont dans le `.gitignore`, donc `git add -A` les saute ; le runner les
+  force avec `git add -f` (`_force_add_files`), sinon le fetcher git de Nix ne les verrait pas.
+- Un fichier est ignoré s'il est un lien symbolique, binaire ou de plus de 1 Mio.
 
 ## Disque : XFS, swap, hibernation
 

@@ -1,0 +1,353 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: roudix-transfer\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 20:00+0100\n"
+"Last-Translator: Roudix\n"
+"Language-Team: Roudix\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: roudix-transfer.py
+msgid "invalid repository URL"
+msgstr "URL de dépôt invalide"
+
+#: roudix-transfer.py
+msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
+msgstr "URL de dépôt invalide (adresse HTTPS attendue : host/owner/repo)"
+
+#: roudix-transfer.py
+msgid "only https:// repositories can be cloned from here"
+msgstr "seuls les dépôts https:// peuvent être clonés d'ici"
+
+#: roudix-transfer.py
+msgid "do not put a password in the URL — use the access token field"
+msgstr ""
+"ne mettez pas de mot de passe dans l'URL — utilisez le champ du jeton d'accès"
+
+#: roudix-transfer.py
+msgid "invalid branch name"
+msgstr "nom de branche invalide"
+
+#: roudix-transfer.py
+msgid "git is not available on this system"
+msgstr "git n'est pas disponible sur ce système"
+
+#: roudix-transfer.py
+msgid "the clone took too long — check the network"
+msgstr "le clonage a pris trop de temps — vérifiez le réseau"
+
+#: roudix-transfer.py
+msgid ""
+"repository not found, or private — add an access token (read-only is enough)"
+msgstr ""
+"dépôt introuvable ou privé — ajoutez un jeton d'accès (lecture seule suffit)"
+
+#: roudix-transfer.py
+msgid "cannot reach the server — check the network"
+msgstr "serveur injoignable — vérifiez le réseau"
+
+#: roudix-transfer.py
+msgid "that branch does not exist in the repository"
+msgstr "cette branche n'existe pas dans le dépôt"
+
+#: roudix-transfer.py
+msgid "git clone failed"
+msgstr "échec du clonage git"
+
+#: roudix-transfer.py
+msgid "archive: too many files"
+msgstr "archive : trop de fichiers"
+
+#: roudix-transfer.py
+msgid "the repository did not answer in time"
+msgstr "le dépôt n'a pas répondu à temps"
+
+#: roudix-transfer.py
+msgid "cannot reach the repository"
+msgstr "dépôt injoignable"
+
+#: roudix-transfer.py
+#, python-brace-format
+msgid "Nothing to save: no local.nix / *-custom.nix found in {path}"
+msgstr "Rien à sauvegarder : aucun local.nix / *-custom.nix trouvé dans {path}"
+
+#: roudix-transfer.py
+msgid ""
+"These files describe your machine and your choices: keep the repository "
+"private."
+msgstr ""
+"Ces fichiers décrivent votre machine et vos choix : gardez le dépôt privé."
+
+#: roudix-transfer.py
+msgid "Rebuild to apply them (the `update` alias, or `nh os switch`)."
+msgstr ""
+"Reconstruisez pour les appliquer (l'alias `update`, ou `nh os switch`)."
+
+#: roudix-transfer.py
+#, python-brace-format
+msgid "Roudix configuration: {path}"
+msgstr "Configuration Roudix : {path}"
+
+#: roudix-transfer.py
+#, python-brace-format
+msgid "✓ {count} file(s) saved: {dest}"
+msgstr "✓ {count} fichier(s) sauvegardé(s) : {dest}"
+
+#: roudix-transfer.py
+#, python-brace-format
+msgid ""
+"Import it from the installer (Options → Previous Roudix), or: roudix-transfer"
+" restore {dest}"
+msgstr ""
+"Importez-la depuis l'installeur (Options → Roudix précédente), ou : roudix-"
+"transfer restore {dest}"
+
+#: roudix-transfer.py
+#, python-brace-format
+msgid "Give the repository: roudix-transfer push {address}"
+msgstr "Indiquez le dépôt : roudix-transfer push {address}"
+
+#: roudix-transfer.py
+msgid "✓ nothing changed since the last backup."
+msgstr "✓ rien n'a changé depuis la dernière sauvegarde."
+
+#: roudix-transfer.py
+#, python-brace-format
+msgid "✓ saved and pushed to {remote}"
+msgstr "✓ sauvegardé et poussé vers {remote}"
+
+#: roudix-transfer.py
+#, python-brace-format
+msgid "Nothing to restore from {source} for the profiles of this system."
+msgstr "Rien à restaurer depuis {source} pour les profils de ce système."
+
+#: roudix-transfer.py
+#, python-brace-format
+msgid "Into {path}:"
+msgstr "Dans {path} :"
+
+#: roudix-transfer.py
+msgid "(replaces yours, kept as .pre-restore.bak)"
+msgstr "(remplace les vôtres, gardés en .pre-restore.bak)"
+
+#: roudix-transfer.py
+msgid "Restore these files? [y/N] "
+msgstr "Restaurer ces fichiers ? [o/N] "
+
+#: roudix-transfer.py
+msgid "Nothing was changed."
+msgstr "Rien n'a été modifié."
+
+#: roudix-transfer.py
+msgid "Not a terminal: add --yes to restore."
+msgstr "Pas de terminal : ajoutez --yes pour restaurer."
+
+#: roudix-transfer.py
+#, python-brace-format
+msgid "✓ {count} file(s) restored."
+msgstr "✓ {count} fichier(s) restauré(s)."
+
+#: roudix-transfer.py
+msgid "Save and restore the personal files of a Roudix."
+msgstr "Sauvegarde et restaure les fichiers personnels d'une Roudix."
+
+#: roudix-transfer.py
+msgid "the Roudix checkout (default: ~/.config/roudix)"
+msgstr "le dossier Roudix (par défaut : ~/.config/roudix)"
+
+#: roudix-transfer.py
+msgid "show what would be saved"
+msgstr "affiche ce qui serait sauvegardé"
+
+#: roudix-transfer.py
+msgid "write an archive (.tar.gz) or a folder (a USB stick)"
+msgstr "écrit une archive (.tar.gz) ou un dossier (une clé USB)"
+
+#: roudix-transfer.py
+msgid "archive file or folder (default: ~/roudix-transfer-<date>.tar.gz)"
+msgstr ""
+"fichier d'archive ou dossier (par défaut : ~/roudix-transfer-<date>.tar.gz)"
+
+#: roudix-transfer.py
+msgid "commit and push into your own Git repository"
+msgstr "commit et push dans votre propre dépôt Git"
+
+#: roudix-transfer.py
+msgid "repository (remembered after the first time)"
+msgstr "dépôt (mémorisé après la première fois)"
+
+#: roudix-transfer.py
+msgid "branch (default: main)"
+msgstr "branche (par défaut : main)"
+
+#: roudix-transfer.py
+msgid "bring the files back from an archive, a folder or a Git URL"
+msgstr "récupère les fichiers depuis une archive, un dossier ou une URL Git"
+
+#: roudix-transfer.py
+msgid "branch to clone"
+msgstr "branche à cloner"
+
+#: roudix-transfer.py
+msgid ""
+"also restore boot.local.nix (other systems of the Limine menu: same PC only)"
+msgstr ""
+"restaure aussi boot.local.nix (autres systèmes du menu Limine : même PC "
+"uniquement)"
+
+#: roudix-transfer.py
+msgid "do not ask"
+msgstr "ne pas demander"
+
+#: roudix-transfer.py
+msgid "Your personal files"
+msgstr "Vos fichiers personnels"
+
+#: roudix-transfer.py
+msgid "Gitignored, so a fresh install or a new PC would not have them."
+msgstr ""
+"Ignorés par git : une nouvelle installation ou un nouveau PC ne les aurait "
+"pas."
+
+#: roudix-transfer.py
+msgid "Save"
+msgstr "Sauvegarder"
+
+#: roudix-transfer.py
+msgid "The Roudix installer reads all of these (Options → Previous Roudix)."
+msgstr "L'installeur Roudix lit tout cela (Options → Roudix précédente)."
+
+#: roudix-transfer.py
+msgid "A single .tar.gz file you can copy anywhere."
+msgstr "Un seul fichier .tar.gz à copier où vous voulez."
+
+#: roudix-transfer.py
+msgid "To an archive"
+msgstr "Dans une archive"
+
+#: roudix-transfer.py
+msgid "Choose…"
+msgstr "Choisir…"
+
+#: roudix-transfer.py
+msgid "To a folder or a USB stick"
+msgstr "Dans un dossier ou sur une clé USB"
+
+#: roudix-transfer.py
+msgid "Creates a roudix-transfer folder inside the one you pick."
+msgstr "Crée un dossier roudix-transfer dans celui que vous choisissez."
+
+#: roudix-transfer.py
+msgid "To your Git repository"
+msgstr "Dans votre dépôt Git"
+
+#: roudix-transfer.py
+msgid ""
+"Works from any PC with network: the installer can clone it, no USB stick "
+"needed. Keep the repository private — it describes your machine and your "
+"choices. Your usual git / SSH setup is used."
+msgstr ""
+"Fonctionne depuis n'importe quel PC avec du réseau : l'installeur peut le "
+"cloner, pas besoin de clé USB. Gardez le dépôt privé — il décrit votre "
+"machine et vos choix. Votre configuration git / SSH habituelle est utilisée."
+
+#: roudix-transfer.py
+#, python-brace-format
+msgid "Repository ({address})"
+msgstr "Dépôt ({address})"
+
+#: roudix-transfer.py
+msgid "Branch"
+msgstr "Branche"
+
+#: roudix-transfer.py
+msgid "Push"
+msgstr "Pousser"
+
+#: roudix-transfer.py
+msgid "Restore on this system"
+msgstr "Restaurer sur ce système"
+
+#: roudix-transfer.py
+msgid ""
+"Puts the files back into your Roudix folder; yours are kept as .pre-"
+"restore.bak. For a brand-new PC use the installer instead: it keeps this PC's"
+" hardware."
+msgstr ""
+"Remet les fichiers dans votre dossier Roudix ; les vôtres sont gardés en "
+".pre-restore.bak. Pour un PC tout neuf, utilisez plutôt l'installeur : il "
+"garde le matériel de ce PC."
+
+#: roudix-transfer.py
+msgid "From an archive"
+msgstr "Depuis une archive"
+
+#: roudix-transfer.py
+msgid "From a folder"
+msgstr "Depuis un dossier"
+
+#: roudix-transfer.py
+msgid "From a Git repository"
+msgstr "Depuis un dépôt Git"
+
+#: roudix-transfer.py
+msgid "Fetch"
+msgstr "Récupérer"
+
+#: roudix-transfer.py
+#, python-brace-format
+msgid "Nothing found in {path}"
+msgstr "Rien trouvé dans {path}"
+
+#: roudix-transfer.py
+msgid "Save the archive"
+msgstr "Enregistrer l'archive"
+
+#: roudix-transfer.py
+msgid "Choose the folder or the USB stick"
+msgstr "Choisir le dossier ou la clé USB"
+
+#: roudix-transfer.py
+msgid "Type the repository first."
+msgstr "Saisissez d'abord le dépôt."
+
+#: roudix-transfer.py
+msgid "✓ saved and pushed."
+msgstr "✓ sauvegardé et poussé."
+
+#: roudix-transfer.py
+msgid "Choose the archive"
+msgstr "Choisir l'archive"
+
+#: roudix-transfer.py
+msgid "Roudix backup (.tar.gz, .zip)"
+msgstr "Sauvegarde Roudix (.tar.gz, .zip)"
+
+#: roudix-transfer.py
+msgid "Choose the folder"
+msgstr "Choisir le dossier"
+
+#: roudix-transfer.py
+msgid "Nothing to restore from there for the profiles of this system."
+msgstr "Rien à restaurer à cet endroit pour les profils de ce système."
+
+#: roudix-transfer.py
+msgid "replaces yours"
+msgstr "remplace les vôtres"
+
+#: roudix-transfer.py
+msgid "Restore these files?"
+msgstr "Restaurer ces fichiers ?"
+
+#: roudix-transfer.py
+msgid "Cancel"
+msgstr "Annuler"
+
+#: roudix-transfer.py
+msgid "Restore"
+msgstr "Restaurer"

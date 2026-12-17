@@ -28,13 +28,25 @@ in
         Description = "Roudix Welcome — écran de bienvenue au démarrage de session";
         After = [ "graphical-session.target" ];
         PartOf = [ "graphical-session.target" ];
-        # Bascule utilisateur, pas géré par systemctl enable/disable : voir
-        # la description de l'option ci-dessus.
-        ConditionPathExists = "!%h/.local/state/roudix-welcome/disabled";
+        # Les deux conditions doivent être vraies (ET logique) :
+        #  1. bascule utilisateur "Afficher au démarrage" (voir l'option ci-dessus),
+        #     pas gérée par systemctl enable/disable ;
+        #  2. pas déjà affiché pendant cette session/ce boot. %t = $XDG_RUNTIME_DIR
+        #     (/run/user/UID), vidé à la fin de la session : le marqueur est donc
+        #     remis à zéro à chaque démarrage, mais survit aux `nh os switch`.
+        ConditionPathExists = [
+          "!%h/.local/state/roudix-welcome/disabled"
+          "!%t/roudix-welcome-shown"
+        ];
+        # Home Manager (sd-switch) redémarre une unité dont le fichier a changé
+        # (ex. nouveau store path de roudixWelcome après un rebuild) : on lui
+        # demande de ne pas toucher à celle-ci.
+        X-SwitchMethod = "keep-old";
       };
 
       Service = {
         Type = "simple";
+        ExecStartPre = "${pkgs.coreutils}/bin/touch %t/roudix-welcome-shown";
         ExecStart = "${roudixWelcome}/bin/roudix-welcome";
         KillMode = "process";
       };

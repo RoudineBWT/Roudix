@@ -69,6 +69,7 @@
   roudix.zen.tweaks.enable = false;    # user.js prefs + policies.json (performance, privacy, debloat) — only used when Zen is enabled
   #   Fine-grained (all default true once tweaks.enable = true):
   #   roudix.zen.tweaks.performance         = true;   # HW decoding, GPU process, caches, network tuning
+  #   roudix.zen.tweaks.lowMemory           = false;  # less ram usage compared to performace
   #   roudix.zen.tweaks.privacy             = true;   # remove Mozilla extras + telemetry, hardening
   #   roudix.zen.tweaks.disableSafeBrowsing = true;   # false = keep Google Safe Browsing
   #   roudix.zen.tweaks.ui                  = true;   # smooth scrolling, masonry
@@ -334,7 +335,8 @@
 
   # ── Misc ──────────────────────────────────────────────────────────────────
   roudix.hosts.gtaFix.enable  = false;     # fix GTA Online to play with your friends but they need to block battleye telemetry in /etc/hosts and if they are on windows in C:\Windows\System32\drivers\etc\hosts
-  # roudix.iconTheme = "tela";
+  # roudix.iconTheme = "tela";                       # default: "roudix". niri/Hyprland/MangoWC/Umbriel: the theme in use (roudix-switcher)
+  # roudix.iconThemeInstall = [ "papirus" "qogir" ]; # every desktop: more themes installed, to pick in the desktop's settings / nwg-look
   # roudix.podman.enable = true;
   # roudix.distrobox.enable = true;
 

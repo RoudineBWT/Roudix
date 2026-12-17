@@ -51,7 +51,7 @@
 - Живая синхронизация темы Noctalia/DMS (цвета, сгенерированные matugen/DMS, alt-tab, размытие) сохраняется за счёт добавления `include` в сгенерированную конфигурацию вместо статического вшивания
 - Современная оболочка Noctalia (v5)
 - xdg-desktop-portal-gnome + gtk (порталы screencast и удалённого рабочего стола настроены)
-- Курсор Bibata Modern Ice (24 px)
+- Курсор Roudix: Material Cursors в цветах Roudix (24 px)
 - adw-gtk3 + значки Papirus + Papirus Folders
 - Element Desktop с gnome-libsecret / kwallet6 (определяется автоматически для каждого окружения рабочего стола)
 - Агент Polkit от GNOME
@@ -62,7 +62,7 @@
 - Композитор Wayland MangoWC
 - Noctalia / Dux Shell
 - xdg-desktop-portal-gtk
-- Курсор Bibata Modern Ice (24 px)
+- Курсор Roudix: Material Cursors в цветах Roudix (24 px)
 - Агент Polkit от GNOME
 - Менеджер входа Ly
 - adw-gtk3 + значки Papirus + Papirus Folders
@@ -84,7 +84,7 @@
 - Umbriel — прокручиваемый тайловый композитор Wayland — собственный нативный композитор Noctalia, поставляется через [noctalia-dev/umbriel](https://github.com/noctalia-dev/umbriel) (только с Noctalia, без смены оболочки)
 - Конфигурация нативная для Nix (`programs.umbriel.settings`), разбита по темам (general, appearance, animation, input, layout, outputs, binds, rules) и проверяется при сборке (`validateConfig = true`)
 - Живая синхронизация темы Noctalia (цвета, сгенерированные matugen) сохраняется через нативный механизм Umbriel `include.files`, без статического снимка цветов
-- Курсор Bibata Modern Ice (24 px)
+- Курсор Roudix: Material Cursors в цветах Roudix (24 px)
 - adw-gtk3 + значки Papirus + Papirus Folders
 - Hot corners (overview при наведении мыши в угол) и обзор рабочих пространств (Mod+O)
 - Поддержка scratchpad (переместить/переключить/восстановить плавающее окно по требованию)
@@ -95,7 +95,7 @@
 - Hyprland — динамический тайловый композитор Wayland, запускается через UWSM
 - Современная оболочка Noctalia
 - xdg-desktop-portal-hyprland + портал gtk
-- Курсор Bibata Modern Ice (24 px)
+- Курсор Roudix: Material Cursors в цветах Roudix (24 px)
 - Агент Polkit от GNOME (запускается как пользовательская служба systemd)
 - Демон обоев awww
 - Скриншоты через grim + slurp + satty (аннотации) — 3 сочетания клавиш
@@ -108,7 +108,7 @@
 - Лишний софт удалён через `environment.gnome.excludePackages`
 - Тема значков Papirus-Dark
 - Тема GTK adw-gtk3-dark (по умолчанию тёмный режим)
-- Курсор Bibata Modern Ice (24 px)
+- Курсор Roudix: Material Cursors в цветах Roudix (24 px)
 - Обои Roudix (светлые/тёмные в зависимости от темы системы)
 - `color-scheme = prefer-dark` применяется через dconf
 - Настройки расширений (ArcMenu, Dash to Dock, Dash to Panel, Blur My Shell...) предварительно заданы через `modules/home/desktop/gnome/_extensions.nix`

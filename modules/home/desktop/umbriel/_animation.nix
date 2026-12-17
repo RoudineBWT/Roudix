@@ -287,7 +287,20 @@ let
            else a3;
     in if off "scratchpad" then stripEffect [ "scratchpad" ] a4 else a4;
 
-  finalEffects = (selected.effects or { }) // offSlots;
+  # roudix.umbriel.cursorEffect: one of the Roudix cursor effects (_effects/
+  # roudix-cursor), whatever the setup is. "default" keeps the setup's own
+  # cursor slot. roudix.umbriel.disabledEffects = [ "cursor" ] still wins.
+  cursorChoice = osConfig.roudix.umbriel.cursorEffect or "default";
+  customCursor = cursorChoice != "default" && !(off "cursor");
+  cursorPresets = {
+    trail = "roudix-trail";
+    shake = "roudix-shake";
+    trail-shake = "roudix-trail-shake";
+  };
+
+  finalEffects = (selected.effects or { })
+    // lib.optionalAttrs customCursor { cursor = cursorPresets.${cursorChoice}; }
+    // offSlots;
 
   # "none": keep the timings/curves but drop every `effect` key, so each event
   # uses Umbriel's built-in animation and no shader file has to be loaded.
@@ -376,7 +389,8 @@ in
   programs.umbriel.settings = {
     # Required includes (effect presets). Noctalia's generated file is in
     # include.optional (see _include-noctalia.nix).
-    include.files = selected.files;
+    include.files = selected.files
+      ++ lib.optional customCursor "${./_effects/roudix-cursor}/effect.toml";
     animation = applyDisabled (lib.recursiveUpdate (if noEffects then stripAllEffects baseAnimation else baseAnimation) selected.animation);
   }
   // lib.optionalAttrs (selected ? appearance) { inherit (selected) appearance; }

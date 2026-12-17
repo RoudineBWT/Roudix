@@ -1,0 +1,587 @@
+{
+ "source": "mangowm/mango",
+ "rev": "b98ae6490ba144688e392ec1fa111a9c46a2f081",
+ "generated": "2026-12-16",
+ "options": {
+  "animation_curve_close": {
+   "kind": "text",
+   "default": "0.08,0.92,0,1"
+  },
+  "animation_curve_focus": {
+   "kind": "text",
+   "default": "0.46,1.0,0.29,1"
+  },
+  "animation_curve_move": {
+   "kind": "text",
+   "default": "0.46,1.0,0.29,1"
+  },
+  "animation_curve_opacity_fade_in": {
+   "kind": "text",
+   "default": "0.46,1.0,0.29,1"
+  },
+  "animation_curve_opacity_fade_out": {
+   "kind": "text",
+   "default": "0.5,0.5,0.5,0.5"
+  },
+  "animation_curve_open": {
+   "kind": "text",
+   "default": "0.46,1.0,0.29,1"
+  },
+  "animation_curve_tag": {
+   "kind": "text",
+   "default": "0.46,1.0,0.29,1"
+  },
+  "animation_curve_workspace_overview_close": {
+   "kind": "text",
+   "default": "0.333333,1.0,0.666667,1.0"
+  },
+  "animation_curve_workspace_overview_move": {
+   "kind": "text",
+   "default": "0.26,0.99,0.26,1.0"
+  },
+  "animation_curve_workspace_overview_open": {
+   "kind": "text",
+   "default": "0.333333,1.0,0.666667,1.0"
+  },
+  "animation_duration_close": {
+   "kind": "int",
+   "default": 800
+  },
+  "animation_duration_focus": {
+   "kind": "int",
+   "default": 0
+  },
+  "animation_duration_move": {
+   "kind": "int",
+   "default": 500
+  },
+  "animation_duration_open": {
+   "kind": "int",
+   "default": 400
+  },
+  "animation_duration_tag": {
+   "kind": "int",
+   "default": 350
+  },
+  "animation_duration_workspace_overview_close": {
+   "kind": "int",
+   "default": 260
+  },
+  "animation_duration_workspace_overview_move": {
+   "kind": "int",
+   "default": 382
+  },
+  "animation_duration_workspace_overview_open": {
+   "kind": "int",
+   "default": 260
+  },
+  "animation_fade_in": {
+   "kind": "bool",
+   "default": true
+  },
+  "animation_fade_out": {
+   "kind": "bool",
+   "default": true
+  },
+  "animation_type_close": {
+   "kind": "choice",
+   "choices": [
+    "slide",
+    "zoom"
+   ],
+   "default": "slide"
+  },
+  "animation_type_open": {
+   "kind": "choice",
+   "choices": [
+    "slide",
+    "zoom"
+   ],
+   "default": "slide"
+  },
+  "animations": {
+   "kind": "bool",
+   "default": true
+  },
+  "axis_bind_apply_timeout": {
+   "kind": "int",
+   "default": 100
+  },
+  "blur": {
+   "kind": "bool",
+   "default": false
+  },
+  "blur_layer": {
+   "kind": "bool",
+   "default": false
+  },
+  "blur_optimized": {
+   "kind": "bool",
+   "default": true
+  },
+  "blur_params_brightness": {
+   "kind": "float",
+   "default": 0.9
+  },
+  "blur_params_contrast": {
+   "kind": "float",
+   "default": 0.9
+  },
+  "blur_params_noise": {
+   "kind": "float",
+   "default": 0.02
+  },
+  "blur_params_num_passes": {
+   "kind": "int",
+   "default": 2
+  },
+  "blur_params_radius": {
+   "kind": "int",
+   "default": 5
+  },
+  "blur_params_saturation": {
+   "kind": "float",
+   "default": 1.2
+  },
+  "border_color": {
+   "kind": "text",
+   "default": "0x444444ff"
+  },
+  "border_px": {
+   "kind": "int",
+   "default": 4
+  },
+  "border_radius": {
+   "kind": "int",
+   "default": 6
+  },
+  "cursor_size": {
+   "kind": "int",
+   "default": 24
+  },
+  "deck_tab_mode": {
+   "kind": "int",
+   "default": 1
+  },
+  "default_master_count": {
+   "kind": "int",
+   "default": 1
+  },
+  "default_master_factor": {
+   "kind": "float",
+   "default": 0.55
+  },
+  "dim_enable": {
+   "kind": "bool",
+   "default": false
+  },
+  "dim_focused_color": {
+   "kind": "text",
+   "default": "0x00000000"
+  },
+  "dim_unfocused_color": {
+   "kind": "text",
+   "default": "0x00000055"
+  },
+  "disable_trackpad": {
+   "kind": "bool",
+   "default": false
+  },
+  "drag_lock": {
+   "kind": "bool",
+   "default": true
+  },
+  "drag_tile_to_tile": {
+   "kind": "bool",
+   "default": true
+  },
+  "drop_color": {
+   "kind": "text",
+   "default": "0x8FBA7C55"
+  },
+  "dwindle_drop_simple_split": {
+   "kind": "bool",
+   "default": true
+  },
+  "dwindle_horizontal_split": {
+   "kind": "bool",
+   "default": true
+  },
+  "dwindle_manual_split": {
+   "kind": "bool",
+   "default": false
+  },
+  "dwindle_preserve_split": {
+   "kind": "bool",
+   "default": false
+  },
+  "dwindle_smart_split": {
+   "kind": "bool",
+   "default": false
+  },
+  "dwindle_vertical_split": {
+   "kind": "bool",
+   "default": true
+  },
+  "edge_scroller_focus_allow_speed": {
+   "kind": "float",
+   "default": 0.0
+  },
+  "edge_scroller_pointer_focus": {
+   "kind": "bool",
+   "default": true
+  },
+  "enable_floating_snap": {
+   "kind": "bool",
+   "default": false
+  },
+  "enable_hotarea": {
+   "kind": "bool",
+   "default": false
+  },
+  "fade_in_begin_opacity": {
+   "kind": "float",
+   "default": 0.5
+  },
+  "fade_out_begin_opacity": {
+   "kind": "float",
+   "default": 0.8
+  },
+  "float_full_to_top": {
+   "kind": "bool",
+   "default": false
+  },
+  "focus_color": {
+   "kind": "text",
+   "default": "0xc9b890ff"
+  },
+  "focus_cross_monitor": {
+   "kind": "bool",
+   "default": false
+  },
+  "focus_cross_tag": {
+   "kind": "bool",
+   "default": false
+  },
+  "focus_direction_only_zone_overlap": {
+   "kind": "int",
+   "default": 1
+  },
+  "focus_on_activate": {
+   "kind": "bool",
+   "default": true
+  },
+  "focused_opacity": {
+   "kind": "float",
+   "default": 1.0
+  },
+  "gap_inner_horizontal": {
+   "kind": "int",
+   "default": 5
+  },
+  "gap_inner_vertical": {
+   "kind": "int",
+   "default": 5
+  },
+  "gap_outer_horizontal": {
+   "kind": "int",
+   "default": 10
+  },
+  "gap_outer_vertical": {
+   "kind": "int",
+   "default": 10
+  },
+  "global_color": {
+   "kind": "text",
+   "default": "0xb153a7ff"
+  },
+  "hotarea_disable_on_fullscreen": {
+   "kind": "bool",
+   "default": true
+  },
+  "hotarea_size": {
+   "kind": "int",
+   "default": 10
+  },
+  "idle_inhibit_ignore_visible": {
+   "kind": "bool",
+   "default": false
+  },
+  "idle_inhibit_when_fullscreen": {
+   "kind": "bool",
+   "default": false
+  },
+  "layer_animations": {
+   "kind": "bool",
+   "default": true
+  },
+  "layer_shadows": {
+   "kind": "bool",
+   "default": false
+  },
+  "maximized_screen_color": {
+   "kind": "text",
+   "default": "0x89aa61ff"
+  },
+  "monocle_no_border": {
+   "kind": "bool",
+   "default": false
+  },
+  "monocle_no_gap": {
+   "kind": "int",
+   "default": 0
+  },
+  "monocle_no_radius": {
+   "kind": "int",
+   "default": 0
+  },
+  "monocle_tab_mode": {
+   "kind": "int",
+   "default": 1
+  },
+  "mouse_natural_scrolling": {
+   "kind": "bool",
+   "default": false
+  },
+  "new_is_master": {
+   "kind": "bool",
+   "default": true
+  },
+  "no_border_when_single": {
+   "kind": "bool",
+   "default": false
+  },
+  "no_radius_when_single": {
+   "kind": "int",
+   "default": 0
+  },
+  "numlock_on": {
+   "kind": "int",
+   "default": 0
+  },
+  "overcircle_center_ratio": {
+   "kind": "float",
+   "default": 0.5
+  },
+  "overlay_color": {
+   "kind": "text",
+   "default": "0x14a57cff"
+  },
+  "overview_gap_inner": {
+   "kind": "int",
+   "default": 5
+  },
+  "overview_gap_outer": {
+   "kind": "int",
+   "default": 30
+  },
+  "repeat_delay": {
+   "kind": "int",
+   "default": 600
+  },
+  "repeat_rate": {
+   "kind": "int",
+   "default": 25
+  },
+  "root_color": {
+   "kind": "text",
+   "default": "0x201b14ff"
+  },
+  "scratchpad_color": {
+   "kind": "text",
+   "default": "0x516c93ff"
+  },
+  "scratchpad_height_ratio": {
+   "kind": "float",
+   "default": 0.9
+  },
+  "scratchpad_width_ratio": {
+   "kind": "float",
+   "default": 0.8
+  },
+  "scroller_default_proportion": {
+   "kind": "float",
+   "default": 0.8
+  },
+  "scroller_default_proportion_single": {
+   "kind": "float",
+   "default": 1.0
+  },
+  "scroller_focus_center": {
+   "kind": "bool",
+   "default": false
+  },
+  "scroller_prefer_center": {
+   "kind": "bool",
+   "default": false
+  },
+  "scroller_proportion_preset": {
+   "kind": "text",
+   "default": "0.5,0.8,1.0"
+  },
+  "scroller_structs": {
+   "kind": "int",
+   "default": 20
+  },
+  "shadow_only_floating": {
+   "kind": "bool",
+   "default": true
+  },
+  "shadows": {
+   "kind": "bool",
+   "default": false
+  },
+  "shadows_blur": {
+   "kind": "int",
+   "default": 15
+  },
+  "shadows_color": {
+   "kind": "text",
+   "default": "0x000000ff"
+  },
+  "shadows_position_x": {
+   "kind": "int",
+   "default": 0
+  },
+  "shadows_position_y": {
+   "kind": "int",
+   "default": 0
+  },
+  "shadows_size": {
+   "kind": "int",
+   "default": 10
+  },
+  "sloppy_focus": {
+   "kind": "bool",
+   "default": true
+  },
+  "smart_gaps": {
+   "kind": "int",
+   "default": 0
+  },
+  "snap_distance": {
+   "kind": "int",
+   "default": 30
+  },
+  "split_color": {
+   "kind": "text",
+   "default": "0xEB441EFF"
+  },
+  "swipe_min_threshold": {
+   "kind": "int",
+   "default": 1
+  },
+  "tag_animation_direction": {
+   "kind": "int",
+   "default": 1
+  },
+  "tag_num": {
+   "kind": "int",
+   "default": 9
+  },
+  "tap_and_drag": {
+   "kind": "bool",
+   "default": true
+  },
+  "tap_to_click": {
+   "kind": "bool",
+   "default": true
+  },
+  "title_message_bar_gap": {
+   "kind": "int",
+   "default": 20
+  },
+  "title_message_bar_height": {
+   "kind": "int",
+   "default": 52
+  },
+  "trackpad_disable_while_typing": {
+   "kind": "bool",
+   "default": true
+  },
+  "trackpad_left_handed": {
+   "kind": "bool",
+   "default": false
+  },
+  "trackpad_middle_button_emulation": {
+   "kind": "bool",
+   "default": false
+  },
+  "trackpad_natural_scrolling": {
+   "kind": "bool",
+   "default": false
+  },
+  "unfocused_opacity": {
+   "kind": "float",
+   "default": 1.0
+  },
+  "urgent_color": {
+   "kind": "text",
+   "default": "0xad401fff"
+  },
+  "warp_cursor": {
+   "kind": "bool",
+   "default": true
+  },
+  "workspace_overview_border_width": {
+   "kind": "int",
+   "default": 2
+  },
+  "workspace_overview_drag_scroll_speed": {
+   "kind": "float",
+   "default": 1.5
+  },
+  "workspace_overview_drag_threshold": {
+   "kind": "int",
+   "default": 5
+  },
+  "workspace_overview_focused_dim_opacity": {
+   "kind": "float",
+   "default": 0.0
+  },
+  "workspace_overview_gap": {
+   "kind": "int",
+   "default": 5
+  },
+  "workspace_overview_occupied_keep_seen_tags": {
+   "kind": "bool",
+   "default": true
+  },
+  "workspace_overview_scroll_decel_gain": {
+   "kind": "float",
+   "default": 0.5
+  },
+  "workspace_overview_scroll_decel_start_interval": {
+   "kind": "int",
+   "default": 50
+  },
+  "workspace_overview_scroll_direction": {
+   "kind": "choice",
+   "choices": [
+    "vertical",
+    "horizontal"
+   ],
+   "default": "vertical"
+  },
+  "workspace_overview_scroll_ratio": {
+   "kind": "float",
+   "default": 0.8
+  },
+  "workspace_overview_unfocused_dim_opacity": {
+   "kind": "float",
+   "default": 0.2
+  },
+  "xkb_rules_layout": {
+   "kind": "text",
+   "default": "us"
+  },
+  "zoom_end_ratio": {
+   "kind": "float",
+   "default": 0.8
+  },
+  "zoom_initial_ratio": {
+   "kind": "float",
+   "default": 0.4
+  }
+ }
+}

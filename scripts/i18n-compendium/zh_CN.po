@@ -1238,3 +1238,918 @@ msgstr ""
 msgid "{label}: only the shortcuts you change or add are stored (✎ = changed by you), the rest keeps following the repo. Deleting or moving a default shortcut freezes the whole table."
 msgstr "{label}：仅保存你修改或添加的快捷键（✎ = 由你修改），其余快捷键继续跟随仓库。删除或移动默认快捷键会冻结整个表。"
 
+
+msgid "invalid repository URL"
+msgstr "无效的仓库 URL"
+
+msgid "invalid repository URL (expected https://host/owner/repo)"
+msgstr "无效的仓库 URL（应为 https://host/owner/repo）"
+
+msgid "only https:// repositories can be cloned from here"
+msgstr "此处只能克隆 https:// 仓库"
+
+msgid "do not put a password in the URL — use the access token field"
+msgstr "请勿在 URL 中填写密码——请使用访问令牌字段"
+
+msgid "invalid branch name"
+msgstr "无效的分支名称"
+
+msgid "git is not available on this system"
+msgstr "此系统上没有 git"
+
+msgid "the clone took too long — check the network"
+msgstr "克隆耗时过长——请检查网络"
+
+msgid "repository not found, or private — add an access token (read-only is enough)"
+msgstr "找不到仓库或仓库为私有——请添加访问令牌（只读即可）"
+
+msgid "cannot reach the server — check the network"
+msgstr "无法连接服务器——请检查网络"
+
+msgid "that branch does not exist in the repository"
+msgstr "仓库中不存在该分支"
+
+msgid "git clone failed"
+msgstr "git clone 失败"
+
+msgid "archive: too many files"
+msgstr "压缩包：文件过多"
+
+msgid "Previous Roudix"
+msgstr "以前的 Roudix"
+
+msgid "Bring back the local.nix and *-custom.nix files of an earlier Roudix — from a disk or USB stick, from your Git repository, or from a backup archive. They answer the questions below: only the hardware of this PC is still asked."
+msgstr "从磁盘或 U 盘、你的 Git 仓库或备份压缩包中找回以前 Roudix 的 local.nix 和 *-custom.nix 文件。它们会回答下面的问题：只需再询问这台电脑的硬件。"
+
+msgid "Import my local.nix / *-custom.nix"
+msgstr "导入我的 local.nix / *-custom.nix"
+
+msgid "Source"
+msgstr "来源"
+
+msgid "Repository (github.com/you/your-roudix-files)"
+msgstr "仓库（github.com/you/your-roudix-files）"
+
+msgid "Branch (empty = default)"
+msgstr "分支（留空 = 默认）"
+
+msgid "Access token — private repository only"
+msgstr "访问令牌——仅限私有仓库"
+
+msgid "Fetch"
+msgstr "获取"
+
+msgid "Folder or archive"
+msgstr "文件夹或压缩包"
+
+msgid "Nothing chosen yet"
+msgstr "尚未选择"
+
+msgid "Folder…"
+msgstr "文件夹…"
+
+msgid "Archive…"
+msgstr "压缩包…"
+
+msgid "Keep the hardware of this PC"
+msgstr "保留这台电脑的硬件设置"
+
+msgid "GPU, CPU, laptop, RGB… are asked below and replace the ones of the old files (leave on if these files come from another PC)."
+msgstr "下面会询问 GPU、CPU、笔记本、RGB 等，并替换旧文件中的设置（如果这些文件来自另一台电脑，请保持开启）。"
+
+msgid "A Git repository (GitHub, GitLab…)"
+msgstr "Git 仓库（GitHub、GitLab…）"
+
+msgid "A folder or an archive…"
+msgstr "文件夹或压缩包…"
+
+msgid "Fetch or choose the files to import first, or turn the import off."
+msgstr "请先获取或选择要导入的文件，或关闭导入。"
+
+msgid "✓ {count} file(s) will be imported: {names}"
+msgstr "✓ 将导入 {count} 个文件：{names}"
+
+msgid "Also found for another profile (not imported): {hosts}"
+msgstr "同时找到其他配置的文件（不导入）：{hosts}"
+
+msgid "No local.nix / *-custom.nix for “{host}” found there."
+msgstr "未在其中找到用于“{host}”的 local.nix / *-custom.nix。"
+
+msgid "Found for: {hosts}"
+msgstr "找到的配置：{hosts}"
+
+msgid "Fetching the repository…"
+msgstr "正在获取仓库…"
+
+msgid "Choose the archive"
+msgstr "选择压缩包"
+
+msgid "Choose the folder"
+msgstr "选择文件夹"
+
+msgid "Roudix backup (.tar.gz, .zip)"
+msgstr "Roudix 备份（.tar.gz、.zip）"
+
+msgid "Import: {path} is not readable — nothing will be imported."
+msgstr "导入：无法读取 {path}——不会导入任何内容。"
+
+msgid "Import: no local.nix / *-custom.nix for “{host}” found in {path}."
+msgstr "导入：在 {path} 中未找到用于“{host}”的 local.nix / *-custom.nix。"
+
+msgid "Import: {count} file(s) read from {path}:"
+msgstr "导入：已从 {path} 读取 {count} 个文件："
+
+msgid "✓ imported {rel} (the wizard's version is kept as {rel}.installer.bak)."
+msgstr "✓ 已导入 {rel}（向导生成的版本保留为 {rel}.installer.bak）。"
+
+msgid "✓ imported {rel}."
+msgstr "✓ 已导入 {rel}。"
+
+msgid "Imported files are used as they are: options removed or renamed since they were written make the build fail — Simulate checks it first."
+msgstr "导入的文件按原样使用：编写之后被删除或重命名的选项会导致构建失败——可先用模拟进行检查。"
+
+msgid "Warning: could not apply this PC's hardware to {rel}: {err}"
+msgstr "警告：无法将这台电脑的硬件设置应用到 {rel}：{err}"
+
+msgid "✓ hardware of this PC applied to {rel} (GPU, CPU, laptop, RGB, boot disk…)."
+msgstr "✓ 已将这台电脑的硬件设置应用到 {rel}（GPU、CPU、笔记本、RGB、启动磁盘…）。"
+
+msgid "✓ hardware settings of {rel} already match this PC."
+msgstr "✓ {rel} 的硬件设置已与这台电脑一致。"
+
+msgid "Imported files"
+msgstr "导入的文件"
+
+msgid "local.nix, *-custom.nix from {path}"
+msgstr "来自 {path} 的 local.nix、*-custom.nix"
+
+msgid "Detected on this PC: it replaces the hardware options of the imported files."
+msgstr "在这台电脑上检测到：将替换导入文件中的硬件选项。"
+
+msgid "Repository URL (https://github.com/you/your-roudix-files)"
+msgstr "仓库 URL（https://github.com/you/your-roudix-files）"
+
+msgid "Branch (Enter = default)"
+msgstr "分支（回车 = 默认）"
+
+msgid "Access token — private repository only (Enter to skip)"
+msgstr "访问令牌——仅限私有仓库（回车跳过）"
+
+msgid "Try again?"
+msgstr "重试吗？"
+
+msgid "Path of the backup archive or of the folder"
+msgstr "备份压缩包或文件夹的路径"
+
+msgid "Bring back the personal files of an earlier Roudix (Git repository or backup archive)?"
+msgstr "是否找回以前 Roudix 的个人文件（Git 仓库或备份压缩包）？"
+
+msgid "Personal files of an earlier Roudix are gitignored, so a new install would not have them."
+msgstr "以前 Roudix 的个人文件被 gitignore 忽略，因此全新安装中不会包含它们。"
+
+msgid "A backup archive or a folder…"
+msgstr "备份压缩包或文件夹…"
+
+msgid "Don't import anything"
+msgstr "不导入任何内容"
+
+msgid "Import local.nix / *-custom.nix from"
+msgstr "从以下来源导入 local.nix / *-custom.nix"
+
+msgid "Found: {names}"
+msgstr "找到：{names}"
+
+msgid "Keep the hardware of this PC (GPU, CPU, laptop…) instead of the one in the old files?"
+msgstr "是否保留这台电脑的硬件设置（GPU、CPU、笔记本…），而不使用旧文件中的设置？"
+
+msgid "Say yes if these files come from another PC: the hardware questions are asked below and their answers replace the old ones. Everything else is taken from your files, as they are."
+msgstr "如果这些文件来自另一台电脑，请选择“是”：下面会询问硬件问题，你的回答将替换旧设置。其他内容均按原样取自你的文件。"
+
+msgid "They are copied back as they are, after the wizard's own files (which are kept as *.installer.bak). The questions your files already answer are skipped — use Simulate to check the result before installing."
+msgstr "它们会在向导自身的文件之后按原样复制（向导的文件保留为 *.installer.bak）。你的文件已回答的问题会被跳过——安装前请用模拟检查结果。"
+
+msgid "Borders, corners, blur and shadows of your windows."
+msgstr "窗口的边框、圆角、模糊和阴影。"
+
+msgid "How windows are placed and sized on screen."
+msgstr "窗口在屏幕上的摆放方式和大小。"
+
+msgid "Movement and transitions."
+msgstr "动态效果与过渡。"
+
+msgid "How the desktop reacts to what you do."
+msgstr "桌面如何响应你的操作。"
+
+msgid "Always"
+msgstr "始终"
+
+msgid "Never"
+msgstr "从不"
+
+msgid "On hover"
+msgstr "悬停时"
+
+msgid "Only when needed"
+msgstr "仅在需要时"
+
+msgid "Adaptive"
+msgstr "自适应"
+
+msgid "Flat"
+msgstr "恒定"
+
+msgid "Dwindle"
+msgstr "Dwindle"
+
+msgid "Scrolling"
+msgstr "滚动"
+
+msgid "Sloppy"
+msgstr "宽松"
+
+msgid "Stacking"
+msgstr "堆叠"
+
+msgid "Changes saved. Rebuild to apply them."
+msgstr "更改已保存。重新构建后生效。"
+
+msgid "Advanced"
+msgstr "高级"
+
+msgid "Desktop"
+msgstr "桌面"
+
+msgid "Search results"
+msgstr "搜索结果"
+
+msgid "These options are for advanced users. Each one says what kind of value it takes; the book icon opens the official documentation. Ctrl+F searches them all."
+msgstr "这些选项面向高级用户。每一项都说明了可接受的值类型；书本图标会打开官方文档。按 Ctrl+F 可搜索全部选项。"
+
+msgid "No matching setting"
+msgstr "没有匹配的设置"
+
+msgid "Try another word."
+msgstr "换个词试试。"
+
+msgid "Only the first results are shown — refine your search."
+msgstr "仅显示前面的结果——请缩小搜索范围。"
+
+msgid "Modified"
+msgstr "已修改"
+
+msgid "Open the documentation"
+msgstr "打开文档"
+
+msgid "Margin between the windows and the screen edges."
+msgstr "窗口与屏幕边缘之间的边距。"
+
+msgid "Thickness of the window borders."
+msgstr "窗口边框的粗细。"
+
+msgid "Roundness of the window corners. 0 gives square corners."
+msgstr "窗口圆角的弧度。0 为直角。"
+
+msgid "Frosted-glass effect behind translucent windows and panels."
+msgstr "半透明窗口和面板背后的毛玻璃效果。"
+
+msgid "More passes look smoother but use more of the graphics card."
+msgstr "次数越多效果越平滑，但显卡占用越高。"
+
+msgid "Strength of the blur."
+msgstr "模糊强度。"
+
+msgid "Soft shadow around windows."
+msgstr "窗口周围的柔和阴影。"
+
+msgid "Asks apps to let the desktop draw their title bars, for a consistent look."
+msgstr "要求应用让桌面绘制标题栏，使外观保持一致。"
+
+msgid "When to show the symbols on the title bar buttons."
+msgstr "何时在标题栏按钮上显示符号。"
+
+msgid "Opacity of windows that don't have focus (1 = fully opaque)."
+msgstr "未获得焦点的窗口的不透明度（1 = 完全不透明）。"
+
+msgid "Opacity of the window that has focus (1 = fully opaque)."
+msgstr "焦点窗口的不透明度（1 = 完全不透明）。"
+
+msgid "How new windows are arranged by default."
+msgstr "新窗口默认的排列方式。"
+
+msgid "Keeps the focused column in the middle of the screen."
+msgstr "让焦点列保持在屏幕中央。"
+
+msgid "Share of the screen a new column takes (0.5 = half)."
+msgstr "新列占屏幕的比例（0.5 = 一半）。"
+
+msgid "Share of the screen the main window takes (0.5 = half)."
+msgstr "主窗口占屏幕的比例（0.5 = 一半）。"
+
+msgid "Share of the screen a new window takes in the scrolling layout (0.5 = half)."
+msgstr "滚动布局中新窗口占屏幕的比例（0.5 = 一半）。"
+
+msgid "Removes gaps and margins when a workspace has a single window."
+msgstr "当工作区只有一个窗口时，去除间隙和边距。"
+
+msgid "Smooth transitions when windows open, close and move."
+msgstr "窗口打开、关闭和移动时的平滑过渡。"
+
+msgid "Fades windows slightly when they lose focus."
+msgstr "窗口失去焦点时略微淡化。"
+
+msgid "Above 1 animations are slower, below 1 they are faster."
+msgstr "大于 1 时动画更慢，小于 1 时更快。"
+
+msgid "Tap the touchpad to click."
+msgstr "轻触触摸板即可点击。"
+
+msgid "Content follows your fingers, like on a phone."
+msgstr "内容跟随手指移动，就像手机一样。"
+
+msgid "Flat: constant pointer speed. Adaptive: faster movements go further."
+msgstr "恒定：指针速度固定。自适应：移动越快，距离越远。"
+
+msgid "Focus moves to the window under the pointer, without clicking."
+msgstr "焦点移到指针下方的窗口，无需点击。"
+
+msgid "Moves the pointer to the window that receives focus."
+msgstr "将指针移到获得焦点的窗口上。"
+
+msgid "Turns Num Lock on when the session starts."
+msgstr "会话启动时开启 Num Lock。"
+
+msgid "How many characters per second a held key repeats."
+msgstr "按住按键时每秒重复的字符数。"
+
+msgid "How long to hold a key before it starts repeating."
+msgstr "按住按键多久后开始重复。"
+
+msgid "Size of the mouse pointer."
+msgstr "鼠标指针的大小。"
+
+msgid "Name of an installed cursor theme, for example Bibata-Modern-Ice."
+msgstr "已安装的光标主题名称，例如 Bibata-Modern-Ice。"
+
+msgid "Switches to a window that asks for attention instead of only flagging it."
+msgstr "切换到请求注意的窗口，而不只是标记它。"
+
+msgid "Selecting the current workspace again goes back to the previous one."
+msgstr "再次选择当前工作区会返回上一个工作区。"
+
+msgid "Shows the list of shortcuts when the session starts."
+msgstr "会话启动时显示快捷键列表。"
+
+msgid "Moving the pointer to the top-left corner opens the overview."
+msgstr "将指针移到左上角会打开概览。"
+
+msgid "Doesn't show the shortcut popup when the session starts."
+msgstr "会话启动时不显示快捷键弹窗。"
+
+msgid "General"
+msgstr "常规"
+
+msgid "Visual effects"
+msgstr "视觉效果"
+
+msgid "Input devices (details)"
+msgstr "输入设备（详细）"
+
+msgid "Layout (details)"
+msgstr "布局（详细）"
+
+msgid "Overview"
+msgstr "概览"
+
+msgid "milliseconds"
+msgstr "毫秒"
+
+msgid "pixels"
+msgstr "像素"
+
+msgid "seconds"
+msgstr "秒"
+
+msgid "percent"
+msgstr "百分比"
+
+msgid "On or off."
+msgstr "开启或关闭。"
+
+msgid "A number in {unit}"
+msgstr "数值（单位：{unit}）"
+
+msgid ", from {lo} to {hi}"
+msgstr "，范围 {lo} 到 {hi}"
+
+msgid "One of: {values}."
+msgstr "可选值：{values}。"
+
+msgid "Text."
+msgstr "文本。"
+
+msgid "Mouse, touchpad, keyboard and cursor."
+msgstr "鼠标、触摸板、键盘和光标。"
+
+msgid "Master and stack"
+msgstr "主窗口与堆叠"
+
+msgid "Search settings…"
+msgstr "搜索设置…"
+
+msgid "Windows and screens"
+msgstr "窗口与屏幕"
+
+msgid "Settings you changed"
+msgstr "你更改过的设置"
+
+msgid "{n} options"
+msgstr "{n} 个选项"
+
+msgid "Nothing to reset on this page."
+msgstr "此页面没有可重置的内容。"
+
+msgid "Space between tiled windows."
+msgstr "平铺窗口之间的间距。"
+
+msgid "Removes the border when a workspace has a single window."
+msgstr "当工作区只有一个窗口时去除边框。"
+
+msgid "Hides the pointer while you type."
+msgstr "打字时隐藏指针。"
+
+msgid "Animations (details)"
+msgstr "动画（详细）"
+
+msgid "Appearance (details)"
+msgstr "外观（详细）"
+
+msgid "Hot corners"
+msgstr "触发角"
+
+msgid "Default: {d}."
+msgstr "默认值：{d}。"
+
+msgid "A number"
+msgstr "数值"
+
+msgid "invalid repository URL (expected host/owner/repo over https://)"
+msgstr "无效的仓库 URL（应为 https:// 协议的 host/owner/repo）"
+
+msgid "Repository URL ({example})"
+msgstr "仓库 URL（{example}）"
+
+msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
+msgstr "无效的仓库 URL（应为 HTTPS 地址：host/owner/repo）"
+
+msgid "Papirus with the Roudix orange folders"
+msgstr "带 Roudix 橙色文件夹的 Papirus"
+
+msgid "Installed next to the default one so you can switch between them in your desktop's own settings (GNOME Tweaks, System Settings, nwg-look...) without a rebuild. The default theme is always installed."
+msgstr "与默认主题一起安装，这样无需重新构建即可在桌面自带的设置（GNOME Tweaks、系统设置、nwg-look...）中切换。默认主题始终会安装。"
+
+msgid "Fixed theme, Papirus' own blue accent"
+msgstr "固定主题，使用 Papirus 自带的蓝色强调色"
+
+msgid "Tela with the Roudix orange folders"
+msgstr "带 Roudix 橙色文件夹的 Tela"
+
+msgid "Icon themes to install"
+msgstr "要安装的图标主题"
+
+msgid "Changing the desktop is applied at the next boot only: the new generation is prepared now, nothing changes until you restart."
+msgstr "更换桌面仅在下次启动时生效：现在准备新的系统版本，重启之前不会有任何变化。"
+
+msgid "The new generation is ready. Restart now to apply your changes, or later — nothing changes until you restart."
+msgstr "新的系统版本已就绪。立即重启以应用更改，或稍后重启——重启之前不会有任何变化。"
+
+msgid "Later"
+msgstr "稍后"
+
+msgid "Restart now?"
+msgstr "现在重启吗？"
+
+msgid "Restart Now"
+msgstr "立即重启"
+
+msgid "Hibernation (swap file)"
+msgstr "休眠（swap 文件）"
+
+msgid "Creates a swap file as big as your RAM to hold the hibernation image. It takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and rebuild."
+msgstr "创建一个与内存（RAM）同样大小的 swap 文件，用来存放休眠映像。需要两步：重启后运行 `sudo roudix-hibernation offset`，把得到的数字填入 roudix.boot.hibernation.swapFile.resumeOffset（local.nix），然后重新构建。"
+
+msgid "Hibernation"
+msgstr "休眠"
+
+msgid "swap file ({size} GiB)"
+msgstr "swap 文件（{size} GiB）"
+
+msgid "Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), then rebuild once more and reboot."
+msgstr "休眠：重启后运行 `sudo roudix-hibernation offset`，把得到的数字填入 roudix.boot.hibernation.swapFile.resumeOffset（hosts/{hostname}/local.nix），再重新构建一次并重启。"
+
+msgid "Button areas"
+msgstr "按键区域"
+
+msgid "Number of fingers"
+msgstr "手指数量"
+
+msgid "No scrolling"
+msgstr "不滚动"
+
+msgid "Two fingers"
+msgstr "双指"
+
+msgid "Along the edge"
+msgstr "沿边缘"
+
+msgid "With a button held"
+msgstr "按住按键时"
+
+msgid "Left, middle, right"
+msgstr "左键、中键、右键"
+
+msgid "Left, right, middle"
+msgstr "左键、右键、中键"
+
+msgid "Normal"
+msgstr "常规"
+
+msgid "Slide"
+msgstr "滑动"
+
+msgid "Tabbed"
+msgstr "标签页"
+
+msgid "Zoom"
+msgstr "缩放"
+
+msgid "Horizontal"
+msgstr "水平"
+
+msgid "Vertical"
+msgstr "垂直"
+
+msgid "Not set in your config: the default applies."
+msgstr "配置中未设置：使用默认值。"
+
+msgid "Thickness of the ring drawn around the focused window."
+msgstr "焦点窗口周围所绘圆环的粗细。"
+
+msgid "Centers the column when it is the only one on the workspace."
+msgstr "当工作区只有一列时将其居中。"
+
+msgid "Ignores the touchpad while you type."
+msgstr "打字时忽略触摸板。"
+
+msgid "Touchpad pointer speed, from -1 (slowest) to 1 (fastest)."
+msgstr "触摸板指针速度，从 -1（最慢）到 1（最快）。"
+
+msgid "Size of the window shadows."
+msgstr "窗口阴影的大小。"
+
+msgid "Square corners when a workspace has a single window."
+msgstr "工作区只有一个窗口时使用直角。"
+
+msgid "New windows become the main window instead of joining the stack."
+msgstr "新窗口成为主窗口，而不是加入堆叠。"
+
+msgid "How long the window opening animation lasts, in milliseconds."
+msgstr "窗口打开动画的时长（毫秒）。"
+
+msgid "How long the window closing animation lasts, in milliseconds."
+msgstr "窗口关闭动画的时长（毫秒）。"
+
+msgid "How long the animation when a window moves lasts, in milliseconds."
+msgstr "窗口移动动画的时长（毫秒）。"
+
+msgid ""
+"How long the animation when you switch workspace lasts, in milliseconds."
+msgstr "切换工作区动画的时长（毫秒）。"
+
+msgid "Style of the window opening and closing animation."
+msgstr "窗口打开和关闭动画的样式。"
+
+msgid "Natural scrolling for the mouse wheel."
+msgstr "鼠标滚轮使用自然滚动。"
+
+msgid "Focuses a window that asks for attention."
+msgstr "聚焦请求注意的窗口。"
+
+msgid "Lets focus moves by direction go to another monitor."
+msgstr "允许按方向移动焦点时切换到另一台显示器。"
+
+msgid "Keeps the screen on while a window is fullscreen."
+msgstr "窗口全屏时保持屏幕常亮。"
+
+msgid "Floating windows snap to the screen edges and to other windows."
+msgstr "浮动窗口吸附到屏幕边缘和其他窗口。"
+
+msgid "How close (in pixels) a floating window must get to snap."
+msgstr "浮动窗口靠近到多少像素时吸附。"
+
+msgid "Keyboard"
+msgstr "键盘"
+
+msgid "Mouse"
+msgstr "鼠标"
+
+msgid "Touchpad"
+msgstr "触摸板"
+
+msgid "Trackball"
+msgstr "轨迹球"
+
+msgid "Trackpoint"
+msgstr "指点杆"
+
+msgid "Drawing tablet"
+msgstr "数位板"
+
+msgid "Touchscreen"
+msgstr "触摸屏"
+
+msgid "Cursor"
+msgstr "光标"
+
+msgid "Clipboard"
+msgstr "剪贴板"
+
+msgid "Gestures"
+msgstr "手势"
+
+msgid "Shortcut popup"
+msgstr "快捷键弹窗"
+
+msgid "Config notification"
+msgstr "配置通知"
+
+msgid "Recent windows"
+msgstr "最近的窗口"
+
+msgid "Screenshots"
+msgstr "截图"
+
+msgid "Overview and hot corner"
+msgstr "概览与触发角"
+
+msgid "Colors"
+msgstr "颜色"
+
+msgid "Focus and floating windows"
+msgstr "焦点与浮动窗口"
+
+msgid "Other options"
+msgstr "其他选项"
+
+msgid "Ignores the touchpad while you use the trackpoint."
+msgstr "使用指点杆时忽略触摸板。"
+
+msgid "Turns the touchpad off while an external mouse is connected."
+msgstr "连接外接鼠标时关闭触摸板。"
+
+msgid "Pressing the left and right buttons together acts as a middle click."
+msgstr "同时按下左键和右键相当于中键单击。"
+
+msgid "Tap, then drag, to move things."
+msgstr "轻触后拖动即可移动内容。"
+
+msgid "Keeps a tap-drag going for a moment after you lift your finger."
+msgstr "抬起手指后，轻触拖动仍会保持片刻。"
+
+msgid "Swaps the left and right buttons."
+msgstr "交换左键和右键。"
+
+msgid "Flat: constant speed. Adaptive: faster movements go further."
+msgstr "平直：速度恒定。自适应：移动越快，指针走得越远。"
+
+msgid ""
+"How a click is read: by areas at the bottom of the touchpad, or by the "
+"number of fingers."
+msgstr "点击的识别方式：按触摸板底部区域，或按手指数量。"
+
+msgid ""
+"How the touchpad scrolls: with two fingers, along the edge, or with a button"
+" held."
+msgstr "触摸板的滚动方式：双指、沿边缘，或按住按键时。"
+
+msgid "Which button a tap with one, two or three fingers gives."
+msgstr "用一指、两指或三指轻触时触发哪个按键。"
+
+msgid "Mouse pointer speed, from -1 (slowest) to 1 (fastest)."
+msgstr "鼠标指针速度，从 -1（最慢）到 1（最快）。"
+
+msgid "Natural scrolling for the trackpoint."
+msgstr "指点杆使用自然滚动。"
+
+msgid "Thickness of the border drawn around windows."
+msgstr "窗口边框的粗细。"
+
+msgid "Keeps an empty workspace above the first one."
+msgstr "在第一个工作区上方保留一个空工作区。"
+
+msgid ""
+"How columns show their windows by default: stacked normally, or as tabs."
+msgstr "列默认如何显示窗口：正常堆叠或标签页。"
+
+msgid "Hides the pointer after this many milliseconds without moving."
+msgstr "指针静止达到此毫秒数后隐藏。"
+
+msgid "Hides the actions that have no shortcut from the shortcut popup."
+msgstr "在快捷键弹窗中隐藏没有快捷键的操作。"
+
+msgid "Turns off the primary (middle-click) clipboard."
+msgstr "关闭主选区剪贴板（中键粘贴）。"
+
+msgid "Doesn't show a notification when the config fails to load."
+msgstr "配置加载失败时不显示通知。"
+
+msgid "How far the overview zooms the workspaces out."
+msgstr "概览中工作区缩小的程度。"
+
+msgid "Also blurs what is behind panels and menus."
+msgstr "同时模糊面板和菜单后面的内容。"
+
+msgid "Caches the blurred background to use less of the graphics card."
+msgstr "缓存模糊背景以减少显卡占用。"
+
+msgid "Amount of noise added to the blurred background."
+msgstr "添加到模糊背景的噪点量。"
+
+msgid "Brightness applied to the blurred background."
+msgstr "应用于模糊背景的亮度。"
+
+msgid "Contrast applied to the blurred background."
+msgstr "应用于模糊背景的对比度。"
+
+msgid "Color saturation applied to the blurred background."
+msgstr "应用于模糊背景的色彩饱和度。"
+
+msgid "Shadows under panels and menus."
+msgstr "面板和菜单下方的阴影。"
+
+msgid "Draws shadows only under floating windows."
+msgstr "仅在浮动窗口下方绘制阴影。"
+
+msgid "Softness of the window shadows."
+msgstr "窗口阴影的柔和度。"
+
+msgid "Horizontal offset of the window shadows."
+msgstr "窗口阴影的水平偏移。"
+
+msgid "Vertical offset of the window shadows."
+msgstr "窗口阴影的垂直偏移。"
+
+msgid "Color of the window shadows, as 0xRRGGBBAA."
+msgstr "窗口阴影的颜色，格式为 0xRRGGBBAA。"
+
+msgid "Overlays a color on windows to dim them."
+msgstr "在窗口上叠加颜色使其变暗。"
+
+msgid "Animations for panels and menus."
+msgstr "面板和菜单的动画。"
+
+msgid "Fades windows in as they open."
+msgstr "窗口打开时淡入。"
+
+msgid "Fades windows out as they close."
+msgstr "窗口关闭时淡出。"
+
+msgid "Style of the window opening animation."
+msgstr "窗口打开动画的样式。"
+
+msgid "Style of the window closing animation."
+msgstr "窗口关闭动画的样式。"
+
+msgid "How long the focus change animation lasts, in milliseconds."
+msgstr "焦点切换动画的时长（毫秒）。"
+
+msgid "Opacity a window starts from when it fades in."
+msgstr "窗口淡入时的起始不透明度。"
+
+msgid "Opacity a window starts from when it fades out."
+msgstr "窗口淡出时的起始不透明度。"
+
+msgid "Size a window starts from in the zoom animation (1 = full size)."
+msgstr "缩放动画中窗口的起始大小（1 = 原始大小）。"
+
+msgid "Keeps the focused window centered in the scroller layout."
+msgstr "在 scroller 布局中使焦点窗口保持居中。"
+
+msgid "Number of main windows by default."
+msgstr "默认的主窗口数量。"
+
+msgid "Turns on the hot corner."
+msgstr "开启触发角。"
+
+msgid "Size of the hot corner area, in pixels."
+msgstr "触发角区域的大小（像素）。"
+
+msgid "Turns the hot corner off while a window is fullscreen."
+msgstr "窗口全屏时关闭触发角。"
+
+msgid "Space between windows in the overview, in pixels."
+msgstr "概览中窗口之间的间距（像素）。"
+
+msgid "Margin around the overview, in pixels."
+msgstr "概览四周的边距（像素）。"
+
+msgid "Border width in the workspace overview, in pixels."
+msgstr "工作区概览中的边框宽度（像素）。"
+
+msgid "Space between workspaces in the overview, in pixels."
+msgstr "概览中工作区之间的间距（像素）。"
+
+msgid "Direction in which the workspace overview scrolls."
+msgstr "工作区概览的滚动方向。"
+
+msgid "Lets focus moves by direction go to another workspace."
+msgstr "允许按方向移动焦点时切换到另一个工作区。"
+
+msgid "Only counts windows that are visible when keeping the screen on."
+msgstr "保持屏幕常亮时仅计入可见窗口。"
+
+msgid "Turns the touchpad off."
+msgstr "关闭触摸板。"
+
+msgid "Swaps the left and right touchpad buttons."
+msgstr "交换触摸板的左键和右键。"
+
+msgid "Pressing both touchpad buttons together acts as a middle click."
+msgstr "同时按下触摸板的两个按键相当于中键单击。"
+
+msgid "Keyboard layout, for example us or fr."
+msgstr "键盘布局，例如 us 或 fr。"
+
+msgid "Share of the screen width a scratchpad window takes."
+msgstr "scratchpad 窗口占屏幕宽度的比例。"
+
+msgid "Share of the screen height a scratchpad window takes."
+msgstr "scratchpad 窗口占屏幕高度的比例。"
+
+msgid "Background color behind windows, as 0xRRGGBBAA."
+msgstr "窗口后面的背景颜色，格式为 0xRRGGBBAA。"
+
+msgid "Border color of windows without focus, as 0xRRGGBBAA."
+msgstr "无焦点窗口的边框颜色，格式为 0xRRGGBBAA。"
+
+msgid "Border color of the focused window, as 0xRRGGBBAA."
+msgstr "焦点窗口的边框颜色，格式为 0xRRGGBBAA。"
+
+msgid "Border color of a window asking for attention, as 0xRRGGBBAA."
+msgstr "请求注意的窗口的边框颜色，格式为 0xRRGGBBAA。"
+
+msgid "Border color of scratchpad windows, as 0xRRGGBBAA."
+msgstr "scratchpad 窗口的边框颜色，格式为 0xRRGGBBAA。"
+
+msgid "Border color of a maximized window, as 0xRRGGBBAA."
+msgstr "最大化窗口的边框颜色，格式为 0xRRGGBBAA。"
+
+msgid "Shadow size (px)"
+msgstr "阴影大小（px）"
+
+msgid "Square corners with a single window"
+msgstr "单个窗口时使用直角"
+
+msgid "New windows become the master"
+msgstr "新窗口成为主窗口"
+
+msgid "Window opening animation (ms)"
+msgstr "窗口打开动画（毫秒）"
+
+msgid "Window closing animation (ms)"
+msgstr "窗口关闭动画（毫秒）"
+
+msgid "Window move animation (ms)"
+msgstr "窗口移动动画（毫秒）"
+
+msgid "Workspace switch animation (ms)"
+msgstr "工作区切换动画（毫秒）"
+
+msgid "Window animation style"
+msgstr "窗口动画样式"
+
+msgid "Disable touchpad while typing"
+msgstr "打字时禁用触摸板"
+
+msgid "Natural scrolling (mouse)"
+msgstr "自然滚动（鼠标）"
+
+msgid "Focus can cross to another monitor"
+msgstr "焦点可跨到另一台显示器"
+
+msgid "Keep the screen on in fullscreen"
+msgstr "全屏时保持屏幕常亮"
+
+msgid "Floating windows snap to edges"
+msgstr "浮动窗口吸附到边缘"
+
+msgid "Snap distance (px)"
+msgstr "吸附距离（px）"
+
+msgid "Focus ring width (px)"
+msgstr "焦点环宽度（px）"
+
+msgid "Center a lone column"
+msgstr "单独一列时居中"
+
+msgid "Touchpad speed"
+msgstr "触摸板速度"

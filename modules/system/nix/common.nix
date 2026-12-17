@@ -2,7 +2,7 @@
 {
   # ── Nix settings ────────────────────────────────────────────────────────
   nix.settings = {
-    trusted-users = [ "root" "${username}" ];
+    # trusted-users: see ./trust.nix (roudix.nix.trustUser)
     experimental-features = [ "nix-command" "flakes" ];
     # Substituters / public keys live in ./binary-caches.nix (single copy; the
     # flake's nixConfig is the only other place, it has to be literal).
@@ -88,7 +88,6 @@
     lshw
     yazi
     capitaine-cursors
-    bibata-cursors
     roudix-cursor
     efibootmgr
     pciutils

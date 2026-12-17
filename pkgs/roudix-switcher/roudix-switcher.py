@@ -330,6 +330,7 @@ DESKTOP_INTEGRATIONS = [
 # their own native stack.
 DESKTOP_INTEGRATION_SUPPORTED_DE = {"niri", "hyprland", "mangowc", "umbriel"}
 
+
 # roudix.iconTheme (modules/system/desktop/icon-theme.nix) — same "bare compositors
 # only" scope as desktop integration above: GNOME/KDE always keep their own
 # native icon picker (GNOME Settings / System Settings), and Papirus/Tela
@@ -350,7 +351,7 @@ ICON_THEMES = [
     {
         "id": "papirus",
         "name": "Papirus",
-        "subtitle": tr("Fixed theme, Papirus' own blue accent (default)"),
+        "subtitle": tr("Fixed theme, Papirus' own blue accent"),
         "icon": "icon-theme-papirus.svg",
     },
     {
@@ -378,6 +379,14 @@ ICON_THEMES = [
         "icon": "icon-theme-colloid.svg",
     },
 ]
+
+# On GNOME / KDE / Cinnamon / XFCE / COSMIC, "papirus" and "tela" install the
+# Roudix-recolored variants (modules/system/desktop/icon-theme.nix), not the
+# Noctalia-synced ones the compositor tiles above describe.
+ICON_THEME_INSTALL_SUBTITLES = {
+    "papirus": tr("Papirus with the Roudix orange folders"),
+    "tela":    tr("Tela with the Roudix orange folders"),
+}
 
 # On-disk folder names already covered by the curated tiles above — used to
 # de-duplicate roudix-switcher's icon-theme scan (see scan_icon_themes())
@@ -963,6 +972,7 @@ SPICETIFY_TOGGLES = [
 ZEN_TWEAKS = [
     {"id": "tweaks",              "name": tr("Roudix Zen tweaks (user.js + policies.json)"),     "key": "roudix.zen.tweaks.enable",              "default": False},
     {"id": "performance",         "name": tr("Performance (HW decoding, GPU, caches)"),          "key": "roudix.zen.tweaks.performance",         "default": True},
+    {"id": "lowMemory",           "name": tr("Low memory (smaller caches, fewer processes)"),    "key": "roudix.zen.tweaks.lowMemory",           "default": False},
     {"id": "privacy",             "name": tr("Privacy (no telemetry or Mozilla extras)"),        "key": "roudix.zen.tweaks.privacy",             "default": True},
     {"id": "disableSafeBrowsing", "name": tr("Disable Google Safe Browsing"),                    "key": "roudix.zen.tweaks.disableSafeBrowsing", "default": True},
     {"id": "ui",                  "name": tr("UI (smooth scrolling, masonry)"),                  "key": "roudix.zen.tweaks.ui",                  "default": True},
@@ -3727,7 +3737,33 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         icon_theme_page.set_margin_end(16)
         icon_theme_page.set_margin_bottom(16)
 
-        current_icon_theme = get_string_option("roudix.iconTheme", "papirus")
+        # Every desktop: the curated themes to install next to the default one,
+        # so the desktop's own settings app (GNOME Tweaks, System Settings...)
+        # or nwg-look can offer them. The default-theme selector below is the
+        # compositors' only (niri, Hyprland, MangoWC, Umbriel).
+        current_icon_install = {i.lower() for i in get_list_option("roudix.iconThemeInstall", [])}
+        icon_install_items = [
+            dict(item, subtitle=ICON_THEME_INSTALL_SUBTITLES.get(item["id"], item["subtitle"]))
+            for item in ICON_THEMES
+        ]
+        self.icon_theme_install_group = ToggleListGroup(
+            tr("Icon themes to install"),
+            icon_install_items,
+            {item["id"]: item["id"] in current_icon_install for item in ICON_THEMES},
+        )
+        icon_theme_page.append(self.icon_theme_install_group)
+
+        self.icon_theme_install_note = Gtk.Label(
+            label=tr("Installed next to the default one so you can switch between them in "
+                "your desktop's own settings (GNOME Tweaks, System Settings, nwg-look...) "
+                "without a rebuild. The default theme is always installed."),
+        )
+        self.icon_theme_install_note.add_css_class("dim-label")
+        self.icon_theme_install_note.set_wrap(True)
+        self.icon_theme_install_note.set_halign(Gtk.Align.START)
+        icon_theme_page.append(self.icon_theme_install_note)
+
+        current_icon_theme = get_string_option("roudix.iconTheme", "roudix")
         # Scanned once per app launch, not on every redraw — icon themes
         # don't appear/disappear mid-session, and re-walking the icon dirs
         # on each toggle would just be wasted I/O.
@@ -3767,6 +3803,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         icon_theme_note.set_wrap(True)
         icon_theme_note.set_halign(Gtk.Align.START)
         icon_theme_page.append(icon_theme_note)
+
+        # Widgets only the compositors get (default theme switch).
+        self.icon_theme_wm_widgets = [self.icon_theme_selector, icon_theme_note]
+        if detected_icon_themes:
+            self.icon_theme_wm_widgets.append(detected_note)
 
         self.content_stack.add_named(icon_theme_page, "icon_theme")
 
@@ -4450,7 +4491,9 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                 (self.noctalia_note,              host_lists("roudix.noctalia.template", "roudix.noctalia.mode")),
             ],
             "integration": [(self.integration_selector, host_lists("roudix.desktopIntegration"))],
-            "icon_theme":  [(self.icon_theme_selector,  host_lists("roudix.iconTheme"))],
+            "icon_theme":  [(self.icon_theme_selector,      host_lists("roudix.iconTheme")),
+                            (self.icon_theme_install_group, host_lists("roudix.iconThemeInstall")),
+                            (self.icon_theme_install_note,  host_lists("roudix.iconThemeInstall"))],
         }
         for cat_id, widgets in pages.items():
             for widget, shown in widgets:
@@ -4672,14 +4715,14 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             self.category_list.select_row(self._category_rows["desktop"])
 
     def _update_icon_theme_visibility(self, de_id: str):
-        """Cache la page Icon Theme pour gnome/kde (sans effet dessus, ils
-        gardent leur propre sélecteur natif) et retombe sur Desktop si elle
-        était sélectionnée."""
-        supported = de_id in DESKTOP_INTEGRATION_SUPPORTED_DE
-        row = self._category_rows["icon_theme"]
-        row.set_visible(supported)
-        if not supported and self.category_list.get_selected_row() is row:
-            self.category_list.select_row(self._category_rows["desktop"])
+        """The Icon Theme page is there on every desktop: the list of themes to
+        install (roudix.iconThemeInstall) is for everyone, while the default
+        theme switch (roudix.iconTheme) only means something on niri /
+        Hyprland / MangoWC / Umbriel. The other desktops keep their own
+        native icon picker for the theme in use."""
+        wm = de_id in DESKTOP_INTEGRATION_SUPPORTED_DE
+        for w in self.icon_theme_wm_widgets:
+            w.set_visible(wm)
 
     def _fluxer_enabled(self) -> bool:
         sw = self.apps_group.switches.get("fluxer")
@@ -5122,9 +5165,21 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         mail_client_changed = new_mail_client != cur_mail_client
 
         # Icon theme
-        cur_icon_theme = get_string_option("roudix.iconTheme", "papirus")
+        cur_icon_theme = get_string_option("roudix.iconTheme", "roudix")
         new_icon_theme = self.icon_theme_selector.selected_id
         icon_theme_changed = new_icon_theme != cur_icon_theme
+
+        # Themes to install (every desktop). Ids we don't offer (typed by hand in local.nix) are kept as they are.
+        cur_icon_install = get_list_option("roudix.iconThemeInstall", [])
+        _icon_states = self.icon_theme_install_group.get_states()
+        _icon_curated = {i["id"] for i in ICON_THEMES}
+        new_icon_install = (
+            [i["id"] for i in ICON_THEMES if _icon_states[i["id"]]]
+            + [c for c in cur_icon_install if c.lower() not in _icon_curated]
+        )
+        icon_install_changed = (
+            {c.lower() for c in new_icon_install} != {c.lower() for c in cur_icon_install}
+        )
 
         # Independent booleans of the extra groups (Zen/Firefox tweaks,
         # PipeWire, tuning, Spicetify). Only the groups that mean something
@@ -5185,7 +5240,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                     system_changes, rgb_changed, video_player_changed, torrent_client_changed,
                     music_player_changed, branch_changed,
                     mail_client_changed,
-                    icon_theme_changed,
+                    icon_theme_changed, icon_install_changed,
                     gaming_changes, gaming_extras_changes, gaming_master_changed,
                     cc_master_changed, cc_changes, obs_plugins_changes, video_editor_changed,
                     extra_bool_changes, extra_sel_changes, extra_list_changes,
@@ -5253,6 +5308,8 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             changes.append(f"{tr('Mail client')}: <b>{cur_mail_client}</b> → <b>{new_mail_client}</b>")
         if icon_theme_changed:
             changes.append(f"{tr('Icon theme')}: <b>{cur_icon_theme}</b> → <b>{new_icon_theme}</b>")
+        if icon_install_changed:
+            changes.append(f"{tr('Icon themes to install')}: <b>{', '.join(new_icon_install) or '—'}</b>")
         if gaming_master_changed:
             changes.append(f"Gaming: <b>{_en if new_gaming_master else _dis}</b>")
         for _key, new_val, name, _file in gaming_changes.values():
@@ -5312,6 +5369,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             "branch_changed": branch_changed, "cur_branch": cur_branch, "new_branch": new_branch,
             "mail_client_changed": mail_client_changed, "new_mail_client": new_mail_client,
             "icon_theme_changed": icon_theme_changed, "new_icon_theme": new_icon_theme,
+            "icon_install_changed": icon_install_changed, "new_icon_install": new_icon_install,
             "gaming_master_changed": gaming_master_changed, "new_gaming_master": new_gaming_master,
             "gaming_changes": gaming_changes,
             "gaming_extras_changes": gaming_extras_changes,
@@ -5329,22 +5387,37 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         dialog = Adw.AlertDialog()
         dialog.set_heading(tr("Apply changes?"))
-        dialog.set_body(
-            f"{body_changes}\n\n"
-            + tr("Apply now switches your running session immediately (a few things, "
-                "like the desktop/shell, only fully take effect after you log out). "
-                "Apply at next boot just prepares the new generation — nothing "
-                "changes until you restart.")
-        )
+        if de_changed:
+            # Changing the desktop environment is never applied live: swapping
+            # the display manager / compositor under a running session is what
+            # breaks it. Force `nh os boot`; everything else stays `nh os switch`.
+            dialog.set_body(
+                f"{body_changes}\n\n"
+                + tr("Changing the desktop is applied at the next boot only: the new "
+                    "generation is prepared now, nothing changes until you restart.")
+            )
+        else:
+            dialog.set_body(
+                f"{body_changes}\n\n"
+                + tr("Apply now switches your running session immediately (a few things, "
+                    "like the desktop/shell, only fully take effect after you log out). "
+                    "Apply at next boot just prepares the new generation — nothing "
+                    "changes until you restart.")
+            )
         # body_changes contains Pango markup (<b>...</b>) to highlight the
         # values that change — without this, AlertDialog would display the
         # tags literally instead of interpreting them.
         dialog.set_body_use_markup(True)
         dialog.add_response("cancel", tr("Cancel"))
         dialog.add_response("boot", tr("Apply at Next Boot"))
-        dialog.add_response("switch", tr("Apply Now"))
-        dialog.set_response_appearance("switch", Adw.ResponseAppearance.SUGGESTED)
-        dialog.set_default_response("switch")
+        if de_changed:
+            # Desktop change: "Apply Now" is not offered, boot is the only way.
+            dialog.set_response_appearance("boot", Adw.ResponseAppearance.SUGGESTED)
+            dialog.set_default_response("boot")
+        else:
+            dialog.add_response("switch", tr("Apply Now"))
+            dialog.set_response_appearance("switch", Adw.ResponseAppearance.SUGGESTED)
+            dialog.set_default_response("switch")
         dialog.set_close_response("cancel")
         dialog.connect("response", self.on_confirm_response, pending)
         dialog.present(self)
@@ -5354,6 +5427,8 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             log.info("User cancelled the rebuild dialog.")
             return
         mode = response  # "boot" (next reboot) or "switch" (right now)
+        if pending["de_changed"]:
+            mode = "boot"  # desktop change: always `nh os boot`, never a live switch
 
         if pending["de_changed"]:
             result = set_de(pending["new_de"])
@@ -5564,6 +5639,15 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                 )
                 return
 
+        if pending["icon_install_changed"]:
+            result = set_list_option("roudix.iconThemeInstall", pending["new_icon_install"])
+            if result is not True:
+                self.status.set_markup(
+                    tr("<span color='red'>Error writing icon theme config: "
+                            "{markup_escape_text}</span>").format(markup_escape_text=GLib.markup_escape_text(result))
+                )
+                return
+
         if pending["gaming_master_changed"]:
             result = set_bool_option("roudix.gaming.enable", pending["new_gaming_master"])
             if result is not True:
@@ -5712,6 +5796,35 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         import threading
         threading.Thread(target=self.run_rebuild, args=(mode,), daemon=True).start()
 
+    def _offer_reboot(self):
+        """After a successful `nh os boot`: offer to restart right away."""
+        dialog = Adw.AlertDialog()
+        dialog.set_heading(tr("Restart now?"))
+        dialog.set_body(tr("The new generation is ready. Restart now to apply your changes, "
+                           "or later — nothing changes until you restart."))
+        dialog.add_response("later", tr("Later"))
+        dialog.add_response("reboot", tr("Restart Now"))
+        dialog.set_response_appearance("reboot", Adw.ResponseAppearance.SUGGESTED)
+        dialog.set_default_response("reboot")
+        dialog.set_close_response("later")
+        dialog.connect("response", self._on_reboot_response)
+        dialog.present(self)
+        return False  # one-shot for GLib.idle_add
+
+    def _on_reboot_response(self, dialog, response):
+        if response != "reboot":
+            log.info("User postponed the reboot.")
+            return
+        log.info("User asked to restart now.")
+        try:
+            subprocess.Popen(["systemctl", "reboot"])
+        except Exception as e:
+            log.exception("Could not start the reboot.")
+            self.status.set_markup(
+                tr("<span color='red'>✗ Unexpected error: {markup_escape_text}</span>")
+                .format(markup_escape_text=GLib.markup_escape_text(str(e)))
+            )
+
     def run_rebuild(self, mode: str = "boot"):
         try:
             cmd_str = (
@@ -5796,6 +5909,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                     self.status.set_markup,
                     tr("<span color='green'>✓ Done! Reboot to apply changes.</span>"),
                 )
+                GLib.idle_add(self._offer_reboot)
             GLib.idle_add(self._stop_progress)
 
         except subprocess.CalledProcessError as e:

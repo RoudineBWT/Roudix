@@ -97,7 +97,6 @@ in
       gpu-screen-recorder
       nwg-look
       adw-gtk3
-      papirus-icon-theme
       papirus-folders
       qt6Packages.qt6ct
       libsForQt5.qt5ct

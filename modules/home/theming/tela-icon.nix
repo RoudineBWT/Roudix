@@ -1,6 +1,14 @@
-{ pkgs, lib, roudixPalette, ... }:
+{ pkgs, lib, osConfig, roudixPalette, ... }:
 let
   telaIconsOut = "${pkgs.tela-icon-theme}/share/icons";
+
+  # Only when Tela is the theme picked in roudix.iconTheme (compositors switch
+  # themes through roudix-switcher, nothing else is installed). The shared
+  # primary-color template below is also needed by Papirus's recolor
+  # (papirus-icon.nix), so it follows either of the two.
+  iconChoice   = lib.toLower (osConfig.roudix.iconTheme or "papirus");
+  wantsTela    = iconChoice == "tela";
+  wantsPapirus = iconChoice == "papirus";
 
   # File-manager app icons recolored next to the folders (same list as
   # modules/system/desktop/icon-theme.nix): system-file-manager and Dolphin
@@ -78,20 +86,28 @@ let
   '';
 in
 {
-  home.activation.telaSyncRecolor = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    # Also regenerates themes built before the file-manager icons were added.
-    [ -e "$HOME/.icons/Tela-dark-noctalia/scalable/apps/file-manager.svg" ] || ${telaSync}/bin/noctalia-tela-sync || true
-  '';
+  # Noctalia-based: only meaningful on the compositors (imported by all desktops).
+  config = lib.mkIf (builtins.elem osConfig.roudix.desktop.type [ "niri" "hyprland" "mangowc" "umbriel" ])
+    (lib.mkMerge [
+      (lib.mkIf (wantsTela || wantsPapirus) {
+        xdg.configFile."noctalia/templates/tela-primary.tmpl".text =
+          "{{colors.primary.default.hex}}";
+      })
 
-  home.packages = [ pkgs.tela-icon-theme telaSync pkgs.gnused ];
+      (lib.mkIf wantsTela {
+        home.activation.telaSyncRecolor = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+          # Also regenerates themes built before the file-manager icons were added.
+          [ -e "$HOME/.icons/Tela-dark-noctalia/scalable/apps/file-manager.svg" ] || ${telaSync}/bin/noctalia-tela-sync || true
+        '';
 
-  xdg.configFile."noctalia/templates/tela-primary.tmpl".text =
-    "{{colors.primary.default.hex}}";
+        home.packages = [ pkgs.tela-icon-theme telaSync pkgs.gnused ];
 
-  xdg.configFile."noctalia/50-tela-icons.toml".text = ''
-    [theme.templates.user.tela_primary]
-    input_path  = "~/.config/noctalia/templates/tela-primary.tmpl"
-    output_path = "~/.config/noctalia/generated/tela-primary.txt"
-    post_hook   = "${telaSync}/bin/noctalia-tela-sync"
-  '';
+        xdg.configFile."noctalia/50-tela-icons.toml".text = ''
+          [theme.templates.user.tela_primary]
+          input_path  = "~/.config/noctalia/templates/tela-primary.tmpl"
+          output_path = "~/.config/noctalia/generated/tela-primary.txt"
+          post_hook   = "${telaSync}/bin/noctalia-tela-sync"
+        '';
+      })
+    ]);
 }

@@ -67,12 +67,23 @@ let
     then { name = osConfig.roudix.iconThemeName; package = null; }
     else iconThemes.${iconThemeChoice} or { name = iconThemeChoice; package = null; };
 
+  # The Roudix themes inherit from Papirus-Dark / Papirus-Light for what they
+  # don't draw. That base used to be hardcoded in each compositor module; now
+  # it is only installed when a Roudix theme is the one in use. COSMIC gets its
+  # theme from the system side (icon-theme.nix).
+  extraIconPackages =
+    lib.optional
+      (desktopType != "cosmic" && lib.hasPrefix "roudix" (lib.toLower iconThemeChoice))
+      pkgs.papirus-icon-theme;
+
   themeName  = "adw-gtk3-dark";
-  cursorName = roudix-cursor.themeName;   # Bibata Modern in the Roudix palette (pkgs/roudix-cursor)
+  cursorName = roudix-cursor.themeName;   # Material Cursors, Roudix palette (pkgs/roudix-cursor)
   cursorSize = 24;
 in
 {
   config = lib.mkIf needsGtkTheme {
+    home.packages = lib.unique extraIconPackages;
+
     # Writes ~/.config/gtk-3.0/settings.ini and gtk-4.0/settings.ini —
     # what most native GTK apps (and some Chromium builds) check directly.
     gtk = {
@@ -101,7 +112,7 @@ in
 
     # Not home.pointerCursor: it makes Home Manager own
     # ~/.icons/<name> and ~/.local/share/icons/<name> as store symlinks, which
-    # is exactly where theming/bibata-cursor.nix puts the live-recoloured
+    # is exactly where theming/cursor.nix puts the live-recoloured
     # revision of the same theme name on Noctalia sessions. So set by hand what
     # it would have set (gtk.cursorTheme above already installs the package).
     home.sessionVariables = {

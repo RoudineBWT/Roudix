@@ -1,7 +1,7 @@
 ## _include-cursor.nix — OPT-IN: live cursor reload on Umbriel.
 ##
-## theming/bibata-cursor.nix renders ~/.config/umbriel/bibata-cursor.toml
-## ([input.cursor] theme = "Bibata-Modern-Roudix-<accent>-<outline>") on every
+## theming/cursor.nix renders ~/.config/umbriel/roudix-cursor.toml
+## ([input.cursor] theme = "Material-Roudix-<accent>-<outline>") on every
 ## Noctalia palette change. Including it makes Umbriel reload the cursor by
 ## itself; without it the new colours apply at the next login instead.
 ##
@@ -15,5 +15,5 @@
 ## `input.cursor.theme` of _input.nix. If (a) fails, drop this file again.
 { ... }:
 {
-  programs.umbriel.settings.include.optional.files = [ "bibata-cursor.toml" ];
+  programs.umbriel.settings.include.optional.files = [ "roudix-cursor.toml" ];
 }

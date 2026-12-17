@@ -249,6 +249,7 @@
       roudix-kernel-switcher = pkgs.callPackage ./pkgs/roudix-kernel-switcher {};
       roudix-hw-sync = pkgs.callPackage ./pkgs/roudix-hw-sync {};
       roudix-firewall = pkgs.callPackage ./pkgs/roudix-firewall {};
+      roudix-transfer = pkgs.callPackage ./pkgs/roudix-transfer {};
       roudix-disk = pkgs.callPackage ./pkgs/roudix-disk {};
       roudix-scheduler-switcher = pkgs.callPackage ./pkgs/roudix-scheduler-switcher {
         scxctl = inputs.roudix-caches.packages.${system}.scxctl;
@@ -279,7 +280,16 @@
     # must match on that machine (see modules/system/nix/autoupdate.nix).
     mkHost = hostName:
       let
-        username = import (./hosts + "/${hostName}/username.nix");
+        usernameFile = ./hosts + "/${hostName}/username.nix";
+        # username.nix is gitignored and machine-local: a clear message beats
+        # the raw "path does not exist" evaluation error on a fresh install.
+        username =
+          if builtins.pathExists usernameFile then import usernameFile
+          else throw ''
+            Roudix: hosts/${hostName}/username.nix is missing.
+            Create it with:  echo '"yourusername"' > hosts/${hostName}/username.nix
+            (use `nixos-rebuild --flake path:.#${hostName}` so Nix also sees gitignored files)
+          '';
         specialArgs = baseSpecialArgs // { inherit username; };
       in
       nixpkgs.lib.nixosSystem {
@@ -330,6 +340,11 @@
 
     # Roudix apps as buildable outputs: `nix build .#roudix-disk`
     packages.${system} = roudixPkgs;
+
+    # `nix flake check`: every Roudix app must build. (Host configurations are
+    # deliberately not checked here: their username.nix / hardware-configuration.nix
+    # are machine-local — CI evaluates them through scripts/ci-stubs.sh.)
+    checks.${system} = roudixPkgs;
 
     # `nix develop` — the tools behind `just ci` (and the installer's gettext
     # workflow), pinned by this flake, so contributors install nothing by hand.

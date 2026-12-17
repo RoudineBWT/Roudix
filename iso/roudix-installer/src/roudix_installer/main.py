@@ -32,6 +32,9 @@ def _parse(argv):
     ui.add_argument("--gui", dest="ui", action="store_const", const="gui", help="graphical wizard")
     parser.add_argument("--dry-run", action="store_true", help="generate and check the configuration only")
     parser.add_argument("--lang", help="language code, skips the question")
+    parser.add_argument("--import-from", metavar="PATH", dest="import_from",
+                        help="folder of a previous Roudix (e.g. ~/.config/roudix, or an old disk mounted "
+                             "somewhere): offers to bring back its local.nix and *-custom.nix")
     parser.add_argument("--no-geoip", action="store_true",
                         help="do not guess language/timezone/keyboard from the IP address")
     # What is left is for GTK (Gio.Application options such as --gapplication-service).
@@ -120,6 +123,8 @@ def main(argv=None):
         os.environ["ROUDIX_INSTALLER_DRY_RUN"] = "1"
     if args.no_geoip:
         os.environ["ROUDIX_NO_GEOIP"] = "1"
+    if args.import_from:
+        os.environ["ROUDIX_IMPORT_FROM"] = os.path.abspath(os.path.expanduser(args.import_from))
     if needs_root_reexec():
         _reexec_as_root(argv)   # does not return unless sudo is missing
     ui = args.ui or os.environ.get("ROUDIX_INSTALLER_UI", "").lower()

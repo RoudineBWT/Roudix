@@ -51,7 +51,7 @@
 - Noctalia/DMS 的实时主题同步（由 matugen/DMS 生成的颜色、alt-tab、模糊）通过在生成的配置中追加一条 `include` 来保留，而不是静态写死
 - Noctalia（v5）现代化 shell
 - xdg-desktop-portal-gnome + gtk（已配置屏幕录制和远程桌面 portal）
-- Bibata Modern Ice 光标（24 px）
+- Roudix 光标：采用 Roudix 配色的 Material Cursors（24 px）
 - adw-gtk3 + Papirus 图标 + Papirus Folders
 - Element Desktop 搭配 gnome-libsecret / kwallet6（根据桌面环境自动检测）
 - GNOME Polkit 代理
@@ -62,7 +62,7 @@
 - MangoWC Wayland 合成器
 - Noctalia / Dux Shell
 - xdg-desktop-portal-gtk
-- Bibata Modern Ice 光标（24 px）
+- Roudix 光标：采用 Roudix 配色的 Material Cursors（24 px）
 - GNOME Polkit 代理
 - Ly 显示管理器
 - adw-gtk3 + Papirus 图标 + Papirus Folders
@@ -84,7 +84,7 @@
 - Umbriel 可滚动平铺式 Wayland 合成器 — Noctalia 自己的原生合成器，通过 [noctalia-dev/umbriel](https://github.com/noctalia-dev/umbriel) 提供（仅限 Noctalia，不支持切换 shell）
 - 配置是 Nix 原生的（`programs.umbriel.settings`），按主题拆分（general、appearance、animation、input、layout、outputs、binds、rules），并在构建时校验（`validateConfig = true`）
 - Noctalia 的实时主题同步（由 matugen 生成的颜色）通过 Umbriel 原生的 `include.files` 机制保留，没有静态颜色快照
-- Bibata Modern Ice 光标（24 px）
+- Roudix 光标：采用 Roudix 配色的 Material Cursors（24 px）
 - adw-gtk3 + Papirus 图标 + Papirus Folders
 - Hot corners（鼠标移到角落触发 overview）和工作区总览（Mod+O）
 - 支持 scratchpad（按需移动/切换/恢复浮动窗口）
@@ -95,7 +95,7 @@
 - Hyprland 动态平铺式 Wayland 合成器，通过 UWSM 启动
 - Noctalia 现代化 shell
 - xdg-desktop-portal-hyprland + gtk portal
-- Bibata Modern Ice 光标（24 px）
+- Roudix 光标：采用 Roudix 配色的 Material Cursors（24 px）
 - GNOME Polkit 代理（通过 systemd 用户服务启动）
 - awww 壁纸守护进程
 - 使用 grim + slurp + satty（标注）截图 — 3 个快捷键
@@ -108,7 +108,7 @@
 - 通过 `environment.gnome.excludePackages` 移除多余软件
 - Papirus-Dark 图标主题
 - adw-gtk3-dark GTK 主题（默认深色模式）
-- Bibata Modern Ice 光标（24 px）
+- Roudix 光标：采用 Roudix 配色的 Material Cursors（24 px）
 - Roudix 壁纸（根据系统主题切换浅色/深色）
 - 通过 dconf 应用 `color-scheme = prefer-dark`
 - 扩展设置（ArcMenu、Dash to Dock、Dash to Panel、Blur My Shell...）通过 `modules/home/desktop/gnome/_extensions.nix` 预先配置

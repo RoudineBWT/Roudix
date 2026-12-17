@@ -6,89 +6,7 @@
 <title>Roudix — NixOS pour jouer et créer</title>
 <meta name="description" content="Roudix : NixOS optimisé pour le gaming et la création. 8 bureaux, noyau CachyOS, Gaming Mode, outils de personnalisation graphiques.">
 <link rel="icon" href="assets/logo/roudix-logo.svg" type="image/svg+xml">
-<style>
-:root{--bg:#14100D;--card:#211A15;--text:#EADBCB;--muted:#A8978A;--line:#4A3B31;--pri:#FF8C42;--sec:#F2B05E;--onpri:#14100D;color-scheme:dark}
-@media (prefers-color-scheme:light){:root{--bg:#FBF3E8;--card:#F3E6D4;--text:#2A211B;--muted:#6E5E50;--line:#DCC8B0;--pri:#D9600F;--sec:#B8741A;--onpri:#fff;color-scheme:light}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--pri)}img{max-width:100%;height:auto}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;height:56px}
-nav b{display:flex;align-items:center;gap:8px;font-size:18px}nav b img{height:28px}
-nav a{color:var(--muted);text-decoration:none;font-size:14px}nav a:hover{color:var(--text)}
-.sp{flex:1}
-.lang button{background:none;border:1px solid var(--line);color:var(--muted);padding:3px 9px;border-radius:6px;cursor:pointer;font:inherit;font-size:13px}
-.lang button[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
-.hero{text-align:center;padding:64px 0 40px}
-.hero img.logo{width:170px}
-h1{font-size:clamp(34px,6vw,56px);margin:12px 0 8px;line-height:1.1}
-.hero p.tag{font-size:clamp(17px,2.4vw,22px);color:var(--sec);margin:0 auto 8px;max-width:640px}
-.hero p.sub{color:var(--muted);margin:0 0 26px}
-.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;margin:4px}
-.btn.p{background:var(--pri);color:var(--onpri)}.btn.s{border:1px solid var(--line);color:var(--text)}
-.btn:hover{filter:brightness(1.1)}
-.shot{position:relative;margin:40px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px #0006;aspect-ratio:16/9;background:var(--card)}
-.shot .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s ease}
-.shot .slide.on{opacity:1}
-.shot .cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(transparent,#000a);color:#fff;font-size:14px}
-.shot .dots{margin-left:auto;display:flex;gap:8px}
-.shot .dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:#fff6;cursor:pointer}
-.shot .dots button[aria-current=true]{background:var(--pri)}
-.shot .nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:#0008;color:#fff;font-size:20px;cursor:pointer;opacity:0;transition:opacity .2s}
-.shot:hover .nav,.shot .nav:focus-visible{opacity:1}
-.shot .nav.prev{left:12px}.shot .nav.next{right:12px}
-@media (prefers-reduced-motion:reduce){.shot .slide{transition:none}}
-section{padding:56px 0}
-h2{font-size:30px;margin:0 0 8px}.lead{color:var(--muted);margin:0 0 28px;max-width:640px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
-.card .i{font-size:24px;display:block;margin-bottom:6px}
-.gal{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.gal img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
-.gal figcaption{padding:10px 14px;color:var(--muted);font-size:14px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:14px;margin:10px 0 0}
-.steps .card h3 span{color:var(--pri)}
-.docs{display:flex;flex-wrap:wrap;gap:10px}
-.docs a{border:1px solid var(--line);border-radius:999px;padding:6px 16px;text-decoration:none;font-size:14px;color:var(--text)}
-.docs a:hover{border-color:var(--pri)}
-.apps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.app{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.app picture{display:block;flex:none;width:52px;height:52px}.app img{display:block;width:52px;height:52px}.app h3{margin:0;font-size:16px}.app p{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.4}
-.repo{display:block;text-decoration:none;color:inherit}.repo:hover{border-color:var(--pri)}
-.repo code{color:var(--pri);font-size:13px}
-.app[data-tool]{cursor:pointer;transition:border-color .15s,transform .15s}
-.app[data-tool]:hover,.app[data-tool]:focus-visible{border-color:var(--pri);transform:translateY(-1px);outline:none}
-.app[data-tool]:focus-visible{box-shadow:0 0 0 2px var(--pri)}
-dialog#tool{width:min(1040px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--text);overflow:hidden}
-dialog#tool::backdrop{background:#000b;backdrop-filter:blur(3px)}
-dialog#tool[open]{display:flex;flex-direction:column}
-.td-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.td-head img{width:36px;height:36px}.td-head h3{margin:0;font-size:20px;flex:1}
-.td-x{background:none;border:1px solid var(--line);color:var(--text);width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
-.td-x:hover{border-color:var(--pri)}
-.td-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;padding:18px;overflow:auto}
-.td-gal{min-width:0}
-.td-stage{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;min-height:240px}
-.td-stage img{display:block;max-width:100%;max-height:66vh;width:auto;height:auto;border-radius:11px}
-.td-stage .nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:20px;cursor:pointer}
-.td-stage .nav.prev{left:8px}.td-stage .nav.next{right:8px}
-.td-cap{margin:8px 2px 0;color:var(--muted);font-size:14px;text-align:center}
-.td-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px;justify-content:center}
-.td-thumbs button{flex:none;padding:0;border:2px solid transparent;border-radius:8px;background:none;cursor:pointer;overflow:hidden;opacity:.7}
-.td-thumbs button[aria-current=true]{border-color:var(--pri);opacity:1}
-.td-thumbs img{display:block;height:54px;width:auto}
-.td-txt p{margin:0 0 12px;color:var(--muted)}
-.td-txt ul{margin:0 0 16px;padding-left:20px}.td-txt li{margin:0 0 7px}
-.td-txt code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:13px}
-.td-nogal .td-body{grid-template-columns:1fr}
-@media (max-width:760px){.td-body{grid-template-columns:1fr}.td-stage img{max-height:52vh}}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px;text-align:center}
-footer img{height:70px;display:block;margin:0 auto 8px}
-@media (max-width:640px){nav .links{display:none}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav><div class="wrap">
@@ -115,6 +33,8 @@ footer img{height:70px;display:block;margin:0 auto 8px}
 <img class="slide" loading="lazy" src="assets/screenshot/web/kde-plasma.webp" alt="Aperçu de Roudix : KDE Plasma" data-label="KDE Plasma">
 <img class="slide" loading="lazy" src="assets/screenshot/web/cosmic.webp" alt="Aperçu de Roudix : COSMIC" data-label="COSMIC">
 <img class="slide" loading="lazy" src="assets/screenshot/web/cinnamon.webp" alt="Aperçu de Roudix : Cinnamon" data-label="Cinnamon">
+<img class="slide" loading="lazy" src="assets/screenshot/web/xfce-classic.webp" alt="Aperçu de Roudix : Xfce, layout Classic" data-label="Xfce · Classic">
+<img class="slide" loading="lazy" src="assets/screenshot/web/xfce-roudix.webp" alt="Aperçu de Roudix : Xfce, layout Roudix" data-label="Xfce · Roudix">
 <button class="nav prev" aria-label="Précédent">‹</button><button class="nav next" aria-label="Suivant">›</button>
 <div class="cap"><span class="lbl"></span><span class="dots"></span></div>
 </div>
@@ -136,12 +56,14 @@ footer img{height:70px;display:block;margin:0 auto 8px}
 
 <section><div class="wrap">
 <h2 data-fr="Aperçu des bureaux" data-en="Desktop preview">Aperçu des bureaux</h2>
-<p class="lead" data-fr="Quatre des bureaux proposés par Roudix." data-en="Four of the desktops Roudix offers.">Quatre des bureaux proposés par Roudix.</p>
+<p class="lead" data-fr="Cinq des bureaux proposés par Roudix (Xfce avec ses deux layouts)." data-en="Five of the desktops Roudix offers (Xfce with both of its layouts).">Cinq des bureaux proposés par Roudix (Xfce avec ses deux layouts).</p>
 <div class="gal">
 <figure><img loading="lazy" src="assets/screenshot/web/gnome.webp" alt="GNOME"><figcaption>GNOME</figcaption></figure>
 <figure><img loading="lazy" src="assets/screenshot/web/kde-plasma.webp" alt="KDE Plasma"><figcaption>KDE Plasma</figcaption></figure>
 <figure><img loading="lazy" src="assets/screenshot/web/cosmic.webp" alt="COSMIC"><figcaption>COSMIC</figcaption></figure>
 <figure><img loading="lazy" src="assets/screenshot/web/cinnamon.webp" alt="Cinnamon"><figcaption>Cinnamon</figcaption></figure>
+<figure><img loading="lazy" src="assets/screenshot/web/xfce-classic.webp" alt="Xfce, layout Classic"><figcaption>Xfce · Classic</figcaption></figure>
+<figure><img loading="lazy" src="assets/screenshot/web/xfce-roudix.webp" alt="Xfce, layout Roudix"><figcaption>Xfce · Roudix</figcaption></figure>
 </div></div></section>
 
 <section><div class="wrap">
@@ -157,6 +79,7 @@ footer img{height:70px;display:block;margin:0 auto 8px}
 <div class="app" role="button" tabindex="0" aria-haspopup="dialog" data-tool="disks"><img src="assets/apps/disks.svg" alt="" loading="lazy"><div><h3>Disks</h3><p data-fr="Monte, formate et gère tes disques supplémentaires." data-en="Mount, format and manage your extra disks.">Monte, formate et gère tes disques supplémentaires.</p></div></div>
 <div class="app" role="button" tabindex="0" aria-haspopup="dialog" data-tool="hw-sync"><img src="assets/apps/hw-sync.svg" alt="" loading="lazy"><div><h3>Hardware Sync</h3><p data-fr="Nouveau PC ? Mets à jour tes réglages CPU/GPU." data-en="Changed PC? Update your CPU/GPU settings.">Nouveau PC ? Mets à jour tes réglages CPU/GPU.</p></div></div>
 <div class="app" role="button" tabindex="0" aria-haspopup="dialog" data-tool="config"><picture><source media="(prefers-color-scheme:light)" srcset="assets/apps/config-light.svg"><img src="assets/apps/config.svg" alt="" loading="lazy"></picture><div><h3>Roudix Config</h3><p data-fr="Règles de fenêtres, écrans et raccourcis pour Umbriel, Niri, MangoWC." data-en="Window rules, screens and shortcuts for Umbriel, Niri, MangoWC.">Règles de fenêtres, écrans et raccourcis pour Umbriel, Niri, MangoWC.</p></div></div>
+<div class="app" role="button" tabindex="0" aria-haspopup="dialog" data-tool="transfer"><picture><source media="(prefers-color-scheme:light)" srcset="assets/apps/transfer-light.svg"><img src="assets/apps/transfer.svg" alt="" loading="lazy"></picture><div><h3>Roudix Transfer</h3><p data-fr="Sauvegarde et restaure tes fichiers local.nix sur un autre PC." data-en="Save and restore your local.nix files on another PC.">Sauvegarde et restaure tes fichiers local.nix sur un autre PC.</p></div></div>
 </div></div></section>
 
 <section id="install"><div class="wrap">
@@ -204,88 +127,9 @@ footer img{height:70px;display:block;margin:0 auto 8px}
 <div>Roudix · <a href="https://github.com/RoudineBWT/Roudix/blob/main/LICENSE" data-fr="Licence" data-en="License">Licence</a> · <a href="https://github.com/RoudineBWT/Roudix">GitHub</a></div>
 </div></footer>
 
-<script>
-(function(){
-  var btns=document.querySelectorAll('.lang button');
-  function set(l){
-    document.documentElement.lang=l;
-    document.querySelectorAll('[data-'+l+']').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
-    document.querySelectorAll('a[href*="docs/"][href$=".fr.md"]').forEach(function(a){
-      a.href=a.href.replace(/\.(fr|en)\.md$/,'.fr.md');
-      if(l==='en')a.href=a.href.replace('.fr.md','.md');
-    });
-    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
-    try{localStorage.setItem('roudix-lang',l)}catch(e){}
-  }
-  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
-  var s=null;try{s=localStorage.getItem('roudix-lang')}catch(e){}
-  var l=s||((navigator.language||'fr').slice(0,2)==='fr'?'fr':'en');
-  if(l!=='fr')set(l);
-})();
-</script>
-<script>
-(function(){
-var box=document.getElementById('slideshow');if(!box)return;
-var sl=box.querySelectorAll('.slide'),lbl=box.querySelector('.lbl'),dots=box.querySelector('.dots'),i=0,t;
-var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-sl.forEach(function(_,k){var b=document.createElement('button');b.setAttribute('aria-label',(k+1)+'/'+sl.length);b.onclick=function(){go(k,true)};dots.appendChild(b)});
-function go(n,user){i=(n+sl.length)%sl.length;sl.forEach(function(e,k){e.classList.toggle('on',k===i)});
- dots.childNodes.forEach(function(b,k){b.setAttribute('aria-current',k===i)});lbl.textContent=sl[i].dataset.label;
- clearInterval(t);if(!reduce)t=setInterval(function(){go(i+1)},user?8000:4500)}
-box.querySelector('.prev').onclick=function(){go(i-1,true)};
-box.querySelector('.next').onclick=function(){go(i+1,true)};
-box.addEventListener('mouseenter',function(){clearInterval(t)});
-box.addEventListener('mouseleave',function(){if(!reduce){clearInterval(t);t=setInterval(function(){go(i+1)},4500)}});
-go(0);
-})();
-</script>
-<script>
-(function(){
-var T={"welcome":{"t":"Roudix Welcome","i":"assets/logo/roudix-logo.svg","r":"https://github.com/RoudineBWT/Roudix/blob/main/pkgs/roudix-welcome/README.md","d":["L’écran de bienvenue : il ouvre tous les outils Roudix, lance la maintenance (mise à jour, rebuild, nettoyage) et guide la mise en place d’Easy Anti-Cheat.","The welcome screen: it opens every Roudix tool, runs maintenance (update, rebuild, cleanup) and walks you through the Easy Anti-Cheat setup."],"p":[["Welcome : des tuiles pour le Store, le Customizer, le Kernel Switcher, le Scheduler, Disks, Firewall, Hardware Sync et Compositor Config.","Welcome: tiles for the Store, Customizer, Kernel Switcher, Scheduler, Disks, Firewall, Hardware Sync and Compositor Config."],["Tweaks : vérifier les mises à jour, mettre à jour, appliquer la configuration, nettoyer les anciennes générations.","Tweaks: check for updates, update, apply the configuration, clean old generations."],["EAC : suit chaque étape (TPM, Limine, clés, Secure Boot) pour l’entrée de démarrage « NixOS EAC ». Ton système normal n’est pas touché.","EAC: follows each step (TPM, Limine, keys, Secure Boot) for the “NixOS EAC” boot entry. Your normal system is not touched."],["Lancé à l’ouverture de session ; l’interrupteur « Show at startup » l’active ou le coupe.","Started at login; the “Show at startup” switch turns that on or off."]],"s":[["assets/screenshot/web/roudix-welcome.webp","Welcome","Welcome"],["assets/screenshot/web/roudix-welcome-tweaks.webp","Tweaks","Tweaks"],["assets/screenshot/web/roudix-welcome-eac.webp","EAC : choix du kernel signé","EAC: pick the signed kernel"],["assets/screenshot/web/roudix-welcome-eac-ready.webp","EAC : toutes les étapes sont faites","EAC: every step done"]]},"customizer":{"t":"Roudix Customizer","i":"assets/apps/customizer.svg","r":"https://github.com/RoudineBWT/Roudix/blob/main/pkgs/roudix-switcher/README.md","d":["Personnalise ton système sans écrire de Nix : choisis, applique, et il rebuild pour toi.","Customize your system without writing Nix: pick, apply, and it rebuilds for you."],"p":[["Bureau et shell, gaming, création de contenu, apps par défaut, Fastfetch, applications optionnelles…","Desktop and shell, gaming, content creation, default apps, Fastfetch, optional apps…"],["Écrit dans les fichiers <code>local.nix</code> (ignorés par git), puis lance <code>nh os switch</code>.","Writes to the gitignored <code>local.nix</code> files, then runs <code>nh os switch</code>."],["Peut aussi changer la branche Git de Roudix : <code>main</code>, <code>testing</code> ou <code>dev</code>.","Can also switch the Roudix Git branch: <code>main</code>, <code>testing</code> or <code>dev</code>."]],"s":[["assets/screenshot/web/roudix-switcher.webp","Roudix Customizer","Roudix Customizer"]]},"store":{"t":"Roudix Store","i":"assets/apps/store.svg","r":"https://github.com/RoudineBWT/Roudix/blob/main/pkgs/roudix-store/README.md","d":["Le centre de logiciels de Roudix : apps nixpkgs et Flatpak au même endroit.","Roudix’s software center: nixpkgs and Flatpak apps in one place."],"p":[["Onglet Nix : les apps nixpkgs, pour Home Manager (utilisateur) ou le système.","Nix tab: nixpkgs apps, for Home Manager (user) or the system."],["Onglet Flatpak : les apps Flathub, installation système ou utilisateur.","Flatpak tab: Flathub apps, system or user installation."],["Installer ou supprimer modifie un bloc géré dans <code>local.nix</code> puis rebuild ; un rebuild raté restaure les fichiers.","Installing or removing edits a managed block in <code>local.nix</code> and rebuilds; a failed rebuild restores the files."],["Sur la page d’une app, le sélecteur <em>Source</em> choisit où l’installer.","On an app’s page, the <em>Source</em> chooser picks where to install it."]],"s":[["assets/screenshot/web/roudix-store-nix.webp","Onglet Nix","Nix tab"],["assets/screenshot/web/roudix-store-flatpak.webp","Onglet Flatpak","Flatpak tab"],["assets/screenshot/web/roudix-store-nix-app.webp","Page d’une app Nix","Nix app page"],["assets/screenshot/web/roudix-store-flatpak-app.webp","Page d’une app Flatpak","Flatpak app page"]]},"kernel":{"t":"Kernel Switcher","i":"assets/apps/kernel.svg","r":"https://github.com/RoudineBWT/Roudix/blob/main/pkgs/roudix-kernel-switcher/README.md","d":["Passe d’une variante du kernel CachyOS à l’autre : tu choisis, tu confirmes, il reconstruit l’entrée de démarrage.","Switch between CachyOS kernel variants: pick one, confirm, and it rebuilds the boot entry."],"p":[["Une quarantaine de variantes, groupées, avec une recherche (<code>Ctrl+F</code>) et un badge <em>Active</em>.","About 40 variants, grouped, with a search bar (<code>Ctrl+F</code>) and an <em>Active</em> badge."],["Réécrit l’option du kernel dans <code>local.nix</code> puis lance <code>nh os boot</code>.","Rewrites the kernel option in <code>local.nix</code>, then runs <code>nh os boot</code>."],["Redémarre pour démarrer sur le nouveau kernel.","Reboot to start on the new kernel."]],"s":[["assets/screenshot/web/roudix-kernel-switcher.webp","Kernel Switcher","Kernel Switcher"]]},"scheduler":{"t":"Roudix Scheduler","i":"assets/apps/scheduler.svg","r":"https://github.com/RoudineBWT/Roudix/blob/main/pkgs/roudix-scheduler-switcher/README.md","d":["Choisis et applique un ordonnanceur SCX (sched-ext), dans l’esprit de « Configure sched-ext » de CachyOS.","Choose and apply an SCX (sched-ext) scheduler, in the spirit of CachyOS’s “Configure sched-ext”."],"p":[["<code>bpfland</code>, <code>lavd</code>, <code>flash</code>, <code>p2dq</code>, <code>rusty</code>, <code>cosmos</code>… ou <em>None</em> pour le scheduler du kernel.","<code>bpfland</code>, <code>lavd</code>, <code>flash</code>, <code>p2dq</code>, <code>rusty</code>, <code>cosmos</code>… or <em>None</em> for the kernel scheduler."],["Profils Auto, Gaming, LowLatency, PowerSave et Server, plus des flags supplémentaires modifiables.","Auto, Gaming, LowLatency, PowerSave and Server profiles, plus editable extra flags."],["Affiche ce qui tourne actuellement et retient ton dernier choix.","Shows what is running now and remembers your last choice."]],"s":[["assets/screenshot/web/roudix-scheduler.webp","Roudix Scheduler","Roudix Scheduler"]]},"firewall":{"t":"Roudix Firewall","i":"assets/apps/firewall.svg","r":"https://github.com/RoudineBWT/Roudix/blob/main/pkgs/roudix-firewall/README.md","d":["Gère le pare-feu NixOS en graphique : activation, ports ouverts et interfaces de confiance.","Manage the NixOS firewall graphically: on/off, open ports and trusted interfaces."],"p":[["Ports TCP / UDP, ports seuls ou plages (<code>8000-8010</code>).","TCP / UDP ports, single ports or ranges (<code>8000-8010</code>)."],["Presets : SSH, HTTP/HTTPS, Steam, Sunshine, Minecraft, KDE Connect, Syncthing, Samba, LocalSend…","Presets: SSH, HTTP/HTTPS, Steam, Sunshine, Minecraft, KDE Connect, Syncthing, Samba, LocalSend…"],["Interfaces de confiance, avec des suggestions : <code>docker0</code>, <code>virbr0</code>, <code>tailscale0</code>, <code>wg0</code>…","Trusted interfaces, with suggestions: <code>docker0</code>, <code>virbr0</code>, <code>tailscale0</code>, <code>wg0</code>…"],["Tout est écrit dans <code>hosts/&lt;host&gt;/firewall.local.nix</code>, ignoré par git : <code>git pull</code> et la mise à jour auto ne l’écrasent jamais.","Everything is written to <code>hosts/&lt;host&gt;/firewall.local.nix</code>, gitignored: <code>git pull</code> and auto-update never overwrite it."]],"s":[["assets/screenshot/web/roudix-firewall.webp","Règles et ports ouverts","Rules and open ports"],["assets/screenshot/web/roudix-firewall-new-rule.webp","Nouvelle règle","New rule"],["assets/screenshot/web/roudix-firewall-presets.webp","Presets","Presets"],["assets/screenshot/web/roudix-firewall-presets-connectivity.webp","Presets : connectivité","Presets: connectivity"],["assets/screenshot/web/roudix-firewall-interfaces.webp","Interfaces de confiance","Trusted interfaces"]]},"disks":{"t":"Roudix Disks","i":"assets/apps/disks.svg","r":"https://github.com/RoudineBWT/Roudix/blob/main/pkgs/roudix-disk/README.md","d":["Monte, formate et gère tes disques supplémentaires, sans éditer <code>hardware-configuration.nix</code> à la main.","Mount, format and manage your extra disks, without editing <code>hardware-configuration.nix</code> by hand."],"p":[["Liste les disques et partitions, assigne un point de montage avec des options adaptées à chaque système de fichiers.","Lists disks and partitions, assigns a mount point with sensible options for each filesystem."],["Formate un disque entier (GPT, <code>ext4</code> ou <code>btrfs</code>) après confirmation.","Formats a whole disk (GPT, <code>ext4</code> or <code>btrfs</code>) after confirmation."],["Les partitions système sont verrouillées (🔒 <em>System</em>).","System partitions are locked (🔒 <em>System</em>)."],["Sauvegarde avant chaque écriture, et restauration automatique si le rebuild échoue.","Backup before every write, and automatic restore if the rebuild fails."]],"s":[["assets/screenshot/web/roudix-disk.webp","Roudix Disks","Roudix Disks"]]},"hw-sync":{"t":"Hardware Sync","i":"assets/apps/hw-sync.svg","r":"https://github.com/RoudineBWT/Roudix/blob/main/pkgs/roudix-hw-sync/README.md","d":["Nouveau PC, nouveau GPU ou nouveau CPU ? Il re-détecte ton matériel et met à jour <code>local.nix</code>.","Changed PC, GPU or CPU? It re-detects your hardware and updates <code>local.nix</code>."],"p":[["Montre ce qui a été détecté (tu peux corriger) et prévisualise les changements.","Shows what it detected (you can correct it) and previews the changes."],["<em>Apply</em> n’édite que <code>local.nix</code> ; <em>Apply &amp; Rebuild</em> lance aussi <code>nh os boot</code>.","<em>Apply</em> only edits <code>local.nix</code>; <em>Apply &amp; Rebuild</em> also runs <code>nh os boot</code>."],["Aussi en terminal : <code>roudix-hw-sync</code> (<code>-n</code> = aperçu seulement).","Also in a terminal: <code>roudix-hw-sync</code> (<code>-n</code> = preview only)."]],"s":[]},"config":{"t":"Roudix Config","i":"assets/apps/config.svg","r":"https://github.com/RoudineBWT/Roudix/tree/main/pkgs/roudix-config","d":["Règles de fenêtres, écrans et raccourcis pour Umbriel, Niri et MangoWC.","Window rules, screens and shortcuts for Umbriel, Niri and MangoWC."],"p":[["Disponible uniquement sur Umbriel, Niri et MangoWC : la tuile est masquée dans Welcome sur les autres bureaux.","Only available on Umbriel, Niri and MangoWC: its Welcome tile is hidden on other desktops."]],"s":[]}};
-var dlg=document.getElementById('tool');if(!dlg||!dlg.showModal)return;
-var $=function(i){return document.getElementById(i)};
-var cur=null,idx=0,opener=null;
-function L(){return document.documentElement.lang==='en'?'en':'fr'}
-function put(el,pair){el.setAttribute('data-fr',pair[0]);el.setAttribute('data-en',pair[1]);el.innerHTML=pair[L()==='en'?1:0]}
-function shot(n){
-  var t=T[cur],s=t.s;if(!s.length)return;idx=(n+s.length)%s.length;
-  $('td-img').src=s[idx][0];$('td-img').alt=s[idx][L()==='en'?2:1];
-  put($('td-cap'),[s[idx][1],s[idx][2]]);
-  $('td-thumbs').childNodes.forEach(function(b,k){b.setAttribute('aria-current',k===idx)});
-}
-function render(){
-  var t=T[cur],many=t.s.length>1;
-  $('td-icon').src=t.i;$('td-title').textContent=t.t;
-  put($('td-desc'),t.d);
-  var ul=$('td-list');ul.textContent='';
-  t.p.forEach(function(p){var li=document.createElement('li');put(li,p);ul.appendChild(li)});
-  var a=$('td-readme');a.href=t.r;put(a,['Lire le README','Read the README']);
-  var has=t.s.length>0;
-  dlg.querySelector('.td-gal').style.display=has?'':'none';
-  dlg.classList.toggle('td-nogal',!has);
-  dlg.querySelectorAll('.nav').forEach(function(b){b.style.display=many?'':'none'});
-  var th=$('td-thumbs');th.textContent='';th.style.display=many?'':'none';
-  t.s.forEach(function(s,k){var b=document.createElement('button');b.type='button';
-    b.setAttribute('aria-label',s[L()==='en'?2:1]);var im=document.createElement('img');im.src=s[0];im.alt='';im.loading='lazy';
-    b.appendChild(im);b.onclick=function(){shot(k)};th.appendChild(b)});
-  if(has)shot(0);
-}
-function open(id,el){cur=id;opener=el;render();dlg.showModal();dlg.scrollTop=0}
-document.querySelectorAll('.app[data-tool]').forEach(function(el){
-  el.addEventListener('click',function(){open(el.dataset.tool,el)});
-  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(el.dataset.tool,el)}});
-});
-dlg.querySelector('.td-x').addEventListener('click',function(){dlg.close()});
-dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
-dlg.addEventListener('close',function(){if(opener)opener.focus()});
-dlg.querySelector('.nav.prev').addEventListener('click',function(){shot(idx-1)});
-dlg.querySelector('.nav.next').addEventListener('click',function(){shot(idx+1)});
-dlg.addEventListener('keydown',function(e){
-  if(!T[cur]||T[cur].s.length<2)return;
-  if(e.key==='ArrowLeft')shot(idx-1);else if(e.key==='ArrowRight')shot(idx+1);
-});
-document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){if(dlg.open){var k=idx;render();shot(k)}})});
-})();
-</script>
+<script src="lang.js"></script>
+<script src="slideshow.js"></script>
+<script src="tools-data.js"></script>
+<script src="tools.js"></script>
 </body>
 </html>

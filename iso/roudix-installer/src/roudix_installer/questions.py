@@ -17,7 +17,7 @@ Visibility has two layers, same as the GTK page:
 from dataclasses import dataclass, field
 from typing import Callable, Optional
 
-from roudix_installer import geo_detect, host_defaults, host_profile
+from roudix_installer import geo_detect, hibernation, host_defaults, host_profile
 from roudix_installer.choices import (
     LATEST_DESKTOPS, LATEST_SHELLS,
     _boot_aspects, _boot_resolutions, _mark_detected, _bootloaders, _branches, _brave_variants, _browsers, _cpus,
@@ -54,6 +54,7 @@ class Ctx:
     listed: Optional[set] = None        # options the host profile lists (None = every question)
     bios: bool = False                  # booted in legacy BIOS mode
     existing: bool = False              # converting an installed NixOS
+    disk_swap: bool = False             # that system already swaps on a disk partition (hibernation needs no swap file)
     gpu_detected: str = ""
     cpu_detected: str = ""
     screen_res: str = ""
@@ -71,7 +72,8 @@ class Ctx:
 def make_ctx(state, existing: bool) -> Ctx:
     res, _aspect = detect_main_screen()
     return Ctx(listed=host_profile.listed_options(state.hostname or "roudix"), bios=is_bios_boot(),
-               existing=existing, screen_res=res or "", screen_count=detect_screen_count())
+               existing=existing, disk_swap=existing and hibernation.has_disk_swap(),
+               screen_res=res or "", screen_count=detect_screen_count())
 
 
 def prepare(state, ctx: Ctx) -> dict:
@@ -123,6 +125,9 @@ def finalize(state, ctx: Ctx) -> None:
                     and state.desktop_shell == name and name in LATEST_SHELLS))
         if not keep:
             setattr(state, f"latest_{name}", False)
+    # The swap file is for an already-installed NixOS only, and only if it was actually asked.
+    if not ctx.existing or "hibernation_swapfile" not in ctx.asked:
+        state.hibernation_swapfile = False
     # UEFI-only features are never wanted in legacy BIOS mode, whatever the profile says.
     if ctx.bios:
         state.secure_boot = False
@@ -464,6 +469,11 @@ def build() -> list:
           when=lambda s, c: s.bootloader == "limine" and not c.bios and s.eac_enable,
           choices=lambda s, c: _eac_vendors(),
           note=lambda s, c: tr("NVIDIA GPU: openSUSE signs only the open modules (Turing and newer); CachyOS also has the proprietary ones") if s.gpu == "nvidia" else None),
+        Q("hibernation_swapfile", E, tr_noop("Hibernation (swap file)"), "bool", "hibernation_swapfile",
+          keys=("roudix.boot.hibernation.swapFile.enable",), when=lambda s, c: c.existing and not c.disk_swap,
+          hint=tr_noop("Creates a swap file as big as your RAM to hold the hibernation image. It takes two "
+                       "steps: after the reboot, run `sudo roudix-hibernation offset`, put the number in "
+                       "roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and rebuild.")),
         Q("matrix", E, tr_noop("Matrix client"), "choice", "matrix_client", keys=("roudix.matrixClient",),
           choices=lambda s, c: _matrix()),
         Q("discord", E, tr_noop("Discord"), "choice", "discord", keys=("roudix.discord",),

@@ -1385,3 +1385,939 @@ msgstr ""
 msgid "{label}: only the shortcuts you change or add are stored (✎ = changed by you), the rest keeps following the repo. Deleting or moving a default shortcut freezes the whole table."
 msgstr "{label}: somente os atalhos que você altera ou adiciona são salvos (✎ = alterado por você); o restante continua seguindo o repositório. Excluir ou mover um atalho padrão congela toda a tabela."
 
+
+msgid "invalid repository URL"
+msgstr "URL de repositório inválida"
+
+msgid "invalid repository URL (expected https://host/owner/repo)"
+msgstr "URL de repositório inválida (esperado https://host/dono/repo)"
+
+msgid "only https:// repositories can be cloned from here"
+msgstr "aqui só é possível clonar repositórios https://"
+
+msgid "do not put a password in the URL — use the access token field"
+msgstr "não coloque senha na URL — use o campo do token de acesso"
+
+msgid "invalid branch name"
+msgstr "nome de branch inválido"
+
+msgid "git is not available on this system"
+msgstr "o git não está disponível neste sistema"
+
+msgid "the clone took too long — check the network"
+msgstr "o clone demorou demais — verifique a rede"
+
+msgid "repository not found, or private — add an access token (read-only is enough)"
+msgstr "repositório não encontrado ou privado — adicione um token de acesso (somente leitura basta)"
+
+msgid "cannot reach the server — check the network"
+msgstr "não foi possível acessar o servidor — verifique a rede"
+
+msgid "that branch does not exist in the repository"
+msgstr "essa branch não existe no repositório"
+
+msgid "git clone failed"
+msgstr "o git clone falhou"
+
+msgid "archive: too many files"
+msgstr "arquivo compactado: arquivos demais"
+
+msgid "Previous Roudix"
+msgstr "Roudix anterior"
+
+msgid "Bring back the local.nix and *-custom.nix files of an earlier Roudix — from a disk or USB stick, from your Git repository, or from a backup archive. They answer the questions below: only the hardware of this PC is still asked."
+msgstr "Recupere os arquivos local.nix e *-custom.nix de um Roudix anterior — de um disco ou pendrive, do seu repositório Git ou de um backup compactado. Eles respondem às perguntas abaixo: só o hardware deste PC ainda é perguntado."
+
+msgid "Import my local.nix / *-custom.nix"
+msgstr "Importar meus local.nix / *-custom.nix"
+
+msgid "Source"
+msgstr "Origem"
+
+msgid "Repository (github.com/you/your-roudix-files)"
+msgstr "Repositório (github.com/voce/seus-arquivos-roudix)"
+
+msgid "Branch (empty = default)"
+msgstr "Branch (vazio = padrão)"
+
+msgid "Access token — private repository only"
+msgstr "Token de acesso — somente para repositório privado"
+
+msgid "Fetch"
+msgstr "Buscar"
+
+msgid "Folder or archive"
+msgstr "Pasta ou arquivo compactado"
+
+msgid "Nothing chosen yet"
+msgstr "Nada escolhido ainda"
+
+msgid "Folder…"
+msgstr "Pasta…"
+
+msgid "Archive…"
+msgstr "Arquivo compactado…"
+
+msgid "Keep the hardware of this PC"
+msgstr "Manter o hardware deste PC"
+
+msgid "GPU, CPU, laptop, RGB… are asked below and replace the ones of the old files (leave on if these files come from another PC)."
+msgstr "GPU, CPU, notebook, RGB… são perguntados abaixo e substituem os dos arquivos antigos (deixe ativado se esses arquivos vierem de outro PC)."
+
+msgid "A Git repository (GitHub, GitLab…)"
+msgstr "Um repositório Git (GitHub, GitLab…)"
+
+msgid "A folder or an archive…"
+msgstr "Uma pasta ou um arquivo compactado…"
+
+msgid "Fetch or choose the files to import first, or turn the import off."
+msgstr "Busque ou escolha primeiro os arquivos a importar, ou desative a importação."
+
+msgid "✓ {count} file(s) will be imported: {names}"
+msgstr "✓ {count} arquivo(s) serão importados: {names}"
+
+msgid "Also found for another profile (not imported): {hosts}"
+msgstr "Também encontrados para outro perfil (não importados): {hosts}"
+
+msgid "No local.nix / *-custom.nix for “{host}” found there."
+msgstr "Nenhum local.nix / *-custom.nix para “{host}” encontrado ali."
+
+msgid "Found for: {hosts}"
+msgstr "Encontrados para: {hosts}"
+
+msgid "Fetching the repository…"
+msgstr "Buscando o repositório…"
+
+msgid "Choose the archive"
+msgstr "Escolha o arquivo compactado"
+
+msgid "Choose the folder"
+msgstr "Escolha a pasta"
+
+msgid "Roudix backup (.tar.gz, .zip)"
+msgstr "Backup do Roudix (.tar.gz, .zip)"
+
+msgid "Import: {path} is not readable — nothing will be imported."
+msgstr "Importação: não é possível ler {path} — nada será importado."
+
+msgid "Import: no local.nix / *-custom.nix for “{host}” found in {path}."
+msgstr "Importação: nenhum local.nix / *-custom.nix para “{host}” encontrado em {path}."
+
+msgid "Import: {count} file(s) read from {path}:"
+msgstr "Importação: {count} arquivo(s) lido(s) de {path}:"
+
+msgid "✓ imported {rel} (the wizard's version is kept as {rel}.installer.bak)."
+msgstr "✓ {rel} importado (a versão do assistente foi mantida como {rel}.installer.bak)."
+
+msgid "✓ imported {rel}."
+msgstr "✓ {rel} importado."
+
+msgid "Imported files are used as they are: options removed or renamed since they were written make the build fail — Simulate checks it first."
+msgstr "Os arquivos importados são usados como estão: opções removidas ou renomeadas desde que foram escritos fazem a compilação falhar — a simulação verifica isso antes."
+
+msgid "Warning: could not apply this PC's hardware to {rel}: {err}"
+msgstr "Aviso: não foi possível aplicar o hardware deste PC a {rel}: {err}"
+
+msgid "✓ hardware of this PC applied to {rel} (GPU, CPU, laptop, RGB, boot disk…)."
+msgstr "✓ hardware deste PC aplicado a {rel} (GPU, CPU, notebook, RGB, disco de boot…)."
+
+msgid "✓ hardware settings of {rel} already match this PC."
+msgstr "✓ as configurações de hardware de {rel} já correspondem a este PC."
+
+msgid "Imported files"
+msgstr "Arquivos importados"
+
+msgid "local.nix, *-custom.nix from {path}"
+msgstr "local.nix, *-custom.nix de {path}"
+
+msgid "Detected on this PC: it replaces the hardware options of the imported files."
+msgstr "Detectado neste PC: substitui as opções de hardware dos arquivos importados."
+
+msgid "Repository URL (https://github.com/you/your-roudix-files)"
+msgstr "URL do repositório (https://github.com/voce/seus-arquivos-roudix)"
+
+msgid "Branch (Enter = default)"
+msgstr "Branch (Enter = padrão)"
+
+msgid "Access token — private repository only (Enter to skip)"
+msgstr "Token de acesso — somente para repositório privado (Enter para pular)"
+
+msgid "Try again?"
+msgstr "Tentar de novo?"
+
+msgid "Path of the backup archive or of the folder"
+msgstr "Caminho do backup compactado ou da pasta"
+
+msgid "Bring back the personal files of an earlier Roudix (Git repository or backup archive)?"
+msgstr "Recuperar os arquivos pessoais de um Roudix anterior (repositório Git ou backup compactado)?"
+
+msgid "Personal files of an earlier Roudix are gitignored, so a new install would not have them."
+msgstr "Os arquivos pessoais de um Roudix anterior são ignorados pelo Git (gitignore), então uma instalação nova não os teria."
+
+msgid "A backup archive or a folder…"
+msgstr "Um backup compactado ou uma pasta…"
+
+msgid "Don't import anything"
+msgstr "Não importar nada"
+
+msgid "Import local.nix / *-custom.nix from"
+msgstr "Importar local.nix / *-custom.nix de"
+
+msgid "Found: {names}"
+msgstr "Encontrados: {names}"
+
+msgid "Keep the hardware of this PC (GPU, CPU, laptop…) instead of the one in the old files?"
+msgstr "Manter o hardware deste PC (GPU, CPU, notebook…) em vez do que está nos arquivos antigos?"
+
+msgid "Say yes if these files come from another PC: the hardware questions are asked below and their answers replace the old ones. Everything else is taken from your files, as they are."
+msgstr "Responda sim se esses arquivos vierem de outro PC: as perguntas de hardware são feitas abaixo e as respostas substituem as antigas. Todo o resto vem dos seus arquivos, como estão."
+
+msgid "They are copied back as they are, after the wizard's own files (which are kept as *.installer.bak). The questions your files already answer are skipped — use Simulate to check the result before installing."
+msgstr "Eles são copiados como estão, depois dos arquivos do próprio assistente (que são mantidos como *.installer.bak). As perguntas que seus arquivos já respondem são puladas — use a simulação para conferir o resultado antes de instalar."
+
+msgid "Borders, corners, blur and shadows of your windows."
+msgstr "Bordas, cantos, desfoque e sombras das suas janelas."
+
+msgid "How windows are placed and sized on screen."
+msgstr "Como as janelas são posicionadas e dimensionadas na tela."
+
+msgid "Movement and transitions."
+msgstr "Movimento e transições."
+
+msgid "How the desktop reacts to what you do."
+msgstr "Como o ambiente reage ao que você faz."
+
+msgid "Always"
+msgstr "Sempre"
+
+msgid "Never"
+msgstr "Nunca"
+
+msgid "On hover"
+msgstr "Ao passar o mouse"
+
+msgid "Only when needed"
+msgstr "Somente quando necessário"
+
+msgid "Adaptive"
+msgstr "Adaptativa"
+
+msgid "Flat"
+msgstr "Constante"
+
+msgid "Dwindle"
+msgstr "Dwindle"
+
+msgid "Scrolling"
+msgstr "Rolagem"
+
+msgid "Sloppy"
+msgstr "Suave"
+
+msgid "Stacking"
+msgstr "Empilhamento"
+
+msgid "Changes saved. Rebuild to apply them."
+msgstr "Alterações salvas. Faça um rebuild para aplicá-las."
+
+msgid "Advanced"
+msgstr "Avançado"
+
+msgid "Desktop"
+msgstr "Área de trabalho"
+
+msgid "Search results"
+msgstr "Resultados da busca"
+
+msgid "These options are for advanced users. Each one says what kind of value it takes; the book icon opens the official documentation. Ctrl+F searches them all."
+msgstr "Estas opções são para usuários avançados. Cada uma informa que tipo de valor aceita; o ícone de livro abre a documentação oficial. Ctrl+F busca em todas."
+
+msgid "No matching setting"
+msgstr "Nenhuma configuração encontrada"
+
+msgid "Try another word."
+msgstr "Tente outra palavra."
+
+msgid "Only the first results are shown — refine your search."
+msgstr "Somente os primeiros resultados são exibidos — refine sua busca."
+
+msgid "Modified"
+msgstr "Modificado"
+
+msgid "Open the documentation"
+msgstr "Abrir a documentação"
+
+msgid "Margin between the windows and the screen edges."
+msgstr "Margem entre as janelas e as bordas da tela."
+
+msgid "Thickness of the window borders."
+msgstr "Espessura das bordas das janelas."
+
+msgid "Roundness of the window corners. 0 gives square corners."
+msgstr "Arredondamento dos cantos das janelas. 0 deixa os cantos retos."
+
+msgid "Frosted-glass effect behind translucent windows and panels."
+msgstr "Efeito de vidro fosco atrás de janelas e painéis translúcidos."
+
+msgid "More passes look smoother but use more of the graphics card."
+msgstr "Mais passagens ficam mais suaves, mas usam mais a placa de vídeo."
+
+msgid "Strength of the blur."
+msgstr "Intensidade do desfoque."
+
+msgid "Soft shadow around windows."
+msgstr "Sombra suave ao redor das janelas."
+
+msgid "Asks apps to let the desktop draw their title bars, for a consistent look."
+msgstr "Pede aos aplicativos que deixem o ambiente desenhar as barras de título, para um visual consistente."
+
+msgid "When to show the symbols on the title bar buttons."
+msgstr "Quando mostrar os símbolos nos botões da barra de título."
+
+msgid "Opacity of windows that don't have focus (1 = fully opaque)."
+msgstr "Opacidade das janelas sem foco (1 = totalmente opaca)."
+
+msgid "Opacity of the window that has focus (1 = fully opaque)."
+msgstr "Opacidade da janela com foco (1 = totalmente opaca)."
+
+msgid "How new windows are arranged by default."
+msgstr "Como as novas janelas são organizadas por padrão."
+
+msgid "Keeps the focused column in the middle of the screen."
+msgstr "Mantém a coluna em foco no meio da tela."
+
+msgid "Share of the screen a new column takes (0.5 = half)."
+msgstr "Fração da tela que uma nova coluna ocupa (0.5 = metade)."
+
+msgid "Share of the screen the main window takes (0.5 = half)."
+msgstr "Fração da tela que a janela principal ocupa (0.5 = metade)."
+
+msgid "Share of the screen a new window takes in the scrolling layout (0.5 = half)."
+msgstr "Fração da tela que uma nova janela ocupa no layout de rolagem (0.5 = metade)."
+
+msgid "Removes gaps and margins when a workspace has a single window."
+msgstr "Remove espaços e margens quando um workspace tem uma única janela."
+
+msgid "Smooth transitions when windows open, close and move."
+msgstr "Transições suaves quando as janelas abrem, fecham e se movem."
+
+msgid "Fades windows slightly when they lose focus."
+msgstr "Esmaece levemente as janelas quando perdem o foco."
+
+msgid "Above 1 animations are slower, below 1 they are faster."
+msgstr "Acima de 1 as animações ficam mais lentas; abaixo de 1, mais rápidas."
+
+msgid "Tap the touchpad to click."
+msgstr "Toque no touchpad para clicar."
+
+msgid "Content follows your fingers, like on a phone."
+msgstr "O conteúdo segue seus dedos, como em um celular."
+
+msgid "Flat: constant pointer speed. Adaptive: faster movements go further."
+msgstr "Constante: velocidade fixa do ponteiro. Adaptativa: movimentos rápidos vão mais longe."
+
+msgid "Focus moves to the window under the pointer, without clicking."
+msgstr "O foco vai para a janela sob o ponteiro, sem clicar."
+
+msgid "Moves the pointer to the window that receives focus."
+msgstr "Move o ponteiro para a janela que recebe o foco."
+
+msgid "Turns Num Lock on when the session starts."
+msgstr "Ativa o Num Lock quando a sessão inicia."
+
+msgid "How many characters per second a held key repeats."
+msgstr "Quantos caracteres por segundo uma tecla pressionada repete."
+
+msgid "How long to hold a key before it starts repeating."
+msgstr "Quanto tempo segurar uma tecla antes que ela comece a repetir."
+
+msgid "Size of the mouse pointer."
+msgstr "Tamanho do ponteiro do mouse."
+
+msgid "Name of an installed cursor theme, for example Bibata-Modern-Ice."
+msgstr "Nome de um tema de cursor instalado, por exemplo Bibata-Modern-Ice."
+
+msgid "Switches to a window that asks for attention instead of only flagging it."
+msgstr "Muda para a janela que pede atenção em vez de apenas sinalizá-la."
+
+msgid "Selecting the current workspace again goes back to the previous one."
+msgstr "Selecionar o workspace atual de novo volta ao anterior."
+
+msgid "Shows the list of shortcuts when the session starts."
+msgstr "Mostra a lista de atalhos quando a sessão inicia."
+
+msgid "Moving the pointer to the top-left corner opens the overview."
+msgstr "Mover o ponteiro para o canto superior esquerdo abre a visão geral."
+
+msgid "Doesn't show the shortcut popup when the session starts."
+msgstr "Não mostra a janela de atalhos quando a sessão inicia."
+
+msgid "General"
+msgstr "Geral"
+
+msgid "Visual effects"
+msgstr "Efeitos visuais"
+
+msgid "Input devices (details)"
+msgstr "Dispositivos de entrada (detalhes)"
+
+msgid "Layout (details)"
+msgstr "Layout (detalhes)"
+
+msgid "Overview"
+msgstr "Visão geral"
+
+msgid "milliseconds"
+msgstr "milissegundos"
+
+msgid "pixels"
+msgstr "pixels"
+
+msgid "seconds"
+msgstr "segundos"
+
+msgid "percent"
+msgstr "por cento"
+
+msgid "On or off."
+msgstr "Ligado ou desligado."
+
+msgid "A number in {unit}"
+msgstr "Um número em {unit}"
+
+msgid ", from {lo} to {hi}"
+msgstr ", de {lo} a {hi}"
+
+msgid "One of: {values}."
+msgstr "Um destes: {values}."
+
+msgid "Text."
+msgstr "Texto."
+
+msgid "Mouse, touchpad, keyboard and cursor."
+msgstr "Mouse, touchpad, teclado e cursor."
+
+msgid "Master and stack"
+msgstr "Principal e pilha"
+
+msgid "Search settings…"
+msgstr "Buscar configurações…"
+
+msgid "Windows and screens"
+msgstr "Janelas e telas"
+
+msgid "Settings you changed"
+msgstr "Configurações que você alterou"
+
+msgid "{n} options"
+msgstr "{n} opções"
+
+msgid "Nothing to reset on this page."
+msgstr "Nada para redefinir nesta página."
+
+msgid "Space between tiled windows."
+msgstr "Espaço entre as janelas lado a lado."
+
+msgid "Removes the border when a workspace has a single window."
+msgstr "Remove a borda quando um workspace tem uma única janela."
+
+msgid "Hides the pointer while you type."
+msgstr "Oculta o ponteiro enquanto você digita."
+
+msgid "Animations (details)"
+msgstr "Animações (detalhes)"
+
+msgid "Appearance (details)"
+msgstr "Aparência (detalhes)"
+
+msgid "Hot corners"
+msgstr "Cantos ativos"
+
+msgid "Default: {d}."
+msgstr "Padrão: {d}."
+
+msgid "A number"
+msgstr "Um número"
+
+msgid "invalid repository URL (expected host/owner/repo over https://)"
+msgstr "URL de repositório inválida (esperado host/dono/repo via https://)"
+
+msgid "Repository URL ({example})"
+msgstr "URL do repositório ({example})"
+
+msgid "invalid repository URL (expected an HTTPS address: host/owner/repo)"
+msgstr "URL de repositório inválida (esperado um endereço HTTPS: host/dono/repo)"
+
+msgid "Papirus with the Roudix orange folders"
+msgstr "Papirus com as pastas laranja do Roudix"
+
+msgid "Installed next to the default one so you can switch between them in your desktop's own settings (GNOME Tweaks, System Settings, nwg-look...) without a rebuild. The default theme is always installed."
+msgstr "Instalados junto com o padrão para que você possa alternar entre eles nas configurações do seu ambiente (GNOME Tweaks, Configurações do sistema, nwg-look...) sem rebuild. O tema padrão é sempre instalado."
+
+msgid "Fixed theme, Papirus' own blue accent"
+msgstr "Tema fixo, com o destaque azul do próprio Papirus"
+
+msgid "Tela with the Roudix orange folders"
+msgstr "Tela com as pastas laranja do Roudix"
+
+msgid "Icon themes to install"
+msgstr "Temas de ícones a instalar"
+
+msgid "Changing the desktop is applied at the next boot only: the new generation is prepared now, nothing changes until you restart."
+msgstr "A troca de ambiente só é aplicada na próxima inicialização: a nova geração é preparada agora e nada muda até você reiniciar."
+
+msgid "The new generation is ready. Restart now to apply your changes, or later — nothing changes until you restart."
+msgstr "A nova geração está pronta. Reinicie agora para aplicar as alterações, ou mais tarde — nada muda até você reiniciar."
+
+msgid "Later"
+msgstr "Mais tarde"
+
+msgid "Restart now?"
+msgstr "Reiniciar agora?"
+
+msgid "Restart Now"
+msgstr "Reiniciar agora"
+
+msgid "Hibernation (swap file)"
+msgstr "Hibernação (arquivo swap)"
+
+msgid "Creates a swap file as big as your RAM to hold the hibernation image. It takes two steps: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (local.nix) and rebuild."
+msgstr "Cria um arquivo swap do tamanho da sua RAM para guardar a imagem de hibernação. São dois passos: após a reinicialização, execute `sudo roudix-hibernation offset`, coloque o número em roudix.boot.hibernation.swapFile.resumeOffset (local.nix) e reconstrua."
+
+msgid "Hibernation"
+msgstr "Hibernação"
+
+msgid "swap file ({size} GiB)"
+msgstr "arquivo swap ({size} GiB)"
+
+msgid "Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), then rebuild once more and reboot."
+msgstr "Hibernação: após a reinicialização, execute `sudo roudix-hibernation offset`, coloque o número em roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), reconstrua mais uma vez e reinicie."
+
+msgid "Button areas"
+msgstr "Áreas de botão"
+
+msgid "Number of fingers"
+msgstr "Número de dedos"
+
+msgid "No scrolling"
+msgstr "Sem rolagem"
+
+msgid "Two fingers"
+msgstr "Dois dedos"
+
+msgid "Along the edge"
+msgstr "Pela borda"
+
+msgid "With a button held"
+msgstr "Com um botão pressionado"
+
+msgid "Left, middle, right"
+msgstr "Esquerdo, meio, direito"
+
+msgid "Left, right, middle"
+msgstr "Esquerdo, direito, meio"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Slide"
+msgstr "Deslizar"
+
+msgid "Tabbed"
+msgstr "Em abas"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "Horizontal"
+msgstr "Horizontal"
+
+msgid "Vertical"
+msgstr "Vertical"
+
+msgid "Not set in your config: the default applies."
+msgstr "Não definido na sua configuração: vale o padrão."
+
+msgid "Thickness of the ring drawn around the focused window."
+msgstr "Espessura do anel desenhado em volta da janela em foco."
+
+msgid "Centers the column when it is the only one on the workspace."
+msgstr "Centraliza a coluna quando ela é a única no espaço de trabalho."
+
+msgid "Ignores the touchpad while you type."
+msgstr "Ignora o touchpad enquanto você digita."
+
+msgid "Touchpad pointer speed, from -1 (slowest) to 1 (fastest)."
+msgstr ""
+"Velocidade do ponteiro do touchpad, de -1 (mais lenta) a 1 (mais rápida)."
+
+msgid "Size of the window shadows."
+msgstr "Tamanho das sombras das janelas."
+
+msgid "Square corners when a workspace has a single window."
+msgstr "Cantos retos quando um espaço de trabalho tem uma única janela."
+
+msgid "New windows become the main window instead of joining the stack."
+msgstr "Novas janelas se tornam a principal em vez de entrar na pilha."
+
+msgid "How long the window opening animation lasts, in milliseconds."
+msgstr "Quanto dura a animação de abertura de janelas, em milissegundos."
+
+msgid "How long the window closing animation lasts, in milliseconds."
+msgstr "Quanto dura a animação de fechamento de janelas, em milissegundos."
+
+msgid "How long the animation when a window moves lasts, in milliseconds."
+msgstr "Quanto dura a animação ao mover uma janela, em milissegundos."
+
+msgid ""
+"How long the animation when you switch workspace lasts, in milliseconds."
+msgstr ""
+"Quanto dura a animação ao trocar de espaço de trabalho, em milissegundos."
+
+msgid "Style of the window opening and closing animation."
+msgstr "Estilo da animação de abertura e fechamento de janelas."
+
+msgid "Natural scrolling for the mouse wheel."
+msgstr "Rolagem natural para a roda do mouse."
+
+msgid "Focuses a window that asks for attention."
+msgstr "Foca uma janela que pede atenção."
+
+msgid "Lets focus moves by direction go to another monitor."
+msgstr "Permite que a mudança de foco por direção vá para outro monitor."
+
+msgid "Keeps the screen on while a window is fullscreen."
+msgstr "Mantém a tela ligada enquanto uma janela está em tela cheia."
+
+msgid "Floating windows snap to the screen edges and to other windows."
+msgstr ""
+"Janelas flutuantes se encaixam nas bordas da tela e em outras janelas."
+
+msgid "How close (in pixels) a floating window must get to snap."
+msgstr ""
+"A que distância (em pixels) uma janela flutuante precisa chegar para "
+"encaixar."
+
+msgid "Keyboard"
+msgstr "Teclado"
+
+msgid "Mouse"
+msgstr "Mouse"
+
+msgid "Touchpad"
+msgstr "Touchpad"
+
+msgid "Trackball"
+msgstr "Trackball"
+
+msgid "Trackpoint"
+msgstr "Trackpoint"
+
+msgid "Drawing tablet"
+msgstr "Mesa digitalizadora"
+
+msgid "Touchscreen"
+msgstr "Tela sensível ao toque"
+
+msgid "Cursor"
+msgstr "Cursor"
+
+msgid "Clipboard"
+msgstr "Área de transferência"
+
+msgid "Gestures"
+msgstr "Gestos"
+
+msgid "Shortcut popup"
+msgstr "Janela de atalhos"
+
+msgid "Config notification"
+msgstr "Notificação de configuração"
+
+msgid "Recent windows"
+msgstr "Janelas recentes"
+
+msgid "Screenshots"
+msgstr "Capturas de tela"
+
+msgid "Overview and hot corner"
+msgstr "Visão geral e canto ativo"
+
+msgid "Colors"
+msgstr "Cores"
+
+msgid "Focus and floating windows"
+msgstr "Foco e janelas flutuantes"
+
+msgid "Other options"
+msgstr "Outras opções"
+
+msgid "Ignores the touchpad while you use the trackpoint."
+msgstr "Ignora o touchpad enquanto você usa o trackpoint."
+
+msgid "Turns the touchpad off while an external mouse is connected."
+msgstr "Desativa o touchpad quando um mouse externo está conectado."
+
+msgid "Pressing the left and right buttons together acts as a middle click."
+msgstr ""
+"Pressionar os botões esquerdo e direito juntos funciona como um clique do "
+"meio."
+
+msgid "Tap, then drag, to move things."
+msgstr "Toque e depois arraste para mover itens."
+
+msgid "Keeps a tap-drag going for a moment after you lift your finger."
+msgstr ""
+"Mantém o arrasto por toque por um instante depois que você levanta o dedo."
+
+msgid "Swaps the left and right buttons."
+msgstr "Troca os botões esquerdo e direito."
+
+msgid "Flat: constant speed. Adaptive: faster movements go further."
+msgstr ""
+"Plano: velocidade constante. Adaptativo: movimentos mais rápidos vão mais "
+"longe."
+
+msgid ""
+"How a click is read: by areas at the bottom of the touchpad, or by the "
+"number of fingers."
+msgstr ""
+"Como um clique é interpretado: por áreas na parte de baixo do touchpad ou "
+"pelo número de dedos."
+
+msgid ""
+"How the touchpad scrolls: with two fingers, along the edge, or with a button"
+" held."
+msgstr ""
+"Como o touchpad rola: com dois dedos, pela borda ou com um botão "
+"pressionado."
+
+msgid "Which button a tap with one, two or three fingers gives."
+msgstr "Qual botão um toque com um, dois ou três dedos aciona."
+
+msgid "Mouse pointer speed, from -1 (slowest) to 1 (fastest)."
+msgstr ""
+"Velocidade do ponteiro do mouse, de -1 (mais lenta) a 1 (mais rápida)."
+
+msgid "Natural scrolling for the trackpoint."
+msgstr "Rolagem natural para o trackpoint."
+
+msgid "Thickness of the border drawn around windows."
+msgstr "Espessura da borda desenhada em volta das janelas."
+
+msgid "Keeps an empty workspace above the first one."
+msgstr "Mantém um espaço de trabalho vazio acima do primeiro."
+
+msgid ""
+"How columns show their windows by default: stacked normally, or as tabs."
+msgstr ""
+"Como as colunas mostram suas janelas por padrão: empilhadas normalmente ou "
+"em abas."
+
+msgid "Hides the pointer after this many milliseconds without moving."
+msgstr "Oculta o ponteiro após esse número de milissegundos sem movimento."
+
+msgid "Hides the actions that have no shortcut from the shortcut popup."
+msgstr "Oculta da janela de atalhos as ações que não têm atalho."
+
+msgid "Turns off the primary (middle-click) clipboard."
+msgstr "Desativa a área de transferência primária (clique do meio)."
+
+msgid "Doesn't show a notification when the config fails to load."
+msgstr "Não mostra uma notificação quando a configuração falha ao carregar."
+
+msgid "How far the overview zooms the workspaces out."
+msgstr "Quanto a visão geral afasta os espaços de trabalho."
+
+msgid "Also blurs what is behind panels and menus."
+msgstr "Também desfoca o que está atrás de painéis e menus."
+
+msgid "Caches the blurred background to use less of the graphics card."
+msgstr "Armazena em cache o fundo desfocado para usar menos a placa de vídeo."
+
+msgid "Amount of noise added to the blurred background."
+msgstr "Quantidade de ruído adicionada ao fundo desfocado."
+
+msgid "Brightness applied to the blurred background."
+msgstr "Brilho aplicado ao fundo desfocado."
+
+msgid "Contrast applied to the blurred background."
+msgstr "Contraste aplicado ao fundo desfocado."
+
+msgid "Color saturation applied to the blurred background."
+msgstr "Saturação de cor aplicada ao fundo desfocado."
+
+msgid "Shadows under panels and menus."
+msgstr "Sombras sob painéis e menus."
+
+msgid "Draws shadows only under floating windows."
+msgstr "Desenha sombras apenas sob janelas flutuantes."
+
+msgid "Softness of the window shadows."
+msgstr "Suavidade das sombras das janelas."
+
+msgid "Horizontal offset of the window shadows."
+msgstr "Deslocamento horizontal das sombras das janelas."
+
+msgid "Vertical offset of the window shadows."
+msgstr "Deslocamento vertical das sombras das janelas."
+
+msgid "Color of the window shadows, as 0xRRGGBBAA."
+msgstr "Cor das sombras das janelas, como 0xRRGGBBAA."
+
+msgid "Overlays a color on windows to dim them."
+msgstr "Sobrepõe uma cor às janelas para escurecê-las."
+
+msgid "Animations for panels and menus."
+msgstr "Animações de painéis e menus."
+
+msgid "Fades windows in as they open."
+msgstr "As janelas surgem gradualmente ao abrir."
+
+msgid "Fades windows out as they close."
+msgstr "As janelas somem gradualmente ao fechar."
+
+msgid "Style of the window opening animation."
+msgstr "Estilo da animação de abertura de janelas."
+
+msgid "Style of the window closing animation."
+msgstr "Estilo da animação de fechamento de janelas."
+
+msgid "How long the focus change animation lasts, in milliseconds."
+msgstr "Quanto dura a animação de mudança de foco, em milissegundos."
+
+msgid "Opacity a window starts from when it fades in."
+msgstr "Opacidade inicial de uma janela no surgimento gradual."
+
+msgid "Opacity a window starts from when it fades out."
+msgstr "Opacidade inicial de uma janela no desaparecimento gradual."
+
+msgid "Size a window starts from in the zoom animation (1 = full size)."
+msgstr ""
+"Tamanho inicial de uma janela na animação de zoom (1 = tamanho total)."
+
+msgid "Keeps the focused window centered in the scroller layout."
+msgstr "Mantém a janela em foco centralizada no layout scroller."
+
+msgid "Number of main windows by default."
+msgstr "Número padrão de janelas principais."
+
+msgid "Turns on the hot corner."
+msgstr "Ativa o canto ativo."
+
+msgid "Size of the hot corner area, in pixels."
+msgstr "Tamanho da área do canto ativo, em pixels."
+
+msgid "Turns the hot corner off while a window is fullscreen."
+msgstr "Desativa o canto ativo enquanto uma janela está em tela cheia."
+
+msgid "Space between windows in the overview, in pixels."
+msgstr "Espaço entre janelas na visão geral, em pixels."
+
+msgid "Margin around the overview, in pixels."
+msgstr "Margem em volta da visão geral, em pixels."
+
+msgid "Border width in the workspace overview, in pixels."
+msgstr "Largura da borda na visão geral dos espaços de trabalho, em pixels."
+
+msgid "Space between workspaces in the overview, in pixels."
+msgstr "Espaço entre espaços de trabalho na visão geral, em pixels."
+
+msgid "Direction in which the workspace overview scrolls."
+msgstr "Direção em que a visão geral dos espaços de trabalho rola."
+
+msgid "Lets focus moves by direction go to another workspace."
+msgstr ""
+"Permite que a mudança de foco por direção vá para outro espaço de trabalho."
+
+msgid "Only counts windows that are visible when keeping the screen on."
+msgstr "Considera apenas janelas visíveis para manter a tela ligada."
+
+msgid "Turns the touchpad off."
+msgstr "Desativa o touchpad."
+
+msgid "Swaps the left and right touchpad buttons."
+msgstr "Troca os botões esquerdo e direito do touchpad."
+
+msgid "Pressing both touchpad buttons together acts as a middle click."
+msgstr ""
+"Pressionar os dois botões do touchpad juntos funciona como um clique do "
+"meio."
+
+msgid "Keyboard layout, for example us or fr."
+msgstr "Layout do teclado, por exemplo us ou fr."
+
+msgid "Share of the screen width a scratchpad window takes."
+msgstr "Parcela da largura da tela que uma janela scratchpad ocupa."
+
+msgid "Share of the screen height a scratchpad window takes."
+msgstr "Parcela da altura da tela que uma janela scratchpad ocupa."
+
+msgid "Background color behind windows, as 0xRRGGBBAA."
+msgstr "Cor de fundo atrás das janelas, como 0xRRGGBBAA."
+
+msgid "Border color of windows without focus, as 0xRRGGBBAA."
+msgstr "Cor da borda das janelas sem foco, como 0xRRGGBBAA."
+
+msgid "Border color of the focused window, as 0xRRGGBBAA."
+msgstr "Cor da borda da janela em foco, como 0xRRGGBBAA."
+
+msgid "Border color of a window asking for attention, as 0xRRGGBBAA."
+msgstr "Cor da borda de uma janela que pede atenção, como 0xRRGGBBAA."
+
+msgid "Border color of scratchpad windows, as 0xRRGGBBAA."
+msgstr "Cor da borda das janelas scratchpad, como 0xRRGGBBAA."
+
+msgid "Border color of a maximized window, as 0xRRGGBBAA."
+msgstr "Cor da borda de uma janela maximizada, como 0xRRGGBBAA."
+
+msgid "Shadow size (px)"
+msgstr "Tamanho da sombra (px)"
+
+msgid "Square corners with a single window"
+msgstr "Cantos retos com uma única janela"
+
+msgid "New windows become the master"
+msgstr "Novas janelas se tornam a principal"
+
+msgid "Window opening animation (ms)"
+msgstr "Animação de abertura de janelas (ms)"
+
+msgid "Window closing animation (ms)"
+msgstr "Animação de fechamento de janelas (ms)"
+
+msgid "Window move animation (ms)"
+msgstr "Animação de movimento de janelas (ms)"
+
+msgid "Workspace switch animation (ms)"
+msgstr "Animação de troca de espaço de trabalho (ms)"
+
+msgid "Window animation style"
+msgstr "Estilo de animação das janelas"
+
+msgid "Disable touchpad while typing"
+msgstr "Desativar o touchpad ao digitar"
+
+msgid "Natural scrolling (mouse)"
+msgstr "Rolagem natural (mouse)"
+
+msgid "Focus can cross to another monitor"
+msgstr "O foco pode passar para outro monitor"
+
+msgid "Keep the screen on in fullscreen"
+msgstr "Manter a tela ligada em tela cheia"
+
+msgid "Floating windows snap to edges"
+msgstr "Janelas flutuantes se encaixam nas bordas"
+
+msgid "Snap distance (px)"
+msgstr "Distância de encaixe (px)"
+
+msgid "Focus ring width (px)"
+msgstr "Largura do anel de foco (px)"
+
+msgid "Center a lone column"
+msgstr "Centralizar uma coluna única"
+
+msgid "Touchpad speed"
+msgstr "Velocidade do touchpad"

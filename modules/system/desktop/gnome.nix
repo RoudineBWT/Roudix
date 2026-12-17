@@ -110,6 +110,74 @@ let
   d2pElementPositions =
     builtins.toJSON (lib.genAttrs d2pMonitorIndexes (_: d2pElements));
 
+  # ── Category folders of the app grid ──────────────────────────────────
+  # Filled from the Categories= of each .desktop file. GNOME puts an app in
+  # EVERY folder that matches, hence the `excluded` lists to avoid doubles.
+  # Names are translated through a .directory file (categoryFolderNames).
+  categoryFolders = {
+    Gaming = {
+      fr = "Gaming";
+      categories = [ "Game" ];
+      # Gaming tools that don't declare the "Game" category
+      apps = [
+        "com.vysp3r.ProtonPlus.desktop"
+        "net.davidotek.pupgui2.desktop"
+        "winetricks.desktop"
+      ];
+    };
+    Internet = {
+      fr = "Internet";
+      categories = [ "Network" ];
+      excluded = [
+        "steam.desktop"                  # → Gaming
+        "org.gnome.Connections.desktop"  # → Utilities
+        "nm-connection-editor.desktop"   # → System
+      ];
+    };
+    Multimedia = {
+      fr = "Multimédia";
+      categories = [ "AudioVideo" ];
+      excluded = [ "org.gnome.Decibels.desktop" "org.gnome.Showtime.desktop" ]; # → Utilities
+    };
+    Graphics = {
+      fr = "Graphisme";
+      categories = [ "Graphics" ];
+      excluded = [
+        "org.gnome.Loupe.desktop"   # → Utilities
+        "org.gnome.Papers.desktop"  # → Utilities
+        "draw.desktop"              # LibreOffice Draw → Office
+      ];
+    };
+    Office = {
+      fr = "Bureautique";
+      categories = [ "Office" ];
+      excluded = [ "org.gnome.Papers.desktop" ]; # → Utilities
+    };
+    Development = {
+      fr = "Développement";
+      categories = [ "Development" ];
+    };
+  };
+
+  categoryFolderNames = lib.mapAttrsToList (id: f:
+    pkgs.writeTextDir "share/desktop-directories/roudix-${lib.toLower id}.directory" ''
+      [Desktop Entry]
+      Type=Directory
+      Name=${id}
+      Name[fr]=${f.fr}
+    ''
+  ) categoryFolders;
+
+  categoryFolderSettings = lib.mapAttrs' (id: f:
+    lib.nameValuePair "org/gnome/desktop/app-folders/folders/${id}" ({
+      name = "roudix-${lib.toLower id}.directory";
+      translate = true;
+      inherit (f) categories;
+    }
+    // lib.optionalAttrs (f ? apps) { inherit (f) apps; }
+    // lib.optionalAttrs (f ? excluded) { excluded-apps = f.excluded; })
+  ) categoryFolders;
+
   # ── Roudix look & feel, as dconf DEFAULTS ─────────────────────────────
   # Written to the *system* dconf database (/etc/dconf/db/user.d), NOT to
   # the user's own database. dconf reads the user db first and falls back
@@ -164,7 +232,9 @@ let
     # carry Categories=...;X-Roudix; in their .desktop and are collected by
     # that category.
     "org/gnome/desktop/app-folders" = {
-      folder-children = [ "System" "Utilities" "Roudix" ];
+      folder-children =
+        [ "Gaming" "Internet" "Multimedia" "Graphics" "Office" "Development" ]
+        ++ [ "System" "Utilities" "Roudix" ];
     };
     "org/gnome/desktop/app-folders/folders/System" = {
       name = "X-GNOME-Shell-System.directory";
@@ -202,6 +272,7 @@ let
       translate = false;
       categories = [ "X-Roudix" ];
     };
+    # The category folders are merged in below (categoryFolderSettings).
 
     # ── Shell theme (User Themes) ─────────────────────────────────────────
     # Roudix-Dark / Roudix-Light ship in roudix-branding (share/themes), generated
@@ -297,7 +368,7 @@ let
     "org/gnome/shell/extensions/rounded-window-corners-reborn" = {
       settings-version = lib.gvariant.mkUint32 7;
     };
-  };
+  } // categoryFolderSettings;
 in
 {
   # ── User-facing options ────────────────────────────────────────────────
@@ -326,7 +397,7 @@ in
     # has forced it on since 2017). All of it is a default, not a lock —
     # the user can change any of it and a rebuild will never revert it.
     programs.dconf.enable = true;
-    environment.pathsToLink = [ "/share/themes" ];
+    environment.pathsToLink = [ "/share/themes" "/share/desktop-directories" ];
     programs.dconf.profiles.user.databases = [
       { settings = gnomeDefaults; }
     ];
@@ -352,10 +423,9 @@ in
       gtk3
       gsettings-desktop-schemas
       adw-gtk3
-      papirus-icon-theme
       capitaine-cursors
       roudix-cursor
-    ] ++ cfg.extraExtensions;
+    ] ++ categoryFolderNames ++ cfg.extraExtensions;
 
     environment.gnome.excludePackages = with pkgs; [
       tali

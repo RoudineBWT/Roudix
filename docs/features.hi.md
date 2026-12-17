@@ -51,7 +51,7 @@
 - Noctalia/DMS का लाइव थीम सिंक (matugen/DMS से बने रंग, alt-tab, ब्लर) जनरेट किए गए कॉन्फ़िग में एक `include` जोड़कर सुरक्षित रखा जाता है, उसे स्थिर रूप से बेक करके नहीं
 - Noctalia (v5) आधुनिक शेल
 - xdg-desktop-portal-gnome + gtk (screencast और रिमोट डेस्कटॉप पोर्टल कॉन्फ़िगर)
-- Bibata Modern Ice कर्सर (24 px)
+- Roudix कर्सर: Roudix के रंगों में Material Cursors (24 px)
 - adw-gtk3 + Papirus आइकन + Papirus Folders
 - gnome-libsecret / kwallet6 के साथ Element Desktop (डेस्कटॉप एनवायरनमेंट के अनुसार अपने-आप पहचाना जाता है)
 - GNOME Polkit एजेंट
@@ -62,7 +62,7 @@
 - MangoWC Wayland कंपोज़िटर
 - Noctalia / Dux Shell
 - xdg-desktop-portal-gtk
-- Bibata Modern Ice कर्सर (24 px)
+- Roudix कर्सर: Roudix के रंगों में Material Cursors (24 px)
 - GNOME Polkit एजेंट
 - Ly डिस्प्ले मैनेजर
 - adw-gtk3 + Papirus आइकन + Papirus Folders
@@ -84,7 +84,7 @@
 - Umbriel स्क्रॉल होने वाला टाइलिंग Wayland कंपोज़िटर — Noctalia का अपना नेटिव कंपोज़िटर, [noctalia-dev/umbriel](https://github.com/noctalia-dev/umbriel) के ज़रिए उपलब्ध (सिर्फ़ Noctalia के लिए, शेल बदलने की सुविधा नहीं)
 - कॉन्फ़िग Nix-नेटिव है (`programs.umbriel.settings`), विषय के अनुसार बँटा हुआ (general, appearance, animation, input, layout, outputs, binds, rules) और बिल्ड के समय जाँचा जाता है (`validateConfig = true`)
 - Noctalia का लाइव थीम सिंक (matugen से बने रंग) Umbriel के नेटिव `include.files` तंत्र के ज़रिए सुरक्षित रहता है, रंगों का कोई स्थिर स्नैपशॉट नहीं
-- Bibata Modern Ice कर्सर (24 px)
+- Roudix कर्सर: Roudix के रंगों में Material Cursors (24 px)
 - adw-gtk3 + Papirus आइकन + Papirus Folders
 - Hot corners (माउस को कोने में ले जाने पर overview) और वर्कस्पेस ओवरव्यू (Mod+O)
 - Scratchpad सपोर्ट (ज़रूरत पर फ़्लोटिंग विंडो को मूव/टॉगल/रीस्टोर करें)
@@ -95,7 +95,7 @@
 - Hyprland डायनामिक टाइलिंग Wayland कंपोज़िटर, UWSM के ज़रिए लॉन्च
 - Noctalia आधुनिक शेल
 - xdg-desktop-portal-hyprland + gtk पोर्टल
-- Bibata Modern Ice कर्सर (24 px)
+- Roudix कर्सर: Roudix के रंगों में Material Cursors (24 px)
 - GNOME Polkit एजेंट (systemd यूज़र सर्विस के ज़रिए शुरू)
 - awww वॉलपेपर डेमन
 - grim + slurp + satty (एनोटेशन) से स्क्रीनशॉट — 3 कीबाइंड
@@ -108,7 +108,7 @@
 - `environment.gnome.excludePackages` से फ़ालतू सॉफ़्टवेयर हटाए गए
 - Papirus-Dark आइकन थीम
 - adw-gtk3-dark GTK थीम (डिफ़ॉल्ट रूप से डार्क मोड)
-- Bibata Modern Ice कर्सर (24 px)
+- Roudix कर्सर: Roudix के रंगों में Material Cursors (24 px)
 - Roudix वॉलपेपर (सिस्टम थीम के अनुसार लाइट/डार्क)
 - `color-scheme = prefer-dark` dconf के ज़रिए लागू
 - एक्सटेंशन सेटिंग (ArcMenu, Dash to Dock, Dash to Panel, Blur My Shell...) `modules/home/desktop/gnome/_extensions.nix` के ज़रिए पहले से कॉन्फ़िगर

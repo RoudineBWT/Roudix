@@ -18,6 +18,7 @@ let
 
   tweakCats = [ "base" ]
     ++ lib.optional tw.performance         "performance"
+    ++ lib.optional tw.lowMemory           "lowMemory"
     ++ lib.optional tw.privacy             "privacy"
     ++ lib.optional tw.disableSafeBrowsing "safebrowsing"
     ++ lib.optional tw.ui                  "ui";

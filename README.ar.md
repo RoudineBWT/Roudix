@@ -16,7 +16,7 @@
 
 | معاينة |
 |:---:|
-| <img src="assets/screenshot/preview-slideshow.webp" alt="عرض شرائح لمعاينة Roudix: Umbriel وGNOME وKDE Plasma وCOSMIC وCinnamon" width="900"/> |
+| <img src="assets/screenshot/preview-slideshow.webp" alt="عرض شرائح لمعاينة Roudix: Umbriel وGNOME وKDE Plasma وCOSMIC وCinnamon وXfce" width="900"/> |
 
 <sub>تخصيص شخصي — سيبدو إعدادك مختلفًا بحسب تهيئتك 👀</sub><br/>
 <sub>مُركِّبات Wayland متروكة لك لتخصيصها: يوفّر Roudix فقط الإعدادات الافتراضية لـ Noctalia وDux Shell و(لـ Hyprland فقط) Caelestia.</sub>
