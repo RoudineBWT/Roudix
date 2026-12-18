@@ -2319,3 +2319,21 @@ msgstr "تم تطبيق تغييراتك."
 
 msgid "Open the app to see the log."
 msgstr "افتح التطبيق لعرض السجل."
+
+msgid "Formatted partitions will be erased. Partitions left on “Skip” are never touched."
+msgstr "سيتم مسح الأقسام التي تمت تهيئتها. الأقسام المتروكة على «تخطّي» لا يتم المساس بها أبدًا."
+
+msgid "Unallocated"
+msgstr "غير مخصّص"
+
+msgid "used"
+msgstr "مستخدم"
+
+msgid "Formatting {dev} as {fs}…"
+msgstr "جارٍ تهيئة {dev} بنظام {fs}…"
+
+msgid "Format"
+msgstr "تهيئة"
+
+msgid "format"
+msgstr "تهيئة"

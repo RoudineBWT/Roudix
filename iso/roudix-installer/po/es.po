@@ -1006,7 +1006,7 @@ msgid "Manual (partition it yourself)"
 msgstr "Manual (particiona tú mismo)"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
-#: src/roudix_installer/ui_helpers.py
+#: src/roudix_installer/pages/summary.py src/roudix_installer/ui_helpers.py
 msgid "Options"
 msgstr "Opciones"
 
@@ -1088,6 +1088,12 @@ msgid "If you already partitioned it yourself (fdisk, cfdisk…) in a terminal"
 msgstr "Si ya lo has particionado tú mismo (fdisk, cfdisk…) en una terminal"
 
 #: src/roudix_installer/pages/disk.py
+msgid ""
+"Formatted partitions will be erased. Partitions left on “Skip” are never "
+"touched."
+msgstr "Las particiones formateadas se borrarán. Las particiones dejadas en «Omitir» nunca se tocan."
+
+#: src/roudix_installer/pages/disk.py
 msgid "Assign mountpoints"
 msgstr "Asignar puntos de montaje"
 
@@ -1096,6 +1102,11 @@ msgid "Once partitioning is done, assign each partition to a mountpoint."
 msgstr ""
 "Una vez terminado el particionado, asigna cada partición a un punto de "
 "montaje."
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/runner.py
+#: src/roudix_installer/tui.py
+msgid "No partition assigned to / — cannot continue"
+msgstr "Ninguna partición asignada a / — no se puede continuar"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid ""
@@ -1117,6 +1128,18 @@ msgstr "Elegir"
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Select a disko.nix"
 msgstr "Seleccionar un disko.nix"
+
+#: src/roudix_installer/pages/disk.py
+msgid "Unallocated"
+msgstr "Sin asignar"
+
+#: src/roudix_installer/pages/disk.py
+msgid "used"
+msgstr "usado"
+
+#: src/roudix_installer/pages/disk.py
+msgid "Format"
+msgstr "Formatear"
 
 #: src/roudix_installer/pages/import_group.py
 msgid "invalid repository URL"
@@ -1293,6 +1316,20 @@ msgstr "Copia de seguridad de Roudix (.tar.gz, .zip)"
 msgid "User"
 msgstr "Usuario"
 
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
+msgid "Hardware"
+msgstr "Hardware"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
+msgid "Desktop"
+msgstr "Escritorio"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "System"
+msgstr "Sistema"
+
 #: src/roudix_installer/pages/options.py src/roudix_installer/tui.py
 msgid "Username"
 msgstr "Nombre de usuario"
@@ -1310,11 +1347,6 @@ msgstr "Confirmar contraseña"
 #, python-brace-format
 msgid "Answers pre-filled with the “{hostname}” profile's values."
 msgstr "Respuestas rellenadas con los valores del perfil «{hostname}»."
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-#: src/roudix_installer/summary_rows.py
-msgid "Hardware"
-msgstr "Hardware"
 
 #: src/roudix_installer/pages/options.py
 msgid "GPU"
@@ -1448,11 +1480,6 @@ msgid "Sine mods (comma-separated)"
 msgstr "Mods de Sine (separados por comas)"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-#: src/roudix_installer/summary_rows.py
-msgid "Desktop"
-msgstr "Escritorio"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Compositor / desktop"
 msgstr "Compositor / escritorio"
 
@@ -1496,10 +1523,6 @@ msgstr "Editor de código"
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Keyring / xdg-desktop-portal"
 msgstr "Llavero / xdg-desktop-portal"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "System"
-msgstr "Sistema"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Installing inside a VM"
@@ -2264,9 +2287,10 @@ msgstr "Particionando el disco…"
 msgid "Mounting partitions…"
 msgstr "Montando particiones…"
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
-msgid "No partition assigned to / — cannot continue"
-msgstr "Ninguna partición asignada a / — no se puede continuar"
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Formatting {dev} as {fs}…"
+msgstr "Formateando {dev} como {fs}…"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2517,6 +2541,10 @@ msgstr "borrado"
 #: src/roudix_installer/summary_rows.py
 msgid "custom disko"
 msgstr "disko personalizado"
+
+#: src/roudix_installer/summary_rows.py
+msgid "format"
+msgstr "formatear"
 
 #: src/roudix_installer/summary_rows.py
 msgid "no partition assigned"

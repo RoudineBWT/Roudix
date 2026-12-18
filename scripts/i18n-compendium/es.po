@@ -2401,3 +2401,21 @@ msgstr "Tus cambios se han aplicado."
 
 msgid "Open the app to see the log."
 msgstr "Abre la aplicación para ver el registro."
+
+msgid "Formatted partitions will be erased. Partitions left on “Skip” are never touched."
+msgstr "Las particiones formateadas se borrarán. Las particiones dejadas en «Omitir» nunca se tocan."
+
+msgid "Unallocated"
+msgstr "Sin asignar"
+
+msgid "used"
+msgstr "usado"
+
+msgid "Formatting {dev} as {fs}…"
+msgstr "Formateando {dev} como {fs}…"
+
+msgid "Format"
+msgstr "Formatear"
+
+msgid "format"
+msgstr "formatear"

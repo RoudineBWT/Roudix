@@ -1933,3 +1933,21 @@ msgstr "Tes modifications sont appliquées."
 
 msgid "Open the app to see the log."
 msgstr "Ouvre l'application pour voir le journal."
+
+msgid "Formatted partitions will be erased. Partitions left on “Skip” are never touched."
+msgstr "Les partitions formatées seront effacées. Les partitions laissées sur « Ignorer » ne sont jamais modifiées."
+
+msgid "Unallocated"
+msgstr "Non alloué"
+
+msgid "used"
+msgstr "utilisé"
+
+msgid "Formatting {dev} as {fs}…"
+msgstr "Formatage de {dev} en {fs}…"
+
+msgid "Format"
+msgstr "Formater"
+
+msgid "format"
+msgstr "formater"

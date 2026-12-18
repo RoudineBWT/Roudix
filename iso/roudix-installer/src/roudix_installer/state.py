@@ -118,6 +118,9 @@ class DiskChoice:
     # mode == "manual": partitions the user made themselves in GParted,
     # mapped to mountpoints. e.g. {"/dev/vda1": "/boot", "/dev/vda2": "swap", "/dev/vda3": "/"}
     manual_partitions: dict = field(default_factory=dict)
+    # mode == "manual": partitions to (re)format before mounting, {"/dev/vda3": "ext4"}. Values:
+    # ext4 | btrfs | xfs | vfat | swap. A partition not listed here is mounted as it is.
+    manual_format: dict = field(default_factory=dict)
     # True when the live ISO was booted in legacy BIOS mode (no /sys/firmware/efi):
     # simple mode then adds a 1M BIOS boot partition (EF02) and Limine goes on
     # `device` itself. Set by the disk page from hardware_detect.is_bios_boot().

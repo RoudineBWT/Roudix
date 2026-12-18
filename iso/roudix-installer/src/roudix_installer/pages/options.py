@@ -7,7 +7,7 @@ from roudix_installer.state import (
 from roudix_installer.hardware_detect import detect_cpu, detect_gpu, detect_laptop, detect_nvidia_legacy_branch, detect_thinkpad, detect_vm, detect_main_screen, detect_screen_count, is_bios_boot
 from roudix_installer.i18n import tr, tr_noop
 from roudix_installer.pages.import_group import ImportGroup
-from roudix_installer.ui_helpers import page_with_header
+from roudix_installer.ui_helpers import SectionRouter, action_bar, page_with_header
 
 # Option lists: see choices.py (GTK-free, shared with the TUI).
 from roudix_installer.choices import (  # noqa: F401 — option lists live in choices.py (shared with the TUI)
@@ -69,16 +69,15 @@ class OptionsPage(Adw.NavigationPage):
         self.on_next = on_next
         self._rows = {}  # id(row) -> value list
 
-        scroller = Gtk.ScrolledWindow(vexpand=True)
-        box = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=16,
-            margin_top=24,
-            margin_bottom=24,
-            margin_start=24,
-            margin_end=24,
-        )
-        scroller.set_child(box)
+        # One sidebar entry per theme instead of one very long page (ui_helpers.SectionRouter).
+        box = SectionRouter([
+            ("account", tr("User"), "avatar-default-symbolic"),
+            ("hardware", tr("Hardware"), "computer-symbolic"),
+            ("desktop", tr("Desktop"), "video-display-symbolic"),
+            ("system", tr("System"), "emblem-system-symbolic"),
+            ("apps", "Apps", "view-app-grid-symbolic"),
+        ])
+        scroller = box.widget
 
         # ── Utilisateur ──
         user_group = Adw.PreferencesGroup(title=tr("User"))
@@ -108,6 +107,7 @@ class OptionsPage(Adw.NavigationPage):
             xalign=0,
             visible=False,
         )
+        box.section("account")
         box.append(user_group)
         box.append(self.password_warning)
 
@@ -275,6 +275,7 @@ class OptionsPage(Adw.NavigationPage):
         self.nvidia_beta_row = Adw.SwitchRow(title=tr("Nvidia beta driver (built locally)"))
         self.nvidia_beta_row.set_active(state.nvidia_beta)
         hw_group.add(self.nvidia_beta_row)
+        box.section("hardware")
         box.append(hw_group)
         box.append(self.laptop_gaming_note)
 
@@ -336,6 +337,7 @@ class OptionsPage(Adw.NavigationPage):
         )
         self.zen_sine_mods_row.set_text(", ".join(state.zen_sine_mods))
         browser_group.add(self.zen_sine_mods_row)
+        box.section("desktop")
         box.append(browser_group)
         self._sync_brave_row()
         self._sync_zen_rows()
@@ -537,6 +539,7 @@ class OptionsPage(Adw.NavigationPage):
             _initial_gfx_value,
         )
         sys_group.add(self.gfx_keyboard_row)
+        box.section("system")
         box.append(sys_group)
         self._sync_ananicy_row()
 
@@ -571,6 +574,7 @@ class OptionsPage(Adw.NavigationPage):
         )
         self.memory_sku_row.set_text(state.memory_sku)
         rgb_group.add(self.memory_sku_row)
+        box.section("hardware")
         box.append(rgb_group)
         self._sync_memory_rows()
 
@@ -780,6 +784,7 @@ class OptionsPage(Adw.NavigationPage):
         self.waydroid_row = Adw.SwitchRow(title="Waydroid (Android)")
         self.waydroid_row.set_active(state.waydroid_enable)
         extra_group.add(self.waydroid_row)
+        box.section("system")
         box.append(extra_group)
         self._sync_autoupdate_row()
         self._sync_laptop_row()
@@ -870,6 +875,7 @@ class OptionsPage(Adw.NavigationPage):
         self.app_cressida_row.set_active(state.app_cressida)
         apps_group.add(self.app_cressida_row)
 
+        box.section("apps")
         box.append(apps_group)
         self._sync_spicetify_rows()
 
@@ -988,13 +994,12 @@ class OptionsPage(Adw.NavigationPage):
         next_btn = Gtk.Button(
             label=tr("Continue"),
             css_classes=["suggested-action", "pill"],
-            halign=Gtk.Align.END,
-            margin_top=12,
         )
         next_btn.connect("clicked", self._validate)
-        box.append(next_btn)
+        # Every validation error shows in password_warning (account section): go and show it.
+        self.password_warning.connect("notify::visible", lambda w, _p: w.get_visible() and box.show("account"))
 
-        self.set_child(page_with_header(tr("Options"), scroller, step="options"))
+        self.set_child(page_with_header(tr("Options"), scroller, step="options", bottom=action_bar(next_btn)))
 
 
     # ── per-host question filter (see host_profile.py) ───────────────────

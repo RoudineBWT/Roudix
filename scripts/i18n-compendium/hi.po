@@ -2344,3 +2344,21 @@ msgstr "आपके बदलाव लागू हो गए हैं।"
 
 msgid "Open the app to see the log."
 msgstr "लॉग देखने के लिए ऐप खोलें।"
+
+msgid "Formatted partitions will be erased. Partitions left on “Skip” are never touched."
+msgstr "फ़ॉर्मैट किए गए विभाजन मिटा दिए जाएँगे। “छोड़ें” पर रखे गए विभाजनों को कभी नहीं छुआ जाता।"
+
+msgid "Unallocated"
+msgstr "अआवंटित"
+
+msgid "used"
+msgstr "उपयोग में"
+
+msgid "Formatting {dev} as {fs}…"
+msgstr "{dev} को {fs} के रूप में फ़ॉर्मैट किया जा रहा है…"
+
+msgid "Format"
+msgstr "फ़ॉर्मैट करें"
+
+msgid "format"
+msgstr "फ़ॉर्मैट करें"

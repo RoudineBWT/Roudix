@@ -17,6 +17,9 @@
 @define-color accent_fg_color #211a15;
 @define-color accent_color #ff8c42;
 @define-color destructive_bg_color #e5604d;
+@define-color destructive_fg_color #211a15;
+@define-color destructive_color #e5604d;
+@define-color error_color #e5604d;
 @define-color success_color #a8b86a;
 @define-color warning_color #f2b05e;
 @define-color window_bg_color #211a15;
@@ -127,6 +130,32 @@ button.pill:not(.suggested-action):not(.destructive-action) {
   background: alpha(#eadbcb, 0.08); border: 1px solid alpha(#eadbcb, 0.12);
 }
 
+/* Cartes de mode (page Disque) */
+checkbutton.mode-card { background: alpha(#2a211b, 0.78); border: 1px solid alpha(#eadbcb, 0.08);
+  border-radius: 18px; padding: 0; border-spacing: 0; transition: all 160ms ease; box-shadow: 0 8px 24px alpha(black, 0.22); }
+checkbutton.mode-card > check, checkbutton.mode-card > radio { min-width: 0; min-height: 0; margin: 0; padding: 0; opacity: 0; -gtk-icon-source: none; border: none; background: none; }
+checkbutton.mode-card:hover { background: alpha(#ff8c42, 0.08); }
+checkbutton.mode-card:checked { border-color: #ff8c42; background: alpha(#ff8c42, 0.14); box-shadow: 0 0 0 1px #ff8c42, 0 10px 30px alpha(#ff8c42, 0.22); }
+checkbutton.mode-card:checked .mode-icon { color: #ff8c42; }
+
+/* Barre du disque (partitionnement manuel) */
+.disk-bar-card { background: alpha(#2a211b, 0.78); border: 1px solid alpha(#eadbcb, 0.08); border-radius: 18px; padding: 14px; }
+.disk-bar { border-radius: 12px; }
+.disk-seg { border-radius: 8px; font-size: 11px; font-weight: 700; padding: 0 4px; color: #211a15; }
+.seg-root { background-image: linear-gradient(135deg, #ffa05c, #ff7a2a); }
+.seg-boot { background-image: linear-gradient(135deg, #9dbccb, #7fa3b5); }
+.seg-swap { background-image: linear-gradient(135deg, #f7c27e, #f2b05e); }
+.seg-other { background: alpha(#eadbcb, 0.28); color: #eadbcb; }
+.seg-free { background: transparent; border: 1px dashed alpha(#eadbcb, 0.35); color: alpha(#eadbcb, 0.6); }
+.legend-dot { min-width: 12px; min-height: 12px; border-radius: 999px; }
+banner.format-warning > revealer > widget { background: alpha(#e5604d, 0.18); color: #e5604d; }
+
+/* Barre latérale des sections (page Options) */
+.section-nav-wrap { background: alpha(#2a211b, 0.55); border: 1px solid alpha(#eadbcb, 0.07); border-radius: 18px; padding: 8px; }
+.section-nav { background: transparent; }
+.section-nav row { border-radius: 12px; margin: 2px 0; padding: 0 6px; color: alpha(#eadbcb, 0.8); }
+.section-nav row:selected { background: alpha(#ff8c42, 0.18); color: #ff8c42; font-weight: 700; }
+
 /* Stepper (barre de titre) */
 .stepper { padding: 4px 6px; }
 .step-dot {
@@ -138,7 +167,7 @@ button.pill:not(.suggested-action):not(.destructive-action) {
   background: #ff8c42; color: #211a15; box-shadow: 0 0 16px alpha(#ff8c42, 0.6);
 }
 .step.done .step-dot { background: alpha(#a8b86a, 0.25); color: #a8b86a; }
-.step-label { font-weight: 700; color: #eadbcb; margin-start: 2px; }
+.step-label { font-weight: 700; color: #eadbcb; margin-left: 2px; }
 .step-line { min-width: 22px; min-height: 2px; border-radius: 2px; background: alpha(#eadbcb, 0.14); }
 .step-line.done { background: alpha(#a8b86a, 0.55); }
 
@@ -155,3 +184,14 @@ progressbar > trough > progress {
 }
 
 textview { background-color: #17120f; color: #eadbcb; font-family: monospace; }
+
+row.warning .subtitle { color: #f2b05e; font-weight: 700; }
+
+button.pill.destructive-action, button.pill.destructive-action label { color: #211a15; }
+.action-bar { background: linear-gradient(to top, alpha(#17120f, 0.92), alpha(#17120f, 0)); }
+
+/* Journal d'installation : carte intégrée au thème, sans fausse fenêtre de terminal */
+box.roudix-terminal-frame { background: alpha(#17120f, 0.72); border: 1px solid alpha(#eadbcb, 0.08);
+  border-radius: 18px; box-shadow: 0 8px 24px alpha(black, 0.28); }
+box.roudix-terminal-titlebar { background: alpha(#eadbcb, 0.04); padding: 10px 16px; border-bottom: 1px solid alpha(#eadbcb, 0.06); }
+.install-percent { font-size: 28px; font-weight: 800; color: #ff8c42; }

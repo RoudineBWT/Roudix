@@ -992,7 +992,7 @@ msgid "Manual (partition it yourself)"
 msgstr "手动（自行分区）"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
-#: src/roudix_installer/ui_helpers.py
+#: src/roudix_installer/pages/summary.py src/roudix_installer/ui_helpers.py
 msgid "Options"
 msgstr "选项"
 
@@ -1073,12 +1073,23 @@ msgid "If you already partitioned it yourself (fdisk, cfdisk…) in a terminal"
 msgstr "如果你已经在终端中自行分好区（fdisk、cfdisk…）"
 
 #: src/roudix_installer/pages/disk.py
+msgid ""
+"Formatted partitions will be erased. Partitions left on “Skip” are never "
+"touched."
+msgstr "已格式化的分区将被清除。设为“跳过”的分区绝不会被改动。"
+
+#: src/roudix_installer/pages/disk.py
 msgid "Assign mountpoints"
 msgstr "分配挂载点"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Once partitioning is done, assign each partition to a mountpoint."
 msgstr "分区完成后，请为每个分区分配挂载点。"
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/runner.py
+#: src/roudix_installer/tui.py
+msgid "No partition assigned to / — cannot continue"
+msgstr "没有分区被分配到 / — 无法继续"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid ""
@@ -1099,6 +1110,18 @@ msgstr "选择"
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Select a disko.nix"
 msgstr "选择 disko.nix"
+
+#: src/roudix_installer/pages/disk.py
+msgid "Unallocated"
+msgstr "未分配"
+
+#: src/roudix_installer/pages/disk.py
+msgid "used"
+msgstr "已用"
+
+#: src/roudix_installer/pages/disk.py
+msgid "Format"
+msgstr "格式化"
 
 #: src/roudix_installer/pages/import_group.py
 msgid "invalid repository URL"
@@ -1267,6 +1290,20 @@ msgstr "Roudix 备份（.tar.gz、.zip）"
 msgid "User"
 msgstr "用户"
 
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
+msgid "Hardware"
+msgstr "硬件"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
+msgid "Desktop"
+msgstr "桌面"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "System"
+msgstr "系统"
+
 #: src/roudix_installer/pages/options.py src/roudix_installer/tui.py
 msgid "Username"
 msgstr "用户名"
@@ -1284,11 +1321,6 @@ msgstr "确认密码"
 #, python-brace-format
 msgid "Answers pre-filled with the “{hostname}” profile's values."
 msgstr "已用“{hostname}”配置文件的值预先填写答案。"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-#: src/roudix_installer/summary_rows.py
-msgid "Hardware"
-msgstr "硬件"
 
 #: src/roudix_installer/pages/options.py
 msgid "GPU"
@@ -1419,11 +1451,6 @@ msgid "Sine mods (comma-separated)"
 msgstr "Sine 模组（以逗号分隔）"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-#: src/roudix_installer/summary_rows.py
-msgid "Desktop"
-msgstr "桌面"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Compositor / desktop"
 msgstr "合成器 / 桌面"
 
@@ -1465,10 +1492,6 @@ msgstr "代码编辑器"
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Keyring / xdg-desktop-portal"
 msgstr "密钥环 / xdg-desktop-portal"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "System"
-msgstr "系统"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Installing inside a VM"
@@ -2199,9 +2222,10 @@ msgstr "正在为磁盘分区…"
 msgid "Mounting partitions…"
 msgstr "正在挂载分区…"
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
-msgid "No partition assigned to / — cannot continue"
-msgstr "没有分区被分配到 / — 无法继续"
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Formatting {dev} as {fs}…"
+msgstr "正在将 {dev} 格式化为 {fs}…"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2436,6 +2460,10 @@ msgstr "将被清除"
 #: src/roudix_installer/summary_rows.py
 msgid "custom disko"
 msgstr "自定义 disko"
+
+#: src/roudix_installer/summary_rows.py
+msgid "format"
+msgstr "格式化"
 
 #: src/roudix_installer/summary_rows.py
 msgid "no partition assigned"

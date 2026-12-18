@@ -1,3 +1,4 @@
+import re
 import subprocess
 import threading
 
@@ -5,7 +6,7 @@ from gi.repository import Adw, Gdk, GLib, Gtk, Pango
 
 from roudix_installer.i18n import tr
 from roudix_installer.runner import InstallRunner, classify_line
-from roudix_installer.ui_helpers import page_with_header
+from roudix_installer.ui_helpers import action_bar, page_with_header
 
 # Roudix palette (Roudix.json, dark), same as the rest of Roudix's theming.
 _BASE = "#211a15"
@@ -20,31 +21,15 @@ _GREEN = "#a8b86a"
 _TERMINAL_CSS = f"""
 textview.roudix-terminal,
 textview.roudix-terminal text {{
-  background-color: {_BASE};
+  background-color: transparent;
   color: {_TEXT};
   caret-color: {_TEXT};
 }}
 textview.roudix-terminal {{
   font-family: "JetBrainsMono Nerd Font", "Fira Code", monospace;
-  font-size: 11pt;
-  padding: 10px 14px;
+  font-size: 10.5pt;
+  padding: 12px 18px;
 }}
-box.roudix-terminal-frame {{
-  border-radius: 12px;
-  border: 1px solid {_SURFACE0};
-}}
-box.roudix-terminal-titlebar {{
-  background-color: {_MANTLE};
-  padding: 8px 12px;
-}}
-box.roudix-term-dot {{
-  border-radius: 999px;
-  min-width: 11px;
-  min-height: 11px;
-}}
-box.roudix-term-dot.dot-red {{ background-color: {_RED}; }}
-box.roudix-term-dot.dot-yellow {{ background-color: {_YELLOW}; }}
-box.roudix-term-dot.dot-green {{ background-color: {_GREEN}; }}
 """
 
 _css_loaded = False
@@ -83,9 +68,13 @@ class ProgressPage(Adw.NavigationPage):
                        vexpand=True)
 
         self.status_label = Gtk.Label(label=tr("Preparing…"), css_classes=["title-3"],
-                                       halign=Gtk.Align.START)
+                                       halign=Gtk.Align.START, hexpand=True, xalign=0, wrap=True)
+        self.percent_label = Gtk.Label(label="0%", css_classes=["install-percent"], halign=Gtk.Align.END)
+        status_row = Gtk.Box(spacing=12)
+        status_row.append(self.status_label)
+        status_row.append(self.percent_label)
         self.progress = Gtk.ProgressBar(show_text=False)
-        box.append(self.status_label)
+        box.append(status_row)
         box.append(self.progress)
 
         # ── "terminal" ────────────────────────────────────────────────────
@@ -94,10 +83,7 @@ class ProgressPage(Adw.NavigationPage):
         term_frame.set_overflow(Gtk.Overflow.HIDDEN)  # clips children to the rounded corners
 
         titlebar = Gtk.Box(spacing=10, css_classes=["roudix-terminal-titlebar"])
-        dots = Gtk.Box(spacing=6, valign=Gtk.Align.CENTER)
-        for dot_class in ("dot-red", "dot-yellow", "dot-green"):
-            dots.append(Gtk.Box(css_classes=["roudix-term-dot", dot_class]))
-        titlebar.append(dots)
+        titlebar.append(Gtk.Image(icon_name="utilities-terminal-symbolic", css_classes=["dim-label"]))
         titlebar.append(Gtk.Label(label=tr("Installation log"),
                                    css_classes=["dim-label"], valign=Gtk.Align.CENTER))
         titlebar.append(Gtk.Box(hexpand=True))  # spacer, pushes the copy button to the right
@@ -128,25 +114,19 @@ class ProgressPage(Adw.NavigationPage):
 
         box.append(term_frame)
 
-        bottom_row = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER, margin_top=4)
         self.reboot_check = Gtk.CheckButton(label=tr("Reboot now"), active=True)
-        self.reboot_check.set_visible(False)
-        bottom_row.append(self.reboot_check)
-
-        self.finish_btn = Gtk.Button(label=tr("Finish"),
-                                      css_classes=["suggested-action", "pill"])
+        self.finish_btn = Gtk.Button(label=tr("Finish"), css_classes=["suggested-action", "pill"])
         self.finish_btn.connect("clicked", self._on_finish_clicked)
-        self.finish_btn.set_visible(False)
-        bottom_row.append(self.finish_btn)
-
         # Shown after a simulation: nothing was installed, so go back to Summary.
         self.back_btn = Gtk.Button(label=tr("Back to summary"), css_classes=["pill"])
         self.back_btn.connect("clicked", self._on_back_clicked)
-        self.back_btn.set_visible(False)
-        bottom_row.append(self.back_btn)
-        box.append(bottom_row)
+        for w in (self.reboot_check, self.finish_btn, self.back_btn):
+            w.set_visible(False)
+        # Pinned bar, hidden until the run is over.
+        self.bar = action_bar(self.reboot_check, self.back_btn, self.finish_btn)
+        self.bar.set_visible(False)
 
-        self.set_child(page_with_header(tr("Installation"), box, step="progress"))
+        self.set_child(page_with_header(tr("Installation"), box, step="progress", bottom=self.bar))
         self.connect("shown", lambda *_: self._start())
 
     def _init_log_tags(self):
@@ -179,7 +159,10 @@ class ProgressPage(Adw.NavigationPage):
 
     _tag_for_line = staticmethod(classify_line)
 
+    _CTRL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
+
     def _log(self, text: str):
+        text = self._CTRL.sub("", text)   # mke2fs & co draw progress with backspaces: tofu boxes otherwise
         buf = self.log_view.get_buffer()
 
         # Only auto-follow the tail if the user was already scrolled to the
@@ -217,6 +200,7 @@ class ProgressPage(Adw.NavigationPage):
     def _set_status(self, label: str, fraction: float):
         self.status_label.set_label(label)
         self.progress.set_fraction(fraction)
+        self.percent_label.set_label(f"{int(round(fraction * 100))}%")
 
     def _start(self):
         threading.Thread(target=self._run, daemon=True).start()
@@ -225,6 +209,7 @@ class ProgressPage(Adw.NavigationPage):
         # The steps live in runner.py (shared with the TUI); this thread only
         # turns its result into buttons.
         ok = self.runner.run()
+        GLib.idle_add(self.bar.set_visible, True)
         if self.runner.is_dry_run():
             GLib.idle_add(self.back_btn.set_visible, True)
         elif ok:

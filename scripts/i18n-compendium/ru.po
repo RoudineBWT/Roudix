@@ -2369,3 +2369,21 @@ msgstr "Изменения применены."
 
 msgid "Open the app to see the log."
 msgstr "Откройте приложение, чтобы посмотреть журнал."
+
+msgid "Formatted partitions will be erased. Partitions left on “Skip” are never touched."
+msgstr "Отформатированные разделы будут стёрты. Разделы, помеченные «Пропустить», не затрагиваются."
+
+msgid "Unallocated"
+msgstr "Не размечено"
+
+msgid "used"
+msgstr "занято"
+
+msgid "Formatting {dev} as {fs}…"
+msgstr "Форматирование {dev} в {fs}…"
+
+msgid "Format"
+msgstr "Форматировать"
+
+msgid "format"
+msgstr "форматировать"
