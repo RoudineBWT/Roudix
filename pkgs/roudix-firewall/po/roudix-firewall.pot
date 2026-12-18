@@ -8,6 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: roudix-firewall\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 05:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,6 +24,14 @@ msgstr ""
 #: roudix-firewall.py
 #, python-brace-format
 msgid "Not a valid port or range: {token} (ports go from 1 to 65535)."
+msgstr ""
+
+#: roudix-firewall.py
+msgid "This opens every port: the firewall would no longer protect anything."
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Wide range: this opens a lot of ports at once."
 msgstr ""
 
 #: roudix-firewall.py
@@ -54,6 +63,11 @@ msgid "Save"
 msgstr ""
 
 #: roudix-firewall.py
+#, python-brace-format
+msgid "Ports covered: {n}"
+msgstr ""
+
+#: roudix-firewall.py
 msgid "Give the rule a name."
 msgstr ""
 
@@ -74,6 +88,37 @@ msgid "Add"
 msgstr ""
 
 #: roudix-firewall.py
+msgid "Search presets"
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Services listening now"
+msgstr ""
+
+#: roudix-firewall.py
+msgid ""
+"Programs waiting for connections from the network. Add the ones other "
+"devices must reach."
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Nothing is listening for outside connections right now."
+msgstr ""
+
+#: roudix-firewall.py
+#, python-brace-format
+msgid "Port {port}"
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Generated file"
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Copy"
+msgstr ""
+
+#: roudix-firewall.py
 msgid "Applying the firewall"
 msgstr ""
 
@@ -83,6 +128,10 @@ msgstr ""
 
 #: roudix-firewall.py
 msgid "Close"
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Copy log"
 msgstr ""
 
 #: roudix-firewall.py
@@ -118,6 +167,26 @@ msgid "Roudix Firewall"
 msgstr ""
 
 #: roudix-firewall.py
+msgid "Services listening now…"
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Preview the Nix file"
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Discard changes"
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Open the log file"
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Main menu"
+msgstr ""
+
+#: roudix-firewall.py
 #, python-brace-format
 msgid ""
 "Host directory not found: {path}. Set ROUDIX_HOST to the name of your hosts/ "
@@ -145,10 +214,6 @@ msgstr ""
 
 #: roudix-firewall.py
 msgid "Firewall"
-msgstr ""
-
-#: roudix-firewall.py
-msgid "Block incoming connections that are not allowed below"
 msgstr ""
 
 #: roudix-firewall.py
@@ -192,11 +257,20 @@ msgid ""
 msgstr ""
 
 #: roudix-firewall.py
-msgid "Unsaved changes"
+#, python-brace-format
+msgid "Active · Open ports: {ports} · Trusted interfaces: {ifaces}"
 msgstr ""
 
 #: roudix-firewall.py
-msgid "Add a rule or pick a preset."
+msgid "Off · Every port is reachable from the network"
+msgstr ""
+
+#: roudix-firewall.py
+msgid "The firewall is off: these rules are kept but not enforced."
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Unsaved changes"
 msgstr ""
 
 #: roudix-firewall.py
@@ -204,7 +278,16 @@ msgid "No rules yet"
 msgstr ""
 
 #: roudix-firewall.py
+msgid "Add a rule or pick a preset."
+msgstr ""
+
+#: roudix-firewall.py
 msgid "disabled"
+msgstr ""
+
+#: roudix-firewall.py
+#, python-brace-format
+msgid "already covered by {name}"
 msgstr ""
 
 #: roudix-firewall.py
@@ -221,6 +304,40 @@ msgstr ""
 
 #: roudix-firewall.py
 msgid "Remove"
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Detected on this machine"
+msgstr ""
+
+#: roudix-firewall.py
+#, python-brace-format
+msgid "Could not save: {error}"
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Nothing to discard."
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Discard unsaved changes?"
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Your changes have not been saved."
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Discard"
+msgstr ""
+
+#: roudix-firewall.py
+#, python-brace-format
+msgid "Deleted {name}"
+msgstr ""
+
+#: roudix-firewall.py
+msgid "Undo"
 msgstr ""
 
 #: roudix-firewall.py
@@ -243,29 +360,12 @@ msgid "Turn off"
 msgstr ""
 
 #: roudix-firewall.py
-#, python-brace-format
-msgid "Could not save: {error}"
-msgstr ""
-
-#: roudix-firewall.py
 msgid "Saved. It takes effect at the next rebuild (or use Save & apply)."
 msgstr ""
 
 #: roudix-firewall.py
 #, python-brace-format
 msgid "Could not restore the previous file: {error}"
-msgstr ""
-
-#: roudix-firewall.py
-msgid "Discard unsaved changes?"
-msgstr ""
-
-#: roudix-firewall.py
-msgid "Your changes have not been saved."
-msgstr ""
-
-#: roudix-firewall.py
-msgid "Discard"
 msgstr ""
 
 #: roudix_firewall_core.py
@@ -358,4 +458,28 @@ msgstr ""
 
 #: roudix_firewall_core.py
 msgid "WireGuard"
+msgstr ""
+
+#: roudix_firewall_core.py
+msgid "Telnet sends everything unencrypted."
+msgstr ""
+
+#: roudix_firewall_core.py
+msgid "Windows RPC: a frequent target of attacks."
+msgstr ""
+
+#: roudix_firewall_core.py
+msgid "Samba / NetBIOS: only open it on a network you trust."
+msgstr ""
+
+#: roudix_firewall_core.py
+msgid "Samba / SMB: only open it on a network you trust."
+msgstr ""
+
+#: roudix_firewall_core.py
+msgid "Remote Desktop: a frequent target of attacks."
+msgstr ""
+
+#: roudix_firewall_core.py
+msgid "VNC is often unencrypted or weakly protected."
 msgstr ""

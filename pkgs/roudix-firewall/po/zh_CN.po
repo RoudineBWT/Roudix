@@ -3,6 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: roudix-firewall\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 05:55+0000\n"
 "PO-Revision-Date: 2026-10-25 00:00+0000\n"
 "Last-Translator: Claude\n"
 "Language-Team: Simplified Chinese\n"
@@ -20,6 +21,14 @@ msgstr "请至少输入一个端口。"
 #, python-brace-format
 msgid "Not a valid port or range: {token} (ports go from 1 to 65535)."
 msgstr "无效的端口或范围：{token}（端口范围为 1 到 65535）。"
+
+#: roudix-firewall.py
+msgid "This opens every port: the firewall would no longer protect anything."
+msgstr "这会开放所有端口：防火墙将不再提供任何保护。"
+
+#: roudix-firewall.py
+msgid "Wide range: this opens a lot of ports at once."
+msgstr "范围过大：这会一次性开放大量端口。"
 
 #: roudix-firewall.py
 msgid "Edit rule"
@@ -50,6 +59,11 @@ msgid "Save"
 msgstr "保存"
 
 #: roudix-firewall.py
+#, python-brace-format
+msgid "Ports covered: {n}"
+msgstr "涵盖端口数：{n}"
+
+#: roudix-firewall.py
 msgid "Give the rule a name."
 msgstr "请为规则命名。"
 
@@ -70,6 +84,37 @@ msgid "Add"
 msgstr "添加"
 
 #: roudix-firewall.py
+msgid "Search presets"
+msgstr "搜索预设"
+
+#: roudix-firewall.py
+msgid "Services listening now"
+msgstr "正在监听的服务"
+
+#: roudix-firewall.py
+msgid ""
+"Programs waiting for connections from the network. Add the ones other "
+"devices must reach."
+msgstr "正在等待网络连接的程序。请添加其他设备需要访问的那些。"
+
+#: roudix-firewall.py
+msgid "Nothing is listening for outside connections right now."
+msgstr "目前没有程序在监听外部连接。"
+
+#: roudix-firewall.py
+#, python-brace-format
+msgid "Port {port}"
+msgstr "端口 {port}"
+
+#: roudix-firewall.py
+msgid "Generated file"
+msgstr "生成的文件"
+
+#: roudix-firewall.py
+msgid "Copy"
+msgstr "复制"
+
+#: roudix-firewall.py
 msgid "Applying the firewall"
 msgstr "正在应用防火墙"
 
@@ -80,6 +125,10 @@ msgstr "正在重新构建…这可能需要几分钟。"
 #: roudix-firewall.py
 msgid "Close"
 msgstr "关闭"
+
+#: roudix-firewall.py
+msgid "Copy log"
+msgstr "复制日志"
 
 #: roudix-firewall.py
 msgid "ERROR: 'nh' not found in PATH."
@@ -114,6 +163,26 @@ msgid "Roudix Firewall"
 msgstr "Roudix 防火墙"
 
 #: roudix-firewall.py
+msgid "Services listening now…"
+msgstr "正在监听的服务…"
+
+#: roudix-firewall.py
+msgid "Preview the Nix file"
+msgstr "预览 Nix 文件"
+
+#: roudix-firewall.py
+msgid "Discard changes"
+msgstr "放弃更改"
+
+#: roudix-firewall.py
+msgid "Open the log file"
+msgstr "打开日志文件"
+
+#: roudix-firewall.py
+msgid "Main menu"
+msgstr "主菜单"
+
+#: roudix-firewall.py
 #, python-brace-format
 msgid ""
 "Host directory not found: {path}. Set ROUDIX_HOST to the name of your hosts/ "
@@ -124,7 +193,9 @@ msgstr "找不到主机目录：{path}。请将 ROUDIX_HOST 设置为你的 host
 msgid ""
 "This host's configuration.nix does not import firewall.local.nix yet: "
 "nothing saved here will apply. Update Roudix first."
-msgstr "此主机的 configuration.nix 尚未导入 firewall.local.nix：在此保存的内容都不会生效。请先更新 Roudix。"
+msgstr ""
+"此主机的 configuration.nix 尚未导入 firewall.local.nix：在此保存的内容都不会"
+"生效。请先更新 Roudix。"
 
 #: roudix-firewall.py
 msgid ""
@@ -137,15 +208,12 @@ msgstr "此文件曾被手动编辑，并已从其 Nix 重新读取。保存时�
 msgid ""
 "Saved in {path}, which git ignores: git pull and the auto-update never "
 "overwrite it."
-msgstr "已保存到 {path}，该文件被 git 忽略：git pull 和自动更新永远不会覆盖它。"
+msgstr ""
+"已保存到 {path}，该文件被 git 忽略：git pull 和自动更新永远不会覆盖它。"
 
 #: roudix-firewall.py
 msgid "Firewall"
 msgstr "防火墙"
-
-#: roudix-firewall.py
-msgid "Block incoming connections that are not allowed below"
-msgstr "阻止下方未允许的传入连接"
 
 #: roudix-firewall.py
 msgid "Allowed ports"
@@ -185,23 +253,43 @@ msgstr "保存并应用"
 msgid ""
 "local.nix also sets networking.firewall options ({n} line(s)). They keep "
 "working and add up to the ones below, but cannot be edited here."
-msgstr "local.nix 也设置了 networking.firewall 选项（{n} 行）。它们仍然有效，并与下方的选项叠加，但无法在此编辑。"
+msgstr ""
+"local.nix 也设置了 networking.firewall 选项（{n} 行）。它们仍然有效，并与下方"
+"的选项叠加，但无法在此编辑。"
+
+#: roudix-firewall.py
+#, python-brace-format
+msgid "Active · Open ports: {ports} · Trusted interfaces: {ifaces}"
+msgstr "已启用 · 开放端口：{ports} · 受信任的接口：{ifaces}"
+
+#: roudix-firewall.py
+msgid "Off · Every port is reachable from the network"
+msgstr "已关闭 · 所有端口均可从网络访问"
+
+#: roudix-firewall.py
+msgid "The firewall is off: these rules are kept but not enforced."
+msgstr "防火墙已关闭：这些规则会保留，但不会生效。"
 
 #: roudix-firewall.py
 msgid "Unsaved changes"
 msgstr "未保存的更改"
 
 #: roudix-firewall.py
-msgid "Add a rule or pick a preset."
-msgstr "添加规则或选择预设。"
-
-#: roudix-firewall.py
 msgid "No rules yet"
 msgstr "暂无规则"
 
 #: roudix-firewall.py
+msgid "Add a rule or pick a preset."
+msgstr "添加规则或选择预设。"
+
+#: roudix-firewall.py
 msgid "disabled"
 msgstr "已禁用"
+
+#: roudix-firewall.py
+#, python-brace-format
+msgid "already covered by {name}"
+msgstr "已被 {name} 涵盖"
 
 #: roudix-firewall.py
 msgid "Enable or disable this rule"
@@ -218,6 +306,40 @@ msgstr "删除"
 #: roudix-firewall.py
 msgid "Remove"
 msgstr "移除"
+
+#: roudix-firewall.py
+msgid "Detected on this machine"
+msgstr "在此设备上检测到"
+
+#: roudix-firewall.py
+#, python-brace-format
+msgid "Could not save: {error}"
+msgstr "无法保存：{error}"
+
+#: roudix-firewall.py
+msgid "Nothing to discard."
+msgstr "没有可放弃的更改。"
+
+#: roudix-firewall.py
+msgid "Discard unsaved changes?"
+msgstr "放弃未保存的更改？"
+
+#: roudix-firewall.py
+msgid "Your changes have not been saved."
+msgstr "你的更改尚未保存。"
+
+#: roudix-firewall.py
+msgid "Discard"
+msgstr "放弃"
+
+#: roudix-firewall.py
+#, python-brace-format
+msgid "Deleted {name}"
+msgstr "已删除 {name}"
+
+#: roudix-firewall.py
+msgid "Undo"
+msgstr "撤销"
 
 #: roudix-firewall.py
 #, python-brace-format
@@ -239,11 +361,6 @@ msgid "Turn off"
 msgstr "关闭"
 
 #: roudix-firewall.py
-#, python-brace-format
-msgid "Could not save: {error}"
-msgstr "无法保存：{error}"
-
-#: roudix-firewall.py
 msgid "Saved. It takes effect at the next rebuild (or use Save & apply)."
 msgstr "已保存。将在下次重新构建时生效（或使用“保存并应用”）。"
 
@@ -251,18 +368,6 @@ msgstr "已保存。将在下次重新构建时生效（或使用“保存并应
 #, python-brace-format
 msgid "Could not restore the previous file: {error}"
 msgstr "无法恢复之前的文件：{error}"
-
-#: roudix-firewall.py
-msgid "Discard unsaved changes?"
-msgstr "放弃未保存的更改？"
-
-#: roudix-firewall.py
-msgid "Your changes have not been saved."
-msgstr "你的更改尚未保存。"
-
-#: roudix-firewall.py
-msgid "Discard"
-msgstr "放弃"
 
 #: roudix_firewall_core.py
 msgid "Common services"
@@ -355,3 +460,27 @@ msgstr "Tailscale"
 #: roudix_firewall_core.py
 msgid "WireGuard"
 msgstr "WireGuard"
+
+#: roudix_firewall_core.py
+msgid "Telnet sends everything unencrypted."
+msgstr "Telnet 以明文传输所有内容。"
+
+#: roudix_firewall_core.py
+msgid "Windows RPC: a frequent target of attacks."
+msgstr "Windows RPC：常见的攻击目标。"
+
+#: roudix_firewall_core.py
+msgid "Samba / NetBIOS: only open it on a network you trust."
+msgstr "Samba / NetBIOS：仅在可信网络中开放。"
+
+#: roudix_firewall_core.py
+msgid "Samba / SMB: only open it on a network you trust."
+msgstr "Samba / SMB：仅在可信网络中开放。"
+
+#: roudix_firewall_core.py
+msgid "Remote Desktop: a frequent target of attacks."
+msgstr "远程桌面：常见的攻击目标。"
+
+#: roudix_firewall_core.py
+msgid "VNC is often unencrypted or weakly protected."
+msgstr "VNC 通常未加密或防护薄弱。"
