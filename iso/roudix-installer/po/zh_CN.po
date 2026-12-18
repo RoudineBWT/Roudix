@@ -955,7 +955,7 @@ msgid "Unknown disk"
 msgstr "未知磁盘"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/summary_rows.py
-#: src/roudix_installer/tui.py
+#: src/roudix_installer/tui.py src/roudix_installer/ui_helpers.py
 msgid "Disk"
 msgstr "磁盘"
 
@@ -992,6 +992,7 @@ msgid "Manual (partition it yourself)"
 msgstr "手动（自行分区）"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
+#: src/roudix_installer/ui_helpers.py
 msgid "Options"
 msgstr "选项"
 
@@ -1931,6 +1932,7 @@ msgid "Passwords don't match."
 msgstr "两次输入的密码不一致。"
 
 #: src/roudix_installer/pages/progress.py src/roudix_installer/tui.py
+#: src/roudix_installer/ui_helpers.py
 msgid "Installation"
 msgstr "安装"
 
@@ -1962,7 +1964,7 @@ msgstr "返回摘要"
 msgid "Rebooting…"
 msgstr "正在重启…"
 
-#: src/roudix_installer/pages/summary.py
+#: src/roudix_installer/pages/summary.py src/roudix_installer/ui_helpers.py
 msgid "Summary"
 msgstr "摘要"
 

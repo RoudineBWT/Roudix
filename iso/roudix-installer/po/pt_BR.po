@@ -971,7 +971,7 @@ msgid "Unknown disk"
 msgstr "Disco desconhecido"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/summary_rows.py
-#: src/roudix_installer/tui.py
+#: src/roudix_installer/tui.py src/roudix_installer/ui_helpers.py
 msgid "Disk"
 msgstr "Disco"
 
@@ -1008,6 +1008,7 @@ msgid "Manual (partition it yourself)"
 msgstr "Manual (particione você mesmo)"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
+#: src/roudix_installer/ui_helpers.py
 msgid "Options"
 msgstr "Opções"
 
@@ -1980,6 +1981,7 @@ msgid "Passwords don't match."
 msgstr "As senhas não coincidem."
 
 #: src/roudix_installer/pages/progress.py src/roudix_installer/tui.py
+#: src/roudix_installer/ui_helpers.py
 msgid "Installation"
 msgstr "Instalação"
 
@@ -2011,7 +2013,7 @@ msgstr "Voltar ao resumo"
 msgid "Rebooting…"
 msgstr "Reiniciando…"
 
-#: src/roudix_installer/pages/summary.py
+#: src/roudix_installer/pages/summary.py src/roudix_installer/ui_helpers.py
 msgid "Summary"
 msgstr "Resumo"
 

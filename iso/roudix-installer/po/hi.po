@@ -962,7 +962,7 @@ msgid "Unknown disk"
 msgstr "अज्ञात डिस्क"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/summary_rows.py
-#: src/roudix_installer/tui.py
+#: src/roudix_installer/tui.py src/roudix_installer/ui_helpers.py
 msgid "Disk"
 msgstr "डिस्क"
 
@@ -999,6 +999,7 @@ msgid "Manual (partition it yourself)"
 msgstr "मैनुअल (पार्टिशन खुद बनाएँ)"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
+#: src/roudix_installer/ui_helpers.py
 msgid "Options"
 msgstr "विकल्प"
 
@@ -1949,6 +1950,7 @@ msgid "Passwords don't match."
 msgstr "पासवर्ड मेल नहीं खाते।"
 
 #: src/roudix_installer/pages/progress.py src/roudix_installer/tui.py
+#: src/roudix_installer/ui_helpers.py
 msgid "Installation"
 msgstr "इंस्टॉलेशन"
 
@@ -1980,7 +1982,7 @@ msgstr "सारांश पर वापस जाएँ"
 msgid "Rebooting…"
 msgstr "रीबूट हो रहा है…"
 
-#: src/roudix_installer/pages/summary.py
+#: src/roudix_installer/pages/summary.py src/roudix_installer/ui_helpers.py
 msgid "Summary"
 msgstr "सारांश"
 

@@ -965,7 +965,7 @@ msgid "Unknown disk"
 msgstr "قرص غير معروف"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/summary_rows.py
-#: src/roudix_installer/tui.py
+#: src/roudix_installer/tui.py src/roudix_installer/ui_helpers.py
 msgid "Disk"
 msgstr "القرص"
 
@@ -1002,6 +1002,7 @@ msgid "Manual (partition it yourself)"
 msgstr "يدوي (قسّم القرص بنفسك)"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
+#: src/roudix_installer/ui_helpers.py
 msgid "Options"
 msgstr "الخيارات"
 
@@ -1951,6 +1952,7 @@ msgid "Passwords don't match."
 msgstr "كلمتا المرور غير متطابقتين."
 
 #: src/roudix_installer/pages/progress.py src/roudix_installer/tui.py
+#: src/roudix_installer/ui_helpers.py
 msgid "Installation"
 msgstr "التثبيت"
 
@@ -1982,7 +1984,7 @@ msgstr "العودة إلى الملخص"
 msgid "Rebooting…"
 msgstr "جارٍ إعادة التشغيل…"
 
-#: src/roudix_installer/pages/summary.py
+#: src/roudix_installer/pages/summary.py src/roudix_installer/ui_helpers.py
 msgid "Summary"
 msgstr "الملخص"
 
