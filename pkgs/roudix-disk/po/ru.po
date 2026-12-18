@@ -21,7 +21,9 @@ msgstr "Несбалансированные скобки в файле конф
 msgid ""
 "This file uses the `fileSystems = { … }` form, which roudix-disk does not "
 "edit."
-msgstr "Этот файл использует форму `fileSystems = { … }`, которую roudix-disk не редактирует."
+msgstr ""
+"Этот файл использует форму `fileSystems = { … }`, которую roudix-disk не "
+"редактирует."
 
 #: roudix-disk.py
 msgid "Two entries share the same mount point."
@@ -105,7 +107,9 @@ msgstr "Конфигурация не найдена"
 msgid ""
 "Could not find {file}. Set ROUDIX_HOST or NH_FLAKE if your configuration "
 "lives elsewhere."
-msgstr "Не удалось найти {file}. Задайте ROUDIX_HOST или NH_FLAKE, если ваша конфигурация находится в другом месте."
+msgstr ""
+"Не удалось найти {file}. Задайте ROUDIX_HOST или NH_FLAKE, если ваша "
+"конфигурация находится в другом месте."
 
 #: roudix-disk.py
 msgid "This configuration can't be edited here"
@@ -129,12 +133,12 @@ msgid "No disks found"
 msgstr "Диски не найдены"
 
 #: roudix-disk.py
-msgid "removable"
-msgstr "съёмный"
-
-#: roudix-disk.py
 msgid "Unknown disk"
 msgstr "Неизвестный диск"
+
+#: roudix-disk.py
+msgid "removable"
+msgstr "съёмный"
 
 #: roudix-disk.py
 msgid "Format…"
@@ -150,7 +154,9 @@ msgstr "Пустой диск"
 
 #: roudix-disk.py
 msgid "No partition table or filesystem. Use Format… to prepare it."
-msgstr "Нет ни таблицы разделов, ни файловой системы. Используйте «Форматировать…», чтобы подготовить его."
+msgstr ""
+"Нет ни таблицы разделов, ни файловой системы. Используйте «Форматировать…», "
+"чтобы подготовить его."
 
 #: roudix-disk.py
 msgid "unknown filesystem"
@@ -212,7 +218,9 @@ msgstr "Форматировать {device}?"
 msgid ""
 "All data on {device} ({model}, {size}) will be permanently erased and "
 "replaced by a single GPT partition."
-msgstr "Все данные на {device} ({model}, {size}) будут безвозвратно удалены и заменены одним разделом GPT."
+msgstr ""
+"Все данные на {device} ({model}, {size}) будут безвозвратно удалены и "
+"заменены одним разделом GPT."
 
 #: roudix-disk.py
 msgid "Filesystem"
@@ -262,7 +270,9 @@ msgstr "Применить изменения?"
 msgid ""
 "{file} will be updated and Roudix rebuilt. The current file is backed up "
 "first, and restored if the rebuild fails."
-msgstr "{file} будет обновлён, а Roudix пересобран. Текущий файл сначала сохраняется в резервную копию и восстанавливается, если пересборка не удалась."
+msgstr ""
+"{file} будет обновлён, а Roudix пересобран. Текущий файл сначала сохраняется "
+"в резервную копию и восстанавливается, если пересборка не удалась."
 
 #: roudix-disk.py
 msgid "At next boot"
@@ -279,7 +289,8 @@ msgstr "Изменения применены."
 #: roudix-disk.py
 #, python-brace-format
 msgid "Rebuild failed and the backup could not be restored: {err}"
-msgstr "Пересборка не удалась, и резервную копию восстановить не удалось: {err}"
+msgstr ""
+"Пересборка не удалась, и резервную копию восстановить не удалось: {err}"
 
 #: roudix-disk.py
 msgid "Authentication cancelled — nothing was changed."
@@ -289,7 +300,9 @@ msgstr "Аутентификация отменена — ничего не из
 msgid ""
 "Rebuild failed — the previous configuration was restored. Your edits are "
 "still here."
-msgstr "Пересборка не удалась — предыдущая конфигурация восстановлена. Ваши изменения по-прежнему здесь."
+msgstr ""
+"Пересборка не удалась — предыдущая конфигурация восстановлена. Ваши "
+"изменения по-прежнему здесь."
 
 #: roudix-disk.py
 msgid "Rebuilding Roudix…"

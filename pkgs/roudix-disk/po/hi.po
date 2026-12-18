@@ -20,7 +20,9 @@ msgstr "कॉन्फ़िगरेशन फ़ाइल में कर्
 msgid ""
 "This file uses the `fileSystems = { … }` form, which roudix-disk does not "
 "edit."
-msgstr "यह फ़ाइल `fileSystems = { … }` रूप का उपयोग करती है, जिसे roudix-disk संपादित नहीं करता।"
+msgstr ""
+"यह फ़ाइल `fileSystems = { … }` रूप का उपयोग करती है, जिसे roudix-disk संपादित नहीं "
+"करता।"
 
 #: roudix-disk.py
 msgid "Two entries share the same mount point."
@@ -104,7 +106,9 @@ msgstr "कॉन्फ़िगरेशन नहीं मिला"
 msgid ""
 "Could not find {file}. Set ROUDIX_HOST or NH_FLAKE if your configuration "
 "lives elsewhere."
-msgstr "{file} नहीं मिली। यदि आपका कॉन्फ़िगरेशन कहीं और है तो ROUDIX_HOST या NH_FLAKE सेट करें।"
+msgstr ""
+"{file} नहीं मिली। यदि आपका कॉन्फ़िगरेशन कहीं और है तो ROUDIX_HOST या NH_FLAKE सेट "
+"करें।"
 
 #: roudix-disk.py
 msgid "This configuration can't be edited here"
@@ -127,12 +131,12 @@ msgid "No disks found"
 msgstr "कोई डिस्क नहीं मिली"
 
 #: roudix-disk.py
-msgid "removable"
-msgstr "हटाने योग्य"
-
-#: roudix-disk.py
 msgid "Unknown disk"
 msgstr "अज्ञात डिस्क"
+
+#: roudix-disk.py
+msgid "removable"
+msgstr "हटाने योग्य"
 
 #: roudix-disk.py
 msgid "Format…"
@@ -148,7 +152,9 @@ msgstr "खाली डिस्क"
 
 #: roudix-disk.py
 msgid "No partition table or filesystem. Use Format… to prepare it."
-msgstr "कोई पार्टीशन टेबल या फ़ाइल सिस्टम नहीं है। इसे तैयार करने के लिए «फ़ॉर्मैट करें…» का उपयोग करें।"
+msgstr ""
+"कोई पार्टीशन टेबल या फ़ाइल सिस्टम नहीं है। इसे तैयार करने के लिए «फ़ॉर्मैट करें…» का उपयोग "
+"करें।"
 
 #: roudix-disk.py
 msgid "unknown filesystem"
@@ -210,7 +216,9 @@ msgstr "{device} को फ़ॉर्मैट करें?"
 msgid ""
 "All data on {device} ({model}, {size}) will be permanently erased and "
 "replaced by a single GPT partition."
-msgstr "{device} ({model}, {size}) का सारा डेटा स्थायी रूप से मिटा दिया जाएगा और उसकी जगह एक GPT पार्टीशन बनेगा।"
+msgstr ""
+"{device} ({model}, {size}) का सारा डेटा स्थायी रूप से मिटा दिया जाएगा और उसकी "
+"जगह एक GPT पार्टीशन बनेगा।"
 
 #: roudix-disk.py
 msgid "Filesystem"
@@ -260,7 +268,9 @@ msgstr "बदलाव लागू करें?"
 msgid ""
 "{file} will be updated and Roudix rebuilt. The current file is backed up "
 "first, and restored if the rebuild fails."
-msgstr "{file} अपडेट की जाएगी और Roudix रीबिल्ड होगा। मौजूदा फ़ाइल का पहले बैकअप लिया जाता है, और रीबिल्ड विफल होने पर उसे बहाल किया जाता है।"
+msgstr ""
+"{file} अपडेट की जाएगी और Roudix रीबिल्ड होगा। मौजूदा फ़ाइल का पहले बैकअप लिया जाता "
+"है, और रीबिल्ड विफल होने पर उसे बहाल किया जाता है।"
 
 #: roudix-disk.py
 msgid "At next boot"
@@ -287,7 +297,8 @@ msgstr "प्रमाणीकरण रद्द किया गया — �
 msgid ""
 "Rebuild failed — the previous configuration was restored. Your edits are "
 "still here."
-msgstr "रीबिल्ड विफल रहा — पिछला कॉन्फ़िगरेशन बहाल कर दिया गया। आपके बदलाव अभी भी यहीं हैं।"
+msgstr ""
+"रीबिल्ड विफल रहा — पिछला कॉन्फ़िगरेशन बहाल कर दिया गया। आपके बदलाव अभी भी यहीं हैं।"
 
 #: roudix-disk.py
 msgid "Rebuilding Roudix…"

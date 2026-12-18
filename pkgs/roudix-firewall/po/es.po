@@ -288,12 +288,12 @@ msgid "Unsaved changes"
 msgstr "Cambios sin guardar"
 
 #: roudix-firewall.py
-msgid "No rules yet"
-msgstr "Aún no hay reglas"
-
-#: roudix-firewall.py
 msgid "Add a rule or pick a preset."
 msgstr "Añade una regla o elige un preajuste."
+
+#: roudix-firewall.py
+msgid "No rules yet"
+msgstr "Aún no hay reglas"
 
 #: roudix-firewall.py
 msgid "disabled"

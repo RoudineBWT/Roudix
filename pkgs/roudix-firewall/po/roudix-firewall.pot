@@ -8,7 +8,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: roudix-firewall\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 05:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -274,11 +273,11 @@ msgid "Unsaved changes"
 msgstr ""
 
 #: roudix-firewall.py
-msgid "No rules yet"
+msgid "Add a rule or pick a preset."
 msgstr ""
 
 #: roudix-firewall.py
-msgid "Add a rule or pick a preset."
+msgid "No rules yet"
 msgstr ""
 
 #: roudix-firewall.py

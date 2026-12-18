@@ -21,7 +21,8 @@ msgstr "أقواس غير متوازنة في ملف الإعدادات."
 msgid ""
 "This file uses the `fileSystems = { … }` form, which roudix-disk does not "
 "edit."
-msgstr "يستخدم هذا الملف الصيغة `fileSystems = { … }` التي لا يعدّلها roudix-disk."
+msgstr ""
+"يستخدم هذا الملف الصيغة `fileSystems = { … }` التي لا يعدّلها roudix-disk."
 
 #: roudix-disk.py
 msgid "Two entries share the same mount point."
@@ -105,7 +106,9 @@ msgstr "لم يتم العثور على الإعدادات"
 msgid ""
 "Could not find {file}. Set ROUDIX_HOST or NH_FLAKE if your configuration "
 "lives elsewhere."
-msgstr "تعذّر العثور على {file}. عيّن ROUDIX_HOST أو NH_FLAKE إذا كانت إعداداتك في مكان آخر."
+msgstr ""
+"تعذّر العثور على {file}. عيّن ROUDIX_HOST أو NH_FLAKE إذا كانت إعداداتك في "
+"مكان آخر."
 
 #: roudix-disk.py
 msgid "This configuration can't be edited here"
@@ -132,12 +135,12 @@ msgid "No disks found"
 msgstr "لم يتم العثور على أقراص"
 
 #: roudix-disk.py
-msgid "removable"
-msgstr "قابل للإزالة"
-
-#: roudix-disk.py
 msgid "Unknown disk"
 msgstr "قرص غير معروف"
+
+#: roudix-disk.py
+msgid "removable"
+msgstr "قابل للإزالة"
 
 #: roudix-disk.py
 msgid "Format…"
@@ -215,7 +218,9 @@ msgstr "تهيئة {device}؟"
 msgid ""
 "All data on {device} ({model}, {size}) will be permanently erased and "
 "replaced by a single GPT partition."
-msgstr "ستُمسح كل البيانات على {device} ({model}، {size}) نهائيًا وتُستبدل بقسم GPT واحد."
+msgstr ""
+"ستُمسح كل البيانات على {device} ({model}، {size}) نهائيًا وتُستبدل بقسم GPT "
+"واحد."
 
 #: roudix-disk.py
 msgid "Filesystem"
@@ -265,7 +270,9 @@ msgstr "تطبيق التغييرات؟"
 msgid ""
 "{file} will be updated and Roudix rebuilt. The current file is backed up "
 "first, and restored if the rebuild fails."
-msgstr "سيتم تحديث {file} وإعادة بناء Roudix. يُنسخ الملف الحالي احتياطيًا أولًا ويُستعاد إذا فشلت إعادة البناء."
+msgstr ""
+"سيتم تحديث {file} وإعادة بناء Roudix. يُنسخ الملف الحالي احتياطيًا أولًا "
+"ويُستعاد إذا فشلت إعادة البناء."
 
 #: roudix-disk.py
 msgid "At next boot"
@@ -292,7 +299,8 @@ msgstr "تم إلغاء المصادقة — لم يتغير شيء."
 msgid ""
 "Rebuild failed — the previous configuration was restored. Your edits are "
 "still here."
-msgstr "فشلت إعادة البناء — تمت استعادة الإعدادات السابقة. تعديلاتك ما زالت هنا."
+msgstr ""
+"فشلت إعادة البناء — تمت استعادة الإعدادات السابقة. تعديلاتك ما زالت هنا."
 
 #: roudix-disk.py
 msgid "Rebuilding Roudix…"

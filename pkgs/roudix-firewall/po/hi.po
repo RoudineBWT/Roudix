@@ -282,12 +282,12 @@ msgid "Unsaved changes"
 msgstr "बिना सहेजे बदलाव"
 
 #: roudix-firewall.py
-msgid "No rules yet"
-msgstr "अभी कोई नियम नहीं"
-
-#: roudix-firewall.py
 msgid "Add a rule or pick a preset."
 msgstr "कोई नियम जोड़ें या प्रीसेट चुनें।"
+
+#: roudix-firewall.py
+msgid "No rules yet"
+msgstr "अभी कोई नियम नहीं"
 
 #: roudix-firewall.py
 msgid "disabled"

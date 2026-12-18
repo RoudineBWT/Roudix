@@ -285,12 +285,12 @@ msgid "Unsaved changes"
 msgstr "تغييرات غير محفوظة"
 
 #: roudix-firewall.py
-msgid "No rules yet"
-msgstr "لا توجد قواعد بعد"
-
-#: roudix-firewall.py
 msgid "Add a rule or pick a preset."
 msgstr "أضف قاعدة أو اختر إعدادًا جاهزًا."
+
+#: roudix-firewall.py
+msgid "No rules yet"
+msgstr "لا توجد قواعد بعد"
 
 #: roudix-firewall.py
 msgid "disabled"

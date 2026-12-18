@@ -289,12 +289,12 @@ msgid "Unsaved changes"
 msgstr "Modifications non enregistrées"
 
 #: roudix-firewall.py
-msgid "No rules yet"
-msgstr "Aucune règle pour l'instant"
-
-#: roudix-firewall.py
 msgid "Add a rule or pick a preset."
 msgstr "Ajoutez une règle ou choisissez un préréglage."
+
+#: roudix-firewall.py
+msgid "No rules yet"
+msgstr "Aucune règle pour l'instant"
 
 #: roudix-firewall.py
 msgid "disabled"
@@ -379,8 +379,8 @@ msgstr "Désactiver"
 #: roudix-firewall.py
 msgid "Saved. It takes effect at the next rebuild (or use Save & apply)."
 msgstr ""
-"Enregistré. Pris en compte à la prochaine reconstruction (ou via « "
-"Enregistrer et appliquer »)."
+"Enregistré. Pris en compte à la prochaine reconstruction (ou via "
+"« Enregistrer et appliquer »)."
 
 #: roudix-firewall.py
 #, python-brace-format
