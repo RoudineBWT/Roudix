@@ -10,10 +10,12 @@ import logging
 import configparser
 import stat
 import tempfile
+import unicodedata
+import html as _html
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Gtk, Adw, GLib, Pango, Gdk
+from gi.repository import Gtk, Adw, GLib, Pango, Gdk, Gio, GObject
 
 def write_text_atomic(path, text):
     """Replace `path` with `text` without ever leaving it truncated: write a temp
@@ -159,6 +161,44 @@ trc = _translation.pgettext      # trc("context", "text")
 def tr_noop(text):
     """Mark a string for extraction now, translate it later with tr()."""
     return text
+
+
+# ── UX helpers ────────────────────────────────────────────────────────────
+# Terminal colours per theme: the log view follows the libadwaita card
+# background, so a single fixed palette is unreadable in either light or dark.
+TERM_COLORS = {
+    "dark": {
+        "section": "#81a1c1", "info": "#d8dee9", "ok": "#a3be8c",
+        "error": "#e5848d",   "warn": "#ebcb8b", "dim": "#8a93a6",
+    },
+    "light": {
+        "section": "#3b5f8f", "info": "#2e3440", "ok": "#3f7d2d",
+        "error": "#b3202f",   "warn": "#8a6100", "dim": "#6b7280",
+    },
+}
+
+SEARCH_MAX_RESULTS = 60
+
+
+def _plain(text) -> str:
+    """Row titles/subtitles may carry Pango markup: reduce them to plain text."""
+    if not text:
+        return ""
+    return _html.unescape(re.sub(r"<[^>]*>", "", text)).strip()
+
+
+def _fold(text: str) -> str:
+    """Case- and accent-insensitive form used for search matching."""
+    text = unicodedata.normalize("NFKD", text.casefold())
+    return "".join(c for c in text if not unicodedata.combining(c))
+
+
+def _iter_descendants(widget):
+    child = widget.get_first_child()
+    while child is not None:
+        yield child
+        yield from _iter_descendants(child)
+        child = child.get_next_sibling()
 
 
 ENVIRONMENTS = [
@@ -2708,6 +2748,10 @@ class ChoiceRow(Adw.ComboRow):
 class RoudixSwitcherWindow(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app)
+        self._rebuilding = False        # a `nh os ...` run is in progress
+        self._rebuild_ok = False
+        self._rebuild_mode = "boot"
+        self._close_confirmed = False   # close guard already answered
         self.set_title(tr("Roudix — Customizer"))
         self.set_default_size(980, 720)
         self.set_size_request(360, 400)
@@ -2724,6 +2768,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         css_provider = Gtk.CssProvider()
         css_provider.load_from_data(
             b".roudix-content-bg { background-color: @window_bg_color; }"
+            b".roudix-flash { background-color: alpha(@accent_bg_color, 0.28); }"
         )
         Gtk.StyleContext.add_provider_for_display(
             Gdk.Display.get_default(),
@@ -2762,7 +2807,10 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.content_title = Adw.WindowTitle(title="", subtitle="")
         self._content_header.set_title_widget(self.content_title)
         content_toolbar.add_top_bar(self._content_header)
-        self._content_page = Adw.NavigationPage.new(content_toolbar, "")
+        # Toasts (short, non-blocking feedback) live on top of the page.
+        self.toast_overlay = Adw.ToastOverlay()
+        self.toast_overlay.set_child(content_toolbar)
+        self._content_page = Adw.NavigationPage.new(self.toast_overlay, "")
         self.split_view.set_content(self._content_page)
 
         # Intro text (shown at the top of the Desktop page).
@@ -2784,6 +2832,22 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         sidebar_header = Adw.HeaderBar()
         sidebar_header.set_title_widget(Adw.WindowTitle(title=tr("Roudix — Customizer"), subtitle=""))
         sidebar_toolbar.add_top_bar(sidebar_header)
+
+        # Search across every option of every page (Ctrl+F).
+        self._search_toggle = Gtk.ToggleButton(icon_name="system-search-symbolic")
+        self._search_toggle.set_tooltip_text(tr("Search options (Ctrl+F)"))
+        sidebar_header.pack_end(self._search_toggle)
+        self._search_entry = Gtk.SearchEntry()
+        self._search_entry.set_placeholder_text(tr("Search options…"))
+        self._search_entry.set_hexpand(True)
+        self._search_bar = Gtk.SearchBar()
+        self._search_bar.set_child(self._search_entry)
+        self._search_bar.connect_entry(self._search_entry)
+        self._search_toggle.bind_property(
+            "active", self._search_bar, "search-mode-enabled",
+            GObject.BindingFlags.BIDIRECTIONAL | GObject.BindingFlags.SYNC_CREATE,
+        )
+        sidebar_toolbar.add_top_bar(self._search_bar)
 
         self.category_list = Gtk.ListBox()
         self.category_list.set_selection_mode(Gtk.SelectionMode.SINGLE)
@@ -2839,7 +2903,10 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         sidebar_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         sidebar_scroll.set_vexpand(True)
         sidebar_scroll.set_child(self.category_list)
-        sidebar_toolbar.set_content(sidebar_scroll)
+        self._sidebar_stack = Gtk.Stack()
+        self._sidebar_stack.add_named(sidebar_scroll, "categories")
+        self._build_search_results()
+        sidebar_toolbar.set_content(self._sidebar_stack)
 
         # Only "Gaming" has a real notion of "N/M enabled" (packages that
         # get installed or not) — the other categories are exclusive
@@ -4233,12 +4300,14 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.term_buf = self.term_view.get_buffer()
 
         # Text tags for coloured output
-        self.tag_section  = self.term_buf.create_tag("section",  foreground="#5e81ac", weight=Pango.Weight.BOLD)
-        self.tag_info     = self.term_buf.create_tag("info",     foreground="#c8c8c8")
-        self.tag_ok       = self.term_buf.create_tag("ok",       foreground="#a3be8c")
-        self.tag_error    = self.term_buf.create_tag("error",    foreground="#bf616a")
-        self.tag_warn     = self.term_buf.create_tag("warn",     foreground="#ebcb8b")
-        self.tag_dim      = self.term_buf.create_tag("dim",      foreground="#555555")
+        # Colours are set by _apply_term_colors() (they depend on light/dark).
+        self.tag_section  = self.term_buf.create_tag("section",  weight=Pango.Weight.BOLD)
+        self.tag_info     = self.term_buf.create_tag("info")
+        self.tag_ok       = self.term_buf.create_tag("ok")
+        self.tag_error    = self.term_buf.create_tag("error")
+        self.tag_warn     = self.term_buf.create_tag("warn")
+        self.tag_dim      = self.term_buf.create_tag("dim")
+        self._apply_term_colors(self.style_manager.get_dark())
 
         # Progress bar (thin, below the terminal)
         self.progress_bar = Gtk.ProgressBar()
@@ -4258,7 +4327,20 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.log_label.set_visible(False)
 
         term_scroll.set_child(self.term_view)
-        term_frame.set_child(term_scroll)
+        # Small "copy" button floating over the log (handy for bug reports).
+        term_overlay = Gtk.Overlay()
+        term_overlay.set_child(term_scroll)
+        copy_btn = Gtk.Button(icon_name="edit-copy-symbolic")
+        copy_btn.set_tooltip_text(tr("Copy log"))
+        copy_btn.add_css_class("flat")
+        copy_btn.add_css_class("circular")
+        copy_btn.set_halign(Gtk.Align.END)
+        copy_btn.set_valign(Gtk.Align.START)
+        copy_btn.set_margin_top(6)
+        copy_btn.set_margin_end(18)
+        copy_btn.connect("clicked", self._on_copy_log)
+        term_overlay.add_overlay(copy_btn)
+        term_frame.set_child(term_overlay)
 
         # Status bar under the page: only takes room while there is something
         # to show (terminal output, progress, result message).
@@ -4300,7 +4382,281 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.exit_btn.connect("clicked", lambda _: self.close())
         self.exit_btn.set_visible(False)
 
+        self.apply_btn.set_tooltip_text(tr("Apply & Rebuild (Ctrl+Enter)"))
+        self._install_shortcuts()
+        self.connect("close-request", self._on_close_request)
+
     # ── Helpers ───────────────────────────────────────────────────────────
+
+    # ── UX: toasts, terminal colours, shortcuts, search, close guard ──────
+
+    def _toast(self, text: str, timeout: int = 3):
+        toast = Adw.Toast.new(text)
+        toast.set_timeout(timeout)
+        self.toast_overlay.add_toast(toast)
+
+    def _apply_term_colors(self, dark: bool):
+        palette = TERM_COLORS["dark" if dark else "light"]
+        table = self.term_buf.get_tag_table()
+        for name, color in palette.items():
+            tag = table.lookup(name)
+            if tag is not None:
+                tag.set_property("foreground", color)
+
+    def _on_copy_log(self, _btn):
+        buf = self.term_buf
+        text = buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False)
+        self.get_clipboard().set(text)
+        self._toast(tr("Log copied to clipboard"))
+
+    def _install_shortcuts(self):
+        controller = Gtk.ShortcutController()
+        controller.set_scope(Gtk.ShortcutScope.GLOBAL)
+
+        def add(accel, callback):
+            controller.add_shortcut(Gtk.Shortcut.new(
+                Gtk.ShortcutTrigger.parse_string(accel),
+                Gtk.CallbackAction.new(lambda _w, _a, cb=callback: cb()),
+            ))
+
+        add("<Control>f", self._focus_search)
+        add("<Control>Return|<Control>KP_Enter", self._apply_shortcut)
+        add("<Control>q", lambda: (self.close(), True)[1])
+        self.add_controller(controller)
+
+    def _apply_shortcut(self):
+        if self.apply_btn.get_sensitive():
+            self.on_apply(self.apply_btn)
+        return True
+
+    # ── search across all options ─────────────────────────────────────────
+
+    def _build_search_results(self):
+        self._results_list = Gtk.ListBox()
+        self._results_list.set_selection_mode(Gtk.SelectionMode.NONE)
+        self._results_list.add_css_class("navigation-sidebar")
+        self._results_list.connect("row-activated", self._on_result_activated)
+
+        self._results_empty = Adw.StatusPage()
+        self._results_empty.set_icon_name("system-search-symbolic")
+        self._results_empty.set_title(tr("No results"))
+        self._results_empty.set_description(tr("Try a different word."))
+        self._results_empty.add_css_class("compact")
+        self._results_empty.set_visible(False)
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        box.append(self._results_list)
+        box.append(self._results_empty)
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scroll.set_vexpand(True)
+        scroll.set_child(box)
+        self._sidebar_stack.add_named(scroll, "results")
+
+        self._search_entry.connect("search-changed", self._on_search_changed)
+        self._search_entry.connect("activate", self._on_search_activate)
+        self._search_bar.connect("notify::search-mode-enabled", self._on_search_mode)
+        keys = Gtk.EventControllerKey()
+        keys.connect("key-pressed", self._on_search_key)
+        self._search_entry.add_controller(keys)
+
+    def _focus_search(self):
+        if self.split_view.get_collapsed():
+            self.split_view.set_show_content(False)
+        self._search_bar.set_search_mode(True)
+        self._search_entry.grab_focus()
+        return True
+
+    def _on_search_mode(self, bar, _param):
+        if not bar.get_search_mode():
+            self._search_entry.set_text("")
+            self._sidebar_stack.set_visible_child_name("categories")
+
+    def _on_search_key(self, _ctrl, keyval, _keycode, _state):
+        if keyval == Gdk.KEY_Down:
+            row = self._results_list.get_row_at_index(0)
+            if row is not None:
+                row.grab_focus()
+                return True
+        return False
+
+    def _on_search_activate(self, _entry):
+        row = self._results_list.get_row_at_index(0)
+        if row is not None:
+            self._on_result_activated(self._results_list, row)
+
+    def _collect_search_index(self) -> list:
+        """(category id, category name, title, subtitle, row widget) for every
+        option currently visible on every page. Rebuilt per query so that rows
+        shown/hidden by other switches (and the per-host filter) are honoured."""
+        entries = []
+        for cat_id, cat_row in self._category_rows.items():
+            if not cat_row.get_visible():
+                continue
+            page = self.content_stack.get_child_by_name(cat_id)
+            if page is None:
+                continue
+            for w in _iter_descendants(page):
+                if not isinstance(w, Adw.PreferencesRow):
+                    continue
+                title = _plain(w.get_title())
+                if not title:
+                    continue
+                p, shown = w, True
+                while p is not None and p is not page:
+                    if not p.get_visible():
+                        shown = False
+                        break
+                    p = p.get_parent()
+                if not shown:
+                    continue
+                get_sub = getattr(w, "get_subtitle", None)
+                subtitle = _plain(get_sub()) if get_sub else ""
+                entries.append((cat_id, cat_row.category_name, title, subtitle, w))
+        return entries
+
+    def _on_search_changed(self, entry):
+        query = _fold(entry.get_text().strip())
+        if not query:
+            self._sidebar_stack.set_visible_child_name("categories")
+            return
+        tokens = query.split()
+        scored = []
+        for order, (cat_id, cat_name, title, subtitle, widget) in enumerate(self._collect_search_index()):
+            in_title = _fold(title)
+            haystack = in_title + " " + _fold(subtitle) + " " + _fold(cat_name)
+            if all(t in haystack for t in tokens):
+                # title match > title+page match > subtitle-only match
+                with_page = in_title + " " + _fold(cat_name)
+                rank = (0 if all(t in in_title for t in tokens)
+                        else 1 if all(t in with_page for t in tokens) else 2)
+                scored.append((rank, order, cat_id, cat_name, title, widget))
+        scored.sort(key=lambda s: (s[0], s[1]))
+
+        child = self._results_list.get_first_child()
+        while child is not None:
+            nxt = child.get_next_sibling()
+            self._results_list.remove(child)
+            child = nxt
+        for _score, _order, cat_id, cat_name, title, widget in scored[:SEARCH_MAX_RESULTS]:
+            row = Gtk.ListBoxRow()
+            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+            box.set_margin_top(6)
+            box.set_margin_bottom(6)
+            box.set_margin_start(6)
+            box.set_margin_end(6)
+            name = Gtk.Label(label=title, xalign=0)
+            name.set_ellipsize(Pango.EllipsizeMode.END)
+            where = Gtk.Label(label=cat_name, xalign=0)
+            where.add_css_class("dim-label")
+            where.add_css_class("caption")
+            where.set_ellipsize(Pango.EllipsizeMode.END)
+            box.append(name)
+            box.append(where)
+            row.set_child(box)
+            row._target = (cat_id, widget)
+            self._results_list.append(row)
+        self._results_empty.set_visible(not scored)
+        self._sidebar_stack.set_visible_child_name("results")
+
+    def _on_result_activated(self, _listbox, row):
+        target = getattr(row, "_target", None)
+        if target is None:
+            return
+        cat_id, widget = target
+        self.category_list.select_row(self._category_rows[cat_id])
+        self.split_view.set_show_content(True)
+        # An option inside a collapsed expander must be revealed first.
+        p = widget.get_parent()
+        while p is not None:
+            if isinstance(p, Adw.ExpanderRow):
+                p.set_expanded(True)
+            p = p.get_parent()
+
+        def _reveal():
+            # Scroll first by hand: rows inside a disabled group can't take
+            # focus, so relying on focus-follows-scroll isn't enough.
+            pt = widget.translate_coordinates(self.content_scroll, 0, 0)
+            if pt is not None:
+                view_h = self.content_scroll.get_height()
+                if pt[1] < 0 or pt[1] + widget.get_height() > view_h:
+                    adj = self.content_scroll.get_vadjustment()
+                    adj.set_value(adj.get_value() + pt[1] - (view_h - widget.get_height()) / 2)
+            widget.grab_focus()
+            widget.add_css_class("roudix-flash")
+            GLib.timeout_add(1600, lambda: (widget.remove_css_class("roudix-flash"), False)[1])
+            return False
+        GLib.timeout_add(120, _reveal)
+
+    # ── close guard ───────────────────────────────────────────────────────
+
+    def _on_close_request(self, _win):
+        if self._close_confirmed:
+            return False
+
+        if self._rebuilding:
+            dialog = Adw.AlertDialog()
+            dialog.set_heading(tr("Rebuild in progress"))
+            dialog.set_body(tr("Closing this window now may interrupt the rebuild. "
+                               "It's safer to wait until it finishes."))
+            dialog.add_response("stay", tr("Keep Open"))
+            dialog.add_response("close", tr("Close Anyway"))
+            dialog.set_response_appearance("close", Adw.ResponseAppearance.DESTRUCTIVE)
+            dialog.set_default_response("stay")
+            dialog.set_close_response("stay")
+            dialog.connect("response", self._on_close_response)
+            dialog.present(self)
+            return True
+
+        try:
+            dirty = bool(self.on_apply(None, dry_run=True))
+        except Exception:
+            log.exception("Could not check for unapplied changes.")
+            dirty = False
+        if not dirty:
+            return False
+
+        dialog = Adw.AlertDialog()
+        dialog.set_heading(tr("Discard unapplied changes?"))
+        dialog.set_body(tr("You changed some options but haven't applied them yet."))
+        dialog.add_response("stay", tr("Keep Editing"))
+        dialog.add_response("discard", tr("Discard"))
+        dialog.add_response("apply", tr("Apply…"))
+        dialog.set_response_appearance("discard", Adw.ResponseAppearance.DESTRUCTIVE)
+        dialog.set_response_appearance("apply", Adw.ResponseAppearance.SUGGESTED)
+        dialog.set_default_response("apply")
+        dialog.set_close_response("stay")
+        dialog.connect("response", self._on_close_response)
+        dialog.present(self)
+        return True
+
+    def _on_close_response(self, _dialog, response):
+        if response in ("close", "discard"):
+            self._close_confirmed = True
+            self.close()
+        elif response == "apply":
+            self.on_apply(self.apply_btn)
+
+    # ── rebuild bookkeeping ───────────────────────────────────────────────
+
+    def _rebuild_finished(self):
+        """Runs on the main thread once the rebuild thread is done."""
+        self._rebuilding = False
+        # A rebuild takes minutes: if the user went elsewhere, tell them.
+        if not self.is_active():
+            if self._rebuild_ok:
+                note = Gio.Notification.new(tr("Rebuild finished"))
+                note.set_body(tr("Restart to apply your changes.")
+                              if self._rebuild_mode == "boot"
+                              else tr("Your changes are applied."))
+            else:
+                note = Gio.Notification.new(tr("Rebuild failed"))
+                note.set_body(tr("Open the app to see the log."))
+            note.set_default_action("app.present")
+            app = self.get_application()
+            if app is not None:
+                app.send_notification("rebuild-done", note)
+        return False
 
     def _term_append(self, text: str, tag_name: str = "info"):
         """Append a line to the integrated terminal (must be called from the main thread)."""
@@ -4974,6 +5330,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
     def on_theme_changed(self, style_manager, _param):
         dark = style_manager.get_dark()
         log.debug("Theme changed — dark: %s", dark)
+        self._apply_term_colors(dark)
         self.de_selector.update_icons(dark)
         self.shell_selector.update_icons(dark)
         self.integration_selector.update_icons(dark)
@@ -5000,7 +5357,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
     # ── Apply logic ───────────────────────────────────────────────────────
 
-    def on_apply(self, btn):
+    def on_apply(self, btn, dry_run=False):
         new_de    = self.de_selector.selected_id
         cur_de    = get_current_de()
         cur_shell = get_current_shell()
@@ -5245,11 +5602,15 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                     cc_master_changed, cc_changes, obs_plugins_changes, video_editor_changed,
                     extra_bool_changes, extra_sel_changes, extra_list_changes,
                     extra_text_changes]):
+            if dry_run:
+                return False
             log.info("No changes detected — nothing to do.")
-            self.status.set_markup(
-                tr("<span color='gray'>No changes detected — nothing to do.</span>")
-            )
+            self.status.set_markup("")
+            self._toast(tr("No changes to apply"))
             return
+
+        if dry_run:
+            return True   # only asked whether something is pending
 
         # Build a human-readable summary of what will change
         _en = tr("enabled")
@@ -5784,6 +6145,9 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         GLib.idle_add(self._start_progress)
         self.apply_btn.set_sensitive(False)
         self.exit_btn.set_sensitive(False)
+        self._rebuilding = True
+        self._rebuild_ok = False
+        self._rebuild_mode = mode
 
         reset_log()
         log.info(
@@ -5895,6 +6259,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                 raise subprocess.CalledProcessError(proc.returncode, "nh")
 
             log.info("Rebuild completed successfully.")
+            self._rebuild_ok = True
             GLib.idle_add(self._term_append, "", "dim")
             if mode == "switch":
                 GLib.idle_add(self._term_append, tr("✓ Rebuild completed and applied to your running session."), "ok")
@@ -5933,6 +6298,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         finally:
             GLib.idle_add(self.apply_btn.set_sensitive, True)
             GLib.idle_add(self.exit_btn.set_sensitive, True)
+            GLib.idle_add(self._rebuild_finished)
 
 
 # ── Application ───────────────────────────────────────────────────────────────
@@ -5941,9 +6307,15 @@ class RoudixSwitcherApp(Adw.Application):
     def __init__(self):
         super().__init__(application_id="io.roudix.switcher")
         self.connect("activate", self.on_activate)
+        present = Gio.SimpleAction.new("present", None)
+        present.connect("activate", lambda *_: self.on_activate(self))
+        self.add_action(present)
 
     def on_activate(self, app):
-        win = RoudixSwitcherWindow(app)
+        # Launching the app again (or clicking its notification) brings the
+        # existing window forward instead of opening a second editor on the
+        # same local.nix.
+        win = self.props.active_window or RoudixSwitcherWindow(app)
         win.present()
 
 

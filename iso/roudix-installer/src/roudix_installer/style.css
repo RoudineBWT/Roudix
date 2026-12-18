@@ -12,6 +12,18 @@
    / unselectable, not actually broken).
 */
 
+/* libadwaita < 1.6 ne lit pas les variables --accent-* : mêmes valeurs en @define-color */
+@define-color accent_bg_color #ff8c42;
+@define-color accent_fg_color #211a15;
+@define-color accent_color #ff8c42;
+@define-color destructive_bg_color #e5604d;
+@define-color success_color #a8b86a;
+@define-color warning_color #f2b05e;
+@define-color window_bg_color #211a15;
+@define-color card_bg_color #2a211b;
+@define-color popover_bg_color #2a211b;
+@define-color headerbar_bg_color #17120f;
+
 :root {
   --window-bg-color: #211a15;
   --window-fg-color: #eadbcb;
@@ -62,16 +74,84 @@
   --scrollbar-outline-color: rgba(0, 0, 0, 0.5);
 }
 
-.title-1, .title-3 {
-  color: #b98558; /* mauve, matches the Limine/gem branding accent */
-}
 
-textview {
+/* ───────────────────────── Look & feel ───────────────────────── */
+
+window.background {
   background-color: #17120f;
-  color: #eadbcb;
-  font-family: monospace;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% -8%, alpha(#ff8c42, 0.20), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 100% 110%, alpha(#b98558, 0.12), transparent 70%);
+}
+toolbarview, navigation-view, scrolledwindow { background: transparent; }
+headerbar { background: transparent; box-shadow: none; border: none; }
+
+.title-1, .title-3 { color: #eadbcb; }
+
+/* Accueil */
+.hero-title {
+  font-size: 44px; font-weight: 800; letter-spacing: -1px;
+  color: #ff8c42;
+  text-shadow: 0 0 32px alpha(#ff8c42, 0.45);
+}
+.hero-logo { filter: drop-shadow(0 10px 28px alpha(#ff8c42, 0.40)); }
+.hero-sub { font-size: 14px; opacity: 0.75; }
+
+/* Cartes (PreferencesGroup) */
+preferencesgroup > box > box > list,
+.boxed-list {
+  background: alpha(#2a211b, 0.78);
+  border: 1px solid alpha(#eadbcb, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px alpha(black, 0.28);
+}
+preferencesgroup > box > label:first-child, .heading {
+  letter-spacing: 0.6px; font-weight: 700; color: #b98558;
+}
+row { transition: background 150ms ease; }
+row:hover { background: alpha(#ff8c42, 0.07); }
+row:selected, row:active { background: alpha(#ff8c42, 0.14); }
+
+/* Boutons */
+button.pill { padding: 11px 30px; font-weight: 700; transition: all 160ms ease; }
+button.pill.suggested-action {
+  background-image: linear-gradient(135deg, #ffa05c, #ff7a2a);
+  color: #211a15; box-shadow: 0 6px 22px alpha(#ff8c42, 0.38);
+}
+button.pill.suggested-action:hover { box-shadow: 0 8px 30px alpha(#ff8c42, 0.60); }
+button.pill.destructive-action {
+  background-image: linear-gradient(135deg, #ee7360, #d9473a);
+  box-shadow: 0 6px 22px alpha(#e5604d, 0.35);
+}
+button.pill:not(.suggested-action):not(.destructive-action) {
+  background: alpha(#eadbcb, 0.08); border: 1px solid alpha(#eadbcb, 0.12);
 }
 
-progressbar > trough > progress {
-  background-color: #ff8c42;
+/* Stepper (barre de titre) */
+.stepper { padding: 4px 6px; }
+.step-dot {
+  min-width: 26px; min-height: 26px; border-radius: 999px;
+  background: alpha(#eadbcb, 0.10); color: alpha(#eadbcb, 0.55);
+  font-size: 12px; font-weight: 700;
 }
+.step.current .step-dot {
+  background: #ff8c42; color: #211a15; box-shadow: 0 0 16px alpha(#ff8c42, 0.6);
+}
+.step.done .step-dot { background: alpha(#a8b86a, 0.25); color: #a8b86a; }
+.step-label { font-weight: 700; color: #eadbcb; margin-start: 2px; }
+.step-line { min-width: 22px; min-height: 2px; border-radius: 2px; background: alpha(#eadbcb, 0.14); }
+.step-line.done { background: alpha(#a8b86a, 0.55); }
+
+/* Bannière / saisie */
+banner > revealer > widget { background: alpha(#f2b05e, 0.16); color: #f2b05e; border-radius: 12px; }
+entry, row.entry { border-radius: 12px; }
+
+/* Progression */
+progressbar > trough { min-height: 10px; border-radius: 999px; background: alpha(#eadbcb, 0.10); }
+progressbar > trough > progress {
+  min-height: 10px; border-radius: 999px;
+  background-image: linear-gradient(90deg, #ff7a2a, #ffb36b);
+  box-shadow: 0 0 14px alpha(#ff8c42, 0.55);
+}
+
+textview { background-color: #17120f; color: #eadbcb; font-family: monospace; }

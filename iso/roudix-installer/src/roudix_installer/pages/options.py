@@ -994,7 +994,7 @@ class OptionsPage(Adw.NavigationPage):
         next_btn.connect("clicked", self._validate)
         box.append(next_btn)
 
-        self.set_child(page_with_header(tr("Options"), scroller))
+        self.set_child(page_with_header(tr("Options"), scroller, step="options"))
 
 
     # ── per-host question filter (see host_profile.py) ───────────────────

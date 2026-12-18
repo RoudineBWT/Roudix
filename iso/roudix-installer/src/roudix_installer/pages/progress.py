@@ -146,7 +146,7 @@ class ProgressPage(Adw.NavigationPage):
         bottom_row.append(self.back_btn)
         box.append(bottom_row)
 
-        self.set_child(page_with_header(tr("Installation"), box))
+        self.set_child(page_with_header(tr("Installation"), box, step="progress"))
         self.connect("shown", lambda *_: self._start())
 
     def _init_log_tags(self):

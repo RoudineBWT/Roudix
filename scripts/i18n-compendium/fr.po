@@ -1870,3 +1870,66 @@ msgstr "fichier swap ({size} Gio)"
 
 msgid "Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), then rebuild once more and reboot."
 msgstr "Hibernation : après le redémarrage, lance `sudo roudix-hibernation offset`, mets le nombre obtenu dans roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), puis reconstruis une dernière fois et redémarre."
+
+msgid "Search options (Ctrl+F)"
+msgstr "Rechercher une option (Ctrl+F)"
+
+msgid "Search options…"
+msgstr "Rechercher une option…"
+
+msgid "No results"
+msgstr "Aucun résultat"
+
+msgid "Try a different word."
+msgstr "Essaie un autre mot."
+
+msgid "Apply & Rebuild (Ctrl+Enter)"
+msgstr "Appliquer et reconstruire (Ctrl+Entrée)"
+
+msgid "No changes to apply"
+msgstr "Aucune modification à appliquer"
+
+msgid "Copy log"
+msgstr "Copier le journal"
+
+msgid "Log copied to clipboard"
+msgstr "Journal copié dans le presse-papiers"
+
+msgid "Rebuild in progress"
+msgstr "Reconstruction en cours"
+
+msgid "Closing this window now may interrupt the rebuild. It's safer to wait until it finishes."
+msgstr "Fermer cette fenêtre maintenant peut interrompre la reconstruction. Il est plus sûr d'attendre la fin."
+
+msgid "Keep Open"
+msgstr "Garder ouverte"
+
+msgid "Close Anyway"
+msgstr "Fermer quand même"
+
+msgid "Discard unapplied changes?"
+msgstr "Abandonner les modifications non appliquées ?"
+
+msgid "You changed some options but haven't applied them yet."
+msgstr "Tu as modifié des options sans les appliquer."
+
+msgid "Keep Editing"
+msgstr "Continuer à modifier"
+
+msgid "Apply…"
+msgstr "Appliquer…"
+
+msgid "Rebuild finished"
+msgstr "Reconstruction terminée"
+
+msgid "Rebuild failed"
+msgstr "Échec de la reconstruction"
+
+msgid "Restart to apply your changes."
+msgstr "Redémarre pour appliquer tes modifications."
+
+msgid "Your changes are applied."
+msgstr "Tes modifications sont appliquées."
+
+msgid "Open the app to see the log."
+msgstr "Ouvre l'application pour voir le journal."

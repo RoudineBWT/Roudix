@@ -2281,3 +2281,66 @@ msgstr "अकेले कॉलम को बीच में रखें"
 
 msgid "Touchpad speed"
 msgstr "टचपैड की गति"
+
+msgid "Search options (Ctrl+F)"
+msgstr "विकल्प खोजें (Ctrl+F)"
+
+msgid "Search options…"
+msgstr "विकल्प खोजें…"
+
+msgid "No results"
+msgstr "कोई परिणाम नहीं"
+
+msgid "Try a different word."
+msgstr "कोई दूसरा शब्द आज़माएँ।"
+
+msgid "Apply & Rebuild (Ctrl+Enter)"
+msgstr "लागू करें और रीबिल्ड करें (Ctrl+Enter)"
+
+msgid "No changes to apply"
+msgstr "लागू करने के लिए कोई बदलाव नहीं"
+
+msgid "Copy log"
+msgstr "लॉग कॉपी करें"
+
+msgid "Log copied to clipboard"
+msgstr "लॉग क्लिपबोर्ड पर कॉपी हो गया"
+
+msgid "Rebuild in progress"
+msgstr "रीबिल्ड जारी है"
+
+msgid "Closing this window now may interrupt the rebuild. It's safer to wait until it finishes."
+msgstr "अभी यह विंडो बंद करने से रीबिल्ड बाधित हो सकता है। इसके पूरा होने तक प्रतीक्षा करना सुरक्षित है।"
+
+msgid "Keep Open"
+msgstr "खुला रखें"
+
+msgid "Close Anyway"
+msgstr "फिर भी बंद करें"
+
+msgid "Discard unapplied changes?"
+msgstr "लागू न किए गए बदलाव छोड़ दें?"
+
+msgid "You changed some options but haven't applied them yet."
+msgstr "आपने कुछ विकल्प बदले हैं, लेकिन अभी उन्हें लागू नहीं किया है।"
+
+msgid "Keep Editing"
+msgstr "संपादन जारी रखें"
+
+msgid "Apply…"
+msgstr "लागू करें…"
+
+msgid "Rebuild finished"
+msgstr "रीबिल्ड पूरा हुआ"
+
+msgid "Rebuild failed"
+msgstr "रीबिल्ड विफल रहा"
+
+msgid "Restart to apply your changes."
+msgstr "अपने बदलाव लागू करने के लिए रीस्टार्ट करें।"
+
+msgid "Your changes are applied."
+msgstr "आपके बदलाव लागू हो गए हैं।"
+
+msgid "Open the app to see the log."
+msgstr "लॉग देखने के लिए ऐप खोलें।"

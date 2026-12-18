@@ -157,7 +157,7 @@ class DiskPage(Adw.NavigationPage):
         next_btn.connect("clicked", self._validate)
         box.append(next_btn)
 
-        self.set_child(page_with_header(tr("Disk"), scroller))
+        self.set_child(page_with_header(tr("Disk"), scroller, step="disk"))
 
     def _populate_disk_group(self):
         try:

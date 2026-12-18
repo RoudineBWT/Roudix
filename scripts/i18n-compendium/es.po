@@ -2338,3 +2338,66 @@ msgstr "Centrar una columna única"
 
 msgid "Touchpad speed"
 msgstr "Velocidad del panel táctil"
+
+msgid "Search options (Ctrl+F)"
+msgstr "Buscar opciones (Ctrl+F)"
+
+msgid "Search options…"
+msgstr "Buscar opciones…"
+
+msgid "No results"
+msgstr "Sin resultados"
+
+msgid "Try a different word."
+msgstr "Prueba con otra palabra."
+
+msgid "Apply & Rebuild (Ctrl+Enter)"
+msgstr "Aplicar y reconstruir (Ctrl+Intro)"
+
+msgid "No changes to apply"
+msgstr "No hay cambios que aplicar"
+
+msgid "Copy log"
+msgstr "Copiar registro"
+
+msgid "Log copied to clipboard"
+msgstr "Registro copiado al portapapeles"
+
+msgid "Rebuild in progress"
+msgstr "Reconstrucción en curso"
+
+msgid "Closing this window now may interrupt the rebuild. It's safer to wait until it finishes."
+msgstr "Cerrar esta ventana ahora puede interrumpir la reconstrucción. Es más seguro esperar a que termine."
+
+msgid "Keep Open"
+msgstr "Mantener abierta"
+
+msgid "Close Anyway"
+msgstr "Cerrar de todos modos"
+
+msgid "Discard unapplied changes?"
+msgstr "¿Descartar los cambios sin aplicar?"
+
+msgid "You changed some options but haven't applied them yet."
+msgstr "Has cambiado algunas opciones, pero aún no las has aplicado."
+
+msgid "Keep Editing"
+msgstr "Seguir editando"
+
+msgid "Apply…"
+msgstr "Aplicar…"
+
+msgid "Rebuild finished"
+msgstr "Reconstrucción terminada"
+
+msgid "Rebuild failed"
+msgstr "Falló la reconstrucción"
+
+msgid "Restart to apply your changes."
+msgstr "Reinicia para aplicar tus cambios."
+
+msgid "Your changes are applied."
+msgstr "Tus cambios se han aplicado."
+
+msgid "Open the app to see the log."
+msgstr "Abre la aplicación para ver el registro."

@@ -39,7 +39,7 @@ class SummaryPage(Adw.NavigationPage):
         buttons.append(install_btn)
         box.append(buttons)
 
-        self.set_child(page_with_header(tr("Summary"), scroller))
+        self.set_child(page_with_header(tr("Summary"), scroller, step="summary"))
         self.connect("shown", lambda *_: self._refresh())
 
     def _go(self, dry_run: bool):

@@ -2256,3 +2256,66 @@ msgstr "توسيط العمود الوحيد"
 
 msgid "Touchpad speed"
 msgstr "سرعة لوحة اللمس"
+
+msgid "Search options (Ctrl+F)"
+msgstr "بحث في الخيارات (Ctrl+F)"
+
+msgid "Search options…"
+msgstr "بحث في الخيارات…"
+
+msgid "No results"
+msgstr "لا توجد نتائج"
+
+msgid "Try a different word."
+msgstr "جرّب كلمة مختلفة."
+
+msgid "Apply & Rebuild (Ctrl+Enter)"
+msgstr "تطبيق وإعادة بناء (Ctrl+Enter)"
+
+msgid "No changes to apply"
+msgstr "لا توجد تغييرات لتطبيقها"
+
+msgid "Copy log"
+msgstr "نسخ السجل"
+
+msgid "Log copied to clipboard"
+msgstr "تم نسخ السجل إلى الحافظة"
+
+msgid "Rebuild in progress"
+msgstr "إعادة البناء قيد التنفيذ"
+
+msgid "Closing this window now may interrupt the rebuild. It's safer to wait until it finishes."
+msgstr "قد يؤدي إغلاق هذه النافذة الآن إلى مقاطعة إعادة البناء. من الأفضل الانتظار حتى تنتهي."
+
+msgid "Keep Open"
+msgstr "إبقاء النافذة مفتوحة"
+
+msgid "Close Anyway"
+msgstr "إغلاق على أي حال"
+
+msgid "Discard unapplied changes?"
+msgstr "تجاهل التغييرات غير المطبقة؟"
+
+msgid "You changed some options but haven't applied them yet."
+msgstr "لقد غيّرت بعض الخيارات لكنك لم تطبّقها بعد."
+
+msgid "Keep Editing"
+msgstr "متابعة التعديل"
+
+msgid "Apply…"
+msgstr "تطبيق…"
+
+msgid "Rebuild finished"
+msgstr "اكتملت إعادة البناء"
+
+msgid "Rebuild failed"
+msgstr "فشلت إعادة البناء"
+
+msgid "Restart to apply your changes."
+msgstr "أعد التشغيل لتطبيق تغييراتك."
+
+msgid "Your changes are applied."
+msgstr "تم تطبيق تغييراتك."
+
+msgid "Open the app to see the log."
+msgstr "افتح التطبيق لعرض السجل."
