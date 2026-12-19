@@ -505,6 +505,8 @@ class ScreensPage(Gtk.Box):
         self._parsed: list[tuple[int, int, float, str]] = []
         self._res: list[tuple[int, int]] = []
         self._hz: list[tuple[float, str]] = []
+        self._ws_rows: list[Adw.ComboRow] = []
+        self._ws_modes: list[str] = []
 
         hint = Gtk.Label(xalign=0, wrap=True, label=tr(
             "Drag a screen to arrange them (they snap to each other's edges). Changes are applied by "
@@ -619,6 +621,14 @@ class ScreensPage(Gtk.Box):
             self.ws_row.connect("changed", lambda *_: self.on_ws())
             wg.add(self.ws_row)
 
+        self.ws_layout_group = None
+        if B.ws_layout_modes:
+            self.ws_layout_group = Adw.PreferencesGroup(
+                title=tr("Workspace tiling"),
+                description=tr("Tiling mode of each workspace on this screen. A workspace keeps the mode "
+                               "chosen here until you change it again."))
+            self.prefs.add(self.ws_layout_group)
+
         self.reset_group = Adw.PreferencesGroup()
         self.prefs.add(self.reset_group)
         self.reset_row = Adw.ActionRow(title=tr("Restore this screen's default values"))
@@ -634,6 +644,9 @@ class ScreensPage(Gtk.Box):
         self.names = self.win.screen_names()
         eff = effective_outputs(self.win.live(), get_overrides(self.win.data))
         self.base = {n: copy.deepcopy(eff.get(n, {})) for n in self.names}
+        if self.B.ws_layout_modes:
+            for n in self.names:
+                self.base[n]["ws_layout"] = self.B.ws_layouts_effective(self.win.live(), get_overrides(self.win.data), n)
         self.draft = copy.deepcopy(self.base)
         if self.cur not in self.names:
             self.cur = self.names[0] if self.names else None
@@ -758,8 +771,9 @@ class ScreensPage(Gtk.Box):
             for name, b in getattr(self, "_tab_btns", {}).items():
                 b.set_active(name == n)
             has = n is not None
-            for w in (self.group, self.pos_group, self.reset_group):
-                w.set_sensitive(has)
+            for w in (self.group, self.pos_group, self.reset_group, self.ws_layout_group):
+                if w is not None:
+                    w.set_sensitive(has)
             if not has:
                 return
             self.group.set_title(n)
@@ -781,9 +795,54 @@ class ScreensPage(Gtk.Box):
             if self.ws_row is not None:
                 ws = self.draft.get(n, {}).get("workspaces")
                 self.ws_row.set_text(" ".join(ws) if isinstance(ws, list) else "")
-            self.reset_row.set_visible(n in (get_overrides(self.win.data).get("output") or {}))
+            self.fill_ws_layouts()
+            ov = get_overrides(self.win.data)
+            self.reset_row.set_visible(n in (ov.get("output") or {}) or n in (ov.get("workspace_layout") or {}))
         finally:
             self._loading = False
+
+    def fill_ws_layouts(self) -> None:
+        """One tiling-mode row per workspace position of the selected screen."""
+        if self.ws_layout_group is None:
+            return
+        for row in self._ws_rows:
+            self.ws_layout_group.remove(row)
+        self._ws_rows = []
+        n = self.cur
+        if not n:
+            return
+        B, live = self.B, self.win.live()
+        modes = list(B.ws_layout_modes)
+        labels = {"scrolling": tr("Scrolling"), "dwindle": tr("Dwindle"), "master": tr("Master"),
+                  "stacking": tr("Stacking")}
+        self._ws_modes = modes
+        cfg = self.draft.get(n, {})
+        names = cfg.get("workspaces") if isinstance(cfg.get("workspaces"), list) else []
+        default = B.ws_layout_default(live, n)
+        chosen = cfg.get("ws_layout") or {}
+        for i in range(1, B.ws_count(live, cfg, n) + 1):
+            label = names[i - 1] if i <= len(names) else ""
+            row = combo(tr("Workspace {i}").format(i=i), [labels.get(m, m) for m in modes], label)
+            plain(row)
+            row.set_selected(modes.index(chosen.get(i, default)) if chosen.get(i, default) in modes else 0)
+            row.connect("notify::selected", lambda r, _pspec, i=i: self.on_ws_layout(i, r))
+            self.ws_layout_group.add(row)
+            self._ws_rows.append(row)
+
+    def on_ws_layout(self, index: int, row) -> None:
+        if self._loading or not self.cur:
+            return
+        n = self.cur
+        mode = self._ws_modes[min(row.get_selected(), len(self._ws_modes) - 1)]
+        base = self.base.get(n, {}).get("ws_layout") or {}
+        baseline = base.get(index, self.B.ws_layout_default(self.win.live(), n))
+        cur = dict(self.draft.setdefault(n, {}).get("ws_layout") or {})
+        if mode == baseline and index not in base:
+            cur.pop(index, None)                  # back to what the repo gives: no override
+        else:
+            cur[index] = mode
+        self.draft[n]["ws_layout"] = cur
+        self.update_dirty()
 
     def fill_modes(self) -> None:
         """Resolution list, then the refresh rates of the selected resolution."""
@@ -876,6 +935,10 @@ class ScreensPage(Gtk.Box):
 
     def on_ws(self) -> None:
         self.set_field("workspaces", self.ws_row.get_text().split())
+        if self.ws_layout_group is not None and not self._loading:
+            was, self._loading = self._loading, True      # the number of rows follows the names
+            self.fill_ws_layouts()
+            self._loading = was
 
     def on_pos_spin(self) -> None:
         if self._loading or not self.cur:
@@ -926,9 +989,15 @@ class ScreensPage(Gtk.Box):
         if self.win.blocked():
             return
         saved = [n for n in self.names if self.changed(n)]
-        for n in saved:
-            desired = {k: v for k, v in self.draft[n].items() if v not in (None, "", [])}
-            save_output_override(n, desired)
+        try:
+            for n in saved:
+                desired = {k: v for k, v in self.draft[n].items() if v not in (None, "", [])}
+                save_output_override(n, desired)
+        except Exception as e:                     # never fail silently: tell what went wrong
+            import traceback
+            traceback.print_exc()
+            self.win.toast(f"Not saved — {type(e).__name__}: {e}")   # raw error: no new string to translate
+            return
         self.win.reload()
         self.refresh()
         if saved:
@@ -1249,7 +1318,9 @@ class ConfigWindow(Adw.ApplicationWindow):
 
     # ── state helpers ──
     def toast(self, msg: str) -> None:
-        self.overlay.add_toast(Adw.Toast(title=msg, timeout=5))
+        # Adw.Toast titles are Pango markup: an unescaped "<" or "&" (error messages!) made the
+        # toast render empty.
+        self.overlay.add_toast(Adw.Toast(title=GLib.markup_escape_text(str(msg)), timeout=5))
 
     def page_name(self) -> str:
         return self.stack.get_visible_child_name() or "rules"

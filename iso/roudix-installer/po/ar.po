@@ -965,7 +965,7 @@ msgid "Unknown disk"
 msgstr "قرص غير معروف"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/summary_rows.py
-#: src/roudix_installer/tui.py
+#: src/roudix_installer/tui.py src/roudix_installer/ui_helpers.py
 msgid "Disk"
 msgstr "القرص"
 
@@ -1002,6 +1002,7 @@ msgid "Manual (partition it yourself)"
 msgstr "يدوي (قسّم القرص بنفسك)"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
+#: src/roudix_installer/pages/summary.py src/roudix_installer/ui_helpers.py
 msgid "Options"
 msgstr "الخيارات"
 
@@ -1082,12 +1083,23 @@ msgid "If you already partitioned it yourself (fdisk, cfdisk…) in a terminal"
 msgstr "إذا كنت قد قسّمت القرص بنفسك (fdisk وcfdisk…) في الطرفية"
 
 #: src/roudix_installer/pages/disk.py
+msgid ""
+"Formatted partitions will be erased. Partitions left on “Skip” are never "
+"touched."
+msgstr "سيتم مسح الأقسام التي تمت تهيئتها. الأقسام المتروكة على «تخطّي» لا يتم المساس بها أبدًا."
+
+#: src/roudix_installer/pages/disk.py
 msgid "Assign mountpoints"
 msgstr "تعيين نقاط الربط"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Once partitioning is done, assign each partition to a mountpoint."
 msgstr "بعد انتهاء التقسيم، عيّن لكل قسم نقطة ربط."
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/runner.py
+#: src/roudix_installer/tui.py
+msgid "No partition assigned to / — cannot continue"
+msgstr "لم يتم تعيين أي قسم إلى / — لا يمكن المتابعة"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid ""
@@ -1108,6 +1120,18 @@ msgstr "اختيار"
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Select a disko.nix"
 msgstr "اختر ملف disko.nix"
+
+#: src/roudix_installer/pages/disk.py
+msgid "Unallocated"
+msgstr "غير مخصّص"
+
+#: src/roudix_installer/pages/disk.py
+msgid "used"
+msgstr "مستخدم"
+
+#: src/roudix_installer/pages/disk.py
+msgid "Format"
+msgstr "تهيئة"
 
 #: src/roudix_installer/pages/import_group.py
 msgid "invalid repository URL"
@@ -1277,6 +1301,20 @@ msgstr "نسخة Roudix الاحتياطية (.tar.gz, .zip)"
 msgid "User"
 msgstr "المستخدم"
 
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
+msgid "Hardware"
+msgstr "العتاد"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
+msgid "Desktop"
+msgstr "سطح المكتب"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "System"
+msgstr "النظام"
+
 #: src/roudix_installer/pages/options.py src/roudix_installer/tui.py
 msgid "Username"
 msgstr "اسم المستخدم"
@@ -1294,11 +1332,6 @@ msgstr "تأكيد كلمة المرور"
 #, python-brace-format
 msgid "Answers pre-filled with the “{hostname}” profile's values."
 msgstr "تمت تعبئة الإجابات مسبقًا بقيم ملف التعريف “{hostname}”."
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-#: src/roudix_installer/summary_rows.py
-msgid "Hardware"
-msgstr "العتاد"
 
 #: src/roudix_installer/pages/options.py
 msgid "GPU"
@@ -1431,11 +1464,6 @@ msgid "Sine mods (comma-separated)"
 msgstr "تعديلات Sine (مفصولة بفواصل)"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-#: src/roudix_installer/summary_rows.py
-msgid "Desktop"
-msgstr "سطح المكتب"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Compositor / desktop"
 msgstr "المُركِّب / سطح المكتب"
 
@@ -1478,10 +1506,6 @@ msgstr "محرر الأكواد"
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Keyring / xdg-desktop-portal"
 msgstr "سلسلة المفاتيح / xdg-desktop-portal"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "System"
-msgstr "النظام"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Installing inside a VM"
@@ -1951,6 +1975,7 @@ msgid "Passwords don't match."
 msgstr "كلمتا المرور غير متطابقتين."
 
 #: src/roudix_installer/pages/progress.py src/roudix_installer/tui.py
+#: src/roudix_installer/ui_helpers.py
 msgid "Installation"
 msgstr "التثبيت"
 
@@ -1982,7 +2007,7 @@ msgstr "العودة إلى الملخص"
 msgid "Rebooting…"
 msgstr "جارٍ إعادة التشغيل…"
 
-#: src/roudix_installer/pages/summary.py
+#: src/roudix_installer/pages/summary.py src/roudix_installer/ui_helpers.py
 msgid "Summary"
 msgstr "الملخص"
 
@@ -2222,9 +2247,10 @@ msgstr "جارٍ تقسيم القرص…"
 msgid "Mounting partitions…"
 msgstr "جارٍ ربط الأقسام…"
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
-msgid "No partition assigned to / — cannot continue"
-msgstr "لم يتم تعيين أي قسم إلى / — لا يمكن المتابعة"
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Formatting {dev} as {fs}…"
+msgstr "جارٍ تهيئة {dev} بنظام {fs}…"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2468,6 +2494,10 @@ msgstr "سيُمسح"
 #: src/roudix_installer/summary_rows.py
 msgid "custom disko"
 msgstr "disko مخصص"
+
+#: src/roudix_installer/summary_rows.py
+msgid "format"
+msgstr "تهيئة"
 
 #: src/roudix_installer/summary_rows.py
 msgid "no partition assigned"

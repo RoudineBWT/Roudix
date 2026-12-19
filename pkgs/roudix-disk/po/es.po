@@ -20,7 +20,8 @@ msgstr "Llaves sin equilibrar en el archivo de configuración."
 msgid ""
 "This file uses the `fileSystems = { … }` form, which roudix-disk does not "
 "edit."
-msgstr "Este archivo usa la forma `fileSystems = { … }`, que roudix-disk no edita."
+msgstr ""
+"Este archivo usa la forma `fileSystems = { … }`, que roudix-disk no edita."
 
 #: roudix-disk.py
 msgid "Two entries share the same mount point."
@@ -104,7 +105,9 @@ msgstr "Configuración no encontrada"
 msgid ""
 "Could not find {file}. Set ROUDIX_HOST or NH_FLAKE if your configuration "
 "lives elsewhere."
-msgstr "No se pudo encontrar {file}. Define ROUDIX_HOST o NH_FLAKE si tu configuración está en otro sitio."
+msgstr ""
+"No se pudo encontrar {file}. Define ROUDIX_HOST o NH_FLAKE si tu "
+"configuración está en otro sitio."
 
 #: roudix-disk.py
 msgid "This configuration can't be edited here"
@@ -127,12 +130,12 @@ msgid "No disks found"
 msgstr "No se encontraron discos"
 
 #: roudix-disk.py
-msgid "removable"
-msgstr "extraíble"
-
-#: roudix-disk.py
 msgid "Unknown disk"
 msgstr "Disco desconocido"
+
+#: roudix-disk.py
+msgid "removable"
+msgstr "extraíble"
 
 #: roudix-disk.py
 msgid "Format…"
@@ -148,7 +151,9 @@ msgstr "Disco vacío"
 
 #: roudix-disk.py
 msgid "No partition table or filesystem. Use Format… to prepare it."
-msgstr "Sin tabla de particiones ni sistema de archivos. Usa Formatear… para prepararlo."
+msgstr ""
+"Sin tabla de particiones ni sistema de archivos. Usa Formatear… para "
+"prepararlo."
 
 #: roudix-disk.py
 msgid "unknown filesystem"
@@ -210,7 +215,9 @@ msgstr "¿Formatear {device}?"
 msgid ""
 "All data on {device} ({model}, {size}) will be permanently erased and "
 "replaced by a single GPT partition."
-msgstr "Todos los datos de {device} ({model}, {size}) se borrarán de forma permanente y se sustituirán por una única partición GPT."
+msgstr ""
+"Todos los datos de {device} ({model}, {size}) se borrarán de forma "
+"permanente y se sustituirán por una única partición GPT."
 
 #: roudix-disk.py
 msgid "Filesystem"
@@ -260,7 +267,9 @@ msgstr "¿Aplicar los cambios?"
 msgid ""
 "{file} will be updated and Roudix rebuilt. The current file is backed up "
 "first, and restored if the rebuild fails."
-msgstr "Se actualizará {file} y se reconstruirá Roudix. Antes se hace una copia de seguridad del archivo actual, que se restaura si falla la reconstrucción."
+msgstr ""
+"Se actualizará {file} y se reconstruirá Roudix. Antes se hace una copia de "
+"seguridad del archivo actual, que se restaura si falla la reconstrucción."
 
 #: roudix-disk.py
 msgid "At next boot"
@@ -277,7 +286,8 @@ msgstr "Cambios aplicados."
 #: roudix-disk.py
 #, python-brace-format
 msgid "Rebuild failed and the backup could not be restored: {err}"
-msgstr "Falló la reconstrucción y no se pudo restaurar la copia de seguridad: {err}"
+msgstr ""
+"Falló la reconstrucción y no se pudo restaurar la copia de seguridad: {err}"
 
 #: roudix-disk.py
 msgid "Authentication cancelled — nothing was changed."
@@ -287,7 +297,9 @@ msgstr "Autenticación cancelada — no se ha cambiado nada."
 msgid ""
 "Rebuild failed — the previous configuration was restored. Your edits are "
 "still here."
-msgstr "Falló la reconstrucción — se restauró la configuración anterior. Tus cambios siguen aquí."
+msgstr ""
+"Falló la reconstrucción — se restauró la configuración anterior. Tus cambios "
+"siguen aquí."
 
 #: roudix-disk.py
 msgid "Rebuilding Roudix…"

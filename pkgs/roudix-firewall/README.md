@@ -90,6 +90,25 @@ hosts/<host>/firewall.local.nix
 Ports are validated (1–65535, `from <= to`), interface names too (Linux limit of 15
 characters), so what ends up in the Nix is always well-formed.
 
+## Interface
+
+- **Status at a glance**: the shield and the subtitle of the *Firewall* row show how many ports are
+  open and how many interfaces are trusted; turned off, the row turns red and says every port is reachable.
+- **Hints while you type** (new rule): number of ports covered, service name of a single port
+  (`445 · microsoft-ds`), and a warning for a range of 1000+ ports, for *all* ports, or for ports
+  that are a frequent target (Telnet, RPC, SMB/NetBIOS, RDP, VNC).
+- **Warning icon** on such rules in the list, and a *already covered by …* note on a rule that
+  another enabled rule already opens.
+- **Undo** after deleting a rule (toast), **search** in the presets.
+- **Services listening now** (menu): what is actually waiting for connections (`ss -tulnp`), one click to open it.
+- **Trusted interface suggestions** list the *virtual* interfaces that exist on this machine
+  (`docker0`, `virbr0`, `tailscale0`…) first; physical ones (`wlan0`, `enp3s0`) are never suggested,
+  since trusting them would open the machine to its whole network.
+- **Preview the Nix file** before saving, **Discard changes**, **Copy log** in the rebuild window,
+  **Open the log file**.
+- Shortcuts: `Ctrl+S` save, `Ctrl+Shift+S` save & apply, `Ctrl+N` new rule, `Ctrl+P` presets.
+- A hand-edited file that has a TCP and a UDP rule on the same ports is read back as one **TCP+UDP** rule.
+
 ## Presets
 
 SSH, HTTP/HTTPS, DNS, Steam game server, Sunshine (TCP and UDP ports), Minecraft Java /

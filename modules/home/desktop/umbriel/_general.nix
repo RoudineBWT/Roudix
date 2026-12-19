@@ -70,7 +70,13 @@ in
   #   lid_close = "umbriel msg output-disable eDP-1";
   #   lid_open = "umbriel msg output-enable eDP-1";
   # };
-  workspaces.back_and_forth = true; # niri: workspace-auto-back-and-forth
+  workspaces = {
+    back_and_forth = true; # niri: workspace-auto-back-and-forth
+    # Next/previous workspace actions and touchpad swipes skip EMPTY
+    # workspaces; direct selection (Mod+1..9) and moves still reach them.
+    # Off by default upstream, so nothing changes unless you flip it.
+    skip_empty = false;
+  };
 
   # ── Overview (Mod+O) ──────────────────────────────────────────
   # Uses appearance.blur for a background consistent with the rest of the

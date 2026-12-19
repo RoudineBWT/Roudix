@@ -315,12 +315,33 @@ msgid "This screen's workspace names"
 msgstr "Noms des workspaces de cet écran"
 
 #: roudix-config-gui.py
+msgid "Workspace tiling"
+msgstr "Tiling des workspaces"
+
+#: roudix-config-gui.py
+msgid ""
+"Tiling mode of each workspace on this screen. A workspace keeps the mode "
+"chosen here until you change it again."
+msgstr ""
+"Mode de tiling de chaque workspace de cet écran. Un workspace garde le mode "
+"choisi ici jusqu'à ce que tu le changes."
+
+#: roudix-config-gui.py
 msgid "Restore this screen's default values"
 msgstr "Remettre les valeurs par défaut de cet écran"
 
 #: roudix-config-gui.py
 msgid "Default"
 msgstr "Défaut"
+
+#: roudix-config-gui.py
+msgid "Master"
+msgstr "Master"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "Workspace {i}"
+msgstr "Workspace {i}"
 
 #: roudix-config-gui.py
 msgid ""

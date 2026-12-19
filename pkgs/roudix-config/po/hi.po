@@ -308,12 +308,31 @@ msgid "This screen's workspace names"
 msgstr "इस स्क्रीन के workspace नाम"
 
 #: roudix-config-gui.py
+msgid "Workspace tiling"
+msgstr "Workspace टाइलिंग"
+
+#: roudix-config-gui.py
+msgid ""
+"Tiling mode of each workspace on this screen. A workspace keeps the mode "
+"chosen here until you change it again."
+msgstr "इस स्क्रीन के हर workspace का टाइलिंग मोड। workspace यहाँ चुना गया मोड तब तक रखता है जब तक आप उसे फिर से नहीं बदलते।"
+
+#: roudix-config-gui.py
 msgid "Restore this screen's default values"
 msgstr "इस स्क्रीन के डिफ़ॉल्ट मान बहाल करें"
 
 #: roudix-config-gui.py
 msgid "Default"
 msgstr "डिफ़ॉल्ट"
+
+#: roudix-config-gui.py
+msgid "Master"
+msgstr "Master"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "Workspace {i}"
+msgstr "Workspace {i}"
 
 #: roudix-config-gui.py
 msgid ""
@@ -2011,8 +2030,8 @@ msgid ""
 "Can't determine the desktop (roudix.desktop.type). Rebuild so that ~/.local/"
 "share/roudix/desktop-type gets created."
 msgstr ""
-"डेस्कटॉप का पता नहीं लगाया जा सकता (roudix.desktop.type)। rebuild करें ताकि ~/."
-"local/share/roudix/desktop-type बन जाए।"
+"डेस्कटॉप का पता नहीं लगाया जा सकता (roudix.desktop.type)। rebuild करें ताकि "
+"~/.local/share/roudix/desktop-type बन जाए।"
 
 #: roudix_config_core.py
 #, python-brace-format

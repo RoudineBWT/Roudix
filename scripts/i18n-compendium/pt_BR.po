@@ -2321,3 +2321,84 @@ msgstr "Centralizar uma coluna única"
 
 msgid "Touchpad speed"
 msgstr "Velocidade do touchpad"
+
+msgid "Search options (Ctrl+F)"
+msgstr "Pesquisar opções (Ctrl+F)"
+
+msgid "Search options…"
+msgstr "Pesquisar opções…"
+
+msgid "No results"
+msgstr "Nenhum resultado"
+
+msgid "Try a different word."
+msgstr "Tente outra palavra."
+
+msgid "Apply & Rebuild (Ctrl+Enter)"
+msgstr "Aplicar e reconstruir (Ctrl+Enter)"
+
+msgid "No changes to apply"
+msgstr "Nenhuma alteração para aplicar"
+
+msgid "Copy log"
+msgstr "Copiar registro"
+
+msgid "Log copied to clipboard"
+msgstr "Registro copiado para a área de transferência"
+
+msgid "Rebuild in progress"
+msgstr "Reconstrução em andamento"
+
+msgid "Closing this window now may interrupt the rebuild. It's safer to wait until it finishes."
+msgstr "Fechar esta janela agora pode interromper a reconstrução. É mais seguro esperar até que termine."
+
+msgid "Keep Open"
+msgstr "Manter aberta"
+
+msgid "Close Anyway"
+msgstr "Fechar mesmo assim"
+
+msgid "Discard unapplied changes?"
+msgstr "Descartar alterações não aplicadas?"
+
+msgid "You changed some options but haven't applied them yet."
+msgstr "Você alterou algumas opções, mas ainda não as aplicou."
+
+msgid "Keep Editing"
+msgstr "Continuar editando"
+
+msgid "Apply…"
+msgstr "Aplicar…"
+
+msgid "Rebuild finished"
+msgstr "Reconstrução concluída"
+
+msgid "Rebuild failed"
+msgstr "Falha na reconstrução"
+
+msgid "Restart to apply your changes."
+msgstr "Reinicie para aplicar suas alterações."
+
+msgid "Your changes are applied."
+msgstr "Suas alterações foram aplicadas."
+
+msgid "Open the app to see the log."
+msgstr "Abra o aplicativo para ver o registro."
+
+msgid "Formatted partitions will be erased. Partitions left on “Skip” are never touched."
+msgstr "As partições formatadas serão apagadas. As partições deixadas em “Ignorar” nunca são alteradas."
+
+msgid "Unallocated"
+msgstr "Não alocado"
+
+msgid "used"
+msgstr "usado"
+
+msgid "Formatting {dev} as {fs}…"
+msgstr "Formatando {dev} como {fs}…"
+
+msgid "Format"
+msgstr "Formatar"
+
+msgid "format"
+msgstr "formatar"

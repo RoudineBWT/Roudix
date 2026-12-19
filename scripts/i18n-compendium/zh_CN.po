@@ -2153,3 +2153,84 @@ msgstr "单独一列时居中"
 
 msgid "Touchpad speed"
 msgstr "触摸板速度"
+
+msgid "Search options (Ctrl+F)"
+msgstr "搜索选项 (Ctrl+F)"
+
+msgid "Search options…"
+msgstr "搜索选项…"
+
+msgid "No results"
+msgstr "没有结果"
+
+msgid "Try a different word."
+msgstr "试试其他关键词。"
+
+msgid "Apply & Rebuild (Ctrl+Enter)"
+msgstr "应用并重新构建 (Ctrl+Enter)"
+
+msgid "No changes to apply"
+msgstr "没有需要应用的更改"
+
+msgid "Copy log"
+msgstr "复制日志"
+
+msgid "Log copied to clipboard"
+msgstr "日志已复制到剪贴板"
+
+msgid "Rebuild in progress"
+msgstr "正在重新构建"
+
+msgid "Closing this window now may interrupt the rebuild. It's safer to wait until it finishes."
+msgstr "现在关闭此窗口可能会中断重新构建。最好等它完成。"
+
+msgid "Keep Open"
+msgstr "保持打开"
+
+msgid "Close Anyway"
+msgstr "仍然关闭"
+
+msgid "Discard unapplied changes?"
+msgstr "放弃未应用的更改？"
+
+msgid "You changed some options but haven't applied them yet."
+msgstr "你修改了一些选项，但尚未应用。"
+
+msgid "Keep Editing"
+msgstr "继续编辑"
+
+msgid "Apply…"
+msgstr "应用…"
+
+msgid "Rebuild finished"
+msgstr "重新构建已完成"
+
+msgid "Rebuild failed"
+msgstr "重新构建失败"
+
+msgid "Restart to apply your changes."
+msgstr "重启以应用你的更改。"
+
+msgid "Your changes are applied."
+msgstr "你的更改已应用。"
+
+msgid "Open the app to see the log."
+msgstr "打开应用以查看日志。"
+
+msgid "Formatted partitions will be erased. Partitions left on “Skip” are never touched."
+msgstr "已格式化的分区将被清除。设为“跳过”的分区绝不会被改动。"
+
+msgid "Unallocated"
+msgstr "未分配"
+
+msgid "used"
+msgstr "已用"
+
+msgid "Formatting {dev} as {fs}…"
+msgstr "正在将 {dev} 格式化为 {fs}…"
+
+msgid "Format"
+msgstr "格式化"
+
+msgid "format"
+msgstr "格式化"

@@ -134,12 +134,12 @@ msgid "No disks found"
 msgstr "Aucun disque trouvé"
 
 #: roudix-disk.py
-msgid "removable"
-msgstr "amovible"
-
-#: roudix-disk.py
 msgid "Unknown disk"
 msgstr "Disque inconnu"
+
+#: roudix-disk.py
+msgid "removable"
+msgstr "amovible"
 
 #: roudix-disk.py
 msgid "Format…"
