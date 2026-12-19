@@ -361,6 +361,9 @@ let
       effect = "roudix-scratchpad"; # _effects/roudix/scratchpad.glsl (slide+fade)
       dim = 0.5;
       blur = true;
+      # Strength of the backdrop blur, 0.0 (none) to 1.0 (the full
+      # [appearance.blur] strength). Only used while `blur` is true.
+      blur_strength = 1.0;
     };
 
     border = {

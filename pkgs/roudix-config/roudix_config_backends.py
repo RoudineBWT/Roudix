@@ -12,6 +12,8 @@ The data kept in the block is neutral (see roudix_config_core.build_rule):
                      blur, opacity, block_capture (Umbriel only)} ]
     overrides.output[name]  : {mode:"WxH@R", scale, transform, position:[x,y],
                                vrr:"off"|"on"|"fullscreen", [workspaces]}
+    overrides.workspace_layout[output] : {"<position>": "scrolling"|"dwindle"|"master"|"stacking"}
+                               (Umbriel only: per-workspace tiling mode)
     overrides.keybinds      : compositor-specific (see each backend)
 Backends that need a different native shape (Niri, Mango) also store it under
 `native`, which is what their Nix block consumes.
@@ -1079,6 +1081,7 @@ class Backend:
     blur_choices = (True, False)   # values offered besides "unchanged"
     capture_choices = ()           # block_capture window rule (screenshots / recordings); Umbriel only
     vrr_choices: tuple = ()        # values of the output's `vrr` offered by the Screens page
+    ws_layout_modes: tuple = ()    # tiling modes selectable per workspace on the Screens page
     cli = ""
 
     # ── what the UIs show ──
@@ -1104,6 +1107,23 @@ class Backend:
 
     def workspace_choices(self) -> list[tuple[str, object]]:
         return [(str(i), i) for i in range(1, 11)]
+
+    # ── per-workspace tiling mode (backends with ws_layout_modes only) ──
+    def ws_layout_default(self, live: dict, name: str) -> str:
+        """Mode a workspace of output `name` gets when no workspace rule says otherwise."""
+        return ""
+
+    def ws_layout_rules(self, live: dict, name: str) -> dict[int, str]:
+        """{position: mode} set by the live config's workspace rules on output `name`."""
+        return {}
+
+    def ws_layouts_effective(self, live: dict, ov: dict, name: str) -> dict[int, str]:
+        """Live rules + the user's pending overrides, as {position: mode}."""
+        return {}
+
+    def ws_count(self, live: dict, cfg: dict, name: str) -> int:
+        """How many workspace positions the Screens page lists for output `name`."""
+        return 0
 
     # ── runtime ──
     def list_windows(self) -> list[dict]:
@@ -1206,6 +1226,7 @@ class Umbriel(Backend):
     capture_choices = (True, False)
     # "fullscreen" is the value the repo uses; "on"/"off" follow the same naming
     vrr_choices = ("off", "on", "fullscreen")
+    ws_layout_modes = ("scrolling", "dwindle", "master", "stacking")
     cli = "umbriel"
 
     TEMPLATE = _HEAD + """\
@@ -1220,8 +1241,18 @@ class Umbriel(Backend):
         # overrides.keybinds: the COMPLETE table replacing the repo's one (only written when
         #   a default bind is deleted or moved: Nix can't remove a key from a merged attrset).
         # native.settings: the Settings tab (one mkForce per changed key).
+        # overrides.workspace_layout: per-workspace tiling mode, {{ output = {{ "<position>" = mode; }}; }}.
+        #   Written as [[workspace]] index+output rules appended AFTER the repo's own (the most
+        #   specific, latest rule wins), so a position you did not touch keeps the repo's mode.
         programs.umbriel.settings = lib.mkMerge [
           (lib.mkAfter {{ window_rule = data.window_rule or [ ]; }})
+          (lib.mkIf (ov ? workspace_layout) (lib.mkAfter {{
+            workspace = lib.concatLists (lib.mapAttrsToList
+              (out: modes: lib.mapAttrsToList
+                (idx: mode: {{ output = out; index = lib.toInt idx; layout.mode = mode; }})
+                modes)
+              ov.workspace_layout);
+          }}))
           (lib.optionalAttrs (n ? settings) (lib.mapAttrsRecursive (_: lib.mkForce) n.settings))
           (lib.optionalAttrs (ov ? output) {{
             output = lib.mapAttrsRecursive (_: lib.mkForce) ov.output;
@@ -1275,6 +1306,49 @@ class Umbriel(Backend):
         for n, c in (ov.get("output") or {}).items():
             out.setdefault(n, {}).update(c)
         return out
+
+    def ws_layout_default(self, live: dict, name: str) -> str:
+        out = (live.get("output") or {}).get(name)
+        for node in (out if isinstance(out, dict) else {}), live:
+            lay = node.get("layout")
+            mode = lay.get("mode") if isinstance(lay, dict) else None
+            if mode in self.ws_layout_modes:
+                return mode
+        return "scrolling"                                # Umbriel's own default
+
+    def ws_layout_rules(self, live: dict, name: str) -> dict[int, str]:
+        rules: dict[int, str] = {}
+        for r in live.get("workspace") or []:
+            if not isinstance(r, dict) or r.get("output") != name:
+                continue
+            idx, lay = r.get("index"), r.get("layout")
+            mode = lay.get("mode") if isinstance(lay, dict) else None
+            if isinstance(idx, int) and not isinstance(idx, bool) and mode in self.ws_layout_modes:
+                rules[idx] = mode                         # declared later = wins
+        return rules
+
+    def ws_layouts_effective(self, live: dict, ov: dict, name: str) -> dict[int, str]:
+        eff = self.ws_layout_rules(live, name)
+        mine = (ov.get("workspace_layout") or {}).get(name)
+        for k, mode in (mine if isinstance(mine, dict) else {}).items():
+            try:
+                idx = int(k)
+            except (TypeError, ValueError):
+                continue
+            if mode in self.ws_layout_modes:
+                eff[idx] = mode
+        return eff
+
+    def ws_count(self, live: dict, cfg: dict, name: str) -> int:
+        ws = cfg.get("workspaces")
+        if isinstance(ws, list):
+            n = len(ws)
+        elif isinstance(ws, int) and not isinstance(ws, bool):
+            n = ws
+        else:                                             # "dynamic" / "global": what is known
+            floor = cfg.get("min_workspaces")
+            n = max([int(floor) if isinstance(floor, int) else 1, *self.ws_layout_rules(live, name)])
+        return max(1, min(n, 64))
 
     def effective_binds(self, live: dict, ov: dict) -> dict:
         if isinstance(ov.get("keybinds"), dict):          # complete (frozen) table
@@ -1351,8 +1425,32 @@ class Umbriel(Backend):
             _nest(out, s.path.split("."), values[s.id])
         return out
 
+    def _clean_ws_layouts(self, data: dict) -> dict:
+        """Drop workspace-layout overrides that would break the build (unknown mode, bad index)."""
+        wl = (data.get("overrides") or {}).get("workspace_layout")
+        if not isinstance(wl, dict):
+            return data
+        keep: dict = {}
+        for out, modes in wl.items():
+            good = {str(int(k)): m for k, m in (modes.items() if isinstance(modes, dict) else [])
+                    if str(k).isdigit() and 1 <= int(k) <= 64 and m in self.ws_layout_modes}
+            if good:
+                keep[out] = good
+        if keep == wl:
+            return data
+        new = copy.deepcopy(data)
+        ov = new["overrides"]
+        if keep:
+            ov["workspace_layout"] = keep
+        else:
+            ov.pop("workspace_layout", None)
+        if not ov:
+            new.pop("overrides", None)
+        return new
+
     def render_block(self, data: dict) -> str:
         data, _ = self.reconcile(data)          # never write an override that no longer fits
+        data = self._clean_ws_layouts(data)
         nat = self.native_settings((data.get("overrides") or {}).get("settings") or {})
         full = dict(data, native={"settings": nat}) if nat else data
         return _render(self.TEMPLATE, tr("generated by Roudix Config — edit it through the app"), full)

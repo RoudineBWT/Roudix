@@ -610,8 +610,16 @@ def save_output_override(name: str, desired: dict) -> None:
     """`desired` is the full state the form shows for this output. Only what differs
     from the live config is stored (so the rest keeps following the repo's defaults),
     and it REPLACES any previous override of that output: clearing or restoring a
-    field drops its override."""
-    base = backend().effective_outputs(backend().load_live(), {}).get(name, {})
+    field drops its override.
+
+    The pseudo-field `ws_layout` ({position: tiling mode}, backends with ws_layout_modes)
+    is not an output key: it goes to overrides.workspace_layout[name], again only where it
+    differs from what the repo's workspace rules already give."""
+    B = backend()
+    desired = dict(desired)
+    ws_desired = desired.pop("ws_layout", None)
+    live = B.load_live()
+    base = B.effective_outputs(live, {}).get(name, {})
     keep = {k: v for k, v in desired.items() if not _same(base.get(k), v)}
     data = load_data()
     ov = data.setdefault("overrides", {})
@@ -622,6 +630,17 @@ def save_output_override(name: str, desired: dict) -> None:
         outs.pop(name, None)
     if not outs:
         ov.pop("output", None)
+    if ws_desired is not None and B.ws_layout_modes:
+        rules, default = B.ws_layout_rules(live, name), B.ws_layout_default(live, name)
+        keep_ws = {str(i): m for i, m in sorted(ws_desired.items())
+                   if m in B.ws_layout_modes and m != rules.get(int(i), default)}
+        wl = ov.setdefault("workspace_layout", {})
+        if keep_ws:
+            wl[name] = keep_ws
+        else:
+            wl.pop(name, None)
+        if not wl:
+            ov.pop("workspace_layout", None)
     if not ov:
         data.pop("overrides", None)
     save_data(data)
@@ -634,11 +653,16 @@ def reset_override(section: str, name: str | None = None) -> None:
         ov.get("output", {}).pop(name, None)
         if not ov.get("output"):
             ov.pop("output", None)
+        ov.get("workspace_layout", {}).pop(name, None)
+        if not ov.get("workspace_layout"):
+            ov.pop("workspace_layout", None)
     elif section == "keybinds":
         ov.pop(backend().binds_table_key, None)
         ov.pop(backend().binds_diff_key, None)
     else:
         ov.pop(section, None)
+        if section == "output":                  # "all screens" also covers their workspace tiling
+            ov.pop("workspace_layout", None)
     if not ov:
         data.pop("overrides", None)
     save_data(data)

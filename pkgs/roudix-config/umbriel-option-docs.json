@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-19",
  "umbriel_version": "1.1.0",
  "options": {
   "animation.layers.curve": {
@@ -82,6 +82,10 @@
    "d": "Radius of the whole decorated window; 0 keeps it square.",
    "u": "https://docs.noctalia.dev/umbriel/appearance/#windows"
   },
+  "appearance.corner_shape": {
+   "d": "\"smooth\" corners ease out of the straight edges; \"circular\" uses plain circular arcs. Full-radius corners stay circles either way.",
+   "u": "https://docs.noctalia.dev/umbriel/appearance/#windows"
+  },
   "appearance.drag_opacity": {
    "d": "Opacity while dragging a window.",
    "u": "https://docs.noctalia.dev/umbriel/appearance/#windows"
@@ -114,8 +118,12 @@
    "d": "Blur softness from 0 to 200.",
    "u": "https://docs.noctalia.dev/umbriel/appearance/#shadow"
   },
+  "appearance.tab_bar.attach": {
+   "d": "How the bar meets its window. \"none\" keeps it apart by gap. \"joined\" sets it against the window's border with a straight seam. \"framed\" runs one border around both, as a title bar has, so a tab group is framed like any other window.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
+  },
   "appearance.tab_bar.corner_radius": {
-   "d": "Slot corner radius; -1 follows corner_radius.",
+   "d": "Slot corner radius; -1 follows corner_radius. A bar that is joined or framed rounds its outer corners with its window's instead.",
    "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
   },
   "appearance.tab_bar.font": {
@@ -123,7 +131,7 @@
    "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
   },
   "appearance.tab_bar.gap": {
-   "d": "Space between the bar and its window, from 0 to 500; -1 follows the layout gap.",
+   "d": "Space between the bar and its window, from 0 to 500; -1 follows the layout gap. A bar that is joined or framed has none.",
    "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
   },
   "appearance.tab_bar.height": {
@@ -150,12 +158,8 @@
    "d": "The group edge the bar sits on: \"top\", \"bottom\", \"left\", or \"right\". On the top or bottom the slots sit side by side; on the left or right they stack, a vertical tab list whose titles still read across.",
    "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
   },
-  "appearance.tab_bar.style": {
-   "d": "\"titles\" shows each tab's title in its slot. \"indicator\" draws the slots alone; pair it with a small height for a thin strip.",
-   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
-  },
   "appearance.tab_bar.tab_gap": {
-   "d": "Space between neighbouring slots.",
+   "d": "Space between neighbouring slots. A bar that is joined or framed fills it with the tab_gap colour.",
    "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
   },
   "appearance.tab_bar.title_align": {
@@ -163,7 +167,7 @@
    "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
   },
   "appearance.tab_bar.title_format": {
-   "d": "Slot label. {title}, {app_id}, and {index} (from 1) are replaced; a window without a title shows its app id.",
+   "d": "Slot label. {title}, {app_id}, and {index} (from 1) are replaced; a window without a title shows its app id. \"\" draws the slots alone; pair it with a small height for a thin strip.",
    "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar"
   },
   "appearance.tab_bar.visible": {
@@ -284,6 +288,10 @@
   },
   "colors.tab_bar.background": {
    "d": "Slots of tabs that are neither active nor urgent.",
+   "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar-colors"
+  },
+  "colors.tab_bar.tab_gap": {
+   "d": "Between the slots of a bar that is joined or framed.",
    "u": "https://docs.noctalia.dev/umbriel/tab-groups/#tab-bar-colors"
   },
   "colors.tab_bar.text": {
@@ -784,6 +792,10 @@
   },
   "workspaces.empty_above": {
    "d": "Keep a leading empty workspace on dynamic outputs.",
+   "u": "https://docs.noctalia.dev/umbriel/workspaces/#global-workspace-settings"
+  },
+  "workspaces.skip_empty": {
+   "d": "Skip empty workspaces with next/previous actions and touchpad swipes. Direct selection and moves can still reach them.",
    "u": "https://docs.noctalia.dev/umbriel/workspaces/#global-workspace-settings"
   }
  }

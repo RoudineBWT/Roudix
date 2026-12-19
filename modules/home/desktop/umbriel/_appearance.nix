@@ -32,8 +32,16 @@
 
       # Bar of a tab group (ec677ac). Colors ([colors.tab_bar]) keep Umbriel's
       # defaults unless the included noctalia.toml provides them.
+      # `style` ("titles" / "indicator") was removed upstream (#984): titles
+      # are the default, and `title_format = ""` gives the old "indicator"
+      # look (slots without titles, pair with a small `height`).
       tab_bar = {
-        style = "titles";
+        # How the bar meets its window: "none" keeps it apart by `gap` (the
+        # previous behaviour), "joined" sets it against the window's border
+        # with a straight seam, "framed" runs one border around bar + window
+        # like a title bar. Joined/framed bars also use [colors.tab_bar]
+        # `tab_gap` between the slots.
+        attach = "none";
         hide_when_single = true; # no bar (and no reserved space) for a one-window group
       };
 

@@ -307,12 +307,31 @@ msgid "This screen's workspace names"
 msgstr "此屏幕的 workspace 名称"
 
 #: roudix-config-gui.py
+msgid "Workspace tiling"
+msgstr "Workspace 平铺"
+
+#: roudix-config-gui.py
+msgid ""
+"Tiling mode of each workspace on this screen. A workspace keeps the mode "
+"chosen here until you change it again."
+msgstr "此屏幕上每个 workspace 的平铺模式。workspace 会一直保持这里选择的模式,直到你再次更改。"
+
+#: roudix-config-gui.py
 msgid "Restore this screen's default values"
 msgstr "恢复此屏幕的默认值"
 
 #: roudix-config-gui.py
 msgid "Default"
 msgstr "默认"
+
+#: roudix-config-gui.py
+msgid "Master"
+msgstr "Master"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "Workspace {i}"
+msgstr "Workspace {i}"
 
 #: roudix-config-gui.py
 msgid ""

@@ -48,6 +48,12 @@ in
       // lib.optionalAttrs (musicPlayerCmd != null) { spawn_when_empty = musicPlayerCmd; })
   ];
 
+  # Per-workspace rules: `match.workspace` takes an exact workspace name
+  # (string) or a one-based position on its output (integer); combine it with
+  # `match.output` to limit a position to one monitor. It is for live
+  # settings (opacity, block_capture...) rather than initial placement, and
+  # scratchpads never match it (use `match.is_scratchpad`). Example:
+  #   { match.app_id = "^org.signal.Signal$"; match.workspace = "work"; block_capture = true; }
   window_rule = [
     # Keep compositor shortcuts (Mod+...) working inside VM / remote-desktop
     # windows that would otherwise grab the keyboard (umbriel 155665c).

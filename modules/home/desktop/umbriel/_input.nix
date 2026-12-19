@@ -16,6 +16,10 @@
       layout = osConfig.roudix.keyboardLayout;
       variant = osConfig.roudix.keyboardVariant;
       numlock_toggle = true; # niri: keyboard { numlock } on startup
+      # Several layouts? Bind `keyboard-layout-next` to cycle them, or
+      # `keyboard-layout-set <index>` (1-based, negative counts from the end)
+      # to pick one directly, e.g. in umbriel-custom.nix:
+      #   programs.umbriel.settings.keybinds."Mod+Shift+1" = "keyboard-layout-set 1";
     };
 
     touchpad = {
