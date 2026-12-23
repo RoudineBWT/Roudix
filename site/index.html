@@ -36,6 +36,7 @@
 <img class="slide" loading="lazy" src="assets/screenshot/web/xfce-classic.webp" alt="Aperçu de Roudix : Xfce, layout Classic" data-label="Xfce · Classic">
 <img class="slide" loading="lazy" src="assets/screenshot/web/xfce-roudix.webp" alt="Aperçu de Roudix : Xfce, layout Roudix" data-label="Xfce · Roudix">
 <button class="nav prev" aria-label="Précédent">‹</button><button class="nav next" aria-label="Suivant">›</button>
+<button class="zoom" type="button" aria-label="Agrandir / Enlarge" title="Agrandir / Enlarge">⛶</button>
 <div class="cap"><span class="lbl"></span><span class="dots"></span></div>
 </div>
 </div></header>
@@ -122,6 +123,12 @@
 <div class="td-txt"><p id="td-desc"></p><ul id="td-list"></ul><a class="btn p" id="td-readme" target="_blank" rel="noopener"></a></div></div>
 </dialog>
 
+<dialog id="lb" aria-label="Capture d’écran">
+<div class="lb-bar"><p class="lb-cap" aria-live="polite"></p><button type="button" data-lb="out">−</button><button type="button" data-lb="reset">100 %</button><button type="button" data-lb="in">+</button><button type="button" data-lb="close" autofocus>✕</button></div>
+<div class="lb-stage"><img src="" alt="" draggable="false"></div>
+<button type="button" class="lb-nav prev" data-lb="prev">‹</button><button type="button" class="lb-nav next" data-lb="next">›</button>
+</dialog>
+
 <footer><div class="wrap">
 <img src="assets/mascot/pandoudix-wave.png" alt="Pandoudix">
 <div>Roudix · <a href="https://github.com/RoudineBWT/Roudix/blob/main/LICENSE" data-fr="Licence" data-en="License">Licence</a> · <a href="https://github.com/RoudineBWT/Roudix">GitHub</a></div>
@@ -131,5 +138,6 @@
 <script src="slideshow.js"></script>
 <script src="tools-data.js"></script>
 <script src="tools.js"></script>
+<script src="lightbox.js"></script>
 </body>
 </html>

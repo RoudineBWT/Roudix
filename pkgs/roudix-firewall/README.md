@@ -11,17 +11,14 @@ GTK4/Adwaita app to manage the NixOS firewall on Roudix: turn it on or off, open
 ![Preview](../../assets/screenshot/roudix-firewall.png)
 
 <details>
-<summary>More screenshots: new rule, presets, trusted interfaces</summary>
+<summary>More screenshots: presets, trusted interfaces</summary>
 
 **New rule**: a name, TCP / UDP (or both) and ports (`80, 443, 8000-8010`).
-
-![New rule](../../assets/screenshot/roudix-firewall-new-rule.png)
 
 **Presets**: common services, gaming (Steam, Sunshine, Minecraft) and connectivity
 (KDE Connect, Syncthing, Samba, LocalSend). A preset that is already in the list shows *Added*.
 
 ![Presets](../../assets/screenshot/roudix-firewall-presets.png)
-![Presets, connectivity](../../assets/screenshot/roudix-firewall-presets-connectivity.png)
 
 **Trusted interfaces** with one-click suggestions (`docker0`, `podman0`, `virbr0`, `br0`,
 `tailscale0`, `wg0`).

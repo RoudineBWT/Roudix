@@ -61,8 +61,6 @@ service. Steps the page can do itself (create keys, enable the entry, sign the
 bootloader, enroll keys) run from there; steps that need the firmware setup restart
 the PC into it.
 
-![EAC ready](../../assets/screenshot/roudix-welcome-eac-ready.png)
-
 When everything is in place, **Restart into EAC** boots the "NixOS EAC" entry once
 (the next restart goes back to your normal system). **Check the requirements** then
 tests that boot against Epic's published requirements. Epic has not confirmed yet that
