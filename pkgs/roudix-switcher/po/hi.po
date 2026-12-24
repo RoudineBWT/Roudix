@@ -1200,6 +1200,26 @@ msgid "Same layout, with nix + flatpak package counts"
 msgstr "वही लेआउट, nix + flatpak पैकेज की गिनती के साथ"
 
 #: roudix-switcher.py
+msgid "Icons only, with a row of colour dots"
+msgstr "केवल आइकन, रंगीन बिंदुओं की एक पंक्ति के साथ"
+
+#: roudix-switcher.py
+msgid "Tree"
+msgstr "ट्री"
+
+#: roudix-switcher.py
+msgid "Tree layout, one colour per group"
+msgstr "ट्री लेआउट, हर समूह का अलग रंग"
+
+#: roudix-switcher.py
+msgid "Boxed"
+msgstr "बॉक्स"
+
+#: roudix-switcher.py
+msgid "Framed System, Hardware and Software blocks"
+msgstr "फ़्रेम वाले सिस्टम, हार्डवेयर और सॉफ़्टवेयर ब्लॉक"
+
+#: roudix-switcher.py
 msgid "730-day challenge with a progress bar"
 msgstr "प्रगति बार के साथ 730 दिन की चुनौती"
 

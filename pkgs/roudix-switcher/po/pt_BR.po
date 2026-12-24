@@ -1230,6 +1230,26 @@ msgid "Same layout, with nix + flatpak package counts"
 msgstr "Mesmo layout, com a contagem de pacotes nix + flatpak"
 
 #: roudix-switcher.py
+msgid "Icons only, with a row of colour dots"
+msgstr "Só ícones, com uma fileira de pontos coloridos"
+
+#: roudix-switcher.py
+msgid "Tree"
+msgstr "Árvore"
+
+#: roudix-switcher.py
+msgid "Tree layout, one colour per group"
+msgstr "Layout em árvore, uma cor por grupo"
+
+#: roudix-switcher.py
+msgid "Boxed"
+msgstr "Emoldurado"
+
+#: roudix-switcher.py
+msgid "Framed System, Hardware and Software blocks"
+msgstr "Blocos de Sistema, Hardware e Software emoldurados"
+
+#: roudix-switcher.py
 msgid "730-day challenge with a progress bar"
 msgstr "Desafio de 730 dias com barra de progresso"
 
