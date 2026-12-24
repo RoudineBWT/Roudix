@@ -8,6 +8,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import hashlib
+import threading
 import socket
 import getpass
 import re
@@ -550,6 +552,60 @@ def desktop_type() -> str | None:
     return None
 
 
+_REF_LOCK = threading.Lock()
+
+
+def _fingerprint(wm: str) -> str:
+    """Hash of everything in the repo that can change `wm`'s config."""
+    from roudix_config_backends import BACKENDS
+    root = repo_root().resolve()
+    own = BACKENDS[wm].custom_name
+    others = {b.custom_name for b in BACKENDS.values()} - {own}
+    h = hashlib.sha256()
+    for folder, dirs, files in os.walk(root):
+        dirs[:] = sorted(d for d in dirs if d not in (".git", "__pycache__"))
+        for name in sorted(files):
+            p = Path(folder) / name
+            if name in others or name.endswith(".bak") or not p.is_file():
+                continue
+            data = p.read_bytes()
+            example = p.with_name(name + ".example")
+            # An untouched template counts as "no custom file yet".
+            if name == own and example.exists() and data == example.read_bytes():
+                continue
+            h.update(str(p.relative_to(root)).encode() + b"\0" + hashlib.sha256(data).digest())
+    return h.hexdigest()
+
+
+def build_ref(wm: str) -> Path:
+    """Folder holding `wm`'s config, rebuilt by Nix only when the repo changed."""
+    out = Path.home() / ".cache" / "roudix" / f"ref-{wm}"
+    stamp = out.with_name(out.name + ".hash")
+    key = _fingerprint(wm)
+
+    def fresh() -> bool:
+        return out.exists() and stamp.exists() and stamp.read_text() == key
+
+    if fresh():
+        return out
+    with _REF_LOCK:
+        if not fresh():
+            _nix_build(wm, out)
+            stamp.write_text(key)
+    return out
+
+
+def prefetch_refs() -> None:
+    """Build the inactive compositors ahead of time (errors show up when picked)."""
+    from roudix_config_backends import BACKENDS
+    for wm in BACKENDS:
+        if wm != desktop_type():
+            try:
+                build_ref(wm)
+            except Exception:  # noqa: BLE001
+                pass
+
+
 def use_wm(wm: str) -> None:
     """Edit `wm` even when it isn't the active compositor. Its default config is
     built by Nix from the repo (nothing is activated). Raises on failure."""
@@ -557,7 +613,12 @@ def use_wm(wm: str) -> None:
         os.environ.pop("ROUDIX_BACKEND", None)
         os.environ.pop("ROUDIX_REF_DIR", None)
         return
-    out = Path.home() / ".cache" / "roudix" / f"ref-{wm}"
+    out = build_ref(wm)
+    os.environ["ROUDIX_BACKEND"] = wm
+    os.environ["ROUDIX_REF_DIR"] = str(out)
+
+
+def _nix_build(wm: str, out: Path) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     prefix = json.dumps({"mangowc": "mango"}.get(wm, wm) + "/")
     expr = f"""
@@ -567,20 +628,20 @@ def use_wm(wm: str) -> None:
         other = sys.extendModules {{ modules = [ ({{ lib, ... }}: {{
           roudix.desktop.type = lib.mkForce {json.dumps(wm)}; }}) ]; }};
         lib = sys.pkgs.lib;
-        files = builtins.filter (f: f.enable && lib.hasPrefix {prefix} f.target)
-          (builtins.attrValues
-            other.config.home-manager.users.{json.dumps(getpass.getuser())}.xdg.configFile);
+        hm = other.config.home-manager.users.{json.dumps(getpass.getuser())};
+        # Home-Manager targets are relative to $HOME: ".config/niri/config.kdl".
+        base = lib.removePrefix "${{hm.home.homeDirectory}}/" hm.xdg.configHome + "/";
+        files = builtins.filter (f: f.enable && lib.hasPrefix (base + {prefix}) f.target)
+          (builtins.attrValues hm.xdg.configFile);
       in
         assert files != [ ];
-        sys.pkgs.linkFarm "roudix-ref" (map (f: {{ name = f.target; path = f.source; }}) files)
+        sys.pkgs.linkFarm "roudix-ref" (map (f: {{ name = lib.removePrefix base f.target; path = f.source; }}) files)
     """
     r = subprocess.run(["nix", "--extra-experimental-features", "nix-command flakes", "build",
                         "--impure", "--accept-flake-config", "--out-link", str(out), "--expr", expr],
                        capture_output=True, text=True)
     if r.returncode:
         raise ValueError(r.stderr.strip()[-1500:])
-    os.environ["ROUDIX_BACKEND"] = wm
-    os.environ["ROUDIX_REF_DIR"] = str(out)
 
 
 def availability() -> str | None:

@@ -34,7 +34,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
 from roudix_config_backends import BACKENDS
 from roudix_config_core import (  # noqa: E402
-    PLACEMENTS, TRANSFORMS, availability, use_wm, tr, backend, bind_action, blur_label, bootstrap, build_rule, capture_label,
+    PLACEMENTS, TRANSFORMS, availability, use_wm, prefetch_refs, tr, backend, bind_action, blur_label, bootstrap, build_rule, capture_label,
     build_sources, custom_path, effective_binds, effective_outputs, get_overrides, list_desktop_apps,
     list_outputs, list_outputs_full, list_windows, load_data, load_live, load_seen, nix_parse_check, screen_names,
     placement_label, remember_windows, reset_override, rule_preview, rule_summary, save_binds_override,
@@ -1846,6 +1846,7 @@ class App(Adw.Application):
                 self.win.present()
                 return
             self.win = ConfigWindow(self, msgs)
+            threading.Thread(target=prefetch_refs, daemon=True).start()
         self.win.present()
 
     def unavailable(self, reason: str) -> Adw.ApplicationWindow:
