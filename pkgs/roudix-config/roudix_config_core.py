@@ -716,9 +716,12 @@ def save_output_override(name: str, desired: dict) -> None:
     ws_desired = desired.pop("ws_layout", None)
     live = B.load_live()
     base = B.effective_outputs(live, {}).get(name, {})
-    keep = {k: v for k, v in desired.items() if not _same(base.get(k), v)}
     data = load_data()
     ov = data.setdefault("overrides", {})
+    # A key already overridden stays: after a rebuild the live config contains it,
+    # so comparing with `live` alone would silently drop it on the next save.
+    prev = ov.get("output", {}).get(name, {})
+    keep = {k: v for k, v in desired.items() if k in prev or not _same(base.get(k), v)}
     outs = ov.setdefault("output", {})
     if keep:
         outs[name] = keep
@@ -728,9 +731,11 @@ def save_output_override(name: str, desired: dict) -> None:
         ov.pop("output", None)
     if ws_desired is not None and B.ws_layout_modes:
         rules, default = B.ws_layout_rules(live, name), B.ws_layout_default(live, name)
-        keep_ws = {str(i): m for i, m in sorted(ws_desired.items())
-                   if m in B.ws_layout_modes and m != rules.get(int(i), default)}
         wl = ov.setdefault("workspace_layout", {})
+        prev_ws = wl.get(name, {})
+        keep_ws = {str(i): m for i, m in sorted(ws_desired.items())
+                   if m in B.ws_layout_modes
+                   and (str(i) in prev_ws or m != rules.get(int(i), default))}
         if keep_ws:
             wl[name] = keep_ws
         else:
