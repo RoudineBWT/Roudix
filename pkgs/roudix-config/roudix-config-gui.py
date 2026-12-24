@@ -18,6 +18,8 @@ from __future__ import annotations
 import copy
 import re
 import sys
+import os
+import threading
 from pathlib import Path
 
 _here = Path(__file__).resolve().parent
@@ -30,8 +32,9 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
+from roudix_config_backends import BACKENDS
 from roudix_config_core import (  # noqa: E402
-    PLACEMENTS, TRANSFORMS, availability, tr, backend, bind_action, blur_label, bootstrap, build_rule, capture_label,
+    PLACEMENTS, TRANSFORMS, availability, use_wm, tr, backend, bind_action, blur_label, bootstrap, build_rule, capture_label,
     build_sources, custom_path, effective_binds, effective_outputs, get_overrides, list_desktop_apps,
     list_outputs, list_outputs_full, list_windows, load_data, load_live, load_seen, nix_parse_check, screen_names,
     placement_label, remember_windows, reset_override, rule_preview, rule_summary, save_binds_override,
@@ -1158,6 +1161,7 @@ class ConfigWindow(Adw.ApplicationWindow):
         search_box = Gtk.Box(margin_start=8, margin_end=8, margin_bottom=8)
         search_box.append(self.search)
         side_view = Adw.ToolbarView()
+        side_view.add_top_bar(self.make_wm_picker())
         side_view.add_top_bar(side_head)
         side_view.add_top_bar(search_box)
         side_view.set_content(Gtk.ScrolledWindow(child=self.nav, hscrollbar_policy=Gtk.PolicyType.NEVER))
@@ -1779,6 +1783,44 @@ class ConfigWindow(Adw.ApplicationWindow):
 
 
 # ───────────────────────── application ─────────────────────────
+
+def _wm_picker(self) -> Gtk.DropDown:
+    ids = list(BACKENDS)
+    pick = Gtk.DropDown.new_from_strings([BACKENDS[i].label for i in ids])
+    pick.set_selected(ids.index(backend().id))
+    for side in ("start", "end", "bottom"):
+        getattr(pick, f"set_margin_{side}")(8)
+
+    def done(error):
+        if error is None:  # restart so that every page reloads with the new backend
+            os.execv(sys.executable, [sys.executable, *sys.argv])
+        pick.set_sensitive(True)
+        pick.set_selected(ids.index(backend().id))
+        dialog = Adw.MessageDialog(transient_for=self, heading=tr("Couldn't load this compositor"), body=error)
+        dialog.add_response("ok", "OK")
+        dialog.present()
+
+    def work(wm):
+        try:
+            use_wm(wm)
+            GLib.idle_add(done, None)
+        except Exception as e:  # noqa: BLE001 - shown in the dialog
+            GLib.idle_add(done, str(e))
+
+    def changed(*_):
+        wm = ids[pick.get_selected()]
+        if wm == backend().id:
+            return
+        pick.set_sensitive(False)
+        self.overlay.add_toast(Adw.Toast(title=tr("Loading the configuration, please wait…")))
+        threading.Thread(target=work, args=(wm,), daemon=True).start()
+
+    pick.connect("notify::selected", changed)
+    return pick
+
+
+ConfigWindow.make_wm_picker = _wm_picker
+
 
 class App(Adw.Application):
     def __init__(self):

@@ -8,6 +8,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import socket
+import getpass
 import re
 import shlex
 import shutil
@@ -519,7 +521,9 @@ TRANSFORMS = ["normal", "90", "180", "270", "flipped", "flipped-90", "flipped-18
 
 
 def config_home() -> Path:
-    return Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+    # ROUDIX_REF_DIR: reference config of an inactive compositor (see use_wm).
+    return Path(os.environ.get("ROUDIX_REF_DIR")
+                or os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
 
 
 def data_home() -> Path:
@@ -544,6 +548,39 @@ def desktop_type() -> str | None:
         if needle in sess:
             return name
     return None
+
+
+def use_wm(wm: str) -> None:
+    """Edit `wm` even when it isn't the active compositor. Its default config is
+    built by Nix from the repo (nothing is activated). Raises on failure."""
+    if wm == desktop_type():
+        os.environ.pop("ROUDIX_BACKEND", None)
+        os.environ.pop("ROUDIX_REF_DIR", None)
+        return
+    out = Path.home() / ".cache" / "roudix" / f"ref-{wm}"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    prefix = json.dumps({"mangowc": "mango"}.get(wm, wm) + "/")
+    expr = f"""
+      let
+        sys = (builtins.getFlake {json.dumps("path:" + str(repo_root().resolve()))})
+          .nixosConfigurations.{json.dumps(socket.gethostname())};
+        other = sys.extendModules {{ modules = [ ({{ lib, ... }}: {{
+          roudix.desktop.type = lib.mkForce {json.dumps(wm)}; }}) ]; }};
+        lib = sys.pkgs.lib;
+        files = builtins.filter (f: f.enable && lib.hasPrefix {prefix} f.target)
+          (builtins.attrValues
+            other.config.home-manager.users.{json.dumps(getpass.getuser())}.xdg.configFile);
+      in
+        assert files != [ ];
+        sys.pkgs.linkFarm "roudix-ref" (map (f: {{ name = f.target; path = f.source; }}) files)
+    """
+    r = subprocess.run(["nix", "--extra-experimental-features", "nix-command flakes", "build",
+                        "--impure", "--accept-flake-config", "--out-link", str(out), "--expr", expr],
+                       capture_output=True, text=True)
+    if r.returncode:
+        raise ValueError(r.stderr.strip()[-1500:])
+    os.environ["ROUDIX_BACKEND"] = wm
+    os.environ["ROUDIX_REF_DIR"] = str(out)
 
 
 def availability() -> str | None:
