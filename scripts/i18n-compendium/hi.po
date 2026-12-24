@@ -2371,3 +2371,15 @@ msgstr "कॉन्फ़िगरेशन लोड हो रहा है, 
 
 msgid "configure this compositor, even if it isn't the active one"
 msgstr "इस कंपोज़िटर को कॉन्फ़िगर करें, भले ही यह सक्रिय न हो"
+
+msgid "Which compositor do you want to set up?"
+msgstr "आप कौन-सा कंपोज़िटर कॉन्फ़िगर करना चाहते हैं?"
+
+msgid "Your current desktop stays {t}. Your changes will apply when you switch to the compositor you pick."
+msgstr "आपका मौजूदा डेस्कटॉप {t} ही रहेगा। चुने हुए कंपोज़िटर पर जाने के बाद बदलाव लागू होंगे।"
+
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "आप {t} पर हैं: ये सेटिंग्स {wm} पर जाने के बाद लागू होंगी।"
+
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "--wm से कंपोज़िटर चुनें (umbriel, niri या mangowc)।"

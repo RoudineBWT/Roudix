@@ -42,8 +42,9 @@ roudix-config       # graphical app
 roudix-config-tui   # terminal version (SSH / TTY)
 ```
 
-The app itself runs from Umbriel, Niri or MangoWC only. Hyprland is not
-supported.
+The app also runs from GNOME, KDE, Cinnamon, XFCE, COSMIC or Hyprland: it
+first asks which compositor to set up (`--wm` is required in the terminal). It
+isn't installed on X11-only machines. Configuring Hyprland is not supported.
 
 ## Translations
 

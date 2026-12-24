@@ -427,6 +427,11 @@ msgstr "इस पेज पर आपके बदलाव रद्द कर
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "टर्मिनल में `nh os switch` चलाता है (आपके बदलाव लागू करता है)"
 
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "आप {t} पर हैं: ये सेटिंग्स {wm} पर जाने के बाद लागू होंगी।"
+
 #: roudix-config-gui.py roudix-config.py
 msgid "Settings"
 msgstr "सेटिंग्स"
@@ -647,6 +652,18 @@ msgstr "कॉन्फ़िगरेशन लोड हो रहा है, 
 #, python-brace-format
 msgid "Couldn't prepare {custom_name}: {e}"
 msgstr "{custom_name} तैयार नहीं किया जा सका: {e}"
+
+#: roudix-config-gui.py
+msgid "Which compositor do you want to set up?"
+msgstr "आप कौन-सा कंपोज़िटर कॉन्फ़िगर करना चाहते हैं?"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"Your current desktop stays {t}. Your changes will apply when you switch to "
+"the compositor you pick."
+msgstr ""
+"आपका मौजूदा डेस्कटॉप {t} ही रहेगा। चुने हुए कंपोज़िटर पर जाने के बाद बदलाव लागू होंगे।"
 
 #: roudix-config-gui.py
 msgid "Not available"
@@ -989,6 +1006,10 @@ msgstr "केवल -custom.nix फ़ाइल बनाता है, फि�
 #: roudix-config.py
 msgid "configure this compositor, even if it isn't the active one"
 msgstr "इस कंपोज़िटर को कॉन्फ़िगर करें, भले ही यह सक्रिय न हो"
+
+#: roudix-config.py
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "--wm से कंपोज़िटर चुनें (umbriel, niri या mangowc)।"
 
 #: roudix-config.py
 msgid "Nothing to do."
@@ -2027,25 +2048,12 @@ msgid "choose at least one setting"
 msgstr "कम से कम एक सेटिंग चुनें"
 
 #: roudix_config_core.py
-#, python-brace-format
-msgid ""
-"Roudix Config isn't available on {t}: use its native settings (System "
-"Settings)."
-msgstr ""
-"Roudix Config {t} पर उपलब्ध नहीं है: उसकी अपनी सेटिंग्स (सिस्टम सेटिंग्स) इस्तेमाल करें।"
-
-#: roudix_config_core.py
-#, python-brace-format
-msgid "Roudix Config doesn't support {t} yet (for now: {join})."
-msgstr "Roudix Config अभी {t} का समर्थन नहीं करता (फ़िलहाल: {join})।"
-
-#: roudix_config_core.py
 msgid ""
 "Can't determine the desktop (roudix.desktop.type). Rebuild so that ~/.local/"
 "share/roudix/desktop-type gets created."
 msgstr ""
-"डेस्कटॉप का पता नहीं लगाया जा सकता (roudix.desktop.type)। rebuild करें ताकि "
-"~/.local/share/roudix/desktop-type बन जाए।"
+"डेस्कटॉप का पता नहीं लगाया जा सकता (roudix.desktop.type)। rebuild करें ताकि ~/."
+"local/share/roudix/desktop-type बन जाए।"
 
 #: roudix_config_core.py
 #, python-brace-format
@@ -2055,18 +2063,6 @@ msgstr "अज्ञात सेटिंग: {sid}"
 #: roudix_config_core.py
 msgid "`nh` not found: run the rebuild by hand (the `rebuild` alias)."
 msgstr "`nh` नहीं मिला: rebuild हाथ से चलाएँ (`rebuild` alias)।"
-
-#: roudix_config_core.py
-msgid "Rebuild done ✔ — reload the compositor config if needed."
-msgstr "Rebuild पूरा हुआ ✔ — ज़रूरत हो तो कंपोज़िटर कॉन्फ़िग रीलोड करें।"
-
-#: roudix_config_core.py
-msgid "Rebuild failed ✘ (code $rc) — read the messages above."
-msgstr "Rebuild विफल ✘ (कोड $rc) — ऊपर के संदेश पढ़ें।"
-
-#: roudix_config_core.py
-msgid "Press Enter to close… "
-msgstr "बंद करने के लिए Enter दबाएँ… "
 
 #: roudix_config_core.py
 msgid "No terminal found: run the rebuild by hand (the `rebuild` alias)."
@@ -2083,6 +2079,26 @@ msgstr "मान्य Nix सिंटैक्स"
 #: roudix_config_core.py
 msgid "syntax error"
 msgstr "सिंटैक्स त्रुटि"
+
+#, python-brace-format
+#~ msgid ""
+#~ "Roudix Config isn't available on {t}: use its native settings (System "
+#~ "Settings)."
+#~ msgstr ""
+#~ "Roudix Config {t} पर उपलब्ध नहीं है: उसकी अपनी सेटिंग्स (सिस्टम सेटिंग्स) इस्तेमाल करें।"
+
+#, python-brace-format
+#~ msgid "Roudix Config doesn't support {t} yet (for now: {join})."
+#~ msgstr "Roudix Config अभी {t} का समर्थन नहीं करता (फ़िलहाल: {join})।"
+
+#~ msgid "Rebuild done ✔ — reload the compositor config if needed."
+#~ msgstr "Rebuild पूरा हुआ ✔ — ज़रूरत हो तो कंपोज़िटर कॉन्फ़िग रीलोड करें।"
+
+#~ msgid "Rebuild failed ✘ (code $rc) — read the messages above."
+#~ msgstr "Rebuild विफल ✘ (कोड $rc) — ऊपर के संदेश पढ़ें।"
+
+#~ msgid "Press Enter to close… "
+#~ msgstr "बंद करने के लिए Enter दबाएँ… "
 
 #~ msgid ""
 #~ "The most common settings. A value you changed is marked ✎ (↶ to restore "

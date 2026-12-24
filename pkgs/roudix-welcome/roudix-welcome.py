@@ -203,7 +203,7 @@ APPS = [
 ]
 
 # Second group, "System tools". Not every machine has all of them (roudix-config
-# only exists for Umbriel/Niri/MangoWC), so tiles whose binary is not on PATH
+# isn't installed on X11-only ones), so tiles whose binary is not on PATH
 # are hidden instead of failing on click.
 SYSTEM_APPS = [
     {

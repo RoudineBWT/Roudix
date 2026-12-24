@@ -432,6 +432,13 @@ msgstr "Descarta suas alterações nesta página"
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "Executa `nh os switch` em um terminal (aplica suas alterações)"
 
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr ""
+"Você está no {t}: essas configurações serão aplicadas quando você mudar para "
+"o {wm}."
+
 #: roudix-config-gui.py roudix-config.py
 msgid "Settings"
 msgstr "Configurações"
@@ -655,6 +662,19 @@ msgstr "Carregando a configuração, aguarde…"
 #, python-brace-format
 msgid "Couldn't prepare {custom_name}: {e}"
 msgstr "Não foi possível preparar {custom_name}: {e}"
+
+#: roudix-config-gui.py
+msgid "Which compositor do you want to set up?"
+msgstr "Qual compositor você quer configurar?"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"Your current desktop stays {t}. Your changes will apply when you switch to "
+"the compositor you pick."
+msgstr ""
+"Sua área de trabalho atual continua sendo {t}. As alterações serão aplicadas "
+"quando você mudar para o compositor escolhido."
 
 #: roudix-config-gui.py
 msgid "Not available"
@@ -1006,6 +1026,10 @@ msgstr "apenas cria o arquivo -custom.nix e sai"
 #: roudix-config.py
 msgid "configure this compositor, even if it isn't the active one"
 msgstr "configurar este compositor, mesmo que não seja o ativo"
+
+#: roudix-config.py
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "Escolha um compositor com --wm (umbriel, niri ou mangowc)."
 
 #: roudix-config.py
 msgid "Nothing to do."
@@ -2068,20 +2092,6 @@ msgid "choose at least one setting"
 msgstr "escolha pelo menos uma configuração"
 
 #: roudix_config_core.py
-#, python-brace-format
-msgid ""
-"Roudix Config isn't available on {t}: use its native settings (System "
-"Settings)."
-msgstr ""
-"O Roudix Config não está disponível no {t}: use as configurações nativas "
-"dele (Configurações do Sistema)."
-
-#: roudix_config_core.py
-#, python-brace-format
-msgid "Roudix Config doesn't support {t} yet (for now: {join})."
-msgstr "O Roudix Config ainda não suporta {t} (por enquanto: {join})."
-
-#: roudix_config_core.py
 msgid ""
 "Can't determine the desktop (roudix.desktop.type). Rebuild so that ~/.local/"
 "share/roudix/desktop-type gets created."
@@ -2100,19 +2110,6 @@ msgstr ""
 "`nh` não encontrado: execute o rebuild manualmente (o alias `rebuild`)."
 
 #: roudix_config_core.py
-msgid "Rebuild done ✔ — reload the compositor config if needed."
-msgstr ""
-"Rebuild concluído ✔ — recarregue a configuração do compositor se necessário."
-
-#: roudix_config_core.py
-msgid "Rebuild failed ✘ (code $rc) — read the messages above."
-msgstr "Rebuild com falha ✘ (código $rc) — leia as mensagens acima."
-
-#: roudix_config_core.py
-msgid "Press Enter to close… "
-msgstr "Pressione Enter para fechar… "
-
-#: roudix_config_core.py
 msgid "No terminal found: run the rebuild by hand (the `rebuild` alias)."
 msgstr ""
 "Nenhum terminal encontrado: execute o rebuild manualmente (o alias "
@@ -2129,6 +2126,29 @@ msgstr "sintaxe Nix válida"
 #: roudix_config_core.py
 msgid "syntax error"
 msgstr "erro de sintaxe"
+
+#, python-brace-format
+#~ msgid ""
+#~ "Roudix Config isn't available on {t}: use its native settings (System "
+#~ "Settings)."
+#~ msgstr ""
+#~ "O Roudix Config não está disponível no {t}: use as configurações nativas "
+#~ "dele (Configurações do Sistema)."
+
+#, python-brace-format
+#~ msgid "Roudix Config doesn't support {t} yet (for now: {join})."
+#~ msgstr "O Roudix Config ainda não suporta {t} (por enquanto: {join})."
+
+#~ msgid "Rebuild done ✔ — reload the compositor config if needed."
+#~ msgstr ""
+#~ "Rebuild concluído ✔ — recarregue a configuração do compositor se "
+#~ "necessário."
+
+#~ msgid "Rebuild failed ✘ (code $rc) — read the messages above."
+#~ msgstr "Rebuild com falha ✘ (código $rc) — leia as mensagens acima."
+
+#~ msgid "Press Enter to close… "
+#~ msgstr "Pressione Enter para fechar… "
 
 #~ msgid ""
 #~ "The most common settings. A value you changed is marked ✎ (↶ to restore "

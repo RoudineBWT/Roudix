@@ -426,6 +426,11 @@ msgstr "放弃此页面上的更改"
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "在终端中运行 `nh os switch`（应用你的更改）"
 
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "当前为 {t}：切换到 {wm} 后这些设置才会生效。"
+
 #: roudix-config-gui.py roudix-config.py
 msgid "Settings"
 msgstr "设置"
@@ -645,6 +650,17 @@ msgstr "正在加载配置，请稍候…"
 #, python-brace-format
 msgid "Couldn't prepare {custom_name}: {e}"
 msgstr "无法准备 {custom_name}：{e}"
+
+#: roudix-config-gui.py
+msgid "Which compositor do you want to set up?"
+msgstr "要配置哪个合成器？"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"Your current desktop stays {t}. Your changes will apply when you switch to "
+"the compositor you pick."
+msgstr "当前桌面仍为 {t}。切换到所选合成器后，更改才会生效。"
 
 #: roudix-config-gui.py
 msgid "Not available"
@@ -984,6 +1000,10 @@ msgstr "仅创建 -custom.nix 文件，然后退出"
 #: roudix-config.py
 msgid "configure this compositor, even if it isn't the active one"
 msgstr "配置此合成器，即使它当前未启用"
+
+#: roudix-config.py
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "请用 --wm 选择合成器（umbriel、niri 或 mangowc）。"
 
 #: roudix-config.py
 msgid "Nothing to do."
@@ -2021,18 +2041,6 @@ msgid "choose at least one setting"
 msgstr "请至少选择一项设置"
 
 #: roudix_config_core.py
-#, python-brace-format
-msgid ""
-"Roudix Config isn't available on {t}: use its native settings (System "
-"Settings)."
-msgstr "Roudix Config 在 {t} 上不可用：请使用其原生设置（系统设置）。"
-
-#: roudix_config_core.py
-#, python-brace-format
-msgid "Roudix Config doesn't support {t} yet (for now: {join})."
-msgstr "Roudix Config 暂不支持 {t}（目前支持：{join}）。"
-
-#: roudix_config_core.py
 msgid ""
 "Can't determine the desktop (roudix.desktop.type). Rebuild so that ~/.local/"
 "share/roudix/desktop-type gets created."
@@ -2050,18 +2058,6 @@ msgid "`nh` not found: run the rebuild by hand (the `rebuild` alias)."
 msgstr "未找到 `nh`：请手动执行 rebuild（`rebuild` 别名）。"
 
 #: roudix_config_core.py
-msgid "Rebuild done ✔ — reload the compositor config if needed."
-msgstr "Rebuild 完成 ✔ — 如有需要请重新加载合成器配置。"
-
-#: roudix_config_core.py
-msgid "Rebuild failed ✘ (code $rc) — read the messages above."
-msgstr "Rebuild 失败 ✘（代码 $rc）— 请阅读上方的消息。"
-
-#: roudix_config_core.py
-msgid "Press Enter to close… "
-msgstr "按 Enter 关闭… "
-
-#: roudix_config_core.py
 msgid "No terminal found: run the rebuild by hand (the `rebuild` alias)."
 msgstr "未找到终端：请手动执行 rebuild（`rebuild` 别名）。"
 
@@ -2076,6 +2072,25 @@ msgstr "Nix 语法有效"
 #: roudix_config_core.py
 msgid "syntax error"
 msgstr "语法错误"
+
+#, python-brace-format
+#~ msgid ""
+#~ "Roudix Config isn't available on {t}: use its native settings (System "
+#~ "Settings)."
+#~ msgstr "Roudix Config 在 {t} 上不可用：请使用其原生设置（系统设置）。"
+
+#, python-brace-format
+#~ msgid "Roudix Config doesn't support {t} yet (for now: {join})."
+#~ msgstr "Roudix Config 暂不支持 {t}（目前支持：{join}）。"
+
+#~ msgid "Rebuild done ✔ — reload the compositor config if needed."
+#~ msgstr "Rebuild 完成 ✔ — 如有需要请重新加载合成器配置。"
+
+#~ msgid "Rebuild failed ✘ (code $rc) — read the messages above."
+#~ msgstr "Rebuild 失败 ✘（代码 $rc）— 请阅读上方的消息。"
+
+#~ msgid "Press Enter to close… "
+#~ msgstr "按 Enter 关闭… "
 
 #~ msgid ""
 #~ "The most common settings. A value you changed is marked ✎ (↶ to restore "

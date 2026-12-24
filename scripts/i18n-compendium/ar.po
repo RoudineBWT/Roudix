@@ -2346,3 +2346,15 @@ msgstr "جارٍ تحميل الإعدادات، يُرجى الانتظار…"
 
 msgid "configure this compositor, even if it isn't the active one"
 msgstr "إعداد هذا المُركِّب حتى لو لم يكن النشط"
+
+msgid "Which compositor do you want to set up?"
+msgstr "أي مُركِّب تريد إعداده؟"
+
+msgid "Your current desktop stays {t}. Your changes will apply when you switch to the compositor you pick."
+msgstr "يبقى سطح المكتب الحالي {t}. ستُطبَّق تغييراتك عند الانتقال إلى المُركِّب الذي تختاره."
+
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "أنت على {t}: ستُطبَّق هذه الإعدادات عند الانتقال إلى {wm}."
+
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "اختر مُركِّبًا باستخدام ‎--wm (umbriel أو niri أو mangowc)."

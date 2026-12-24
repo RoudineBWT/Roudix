@@ -1960,3 +1960,15 @@ msgstr "Chargement de la configuration, patientez…"
 
 msgid "configure this compositor, even if it isn't the active one"
 msgstr "configurer ce compositeur, même s'il n'est pas actif"
+
+msgid "Which compositor do you want to set up?"
+msgstr "Quel compositeur veux-tu préparer ?"
+
+msgid "Your current desktop stays {t}. Your changes will apply when you switch to the compositor you pick."
+msgstr "Ton bureau actuel reste {t}. Tes changements s’appliqueront quand tu passeras sur le compositeur choisi."
+
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "Tu es sur {t} : ces réglages s’appliqueront quand tu passeras sur {wm}."
+
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "Choisis un compositeur avec --wm (umbriel, niri ou mangowc)."

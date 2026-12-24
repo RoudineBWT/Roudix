@@ -518,7 +518,6 @@ def rule_summary(rule: dict) -> str:
 # ───────────────────────── availability (which compositor?) ─────────────────────────
 
 SUPPORTED = {"umbriel", "niri", "mangowc"}
-NATIVE_DE = {"gnome", "kde", "cinnamon", "xfce", "cosmic"}
 TRANSFORMS = ["normal", "90", "180", "270", "flipped", "flipped-90", "flipped-180", "flipped-270"]
 
 
@@ -644,16 +643,15 @@ def _nix_build(wm: str, out: Path) -> None:
         raise ValueError(r.stderr.strip()[-1500:])
 
 
+def needs_wm() -> bool:
+    """True on a desktop the app can't configure (GNOME, KDE…) until a compositor is picked."""
+    return desktop_type() not in SUPPORTED and not os.environ.get("ROUDIX_BACKEND")
+
+
 def availability() -> str | None:
     """None when the tool can run, else the reason it can't."""
-    t = desktop_type()
-    if t in SUPPORTED:
+    if desktop_type():
         return None
-    if t in NATIVE_DE:
-        return tr("Roudix Config isn't available on {t}: use its native settings (System "
-                "Settings).").format(t=t)
-    if t:
-        return tr("Roudix Config doesn't support {t} yet (for now: {join}).").format(t=t, join=', '.join(sorted(SUPPORTED)))
     return tr("Can't determine the desktop (roudix.desktop.type). Rebuild so that "
              "~/.local/share/roudix/desktop-type gets created.")
 

@@ -2243,3 +2243,15 @@ msgstr "正在加载配置，请稍候…"
 
 msgid "configure this compositor, even if it isn't the active one"
 msgstr "配置此合成器，即使它当前未启用"
+
+msgid "Which compositor do you want to set up?"
+msgstr "要配置哪个合成器？"
+
+msgid "Your current desktop stays {t}. Your changes will apply when you switch to the compositor you pick."
+msgstr "当前桌面仍为 {t}。切换到所选合成器后，更改才会生效。"
+
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "当前为 {t}：切换到 {wm} 后这些设置才会生效。"
+
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "请用 --wm 选择合成器（umbriel、niri 或 mangowc）。"

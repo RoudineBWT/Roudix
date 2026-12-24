@@ -434,6 +434,11 @@ msgstr "Отменяет ваши изменения на этой страни�
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "Запускает `nh os switch` в терминале (применяет ваши изменения)"
 
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "Вы используете {t}: эти настройки применятся после перехода на {wm}."
+
 #: roudix-config-gui.py roudix-config.py
 msgid "Settings"
 msgstr "Параметры"
@@ -659,6 +664,19 @@ msgstr "Загрузка конфигурации, подождите…"
 #, python-brace-format
 msgid "Couldn't prepare {custom_name}: {e}"
 msgstr "Не удалось подготовить {custom_name}: {e}"
+
+#: roudix-config-gui.py
+msgid "Which compositor do you want to set up?"
+msgstr "Какой композитор вы хотите настроить?"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"Your current desktop stays {t}. Your changes will apply when you switch to "
+"the compositor you pick."
+msgstr ""
+"Ваше текущее окружение остаётся {t}. Изменения вступят в силу после перехода "
+"на выбранный композитор."
 
 #: roudix-config-gui.py
 msgid "Not available"
@@ -1011,6 +1029,10 @@ msgstr "только создаёт файл -custom.nix и завершает �
 #: roudix-config.py
 msgid "configure this compositor, even if it isn't the active one"
 msgstr "настроить этот композитор, даже если он не активен"
+
+#: roudix-config.py
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "Выберите композитор с помощью --wm (umbriel, niri или mangowc)."
 
 #: roudix-config.py
 msgid "Nothing to do."
@@ -2073,20 +2095,6 @@ msgid "choose at least one setting"
 msgstr "выберите хотя бы один параметр"
 
 #: roudix_config_core.py
-#, python-brace-format
-msgid ""
-"Roudix Config isn't available on {t}: use its native settings (System "
-"Settings)."
-msgstr ""
-"Roudix Config недоступен в {t}: используйте его собственные настройки "
-"(Параметры системы)."
-
-#: roudix_config_core.py
-#, python-brace-format
-msgid "Roudix Config doesn't support {t} yet (for now: {join})."
-msgstr "Roudix Config пока не поддерживает {t} (сейчас: {join})."
-
-#: roudix_config_core.py
 msgid ""
 "Can't determine the desktop (roudix.desktop.type). Rebuild so that ~/.local/"
 "share/roudix/desktop-type gets created."
@@ -2104,20 +2112,6 @@ msgid "`nh` not found: run the rebuild by hand (the `rebuild` alias)."
 msgstr "`nh` не найден: выполните rebuild вручную (алиас `rebuild`)."
 
 #: roudix_config_core.py
-msgid "Rebuild done ✔ — reload the compositor config if needed."
-msgstr ""
-"Rebuild завершён ✔ — при необходимости перезагрузите конфигурацию "
-"композитора."
-
-#: roudix_config_core.py
-msgid "Rebuild failed ✘ (code $rc) — read the messages above."
-msgstr "Rebuild не удался ✘ (код $rc) — прочитайте сообщения выше."
-
-#: roudix_config_core.py
-msgid "Press Enter to close… "
-msgstr "Нажмите Enter, чтобы закрыть… "
-
-#: roudix_config_core.py
 msgid "No terminal found: run the rebuild by hand (the `rebuild` alias)."
 msgstr "Терминал не найден: выполните rebuild вручную (алиас `rebuild`)."
 
@@ -2132,6 +2126,29 @@ msgstr "синтаксис Nix корректен"
 #: roudix_config_core.py
 msgid "syntax error"
 msgstr "синтаксическая ошибка"
+
+#, python-brace-format
+#~ msgid ""
+#~ "Roudix Config isn't available on {t}: use its native settings (System "
+#~ "Settings)."
+#~ msgstr ""
+#~ "Roudix Config недоступен в {t}: используйте его собственные настройки "
+#~ "(Параметры системы)."
+
+#, python-brace-format
+#~ msgid "Roudix Config doesn't support {t} yet (for now: {join})."
+#~ msgstr "Roudix Config пока не поддерживает {t} (сейчас: {join})."
+
+#~ msgid "Rebuild done ✔ — reload the compositor config if needed."
+#~ msgstr ""
+#~ "Rebuild завершён ✔ — при необходимости перезагрузите конфигурацию "
+#~ "композитора."
+
+#~ msgid "Rebuild failed ✘ (code $rc) — read the messages above."
+#~ msgstr "Rebuild не удался ✘ (код $rc) — прочитайте сообщения выше."
+
+#~ msgid "Press Enter to close… "
+#~ msgstr "Нажмите Enter, чтобы закрыть… "
 
 #~ msgid ""
 #~ "The most common settings. A value you changed is marked ✎ (↶ to restore "

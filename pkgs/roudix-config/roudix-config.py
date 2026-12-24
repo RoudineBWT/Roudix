@@ -725,6 +725,9 @@ def main() -> None:
     if reason and not args.list:
         sys.exit(reason)
 
+    if needs_wm() and not args.wm:
+        sys.exit(tr("Choose a compositor with --wm (umbriel, niri or mangowc)."))
+
     if args.wm and not reason:
         print(tr("Loading the configuration, please wait…"))
         try:
