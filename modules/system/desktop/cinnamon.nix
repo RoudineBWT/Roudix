@@ -36,6 +36,10 @@ let
   # cinnamon.nix, kde.nix and cosmic.nix (kept in sync by hand).
   uiFont = "RoudixSans Nerd Font Propo";
 
+  # ── Roudix palette theme (opt-in) ─────────────────────────────────────
+  useRoudixTheme = config.roudix.desktop.cinnamon.roudixTheme;
+  themeName = if useRoudixTheme then "Roudix" else "Mint-Y-Dark-Aqua";
+
   # ── Roudix look & feel, as dconf DEFAULTS ─────────────────────────────
   # Same mechanism as gnome.nix: written to the *system* dconf database, so
   # it only applies to keys the user never touched. A rebuild never reverts
@@ -62,7 +66,7 @@ let
       picture-options = "zoom";
     };
     "org/cinnamon/desktop/interface" = {
-      gtk-theme    = "Mint-Y-Dark-Aqua";
+      gtk-theme    = themeName;
       icon-theme   = config.roudix.iconThemeName;   # Papirus-Roudix by default (icon-theme.nix)
       cursor-theme = roudix-cursor.themeName;
       cursor-size  = lib.gvariant.mkInt32 24;
@@ -76,15 +80,15 @@ let
     # Settings > General > "Disable compositing for full-screen windows"
     # (X11 session): on by default, for games/video at full speed.
     "org/cinnamon/muffin".unredirect-fullscreen-windows = true;
-    "org/cinnamon/theme".name = "Mint-Y-Dark-Aqua";
-    "org/cinnamon/desktop/wm/preferences".theme = "Mint-Y-Dark-Aqua";
+    "org/cinnamon/theme".name = themeName;
+    "org/cinnamon/desktop/wm/preferences".theme = themeName;
     # libadwaita / GTK4 apps follow the color-scheme, which they get from the
     # settings portal. On Cinnamon that portal is xdg-desktop-portal-xapp,
     # which reads its own key (org.x.apps.portal) — not the GNOME one — so
     # both are set: otherwise GTK4 apps stay light with a dark theme.
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
-      gtk-theme    = "Mint-Y-Dark-Aqua";
+      gtk-theme    = themeName;
       font-name    = "${uiFont} 10";
     };
     "org/x/apps/portal".color-scheme = "prefer-dark";
@@ -142,6 +146,9 @@ in
     '';
   };
 
+  options.roudix.desktop.cinnamon.roudixTheme = lib.mkEnableOption
+    "the Roudix palette theme for Cinnamon, GTK and libadwaita apps";
+
   config = lib.mkIf isCinnamon {
     # ── X11 session ─────────────────────────────────────────────────────────
     # Cinnamon is an X11 desktop (its Wayland session is still experimental).
@@ -186,7 +193,9 @@ in
       gnome-calendar
     ];
 
-    environment.systemPackages = with pkgs; [
+    environment.systemPackages = with pkgs;
+      lib.optional useRoudixTheme (callPackage ../../../pkgs/roudix-cinnamon-theme { })
+      ++ [
       (writeTextDir "share/desktop-directories/roudix.directory" ''
         [Desktop Entry]
         Type=Directory

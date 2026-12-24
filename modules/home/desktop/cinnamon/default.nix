@@ -1,7 +1,15 @@
-{ lib, pkgs, osConfig, ... }:
+{ lib, pkgs, config, osConfig, ... }:
 let
   isCinnamon = osConfig.roudix.desktop.type == "cinnamon";
   pinnedApps = osConfig.roudix.desktop.cinnamon.pinnedApps;
+
+  # libadwaita apps ignore the GTK theme: they only take named colours from
+  # the user's gtk.css. Only written when the Roudix theme is enabled; Home
+  # Manager removes the file again when it is turned off.
+  gtk4Colors = import ../../theming/_gtk-named-colors.nix {
+    inherit lib;
+    p = config.roudix.palette.dark;
+  };
 
   logo = "/run/current-system/sw/share/icons/hicolor/256x256/apps/roudix-logo.png";
 
@@ -35,6 +43,11 @@ let
     '';
 in
 {
+  xdg.configFile."gtk-4.0/gtk.css" =
+    lib.mkIf (isCinnamon && osConfig.roudix.desktop.cinnamon.roudixTheme) {
+      text = gtk4Colors;
+    };
+
   xdg.dataFile = lib.mkIf isCinnamon {
     "cinnamon/applets/grouped-window-list@cinnamon.org".source =
       patchedApplet "grouped-window-list@cinnamon.org" ''

@@ -3,6 +3,34 @@ let
   isGnome = config.roudix.desktop.type == "gnome";
   cfg = config.roudix.gnome;
 
+  # ── GTK3 theme in the Roudix palette (opt-in) ─────────────────────────
+  # adw-gtk3-dark uses named colours: the last definition wins, so the Roudix
+  # ones are appended to a copy of the theme (same method as xfce.nix).
+  roudixColors = pkgs.writeText "roudix-colors.css" (import ../../home/theming/_gtk-named-colors.nix {
+    inherit lib;
+    p = {
+      primary = palette.mPrimary;
+      onPrimary = palette.mOnPrimary;
+      error = palette.mError;
+      onError = palette.mOnError;
+      surface = palette.mSurface;
+      onSurface = palette.mOnSurface;
+      surfaceVariant = palette.mSurfaceVariant;
+      outline = palette.mOutline;
+    };
+  });
+  palette = (builtins.fromJSON (builtins.readFile ../../../assets/palette/Roudix.json)).dark;
+  roudixGtkTheme = pkgs.runCommand "roudix-gnome-gtk-theme" { } ''
+    theme=$out/share/themes/Roudix-Gnome
+    mkdir -p $theme
+    cp -rL ${pkgs.adw-gtk3}/share/themes/adw-gtk3-dark/. $theme/
+    chmod -R u+w $theme
+    for css in $theme/gtk-3.0/gtk.css $theme/gtk-3.0/gtk-dark.css; do
+      if [ -f "$css" ]; then cat ${roudixColors} >> "$css"; fi
+    done
+    test -f $theme/gtk-3.0/gtk.css
+  '';
+
   # ── Default enabled UUIDs ──────────────────────────────────────────────
   defaultEnabledUUIDs = [
     "appindicatorsupport@rgcjonas.gmail.com"
@@ -210,7 +238,7 @@ let
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
       icon-theme   = config.roudix.iconThemeName;   # Papirus-Roudix by default (icon-theme.nix)
-      gtk-theme    = "adw-gtk3-dark";
+      gtk-theme    = if cfg.roudixTheme then "Roudix-Gnome" else "adw-gtk3-dark";
       cursor-theme = roudix-cursor.themeName;
       cursor-size  = lib.gvariant.mkInt32 (24);
       gtk-enable-primary-paste = true;
@@ -373,6 +401,7 @@ in
 {
   # ── User-facing options ────────────────────────────────────────────────
   options.roudix.gnome = {
+    roudixTheme = lib.mkEnableOption "the Roudix palette for GTK and libadwaita apps on GNOME";
     extraExtensions = lib.mkOption {
       type    = lib.types.listOf lib.types.package;
       default = [];
@@ -425,7 +454,8 @@ in
       adw-gtk3
       capitaine-cursors
       roudix-cursor
-    ] ++ categoryFolderNames ++ cfg.extraExtensions;
+    ] ++ categoryFolderNames ++ cfg.extraExtensions
+      ++ lib.optional cfg.roudixTheme roudixGtkTheme;
 
     environment.gnome.excludePackages = with pkgs; [
       tali
