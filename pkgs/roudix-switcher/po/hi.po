@@ -1492,6 +1492,16 @@ msgid "Scratchpad apps"
 msgstr "स्क्रैचपैड ऐप"
 
 #: roudix-switcher.py
+msgid "Roudix theme"
+msgstr "Roudix थीम"
+
+#: roudix-switcher.py
+msgid ""
+"Roudix colours for applications. On Cinnamon, also adds the Roudix panel "
+"themes."
+msgstr "ऐप्लिकेशन के लिए Roudix रंग। Cinnamon पर Roudix पैनल थीम भी जुड़ती हैं।"
+
+#: roudix-switcher.py
 msgid "Umbriel effects"
 msgstr "Umbriel प्रभाव"
 
@@ -2384,6 +2394,13 @@ msgid ""
 msgstr ""
 "<span color='red'>स्क्रैचपैड का कॉन्फ़िगरेशन लिखने में त्रुटि: {markup_escape_text}</"
 "span>"
+
+#: roudix-switcher.py
+#, python-brace-format
+msgid ""
+"<span color='red'>Error writing theme config: {markup_escape_text}</span>"
+msgstr ""
+"<span color='red'>थीम कॉन्फ़िगरेशन लिखने में त्रुटि: {markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format

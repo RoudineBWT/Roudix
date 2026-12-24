@@ -27,7 +27,7 @@
 
   # ── Desktop & apps ───────────────────────────────────────────────────────
   roudix.desktop.type = "cinnamon";             # classic X11 desktop for a non-technical user / older PC ("gnome" is Wayland-only) # roudix-installer: fixed
-  roudix.desktop.cinnamon.roudixTheme = false;  # true: Roudix palette ("Roudix" and "Roudix-Mint" themes, GTK4 apps)
+  roudix.desktop.cinnamon.roudixTheme = true;   # false to turn off: Roudix palette ("Roudix" and "Roudix-Mint" themes, GTK4 apps)
   roudix.browsers     = ["helium"];             # "brave", "helium", "ardia", "firefox", "vivaldi"...
   roudix.terminal     = "ptyxis";
   roudix.flatpak.enable = true;                 # easy manual app installs, outside of what you maintain

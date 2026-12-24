@@ -332,7 +332,7 @@
   # Only used when roudix.desktop.type = "cinnamon"
   # .desktop ids pinned in the panel window list at first login (applied once per user)
   # roudix.desktop.cinnamon.pinnedApps = [ "nemo.desktop" "io.roudix.store.desktop" "cinnamon-settings.desktop" ]; # default: browser + these three
-  roudix.desktop.cinnamon.roudixTheme = false;  # true: Roudix palette ("Roudix" and "Roudix-Mint" themes, GTK4 apps)
+  roudix.desktop.cinnamon.roudixTheme = true;   # false to turn off: Roudix palette ("Roudix" and "Roudix-Mint" themes, GTK4 apps)
 
   # ── Misc ──────────────────────────────────────────────────────────────────
   roudix.hosts.gtaFix.enable  = false;     # fix GTA Online to play with your friends but they need to block battleye telemetry in /etc/hosts and if they are on windows in C:\Windows\System32\drivers\etc\hosts
@@ -361,7 +361,7 @@
 
   # ── GNOME extensions ──────────────────────────────────────────────────────
   # Only used when roudix.desktop.type = "gnome"
-  roudix.gnome.roudixTheme = false;  # true: Roudix palette for GTK and libadwaita apps
+  roudix.gnome.roudixTheme = true;   # false to turn off: Roudix palette for GTK and libadwaita apps
   #
   # Add extensions on top of the defaults — pass the nixpkgs package:
   # roudix.gnome.extraExtensions = with pkgs.gnomeExtensions; [

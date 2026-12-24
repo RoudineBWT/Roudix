@@ -3,7 +3,7 @@ let
   isGnome = config.roudix.desktop.type == "gnome";
   cfg = config.roudix.gnome;
 
-  # ── GTK3 theme in the Roudix palette (opt-in) ─────────────────────────
+  # ── GTK3 theme in the Roudix palette (on by default) ─────────────────────────
   # adw-gtk3-dark uses named colours: the last definition wins, so the Roudix
   # ones are appended to a copy of the theme (same method as xfce.nix).
   roudixColors = pkgs.writeText "roudix-colors.css" (import ../../home/theming/_gtk-named-colors.nix {
@@ -401,7 +401,11 @@ in
 {
   # ── User-facing options ────────────────────────────────────────────────
   options.roudix.gnome = {
-    roudixTheme = lib.mkEnableOption "the Roudix palette for GTK and libadwaita apps on GNOME";
+    roudixTheme = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Roudix palette for GTK and libadwaita apps on GNOME.";
+    };
     extraExtensions = lib.mkOption {
       type    = lib.types.listOf lib.types.package;
       default = [];

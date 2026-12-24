@@ -36,7 +36,7 @@ let
   # cinnamon.nix, kde.nix and cosmic.nix (kept in sync by hand).
   uiFont = "RoudixSans Nerd Font Propo";
 
-  # ── Roudix palette theme (opt-in) ─────────────────────────────────────
+  # ── Roudix palette theme (on by default) ─────────────────────────────────────
   useRoudixTheme = config.roudix.desktop.cinnamon.roudixTheme;
   themeName = if useRoudixTheme then "Roudix" else "Mint-Y-Dark-Aqua";
 
@@ -146,8 +146,11 @@ in
     '';
   };
 
-  options.roudix.desktop.cinnamon.roudixTheme = lib.mkEnableOption
-    "the Roudix palette theme for Cinnamon, GTK and libadwaita apps";
+  options.roudix.desktop.cinnamon.roudixTheme = lib.mkOption {
+    type = lib.types.bool;
+    default = true;
+    description = "Roudix palette theme for Cinnamon, GTK and libadwaita apps.";
+  };
 
   config = lib.mkIf isCinnamon {
     # ── X11 session ─────────────────────────────────────────────────────────

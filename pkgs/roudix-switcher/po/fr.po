@@ -1531,6 +1531,18 @@ msgid "Scratchpad apps"
 msgstr "Apps en scratchpad"
 
 #: roudix-switcher.py
+msgid "Roudix theme"
+msgstr "Thème Roudix"
+
+#: roudix-switcher.py
+msgid ""
+"Roudix colours for applications. On Cinnamon, also adds the Roudix panel "
+"themes."
+msgstr ""
+"Couleurs Roudix pour les applications. Sur Cinnamon, ajoute aussi les thèmes "
+"de barre Roudix."
+
+#: roudix-switcher.py
 msgid "Umbriel effects"
 msgstr "Effets Umbriel"
 
@@ -2438,6 +2450,14 @@ msgid ""
 "span>"
 msgstr ""
 "<span color='red'>Erreur d'écriture — config scratchpad : "
+"{markup_escape_text}</span>"
+
+#: roudix-switcher.py
+#, python-brace-format
+msgid ""
+"<span color='red'>Error writing theme config: {markup_escape_text}</span>"
+msgstr ""
+"<span color='red'>Erreur d'écriture de la configuration du thème : "
 "{markup_escape_text}</span>"
 
 #: roudix-switcher.py

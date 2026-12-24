@@ -335,6 +335,13 @@ def latest_switch_label(component: str) -> str:
     return tr("{name} — latest version (flake)").format(name=name)
 
 
+# roudix.<de>.roudixTheme (modules/system/desktop/{cinnamon,gnome}.nix), on by default.
+ROUDIX_THEME_KEYS = {
+    "cinnamon": "roudix.desktop.cinnamon.roudixTheme",
+    "gnome":    "roudix.gnome.roudixTheme",
+}
+
+
 def scratchpad_option_key(de_id: str) -> str:
     """roudix.<de>.scratchpadApps — only meaningful for SCRATCHPAD_SUPPORTED_DE."""
     return f"roudix.{de_id}.scratchpadApps"
@@ -3011,6 +3018,16 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         desktop_page.append(self.scratchpad_row)
         self.scratchpad_note = _GroupNote(self.scratchpad_row)
 
+        # Roudix palette theme, GNOME and Cinnamon only.
+        self.theme_row, _th_row, self.theme_switch = _switch_row(
+            tr("Roudix theme"),
+            get_bool_option(ROUDIX_THEME_KEYS.get(current_de, ROUDIX_THEME_KEYS["gnome"]), True),
+        )
+        self.theme_row.set_description(GLib.markup_escape_text(
+            tr("Roudix colours for applications. On Cinnamon, also adds the Roudix panel themes.")))
+        self.theme_row.set_visible(current_de in ROUDIX_THEME_KEYS)
+        desktop_page.append(self.theme_row)
+
         # roudix.umbriel.effects — shader/animation setup, Umbriel only.
         self.umbriel_effects_selector = SelectorGroup(
             tr("Umbriel effects"),
@@ -4746,6 +4763,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                 (self.shell_selector,  host_lists("roudix.desktop.shell")),
                 (self.scratchpad_row,  host_lists(*scratchpad_keys)),
                 (self.scratchpad_note, host_lists(*scratchpad_keys)),
+                (self.theme_row,       host_lists(*ROUDIX_THEME_KEYS.values())),
                 (self.latest_group,    host_lists(*latest_keys)),
                 (self.umbriel_effects_selector, host_lists("roudix.umbriel.effects")),
                 (self.umbriel_disabled_group,   host_lists("roudix.umbriel.disabledEffects")),
@@ -5301,6 +5319,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             self.scratchpad_note.set_label(SCRATCHPAD_NOTE[new_de])
             self.scratchpad_switch.set_active(get_bool_option(scratchpad_option_key(new_de), False))
 
+        self.theme_row.set_visible(new_de in ROUDIX_THEME_KEYS
+                                   and host_lists(*ROUDIX_THEME_KEYS.values()))
+        if new_de in ROUDIX_THEME_KEYS:
+            self.theme_switch.set_active(get_bool_option(ROUDIX_THEME_KEYS[new_de], True))
+
         umbriel_on = new_de == "umbriel"
         self.umbriel_effects_selector.set_visible(umbriel_on)
         self.umbriel_disabled_group.set_visible(umbriel_on)
@@ -5406,6 +5429,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         cur_scratchpad = get_bool_option(scratchpad_key, False) if scratchpad_relevant else False
         new_scratchpad = self.scratchpad_switch.get_active() if scratchpad_relevant else cur_scratchpad
         scratchpad_changed = scratchpad_relevant and (new_scratchpad != cur_scratchpad)
+
+        theme_key = ROUDIX_THEME_KEYS.get(new_de)
+        cur_theme = get_bool_option(theme_key, True) if theme_key else True
+        new_theme = self.theme_switch.get_active() if theme_key else cur_theme
+        theme_changed = new_theme != cur_theme
 
         # roudix.desktop.latest.<id> — nixpkgs (false) or latest/flake (true)
         # for the compositor and for the shell being applied. The key follows
@@ -5589,7 +5617,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         if not any([de_changed, shell_changed, integration_changed, editor_changed,
                     terminal_changed, browsers_changed, zen_changed, zen_variant_changed, sine_changed,
-                    zen_mods_changed, scratchpad_changed,
+                    zen_mods_changed, scratchpad_changed, theme_changed,
                     latest_de_changed, latest_shell_changed,
                     login_shell_changed, filemanager_changed, matrix_changed,
                     discord_changed, telegram_changed,
@@ -5639,6 +5667,8 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             changes.append(f"{tr('Zen mods')}: <b>{', '.join(new_zen_mods) or _none}</b>")
         if scratchpad_changed:
             changes.append(f"{tr('Scratchpad apps')} ({SCRATCHPAD_DE_LABEL[new_de]}): <b>{_en if new_scratchpad else _dis}</b>")
+        if theme_changed:
+            changes.append(f"{tr('Roudix theme')}: <b>{_en if new_theme else _dis}</b>")
         _latest_txt = tr("latest version (flake)")
         _nixpkgs_txt = tr("nixpkgs version")
         if latest_de_changed:
@@ -5716,6 +5746,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             "sine_changed": sine_changed, "new_sine": new_sine,
             "zen_mods_changed": zen_mods_changed, "new_zen_mods": new_zen_mods, "zen_mods_key": zen_mods_key,
             "scratchpad_changed": scratchpad_changed, "new_scratchpad": new_scratchpad, "scratchpad_key": scratchpad_key,
+            "theme_changed": theme_changed, "new_theme": new_theme, "theme_key": theme_key,
             "latest_de_changed": latest_de_changed, "new_latest_de": new_latest_de, "latest_de_key": latest_de_key,
             "latest_shell_changed": latest_shell_changed, "new_latest_shell": new_latest_shell, "latest_shell_key": latest_shell_key,
             "login_shell_changed": login_shell_changed, "new_login_shell": new_login_shell,
@@ -5884,6 +5915,15 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             if result is not True:
                 self.status.set_markup(
                     tr("<span color='red'>Error writing scratchpad config: "
+                            "{markup_escape_text}</span>").format(markup_escape_text=GLib.markup_escape_text(result))
+                )
+                return
+
+        if pending["theme_changed"]:
+            result = set_bool_option(pending["theme_key"], pending["new_theme"])
+            if result is not True:
+                self.status.set_markup(
+                    tr("<span color='red'>Error writing theme config: "
                             "{markup_escape_text}</span>").format(markup_escape_text=GLib.markup_escape_text(result))
                 )
                 return
