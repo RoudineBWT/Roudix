@@ -315,7 +315,9 @@ msgstr "Workspace टाइलिंग"
 msgid ""
 "Tiling mode of each workspace on this screen. A workspace keeps the mode "
 "chosen here until you change it again."
-msgstr "इस स्क्रीन के हर workspace का टाइलिंग मोड। workspace यहाँ चुना गया मोड तब तक रखता है जब तक आप उसे फिर से नहीं बदलते।"
+msgstr ""
+"इस स्क्रीन के हर workspace का टाइलिंग मोड। workspace यहाँ चुना गया मोड तब तक रखता "
+"है जब तक आप उसे फिर से नहीं बदलते।"
 
 #: roudix-config-gui.py
 msgid "Restore this screen's default values"
@@ -632,6 +634,14 @@ msgstr "{k} → {a} सहेजा गया — rebuild आवश्यक ह
 #, python-brace-format
 msgid "{key} deleted — rebuild required."
 msgstr "{key} हटाया गया — rebuild आवश्यक है।"
+
+#: roudix-config-gui.py
+msgid "Couldn't load this compositor"
+msgstr "यह कंपोज़िटर लोड नहीं हो सका"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Loading the configuration, please wait…"
+msgstr "कॉन्फ़िगरेशन लोड हो रहा है, कृपया प्रतीक्षा करें…"
 
 #: roudix-config-gui.py
 #, python-brace-format
@@ -975,6 +985,10 @@ msgstr "प्रबंधित नियम दिखाता है और �
 #: roudix-config.py
 msgid "only create the -custom.nix file, then exit"
 msgstr "केवल -custom.nix फ़ाइल बनाता है, फिर बाहर निकलता है"
+
+#: roudix-config.py
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "इस कंपोज़िटर को कॉन्फ़िगर करें, भले ही यह सक्रिय न हो"
 
 #: roudix-config.py
 msgid "Nothing to do."

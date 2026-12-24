@@ -2402,3 +2402,12 @@ msgstr "Formatar"
 
 msgid "format"
 msgstr "formatar"
+
+msgid "Couldn't load this compositor"
+msgstr "Não foi possível carregar este compositor"
+
+msgid "Loading the configuration, please wait…"
+msgstr "Carregando a configuração, aguarde…"
+
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "configurar este compositor, mesmo que não seja o ativo"

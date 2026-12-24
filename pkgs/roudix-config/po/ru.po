@@ -321,7 +321,9 @@ msgstr "Тайлинг workspace"
 msgid ""
 "Tiling mode of each workspace on this screen. A workspace keeps the mode "
 "chosen here until you change it again."
-msgstr "Режим тайлинга каждого workspace на этом экране. Workspace сохраняет выбранный здесь режим, пока вы не измените его снова."
+msgstr ""
+"Режим тайлинга каждого workspace на этом экране. Workspace сохраняет "
+"выбранный здесь режим, пока вы не измените его снова."
 
 #: roudix-config-gui.py
 msgid "Restore this screen's default values"
@@ -644,6 +646,14 @@ msgstr "{k} → {a} сохранено — требуется rebuild."
 #, python-brace-format
 msgid "{key} deleted — rebuild required."
 msgstr "{key} удалено — требуется rebuild."
+
+#: roudix-config-gui.py
+msgid "Couldn't load this compositor"
+msgstr "Не удалось загрузить этот композитор"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Loading the configuration, please wait…"
+msgstr "Загрузка конфигурации, подождите…"
 
 #: roudix-config-gui.py
 #, python-brace-format
@@ -997,6 +1007,10 @@ msgstr "выводит управляемые правила и завершае
 #: roudix-config.py
 msgid "only create the -custom.nix file, then exit"
 msgstr "только создаёт файл -custom.nix и завершает работу"
+
+#: roudix-config.py
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "настроить этот композитор, даже если он не активен"
 
 #: roudix-config.py
 msgid "Nothing to do."

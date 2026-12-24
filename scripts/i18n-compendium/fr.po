@@ -1951,3 +1951,12 @@ msgstr "Formater"
 
 msgid "format"
 msgstr "formater"
+
+msgid "Couldn't load this compositor"
+msgstr "Impossible de charger ce compositeur"
+
+msgid "Loading the configuration, please wait…"
+msgstr "Chargement de la configuration, patientez…"
+
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "configurer ce compositeur, même s'il n'est pas actif"

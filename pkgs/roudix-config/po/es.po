@@ -318,7 +318,9 @@ msgstr "Tiling de los workspaces"
 msgid ""
 "Tiling mode of each workspace on this screen. A workspace keeps the mode "
 "chosen here until you change it again."
-msgstr "Modo de tiling de cada workspace de esta pantalla. Un workspace conserva el modo elegido aquí hasta que lo cambies de nuevo."
+msgstr ""
+"Modo de tiling de cada workspace de esta pantalla. Un workspace conserva el "
+"modo elegido aquí hasta que lo cambies de nuevo."
 
 #: roudix-config-gui.py
 msgid "Restore this screen's default values"
@@ -643,6 +645,14 @@ msgstr "{k} → {a} guardado — rebuild necesario."
 #, python-brace-format
 msgid "{key} deleted — rebuild required."
 msgstr "{key} eliminado — rebuild necesario."
+
+#: roudix-config-gui.py
+msgid "Couldn't load this compositor"
+msgstr "No se pudo cargar este compositor"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Loading the configuration, please wait…"
+msgstr "Cargando la configuración, espera…"
 
 #: roudix-config-gui.py
 #, python-brace-format
@@ -999,6 +1009,10 @@ msgstr "muestra las reglas gestionadas y sale"
 #: roudix-config.py
 msgid "only create the -custom.nix file, then exit"
 msgstr "solo crea el archivo -custom.nix y sale"
+
+#: roudix-config.py
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "configurar este compositor, aunque no sea el activo"
 
 #: roudix-config.py
 msgid "Nothing to do."

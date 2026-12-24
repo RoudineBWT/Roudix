@@ -314,7 +314,9 @@ msgstr "Workspace 平铺"
 msgid ""
 "Tiling mode of each workspace on this screen. A workspace keeps the mode "
 "chosen here until you change it again."
-msgstr "此屏幕上每个 workspace 的平铺模式。workspace 会一直保持这里选择的模式,直到你再次更改。"
+msgstr ""
+"此屏幕上每个 workspace 的平铺模式。workspace 会一直保持这里选择的模式,直到你"
+"再次更改。"
 
 #: roudix-config-gui.py
 msgid "Restore this screen's default values"
@@ -630,6 +632,14 @@ msgstr "{k} → {a} 已保存 — 需要 rebuild。"
 #, python-brace-format
 msgid "{key} deleted — rebuild required."
 msgstr "{key} 已删除 — 需要 rebuild。"
+
+#: roudix-config-gui.py
+msgid "Couldn't load this compositor"
+msgstr "无法加载此合成器"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Loading the configuration, please wait…"
+msgstr "正在加载配置，请稍候…"
 
 #: roudix-config-gui.py
 #, python-brace-format
@@ -970,6 +980,10 @@ msgstr "打印受管理的规则并退出"
 #: roudix-config.py
 msgid "only create the -custom.nix file, then exit"
 msgstr "仅创建 -custom.nix 文件，然后退出"
+
+#: roudix-config.py
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "配置此合成器，即使它当前未启用"
 
 #: roudix-config.py
 msgid "Nothing to do."

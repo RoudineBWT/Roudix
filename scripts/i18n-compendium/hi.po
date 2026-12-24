@@ -2362,3 +2362,12 @@ msgstr "फ़ॉर्मैट करें"
 
 msgid "format"
 msgstr "फ़ॉर्मैट करें"
+
+msgid "Couldn't load this compositor"
+msgstr "यह कंपोज़िटर लोड नहीं हो सका"
+
+msgid "Loading the configuration, please wait…"
+msgstr "कॉन्फ़िगरेशन लोड हो रहा है, कृपया प्रतीक्षा करें…"
+
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "इस कंपोज़िटर को कॉन्फ़िगर करें, भले ही यह सक्रिय न हो"

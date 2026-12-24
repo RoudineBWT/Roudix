@@ -2337,3 +2337,12 @@ msgstr "تهيئة"
 
 msgid "format"
 msgstr "تهيئة"
+
+msgid "Couldn't load this compositor"
+msgstr "تعذّر تحميل هذا المُركِّب"
+
+msgid "Loading the configuration, please wait…"
+msgstr "جارٍ تحميل الإعدادات، يُرجى الانتظار…"
+
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "إعداد هذا المُركِّب حتى لو لم يكن النشط"

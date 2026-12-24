@@ -2234,3 +2234,12 @@ msgstr "格式化"
 
 msgid "format"
 msgstr "格式化"
+
+msgid "Couldn't load this compositor"
+msgstr "无法加载此合成器"
+
+msgid "Loading the configuration, please wait…"
+msgstr "正在加载配置，请稍候…"
+
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "配置此合成器，即使它当前未启用"

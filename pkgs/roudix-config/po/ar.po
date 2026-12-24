@@ -317,7 +317,9 @@ msgstr "تبليط الـ Workspaces"
 msgid ""
 "Tiling mode of each workspace on this screen. A workspace keeps the mode "
 "chosen here until you change it again."
-msgstr "نمط التبليط لكل Workspace على هذه الشاشة. يحتفظ الـ Workspace بالنمط المختار هنا حتى تغيّره مجددًا."
+msgstr ""
+"نمط التبليط لكل Workspace على هذه الشاشة. يحتفظ الـ Workspace بالنمط المختار "
+"هنا حتى تغيّره مجددًا."
 
 #: roudix-config-gui.py
 msgid "Restore this screen's default values"
@@ -636,6 +638,14 @@ msgstr "تم حفظ {k} → {a} — يلزم rebuild."
 #, python-brace-format
 msgid "{key} deleted — rebuild required."
 msgstr "تم حذف {key} — يلزم rebuild."
+
+#: roudix-config-gui.py
+msgid "Couldn't load this compositor"
+msgstr "تعذّر تحميل هذا المُركِّب"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Loading the configuration, please wait…"
+msgstr "جارٍ تحميل الإعدادات، يُرجى الانتظار…"
 
 #: roudix-config-gui.py
 #, python-brace-format
@@ -979,6 +989,10 @@ msgstr "يعرض القواعد المُدارة ثم يخرج"
 #: roudix-config.py
 msgid "only create the -custom.nix file, then exit"
 msgstr "ينشئ ملف -custom.nix فقط ثم يخرج"
+
+#: roudix-config.py
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "إعداد هذا المُركِّب حتى لو لم يكن النشط"
 
 #: roudix-config.py
 msgid "Nothing to do."

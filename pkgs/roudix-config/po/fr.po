@@ -651,6 +651,14 @@ msgid "{key} deleted — rebuild required."
 msgstr "{key} supprimé — rebuild requis."
 
 #: roudix-config-gui.py
+msgid "Couldn't load this compositor"
+msgstr "Impossible de charger ce compositeur"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Loading the configuration, please wait…"
+msgstr "Chargement de la configuration, patientez…"
+
+#: roudix-config-gui.py
 #, python-brace-format
 msgid "Couldn't prepare {custom_name}: {e}"
 msgstr "Impossible de préparer {custom_name} : {e}"
@@ -1000,6 +1008,10 @@ msgstr "affiche les règles gérées et quitte"
 #: roudix-config.py
 msgid "only create the -custom.nix file, then exit"
 msgstr "crée seulement le fichier -custom.nix, puis quitte"
+
+#: roudix-config.py
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "configurer ce compositeur, même s'il n'est pas actif"
 
 #: roudix-config.py
 msgid "Nothing to do."

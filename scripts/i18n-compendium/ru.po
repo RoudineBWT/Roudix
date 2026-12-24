@@ -2387,3 +2387,12 @@ msgstr "Форматировать"
 
 msgid "format"
 msgstr "форматировать"
+
+msgid "Couldn't load this compositor"
+msgstr "Не удалось загрузить этот композитор"
+
+msgid "Loading the configuration, please wait…"
+msgstr "Загрузка конфигурации, подождите…"
+
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "настроить этот композитор, даже если он не активен"
