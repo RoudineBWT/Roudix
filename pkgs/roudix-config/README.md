@@ -46,6 +46,8 @@ The app also runs from GNOME, KDE, Cinnamon, XFCE, COSMIC or Hyprland: it
 first asks which compositor to set up (`--wm` is required in the terminal). It
 isn't installed on X11-only machines. Configuring Hyprland is not supported.
 
+![Compositor chooser on another desktop](../../assets/screenshot/roudix-config-chooser.png)
+
 ## Translations
 
 After changing a `tr("…")` string: `nix develop -c scripts/i18n.sh fix config`.
