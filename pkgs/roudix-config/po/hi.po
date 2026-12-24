@@ -2052,8 +2052,8 @@ msgid ""
 "Can't determine the desktop (roudix.desktop.type). Rebuild so that ~/.local/"
 "share/roudix/desktop-type gets created."
 msgstr ""
-"डेस्कटॉप का पता नहीं लगाया जा सकता (roudix.desktop.type)। rebuild करें ताकि ~/."
-"local/share/roudix/desktop-type बन जाए।"
+"डेस्कटॉप का पता नहीं लगाया जा सकता (roudix.desktop.type)। rebuild करें ताकि "
+"~/.local/share/roudix/desktop-type बन जाए।"
 
 #: roudix_config_core.py
 #, python-brace-format
@@ -2063,6 +2063,18 @@ msgstr "अज्ञात सेटिंग: {sid}"
 #: roudix_config_core.py
 msgid "`nh` not found: run the rebuild by hand (the `rebuild` alias)."
 msgstr "`nh` नहीं मिला: rebuild हाथ से चलाएँ (`rebuild` alias)।"
+
+#: roudix_config_core.py
+msgid "Rebuild done ✔ — reload the compositor config if needed."
+msgstr "Rebuild पूरा हुआ ✔ — ज़रूरत हो तो कंपोज़िटर कॉन्फ़िग रीलोड करें।"
+
+#: roudix_config_core.py
+msgid "Rebuild failed ✘ (code $rc) — read the messages above."
+msgstr "Rebuild विफल ✘ (कोड $rc) — ऊपर के संदेश पढ़ें।"
+
+#: roudix_config_core.py
+msgid "Press Enter to close… "
+msgstr "बंद करने के लिए Enter दबाएँ… "
 
 #: roudix_config_core.py
 msgid "No terminal found: run the rebuild by hand (the `rebuild` alias)."
@@ -2090,15 +2102,6 @@ msgstr "सिंटैक्स त्रुटि"
 #, python-brace-format
 #~ msgid "Roudix Config doesn't support {t} yet (for now: {join})."
 #~ msgstr "Roudix Config अभी {t} का समर्थन नहीं करता (फ़िलहाल: {join})।"
-
-#~ msgid "Rebuild done ✔ — reload the compositor config if needed."
-#~ msgstr "Rebuild पूरा हुआ ✔ — ज़रूरत हो तो कंपोज़िटर कॉन्फ़िग रीलोड करें।"
-
-#~ msgid "Rebuild failed ✘ (code $rc) — read the messages above."
-#~ msgstr "Rebuild विफल ✘ (कोड $rc) — ऊपर के संदेश पढ़ें।"
-
-#~ msgid "Press Enter to close… "
-#~ msgstr "बंद करने के लिए Enter दबाएँ… "
 
 #~ msgid ""
 #~ "The most common settings. A value you changed is marked ✎ (↶ to restore "

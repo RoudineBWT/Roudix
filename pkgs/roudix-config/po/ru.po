@@ -2112,6 +2112,20 @@ msgid "`nh` not found: run the rebuild by hand (the `rebuild` alias)."
 msgstr "`nh` не найден: выполните rebuild вручную (алиас `rebuild`)."
 
 #: roudix_config_core.py
+msgid "Rebuild done ✔ — reload the compositor config if needed."
+msgstr ""
+"Rebuild завершён ✔ — при необходимости перезагрузите конфигурацию "
+"композитора."
+
+#: roudix_config_core.py
+msgid "Rebuild failed ✘ (code $rc) — read the messages above."
+msgstr "Rebuild не удался ✘ (код $rc) — прочитайте сообщения выше."
+
+#: roudix_config_core.py
+msgid "Press Enter to close… "
+msgstr "Нажмите Enter, чтобы закрыть… "
+
+#: roudix_config_core.py
 msgid "No terminal found: run the rebuild by hand (the `rebuild` alias)."
 msgstr "Терминал не найден: выполните rebuild вручную (алиас `rebuild`)."
 
@@ -2138,17 +2152,6 @@ msgstr "синтаксическая ошибка"
 #, python-brace-format
 #~ msgid "Roudix Config doesn't support {t} yet (for now: {join})."
 #~ msgstr "Roudix Config пока не поддерживает {t} (сейчас: {join})."
-
-#~ msgid "Rebuild done ✔ — reload the compositor config if needed."
-#~ msgstr ""
-#~ "Rebuild завершён ✔ — при необходимости перезагрузите конфигурацию "
-#~ "композитора."
-
-#~ msgid "Rebuild failed ✘ (code $rc) — read the messages above."
-#~ msgstr "Rebuild не удался ✘ (код $rc) — прочитайте сообщения выше."
-
-#~ msgid "Press Enter to close… "
-#~ msgstr "Нажмите Enter, чтобы закрыть… "
 
 #~ msgid ""
 #~ "The most common settings. A value you changed is marked ✎ (↶ to restore "

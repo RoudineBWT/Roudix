@@ -2058,6 +2058,18 @@ msgid "`nh` not found: run the rebuild by hand (the `rebuild` alias)."
 msgstr "未找到 `nh`：请手动执行 rebuild（`rebuild` 别名）。"
 
 #: roudix_config_core.py
+msgid "Rebuild done ✔ — reload the compositor config if needed."
+msgstr "Rebuild 完成 ✔ — 如有需要请重新加载合成器配置。"
+
+#: roudix_config_core.py
+msgid "Rebuild failed ✘ (code $rc) — read the messages above."
+msgstr "Rebuild 失败 ✘（代码 $rc）— 请阅读上方的消息。"
+
+#: roudix_config_core.py
+msgid "Press Enter to close… "
+msgstr "按 Enter 关闭… "
+
+#: roudix_config_core.py
 msgid "No terminal found: run the rebuild by hand (the `rebuild` alias)."
 msgstr "未找到终端：请手动执行 rebuild（`rebuild` 别名）。"
 
@@ -2082,15 +2094,6 @@ msgstr "语法错误"
 #, python-brace-format
 #~ msgid "Roudix Config doesn't support {t} yet (for now: {join})."
 #~ msgstr "Roudix Config 暂不支持 {t}（目前支持：{join}）。"
-
-#~ msgid "Rebuild done ✔ — reload the compositor config if needed."
-#~ msgstr "Rebuild 完成 ✔ — 如有需要请重新加载合成器配置。"
-
-#~ msgid "Rebuild failed ✘ (code $rc) — read the messages above."
-#~ msgstr "Rebuild 失败 ✘（代码 $rc）— 请阅读上方的消息。"
-
-#~ msgid "Press Enter to close… "
-#~ msgstr "按 Enter 关闭… "
 
 #~ msgid ""
 #~ "The most common settings. A value you changed is marked ✎ (↶ to restore "

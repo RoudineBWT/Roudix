@@ -219,8 +219,8 @@ msgid ""
 "applied by “Save” then “Rebuild”."
 msgstr ""
 "Faites glisser un écran pour les disposer (ils s'aimantent aux bords des "
-"autres). Les changements s'appliquent avec « Enregistrer » puis « "
-"Reconstruire »."
+"autres). Les changements s'appliquent avec « Enregistrer » puis "
+"« Reconstruire »."
 
 #: roudix-config-gui.py
 msgid "Unsaved changes"
@@ -481,8 +481,8 @@ msgid ""
 "everything” to go back)."
 msgstr ""
 "La table de raccourcis est figée (un raccourci par défaut a été supprimé ou "
-"déplacé) : les nouveaux raccourcis par défaut du dépôt n'arriveront plus (« "
-"Tout remettre par défaut » pour revenir)."
+"déplacé) : les nouveaux raccourcis par défaut du dépôt n'arriveront plus "
+"(« Tout remettre par défaut » pour revenir)."
 
 #: roudix-config-gui.py
 #, python-brace-format
@@ -2140,6 +2140,18 @@ msgid "`nh` not found: run the rebuild by hand (the `rebuild` alias)."
 msgstr "`nh` est introuvable : lance le rebuild à la main (alias `rebuild`)."
 
 #: roudix_config_core.py
+msgid "Rebuild done ✔ — reload the compositor config if needed."
+msgstr "Rebuild terminé ✔ — recharge la config du compositeur si besoin."
+
+#: roudix_config_core.py
+msgid "Rebuild failed ✘ (code $rc) — read the messages above."
+msgstr "Rebuild en échec ✘ (code $rc) — lis les messages ci-dessus."
+
+#: roudix_config_core.py
+msgid "Press Enter to close… "
+msgstr "Entrée pour fermer… "
+
+#: roudix_config_core.py
 msgid "No terminal found: run the rebuild by hand (the `rebuild` alias)."
 msgstr "Aucun terminal trouvé : lance le rebuild à la main (alias `rebuild`)."
 
@@ -2166,15 +2178,6 @@ msgstr "erreur de syntaxe"
 #, python-brace-format
 #~ msgid "Roudix Config doesn't support {t} yet (for now: {join})."
 #~ msgstr "Roudix Config ne gère pas encore {t} (pour l'instant : {join})."
-
-#~ msgid "Rebuild done ✔ — reload the compositor config if needed."
-#~ msgstr "Rebuild terminé ✔ — recharge la config du compositeur si besoin."
-
-#~ msgid "Rebuild failed ✘ (code $rc) — read the messages above."
-#~ msgstr "Rebuild en échec ✘ (code $rc) — lis les messages ci-dessus."
-
-#~ msgid "Press Enter to close… "
-#~ msgstr "Entrée pour fermer… "
 
 #~ msgid ""
 #~ "The most common settings. A value you changed is marked ✎ (↶ to restore "
