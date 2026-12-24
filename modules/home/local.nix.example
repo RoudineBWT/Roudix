@@ -60,7 +60,7 @@
   # roudix.fastfetch.useNix = false;  # false = your fastfetch config in ~/.config/fastfetch
 
   # Options of the Nix-managed config (only used when useNix = true):
-  # roudix.fastfetch.preset = "roudix";       # layout preset (more coming)
+  # roudix.fastfetch.preset = "roudix";       # layout preset: roudix | panda-head | minimal | tree | boxed
   # roudix.fastfetch.tracker = "challenge";   # "osAge" | "challenge" | "none"
   # roudix.fastfetch.footer.enable = true;    # separator + text line below the modules
   # roudix.fastfetch.footer.text = "Romeo, Oscar, Uniform, Delta, India, X-ray!";
@@ -68,7 +68,7 @@
   # roudix.fastfetch.logo.ascii = "roudix";   # which ASCII logo: roudix | nixos | panda-head | butterfly
   # roudix.fastfetch.logo.png = "roudix";     # which PNG logo: roudix | nixos | panda-hoodie | panda-head | panda-ascii
   # roudix.fastfetch.logo.imageProtocol = "kitty-direct";  # png only: kitty-direct | kitty | sixel | iterm | chafa | auto
-  # roudix.fastfetch.logo.width = 38;
+  # roudix.fastfetch.logo.width = 38;       # png only; unset = follows the preset
 
   # Override logo with a custom image (kitty terminal required)
   # programs.fastfetch.settings.logo = {

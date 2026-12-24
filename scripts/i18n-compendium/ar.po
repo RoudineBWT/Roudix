@@ -2358,3 +2358,21 @@ msgstr "أنت على {t}: ستُطبَّق هذه الإعدادات عند ا�
 
 msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
 msgstr "اختر مُركِّبًا باستخدام ‎--wm (umbriel أو niri أو mangowc)."
+
+msgid "Minimal"
+msgstr "الحد الأدنى"
+
+msgid "Icons only, with a row of colour dots"
+msgstr "أيقونات فقط مع صف من النقاط الملونة"
+
+msgid "Tree"
+msgstr "شجرة"
+
+msgid "Tree layout, one colour per group"
+msgstr "تخطيط شجري بلون لكل مجموعة"
+
+msgid "Boxed"
+msgstr "مؤطَّر"
+
+msgid "Framed System, Hardware and Software blocks"
+msgstr "أقسام النظام والعتاد والبرمجيات داخل إطارات"

@@ -1301,6 +1301,9 @@ FASTFETCH_PRESETS = [
     {"id": "roudix", "name": "Roudix", "subtitle": tr("System, Hardware and Software sections")},
     {"id": "panda-head", "name": tr("Panda (head)"),
      "subtitle": tr("Same layout, with nix + flatpak package counts")},
+    {"id": "minimal", "name": tr("Minimal"), "subtitle": tr("Icons only, with a row of colour dots")},
+    {"id": "tree", "name": tr("Tree"), "subtitle": tr("Tree layout, one colour per group")},
+    {"id": "boxed", "name": tr("Boxed"), "subtitle": tr("Framed System, Hardware and Software blocks")},
 ]
 
 FASTFETCH_TRACKERS = [

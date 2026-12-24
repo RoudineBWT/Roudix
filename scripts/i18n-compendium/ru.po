@@ -2408,3 +2408,21 @@ msgstr "Вы используете {t}: эти настройки примен�
 
 msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
 msgstr "Выберите композитор с помощью --wm (umbriel, niri или mangowc)."
+
+msgid "Minimal"
+msgstr "Минимальный"
+
+msgid "Icons only, with a row of colour dots"
+msgstr "Только значки и ряд цветных точек"
+
+msgid "Tree"
+msgstr "Дерево"
+
+msgid "Tree layout, one colour per group"
+msgstr "Древовидный макет, свой цвет для каждой группы"
+
+msgid "Boxed"
+msgstr "В рамке"
+
+msgid "Framed System, Hardware and Software blocks"
+msgstr "Блоки «Система», «Оборудование» и «Программы» в рамке"

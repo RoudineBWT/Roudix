@@ -2423,3 +2423,21 @@ msgstr "Você está no {t}: essas configurações serão aplicadas quando você 
 
 msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
 msgstr "Escolha um compositor com --wm (umbriel, niri ou mangowc)."
+
+msgid "Minimal"
+msgstr "Mínimo"
+
+msgid "Icons only, with a row of colour dots"
+msgstr "Só ícones, com uma fileira de pontos coloridos"
+
+msgid "Tree"
+msgstr "Árvore"
+
+msgid "Tree layout, one colour per group"
+msgstr "Layout em árvore, uma cor por grupo"
+
+msgid "Boxed"
+msgstr "Emoldurado"
+
+msgid "Framed System, Hardware and Software blocks"
+msgstr "Blocos de Sistema, Hardware e Software emoldurados"
