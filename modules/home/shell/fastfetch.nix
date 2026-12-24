@@ -13,6 +13,20 @@ let
   # layout preset is selected. roudix-switcher keeps a copy of these colours
   # for its thumbnails (FASTFETCH_*_COLORS): update both together.
   asciiLogos = {
+    # NixOS snowflake, Roudix colours: the six arms alternate primary ($1 $3 $5)
+    # and light ochre ($2 $4 $6). Text taken from fastfetch's built-in logo (MIT).
+    nixos = {
+      source = "${dotfiles}/fastfetch/nixos-ascii.txt";
+      color = {
+        "1" = primary;
+        "2" = "#ffc878";
+        "3" = primary;
+        "4" = "#ffc878";
+        "5" = primary;
+        "6" = "#ffc878";
+      };
+      padding.right = 3;
+    };
     # $1 arms (primary), $2 tips, $3 chevrons / inner ring, $4 outer ring,
     # $5 brown ring (palette taken from roudix-logo.png).
     roudix = {
@@ -53,6 +67,8 @@ let
     };
   };
   pngLogos = {
+    # Official NixOS snowflake (NixOS/nixos-artwork, CC BY 4.0), recoloured.
+    nixos = "${dotfiles}/fastfetch/nixos-logo.png";
     roudix = "${dotfiles}/fastfetch/roudix-logo.png";
     panda-hoodie = "${dotfiles}/fastfetch/panda-hoodie.png"; # panda with the Roudix hoodie
     panda-head = "${dotfiles}/fastfetch/panda-head.png"; # head only

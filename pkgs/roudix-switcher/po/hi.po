@@ -1244,6 +1244,10 @@ msgid "Butterfly, multi-colour"
 msgstr "बहुरंगी तितली"
 
 #: roudix-switcher.py
+msgid "NixOS snowflake, Roudix colours"
+msgstr "NixOS स्नोफ्लेक, Roudix के रंगों में"
+
+#: roudix-switcher.py
 msgid "Panda (hoodie)"
 msgstr "पांडा (हुडी)"
 

@@ -1274,6 +1274,10 @@ msgid "Butterfly, multi-colour"
 msgstr "Разноцветная бабочка"
 
 #: roudix-switcher.py
+msgid "NixOS snowflake, Roudix colours"
+msgstr "Снежинка NixOS в цветах Roudix"
+
+#: roudix-switcher.py
 msgid "Panda (hoodie)"
 msgstr "Панда (худи)"
 

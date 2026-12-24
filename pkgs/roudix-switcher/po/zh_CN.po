@@ -1230,6 +1230,10 @@ msgid "Butterfly, multi-colour"
 msgstr "彩色蝴蝶"
 
 #: roudix-switcher.py
+msgid "NixOS snowflake, Roudix colours"
+msgstr "NixOS 雪花，Roudix 配色"
+
+#: roudix-switcher.py
 msgid "Panda (hoodie)"
 msgstr "熊猫(连帽衫)"
 

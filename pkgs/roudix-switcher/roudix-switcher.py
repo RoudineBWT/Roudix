@@ -1331,6 +1331,10 @@ FASTFETCH_BUTTERFLY_COLORS = {
     "2": "#f2b05e", "3": "#f5ebdd", "4": "#ffc878",
 }
 
+FASTFETCH_NIXOS_COLORS = {
+    "2": "#ffc878", "3": "#FF8C42", "4": "#ffc878", "5": "#FF8C42", "6": "#ffc878",
+}
+
 FASTFETCH_ASCII_LOGOS = [
     {"id": "roudix", "name": "Roudix", "subtitle": tr("Roudix emblem"),
      "ascii_preview": "roudix-ascii.txt", "preview_dir": FASTFETCH_DIR,
@@ -1343,9 +1347,15 @@ FASTFETCH_ASCII_LOGOS = [
      "subtitle": tr("Butterfly, multi-colour"),
      "ascii_preview": "butterfly.txt", "preview_dir": FASTFETCH_DIR,
      "ascii_colors": FASTFETCH_BUTTERFLY_COLORS},
+    {"id": "nixos", "name": "NixOS",
+     "subtitle": tr("NixOS snowflake, Roudix colours"),
+     "ascii_preview": "nixos-ascii.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_NIXOS_COLORS},
 ]
 
 FASTFETCH_PNG_LOGOS = [
+    {"id": "nixos",        "name": "NixOS",            "subtitle": tr("NixOS snowflake, Roudix colours"),
+     "preview": "nixos-logo.png",    "preview_dir": FASTFETCH_DIR, "preview_contain": True},
     {"id": "roudix",       "name": "Roudix",           "subtitle": tr("Roudix emblem"),
      "preview": "roudix-logo.png",   "preview_dir": FASTFETCH_DIR, "preview_contain": True},
     {"id": "panda-hoodie", "name": tr("Panda (hoodie)"),   "subtitle": tr("Red panda wearing the Roudix hoodie"),

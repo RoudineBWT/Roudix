@@ -65,8 +65,8 @@
   # roudix.fastfetch.footer.enable = true;    # separator + text line below the modules
   # roudix.fastfetch.footer.text = "Romeo, Oscar, Uniform, Delta, India, X-ray!";
   # roudix.fastfetch.logo.type = "ascii";     # "ascii" | "png"
-  # roudix.fastfetch.logo.ascii = "roudix";   # which ASCII logo (more coming)
-  # roudix.fastfetch.logo.png = "roudix";     # which PNG logo: roudix | panda-hoodie | panda-head | panda-ascii
+  # roudix.fastfetch.logo.ascii = "roudix";   # which ASCII logo: roudix | nixos | panda-head | butterfly
+  # roudix.fastfetch.logo.png = "roudix";     # which PNG logo: roudix | nixos | panda-hoodie | panda-head | panda-ascii
   # roudix.fastfetch.logo.imageProtocol = "kitty-direct";  # png only: kitty-direct | kitty | sixel | iterm | chafa | auto
   # roudix.fastfetch.logo.width = 38;
 
