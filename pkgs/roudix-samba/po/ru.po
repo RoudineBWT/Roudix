@@ -1,176 +1,260 @@
 msgid ""
-msgstr "Content-Type: text/plain; charset=UTF-8\n"
+msgstr ""
+"Project-Id-Version: roudix-samba\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: Claude\n"
+"Language-Team: ru\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 
-msgid "Samba share"
-msgstr "Ресурс Samba"
-
-msgid "Name"
-msgstr "Название"
-
-msgid "Server (name or IP)"
-msgstr "Сервер (имя или IP)"
-
-msgid "Share name"
-msgstr "Имя общего ресурса"
-
-msgid "Mount point (empty: /mnt/name)"
-msgstr "Точка монтирования (пусто: /mnt/название)"
-
-msgid "Guest access (no password)"
-msgstr "Гостевой доступ (без пароля)"
-
-msgid "User name"
-msgstr "Имя пользователя"
-
-msgid "Password (empty: keep current)"
-msgstr "Пароль (пусто: оставить текущий)"
-
-msgid "Password"
-msgstr "Пароль"
-
-msgid "Domain (optional)"
-msgstr "Домен (необязательно)"
-
-msgid "Mount on first access"
-msgstr "Монтировать при первом обращении"
-
-msgid "Read only"
-msgstr "Только чтение"
-
-msgid "SMB version"
-msgstr "Версия SMB"
-
-msgid "Automatic"
-msgstr "Автоматически"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Enter a name."
-msgstr "Введите название."
-
-msgid "Invalid server (host name or IP address)."
-msgstr "Неверный сервер (имя хоста или IP-адрес)."
-
-msgid "Invalid share name."
-msgstr "Недопустимое имя общего ресурса."
-
-msgid "The mount point must be under /mnt or /media, without spaces."
-msgstr "Точка монтирования должна быть в /mnt или /media, без пробелов."
-
-msgid "This mount point is already used."
-msgstr "Эта точка монтирования уже используется."
-
-msgid "Enter a user name, or use guest access."
-msgstr "Введите имя пользователя или включите гостевой доступ."
-
-msgid "Enter the password."
-msgstr "Введите пароль."
-
-msgid "Roudix Samba"
-msgstr "Roudix Samba"
-
-msgid "Add"
-msgstr "Добавить"
-
-msgid "Apply"
-msgstr "Применить"
-
-msgid "configuration.nix does not import samba.local.nix: update Roudix first."
-msgstr "configuration.nix не импортирует samba.local.nix: сначала обновите Roudix."
-
-msgid "Mounted"
-msgstr "Смонтировано"
-
-msgid "Not mounted"
-msgstr "Не смонтировано"
-
-msgid "Open"
-msgstr "Открыть"
-
-msgid "Edit"
-msgstr "Изменить"
-
-msgid "Remove"
-msgstr "Удалить"
-
-msgid "Applying…"
-msgstr "Применение…"
-
-msgid "Failed"
-msgstr "Ошибка"
-
-msgid "Done"
-msgstr "Готово"
-
-msgid "This name is already used."
-msgstr "Это название уже используется."
-
-msgid "Choose an existing personal folder (not a system one)."
-msgstr "Выберите существующую личную папку (не системную)."
-
+#: roudix-samba.py
 msgid "Searching…"
 msgstr "Поиск…"
 
+#: roudix-samba.py
 msgid "Nothing found."
 msgstr "Ничего не найдено."
 
+#: roudix-samba.py
 msgid "Shared folder"
 msgstr "Общая папка"
 
+#: roudix-samba.py
+msgid "Share name"
+msgstr "Имя общего ресурса"
+
+#: roudix-samba.py
 msgid "Folder"
 msgstr "Папка"
 
+#: roudix-samba.py
 msgid "Browse"
 msgstr "Обзор"
 
+#: roudix-samba.py
+msgid "Guest access (no password)"
+msgstr "Гостевой доступ (без пароля)"
+
+#: roudix-samba.py
+msgid "Read only"
+msgstr "Только чтение"
+
+#: roudix-samba.py
 msgid "Your Samba password (empty: unchanged)"
 msgstr "Ваш пароль Samba (пусто: без изменений)"
 
+#: roudix-samba.py
+msgid "Turn on the Samba server to share this folder."
+msgstr "Включите сервер Samba, чтобы открыть доступ к этой папке."
+
+#: roudix-samba.py
+msgid "OK"
+msgstr "OK"
+
+#: roudix-samba.py
+msgid "Samba share"
+msgstr "Ресурс Samba"
+
+#: roudix-samba.py
+msgid "Name"
+msgstr "Название"
+
+#: roudix-samba.py
+msgid "Server (name or IP)"
+msgstr "Сервер (имя или IP)"
+
+#: roudix-samba.py
+msgid "Mount point (empty: /mnt/name)"
+msgstr "Точка монтирования (пусто: /mnt/название)"
+
+#: roudix-samba.py
+msgid "User name"
+msgstr "Имя пользователя"
+
+#: roudix-samba.py
+msgid "Password"
+msgstr "Пароль"
+
+#: roudix-samba.py
+msgid "Password (empty: keep current)"
+msgstr "Пароль (пусто: оставить текущий)"
+
+#: roudix-samba.py
+msgid "Domain (optional)"
+msgstr "Домен (необязательно)"
+
+#: roudix-samba.py
+msgid "Mount on first access"
+msgstr "Монтировать при первом обращении"
+
+#: roudix-samba.py
+msgid "Automatic"
+msgstr "Автоматически"
+
+#: roudix-samba.py
+msgid "SMB version"
+msgstr "Версия SMB"
+
+#: roudix-samba.py
 msgid "Find"
 msgstr "Найти"
 
+#: roudix-samba.py
 msgid "Servers"
 msgstr "Серверы"
 
+#: roudix-samba.py
 msgid "Shares"
 msgstr "Общие ресурсы"
 
+#: roudix-samba.py
 msgid "List"
 msgstr "Список"
 
-msgid "Folders shared from this PC"
-msgstr "Общие папки этого компьютера"
+#: roudix-samba.py
+msgid "Enter a user name, or use guest access."
+msgstr "Введите имя пользователя или включите гостевой доступ."
 
+#: roudix-samba.py
+msgid "Enter the password."
+msgstr "Введите пароль."
+
+#: roudix-samba.py
+msgid "Roudix Samba"
+msgstr "Roudix Samba"
+
+#: roudix-samba.py
+msgid "Apply"
+msgstr "Применить"
+
+#: roudix-samba.py
 msgid "Remote shares"
 msgstr "Сетевые ресурсы"
 
+#: roudix-samba.py
 msgid "Local shares"
 msgstr "Локальные ресурсы"
 
-msgid "Remote share"
-msgstr "Сетевой ресурс"
+#: roudix-samba.py
+msgid "Services"
+msgstr "Службы"
 
+#: roudix-samba.py
+msgid "Samba server"
+msgstr "Сервер Samba"
+
+#: roudix-samba.py
+msgid "Share folders from this PC (opens the Samba ports)"
+msgstr "Общий доступ к папкам этого компьютера (открывает порты Samba)"
+
+#: roudix-samba.py
+msgid "Find servers on the network (Avahi, opens UDP 5353)"
+msgstr "Поиск серверов в сети (Avahi, открывает UDP 5353)"
+
+#: roudix-samba.py
+msgid "Network discovery"
+msgstr "Сетевое обнаружение"
+
+#: roudix-samba.py
 msgid "Manage your remote Samba shares"
 msgstr "Управление удалёнными ресурсами Samba"
 
+#: roudix-samba.py
+msgid "Remote share"
+msgstr "Сетевой ресурс"
+
+#: roudix-samba.py
 msgid "List remote shares"
 msgstr "Показать сетевые ресурсы"
 
+#: roudix-samba.py
 msgid "Add remote share"
 msgstr "Добавить сетевой ресурс"
 
+#: roudix-samba.py
 msgid "Local share"
 msgstr "Локальный ресурс"
 
+#: roudix-samba.py
 msgid "Share a local folder on your network via Samba"
 msgstr "Откройте доступ к локальной папке в сети через Samba"
 
+#: roudix-samba.py
 msgid "List local shares"
 msgstr "Показать локальные ресурсы"
 
+#: roudix-samba.py
 msgid "Add local share"
 msgstr "Добавить локальный ресурс"
 
+#: roudix-samba.py
+msgid "configuration.nix does not import samba.local.nix: update Roudix first."
+msgstr ""
+"configuration.nix не импортирует samba.local.nix: сначала обновите Roudix."
+
+#: roudix-samba.py
+msgid "Mounted"
+msgstr "Смонтировано"
+
+#: roudix-samba.py
+msgid "Not mounted"
+msgstr "Не смонтировано"
+
+#: roudix-samba.py
+msgid "Open"
+msgstr "Открыть"
+
+#: roudix-samba.py
+msgid "Edit"
+msgstr "Изменить"
+
+#: roudix-samba.py
+msgid "Remove"
+msgstr "Удалить"
+
+#: roudix-samba.py
 msgid "No share yet."
 msgstr "Ресурсов пока нет."
+
+#: roudix-samba.py
+msgid "Applying…"
+msgstr "Применение…"
+
+#: roudix-samba.py
+msgid "Done"
+msgstr "Готово"
+
+#: roudix-samba.py
+msgid "Failed"
+msgstr "Ошибка"
+
+#: roudix_samba_core.py
+msgid "Enter a name."
+msgstr "Введите название."
+
+#: roudix_samba_core.py
+msgid "Invalid server (host name or IP address)."
+msgstr "Неверный сервер (имя хоста или IP-адрес)."
+
+#: roudix_samba_core.py
+msgid "Invalid share name."
+msgstr "Недопустимое имя общего ресурса."
+
+#: roudix_samba_core.py
+msgid "The mount point must be under /mnt or /media, without spaces."
+msgstr "Точка монтирования должна быть в /mnt или /media, без пробелов."
+
+#: roudix_samba_core.py
+msgid "This mount point is already used."
+msgstr "Эта точка монтирования уже используется."
+
+#: roudix_samba_core.py
+msgid "This name is already used."
+msgstr "Это название уже используется."
+
+#: roudix_samba_core.py
+msgid "Choose an existing personal folder (not a system one)."
+msgstr "Выберите существующую личную папку (не системную)."

@@ -54,6 +54,14 @@ msgid "Open ports and trusted interfaces"
 msgstr "المنافذ المفتوحة والواجهات الموثوقة"
 
 #: roudix-welcome.py
+msgid "Network Shares"
+msgstr "مشاركات الشبكة"
+
+#: roudix-welcome.py
+msgid "Mount Samba shares"
+msgstr "تركيب مشاركات Samba"
+
+#: roudix-welcome.py
 msgid "Compositor Config"
 msgstr "إعدادات المُركِّب"
 
@@ -593,9 +601,3 @@ msgstr ""
 
 #~ msgid "Open"
 #~ msgstr "فتح"
-
-msgid "Network Shares"
-msgstr "مشاركات الشبكة"
-
-msgid "Mount Samba shares"
-msgstr "تركيب مشاركات Samba"

@@ -19,6 +19,5 @@ GTK4/libadwaita app to mount Samba shares and share local folders on Roudix.
 
 - Settings go to `hosts/<hostname>/samba.local.nix` (gitignored), then `nh os switch`.
 - Mount passwords are stored in `/etc/roudix-samba/` (root only), never in the Nix store. `roudix-transfer` does not carry them.
-- Sharing a folder enables `services.samba` and `samba-wsdd` and opens their firewall ports.
+- Two switches, off by default: **Samba server** (`services.samba` + `samba-wsdd`, needed to share folders) and **Network discovery** (Avahi, needed by “Find”). Both open their firewall ports.
 - Shared folders are accessed with your own rights (`force user`): a writable guest share lets anyone on the network change its files.
-- Server discovery needs Avahi (`services.avahi.enable`).

@@ -53,6 +53,14 @@ msgid "Open ports and trusted interfaces"
 msgstr "开放端口和受信任的接口"
 
 #: roudix-welcome.py
+msgid "Network Shares"
+msgstr "网络共享"
+
+#: roudix-welcome.py
+msgid "Mount Samba shares"
+msgstr "挂载 Samba 共享"
+
+#: roudix-welcome.py
 msgid "Compositor Config"
 msgstr "合成器配置"
 
@@ -574,9 +582,3 @@ msgstr ""
 
 #~ msgid "Open"
 #~ msgstr "打开"
-
-msgid "Network Shares"
-msgstr "网络共享"
-
-msgid "Mount Samba shares"
-msgstr "挂载 Samba 共享"

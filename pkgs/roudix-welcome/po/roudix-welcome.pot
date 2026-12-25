@@ -57,6 +57,14 @@ msgid "Open ports and trusted interfaces"
 msgstr ""
 
 #: roudix-welcome.py
+msgid "Network Shares"
+msgstr ""
+
+#: roudix-welcome.py
+msgid "Mount Samba shares"
+msgstr ""
+
+#: roudix-welcome.py
 msgid "Compositor Config"
 msgstr ""
 
@@ -518,10 +526,4 @@ msgstr ""
 msgid ""
 "Save your work first. The computer restarts once into the “NixOS EAC” entry; "
 "the next restart goes back to your normal system."
-msgstr ""
-
-msgid "Network Shares"
-msgstr ""
-
-msgid "Mount Samba shares"
 msgstr ""

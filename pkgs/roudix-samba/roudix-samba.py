@@ -94,6 +94,8 @@ class ExportDialog(Adw.Dialog):
                 win.exports.append(new)
             self.close()
             win.refresh(dirty=True)
+            if not win.services.get("server"):
+                win.toast(tr("Turn on the Samba server to share this folder."))
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, margin_bottom=12)
         for w in (group, error, button(tr("OK"), accept, "suggested-action")):
@@ -171,9 +173,9 @@ class ShareDialog(Adw.Dialog):
         changed = any(new[k] != old.get(k) for k in ("username", "domain"))
         if not error and not guest:
             if not new["username"]:
-                error = "Enter a user name, or use guest access."
+                error = core.tr_noop("Enter a user name, or use guest access.")
             elif changed and not password and sid not in self.win.creds:
-                error = "Enter the password."
+                error = core.tr_noop("Enter the password.")
         if error:
             self.error.set_label(tr(error))
             return
@@ -193,6 +195,7 @@ class Window(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title=tr("Roudix Samba"), default_width=680, default_height=560)
         self.shares, self.exports = core.load()
+        self.services = core.load_services()
         self.creds, self.removed, self.rows, self.smb_password = {}, set(), [], ""
         self.saved = list(self.shares)
         self.applies = []
@@ -223,7 +226,21 @@ class Window(Adw.ApplicationWindow):
                 group.add(row)
             return group
 
+        services = Adw.PreferencesGroup(title=tr("Services"))
+        for key, title, subtitle in (
+                ("server", tr("Samba server"), tr("Share folders from this PC (opens the Samba ports)")),
+                ("discovery", tr("Network discovery"), tr("Find servers on the network (Avahi, opens UDP 5353)"))):
+            row = Adw.SwitchRow(title=title, subtitle=subtitle, active=self.services.get(key, False))
+
+            def toggled(row, _p, key=key):
+                self.services[key] = row.get_active()
+                self.refresh(dirty=True)
+
+            row.connect("notify::active", toggled)
+            services.add(row)
+
         nav.add(make_page(tr("Roudix Samba"), [
+            services,
             menu(tr("Remote share"), tr("Manage your remote Samba shares"), [
                 (tr("List remote shares"), "view-list-symbolic", lambda: nav.push(remote_list)),
                 (tr("Add remote share"), "list-add-symbolic", lambda: ShareDialog(self, None).present(self))]),
@@ -306,7 +323,7 @@ class Window(Adw.ApplicationWindow):
         def work():
             previous, written = core.read_file(), False
             try:
-                content = core.generate(self.shares, self.exports)
+                content = core.generate(self.shares, self.exports, services=self.services)
                 if self.creds:
                     helper({"write": self.creds})
                 core.write_file(content)
@@ -322,7 +339,7 @@ class Window(Adw.ApplicationWindow):
                 gone += [s["id"] for s in self.shares if s["guest"] and any(o["id"] == s["id"] and not o["guest"] for o in self.saved)]
                 if gone:
                     helper({"delete": gone})
-                if self.smb_password:  # smbpasswd exists only once the server is installed
+                if self.smb_password and self.services.get("server"):  # smbpasswd exists only once the server is installed
                     helper({"smbpasswd": {pwd.getpwuid(os.getuid()).pw_name: self.smb_password}})
                 GLib.idle_add(done, None)
             except Exception as e:

@@ -53,6 +53,14 @@ msgid "Open ports and trusted interfaces"
 msgstr "खुले पोर्ट और भरोसेमंद इंटरफ़ेस"
 
 #: roudix-welcome.py
+msgid "Network Shares"
+msgstr "नेटवर्क शेयर"
+
+#: roudix-welcome.py
+msgid "Mount Samba shares"
+msgstr "Samba शेयर माउंट करें"
+
+#: roudix-welcome.py
 msgid "Compositor Config"
 msgstr "कंपोज़िटर कॉन्फ़िग"
 
@@ -586,9 +594,3 @@ msgstr ""
 
 #~ msgid "Open"
 #~ msgstr "खोलें"
-
-msgid "Network Shares"
-msgstr "नेटवर्क शेयर"
-
-msgid "Mount Samba shares"
-msgstr "Samba शेयर माउंट करें"

@@ -1,176 +1,259 @@
 msgid ""
-msgstr "Content-Type: text/plain; charset=UTF-8\n"
+msgstr ""
+"Project-Id-Version: roudix-samba\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: Claude\n"
+"Language-Team: ar\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 
-msgid "Samba share"
-msgstr "مشاركة Samba"
-
-msgid "Name"
-msgstr "الاسم"
-
-msgid "Server (name or IP)"
-msgstr "الخادم (الاسم أو IP)"
-
-msgid "Share name"
-msgstr "اسم المشاركة"
-
-msgid "Mount point (empty: /mnt/name)"
-msgstr "نقطة التركيب (فارغ: /mnt/الاسم)"
-
-msgid "Guest access (no password)"
-msgstr "وصول الضيف (بلا كلمة مرور)"
-
-msgid "User name"
-msgstr "اسم المستخدم"
-
-msgid "Password (empty: keep current)"
-msgstr "كلمة المرور (فارغ: إبقاء الحالية)"
-
-msgid "Password"
-msgstr "كلمة المرور"
-
-msgid "Domain (optional)"
-msgstr "النطاق (اختياري)"
-
-msgid "Mount on first access"
-msgstr "التركيب عند أول وصول"
-
-msgid "Read only"
-msgstr "للقراءة فقط"
-
-msgid "SMB version"
-msgstr "إصدار SMB"
-
-msgid "Automatic"
-msgstr "تلقائي"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Enter a name."
-msgstr "أدخل اسمًا."
-
-msgid "Invalid server (host name or IP address)."
-msgstr "خادم غير صالح (اسم المضيف أو عنوان IP)."
-
-msgid "Invalid share name."
-msgstr "اسم مشاركة غير صالح."
-
-msgid "The mount point must be under /mnt or /media, without spaces."
-msgstr "يجب أن تكون نقطة التركيب ضمن /mnt أو /media وبلا مسافات."
-
-msgid "This mount point is already used."
-msgstr "نقطة التركيب هذه مستخدمة بالفعل."
-
-msgid "Enter a user name, or use guest access."
-msgstr "أدخل اسم مستخدم أو استخدم وصول الضيف."
-
-msgid "Enter the password."
-msgstr "أدخل كلمة المرور."
-
-msgid "Roudix Samba"
-msgstr "Roudix Samba"
-
-msgid "Add"
-msgstr "إضافة"
-
-msgid "Apply"
-msgstr "تطبيق"
-
-msgid "configuration.nix does not import samba.local.nix: update Roudix first."
-msgstr "ملف configuration.nix لا يستورد samba.local.nix: حدّث Roudix أولًا."
-
-msgid "Mounted"
-msgstr "مركّب"
-
-msgid "Not mounted"
-msgstr "غير مركّب"
-
-msgid "Open"
-msgstr "فتح"
-
-msgid "Edit"
-msgstr "تعديل"
-
-msgid "Remove"
-msgstr "إزالة"
-
-msgid "Applying…"
-msgstr "جارٍ التطبيق…"
-
-msgid "Failed"
-msgstr "فشل"
-
-msgid "Done"
-msgstr "تم"
-
-msgid "This name is already used."
-msgstr "هذا الاسم مستخدم بالفعل."
-
-msgid "Choose an existing personal folder (not a system one)."
-msgstr "اختر مجلدًا شخصيًا موجودًا (وليس مجلد نظام)."
-
+#: roudix-samba.py
 msgid "Searching…"
 msgstr "جارٍ البحث…"
 
+#: roudix-samba.py
 msgid "Nothing found."
 msgstr "لم يُعثر على شيء."
 
+#: roudix-samba.py
 msgid "Shared folder"
 msgstr "مجلد مشترك"
 
+#: roudix-samba.py
+msgid "Share name"
+msgstr "اسم المشاركة"
+
+#: roudix-samba.py
 msgid "Folder"
 msgstr "المجلد"
 
+#: roudix-samba.py
 msgid "Browse"
 msgstr "استعراض"
 
+#: roudix-samba.py
+msgid "Guest access (no password)"
+msgstr "وصول الضيف (بلا كلمة مرور)"
+
+#: roudix-samba.py
+msgid "Read only"
+msgstr "للقراءة فقط"
+
+#: roudix-samba.py
 msgid "Your Samba password (empty: unchanged)"
 msgstr "كلمة مرور Samba الخاصة بك (فارغ: دون تغيير)"
 
+#: roudix-samba.py
+msgid "Turn on the Samba server to share this folder."
+msgstr "فعّل خادم Samba لمشاركة هذا المجلد."
+
+#: roudix-samba.py
+msgid "OK"
+msgstr "OK"
+
+#: roudix-samba.py
+msgid "Samba share"
+msgstr "مشاركة Samba"
+
+#: roudix-samba.py
+msgid "Name"
+msgstr "الاسم"
+
+#: roudix-samba.py
+msgid "Server (name or IP)"
+msgstr "الخادم (الاسم أو IP)"
+
+#: roudix-samba.py
+msgid "Mount point (empty: /mnt/name)"
+msgstr "نقطة التركيب (فارغ: /mnt/الاسم)"
+
+#: roudix-samba.py
+msgid "User name"
+msgstr "اسم المستخدم"
+
+#: roudix-samba.py
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: roudix-samba.py
+msgid "Password (empty: keep current)"
+msgstr "كلمة المرور (فارغ: إبقاء الحالية)"
+
+#: roudix-samba.py
+msgid "Domain (optional)"
+msgstr "النطاق (اختياري)"
+
+#: roudix-samba.py
+msgid "Mount on first access"
+msgstr "التركيب عند أول وصول"
+
+#: roudix-samba.py
+msgid "Automatic"
+msgstr "تلقائي"
+
+#: roudix-samba.py
+msgid "SMB version"
+msgstr "إصدار SMB"
+
+#: roudix-samba.py
 msgid "Find"
 msgstr "بحث"
 
+#: roudix-samba.py
 msgid "Servers"
 msgstr "الخوادم"
 
+#: roudix-samba.py
 msgid "Shares"
 msgstr "المشاركات"
 
+#: roudix-samba.py
 msgid "List"
 msgstr "عرض"
 
-msgid "Folders shared from this PC"
-msgstr "المجلدات المشتركة من هذا الجهاز"
+#: roudix-samba.py
+msgid "Enter a user name, or use guest access."
+msgstr "أدخل اسم مستخدم أو استخدم وصول الضيف."
 
+#: roudix-samba.py
+msgid "Enter the password."
+msgstr "أدخل كلمة المرور."
+
+#: roudix-samba.py
+msgid "Roudix Samba"
+msgstr "Roudix Samba"
+
+#: roudix-samba.py
+msgid "Apply"
+msgstr "تطبيق"
+
+#: roudix-samba.py
 msgid "Remote shares"
 msgstr "المشاركات البعيدة"
 
+#: roudix-samba.py
 msgid "Local shares"
 msgstr "المشاركات المحلية"
 
-msgid "Remote share"
-msgstr "مشاركة بعيدة"
+#: roudix-samba.py
+msgid "Services"
+msgstr "الخدمات"
 
+#: roudix-samba.py
+msgid "Samba server"
+msgstr "خادم Samba"
+
+#: roudix-samba.py
+msgid "Share folders from this PC (opens the Samba ports)"
+msgstr "مشاركة مجلدات من هذا الجهاز (يفتح منافذ Samba)"
+
+#: roudix-samba.py
+msgid "Find servers on the network (Avahi, opens UDP 5353)"
+msgstr "البحث عن الخوادم في الشبكة (Avahi، يفتح UDP 5353)"
+
+#: roudix-samba.py
+msgid "Network discovery"
+msgstr "اكتشاف الشبكة"
+
+#: roudix-samba.py
 msgid "Manage your remote Samba shares"
 msgstr "أدِر مشاركات Samba البعيدة"
 
+#: roudix-samba.py
+msgid "Remote share"
+msgstr "مشاركة بعيدة"
+
+#: roudix-samba.py
 msgid "List remote shares"
 msgstr "عرض المشاركات البعيدة"
 
+#: roudix-samba.py
 msgid "Add remote share"
 msgstr "إضافة مشاركة بعيدة"
 
+#: roudix-samba.py
 msgid "Local share"
 msgstr "مشاركة محلية"
 
+#: roudix-samba.py
 msgid "Share a local folder on your network via Samba"
 msgstr "شارك مجلدًا محليًا على شبكتك عبر Samba"
 
+#: roudix-samba.py
 msgid "List local shares"
 msgstr "عرض المشاركات المحلية"
 
+#: roudix-samba.py
 msgid "Add local share"
 msgstr "إضافة مشاركة محلية"
 
+#: roudix-samba.py
+msgid "configuration.nix does not import samba.local.nix: update Roudix first."
+msgstr "ملف configuration.nix لا يستورد samba.local.nix: حدّث Roudix أولًا."
+
+#: roudix-samba.py
+msgid "Mounted"
+msgstr "مركّب"
+
+#: roudix-samba.py
+msgid "Not mounted"
+msgstr "غير مركّب"
+
+#: roudix-samba.py
+msgid "Open"
+msgstr "فتح"
+
+#: roudix-samba.py
+msgid "Edit"
+msgstr "تعديل"
+
+#: roudix-samba.py
+msgid "Remove"
+msgstr "إزالة"
+
+#: roudix-samba.py
 msgid "No share yet."
 msgstr "لا توجد مشاركات بعد."
+
+#: roudix-samba.py
+msgid "Applying…"
+msgstr "جارٍ التطبيق…"
+
+#: roudix-samba.py
+msgid "Done"
+msgstr "تم"
+
+#: roudix-samba.py
+msgid "Failed"
+msgstr "فشل"
+
+#: roudix_samba_core.py
+msgid "Enter a name."
+msgstr "أدخل اسمًا."
+
+#: roudix_samba_core.py
+msgid "Invalid server (host name or IP address)."
+msgstr "خادم غير صالح (اسم المضيف أو عنوان IP)."
+
+#: roudix_samba_core.py
+msgid "Invalid share name."
+msgstr "اسم مشاركة غير صالح."
+
+#: roudix_samba_core.py
+msgid "The mount point must be under /mnt or /media, without spaces."
+msgstr "يجب أن تكون نقطة التركيب ضمن /mnt أو /media وبلا مسافات."
+
+#: roudix_samba_core.py
+msgid "This mount point is already used."
+msgstr "نقطة التركيب هذه مستخدمة بالفعل."
+
+#: roudix_samba_core.py
+msgid "This name is already used."
+msgstr "هذا الاسم مستخدم بالفعل."
+
+#: roudix_samba_core.py
+msgid "Choose an existing personal folder (not a system one)."
+msgstr "اختر مجلدًا شخصيًا موجودًا (وليس مجلد نظام)."

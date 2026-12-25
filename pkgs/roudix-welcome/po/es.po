@@ -53,6 +53,14 @@ msgid "Open ports and trusted interfaces"
 msgstr "Puertos abiertos e interfaces de confianza"
 
 #: roudix-welcome.py
+msgid "Network Shares"
+msgstr "Recursos de red"
+
+#: roudix-welcome.py
+msgid "Mount Samba shares"
+msgstr "Montar recursos Samba"
+
+#: roudix-welcome.py
 msgid "Compositor Config"
 msgstr "Configuración del compositor"
 
@@ -609,9 +617,3 @@ msgstr ""
 
 #~ msgid "Open"
 #~ msgstr "Abrir"
-
-msgid "Network Shares"
-msgstr "Recursos de red"
-
-msgid "Mount Samba shares"
-msgstr "Montar recursos Samba"

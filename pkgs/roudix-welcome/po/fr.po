@@ -53,6 +53,14 @@ msgid "Open ports and trusted interfaces"
 msgstr "Ports ouverts et interfaces de confiance"
 
 #: roudix-welcome.py
+msgid "Network Shares"
+msgstr "Partages réseau"
+
+#: roudix-welcome.py
+msgid "Mount Samba shares"
+msgstr "Monter des partages Samba"
+
+#: roudix-welcome.py
 msgid "Compositor Config"
 msgstr "Config du compositeur"
 
@@ -623,9 +631,3 @@ msgstr ""
 
 #~ msgid "Keep the last 3 generations and free disk space"
 #~ msgstr "Garde les 3 dernières générations et libère de l'espace disque"
-
-msgid "Network Shares"
-msgstr "Partages réseau"
-
-msgid "Mount Samba shares"
-msgstr "Monter des partages Samba"

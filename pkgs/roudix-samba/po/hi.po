@@ -1,176 +1,260 @@
 msgid ""
-msgstr "Content-Type: text/plain; charset=UTF-8\n"
+msgstr ""
+"Project-Id-Version: roudix-samba\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: Claude\n"
+"Language-Team: hi\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 
-msgid "Samba share"
-msgstr "Samba शेयर"
-
-msgid "Name"
-msgstr "नाम"
-
-msgid "Server (name or IP)"
-msgstr "सर्वर (नाम या IP)"
-
-msgid "Share name"
-msgstr "शेयर का नाम"
-
-msgid "Mount point (empty: /mnt/name)"
-msgstr "माउंट पॉइंट (खाली: /mnt/नाम)"
-
-msgid "Guest access (no password)"
-msgstr "अतिथि पहुँच (बिना पासवर्ड)"
-
-msgid "User name"
-msgstr "उपयोगकर्ता नाम"
-
-msgid "Password (empty: keep current)"
-msgstr "पासवर्ड (खाली: मौजूदा रखें)"
-
-msgid "Password"
-msgstr "पासवर्ड"
-
-msgid "Domain (optional)"
-msgstr "डोमेन (वैकल्पिक)"
-
-msgid "Mount on first access"
-msgstr "पहली पहुँच पर माउंट करें"
-
-msgid "Read only"
-msgstr "केवल पढ़ने के लिए"
-
-msgid "SMB version"
-msgstr "SMB संस्करण"
-
-msgid "Automatic"
-msgstr "स्वचालित"
-
-msgid "OK"
-msgstr "OK"
-
-msgid "Enter a name."
-msgstr "नाम दर्ज करें।"
-
-msgid "Invalid server (host name or IP address)."
-msgstr "अमान्य सर्वर (होस्ट नाम या IP पता)।"
-
-msgid "Invalid share name."
-msgstr "अमान्य शेयर नाम।"
-
-msgid "The mount point must be under /mnt or /media, without spaces."
-msgstr "माउंट पॉइंट /mnt या /media के अंदर और बिना स्पेस का होना चाहिए।"
-
-msgid "This mount point is already used."
-msgstr "यह माउंट पॉइंट पहले से उपयोग में है।"
-
-msgid "Enter a user name, or use guest access."
-msgstr "उपयोगकर्ता नाम दर्ज करें या अतिथि पहुँच चुनें।"
-
-msgid "Enter the password."
-msgstr "पासवर्ड दर्ज करें।"
-
-msgid "Roudix Samba"
-msgstr "Roudix Samba"
-
-msgid "Add"
-msgstr "जोड़ें"
-
-msgid "Apply"
-msgstr "लागू करें"
-
-msgid "configuration.nix does not import samba.local.nix: update Roudix first."
-msgstr "configuration.nix, samba.local.nix को इम्पोर्ट नहीं करता: पहले Roudix अपडेट करें।"
-
-msgid "Mounted"
-msgstr "माउंट है"
-
-msgid "Not mounted"
-msgstr "माउंट नहीं है"
-
-msgid "Open"
-msgstr "खोलें"
-
-msgid "Edit"
-msgstr "संपादित करें"
-
-msgid "Remove"
-msgstr "हटाएँ"
-
-msgid "Applying…"
-msgstr "लागू हो रहा है…"
-
-msgid "Failed"
-msgstr "विफल"
-
-msgid "Done"
-msgstr "पूरा हुआ"
-
-msgid "This name is already used."
-msgstr "यह नाम पहले से उपयोग में है।"
-
-msgid "Choose an existing personal folder (not a system one)."
-msgstr "कोई मौजूदा निजी फ़ोल्डर चुनें (सिस्टम वाला नहीं)।"
-
+#: roudix-samba.py
 msgid "Searching…"
 msgstr "खोज रहा है…"
 
+#: roudix-samba.py
 msgid "Nothing found."
 msgstr "कुछ नहीं मिला।"
 
+#: roudix-samba.py
 msgid "Shared folder"
 msgstr "साझा फ़ोल्डर"
 
+#: roudix-samba.py
+msgid "Share name"
+msgstr "शेयर का नाम"
+
+#: roudix-samba.py
 msgid "Folder"
 msgstr "फ़ोल्डर"
 
+#: roudix-samba.py
 msgid "Browse"
 msgstr "ब्राउज़ करें"
 
+#: roudix-samba.py
+msgid "Guest access (no password)"
+msgstr "अतिथि पहुँच (बिना पासवर्ड)"
+
+#: roudix-samba.py
+msgid "Read only"
+msgstr "केवल पढ़ने के लिए"
+
+#: roudix-samba.py
 msgid "Your Samba password (empty: unchanged)"
 msgstr "आपका Samba पासवर्ड (खाली: अपरिवर्तित)"
 
+#: roudix-samba.py
+msgid "Turn on the Samba server to share this folder."
+msgstr "इस फ़ोल्डर को साझा करने के लिए Samba सर्वर चालू करें।"
+
+#: roudix-samba.py
+msgid "OK"
+msgstr "OK"
+
+#: roudix-samba.py
+msgid "Samba share"
+msgstr "Samba शेयर"
+
+#: roudix-samba.py
+msgid "Name"
+msgstr "नाम"
+
+#: roudix-samba.py
+msgid "Server (name or IP)"
+msgstr "सर्वर (नाम या IP)"
+
+#: roudix-samba.py
+msgid "Mount point (empty: /mnt/name)"
+msgstr "माउंट पॉइंट (खाली: /mnt/नाम)"
+
+#: roudix-samba.py
+msgid "User name"
+msgstr "उपयोगकर्ता नाम"
+
+#: roudix-samba.py
+msgid "Password"
+msgstr "पासवर्ड"
+
+#: roudix-samba.py
+msgid "Password (empty: keep current)"
+msgstr "पासवर्ड (खाली: मौजूदा रखें)"
+
+#: roudix-samba.py
+msgid "Domain (optional)"
+msgstr "डोमेन (वैकल्पिक)"
+
+#: roudix-samba.py
+msgid "Mount on first access"
+msgstr "पहली पहुँच पर माउंट करें"
+
+#: roudix-samba.py
+msgid "Automatic"
+msgstr "स्वचालित"
+
+#: roudix-samba.py
+msgid "SMB version"
+msgstr "SMB संस्करण"
+
+#: roudix-samba.py
 msgid "Find"
 msgstr "खोजें"
 
+#: roudix-samba.py
 msgid "Servers"
 msgstr "सर्वर"
 
+#: roudix-samba.py
 msgid "Shares"
 msgstr "शेयर"
 
+#: roudix-samba.py
 msgid "List"
 msgstr "सूची"
 
-msgid "Folders shared from this PC"
-msgstr "इस PC से साझा फ़ोल्डर"
+#: roudix-samba.py
+msgid "Enter a user name, or use guest access."
+msgstr "उपयोगकर्ता नाम दर्ज करें या अतिथि पहुँच चुनें।"
 
+#: roudix-samba.py
+msgid "Enter the password."
+msgstr "पासवर्ड दर्ज करें।"
+
+#: roudix-samba.py
+msgid "Roudix Samba"
+msgstr "Roudix Samba"
+
+#: roudix-samba.py
+msgid "Apply"
+msgstr "लागू करें"
+
+#: roudix-samba.py
 msgid "Remote shares"
 msgstr "दूरस्थ शेयर"
 
+#: roudix-samba.py
 msgid "Local shares"
 msgstr "स्थानीय शेयर"
 
-msgid "Remote share"
-msgstr "दूरस्थ शेयर"
+#: roudix-samba.py
+msgid "Services"
+msgstr "सेवाएँ"
 
+#: roudix-samba.py
+msgid "Samba server"
+msgstr "Samba सर्वर"
+
+#: roudix-samba.py
+msgid "Share folders from this PC (opens the Samba ports)"
+msgstr "इस PC से फ़ोल्डर साझा करें (Samba पोर्ट खुलते हैं)"
+
+#: roudix-samba.py
+msgid "Find servers on the network (Avahi, opens UDP 5353)"
+msgstr "नेटवर्क पर सर्वर खोजें (Avahi, UDP 5353 खुलता है)"
+
+#: roudix-samba.py
+msgid "Network discovery"
+msgstr "नेटवर्क खोज"
+
+#: roudix-samba.py
 msgid "Manage your remote Samba shares"
 msgstr "अपने दूरस्थ Samba शेयर प्रबंधित करें"
 
+#: roudix-samba.py
+msgid "Remote share"
+msgstr "दूरस्थ शेयर"
+
+#: roudix-samba.py
 msgid "List remote shares"
 msgstr "दूरस्थ शेयर दिखाएँ"
 
+#: roudix-samba.py
 msgid "Add remote share"
 msgstr "दूरस्थ शेयर जोड़ें"
 
+#: roudix-samba.py
 msgid "Local share"
 msgstr "स्थानीय शेयर"
 
+#: roudix-samba.py
 msgid "Share a local folder on your network via Samba"
 msgstr "Samba से अपने नेटवर्क पर स्थानीय फ़ोल्डर साझा करें"
 
+#: roudix-samba.py
 msgid "List local shares"
 msgstr "स्थानीय शेयर दिखाएँ"
 
+#: roudix-samba.py
 msgid "Add local share"
 msgstr "स्थानीय शेयर जोड़ें"
 
+#: roudix-samba.py
+msgid "configuration.nix does not import samba.local.nix: update Roudix first."
+msgstr ""
+"configuration.nix, samba.local.nix को इम्पोर्ट नहीं करता: पहले Roudix अपडेट करें।"
+
+#: roudix-samba.py
+msgid "Mounted"
+msgstr "माउंट है"
+
+#: roudix-samba.py
+msgid "Not mounted"
+msgstr "माउंट नहीं है"
+
+#: roudix-samba.py
+msgid "Open"
+msgstr "खोलें"
+
+#: roudix-samba.py
+msgid "Edit"
+msgstr "संपादित करें"
+
+#: roudix-samba.py
+msgid "Remove"
+msgstr "हटाएँ"
+
+#: roudix-samba.py
 msgid "No share yet."
 msgstr "अभी कोई शेयर नहीं।"
+
+#: roudix-samba.py
+msgid "Applying…"
+msgstr "लागू हो रहा है…"
+
+#: roudix-samba.py
+msgid "Done"
+msgstr "पूरा हुआ"
+
+#: roudix-samba.py
+msgid "Failed"
+msgstr "विफल"
+
+#: roudix_samba_core.py
+msgid "Enter a name."
+msgstr "नाम दर्ज करें।"
+
+#: roudix_samba_core.py
+msgid "Invalid server (host name or IP address)."
+msgstr "अमान्य सर्वर (होस्ट नाम या IP पता)।"
+
+#: roudix_samba_core.py
+msgid "Invalid share name."
+msgstr "अमान्य शेयर नाम।"
+
+#: roudix_samba_core.py
+msgid "The mount point must be under /mnt or /media, without spaces."
+msgstr "माउंट पॉइंट /mnt या /media के अंदर और बिना स्पेस का होना चाहिए।"
+
+#: roudix_samba_core.py
+msgid "This mount point is already used."
+msgstr "यह माउंट पॉइंट पहले से उपयोग में है।"
+
+#: roudix_samba_core.py
+msgid "This name is already used."
+msgstr "यह नाम पहले से उपयोग में है।"
+
+#: roudix_samba_core.py
+msgid "Choose an existing personal folder (not a system one)."
+msgstr "कोई मौजूदा निजी फ़ोल्डर चुनें (सिस्टम वाला नहीं)।"
