@@ -2,10 +2,10 @@
 # i18n.sh — gettext workflow for the installer (iso/roudix-installer) and the Roudix apps
 # (pkgs/roudix-welcome, roudix-switcher, roudix-store, roudix-config, roudix-kernel-switcher, roudix-hw-sync, roudix-scheduler, roudix-firewall).
 #
-#   scripts/i18n.sh update  [component…]   re-extract strings -> po/<domain>.pot, merge into every po/*.po,
+#   scripts/i18n.sh update  [component…]   re-extract strings -> po/<domain>.pot, merge into every "$PODIR"/*.po,
 #                                          and fill new messages from scripts/i18n-compendium/<lang>.po
 #                                          (translate a new string there once: `update` then leaves no gap)
-#   scripts/i18n.sh compile [component…]   po/*.po -> <locale dir>/<lang>/LC_MESSAGES/<domain>.mo
+#   scripts/i18n.sh compile [component…]   "$PODIR"/*.po -> <locale dir>/<lang>/LC_MESSAGES/<domain>.mo
 #                                          (to run from the source tree; Nix does it at build)
 #   scripts/i18n.sh check   [component…]   fail if a .po is out of date, has untranslated/fuzzy entries, or is invalid
 #   scripts/i18n.sh fix    [component…]   update, then check: one command after any change to a tr("…") string
@@ -29,27 +29,31 @@ REQUIRED_LANGS=" fr "
 # select <component>: sets DIR, DOMAIN and LOCALE_DIR (where `compile` puts the .mo files)
 select_component() {
     COMP=$1
+    PODIR=po
     case "$COMP" in
         installer) DIR=iso/roudix-installer; DOMAIN=roudix-installer; LOCALE_DIR=src/roudix_installer/locale ;;
         welcome)   DIR=pkgs/roudix-welcome;  DOMAIN=roudix-welcome;   LOCALE_DIR=locale ;;
         switcher)  DIR=pkgs/roudix-switcher; DOMAIN=roudix-switcher;  LOCALE_DIR=locale ;;
         store)     DIR=pkgs/roudix-store;    DOMAIN=roudix-store;     LOCALE_DIR=locale ;;
         config)    DIR=pkgs/roudix-config;   DOMAIN=roudix-config;    LOCALE_DIR=locale ;;
-        kernel-switcher) DIR=pkgs/roudix-kernel-switcher; DOMAIN=roudix-kernel-switcher; LOCALE_DIR=locale ;;
-        hw-sync)   DIR=pkgs/roudix-hw-sync;  DOMAIN=roudix-hw-sync;   LOCALE_DIR=locale ;;
-        scheduler) DIR=pkgs/roudix-scheduler-switcher; DOMAIN=roudix-scheduler; LOCALE_DIR=locale ;;
+        kernel-switcher) DIR=pkgs/roudix-hardware; DOMAIN=roudix-kernel-switcher; LOCALE_DIR=pages/locale; PODIR=po/kernel ;;
+        hw-sync)   DIR=pkgs/roudix-hardware; DOMAIN=roudix-hw-sync;   LOCALE_DIR=pages/locale; PODIR=po/hw-sync ;;
+        scheduler) DIR=pkgs/roudix-hardware; DOMAIN=roudix-scheduler; LOCALE_DIR=pages/locale; PODIR=po/scheduler ;;
         firewall)  DIR=pkgs/roudix-firewall; DOMAIN=roudix-firewall; LOCALE_DIR=locale ;;
         disk)  DIR=pkgs/roudix-disk; DOMAIN=roudix-disk; LOCALE_DIR=locale ;;
         transfer)  DIR=pkgs/roudix-transfer; DOMAIN=roudix-transfer; LOCALE_DIR=locale ;;
         *) echo "i18n.sh: unknown component '$COMP' (one of: $ALL_COMPONENTS)" >&2; exit 2 ;;
     esac
     cd "$ROOT/$DIR"
-    POT=po/$DOMAIN.pot
+    POT=$PODIR/$DOMAIN.pot
 }
 
 # Source files of the current component, relative to its directory.
 sources() {
     case "$COMP" in
+        kernel-switcher) echo pages/kernel.py ;;
+        scheduler) echo pages/scheduler.py ;;
+        hw-sync)   echo pages/hwsync.py ;;
         installer) find src/roudix_installer -name '*.py' ;;
         store)     { ls -1 ./*.py | sed 's|^\./||'; find roudix_store -name '*.py'; } ;;
         *)         ls -1 ./*.py | sed 's|^\./||' ;;
@@ -103,10 +107,10 @@ stats() {  # prints "<lang>: N translated, M fuzzy, K untranslated"; sets BAD=1 
 # msgid), so it never overwrites an existing translation, and it is tried before
 # fuzzy matching, so a fully covered new string never ends up fuzzy.
 cmd_update() {
-    mkdir -p po
+    mkdir -p "$PODIR"
     extract "$POT"
     local po lang comp args missing
-    for po in po/*.po; do
+    for po in "$PODIR"/*.po; do
         [ -e "$po" ] || continue
         lang=$(basename "$po" .po)
         comp="$ROOT/scripts/i18n-compendium/$lang.po"
@@ -129,7 +133,7 @@ cmd_update() {
 }
 
 cmd_compile() {
-    for po in po/*.po; do
+    for po in "$PODIR"/*.po; do
         [ -e "$po" ] || continue
         lang=$(basename "$po" .po)
         mkdir -p "$LOCALE_DIR/$lang/LC_MESSAGES"
@@ -140,11 +144,11 @@ cmd_compile() {
 
 cmd_new() {  # $1 = language
     local lang=$1
-    [ ! -e "po/$lang.po" ] || { echo "$DIR/po/$lang.po already exists" >&2; exit 1; }
-    mkdir -p po
+    [ ! -e "$PODIR/$lang.po" ] || { echo "$DIR/$PODIR/$lang.po already exists" >&2; exit 1; }
+    mkdir -p "$PODIR"
     extract "$POT"
-    msginit --no-translator --locale="$lang" --input="$POT" --output-file="po/$lang.po"
-    echo "created $DIR/po/$lang.po — translate it, then: scripts/i18n.sh compile $COMP"
+    msginit --no-translator --locale="$lang" --input="$POT" --output-file="$PODIR/$lang.po"
+    echo "created $DIR/$PODIR/$lang.po — translate it, then: scripts/i18n.sh compile $COMP"
 }
 
 cmd_check() {
@@ -155,7 +159,7 @@ cmd_check() {
     if ! diff -q <(msgcat --no-location "$POT") <(msgcat --no-location "$tmp/new.pot") >/dev/null; then
         echo "$DIR/$POT is out of date: run scripts/i18n.sh update $COMP"; BAD=1
     fi
-    for po in po/*.po; do
+    for po in "$PODIR"/*.po; do
         [ -e "$po" ] || continue
         # 2. same set of messages as the sources (nothing missing, nothing obsolete)
         if ! msgcmp --use-untranslated "$po" "$tmp/new.pot" 2>"$tmp/cmp.txt"; then

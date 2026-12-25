@@ -1,5 +1,7 @@
 [🇬🇧](features.md "English") · [🇫🇷](features.fr.md "Français") · **🇪🇸** · [🇧🇷](features.pt_BR.md "Português (Brasil)") · [🇷🇺](features.ru.md "Русский") · [🇨🇳](features.zh_CN.md "简体中文") · [🇮🇳](features.hi.md "हिन्दी") · [🇸🇦](features.ar.md "العربية")
 
+> Kernel Switcher, SCX Scheduler y Hardware Sync son ahora una sola aplicación: **Roudix Hardware**.
+
 <img src="../assets/mascot/stickers/pandoudix-gamer.png" align="right" width="110" alt="Pandoudix"/>
 
 # Funcionalidades

@@ -114,7 +114,7 @@ roudix/
 ├── pkgs/
 │   ├── roudix-branding / roudix-config / roudix-welcome
 │   ├── roudix-switcher/             # Roudix Customizer/Settings GUI (डेस्कटॉप, गेमिंग, एडिटर, टर्मिनल, ब्राउज़र, शेल, फ़ाइल मैनेजर, चैट, सिस्टम, इंटीग्रेशन)
-│   ├── roudix-kernel-switcher / roudix-scheduler-switcher / roudix-hw-sync
+│   ├── roudix-hardware
 │   ├── roudix-firewall/             # फ़ायरवॉल GUI (पोर्ट, भरोसेमंद इंटरफ़ेस → hosts/<host>/firewall.local.nix)
 │   ├── roudix-disk/ · roudix-store/ # डिस्क टूल · सॉफ़्टवेयर सेंटर (Nix + Flatpak)
 │   └── nemo-terminal/

@@ -1,4 +1,4 @@
-{ pkgs, lib, username, osConfig, roudixSwitcher, roudixBranding, roudix-kernel-switcher, roudix-hw-sync, roudix-disk, roudix-firewall, roudix-transfer, roudixStore, ... }:
+{ pkgs, lib, username, osConfig, roudixSwitcher, roudixBranding, roudix-hardware, roudix-disk, roudix-firewall, roudix-transfer, roudixStore, ... }:
 let
   desktopType = osConfig.roudix.desktop.type;
   shellType = osConfig.roudix.desktop.shell or "noctalia";
@@ -81,8 +81,7 @@ in
   home.packages = (with pkgs; [
     # Common apps
     roudixSwitcher
-    roudix-kernel-switcher
-    roudix-hw-sync
+    roudix-hardware
     roudix-disk
     roudix-firewall
     roudix-transfer

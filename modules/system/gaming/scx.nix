@@ -12,9 +12,9 @@
 #   - scx-loader systemd service (does NOT start at boot)
 #
 # NOTE: after a reboot, ananicy-cpp restarts automatically and SCX is not active.
-#       Use roudix-kernel-switcher to re-enable the desired scheduler.
+#       Use roudix-scheduler to re-enable the desired scheduler.
 
-{ pkgs, inputs, roudix-scheduler-switcher, ... }:
+{ pkgs, inputs, ... }:
 let
   scxctl = inputs.roudix-caches.packages.x86_64-linux.scxctl;
 
@@ -283,7 +283,6 @@ in
     inputs.roudix-caches.packages.x86_64-linux.scx.full   # scx_bpfland, scx_lavd, scx_flash, etc.
     scx-switch
     scx-restore
-    roudix-scheduler-switcher
   ];
 
   # Folder for the state file (last chosen scheduler, outside of ananicy)
