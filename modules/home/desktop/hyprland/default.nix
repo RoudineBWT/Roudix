@@ -207,7 +207,7 @@ in
       satty
 
       # Apps
-      mission-center
+      # mission-center
       gpu-screen-recorder
 
       # GTK theming

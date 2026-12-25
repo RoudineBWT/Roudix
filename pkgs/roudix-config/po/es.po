@@ -318,7 +318,9 @@ msgstr "Tiling de los workspaces"
 msgid ""
 "Tiling mode of each workspace on this screen. A workspace keeps the mode "
 "chosen here until you change it again."
-msgstr "Modo de tiling de cada workspace de esta pantalla. Un workspace conserva el modo elegido aquí hasta que lo cambies de nuevo."
+msgstr ""
+"Modo de tiling de cada workspace de esta pantalla. Un workspace conserva el "
+"modo elegido aquí hasta que lo cambies de nuevo."
 
 #: roudix-config-gui.py
 msgid "Restore this screen's default values"
@@ -429,6 +431,11 @@ msgstr "Descarta tus cambios en esta página"
 #: roudix-config-gui.py
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "Ejecuta `nh os switch` en una terminal (aplica tus cambios)"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "Estás en {t}: estos ajustes se aplicarán cuando pases a {wm}."
 
 #: roudix-config-gui.py roudix-config.py
 msgid "Settings"
@@ -645,9 +652,30 @@ msgid "{key} deleted — rebuild required."
 msgstr "{key} eliminado — rebuild necesario."
 
 #: roudix-config-gui.py
+msgid "Couldn't load this compositor"
+msgstr "No se pudo cargar este compositor"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Loading the configuration, please wait…"
+msgstr "Cargando la configuración, espera…"
+
+#: roudix-config-gui.py
 #, python-brace-format
 msgid "Couldn't prepare {custom_name}: {e}"
 msgstr "No se pudo preparar {custom_name}: {e}"
+
+#: roudix-config-gui.py
+msgid "Which compositor do you want to set up?"
+msgstr "¿Qué compositor quieres preparar?"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"Your current desktop stays {t}. Your changes will apply when you switch to "
+"the compositor you pick."
+msgstr ""
+"Tu escritorio actual sigue siendo {t}. Los cambios se aplicarán cuando pases "
+"al compositor que elijas."
 
 #: roudix-config-gui.py
 msgid "Not available"
@@ -999,6 +1027,14 @@ msgstr "muestra las reglas gestionadas y sale"
 #: roudix-config.py
 msgid "only create the -custom.nix file, then exit"
 msgstr "solo crea el archivo -custom.nix y sale"
+
+#: roudix-config.py
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "configurar este compositor, aunque no sea el activo"
+
+#: roudix-config.py
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "Elige un compositor con --wm (umbriel, niri o mangowc)."
 
 #: roudix-config.py
 msgid "Nothing to do."
@@ -2077,20 +2113,6 @@ msgid "choose at least one setting"
 msgstr "elige al menos un ajuste"
 
 #: roudix_config_core.py
-#, python-brace-format
-msgid ""
-"Roudix Config isn't available on {t}: use its native settings (System "
-"Settings)."
-msgstr ""
-"Roudix Config no está disponible en {t}: usa sus ajustes nativos "
-"(Configuración del sistema)."
-
-#: roudix_config_core.py
-#, python-brace-format
-msgid "Roudix Config doesn't support {t} yet (for now: {join})."
-msgstr "Roudix Config aún no admite {t} (por ahora: {join})."
-
-#: roudix_config_core.py
 msgid ""
 "Can't determine the desktop (roudix.desktop.type). Rebuild so that ~/.local/"
 "share/roudix/desktop-type gets created."
@@ -2137,6 +2159,18 @@ msgstr "sintaxis de Nix válida"
 #: roudix_config_core.py
 msgid "syntax error"
 msgstr "error de sintaxis"
+
+#, python-brace-format
+#~ msgid ""
+#~ "Roudix Config isn't available on {t}: use its native settings (System "
+#~ "Settings)."
+#~ msgstr ""
+#~ "Roudix Config no está disponible en {t}: usa sus ajustes nativos "
+#~ "(Configuración del sistema)."
+
+#, python-brace-format
+#~ msgid "Roudix Config doesn't support {t} yet (for now: {join})."
+#~ msgstr "Roudix Config aún no admite {t} (por ahora: {join})."
 
 #~ msgid ""
 #~ "The most common settings. A value you changed is marked ✎ (↶ to restore "

@@ -2419,3 +2419,42 @@ msgstr "Formatear"
 
 msgid "format"
 msgstr "formatear"
+
+msgid "Couldn't load this compositor"
+msgstr "No se pudo cargar este compositor"
+
+msgid "Loading the configuration, please wait…"
+msgstr "Cargando la configuración, espera…"
+
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "configurar este compositor, aunque no sea el activo"
+
+msgid "Which compositor do you want to set up?"
+msgstr "¿Qué compositor quieres preparar?"
+
+msgid "Your current desktop stays {t}. Your changes will apply when you switch to the compositor you pick."
+msgstr "Tu escritorio actual sigue siendo {t}. Los cambios se aplicarán cuando pases al compositor que elijas."
+
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "Estás en {t}: estos ajustes se aplicarán cuando pases a {wm}."
+
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "Elige un compositor con --wm (umbriel, niri o mangowc)."
+
+msgid "Minimal"
+msgstr "Mínimo"
+
+msgid "Icons only, with a row of colour dots"
+msgstr "Solo iconos, con una fila de puntos de color"
+
+msgid "Tree"
+msgstr "Árbol"
+
+msgid "Tree layout, one colour per group"
+msgstr "Diseño en árbol, un color por grupo"
+
+msgid "Boxed"
+msgstr "Enmarcado"
+
+msgid "Framed System, Hardware and Software blocks"
+msgstr "Bloques de Sistema, Hardware y Software enmarcados"

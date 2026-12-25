@@ -8,6 +8,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import hashlib
+import threading
+import socket
+import getpass
 import re
 import shlex
 import shutil
@@ -349,7 +353,7 @@ def list_windows() -> list[dict]:
 
 
 def list_outputs() -> list[str]:
-    return list(backend().outputs_runtime())
+    return list(list_outputs_full())
 
 
 def _desktop_dirs() -> list[Path]:
@@ -514,12 +518,13 @@ def rule_summary(rule: dict) -> str:
 # ───────────────────────── availability (which compositor?) ─────────────────────────
 
 SUPPORTED = {"umbriel", "niri", "mangowc"}
-NATIVE_DE = {"gnome", "kde", "cinnamon", "xfce", "cosmic"}
 TRANSFORMS = ["normal", "90", "180", "270", "flipped", "flipped-90", "flipped-180", "flipped-270"]
 
 
 def config_home() -> Path:
-    return Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+    # ROUDIX_REF_DIR: reference config of an inactive compositor (see use_wm).
+    return Path(os.environ.get("ROUDIX_REF_DIR")
+                or os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
 
 
 def data_home() -> Path:
@@ -546,16 +551,107 @@ def desktop_type() -> str | None:
     return None
 
 
+_REF_LOCK = threading.Lock()
+
+
+def _fingerprint(wm: str) -> str:
+    """Hash of everything in the repo that can change `wm`'s config."""
+    from roudix_config_backends import BACKENDS
+    root = repo_root().resolve()
+    own = BACKENDS[wm].custom_name
+    others = {b.custom_name for b in BACKENDS.values()} - {own}
+    h = hashlib.sha256()
+    for folder, dirs, files in os.walk(root):
+        dirs[:] = sorted(d for d in dirs if d not in (".git", "__pycache__"))
+        for name in sorted(files):
+            p = Path(folder) / name
+            if name in others or name.endswith(".bak") or not p.is_file():
+                continue
+            data = p.read_bytes()
+            example = p.with_name(name + ".example")
+            # An untouched template counts as "no custom file yet".
+            if name == own and example.exists() and data == example.read_bytes():
+                continue
+            h.update(str(p.relative_to(root)).encode() + b"\0" + hashlib.sha256(data).digest())
+    return h.hexdigest()
+
+
+def build_ref(wm: str) -> Path:
+    """Folder holding `wm`'s config, rebuilt by Nix only when the repo changed."""
+    out = Path.home() / ".cache" / "roudix" / f"ref-{wm}"
+    stamp = out.with_name(out.name + ".hash")
+    key = _fingerprint(wm)
+
+    def fresh() -> bool:
+        return out.exists() and stamp.exists() and stamp.read_text() == key
+
+    if fresh():
+        return out
+    with _REF_LOCK:
+        if not fresh():
+            _nix_build(wm, out)
+            stamp.write_text(key)
+    return out
+
+
+def prefetch_refs() -> None:
+    """Build the inactive compositors ahead of time (errors show up when picked)."""
+    from roudix_config_backends import BACKENDS
+    for wm in BACKENDS:
+        if wm != desktop_type():
+            try:
+                build_ref(wm)
+            except Exception:  # noqa: BLE001
+                pass
+
+
+def use_wm(wm: str) -> None:
+    """Edit `wm` even when it isn't the active compositor. Its default config is
+    built by Nix from the repo (nothing is activated). Raises on failure."""
+    if wm == desktop_type():
+        os.environ.pop("ROUDIX_BACKEND", None)
+        os.environ.pop("ROUDIX_REF_DIR", None)
+        return
+    out = build_ref(wm)
+    os.environ["ROUDIX_BACKEND"] = wm
+    os.environ["ROUDIX_REF_DIR"] = str(out)
+
+
+def _nix_build(wm: str, out: Path) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    prefix = json.dumps({"mangowc": "mango"}.get(wm, wm) + "/")
+    expr = f"""
+      let
+        sys = (builtins.getFlake {json.dumps("path:" + str(repo_root().resolve()))})
+          .nixosConfigurations.{json.dumps(socket.gethostname())};
+        other = sys.extendModules {{ modules = [ ({{ lib, ... }}: {{
+          roudix.desktop.type = lib.mkForce {json.dumps(wm)}; }}) ]; }};
+        lib = sys.pkgs.lib;
+        hm = other.config.home-manager.users.{json.dumps(getpass.getuser())};
+        # Home-Manager targets are relative to $HOME: ".config/niri/config.kdl".
+        base = lib.removePrefix "${{hm.home.homeDirectory}}/" hm.xdg.configHome + "/";
+        files = builtins.filter (f: f.enable && lib.hasPrefix (base + {prefix}) f.target)
+          (builtins.attrValues hm.xdg.configFile);
+      in
+        assert files != [ ];
+        sys.pkgs.linkFarm "roudix-ref" (map (f: {{ name = lib.removePrefix base f.target; path = f.source; }}) files)
+    """
+    r = subprocess.run(["nix", "--extra-experimental-features", "nix-command flakes", "build",
+                        "--impure", "--accept-flake-config", "--out-link", str(out), "--expr", expr],
+                       capture_output=True, text=True)
+    if r.returncode:
+        raise ValueError(r.stderr.strip()[-1500:])
+
+
+def needs_wm() -> bool:
+    """True on a desktop the app can't configure (GNOME, KDE…) until a compositor is picked."""
+    return desktop_type() not in SUPPORTED and not os.environ.get("ROUDIX_BACKEND")
+
+
 def availability() -> str | None:
     """None when the tool can run, else the reason it can't."""
-    t = desktop_type()
-    if t in SUPPORTED:
+    if desktop_type():
         return None
-    if t in NATIVE_DE:
-        return tr("Roudix Config isn't available on {t}: use its native settings (System "
-                "Settings).").format(t=t)
-    if t:
-        return tr("Roudix Config doesn't support {t} yet (for now: {join}).").format(t=t, join=', '.join(sorted(SUPPORTED)))
     return tr("Can't determine the desktop (roudix.desktop.type). Rebuild so that "
              "~/.local/share/roudix/desktop-type gets created.")
 
@@ -620,9 +716,12 @@ def save_output_override(name: str, desired: dict) -> None:
     ws_desired = desired.pop("ws_layout", None)
     live = B.load_live()
     base = B.effective_outputs(live, {}).get(name, {})
-    keep = {k: v for k, v in desired.items() if not _same(base.get(k), v)}
     data = load_data()
     ov = data.setdefault("overrides", {})
+    # A key already overridden stays: after a rebuild the live config contains it,
+    # so comparing with `live` alone would silently drop it on the next save.
+    prev = ov.get("output", {}).get(name, {})
+    keep = {k: v for k, v in desired.items() if k in prev or not _same(base.get(k), v)}
     outs = ov.setdefault("output", {})
     if keep:
         outs[name] = keep
@@ -632,9 +731,11 @@ def save_output_override(name: str, desired: dict) -> None:
         ov.pop("output", None)
     if ws_desired is not None and B.ws_layout_modes:
         rules, default = B.ws_layout_rules(live, name), B.ws_layout_default(live, name)
-        keep_ws = {str(i): m for i, m in sorted(ws_desired.items())
-                   if m in B.ws_layout_modes and m != rules.get(int(i), default)}
         wl = ov.setdefault("workspace_layout", {})
+        prev_ws = wl.get(name, {})
+        keep_ws = {str(i): m for i, m in sorted(ws_desired.items())
+                   if m in B.ws_layout_modes
+                   and (str(i) in prev_ws or m != rules.get(int(i), default))}
         if keep_ws:
             wl[name] = keep_ws
         else:
@@ -854,9 +955,68 @@ def spawn_rebuild() -> str:
     raise ValueError(tr("No terminal found: run the rebuild by hand (the `rebuild` alias)."))
 
 
+# ── screens read from the kernel: works from any desktop (GNOME, KDE, X11…) ──
+
+DRM_ROOT = Path("/sys/class/drm")
+
+
+def _edid_timings(edid: bytes):
+    """(width, height, refresh) of every detailed timing: base block, CTA, DisplayID."""
+    def dtd(d: bytes):
+        clock = int.from_bytes(d[0:2], "little") * 10_000
+        if not clock or d[17] & 0x80:          # text descriptor / interlaced
+            return
+        w, hb = d[2] | (d[4] & 0xF0) << 4, d[3] | (d[4] & 0x0F) << 8
+        h, vb = d[5] | (d[7] & 0xF0) << 4, d[6] | (d[7] & 0x0F) << 8
+        if w and h:
+            yield w, h, clock / ((w + hb) * (h + vb))
+
+    for start in range(0, len(edid) - 127, 128):
+        b = edid[start:start + 128]
+        if start == 0 or b[0] == 0x02:
+            first = 54 if start == 0 else b[2]
+            for i in range(first, 126 - 17, 18) if first >= 4 else ():
+                yield from dtd(b[i:i + 18])
+        elif b[0] == 0x70:                     # DisplayID: high refresh rates live here
+            i, end = 5, min(5 + b[2], 127)
+            while i + 3 <= end:
+                tag, size = b[i], b[i + 2]
+                unit = {0x03: 10_000, 0x22: 1_000}.get(tag)
+                for j in range(i + 3, i + 3 + size - 19, 20) if unit else ():
+                    t = b[j:j + 20]
+                    if len(t) < 20 or t[3] & 0x10:
+                        continue
+                    n = lambda k: int.from_bytes(t[k:k + 2], "little") + 1
+                    clock = (int.from_bytes(t[0:3], "little") + 1) * unit
+                    w, hb, h, vb = n(4), n(6), n(12), n(14)
+                    yield w, h, clock / ((w + hb) * (h + vb))
+                i += 3 + size
+
+
+def drm_outputs() -> dict[str, dict]:
+    """Connected screens as the kernel sees them (same names as the compositors).
+    Position, scale and current mode are left to the config."""
+    res: dict[str, dict] = {}
+    for folder in sorted(DRM_ROOT.glob("card*-*")):
+        try:
+            if (folder / "status").read_text().strip() != "connected":
+                continue
+            edid = (folder / "edid").read_bytes()
+        except OSError:
+            continue
+        found = sorted(set(_edid_timings(edid)), key=lambda m: (m[0] * m[1], m[2]), reverse=True)
+        info = {"modes": list(dict.fromkeys(f"{w}x{h}@{r:.3f}" for w, h, r in found)),
+                "current": None}
+        for i in range(54, min(len(edid), 126) - 17, 18):
+            if edid[i:i + 4] == b"\0\0\0\xfc":    # monitor name descriptor
+                info["label"] = edid[i + 5:i + 18].split(b"\n")[0].decode("ascii", "replace").strip()
+        res[folder.name.split("-", 1)[1]] = info
+    return res
+
+
 def list_outputs_full() -> dict[str, dict]:
     """name -> {modes: ["2560x1440@240.000", ...], current: str|None}"""
-    return backend().outputs_runtime()
+    return backend().outputs_runtime() or drm_outputs()
 
 
 def screen_names(effective: dict, detected: dict) -> list[str]:

@@ -18,6 +18,8 @@ from __future__ import annotations
 import copy
 import re
 import sys
+import os
+import threading
 from pathlib import Path
 
 _here = Path(__file__).resolve().parent
@@ -30,8 +32,9 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
+from roudix_config_backends import BACKENDS
 from roudix_config_core import (  # noqa: E402
-    PLACEMENTS, TRANSFORMS, availability, tr, backend, bind_action, blur_label, bootstrap, build_rule, capture_label,
+    PLACEMENTS, TRANSFORMS, availability, use_wm, prefetch_refs, needs_wm, desktop_type, tr, backend, bind_action, blur_label, bootstrap, build_rule, capture_label,
     build_sources, custom_path, effective_binds, effective_outputs, get_overrides, list_desktop_apps,
     list_outputs, list_outputs_full, list_windows, load_data, load_live, load_seen, nix_parse_check, screen_names,
     placement_label, remember_windows, reset_override, rule_preview, rule_summary, save_binds_override,
@@ -1142,6 +1145,10 @@ class ConfigWindow(Adw.ApplicationWindow):
         content_view = Adw.ToolbarView(content=self.stack)
         content_view.add_top_bar(header)
         content_view.add_top_bar(self.banner)
+        if backend().id != desktop_type():
+            content_view.add_top_bar(Adw.Banner(revealed=True, title=tr(
+                "You're on {t}: these settings will apply when you switch to {wm}.").format(
+                    t=desktop_type(), wm=backend().label)))
         self.content_page = Adw.NavigationPage(title=tr("Settings"), child=content_view)
 
         # ── sidebar: search + categories ──
@@ -1158,6 +1165,7 @@ class ConfigWindow(Adw.ApplicationWindow):
         search_box = Gtk.Box(margin_start=8, margin_end=8, margin_bottom=8)
         search_box.append(self.search)
         side_view = Adw.ToolbarView()
+        side_view.add_top_bar(self.make_wm_picker())
         side_view.add_top_bar(side_head)
         side_view.add_top_bar(search_box)
         side_view.set_content(Gtk.ScrolledWindow(child=self.nav, hscrollbar_policy=Gtk.PolicyType.NEVER))
@@ -1780,6 +1788,44 @@ class ConfigWindow(Adw.ApplicationWindow):
 
 # ───────────────────────── application ─────────────────────────
 
+def _wm_picker(self) -> Gtk.DropDown:
+    ids = list(BACKENDS)
+    pick = Gtk.DropDown.new_from_strings([BACKENDS[i].label for i in ids])
+    pick.set_selected(ids.index(backend().id))
+    for side in ("start", "end", "bottom"):
+        getattr(pick, f"set_margin_{side}")(8)
+
+    def done(error):
+        if error is None:  # restart so that every page reloads with the new backend
+            os.execv(sys.executable, [sys.executable, *sys.argv])
+        pick.set_sensitive(True)
+        pick.set_selected(ids.index(backend().id))
+        dialog = Adw.MessageDialog(transient_for=self, heading=tr("Couldn't load this compositor"), body=error)
+        dialog.add_response("ok", "OK")
+        dialog.present()
+
+    def work(wm):
+        try:
+            use_wm(wm)
+            GLib.idle_add(done, None)
+        except Exception as e:  # noqa: BLE001 - shown in the dialog
+            GLib.idle_add(done, str(e))
+
+    def changed(*_):
+        wm = ids[pick.get_selected()]
+        if wm == backend().id:
+            return
+        pick.set_sensitive(False)
+        self.overlay.add_toast(Adw.Toast(title=tr("Loading the configuration, please wait…")))
+        threading.Thread(target=work, args=(wm,), daemon=True).start()
+
+    pick.connect("notify::selected", changed)
+    return pick
+
+
+ConfigWindow.make_wm_picker = _wm_picker
+
+
 class App(Adw.Application):
     def __init__(self):
         super().__init__(application_id=APP_ID)
@@ -1796,6 +1842,8 @@ class App(Adw.Application):
         reason = availability()
         if reason:
             self.win = self.unavailable(reason)
+        elif needs_wm():
+            self.win = self.chooser()
         else:
             try:
                 msgs = bootstrap()
@@ -1804,7 +1852,47 @@ class App(Adw.Application):
                 self.win.present()
                 return
             self.win = ConfigWindow(self, msgs)
+            if desktop_type() in BACKENDS:  # on a DE, only build what is picked
+                threading.Thread(target=prefetch_refs, daemon=True).start()
         self.win.present()
+
+    def chooser(self) -> Adw.ApplicationWindow:
+        """First screen on a desktop without a backend: pick what to set up."""
+        win = Adw.ApplicationWindow(application=self, title="Roudix Config", default_width=520, default_height=480)
+        page = Adw.StatusPage(
+            icon_name=APP_ID, title=tr("Which compositor do you want to set up?"),
+            description=tr("Your current desktop stays {t}. Your changes will apply when you "
+                           "switch to the compositor you pick.").format(t=desktop_type()))
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, halign=Gtk.Align.CENTER)
+
+        def done(error):
+            if error is None:  # ROUDIX_BACKEND is now set: restart on it
+                os.execv(sys.executable, [sys.executable, *sys.argv])
+            box.set_sensitive(True)
+            page.set_description(GLib.markup_escape_text(error))
+
+        def work(wm):
+            try:
+                use_wm(wm)
+                GLib.idle_add(done, None)
+            except Exception as e:  # noqa: BLE001 - shown on the page
+                GLib.idle_add(done, str(e))
+
+        def pick(_button, wm):
+            box.set_sensitive(False)
+            page.set_description(tr("Loading the configuration, please wait…"))
+            threading.Thread(target=work, args=(wm,), daemon=True).start()
+
+        for wm, b in BACKENDS.items():
+            button = Gtk.Button(label=b.label, width_request=220)
+            button.add_css_class("pill")
+            button.connect("clicked", pick, wm)
+            box.append(button)
+        page.set_child(box)
+        view = Adw.ToolbarView(content=page)
+        view.add_top_bar(Adw.HeaderBar())
+        win.set_content(view)
+        return win
 
     def unavailable(self, reason: str) -> Adw.ApplicationWindow:
         win = Adw.ApplicationWindow(application=self, title="Roudix Config", default_width=520, default_height=360)

@@ -423,6 +423,11 @@ msgstr ""
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr ""
 
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr ""
+
 #: roudix-config-gui.py roudix-config.py
 msgid "Settings"
 msgstr ""
@@ -619,8 +624,27 @@ msgid "{key} deleted — rebuild required."
 msgstr ""
 
 #: roudix-config-gui.py
+msgid "Couldn't load this compositor"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Loading the configuration, please wait…"
+msgstr ""
+
+#: roudix-config-gui.py
 #, python-brace-format
 msgid "Couldn't prepare {custom_name}: {e}"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Which compositor do you want to set up?"
+msgstr ""
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"Your current desktop stays {t}. Your changes will apply when you switch to "
+"the compositor you pick."
 msgstr ""
 
 #: roudix-config-gui.py
@@ -943,6 +967,14 @@ msgstr ""
 
 #: roudix-config.py
 msgid "only create the -custom.nix file, then exit"
+msgstr ""
+
+#: roudix-config.py
+msgid "configure this compositor, even if it isn't the active one"
+msgstr ""
+
+#: roudix-config.py
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
 msgstr ""
 
 #: roudix-config.py
@@ -1973,18 +2005,6 @@ msgstr ""
 
 #: roudix_config_core.py
 msgid "choose at least one setting"
-msgstr ""
-
-#: roudix_config_core.py
-#, python-brace-format
-msgid ""
-"Roudix Config isn't available on {t}: use its native settings (System "
-"Settings)."
-msgstr ""
-
-#: roudix_config_core.py
-#, python-brace-format
-msgid "Roudix Config doesn't support {t} yet (for now: {join})."
 msgstr ""
 
 #: roudix_config_core.py

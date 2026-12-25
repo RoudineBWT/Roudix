@@ -1203,6 +1203,26 @@ msgid "Same layout, with nix + flatpak package counts"
 msgstr "نفس التخطيط، مع عدد حزم nix + flatpak"
 
 #: roudix-switcher.py
+msgid "Icons only, with a row of colour dots"
+msgstr "أيقونات فقط مع صف من النقاط الملونة"
+
+#: roudix-switcher.py
+msgid "Tree"
+msgstr "شجرة"
+
+#: roudix-switcher.py
+msgid "Tree layout, one colour per group"
+msgstr "تخطيط شجري بلون لكل مجموعة"
+
+#: roudix-switcher.py
+msgid "Boxed"
+msgstr "مؤطَّر"
+
+#: roudix-switcher.py
+msgid "Framed System, Hardware and Software blocks"
+msgstr "أقسام النظام والعتاد والبرمجيات داخل إطارات"
+
+#: roudix-switcher.py
 msgid "730-day challenge with a progress bar"
 msgstr "تحدي 730 يومًا مع شريط تقدم"
 
@@ -1245,6 +1265,10 @@ msgstr "فراشة"
 #: roudix-switcher.py
 msgid "Butterfly, multi-colour"
 msgstr "فراشة متعددة الألوان"
+
+#: roudix-switcher.py
+msgid "NixOS snowflake, Roudix colours"
+msgstr "ندفة NixOS بألوان Roudix"
 
 #: roudix-switcher.py
 msgid "Panda (hoodie)"
@@ -1493,6 +1517,16 @@ msgstr "الواجهة الرسومية"
 #: roudix-switcher.py
 msgid "Scratchpad apps"
 msgstr "تطبيقات scratchpad"
+
+#: roudix-switcher.py
+msgid "Roudix theme"
+msgstr "سمة Roudix"
+
+#: roudix-switcher.py
+msgid ""
+"Roudix colours for applications. On Cinnamon, also adds the Roudix panel "
+"themes."
+msgstr "ألوان Roudix للتطبيقات. على Cinnamon تُضاف أيضًا سمات لوحة Roudix."
 
 #: roudix-switcher.py
 msgid "Umbriel effects"
@@ -2385,6 +2419,13 @@ msgid ""
 msgstr ""
 "<span color='red'>خطأ في كتابة إعدادات scratchpad: {markup_escape_text}</"
 "span>"
+
+#: roudix-switcher.py
+#, python-brace-format
+msgid ""
+"<span color='red'>Error writing theme config: {markup_escape_text}</span>"
+msgstr ""
+"<span color='red'>خطأ في كتابة إعدادات السمة: {markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format

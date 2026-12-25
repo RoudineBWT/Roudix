@@ -29,20 +29,12 @@ msgid "Desktop, shell, apps and system tweaks"
 msgstr "桌面、shell、应用和系统调整"
 
 #: roudix-welcome.py
-msgid "Kernel Switcher"
-msgstr "内核切换器"
+msgid "Hardware & Performance"
+msgstr "硬件与性能"
 
 #: roudix-welcome.py
-msgid "Pick your CachyOS kernel variant"
-msgstr "选择你的 CachyOS 内核变体"
-
-#: roudix-welcome.py
-msgid "SCX Scheduler"
-msgstr "SCX 调度器"
-
-#: roudix-welcome.py
-msgid "Choose and apply an SCX scheduler"
-msgstr "选择并应用 SCX 调度器"
+msgid "Kernel, SCX scheduler and hardware sync"
+msgstr "内核、SCX 调度器与硬件检测"
 
 #: roudix-welcome.py
 msgid "Disks"
@@ -61,12 +53,12 @@ msgid "Open ports and trusted interfaces"
 msgstr "开放端口和受信任的接口"
 
 #: roudix-welcome.py
-msgid "Hardware Sync"
-msgstr "硬件同步"
+msgid "Network Shares"
+msgstr "网络共享"
 
 #: roudix-welcome.py
-msgid "Changed PC? Update your CPU/GPU settings"
-msgstr "换了电脑？更新你的 CPU/GPU 设置"
+msgid "Mount Samba shares"
+msgstr "挂载 Samba 共享"
 
 #: roudix-welcome.py
 msgid "Compositor Config"
@@ -174,7 +166,9 @@ msgstr "TPM 2.0"
 msgid ""
 "No TPM 2.0 found. EAC needs one: look for fTPM (AMD) or PTT (Intel) in the "
 "firmware setup and turn it on."
-msgstr "未找到 TPM 2.0。EAC 需要它:请在固件设置中查找 fTPM(AMD)或 PTT(Intel)并将其开启。"
+msgstr ""
+"未找到 TPM 2.0。EAC 需要它:请在固件设置中查找 fTPM(AMD)或 PTT(Intel)并将其开"
+"启。"
 
 #: roudix-welcome.py
 msgid "Limine bootloader"
@@ -208,7 +202,9 @@ msgstr "EAC 启动项"
 msgid ""
 "Turn on the “NixOS EAC” entry and rebuild. This also puts the kernel "
 "vendor’s certificate next to your keys, so both can be enrolled in one go."
-msgstr "开启“NixOS EAC”启动项并重新构建系统。这也会把内核供应商的证书放在你的密钥旁边,以便一次性注册两者。"
+msgstr ""
+"开启“NixOS EAC”启动项并重新构建系统。这也会把内核供应商的证书放在你的密钥旁"
+"边,以便一次性注册两者。"
 
 #: roudix-welcome.py
 msgid "Enable and rebuild"
@@ -232,7 +228,9 @@ msgid ""
 "The firmware has to be in Setup Mode first. In its setup, clear (do not "
 "restore) the Secure Boot keys and leave Secure Boot off. Then start Roudix "
 "again and come back here."
-msgstr "固件必须先处于 Setup Mode。请在固件设置中清除(不要恢复)Secure Boot 密钥,并保持 Secure Boot 关闭。然后重新启动 Roudix 并回到这里。"
+msgstr ""
+"固件必须先处于 Setup Mode。请在固件设置中清除(不要恢复)Secure Boot 密钥,并保"
+"持 Secure Boot 关闭。然后重新启动 Roudix 并回到这里。"
 
 #: roudix-welcome.py
 msgid "Restart into firmware setup"
@@ -256,7 +254,9 @@ msgstr "Secure Boot"
 msgid ""
 "Restart once with Secure Boot still off to check that Roudix starts "
 "normally. Then turn Secure Boot on in the firmware setup."
-msgstr "在 Secure Boot 仍关闭的情况下重启一次,检查 Roudix 能否正常启动。然后在固件设置中开启 Secure Boot。"
+msgstr ""
+"在 Secure Boot 仍关闭的情况下重启一次,检查 Roudix 能否正常启动。然后在固件设"
+"置中开启 Secure Boot。"
 
 #: roudix-welcome.py
 msgid "“NixOS EAC” boot entry"
@@ -280,13 +280,17 @@ msgstr "EAC 服务"
 msgid ""
 "Epic installs it the first time a protected game starts. Start the game from "
 "a graphical session: it asks for your password."
-msgstr "Epic 会在首次启动受保护的游戏时安装它。请从图形会话中启动游戏:它会要求输入你的密码。"
+msgstr ""
+"Epic 会在首次启动受保护的游戏时安装它。请从图形会话中启动游戏:它会要求输入你"
+"的密码。"
 
 #: roudix-welcome.py
 msgid ""
 "Windows is installed: if it uses BitLocker, have its recovery key ready "
 "(aka.ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
-msgstr "已安装 Windows:如果它使用 BitLocker,请准备好恢复密钥(aka.ms/myrecoverykey)。更改 Secure Boot 密钥可能会让它要求输入该密钥。"
+msgstr ""
+"已安装 Windows:如果它使用 BitLocker,请准备好恢复密钥(aka.ms/myrecoverykey)。"
+"更改 Secure Boot 密钥可能会让它要求输入该密钥。"
 
 #: roudix-welcome.py
 msgid "Close"
@@ -389,7 +393,10 @@ msgid ""
 "signed by a well-known vendor. Roudix adds a separate “NixOS EAC” boot entry "
 "for it; your normal system is not touched. Epic has not confirmed yet that "
 "this setup is accepted."
-msgstr "Linux 版 Easy Anti-Cheat(v2)需要 Secure Boot、TPM 2.0 以及由知名供应商签名的内核。为此,Roudix 会添加一个独立的“NixOS EAC”启动项;你的常用系统不会被改动。Epic 尚未确认这种配置会被接受。"
+msgstr ""
+"Linux 版 Easy Anti-Cheat(v2)需要 Secure Boot、TPM 2.0 以及由知名供应商签名的"
+"内核。为此,Roudix 会添加一个独立的“NixOS EAC”启动项;你的常用系统不会被改动。"
+"Epic 尚未确认这种配置会被接受。"
 
 #: roudix-welcome.py
 msgid "Kernel for the EAC entry"
@@ -435,7 +442,8 @@ msgstr "检查要求"
 msgid ""
 "Run it while the “NixOS EAC” entry is running. It tests that boot against "
 "Epic’s published requirements."
-msgstr "请在“NixOS EAC”启动项运行时执行。它会对照 Epic 发布的要求测试该次启动。"
+msgstr ""
+"请在“NixOS EAC”启动项运行时执行。它会对照 Epic 发布的要求测试该次启动。"
 
 #: roudix-welcome.py
 msgid "Check the EAC requirements"
@@ -495,7 +503,9 @@ msgstr "启用 EAC 启动项"
 msgid ""
 "This turns on the “NixOS EAC” boot entry in your configuration and rebuilds "
 "the system. Your normal boot entry stays as it is. Continue?"
-msgstr "这会在你的配置中开启“NixOS EAC”启动项并重新构建系统。你的常用启动项保持不变。继续吗?"
+msgstr ""
+"这会在你的配置中开启“NixOS EAC”启动项并重新构建系统。你的常用启动项保持不变。"
+"继续吗?"
 
 #: roudix-welcome.py
 msgid "Sign the bootloader"
@@ -506,7 +516,9 @@ msgid ""
 "This turns on Secure Boot signing in your configuration and rebuilds, so the "
 "bootloader is signed with your keys. Secure Boot stays off in the firmware "
 "until you turn it on yourself. Continue?"
-msgstr "这会在你的配置中开启 Secure Boot 签名并重新构建,使引导加载器用你的密钥签名。在你自己开启之前,固件中的 Secure Boot 仍保持关闭。继续吗?"
+msgstr ""
+"这会在你的配置中开启 Secure Boot 签名并重新构建,使引导加载器用你的密钥签名。"
+"在你自己开启之前,固件中的 Secure Boot 仍保持关闭。继续吗?"
 
 #: roudix-welcome.py
 msgid ""
@@ -530,7 +542,27 @@ msgstr "未找到 roudix-eac-reboot。请改为在终端中运行 `sudo eac-rebo
 msgid ""
 "Save your work first. The computer restarts once into the “NixOS EAC” entry; "
 "the next restart goes back to your normal system."
-msgstr "请先保存你的工作。电脑将重启一次进入“NixOS EAC”启动项;下一次重启会回到你的常用系统。"
+msgstr ""
+"请先保存你的工作。电脑将重启一次进入“NixOS EAC”启动项;下一次重启会回到你的常"
+"用系统。"
+
+#~ msgid "Kernel Switcher"
+#~ msgstr "内核切换器"
+
+#~ msgid "Pick your CachyOS kernel variant"
+#~ msgstr "选择你的 CachyOS 内核变体"
+
+#~ msgid "SCX Scheduler"
+#~ msgstr "SCX 调度器"
+
+#~ msgid "Choose and apply an SCX scheduler"
+#~ msgstr "选择并应用 SCX 调度器"
+
+#~ msgid "Hardware Sync"
+#~ msgstr "硬件同步"
+
+#~ msgid "Changed PC? Update your CPU/GPU settings"
+#~ msgstr "换了电脑？更新你的 CPU/GPU 设置"
 
 #~ msgid ""
 #~ "<span size='small'>Roudix is your personal NixOS distribution: Wayland "

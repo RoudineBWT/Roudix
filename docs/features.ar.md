@@ -1,5 +1,7 @@
 [🇬🇧](features.md "English") · [🇫🇷](features.fr.md "Français") · [🇪🇸](features.es.md "Español") · [🇧🇷](features.pt_BR.md "Português (Brasil)") · [🇷🇺](features.ru.md "Русский") · [🇨🇳](features.zh_CN.md "简体中文") · [🇮🇳](features.hi.md "हिन्दी") · **🇸🇦**
 
+> أصبحت Kernel Switcher وSCX Scheduler وHardware Sync تطبيقًا واحدًا: **Roudix Hardware**.
+
 <img src="../assets/mascot/stickers/pandoudix-gamer.png" align="right" width="110" alt="Pandoudix"/>
 
 # الميزات

@@ -95,7 +95,7 @@ _NVIDIA_MAXWELL_FIRST_ID = 0x1340   # GM108 starts here; below it is Kepler or o
 # inside a run takes its class, so new SKUs of a known chip resolve too. Whatever is below
 # 0x1340 and in no run (Tesla architecture, GeForce 8/9/GT 1xx-3xx, Curie and older) is
 # "tesla-or-older". Generated from pci.ids by scripts/gen-nvidia-gpu-ids.py; the same table
-# is in roudix-hw-sync (pkgs/roudix-hw-sync/roudix-hw-sync): keep them in sync.
+# is in roudix-hw-sync (pkgs/roudix-hardware/roudix-hw-sync): keep them in sync.
 _NVIDIA_RUNS = (
     (0x06C0, 0x06DF, "fermi"),
     (0x0DC0, 0x0F06, "fermi"),
@@ -126,7 +126,7 @@ def nvidia_generation(device_id: int) -> str:
       "fermi"           GeForce GT/GTX 4xx / 5xx — legacy_390 (X11 only, broken on kernel
                         >= 7.2) or, by default, nouveau
       "tesla-or-older"  GeForce 8/9, GT 1xx-3xx and older — nouveau
-    Same table and thresholds as roudix-hw-sync (pkgs/roudix-hw-sync/roudix-hw-sync): keep them in sync."""
+    Same table and thresholds as roudix-hw-sync (pkgs/roudix-hardware/roudix-hw-sync): keep them in sync."""
     if device_id >= _NVIDIA_TURING_FIRST_ID:
         return "turing+"
     if device_id >= _NVIDIA_MAXWELL_FIRST_ID:
@@ -183,7 +183,7 @@ def detect_nvidia_legacy() -> bool:
 #   "legacy"  GCN 1.x/2.x (SI/CIK)          -> "amd-legacy"
 #   "tera"    TeraScale and older (radeon only, no amdgpu, no Vulkan) -> "amd-terascale"
 # Generated from the kernel's amdgpu / radeon ID lists by scripts/gen-amd-gpu-ids.py; the
-# same table is in roudix-hw-sync (pkgs/roudix-hw-sync/roudix-hw-sync): keep them in sync.
+# same table is in roudix-hw-sync (pkgs/roudix-hardware/roudix-hw-sync): keep them in sync.
 _AMD_RUNS = (
     (0x1114, 0x1114, "igpu"),
     (0x1304, 0x131D, "legacy"),

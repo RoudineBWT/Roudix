@@ -314,7 +314,9 @@ msgstr "Workspace 平铺"
 msgid ""
 "Tiling mode of each workspace on this screen. A workspace keeps the mode "
 "chosen here until you change it again."
-msgstr "此屏幕上每个 workspace 的平铺模式。workspace 会一直保持这里选择的模式,直到你再次更改。"
+msgstr ""
+"此屏幕上每个 workspace 的平铺模式。workspace 会一直保持这里选择的模式,直到你"
+"再次更改。"
 
 #: roudix-config-gui.py
 msgid "Restore this screen's default values"
@@ -423,6 +425,11 @@ msgstr "放弃此页面上的更改"
 #: roudix-config-gui.py
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "在终端中运行 `nh os switch`（应用你的更改）"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "当前为 {t}：切换到 {wm} 后这些设置才会生效。"
 
 #: roudix-config-gui.py roudix-config.py
 msgid "Settings"
@@ -632,9 +639,28 @@ msgid "{key} deleted — rebuild required."
 msgstr "{key} 已删除 — 需要 rebuild。"
 
 #: roudix-config-gui.py
+msgid "Couldn't load this compositor"
+msgstr "无法加载此合成器"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Loading the configuration, please wait…"
+msgstr "正在加载配置，请稍候…"
+
+#: roudix-config-gui.py
 #, python-brace-format
 msgid "Couldn't prepare {custom_name}: {e}"
 msgstr "无法准备 {custom_name}：{e}"
+
+#: roudix-config-gui.py
+msgid "Which compositor do you want to set up?"
+msgstr "要配置哪个合成器？"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"Your current desktop stays {t}. Your changes will apply when you switch to "
+"the compositor you pick."
+msgstr "当前桌面仍为 {t}。切换到所选合成器后，更改才会生效。"
 
 #: roudix-config-gui.py
 msgid "Not available"
@@ -970,6 +996,14 @@ msgstr "打印受管理的规则并退出"
 #: roudix-config.py
 msgid "only create the -custom.nix file, then exit"
 msgstr "仅创建 -custom.nix 文件，然后退出"
+
+#: roudix-config.py
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "配置此合成器，即使它当前未启用"
+
+#: roudix-config.py
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "请用 --wm 选择合成器（umbriel、niri 或 mangowc）。"
 
 #: roudix-config.py
 msgid "Nothing to do."
@@ -2007,18 +2041,6 @@ msgid "choose at least one setting"
 msgstr "请至少选择一项设置"
 
 #: roudix_config_core.py
-#, python-brace-format
-msgid ""
-"Roudix Config isn't available on {t}: use its native settings (System "
-"Settings)."
-msgstr "Roudix Config 在 {t} 上不可用：请使用其原生设置（系统设置）。"
-
-#: roudix_config_core.py
-#, python-brace-format
-msgid "Roudix Config doesn't support {t} yet (for now: {join})."
-msgstr "Roudix Config 暂不支持 {t}（目前支持：{join}）。"
-
-#: roudix_config_core.py
 msgid ""
 "Can't determine the desktop (roudix.desktop.type). Rebuild so that ~/.local/"
 "share/roudix/desktop-type gets created."
@@ -2062,6 +2084,16 @@ msgstr "Nix 语法有效"
 #: roudix_config_core.py
 msgid "syntax error"
 msgstr "语法错误"
+
+#, python-brace-format
+#~ msgid ""
+#~ "Roudix Config isn't available on {t}: use its native settings (System "
+#~ "Settings)."
+#~ msgstr "Roudix Config 在 {t} 上不可用：请使用其原生设置（系统设置）。"
+
+#, python-brace-format
+#~ msgid "Roudix Config doesn't support {t} yet (for now: {join})."
+#~ msgstr "Roudix Config 暂不支持 {t}（目前支持：{join}）。"
 
 #~ msgid ""
 #~ "The most common settings. A value you changed is marked ✎ (↶ to restore "

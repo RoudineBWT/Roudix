@@ -7,6 +7,7 @@
     ./terminal.nix
     ./torrent-client.nix
     ./printing.nix
+    ./samba.nix
     ./office.nix
   ];
 }

@@ -317,7 +317,9 @@ msgstr "تبليط الـ Workspaces"
 msgid ""
 "Tiling mode of each workspace on this screen. A workspace keeps the mode "
 "chosen here until you change it again."
-msgstr "نمط التبليط لكل Workspace على هذه الشاشة. يحتفظ الـ Workspace بالنمط المختار هنا حتى تغيّره مجددًا."
+msgstr ""
+"نمط التبليط لكل Workspace على هذه الشاشة. يحتفظ الـ Workspace بالنمط المختار "
+"هنا حتى تغيّره مجددًا."
 
 #: roudix-config-gui.py
 msgid "Restore this screen's default values"
@@ -428,6 +430,11 @@ msgstr "يتجاهل تغييراتك في هذه الصفحة"
 #: roudix-config-gui.py
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "يشغّل `nh os switch` في طرفية (لتطبيق تغييراتك)"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "أنت على {t}: ستُطبَّق هذه الإعدادات عند الانتقال إلى {wm}."
 
 #: roudix-config-gui.py roudix-config.py
 msgid "Settings"
@@ -638,9 +645,30 @@ msgid "{key} deleted — rebuild required."
 msgstr "تم حذف {key} — يلزم rebuild."
 
 #: roudix-config-gui.py
+msgid "Couldn't load this compositor"
+msgstr "تعذّر تحميل هذا المُركِّب"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Loading the configuration, please wait…"
+msgstr "جارٍ تحميل الإعدادات، يُرجى الانتظار…"
+
+#: roudix-config-gui.py
 #, python-brace-format
 msgid "Couldn't prepare {custom_name}: {e}"
 msgstr "تعذّر تحضير {custom_name}: {e}"
+
+#: roudix-config-gui.py
+msgid "Which compositor do you want to set up?"
+msgstr "أي مُركِّب تريد إعداده؟"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"Your current desktop stays {t}. Your changes will apply when you switch to "
+"the compositor you pick."
+msgstr ""
+"يبقى سطح المكتب الحالي {t}. ستُطبَّق تغييراتك عند الانتقال إلى المُركِّب الذي "
+"تختاره."
 
 #: roudix-config-gui.py
 msgid "Not available"
@@ -979,6 +1007,14 @@ msgstr "يعرض القواعد المُدارة ثم يخرج"
 #: roudix-config.py
 msgid "only create the -custom.nix file, then exit"
 msgstr "ينشئ ملف -custom.nix فقط ثم يخرج"
+
+#: roudix-config.py
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "إعداد هذا المُركِّب حتى لو لم يكن النشط"
+
+#: roudix-config.py
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "اختر مُركِّبًا باستخدام ‎--wm (umbriel أو niri أو mangowc)."
 
 #: roudix-config.py
 msgid "Nothing to do."
@@ -2020,19 +2056,6 @@ msgid "choose at least one setting"
 msgstr "اختر إعدادًا واحدًا على الأقل"
 
 #: roudix_config_core.py
-#, python-brace-format
-msgid ""
-"Roudix Config isn't available on {t}: use its native settings (System "
-"Settings)."
-msgstr ""
-"Roudix Config غير متاح على {t}: استخدم إعداداته الأصلية (إعدادات النظام)."
-
-#: roudix_config_core.py
-#, python-brace-format
-msgid "Roudix Config doesn't support {t} yet (for now: {join})."
-msgstr "Roudix Config لا يدعم {t} بعد (حاليًا: {join})."
-
-#: roudix_config_core.py
 msgid ""
 "Can't determine the desktop (roudix.desktop.type). Rebuild so that ~/.local/"
 "share/roudix/desktop-type gets created."
@@ -2076,6 +2099,17 @@ msgstr "بناء جملة Nix صالح"
 #: roudix_config_core.py
 msgid "syntax error"
 msgstr "خطأ في بناء الجملة"
+
+#, python-brace-format
+#~ msgid ""
+#~ "Roudix Config isn't available on {t}: use its native settings (System "
+#~ "Settings)."
+#~ msgstr ""
+#~ "Roudix Config غير متاح على {t}: استخدم إعداداته الأصلية (إعدادات النظام)."
+
+#, python-brace-format
+#~ msgid "Roudix Config doesn't support {t} yet (for now: {join})."
+#~ msgstr "Roudix Config لا يدعم {t} بعد (حاليًا: {join})."
 
 #~ msgid ""
 #~ "The most common settings. A value you changed is marked ✎ (↶ to restore "

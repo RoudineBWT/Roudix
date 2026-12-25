@@ -101,7 +101,7 @@ in
       grim
       slurp
 
-      mission-center
+      # mission-center
       gpu-screen-recorder
 
       nwg-look

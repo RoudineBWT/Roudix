@@ -114,8 +114,9 @@ roudix/
 ├── pkgs/
 │   ├── roudix-branding / roudix-config / roudix-welcome
 │   ├── roudix-switcher/             # Roudix Customizer/Settings 图形界面（桌面、游戏、编辑器、终端、浏览器、shell、文件管理器、聊天、系统、集成）
-│   ├── roudix-kernel-switcher / roudix-scheduler-switcher / roudix-hw-sync
+│   ├── roudix-hardware
 │   ├── roudix-firewall/             # 防火墙图形界面（端口、受信任接口 → hosts/<host>/firewall.local.nix）
+│   ├── roudix-samba/                # Samba 共享（挂载与分享）
 │   ├── roudix-disk/ · roudix-store/ # 磁盘工具 · 软件中心（Nix + Flatpak）
 │   └── nemo-terminal/
 │

@@ -93,7 +93,7 @@ in
       pwvucontrol
       kdePackages.qtmultimedia
       mpvpaper
-      mission-center
+      # mission-center
       gpu-screen-recorder
       nwg-look
       adw-gtk3

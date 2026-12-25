@@ -1200,6 +1200,26 @@ msgid "Same layout, with nix + flatpak package counts"
 msgstr "वही लेआउट, nix + flatpak पैकेज की गिनती के साथ"
 
 #: roudix-switcher.py
+msgid "Icons only, with a row of colour dots"
+msgstr "केवल आइकन, रंगीन बिंदुओं की एक पंक्ति के साथ"
+
+#: roudix-switcher.py
+msgid "Tree"
+msgstr "ट्री"
+
+#: roudix-switcher.py
+msgid "Tree layout, one colour per group"
+msgstr "ट्री लेआउट, हर समूह का अलग रंग"
+
+#: roudix-switcher.py
+msgid "Boxed"
+msgstr "बॉक्स"
+
+#: roudix-switcher.py
+msgid "Framed System, Hardware and Software blocks"
+msgstr "फ़्रेम वाले सिस्टम, हार्डवेयर और सॉफ़्टवेयर ब्लॉक"
+
+#: roudix-switcher.py
 msgid "730-day challenge with a progress bar"
 msgstr "प्रगति बार के साथ 730 दिन की चुनौती"
 
@@ -1242,6 +1262,10 @@ msgstr "तितली"
 #: roudix-switcher.py
 msgid "Butterfly, multi-colour"
 msgstr "बहुरंगी तितली"
+
+#: roudix-switcher.py
+msgid "NixOS snowflake, Roudix colours"
+msgstr "NixOS स्नोफ्लेक, Roudix के रंगों में"
 
 #: roudix-switcher.py
 msgid "Panda (hoodie)"
@@ -1490,6 +1514,16 @@ msgstr "ग्राफ़िकल शेल"
 #: roudix-switcher.py
 msgid "Scratchpad apps"
 msgstr "स्क्रैचपैड ऐप"
+
+#: roudix-switcher.py
+msgid "Roudix theme"
+msgstr "Roudix थीम"
+
+#: roudix-switcher.py
+msgid ""
+"Roudix colours for applications. On Cinnamon, also adds the Roudix panel "
+"themes."
+msgstr "ऐप्लिकेशन के लिए Roudix रंग। Cinnamon पर Roudix पैनल थीम भी जुड़ती हैं।"
 
 #: roudix-switcher.py
 msgid "Umbriel effects"
@@ -2384,6 +2418,13 @@ msgid ""
 msgstr ""
 "<span color='red'>स्क्रैचपैड का कॉन्फ़िगरेशन लिखने में त्रुटि: {markup_escape_text}</"
 "span>"
+
+#: roudix-switcher.py
+#, python-brace-format
+msgid ""
+"<span color='red'>Error writing theme config: {markup_escape_text}</span>"
+msgstr ""
+"<span color='red'>थीम कॉन्फ़िगरेशन लिखने में त्रुटि: {markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format

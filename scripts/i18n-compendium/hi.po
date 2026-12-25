@@ -2362,3 +2362,42 @@ msgstr "फ़ॉर्मैट करें"
 
 msgid "format"
 msgstr "फ़ॉर्मैट करें"
+
+msgid "Couldn't load this compositor"
+msgstr "यह कंपोज़िटर लोड नहीं हो सका"
+
+msgid "Loading the configuration, please wait…"
+msgstr "कॉन्फ़िगरेशन लोड हो रहा है, कृपया प्रतीक्षा करें…"
+
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "इस कंपोज़िटर को कॉन्फ़िगर करें, भले ही यह सक्रिय न हो"
+
+msgid "Which compositor do you want to set up?"
+msgstr "आप कौन-सा कंपोज़िटर कॉन्फ़िगर करना चाहते हैं?"
+
+msgid "Your current desktop stays {t}. Your changes will apply when you switch to the compositor you pick."
+msgstr "आपका मौजूदा डेस्कटॉप {t} ही रहेगा। चुने हुए कंपोज़िटर पर जाने के बाद बदलाव लागू होंगे।"
+
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "आप {t} पर हैं: ये सेटिंग्स {wm} पर जाने के बाद लागू होंगी।"
+
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "--wm से कंपोज़िटर चुनें (umbriel, niri या mangowc)।"
+
+msgid "Minimal"
+msgstr "न्यूनतम"
+
+msgid "Icons only, with a row of colour dots"
+msgstr "केवल आइकन, रंगीन बिंदुओं की एक पंक्ति के साथ"
+
+msgid "Tree"
+msgstr "ट्री"
+
+msgid "Tree layout, one colour per group"
+msgstr "ट्री लेआउट, हर समूह का अलग रंग"
+
+msgid "Boxed"
+msgstr "बॉक्स"
+
+msgid "Framed System, Hardware and Software blocks"
+msgstr "फ़्रेम वाले सिस्टम, हार्डवेयर और सॉफ़्टवेयर ब्लॉक"

@@ -29,20 +29,12 @@ msgid "Desktop, shell, apps and system tweaks"
 msgstr "Bureau, shell, apps et réglages système"
 
 #: roudix-welcome.py
-msgid "Kernel Switcher"
-msgstr "Kernel"
+msgid "Hardware & Performance"
+msgstr "Matériel et performances"
 
 #: roudix-welcome.py
-msgid "Pick your CachyOS kernel variant"
-msgstr "Choisis ta variante de kernel CachyOS"
-
-#: roudix-welcome.py
-msgid "SCX Scheduler"
-msgstr "Ordonnanceur SCX"
-
-#: roudix-welcome.py
-msgid "Choose and apply an SCX scheduler"
-msgstr "Choisis et applique un ordonnanceur SCX"
+msgid "Kernel, SCX scheduler and hardware sync"
+msgstr "Noyau, ordonnanceur SCX et détection du matériel"
 
 #: roudix-welcome.py
 msgid "Disks"
@@ -61,12 +53,12 @@ msgid "Open ports and trusted interfaces"
 msgstr "Ports ouverts et interfaces de confiance"
 
 #: roudix-welcome.py
-msgid "Hardware Sync"
-msgstr "Synchro matériel"
+msgid "Network Shares"
+msgstr "Partages réseau"
 
 #: roudix-welcome.py
-msgid "Changed PC? Update your CPU/GPU settings"
-msgstr "Changement de PC ? Mets à jour tes réglages CPU/GPU"
+msgid "Mount Samba shares"
+msgstr "Monter des partages Samba"
 
 #: roudix-welcome.py
 msgid "Compositor Config"
@@ -588,6 +580,24 @@ msgid ""
 msgstr ""
 "Enregistre ton travail d'abord. L'ordinateur redémarre une fois sur l'entrée "
 "« NixOS EAC » ; le redémarrage suivant revient sur ton système habituel."
+
+#~ msgid "Kernel Switcher"
+#~ msgstr "Kernel"
+
+#~ msgid "Pick your CachyOS kernel variant"
+#~ msgstr "Choisis ta variante de kernel CachyOS"
+
+#~ msgid "SCX Scheduler"
+#~ msgstr "Ordonnanceur SCX"
+
+#~ msgid "Choose and apply an SCX scheduler"
+#~ msgstr "Choisis et applique un ordonnanceur SCX"
+
+#~ msgid "Hardware Sync"
+#~ msgstr "Synchro matériel"
+
+#~ msgid "Changed PC? Update your CPU/GPU settings"
+#~ msgstr "Changement de PC ? Mets à jour tes réglages CPU/GPU"
 
 #~ msgid ""
 #~ "<span size='small'>Roudix is your personal NixOS distribution: Wayland "

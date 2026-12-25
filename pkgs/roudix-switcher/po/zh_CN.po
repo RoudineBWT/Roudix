@@ -1186,6 +1186,26 @@ msgid "Same layout, with nix + flatpak package counts"
 msgstr "相同布局,显示 nix + flatpak 软件包数量"
 
 #: roudix-switcher.py
+msgid "Icons only, with a row of colour dots"
+msgstr "仅图标，附一排彩色圆点"
+
+#: roudix-switcher.py
+msgid "Tree"
+msgstr "树形"
+
+#: roudix-switcher.py
+msgid "Tree layout, one colour per group"
+msgstr "树形布局，每组一种颜色"
+
+#: roudix-switcher.py
+msgid "Boxed"
+msgstr "边框"
+
+#: roudix-switcher.py
+msgid "Framed System, Hardware and Software blocks"
+msgstr "带边框的系统、硬件和软件区块"
+
+#: roudix-switcher.py
 msgid "730-day challenge with a progress bar"
 msgstr "730 天挑战,带进度条"
 
@@ -1228,6 +1248,10 @@ msgstr "蝴蝶"
 #: roudix-switcher.py
 msgid "Butterfly, multi-colour"
 msgstr "彩色蝴蝶"
+
+#: roudix-switcher.py
+msgid "NixOS snowflake, Roudix colours"
+msgstr "NixOS 雪花，Roudix 配色"
 
 #: roudix-switcher.py
 msgid "Panda (hoodie)"
@@ -1475,6 +1499,16 @@ msgstr "图形 shell"
 #: roudix-switcher.py
 msgid "Scratchpad apps"
 msgstr "Scratchpad 应用"
+
+#: roudix-switcher.py
+msgid "Roudix theme"
+msgstr "Roudix 主题"
+
+#: roudix-switcher.py
+msgid ""
+"Roudix colours for applications. On Cinnamon, also adds the Roudix panel "
+"themes."
+msgstr "为应用程序使用 Roudix 配色。在 Cinnamon 上还会添加 Roudix 面板主题。"
 
 #: roudix-switcher.py
 msgid "Umbriel effects"
@@ -2340,6 +2374,12 @@ msgid ""
 "span>"
 msgstr ""
 "<span color='red'>写入scratchpad配置时出错：{markup_escape_text}</span>"
+
+#: roudix-switcher.py
+#, python-brace-format
+msgid ""
+"<span color='red'>Error writing theme config: {markup_escape_text}</span>"
+msgstr "<span color='red'>写入主题配置出错：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
 #, python-brace-format

@@ -1233,6 +1233,26 @@ msgid "Same layout, with nix + flatpak package counts"
 msgstr "Même disposition, avec le nombre de paquets nix + flatpak"
 
 #: roudix-switcher.py
+msgid "Icons only, with a row of colour dots"
+msgstr "Icônes seules, avec une rangée de points de couleur"
+
+#: roudix-switcher.py
+msgid "Tree"
+msgstr "Arbre"
+
+#: roudix-switcher.py
+msgid "Tree layout, one colour per group"
+msgstr "Disposition en arbre, une couleur par groupe"
+
+#: roudix-switcher.py
+msgid "Boxed"
+msgstr "Encadré"
+
+#: roudix-switcher.py
+msgid "Framed System, Hardware and Software blocks"
+msgstr "Blocs Système, Matériel et Logiciel encadrés"
+
+#: roudix-switcher.py
 msgid "730-day challenge with a progress bar"
 msgstr "Challenge de 730 jours avec barre de progression"
 
@@ -1275,6 +1295,10 @@ msgstr "Papillon"
 #: roudix-switcher.py
 msgid "Butterfly, multi-colour"
 msgstr "Papillon multicolore"
+
+#: roudix-switcher.py
+msgid "NixOS snowflake, Roudix colours"
+msgstr "Flocon NixOS aux couleurs de Roudix"
 
 #: roudix-switcher.py
 msgid "Panda (hoodie)"
@@ -1529,6 +1553,18 @@ msgstr "Shell graphique"
 #: roudix-switcher.py
 msgid "Scratchpad apps"
 msgstr "Apps en scratchpad"
+
+#: roudix-switcher.py
+msgid "Roudix theme"
+msgstr "Thème Roudix"
+
+#: roudix-switcher.py
+msgid ""
+"Roudix colours for applications. On Cinnamon, also adds the Roudix panel "
+"themes."
+msgstr ""
+"Couleurs Roudix pour les applications. Sur Cinnamon, ajoute aussi les thèmes "
+"de barre Roudix."
 
 #: roudix-switcher.py
 msgid "Umbriel effects"
@@ -2438,6 +2474,14 @@ msgid ""
 "span>"
 msgstr ""
 "<span color='red'>Erreur d'écriture — config scratchpad : "
+"{markup_escape_text}</span>"
+
+#: roudix-switcher.py
+#, python-brace-format
+msgid ""
+"<span color='red'>Error writing theme config: {markup_escape_text}</span>"
+msgstr ""
+"<span color='red'>Erreur d'écriture de la configuration du thème : "
 "{markup_escape_text}</span>"
 
 #: roudix-switcher.py

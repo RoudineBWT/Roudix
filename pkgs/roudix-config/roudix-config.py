@@ -717,11 +717,23 @@ def main() -> None:
     ap.add_argument("--list", action="store_true", help=tr("print the managed rules and exit"))
     ap.add_argument("--bootstrap-only", action="store_true",
                     help=tr("only create the -custom.nix file, then exit"))
+    ap.add_argument("--wm", choices=["umbriel", "niri", "mangowc"],
+                    help=tr("configure this compositor, even if it isn't the active one"))
     args = ap.parse_args()
 
     reason = availability()
     if reason and not args.list:
         sys.exit(reason)
+
+    if needs_wm() and not args.wm:
+        sys.exit(tr("Choose a compositor with --wm (umbriel, niri or mangowc)."))
+
+    if args.wm and not reason:
+        print(tr("Loading the configuration, please wait…"))
+        try:
+            use_wm(args.wm)
+        except Exception as e:  # noqa: BLE001
+            sys.exit(str(e))
 
     if args.list:
         for r in load_rules():
