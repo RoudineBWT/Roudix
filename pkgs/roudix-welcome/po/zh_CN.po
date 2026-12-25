@@ -574,3 +574,9 @@ msgstr ""
 
 #~ msgid "Open"
 #~ msgstr "打开"
+
+msgid "Network Shares"
+msgstr "网络共享"
+
+msgid "Mount Samba shares"
+msgstr "挂载 Samba 共享"

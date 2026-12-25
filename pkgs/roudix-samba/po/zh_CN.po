@@ -1,0 +1,176 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Samba share"
+msgstr "Samba 共享"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Server (name or IP)"
+msgstr "服务器（名称或 IP）"
+
+msgid "Share name"
+msgstr "共享名称"
+
+msgid "Mount point (empty: /mnt/name)"
+msgstr "挂载点（留空：/mnt/名称）"
+
+msgid "Guest access (no password)"
+msgstr "访客访问（无需密码）"
+
+msgid "User name"
+msgstr "用户名"
+
+msgid "Password (empty: keep current)"
+msgstr "密码（留空：保持不变）"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "Domain (optional)"
+msgstr "域（可选）"
+
+msgid "Mount on first access"
+msgstr "首次访问时挂载"
+
+msgid "Read only"
+msgstr "只读"
+
+msgid "SMB version"
+msgstr "SMB 版本"
+
+msgid "Automatic"
+msgstr "自动"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Enter a name."
+msgstr "请输入名称。"
+
+msgid "Invalid server (host name or IP address)."
+msgstr "服务器无效（主机名或 IP 地址）。"
+
+msgid "Invalid share name."
+msgstr "共享名称无效。"
+
+msgid "The mount point must be under /mnt or /media, without spaces."
+msgstr "挂载点必须位于 /mnt 或 /media 下，且不含空格。"
+
+msgid "This mount point is already used."
+msgstr "该挂载点已被使用。"
+
+msgid "Enter a user name, or use guest access."
+msgstr "请输入用户名，或使用访客访问。"
+
+msgid "Enter the password."
+msgstr "请输入密码。"
+
+msgid "Roudix Samba"
+msgstr "Roudix Samba"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Apply"
+msgstr "应用"
+
+msgid "configuration.nix does not import samba.local.nix: update Roudix first."
+msgstr "configuration.nix 未导入 samba.local.nix：请先更新 Roudix。"
+
+msgid "Mounted"
+msgstr "已挂载"
+
+msgid "Not mounted"
+msgstr "未挂载"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Applying…"
+msgstr "正在应用…"
+
+msgid "Failed"
+msgstr "失败"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "This name is already used."
+msgstr "该名称已被使用。"
+
+msgid "Choose an existing personal folder (not a system one)."
+msgstr "请选择一个现有的个人文件夹（非系统文件夹）。"
+
+msgid "Searching…"
+msgstr "正在搜索…"
+
+msgid "Nothing found."
+msgstr "未找到任何内容。"
+
+msgid "Shared folder"
+msgstr "共享文件夹"
+
+msgid "Folder"
+msgstr "文件夹"
+
+msgid "Browse"
+msgstr "浏览"
+
+msgid "Your Samba password (empty: unchanged)"
+msgstr "你的 Samba 密码（留空：不更改）"
+
+msgid "Find"
+msgstr "查找"
+
+msgid "Servers"
+msgstr "服务器"
+
+msgid "Shares"
+msgstr "共享"
+
+msgid "List"
+msgstr "列出"
+
+msgid "Folders shared from this PC"
+msgstr "本机共享的文件夹"
+
+msgid "Remote shares"
+msgstr "远程共享"
+
+msgid "Local shares"
+msgstr "本地共享"
+
+msgid "Remote share"
+msgstr "远程共享"
+
+msgid "Manage your remote Samba shares"
+msgstr "管理远程 Samba 共享"
+
+msgid "List remote shares"
+msgstr "列出远程共享"
+
+msgid "Add remote share"
+msgstr "添加远程共享"
+
+msgid "Local share"
+msgstr "本地共享"
+
+msgid "Share a local folder on your network via Samba"
+msgstr "通过 Samba 在网络上共享本地文件夹"
+
+msgid "List local shares"
+msgstr "列出本地共享"
+
+msgid "Add local share"
+msgstr "添加本地共享"
+
+msgid "No share yet."
+msgstr "暂无共享。"

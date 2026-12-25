@@ -1,0 +1,176 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Samba share"
+msgstr "Ресурс Samba"
+
+msgid "Name"
+msgstr "Название"
+
+msgid "Server (name or IP)"
+msgstr "Сервер (имя или IP)"
+
+msgid "Share name"
+msgstr "Имя общего ресурса"
+
+msgid "Mount point (empty: /mnt/name)"
+msgstr "Точка монтирования (пусто: /mnt/название)"
+
+msgid "Guest access (no password)"
+msgstr "Гостевой доступ (без пароля)"
+
+msgid "User name"
+msgstr "Имя пользователя"
+
+msgid "Password (empty: keep current)"
+msgstr "Пароль (пусто: оставить текущий)"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Domain (optional)"
+msgstr "Домен (необязательно)"
+
+msgid "Mount on first access"
+msgstr "Монтировать при первом обращении"
+
+msgid "Read only"
+msgstr "Только чтение"
+
+msgid "SMB version"
+msgstr "Версия SMB"
+
+msgid "Automatic"
+msgstr "Автоматически"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Enter a name."
+msgstr "Введите название."
+
+msgid "Invalid server (host name or IP address)."
+msgstr "Неверный сервер (имя хоста или IP-адрес)."
+
+msgid "Invalid share name."
+msgstr "Недопустимое имя общего ресурса."
+
+msgid "The mount point must be under /mnt or /media, without spaces."
+msgstr "Точка монтирования должна быть в /mnt или /media, без пробелов."
+
+msgid "This mount point is already used."
+msgstr "Эта точка монтирования уже используется."
+
+msgid "Enter a user name, or use guest access."
+msgstr "Введите имя пользователя или включите гостевой доступ."
+
+msgid "Enter the password."
+msgstr "Введите пароль."
+
+msgid "Roudix Samba"
+msgstr "Roudix Samba"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "configuration.nix does not import samba.local.nix: update Roudix first."
+msgstr "configuration.nix не импортирует samba.local.nix: сначала обновите Roudix."
+
+msgid "Mounted"
+msgstr "Смонтировано"
+
+msgid "Not mounted"
+msgstr "Не смонтировано"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Applying…"
+msgstr "Применение…"
+
+msgid "Failed"
+msgstr "Ошибка"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "This name is already used."
+msgstr "Это название уже используется."
+
+msgid "Choose an existing personal folder (not a system one)."
+msgstr "Выберите существующую личную папку (не системную)."
+
+msgid "Searching…"
+msgstr "Поиск…"
+
+msgid "Nothing found."
+msgstr "Ничего не найдено."
+
+msgid "Shared folder"
+msgstr "Общая папка"
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "Browse"
+msgstr "Обзор"
+
+msgid "Your Samba password (empty: unchanged)"
+msgstr "Ваш пароль Samba (пусто: без изменений)"
+
+msgid "Find"
+msgstr "Найти"
+
+msgid "Servers"
+msgstr "Серверы"
+
+msgid "Shares"
+msgstr "Общие ресурсы"
+
+msgid "List"
+msgstr "Список"
+
+msgid "Folders shared from this PC"
+msgstr "Общие папки этого компьютера"
+
+msgid "Remote shares"
+msgstr "Сетевые ресурсы"
+
+msgid "Local shares"
+msgstr "Локальные ресурсы"
+
+msgid "Remote share"
+msgstr "Сетевой ресурс"
+
+msgid "Manage your remote Samba shares"
+msgstr "Управление удалёнными ресурсами Samba"
+
+msgid "List remote shares"
+msgstr "Показать сетевые ресурсы"
+
+msgid "Add remote share"
+msgstr "Добавить сетевой ресурс"
+
+msgid "Local share"
+msgstr "Локальный ресурс"
+
+msgid "Share a local folder on your network via Samba"
+msgstr "Откройте доступ к локальной папке в сети через Samba"
+
+msgid "List local shares"
+msgstr "Показать локальные ресурсы"
+
+msgid "Add local share"
+msgstr "Добавить локальный ресурс"
+
+msgid "No share yet."
+msgstr "Ресурсов пока нет."

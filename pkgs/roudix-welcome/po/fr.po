@@ -623,3 +623,9 @@ msgstr ""
 
 #~ msgid "Keep the last 3 generations and free disk space"
 #~ msgstr "Garde les 3 dernières générations et libère de l'espace disque"
+
+msgid "Network Shares"
+msgstr "Partages réseau"
+
+msgid "Mount Samba shares"
+msgstr "Monter des partages Samba"

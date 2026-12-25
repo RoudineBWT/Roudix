@@ -519,3 +519,9 @@ msgid ""
 "Save your work first. The computer restarts once into the “NixOS EAC” entry; "
 "the next restart goes back to your normal system."
 msgstr ""
+
+msgid "Network Shares"
+msgstr ""
+
+msgid "Mount Samba shares"
+msgstr ""

@@ -250,6 +250,7 @@
         scxctl = inputs.roudix-caches.packages.${system}.scxctl;
       };
       roudix-firewall = pkgs.callPackage ./pkgs/roudix-firewall {};
+      roudix-samba = pkgs.callPackage ./pkgs/roudix-samba {};
       roudix-transfer = pkgs.callPackage ./pkgs/roudix-transfer {};
       roudix-disk = pkgs.callPackage ./pkgs/roudix-disk {};
       roudixWelcome = pkgs.callPackage ./pkgs/roudix-welcome {};

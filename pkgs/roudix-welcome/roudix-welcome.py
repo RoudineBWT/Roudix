@@ -174,6 +174,12 @@ SYSTEM_APPS = [
         "subtitle": tr("Open ports and trusted interfaces"),
     },
     {
+        "id":       "roudix-samba",
+        "icon":     "io.roudix.samba",
+        "title":    tr("Network Shares"),
+        "subtitle": tr("Mount Samba shares"),
+    },
+    {
         "id":       "roudix-config",
         "icon":     "io.roudix.config",
         "title":    tr("Compositor Config"),

@@ -1,0 +1,176 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Samba share"
+msgstr "مشاركة Samba"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Server (name or IP)"
+msgstr "الخادم (الاسم أو IP)"
+
+msgid "Share name"
+msgstr "اسم المشاركة"
+
+msgid "Mount point (empty: /mnt/name)"
+msgstr "نقطة التركيب (فارغ: /mnt/الاسم)"
+
+msgid "Guest access (no password)"
+msgstr "وصول الضيف (بلا كلمة مرور)"
+
+msgid "User name"
+msgstr "اسم المستخدم"
+
+msgid "Password (empty: keep current)"
+msgstr "كلمة المرور (فارغ: إبقاء الحالية)"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Domain (optional)"
+msgstr "النطاق (اختياري)"
+
+msgid "Mount on first access"
+msgstr "التركيب عند أول وصول"
+
+msgid "Read only"
+msgstr "للقراءة فقط"
+
+msgid "SMB version"
+msgstr "إصدار SMB"
+
+msgid "Automatic"
+msgstr "تلقائي"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Enter a name."
+msgstr "أدخل اسمًا."
+
+msgid "Invalid server (host name or IP address)."
+msgstr "خادم غير صالح (اسم المضيف أو عنوان IP)."
+
+msgid "Invalid share name."
+msgstr "اسم مشاركة غير صالح."
+
+msgid "The mount point must be under /mnt or /media, without spaces."
+msgstr "يجب أن تكون نقطة التركيب ضمن /mnt أو /media وبلا مسافات."
+
+msgid "This mount point is already used."
+msgstr "نقطة التركيب هذه مستخدمة بالفعل."
+
+msgid "Enter a user name, or use guest access."
+msgstr "أدخل اسم مستخدم أو استخدم وصول الضيف."
+
+msgid "Enter the password."
+msgstr "أدخل كلمة المرور."
+
+msgid "Roudix Samba"
+msgstr "Roudix Samba"
+
+msgid "Add"
+msgstr "إضافة"
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid "configuration.nix does not import samba.local.nix: update Roudix first."
+msgstr "ملف configuration.nix لا يستورد samba.local.nix: حدّث Roudix أولًا."
+
+msgid "Mounted"
+msgstr "مركّب"
+
+msgid "Not mounted"
+msgstr "غير مركّب"
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Remove"
+msgstr "إزالة"
+
+msgid "Applying…"
+msgstr "جارٍ التطبيق…"
+
+msgid "Failed"
+msgstr "فشل"
+
+msgid "Done"
+msgstr "تم"
+
+msgid "This name is already used."
+msgstr "هذا الاسم مستخدم بالفعل."
+
+msgid "Choose an existing personal folder (not a system one)."
+msgstr "اختر مجلدًا شخصيًا موجودًا (وليس مجلد نظام)."
+
+msgid "Searching…"
+msgstr "جارٍ البحث…"
+
+msgid "Nothing found."
+msgstr "لم يُعثر على شيء."
+
+msgid "Shared folder"
+msgstr "مجلد مشترك"
+
+msgid "Folder"
+msgstr "المجلد"
+
+msgid "Browse"
+msgstr "استعراض"
+
+msgid "Your Samba password (empty: unchanged)"
+msgstr "كلمة مرور Samba الخاصة بك (فارغ: دون تغيير)"
+
+msgid "Find"
+msgstr "بحث"
+
+msgid "Servers"
+msgstr "الخوادم"
+
+msgid "Shares"
+msgstr "المشاركات"
+
+msgid "List"
+msgstr "عرض"
+
+msgid "Folders shared from this PC"
+msgstr "المجلدات المشتركة من هذا الجهاز"
+
+msgid "Remote shares"
+msgstr "المشاركات البعيدة"
+
+msgid "Local shares"
+msgstr "المشاركات المحلية"
+
+msgid "Remote share"
+msgstr "مشاركة بعيدة"
+
+msgid "Manage your remote Samba shares"
+msgstr "أدِر مشاركات Samba البعيدة"
+
+msgid "List remote shares"
+msgstr "عرض المشاركات البعيدة"
+
+msgid "Add remote share"
+msgstr "إضافة مشاركة بعيدة"
+
+msgid "Local share"
+msgstr "مشاركة محلية"
+
+msgid "Share a local folder on your network via Samba"
+msgstr "شارك مجلدًا محليًا على شبكتك عبر Samba"
+
+msgid "List local shares"
+msgstr "عرض المشاركات المحلية"
+
+msgid "Add local share"
+msgstr "إضافة مشاركة محلية"
+
+msgid "No share yet."
+msgstr "لا توجد مشاركات بعد."

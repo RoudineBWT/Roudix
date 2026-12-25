@@ -604,3 +604,9 @@ msgstr ""
 
 #~ msgid "Open"
 #~ msgstr "Открыть"
+
+msgid "Network Shares"
+msgstr "Сетевые ресурсы"
+
+msgid "Mount Samba shares"
+msgstr "Монтирование ресурсов Samba"

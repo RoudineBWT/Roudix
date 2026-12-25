@@ -116,6 +116,7 @@ roudix/
 │   ├── roudix-switcher/             # واجهة Roudix Customizer/Settings (سطح المكتب، الألعاب، المحرر، الطرفية، المتصفح، الصدفة، مدير الملفات، الدردشة، النظام، التكامل)
 │   ├── roudix-hardware
 │   ├── roudix-firewall/             # واجهة الجدار الناري (المنافذ، الواجهات الموثوقة → hosts/<host>/firewall.local.nix)
+│   ├── roudix-samba/                # مشاركات Samba
 │   ├── roudix-disk/ · roudix-store/ # أداة الأقراص · مركز البرامج (Nix + Flatpak)
 │   └── nemo-terminal/
 │

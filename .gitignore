@@ -1,6 +1,8 @@
 hosts/*/local.nix
 hosts/*/local.nix.bak
 hosts/*/firewall.local.nix
+hosts/*/samba.local.nix
+hosts/*/samba.local.nix.bak
 hosts/*/firewall.local.nix.bak
 hosts/*/hardware-configuration.nix
 # Stray nixos-generate-config output at the repo root (the real ones live in hosts/<n>/)

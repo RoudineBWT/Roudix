@@ -19,7 +19,7 @@ set -euo pipefail
 command -v xgettext >/dev/null || { echo "i18n.sh: GNU gettext not found (use \`nix develop\`)" >&2; exit 127; }
 
 ROOT="$(git rev-parse --show-toplevel)"
-ALL_COMPONENTS="installer welcome switcher store config kernel-switcher hw-sync scheduler firewall disk transfer"
+ALL_COMPONENTS="installer welcome switcher store config kernel-switcher hw-sync scheduler firewall samba disk transfer"
 
 # Languages that must be 100% translated for `check` to pass. Any other language is
 # only checked for validity and for being in sync with the sources, so a contributor
@@ -41,6 +41,7 @@ select_component() {
         scheduler) DIR=pkgs/roudix-hardware; DOMAIN=roudix-scheduler; LOCALE_DIR=pages/locale; PODIR=po/scheduler ;;
         firewall)  DIR=pkgs/roudix-firewall; DOMAIN=roudix-firewall; LOCALE_DIR=locale ;;
         disk)  DIR=pkgs/roudix-disk; DOMAIN=roudix-disk; LOCALE_DIR=locale ;;
+        samba)     DIR=pkgs/roudix-samba; DOMAIN=roudix-samba; LOCALE_DIR=locale ;;
         transfer)  DIR=pkgs/roudix-transfer; DOMAIN=roudix-transfer; LOCALE_DIR=locale ;;
         *) echo "i18n.sh: unknown component '$COMP' (one of: $ALL_COMPONENTS)" >&2; exit 2 ;;
     esac

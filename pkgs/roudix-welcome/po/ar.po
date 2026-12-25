@@ -593,3 +593,9 @@ msgstr ""
 
 #~ msgid "Open"
 #~ msgstr "فتح"
+
+msgid "Network Shares"
+msgstr "مشاركات الشبكة"
+
+msgid "Mount Samba shares"
+msgstr "تركيب مشاركات Samba"

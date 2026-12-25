@@ -1,0 +1,176 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Samba share"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Server (name or IP)"
+msgstr ""
+
+msgid "Share name"
+msgstr ""
+
+msgid "Mount point (empty: /mnt/name)"
+msgstr ""
+
+msgid "Guest access (no password)"
+msgstr ""
+
+msgid "User name"
+msgstr ""
+
+msgid "Password (empty: keep current)"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Domain (optional)"
+msgstr ""
+
+msgid "Mount on first access"
+msgstr ""
+
+msgid "Read only"
+msgstr ""
+
+msgid "SMB version"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Enter a name."
+msgstr ""
+
+msgid "Invalid server (host name or IP address)."
+msgstr ""
+
+msgid "Invalid share name."
+msgstr ""
+
+msgid "The mount point must be under /mnt or /media, without spaces."
+msgstr ""
+
+msgid "This mount point is already used."
+msgstr ""
+
+msgid "Enter a user name, or use guest access."
+msgstr ""
+
+msgid "Enter the password."
+msgstr ""
+
+msgid "Roudix Samba"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "configuration.nix does not import samba.local.nix: update Roudix first."
+msgstr ""
+
+msgid "Mounted"
+msgstr ""
+
+msgid "Not mounted"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Applying…"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "This name is already used."
+msgstr ""
+
+msgid "Choose an existing personal folder (not a system one)."
+msgstr ""
+
+msgid "Searching…"
+msgstr ""
+
+msgid "Nothing found."
+msgstr ""
+
+msgid "Shared folder"
+msgstr ""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Browse"
+msgstr ""
+
+msgid "Your Samba password (empty: unchanged)"
+msgstr ""
+
+msgid "Find"
+msgstr ""
+
+msgid "Servers"
+msgstr ""
+
+msgid "Shares"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "Folders shared from this PC"
+msgstr ""
+
+msgid "Remote shares"
+msgstr ""
+
+msgid "Local shares"
+msgstr ""
+
+msgid "Remote share"
+msgstr ""
+
+msgid "Manage your remote Samba shares"
+msgstr ""
+
+msgid "List remote shares"
+msgstr ""
+
+msgid "Add remote share"
+msgstr ""
+
+msgid "Local share"
+msgstr ""
+
+msgid "Share a local folder on your network via Samba"
+msgstr ""
+
+msgid "List local shares"
+msgstr ""
+
+msgid "Add local share"
+msgstr ""
+
+msgid "No share yet."
+msgstr ""

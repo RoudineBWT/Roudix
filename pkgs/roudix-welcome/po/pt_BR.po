@@ -606,3 +606,9 @@ msgstr ""
 
 #~ msgid "Open"
 #~ msgstr "Abrir"
+
+msgid "Network Shares"
+msgstr "Compartilhamentos de rede"
+
+msgid "Mount Samba shares"
+msgstr "Montar compartilhamentos Samba"

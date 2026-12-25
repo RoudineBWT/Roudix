@@ -586,3 +586,9 @@ msgstr ""
 
 #~ msgid "Open"
 #~ msgstr "खोलें"
+
+msgid "Network Shares"
+msgstr "नेटवर्क शेयर"
+
+msgid "Mount Samba shares"
+msgstr "Samba शेयर माउंट करें"

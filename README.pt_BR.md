@@ -116,6 +116,7 @@ roudix/
 │   ├── roudix-switcher/             # GUI do Roudix Customizer/Settings (desktop, gaming, editor, terminal, navegador, shell, gerenciador de arquivos, chat, sistema, integração)
 │   ├── roudix-hardware
 │   ├── roudix-firewall/             # GUI do firewall (portas, interfaces confiáveis → hosts/<host>/firewall.local.nix)
+│   ├── roudix-samba/                # Compartilhamentos Samba
 │   ├── roudix-disk/ · roudix-store/ # Ferramenta de disco · central de software (Nix + Flatpak)
 │   └── nemo-terminal/
 │

@@ -1,0 +1,176 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Samba share"
+msgstr "Compartilhamento Samba"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Server (name or IP)"
+msgstr "Servidor (nome ou IP)"
+
+msgid "Share name"
+msgstr "Nome do compartilhamento"
+
+msgid "Mount point (empty: /mnt/name)"
+msgstr "Ponto de montagem (vazio: /mnt/nome)"
+
+msgid "Guest access (no password)"
+msgstr "Acesso de convidado (sem senha)"
+
+msgid "User name"
+msgstr "Usuário"
+
+msgid "Password (empty: keep current)"
+msgstr "Senha (vazio: manter a atual)"
+
+msgid "Password"
+msgstr "Senha"
+
+msgid "Domain (optional)"
+msgstr "Domínio (opcional)"
+
+msgid "Mount on first access"
+msgstr "Montar no primeiro acesso"
+
+msgid "Read only"
+msgstr "Somente leitura"
+
+msgid "SMB version"
+msgstr "Versão SMB"
+
+msgid "Automatic"
+msgstr "Automática"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Enter a name."
+msgstr "Digite um nome."
+
+msgid "Invalid server (host name or IP address)."
+msgstr "Servidor inválido (nome do host ou endereço IP)."
+
+msgid "Invalid share name."
+msgstr "Nome de compartilhamento inválido."
+
+msgid "The mount point must be under /mnt or /media, without spaces."
+msgstr "O ponto de montagem deve ficar em /mnt ou /media, sem espaços."
+
+msgid "This mount point is already used."
+msgstr "Este ponto de montagem já está em uso."
+
+msgid "Enter a user name, or use guest access."
+msgstr "Digite um usuário ou use o acesso de convidado."
+
+msgid "Enter the password."
+msgstr "Digite a senha."
+
+msgid "Roudix Samba"
+msgstr "Roudix Samba"
+
+msgid "Add"
+msgstr "Adicionar"
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "configuration.nix does not import samba.local.nix: update Roudix first."
+msgstr "configuration.nix não importa samba.local.nix: atualize o Roudix primeiro."
+
+msgid "Mounted"
+msgstr "Montado"
+
+msgid "Not mounted"
+msgstr "Não montado"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "Applying…"
+msgstr "Aplicando…"
+
+msgid "Failed"
+msgstr "Falhou"
+
+msgid "Done"
+msgstr "Concluído"
+
+msgid "This name is already used."
+msgstr "Este nome já está em uso."
+
+msgid "Choose an existing personal folder (not a system one)."
+msgstr "Escolha uma pasta pessoal existente (não do sistema)."
+
+msgid "Searching…"
+msgstr "Procurando…"
+
+msgid "Nothing found."
+msgstr "Nada encontrado."
+
+msgid "Shared folder"
+msgstr "Pasta compartilhada"
+
+msgid "Folder"
+msgstr "Pasta"
+
+msgid "Browse"
+msgstr "Procurar"
+
+msgid "Your Samba password (empty: unchanged)"
+msgstr "Sua senha do Samba (vazio: sem alteração)"
+
+msgid "Find"
+msgstr "Buscar"
+
+msgid "Servers"
+msgstr "Servidores"
+
+msgid "Shares"
+msgstr "Compartilhamentos"
+
+msgid "List"
+msgstr "Listar"
+
+msgid "Folders shared from this PC"
+msgstr "Pastas compartilhadas deste PC"
+
+msgid "Remote shares"
+msgstr "Compartilhamentos remotos"
+
+msgid "Local shares"
+msgstr "Compartilhamentos locais"
+
+msgid "Remote share"
+msgstr "Compartilhamento remoto"
+
+msgid "Manage your remote Samba shares"
+msgstr "Gerencie seus compartilhamentos Samba remotos"
+
+msgid "List remote shares"
+msgstr "Listar compartilhamentos remotos"
+
+msgid "Add remote share"
+msgstr "Adicionar compartilhamento remoto"
+
+msgid "Local share"
+msgstr "Compartilhamento local"
+
+msgid "Share a local folder on your network via Samba"
+msgstr "Compartilhe uma pasta local na sua rede com o Samba"
+
+msgid "List local shares"
+msgstr "Listar compartilhamentos locais"
+
+msgid "Add local share"
+msgstr "Adicionar compartilhamento local"
+
+msgid "No share yet."
+msgstr "Nenhum compartilhamento ainda."
