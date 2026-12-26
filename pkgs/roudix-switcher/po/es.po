@@ -516,6 +516,14 @@ msgid "Like roudix-full, Noctalia colors"
 msgstr "Como roudix-full, colores de Noctalia"
 
 #: roudix-switcher.py
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "Explosiones estelares, brasas y ondas expansivas (paleta Roudix fija)"
+
+#: roudix-switcher.py
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "Como roudix-supernova, con los colores de Noctalia"
+
+#: roudix-switcher.py
 msgid "Ly-sec's sakura suite — Noctalia colors"
 msgstr "Suite sakura de Ly-sec — colores de Noctalia"
 
@@ -1292,6 +1300,10 @@ msgstr "Logo de imagen (requiere un terminal que pueda mostrar imágenes)"
 #: roudix-switcher.py
 msgid "Roudix emblem"
 msgstr "Emblema de Roudix"
+
+#: roudix-switcher.py
+msgid "Roudix emblem with a shockwave"
+msgstr "Emblema de Roudix con una onda expansiva"
 
 #: roudix-switcher.py
 msgid "Red panda head, multi-colour"
@@ -2760,9 +2772,6 @@ msgstr "✗ Error inesperado: {e}"
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "Igual, paleta Roudix fija"
-
-#~ msgid "Sakura suite, fixed Roudix palette"
-#~ msgstr "Suite sakura, paleta Roudix fija"
 
 #~ msgid "Red panda head, multi-colour (use it with the Panda preset)"
 #~ msgstr "Cabeza de panda rojo, multicolor (úsala con el preset Panda)"

@@ -39,6 +39,17 @@ let
         "5" = "#5c2a12";
       };
     };
+    # Roudix logo inside a braille shockwave. Same colour markers as "roudix".
+    supernova = {
+      source = "${dotfiles}/fastfetch/supernova-ascii.txt";
+      color = {
+        "1" = primary;
+        "2" = "#ffc878";
+        "3" = "#f2b05e";
+        "4" = "#f5ebdd";
+        "5" = "#5c2a12";
+      };
+    };
     # Red panda head, multi-colour.
     panda-head = {
       source = "${dotfiles}/fastfetch/panda-head.txt";
@@ -70,6 +81,7 @@ let
     # Official NixOS snowflake (NixOS/nixos-artwork, CC BY 4.0), recoloured.
     nixos = "${dotfiles}/fastfetch/nixos-logo.png";
     roudix = "${dotfiles}/fastfetch/roudix-logo.png";
+    supernova = "${dotfiles}/fastfetch/supernova-logo.png"; # Roudix logo + shockwave
     panda-hoodie = "${dotfiles}/fastfetch/panda-hoodie.png"; # panda with the Roudix hoodie
     panda-head = "${dotfiles}/fastfetch/panda-head.png"; # head only
     panda-ascii = "${dotfiles}/fastfetch/panda-ascii.png"; # head, ASCII-art style
@@ -80,6 +92,7 @@ let
   pngSizes = {
     nixos = [ 1024 1024 ];
     roudix = [ 680 680 ];
+    supernova = [ 680 680 ];
     panda-hoodie = [ 481 512 ];
     panda-head = [ 512 374 ];
     panda-ascii = [ 512 368 ];

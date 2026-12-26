@@ -2401,3 +2401,12 @@ msgstr "बॉक्स"
 
 msgid "Framed System, Hardware and Software blocks"
 msgstr "फ़्रेम वाले सिस्टम, हार्डवेयर और सॉफ़्टवेयर ब्लॉक"
+
+msgid "Roudix emblem with a shockwave"
+msgstr "शॉकवेव के साथ Roudix प्रतीक"
+
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "तारा-विस्फोट, अंगारे और शॉकवेव (स्थिर Roudix पैलेट)"
+
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "roudix-supernova जैसा, Noctalia रंग"

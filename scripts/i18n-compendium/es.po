@@ -2458,3 +2458,12 @@ msgstr "Enmarcado"
 
 msgid "Framed System, Hardware and Software blocks"
 msgstr "Bloques de Sistema, Hardware y Software enmarcados"
+
+msgid "Roudix emblem with a shockwave"
+msgstr "Emblema de Roudix con una onda expansiva"
+
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "Explosiones estelares, brasas y ondas expansivas (paleta Roudix fija)"
+
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "Como roudix-supernova, con los colores de Noctalia"

@@ -1990,3 +1990,6 @@ msgstr "Encadré"
 
 msgid "Framed System, Hardware and Software blocks"
 msgstr "Blocs Système, Matériel et Logiciel encadrés"
+
+msgid "Roudix emblem with a shockwave"
+msgstr "Emblème Roudix avec une onde de choc"

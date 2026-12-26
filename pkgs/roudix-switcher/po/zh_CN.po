@@ -504,6 +504,14 @@ msgid "Like roudix-full, Noctalia colors"
 msgstr "同 roudix-full，使用 Noctalia 配色"
 
 #: roudix-switcher.py
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "星爆、余烬与冲击波（固定 Roudix 配色）"
+
+#: roudix-switcher.py
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "同 roudix-supernova，使用 Noctalia 配色"
+
+#: roudix-switcher.py
 msgid "Ly-sec's sakura suite — Noctalia colors"
 msgstr "Ly-sec 的樱花套装 — Noctalia 配色"
 
@@ -1236,6 +1244,10 @@ msgstr "图片标志(需要支持显示图片的终端)"
 #: roudix-switcher.py
 msgid "Roudix emblem"
 msgstr "Roudix 徽标"
+
+#: roudix-switcher.py
+msgid "Roudix emblem with a shockwave"
+msgstr "带冲击波的 Roudix 徽标"
 
 #: roudix-switcher.py
 msgid "Red panda head, multi-colour"
@@ -2619,9 +2631,6 @@ msgstr "✗ 意外错误：{e}"
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "同上，固定使用 Roudix 配色"
-
-#~ msgid "Sakura suite, fixed Roudix palette"
-#~ msgstr "樱花套装，固定 Roudix 配色"
 
 #~ msgid "Red panda head, multi-colour (use it with the Panda preset)"
 #~ msgstr "小熊猫头部,多色(配合 Panda 预设使用)"

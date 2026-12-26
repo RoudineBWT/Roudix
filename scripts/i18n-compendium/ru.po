@@ -2426,3 +2426,12 @@ msgstr "В рамке"
 
 msgid "Framed System, Hardware and Software blocks"
 msgstr "Блоки «Система», «Оборудование» и «Программы» в рамке"
+
+msgid "Roudix emblem with a shockwave"
+msgstr "Эмблема Roudix с ударной волной"
+
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "Звёздные взрывы, тлеющие искры и ударные волны (фиксированная палитра Roudix)"
+
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "Как roudix-supernova, цвета Noctalia"

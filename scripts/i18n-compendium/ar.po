@@ -2376,3 +2376,12 @@ msgstr "مؤطَّر"
 
 msgid "Framed System, Hardware and Software blocks"
 msgstr "أقسام النظام والعتاد والبرمجيات داخل إطارات"
+
+msgid "Roudix emblem with a shockwave"
+msgstr "شعار Roudix مع موجة صدمة"
+
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "انفجارات نجمية وجمرات وموجات صدمة (لوحة Roudix ثابتة)"
+
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "مثل roudix-supernova بألوان Noctalia"

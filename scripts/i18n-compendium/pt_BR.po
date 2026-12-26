@@ -2441,3 +2441,12 @@ msgstr "Emoldurado"
 
 msgid "Framed System, Hardware and Software blocks"
 msgstr "Blocos de Sistema, Hardware e Software emoldurados"
+
+msgid "Roudix emblem with a shockwave"
+msgstr "Emblema do Roudix com uma onda de choque"
+
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "Explosões estelares, brasas e ondas de choque (paleta Roudix fixa)"
+
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "Como roudix-supernova, com as cores do Noctalia"

@@ -2273,3 +2273,12 @@ msgstr "边框"
 
 msgid "Framed System, Hardware and Software blocks"
 msgstr "带边框的系统、硬件和软件区块"
+
+msgid "Roudix emblem with a shockwave"
+msgstr "带冲击波的 Roudix 徽标"
+
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "星爆、余烬与冲击波（固定 Roudix 配色）"
+
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "同 roudix-supernova，使用 Noctalia 配色"

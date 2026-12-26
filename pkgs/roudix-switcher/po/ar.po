@@ -506,6 +506,14 @@ msgid "Like roudix-full, Noctalia colors"
 msgstr "مثل roudix-full بألوان Noctalia"
 
 #: roudix-switcher.py
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "انفجارات نجمية وجمرات وموجات صدمة (لوحة Roudix ثابتة)"
+
+#: roudix-switcher.py
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "مثل roudix-supernova بألوان Noctalia"
+
+#: roudix-switcher.py
 msgid "Ly-sec's sakura suite — Noctalia colors"
 msgstr "مجموعة ساكورا من Ly-sec — ألوان Noctalia"
 
@@ -1253,6 +1261,10 @@ msgstr "شعار صورة (يتطلب طرفية تعرض الصور)"
 #: roudix-switcher.py
 msgid "Roudix emblem"
 msgstr "شعار Roudix"
+
+#: roudix-switcher.py
+msgid "Roudix emblem with a shockwave"
+msgstr "شعار Roudix مع موجة صدمة"
 
 #: roudix-switcher.py
 msgid "Red panda head, multi-colour"
@@ -2685,9 +2697,6 @@ msgstr "✗ خطأ غير متوقع: {e}"
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "نفسه، بلوحة Roudix ثابتة"
-
-#~ msgid "Sakura suite, fixed Roudix palette"
-#~ msgstr "مجموعة ساكورا بلوحة Roudix ثابتة"
 
 #~ msgid "Red panda head, multi-colour (use it with the Panda preset)"
 #~ msgstr "رأس باندا حمراء متعدد الألوان (استخدمه مع إعداد Panda)"

@@ -512,6 +512,14 @@ msgid "Like roudix-full, Noctalia colors"
 msgstr "Comme roudix-full, couleurs de Noctalia"
 
 #: roudix-switcher.py
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "Explosions d’étoile, braises et ondes de choc (palette Roudix fixe)"
+
+#: roudix-switcher.py
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "Comme roudix-supernova, couleurs de Noctalia"
+
+#: roudix-switcher.py
 msgid "Ly-sec's sakura suite — Noctalia colors"
 msgstr "Suite sakura de Ly-sec — couleurs Noctalia"
 
@@ -1283,6 +1291,10 @@ msgstr "Logo en image (nécessite un terminal capable d'afficher des images)"
 #: roudix-switcher.py
 msgid "Roudix emblem"
 msgstr "Emblème Roudix"
+
+#: roudix-switcher.py
+msgid "Roudix emblem with a shockwave"
+msgstr "Emblème Roudix avec une onde de choc"
 
 #: roudix-switcher.py
 msgid "Red panda head, multi-colour"
@@ -2769,11 +2781,3 @@ msgstr "✗ Erreur inattendue : {e}"
 #~ msgstr ""
 #~ "Kernel OGC de Bazzite — la clé d'Universal Blue doit être enregistrée une "
 #~ "fois (sudo eacnix-enroll-mok)"
-
-#: roudix-switcher.py
-msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
-msgstr "Explosions d’étoile, braises et ondes de choc (palette Roudix fixe)"
-
-#: roudix-switcher.py
-msgid "Like roudix-supernova, Noctalia colors"
-msgstr "Comme roudix-supernova, couleurs de Noctalia"
