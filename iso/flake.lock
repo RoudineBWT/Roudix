@@ -134,11 +134,11 @@
     "roudix-wallpapers": {
       "flake": false,
       "locked": {
-        "lastModified": 1797279381,
-        "narHash": "sha256-g5E/fLN2BmSHttbp4pPRbpI6cG7/dws/N1J47jcwtJ8=",
+        "lastModified": 1798250651,
+        "narHash": "sha256-2tAofw66VmvdkjoTVbQdTFisA1jO+z60BUUo32o9CnY=",
         "owner": "RoudineBWT",
         "repo": "roudix-wallpapers",
-        "rev": "991b9ace76c15192ad5e7c452e68377ceb7570fb",
+        "rev": "a1c040cd570e3348ebb57cdccd166079ee3e339d",
         "type": "github"
       },
       "original": {
