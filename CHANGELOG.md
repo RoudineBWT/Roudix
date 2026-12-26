@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+---
+
+## [2026.12.26] - 2026-12-26
+
 ### ✨ Added
 
 - **Fastfetch · more presets and logos** · new `compact`, `specs`, `nix` and `bars` presets, five ASCII and four PNG variants of the Roudix emblem.
