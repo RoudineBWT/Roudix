@@ -277,6 +277,13 @@ let
         cursor = "roudix-supernova-stardust";
         max_fps = 60;
       };
+      # Nebula behind Ghostty (nebula.glsl). disabledEffects "window" drops it.
+      window_rule = [
+        {
+          match.app_id = "^com\\.mitchellh\\.ghostty$";
+          backdrop_effect = "roudix-supernova-nebula";
+        }
+      ];
       animation = {
         windows_in = {
           duration_ms = 650;
@@ -454,6 +461,7 @@ in
       ++ lib.optional customCursor "${./_effects/roudix-cursor}/effect.toml";
     animation = applyDisabled (lib.recursiveUpdate (if noEffects then stripAllEffects baseAnimation else baseAnimation) selected.animation);
   }
+  // lib.optionalAttrs (selected ? window_rule && !(off "window")) { inherit (selected) window_rule; }
   // lib.optionalAttrs (selected ? appearance) { inherit (selected) appearance; }
   // lib.optionalAttrs (finalEffects != { }) { effects = finalEffects; }
   // lib.optionalAttrs (selected ? colors) { inherit (selected) colors; };

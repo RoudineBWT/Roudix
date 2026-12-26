@@ -54,3 +54,14 @@ kind = "cursor"
 shader = "stardust.glsl"
 palette = true
 radius = 40
+
+# Behind translucent Ghostty windows (window rule in _animation.nix). Needs
+# `background-opacity` below 1 in Ghostty's config, otherwise nothing shows.
+[effects.preset.roudix-supernova-nebula]
+kind = "backdrop"
+shader = "nebula.glsl"
+palette = true
+
+[effects.preset.roudix-supernova-nebula.backdrop_input]
+blur_radius = 6
+blur_passes = 3

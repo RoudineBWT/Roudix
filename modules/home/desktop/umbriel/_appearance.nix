@@ -8,13 +8,28 @@
 ## Noctalia's matugen on every wallpaper change.
 { config, lib, ... }:
 let
-  titleBar = (config.programs.umbriel.settings.appearance.title_bar.mode or "off") != "off";
+  titleBarMode = config.programs.umbriel.settings.appearance.title_bar.mode or "off";
+  # "on" / "forced": Umbriel draws the bar on GTK apps too, so it owns the
+  # window buttons. "negotiated": GTK apps get no Umbriel bar (they never ask
+  # for server-side decorations), so they must keep their own buttons.
+  umbrielOwnsButtons = titleBarMode == "on" || titleBarMode == "forced";
+  gtkButtons =
+    if umbrielOwnsButtons then "appmenu:" else "appmenu:minimize,maximize,close";
 in
 {
-  # GTK apps draw their own headerbar: give them the same three buttons.
-  dconf.settings = lib.mkIf titleBar {
-    "org/gnome/desktop/wm/preferences".button-layout = "appmenu:minimize,maximize,close";
+  # GTK apps draw their own headerbar (Umbriel cannot remove it), only its
+  # buttons can be hidden. dconf covers Wayland, settings.ini the rest.
+  dconf.settings = lib.mkIf (titleBarMode != "off") {
+    "org/gnome/desktop/wm/preferences".button-layout = gtkButtons;
   };
+  gtk.gtk3.extraConfig = lib.mkIf umbrielOwnsButtons { gtk-decoration-layout = gtkButtons; };
+  gtk.gtk4.extraConfig = lib.mkIf umbrielOwnsButtons { gtk-decoration-layout = gtkButtons; };
+
+  # Cannot be forced from here: making prefer_no_csd depend on another key of
+  # the same `settings` is an infinite recursion.
+  warnings = lib.optional
+    (umbrielOwnsButtons && !(config.programs.umbriel.settings.appearance.prefer_no_csd or true))
+    "Umbriel title bar is on but prefer_no_csd is false: some apps will keep their own decorations. Enable \"Prefer server-side decorations\" in Roudix Config.";
 
   programs.umbriel.settings = {
     appearance = {
