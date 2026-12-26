@@ -2401,3 +2401,63 @@ msgstr "बॉक्स"
 
 msgid "Framed System, Hardware and Software blocks"
 msgstr "फ़्रेम वाले सिस्टम, हार्डवेयर और सॉफ़्टवेयर ब्लॉक"
+
+msgid "Compact"
+msgstr "कॉम्पैक्ट"
+
+msgid "A few short lines, for small terminals"
+msgstr "छोटे टर्मिनलों के लिए कुछ छोटी पंक्तियाँ"
+
+msgid "Specs"
+msgstr "विनिर्देश"
+
+msgid "Hardware sheet: machine, components and screen"
+msgstr "हार्डवेयर विवरण: मशीन, घटक और स्क्रीन"
+
+msgid "Generation, Nix version, last build and packages"
+msgstr "जनरेशन, Nix संस्करण, पिछला बिल्ड और पैकेज"
+
+msgid "Bars"
+msgstr "बार"
+
+msgid "Usage bars for memory, swap and disk"
+msgstr "मेमोरी, स्वैप और डिस्क के उपयोग बार"
+
+msgid "Random logo"
+msgstr "यादृच्छिक लोगो"
+
+msgid "Random logo at each run"
+msgstr "हर बार चलाने पर यादृच्छिक लोगो"
+
+msgid "Compact Roudix emblem"
+msgstr "कॉम्पैक्ट Roudix प्रतीक"
+
+msgid "Pixel-art Roudix emblem"
+msgstr "पिक्सेल आर्ट Roudix प्रतीक"
+
+msgid "Roudix emblem in braille dots"
+msgstr "ब्रेल बिंदुओं में Roudix प्रतीक"
+
+msgid "Roudix emblem in a hexagon"
+msgstr "षट्भुज में Roudix प्रतीक"
+
+msgid "Roudix emblem with orbits"
+msgstr "कक्षाओं के साथ Roudix प्रतीक"
+
+msgid "Line-art Roudix emblem"
+msgstr "रेखाचित्र Roudix प्रतीक"
+
+msgid "Roudix emblem with a shockwave"
+msgstr "शॉकवेव के साथ Roudix प्रतीक"
+
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "तारा-विस्फोट, अंगारे और शॉकवेव (स्थिर Roudix पैलेट)"
+
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "roudix-supernova जैसा, Noctalia रंग"
+
+msgid "Logo effects"
+msgstr "लोगो प्रभाव"
+
+msgid "Animate the Roudix Orbit logo"
+msgstr "Roudix Orbit लोगो को एनिमेट करें"

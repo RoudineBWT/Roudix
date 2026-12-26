@@ -21,6 +21,13 @@ msgid "Borders, corners, blur and shadows of your windows."
 msgstr "Bordures, coins, flou et ombres de tes fenêtres."
 
 #: roudix-config-gui.py
+msgid ""
+"Minimize, maximize and close buttons. Tiled windows have no minimize button."
+msgstr ""
+"Boutons réduire, agrandir et fermer. Les fenêtres tuilées n’ont pas de "
+"bouton réduire."
+
+#: roudix-config-gui.py
 msgid "How windows are placed and sized on screen."
 msgstr "Comment les fenêtres sont placées et dimensionnées à l'écran."
 
@@ -63,6 +70,42 @@ msgstr "Constante"
 #: roudix-config-gui.py roudix_config_core.py
 msgid "Off"
 msgstr "Désactivé"
+
+#: roudix-config-gui.py
+msgid "Carousel"
+msgstr "Carrousel"
+
+#: roudix-config-gui.py
+msgid "Compact"
+msgstr "Compact"
+
+#: roudix-config-gui.py
+msgid "Grid"
+msgstr "Grille"
+
+#: roudix-config-gui.py
+msgid "Icons"
+msgstr "Icônes"
+
+#: roudix-config-gui.py
+msgid "If the app asks"
+msgstr "Si l’application le demande"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "On"
+msgstr "Activé"
+
+#: roudix-config-gui.py
+msgid "Center"
+msgstr "Centre"
+
+#: roudix-config-gui.py
+msgid "Left"
+msgstr "Gauche"
+
+#: roudix-config-gui.py
+msgid "Right"
+msgstr "Droite"
 
 #: roudix-config-gui.py
 msgid "Dwindle"
@@ -213,6 +256,86 @@ msgstr "Captures d'écran et enregistrements"
 msgid "Opacity: a number between 0 and 1"
 msgstr "Opacité : un nombre entre 0 et 1"
 
+#: roudix-config-gui.py roudix-config.py
+msgid "Special workspace"
+msgstr "Espace spécial"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Scratchpad (opens on top)"
+msgstr "Scratchpad (s’ouvre par-dessus)"
+
+#: roudix-config-gui.py roudix-config.py roudix_config_core.py
+msgid "Temporary workspace"
+msgstr "Workspace temporaire"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Type"
+msgstr "Type"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Shortcuts"
+msgstr "Raccourcis"
+
+#: roudix-config-gui.py
+msgid "e.g. Mod+Y. “Send” moves the focused window there."
+msgstr "ex. Mod+Y. « Envoyer » y déplace la fenêtre active."
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Name"
+msgstr "Nom"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Show / hide shortcut"
+msgstr "Raccourci afficher / masquer"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Send window shortcut (optional)"
+msgstr "Raccourci pour envoyer la fenêtre (facultatif)"
+
+#: roudix-config-gui.py
+msgid "Both are optional"
+msgstr "Les deux sont facultatifs"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Command run when empty"
+msgstr "Commande lancée quand il est vide"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows that always open here (app_id)"
+msgstr "Fenêtres qui s’ouvrent toujours ici (app_id)"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Their size in % of the screen (optional)"
+msgstr "Leur taille en % de l’écran (facultatif)"
+
+#: roudix-config-gui.py
+msgid "Behaviour"
+msgstr "Comportement"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Default"
+msgstr "Défaut"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Window layout"
+msgstr "Disposition des fenêtres"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Stays visible when switching workspace"
+msgstr "Reste visible en changeant de workspace"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows behind stay clickable"
+msgstr "Les fenêtres derrière restent cliquables"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Hide when its last window closes"
+msgstr "Masquer à la fermeture de sa dernière fenêtre"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Hidden from screenshots and recordings"
+msgstr "Masqué des captures et enregistrements"
+
 #: roudix-config-gui.py
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
@@ -272,10 +395,6 @@ msgstr "Inverse l'image horizontalement"
 msgid "Fullscreen only"
 msgstr "Plein écran seulement"
 
-#: roudix-config-gui.py roudix_config_core.py
-msgid "On"
-msgstr "Activé"
-
 #: roudix-config-gui.py roudix-config.py
 msgid "Variable refresh rate"
 msgstr "Fréquence de rafraîchissement variable (VRR)"
@@ -329,10 +448,6 @@ msgstr ""
 #: roudix-config-gui.py
 msgid "Restore this screen's default values"
 msgstr "Remettre les valeurs par défaut de cet écran"
-
-#: roudix-config-gui.py
-msgid "Default"
-msgstr "Défaut"
 
 #: roudix-config-gui.py
 msgid "Master"
@@ -409,8 +524,12 @@ msgid "Screens"
 msgstr "Écrans"
 
 #: roudix-config-gui.py roudix-config.py
-msgid "Shortcuts"
-msgstr "Raccourcis"
+msgid "Special workspaces"
+msgstr "Espaces spéciaux"
+
+#: roudix-config-gui.py
+msgid "Scratchpads, or workspaces that only exist while you use them."
+msgstr "Scratchpads, ou workspaces qui n’existent que quand tu t’en sers."
 
 #: roudix-config-gui.py
 msgid "Changes saved. Rebuild to apply them."
@@ -620,6 +739,18 @@ msgstr "Ajoute-en une avec le bouton +"
 #, python-brace-format
 msgid "  ·  title: {m}"
 msgstr "  ·  titre : {m}"
+
+#: roudix-config-gui.py
+msgid "No special workspace"
+msgstr "Aucun espace spécial"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Saved — rebuild required."
+msgstr "Enregistré — rebuild nécessaire."
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Deleted — rebuild required."
+msgstr "Supprimé — rebuild nécessaire."
 
 #: roudix-config-gui.py roudix-config.py
 msgid "Shortcuts reset — rebuild required."
@@ -1300,6 +1431,10 @@ msgid "Appearance"
 msgstr "Apparence"
 
 #: roudix_config_backends.py
+msgid "Title bar"
+msgstr "Barre de titre"
+
+#: roudix_config_backends.py
 msgid "Layout"
 msgstr "Disposition"
 
@@ -1783,12 +1918,32 @@ msgid "Window shadows"
 msgstr "Ombres des fenêtres"
 
 #: roudix_config_backends.py
+msgid "Title bar with window buttons"
+msgstr "Barre de titre avec boutons"
+
+#: roudix_config_backends.py
 msgid "Prefer server-side decorations"
 msgstr "Forcer les décorations côté serveur"
 
 #: roudix_config_backends.py
+msgid "Button side"
+msgstr "Côté des boutons"
+
+#: roudix_config_backends.py
+msgid "Title position"
+msgstr "Position du titre"
+
+#: roudix_config_backends.py
+msgid "Title bar height (px)"
+msgstr "Hauteur de la barre (px)"
+
+#: roudix_config_backends.py
 msgid "Title bar button symbols"
 msgstr "Symboles des boutons de la barre de titre"
+
+#: roudix_config_backends.py
+msgid "Coloured button backgrounds"
+msgstr "Fond coloré des boutons"
 
 #: roudix_config_backends.py
 msgid "Default layout"
@@ -1805,6 +1960,10 @@ msgstr "Largeur par défaut des colonnes"
 #: roudix_config_backends.py
 msgid "Master area width"
 msgstr "Largeur de la zone principale (master)"
+
+#: roudix_config_backends.py
+msgid "Darken unfocused windows"
+msgstr "Assombrir les fenêtres inactives"
 
 #: roudix_config_backends.py
 msgid "Fade window opacity and blur on focus change"
@@ -1841,6 +2000,10 @@ msgstr "Thème du curseur"
 #: roudix_config_backends.py
 msgid "Focus windows that ask for attention"
 msgstr "Donner le focus à une fenêtre qui le demande"
+
+#: roudix_config_backends.py
+msgid "Umbriel window switcher style"
+msgstr "Style du sélecteur de fenêtres d’Umbriel"
 
 #: roudix_config_backends.py
 msgid "Workspace back-and-forth"
@@ -2129,6 +2292,40 @@ msgid ""
 msgstr ""
 "Impossible de déterminer le bureau (roudix.desktop.type). Fais un rebuild "
 "pour que ~/.local/share/roudix/desktop-type soit créé."
+
+#: roudix_config_core.py
+msgid "Name: letters, digits, - and _ only"
+msgstr "Nom : lettres, chiffres, - et _ uniquement"
+
+#: roudix_config_core.py
+msgid "This name is already taken"
+msgstr "Ce nom est déjà pris"
+
+#: roudix_config_core.py
+msgid "The name cannot be only digits"
+msgstr "Le nom ne peut pas être uniquement des chiffres"
+
+#: roudix_config_core.py
+msgid "A show / hide shortcut is required"
+msgstr "Un raccourci afficher / masquer est obligatoire"
+
+#: roudix_config_core.py
+msgid "The two shortcuts must be different"
+msgstr "Les deux raccourcis doivent être différents"
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "{key} is already used by: {action}"
+msgstr "{key} est déjà utilisé par : {action}"
+
+#: roudix_config_core.py
+msgid "Size: a percentage between 20 and 100"
+msgstr "Taille : un pourcentage entre 20 et 100"
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "send: {key}"
+msgstr "envoyer : {key}"
 
 #: roudix_config_core.py
 #, python-brace-format

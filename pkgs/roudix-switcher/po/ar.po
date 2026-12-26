@@ -506,6 +506,14 @@ msgid "Like roudix-full, Noctalia colors"
 msgstr "مثل roudix-full بألوان Noctalia"
 
 #: roudix-switcher.py
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "انفجارات نجمية وجمرات وموجات صدمة (لوحة Roudix ثابتة)"
+
+#: roudix-switcher.py
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "مثل roudix-supernova بألوان Noctalia"
+
+#: roudix-switcher.py
 msgid "Ly-sec's sakura suite — Noctalia colors"
 msgstr "مجموعة ساكورا من Ly-sec — ألوان Noctalia"
 
@@ -1187,6 +1195,14 @@ msgid "Roudix fastfetch config"
 msgstr "إعدادات fastfetch الخاصة بـ Roudix"
 
 #: roudix-switcher.py
+msgid "Random logo at each run"
+msgstr "شعار عشوائي عند كل تشغيل"
+
+#: roudix-switcher.py
+msgid "Animate the Roudix Orbit logo"
+msgstr "تحريك شعار Roudix Orbit"
+
+#: roudix-switcher.py
 msgid "Footer line (separator + text)"
 msgstr "السطر الأخير (فاصل + نص)"
 
@@ -1223,6 +1239,30 @@ msgid "Framed System, Hardware and Software blocks"
 msgstr "أقسام النظام والعتاد والبرمجيات داخل إطارات"
 
 #: roudix-switcher.py
+msgid "A few short lines, for small terminals"
+msgstr "بضعة أسطر قصيرة للطرفيات الصغيرة"
+
+#: roudix-switcher.py
+msgid "Hardware sheet: machine, components and screen"
+msgstr "بطاقة العتاد: الجهاز والمكوّنات والشاشة"
+
+#: roudix-switcher.py
+msgid "Specs"
+msgstr "المواصفات"
+
+#: roudix-switcher.py
+msgid "Generation, Nix version, last build and packages"
+msgstr "الجيل وإصدار Nix وآخر بناء والحزم"
+
+#: roudix-switcher.py
+msgid "Bars"
+msgstr "أشرطة"
+
+#: roudix-switcher.py
+msgid "Usage bars for memory, swap and disk"
+msgstr "أشرطة استخدام الذاكرة والمبادلة والقرص"
+
+#: roudix-switcher.py
 msgid "730-day challenge with a progress bar"
 msgstr "تحدي 730 يومًا مع شريط تقدم"
 
@@ -1255,6 +1295,30 @@ msgid "Roudix emblem"
 msgstr "شعار Roudix"
 
 #: roudix-switcher.py
+msgid "Compact Roudix emblem"
+msgstr "شعار Roudix مدمج"
+
+#: roudix-switcher.py
+msgid "Pixel-art Roudix emblem"
+msgstr "شعار Roudix بفن البكسل"
+
+#: roudix-switcher.py
+msgid "Roudix emblem in braille dots"
+msgstr "شعار Roudix بنقاط برايل"
+
+#: roudix-switcher.py
+msgid "Roudix emblem in a hexagon"
+msgstr "شعار Roudix داخل شكل سداسي"
+
+#: roudix-switcher.py
+msgid "Roudix emblem with orbits"
+msgstr "شعار Roudix مع مدارات"
+
+#: roudix-switcher.py
+msgid "Roudix emblem with a shockwave"
+msgstr "شعار Roudix مع موجة صدمة"
+
+#: roudix-switcher.py
 msgid "Red panda head, multi-colour"
 msgstr "رأس باندا حمراء متعدد الألوان"
 
@@ -1269,6 +1333,10 @@ msgstr "فراشة متعددة الألوان"
 #: roudix-switcher.py
 msgid "NixOS snowflake, Roudix colours"
 msgstr "ندفة NixOS بألوان Roudix"
+
+#: roudix-switcher.py
+msgid "Line-art Roudix emblem"
+msgstr "شعار Roudix بالخطوط"
 
 #: roudix-switcher.py
 msgid "Panda (hoodie)"
@@ -1959,6 +2027,10 @@ msgstr "إعادة النص الافتراضي"
 #: roudix-switcher.py
 msgid "Logo type"
 msgstr "نوع الشعار"
+
+#: roudix-switcher.py
+msgid "Logo effects"
+msgstr "تأثيرات الشعار"
 
 #: roudix-switcher.py
 msgid "ASCII logo"
@@ -2671,6 +2743,9 @@ msgstr ""
 msgid "✗ Unexpected error: {e}"
 msgstr "✗ خطأ غير متوقع: {e}"
 
+#~ msgid "Random logo"
+#~ msgstr "شعار عشوائي"
+
 #~ msgid "<span color='gray'>No changes detected — nothing to do.</span>"
 #~ msgstr "<span color='gray'>لم يتم اكتشاف أي تغييرات — لا شيء لفعله.</span>"
 
@@ -2685,9 +2760,6 @@ msgstr "✗ خطأ غير متوقع: {e}"
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "نفسه، بلوحة Roudix ثابتة"
-
-#~ msgid "Sakura suite, fixed Roudix palette"
-#~ msgstr "مجموعة ساكورا بلوحة Roudix ثابتة"
 
 #~ msgid "Red panda head, multi-colour (use it with the Panda preset)"
 #~ msgstr "رأس باندا حمراء متعدد الألوان (استخدمه مع إعداد Panda)"

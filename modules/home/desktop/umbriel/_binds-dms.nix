@@ -17,6 +17,10 @@
     "XF86AudioMicMute" = { action = "spawn dms ipc call audio micmute"; allow_when_locked = true; };
 
     # ─── Screenshots ───
+    # DMS has no window switcher bind here: use Umbriel's native one.
+    "Alt+Tab" = "window-switcher-hold";
+    "Alt+Shift+Tab" = "window-switcher-hold reverse";
+
     "Ctrl+Shift+1" = "spawn dms screenshot";
     "Ctrl+Shift+2" = "spawn dms screenshot full";
     "Ctrl+Shift+3" = "spawn dms screenshot window";

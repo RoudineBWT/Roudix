@@ -124,6 +124,7 @@ class Setting:
 
 GROUPS = {
     "look": tr("Appearance"),
+    "titlebar": tr("Title bar"),
     "layout": tr("Layout"),
     "anim": tr("Animations"),
     "input": tr("Mouse, keyboard, cursor"),
@@ -699,13 +700,19 @@ UMBRIEL_SETTINGS = [
     _S("blur", "look", tr_noop("Blur"), "bool", "appearance.blur.enabled"),
     _S("blur_passes", "look", tr_noop("Blur: passes"), "int", "appearance.blur.passes", 1, 8),
     _S("shadow", "look", tr_noop("Window shadows"), "bool", "appearance.shadow.enabled"),
-    _S("no_csd", "look", tr_noop("Prefer server-side decorations"), "bool", "appearance.prefer_no_csd"),
-    _S("title_glyph", "look", tr_noop("Title bar button symbols"), "choice", "appearance.title_bar.button_glyph", choices=("always", "hover", "never"), default="hover"),
+    _S("title_mode", "titlebar", tr_noop("Title bar with window buttons"), "choice", "appearance.title_bar.mode", choices=("off", "negotiated", "on", "forced"), default="off"),
+    _S("no_csd", "titlebar", tr_noop("Prefer server-side decorations"), "bool", "appearance.prefer_no_csd"),
+    _S("title_side", "titlebar", tr_noop("Button side"), "choice", "appearance.title_bar.button_position", choices=("left", "right"), default="right"),
+    _S("title_align", "titlebar", tr_noop("Title position"), "choice", "appearance.title_bar.title_align", choices=("left", "center", "right"), default="left"),
+    _S("title_height", "titlebar", tr_noop("Title bar height (px)"), "int", "appearance.title_bar.height", 16, 64, default=28),
+    _S("title_glyph", "titlebar", tr_noop("Title bar button symbols"), "choice", "appearance.title_bar.button_glyph", choices=("always", "hover", "never"), default="hover"),
+    _S("title_button_bg", "titlebar", tr_noop("Coloured button backgrounds"), "bool", "appearance.title_bar.button_background", default=True),
     _S("layout", "layout", tr_noop("Default layout"), "choice", "layout.mode", choices=("scrolling", "dwindle", "master", "stacking")),
     _S("center", "layout", tr_noop("Center the focused column"), "choice", "layout.scrolling.center_focused", choices=("never", "always", "on_overflow")),
     _S("col_width", "layout", tr_noop("Default column width"), "float", "layout.scrolling.default_extent_fraction", 0.2, 1.0, 0.05),
     _S("master_width", "layout", tr_noop("Master area width"), "float", "layout.master.default_width_fraction", 0.2, 0.8, 0.05),
     _S("anim", "anim", tr_noop("Animations"), "bool", "animation.enabled"),
+    _S("dim_unfocused", "look", tr_noop("Darken unfocused windows"), "float", "animation.dim_unfocused.dim", 0.0, 0.8, 0.05, default=0.0),
     _S("focus_fade", "anim", tr_noop("Fade window opacity and blur on focus change"), "bool", "animation.windows_opacity.enabled", default=True),
     _S("tap", "input", tr_noop("Tap to click (touchpad)"), "bool", "input.touchpad.tap"),
     _S("natural", "input", tr_noop("Natural scrolling (touchpad)"), "bool", "input.touchpad.natural_scroll"),
@@ -716,6 +723,7 @@ UMBRIEL_SETTINGS = [
     _S("cursor_size", "input", tr_noop("Cursor size"), "int", "input.cursor.size", 16, 64),
     _S("cursor_theme", "input", tr_noop("Cursor theme"), "text", "input.cursor.theme"),
     _S("activate", "behavior", tr_noop("Focus windows that ask for attention"), "bool", "general.focus_on_activate"),
+    _S("switcher", "behavior", tr_noop("Umbriel window switcher style"), "choice", "overview.switcher.style", choices=("carousel", "grid", "compact", "icons"), default="carousel"),
     _S("back_forth", "behavior", tr_noop("Workspace back-and-forth"), "bool", "workspaces.back_and_forth"),
     _S("cheatsheet", "behavior", tr_noop("Shortcut cheatsheet at startup"), "bool", "general.show_cheatsheet"),
 ]
@@ -1214,6 +1222,68 @@ class Backend:
 
 # ───────────────────────── Umbriel ─────────────────────────
 
+PAD_ACTIONS = ("window-move-to-scratchpad", "scratchpad-toggle", "window-restore-from-scratchpad",
+               "window-toggle-scratchpad", "scratchpad-focus-next", "scratchpad-window-show-next",
+               "scratchpad-window-show-previous", "scratchpad-window-cycle", "scratchpad-window-cycle-previous")
+PAD_LAYOUTS = ("", "scrolling", "dwindle", "master", "stacking")   # "" = not set
+
+
+def pads_native(pads: list) -> dict:
+    """Special workspaces -> the Umbriel settings Nix merges in: scratchpads, or (temporary)
+    named workspaces that only exist while they are used."""
+    entries, spaces, rules, binds = [], [], [], {}
+    for p in pads:
+        name = p.get("name")
+        if not name:
+            continue
+        if p.get("temporary"):
+            w: dict = {"name": name, "persistent": False}
+            if p.get("output"):
+                w["home_output"] = p["output"]
+            if p.get("layout"):
+                w["layout"] = {"mode": p["layout"]}
+            if p.get("private"):
+                w["block_capture"] = True
+            spaces.append(w)
+            if p.get("app_id"):
+                rules.append({"match": {"app_id": p["app_id"]}, "default_workspace": name})
+            if p.get("key"):
+                binds[p["key"]] = f"workspace-switch {name}"
+            if p.get("send_key"):
+                binds[p["send_key"]] = f"window-move-to-workspace {name}"
+            continue
+        e: dict = {"name": name}
+        if p.get("command"):
+            e["spawn_when_empty"] = p["command"]
+        if p.get("layout") in PAD_LAYOUTS[1:]:
+            e["layout"] = {"mode": p["layout"]}
+        for flag in ("sticky", "hide_when_empty"):
+            if p.get(flag):
+                e[flag] = True
+        if p.get("non_modal"):
+            e["modal"] = False
+        entries.append(e)
+        if p.get("app_id"):
+            r: dict = {"match": {"app_id": p["app_id"]}, "default_scratchpad": name}
+            if p.get("size"):
+                r["default_floating_size"] = {"width": p["size"], "height": p["size"]}
+            rules.append(r)
+        if p.get("key"):
+            binds[p["key"]] = f"scratchpad-toggle {name}"
+        if p.get("send_key"):
+            binds[p["send_key"]] = f"window-toggle-scratchpad {name}"
+    out: dict = {}
+    if entries:
+        out["scratchpad"] = entries
+    if spaces:
+        out["workspace"] = spaces
+    if rules:
+        out["window_rule"] = rules
+    if binds:
+        out["keybinds"] = binds
+    return out
+
+
 class Umbriel(Backend):
     id = "umbriel"
     custom_name = "umbriel-custom.nix"
@@ -1228,10 +1298,12 @@ class Umbriel(Backend):
     vrr_choices = ("off", "on", "fullscreen")
     ws_layout_modes = ("scrolling", "dwindle", "master", "stacking")
     cli = "umbriel"
+    features = Backend.features | {"pads"}
 
     TEMPLATE = _HEAD + """\
         ov = data.overrides or {{ }};
         n = data.native or {{ }};
+        pads = n.keybinds or {{ }};
       in
       {{
         # window_rule: appended AFTER the repo's rules (Umbriel applies the last match).
@@ -1245,7 +1317,9 @@ class Umbriel(Backend):
         #   Written as [[workspace]] index+output rules appended AFTER the repo's own (the most
         #   specific, latest rule wins), so a position you did not touch keeps the repo's mode.
         programs.umbriel.settings = lib.mkMerge [
-          (lib.mkAfter {{ window_rule = data.window_rule or [ ]; }})
+          (lib.mkAfter {{ window_rule = (data.window_rule or [ ]) ++ (n.window_rule or [ ]); }})
+          (lib.optionalAttrs (n ? scratchpad) {{ scratchpad = lib.mkAfter n.scratchpad; }})
+          (lib.optionalAttrs (n ? workspace) {{ workspace = lib.mkAfter n.workspace; }})
           (lib.mkIf (ov ? workspace_layout) (lib.mkAfter {{
             workspace = lib.concatLists (lib.mapAttrsToList
               (out: modes: lib.mapAttrsToList
@@ -1257,10 +1331,11 @@ class Umbriel(Backend):
           (lib.optionalAttrs (ov ? output) {{
             output = lib.mapAttrsRecursive (_: lib.mkForce) ov.output;
           }})
-          (lib.optionalAttrs (ov ? keybinds_set) {{
-            keybinds = lib.mapAttrs (_: lib.mkForce) ov.keybinds_set;
+          # Priority 40: stronger than the repo's own mkForce (Mod+Return, Mod+B...).
+          (lib.optionalAttrs (!(ov ? keybinds) && (ov ? keybinds_set || pads != {{ }})) {{
+            keybinds = lib.mapAttrs (_: lib.mkOverride 40) ((ov.keybinds_set or {{ }}) // pads);
           }})
-          (lib.optionalAttrs (ov ? keybinds) {{ keybinds = lib.mkForce ov.keybinds; }})
+          (lib.optionalAttrs (ov ? keybinds) {{ keybinds = lib.mkOverride 40 (ov.keybinds // pads); }})
         ];
       }})
     {end}
@@ -1425,6 +1500,18 @@ class Umbriel(Backend):
             _nest(out, s.path.split("."), values[s.id])
         return out
 
+    def reconcile(self, data: dict) -> tuple[dict, list[str]]:
+        data, msgs = super().reconcile(data)
+        # The repo now always names its scratchpad "misc": stored bare actions would do nothing.
+        new = copy.deepcopy(data)
+        for key in ("keybinds", "keybinds_set"):
+            table = (new.get("overrides") or {}).get(key)
+            for k, v in (table.items() if isinstance(table, dict) else []):
+                action = self.bind_action(v)
+                if action in PAD_ACTIONS:
+                    table[k] = dict(v, action=action + " misc") if isinstance(v, dict) else action + " misc"
+        return new, msgs
+
     def _clean_ws_layouts(self, data: dict) -> dict:
         """Drop workspace-layout overrides that would break the build (unknown mode, bad index)."""
         wl = (data.get("overrides") or {}).get("workspace_layout")
@@ -1452,7 +1539,9 @@ class Umbriel(Backend):
         data, _ = self.reconcile(data)          # never write an override that no longer fits
         data = self._clean_ws_layouts(data)
         nat = self.native_settings((data.get("overrides") or {}).get("settings") or {})
-        full = dict(data, native={"settings": nat}) if nat else data
+        native = {"settings": nat} if nat else {}
+        native.update(pads_native(data.get("scratchpad") or []))
+        full = dict(data, native=native) if native else data
         return _render(self.TEMPLATE, tr("generated by Roudix Config — edit it through the app"), full)
 
 

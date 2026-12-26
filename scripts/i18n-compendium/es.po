@@ -2458,3 +2458,63 @@ msgstr "Enmarcado"
 
 msgid "Framed System, Hardware and Software blocks"
 msgstr "Bloques de Sistema, Hardware y Software enmarcados"
+
+msgid "Compact"
+msgstr "Compacto"
+
+msgid "A few short lines, for small terminals"
+msgstr "Unas pocas líneas cortas, para terminales pequeños"
+
+msgid "Specs"
+msgstr "Especificaciones"
+
+msgid "Hardware sheet: machine, components and screen"
+msgstr "Ficha de hardware: equipo, componentes y pantalla"
+
+msgid "Generation, Nix version, last build and packages"
+msgstr "Generación, versión de Nix, última compilación y paquetes"
+
+msgid "Bars"
+msgstr "Barras"
+
+msgid "Usage bars for memory, swap and disk"
+msgstr "Barras de uso de memoria, swap y disco"
+
+msgid "Random logo"
+msgstr "Logo aleatorio"
+
+msgid "Random logo at each run"
+msgstr "Logo aleatorio en cada ejecución"
+
+msgid "Compact Roudix emblem"
+msgstr "Emblema de Roudix compacto"
+
+msgid "Pixel-art Roudix emblem"
+msgstr "Emblema de Roudix en pixel art"
+
+msgid "Roudix emblem in braille dots"
+msgstr "Emblema de Roudix en puntos braille"
+
+msgid "Roudix emblem in a hexagon"
+msgstr "Emblema de Roudix en un hexágono"
+
+msgid "Roudix emblem with orbits"
+msgstr "Emblema de Roudix con órbitas"
+
+msgid "Line-art Roudix emblem"
+msgstr "Emblema de Roudix en líneas"
+
+msgid "Roudix emblem with a shockwave"
+msgstr "Emblema de Roudix con una onda expansiva"
+
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "Explosiones estelares, brasas y ondas expansivas (paleta Roudix fija)"
+
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "Como roudix-supernova, con los colores de Noctalia"
+
+msgid "Logo effects"
+msgstr "Efectos del logo"
+
+msgid "Animate the Roudix Orbit logo"
+msgstr "Animar el logo Roudix Orbit"

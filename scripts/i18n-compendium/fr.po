@@ -1990,3 +1990,57 @@ msgstr "Encadré"
 
 msgid "Framed System, Hardware and Software blocks"
 msgstr "Blocs Système, Matériel et Logiciel encadrés"
+
+msgid "Compact"
+msgstr "Compact"
+
+msgid "A few short lines, for small terminals"
+msgstr "Quelques lignes courtes, pour les petits terminaux"
+
+msgid "Specs"
+msgstr "Fiche matérielle"
+
+msgid "Hardware sheet: machine, components and screen"
+msgstr "Fiche matérielle : machine, composants et écran"
+
+msgid "Generation, Nix version, last build and packages"
+msgstr "Génération, version de Nix, dernier build et paquets"
+
+msgid "Bars"
+msgstr "Barres"
+
+msgid "Usage bars for memory, swap and disk"
+msgstr "Barres d'utilisation de la mémoire, du swap et du disque"
+
+msgid "Random logo"
+msgstr "Logo aléatoire"
+
+msgid "Random logo at each run"
+msgstr "Logo aléatoire à chaque lancement"
+
+msgid "Compact Roudix emblem"
+msgstr "Emblème Roudix compact"
+
+msgid "Pixel-art Roudix emblem"
+msgstr "Emblème Roudix en pixel art"
+
+msgid "Roudix emblem in braille dots"
+msgstr "Emblème Roudix en points braille"
+
+msgid "Roudix emblem in a hexagon"
+msgstr "Emblème Roudix dans un hexagone"
+
+msgid "Roudix emblem with orbits"
+msgstr "Emblème Roudix avec des orbites"
+
+msgid "Line-art Roudix emblem"
+msgstr "Emblème Roudix au trait"
+
+msgid "Roudix emblem with a shockwave"
+msgstr "Emblème Roudix avec une onde de choc"
+
+msgid "Logo effects"
+msgstr "Effets du logo"
+
+msgid "Animate the Roudix Orbit logo"
+msgstr "Animer le logo Roudix Orbit"
