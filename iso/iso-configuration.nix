@@ -181,6 +181,9 @@
     sandbox = false;
   };
 
+  # python3-doc fails to compile (Sphinx error), same workaround as common.nix
+  documentation.doc.enable = lib.mkForce false;
+
   # ── Desktop / display manager: base GDM+GNOME provided by
   # installation-cd-graphical-gnome.nix, customized by the real
   # modules/system/desktop/gnome.nix module (imported via branding.nix above).
