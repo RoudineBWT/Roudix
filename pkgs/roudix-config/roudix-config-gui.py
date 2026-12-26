@@ -54,6 +54,7 @@ UNSET = tr("(unchanged)")
 # Sidebar categories of the Settings pages: (catalog group id, icon).
 CATEGORIES = [
     ("look", "preferences-desktop-appearance-symbolic"),
+    ("titlebar", "window-new-symbolic"),
     ("layout", "view-grid-symbolic"),
     ("anim", "media-playback-start-symbolic"),
     ("input", "input-mouse-symbolic"),
@@ -61,6 +62,7 @@ CATEGORIES = [
 ]
 GROUP_HINTS = {
     "look": tr_noop("Borders, corners, blur and shadows of your windows."),
+    "titlebar": tr_noop("Minimize, maximize and close buttons. Tiled windows have no minimize button."),
     "layout": tr_noop("How windows are placed and sized on screen."),
     "anim": tr_noop("Movement and transitions."),
     "input": tr_noop("Mouse, touchpad, keyboard and cursor."),
@@ -73,6 +75,9 @@ VALUE_LABELS = {
     "never": tr_noop("Never"), "always": tr_noop("Always"), "hover": tr_noop("On hover"),
     "on_overflow": tr_noop("Only when needed"), "on-overflow": tr_noop("Only when needed"),
     "flat": tr_noop("Flat"), "adaptive": tr_noop("Adaptive"), "off": tr_noop("Off"),
+    "carousel": tr_noop("Carousel"), "grid": tr_noop("Grid"), "compact": tr_noop("Compact"), "icons": tr_noop("Icons"),
+    "negotiated": tr_noop("If the app asks"), "on": tr_noop("On"), "forced": tr_noop("Always"),
+    "left": tr_noop("Left"), "right": tr_noop("Right"), "center": tr_noop("Center"),
     "sloppy": tr_noop("Sloppy"), "scrolling": tr_noop("Scrolling"), "dwindle": tr_noop("Dwindle"),
     "master": tr_noop("Master and stack"), "stacking": tr_noop("Stacking"),
     "button-areas": tr_noop("Button areas"), "clickfinger": tr_noop("Number of fingers"),
@@ -352,12 +357,16 @@ class PadDialog(FormDialog):
             row = Adw.SwitchRow(title=title, active=bool(pad.get(field)))
             self.flags[field] = row
             g3.add(row)
+        self.private = Adw.SwitchRow(title=tr("Hidden from screenshots and recordings"),
+                                     active=bool(pad.get("private")))
+        g3.add(self.private)
         self.kind.connect("notify::selected", lambda *_: self.sync_kind())
         self.sync_kind()
 
     def sync_kind(self) -> None:
         temp = self.kind.get_selected() == 1
         self.output.set_visible(temp)
+        self.private.set_visible(temp)
         for w in (self.command, self.size, *self.flags.values()):
             w.set_visible(not temp)
 
@@ -371,6 +380,7 @@ class PadDialog(FormDialog):
                          self.app_id.get_text(), self.command.get_text(),
                          PAD_LAYOUTS[self.layout.get_selected()], self.size.get_text(),
                          index=self.index, temporary=self.kind.get_selected() == 1,
+                         private=self.private.get_active(),
                          output=self.outputs[self.output.get_selected() - 1] if self.output.get_selected() else "",
                          **{k: r.get_active() for k, r in self.flags.items()})
 

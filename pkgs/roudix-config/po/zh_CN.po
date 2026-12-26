@@ -21,6 +21,11 @@ msgid "Borders, corners, blur and shadows of your windows."
 msgstr "窗口的边框、圆角、模糊和阴影。"
 
 #: roudix-config-gui.py
+msgid ""
+"Minimize, maximize and close buttons. Tiled windows have no minimize button."
+msgstr "最小化、最大化和关闭按钮。平铺窗口没有最小化按钮。"
+
+#: roudix-config-gui.py
 msgid "How windows are placed and sized on screen."
 msgstr "窗口在屏幕上的摆放方式和大小。"
 
@@ -63,6 +68,42 @@ msgstr "恒定"
 #: roudix-config-gui.py roudix_config_core.py
 msgid "Off"
 msgstr "关闭"
+
+#: roudix-config-gui.py
+msgid "Carousel"
+msgstr "轮播"
+
+#: roudix-config-gui.py
+msgid "Compact"
+msgstr "紧凑"
+
+#: roudix-config-gui.py
+msgid "Grid"
+msgstr "网格"
+
+#: roudix-config-gui.py
+msgid "Icons"
+msgstr "图标"
+
+#: roudix-config-gui.py
+msgid "If the app asks"
+msgstr "应用请求时"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "On"
+msgstr "开启"
+
+#: roudix-config-gui.py
+msgid "Center"
+msgstr "居中"
+
+#: roudix-config-gui.py
+msgid "Left"
+msgstr "左"
+
+#: roudix-config-gui.py
+msgid "Right"
+msgstr "右"
 
 #: roudix-config-gui.py
 msgid "Dwindle"
@@ -287,6 +328,10 @@ msgstr "后方窗口仍可点击"
 msgid "Hide when its last window closes"
 msgstr "最后一个窗口关闭时隐藏"
 
+#: roudix-config-gui.py roudix-config.py
+msgid "Hidden from screenshots and recordings"
+msgstr "在截图和录屏中隐藏"
+
 #: roudix-config-gui.py
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
@@ -342,10 +387,6 @@ msgstr "水平镜像显示图像"
 #: roudix-config-gui.py
 msgid "Fullscreen only"
 msgstr "仅全屏时"
-
-#: roudix-config-gui.py roudix_config_core.py
-msgid "On"
-msgstr "开启"
 
 #: roudix-config-gui.py roudix-config.py
 msgid "Variable refresh rate"
@@ -1330,6 +1371,10 @@ msgid "Appearance"
 msgstr "外观"
 
 #: roudix_config_backends.py
+msgid "Title bar"
+msgstr "标题栏"
+
+#: roudix_config_backends.py
 msgid "Layout"
 msgstr "布局"
 
@@ -1796,12 +1841,32 @@ msgid "Window shadows"
 msgstr "窗口阴影"
 
 #: roudix_config_backends.py
+msgid "Title bar with window buttons"
+msgstr "带窗口按钮的标题栏"
+
+#: roudix_config_backends.py
 msgid "Prefer server-side decorations"
 msgstr "优先使用服务端装饰"
 
 #: roudix_config_backends.py
+msgid "Button side"
+msgstr "按钮位置"
+
+#: roudix_config_backends.py
+msgid "Title position"
+msgstr "标题位置"
+
+#: roudix_config_backends.py
+msgid "Title bar height (px)"
+msgstr "标题栏高度 (px)"
+
+#: roudix_config_backends.py
 msgid "Title bar button symbols"
 msgstr "标题栏按钮符号"
+
+#: roudix_config_backends.py
+msgid "Coloured button backgrounds"
+msgstr "彩色按钮背景"
 
 #: roudix_config_backends.py
 msgid "Default layout"
@@ -1818,6 +1883,10 @@ msgstr "默认列宽"
 #: roudix_config_backends.py
 msgid "Master area width"
 msgstr "主区域宽度（master）"
+
+#: roudix_config_backends.py
+msgid "Darken unfocused windows"
+msgstr "调暗未聚焦窗口"
 
 #: roudix_config_backends.py
 msgid "Fade window opacity and blur on focus change"
@@ -1854,6 +1923,10 @@ msgstr "光标主题"
 #: roudix_config_backends.py
 msgid "Focus windows that ask for attention"
 msgstr "将焦点交给请求注意的窗口"
+
+#: roudix_config_backends.py
+msgid "Umbriel window switcher style"
+msgstr "Umbriel 窗口切换器样式"
 
 #: roudix_config_backends.py
 msgid "Workspace back-and-forth"

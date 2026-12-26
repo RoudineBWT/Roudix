@@ -22,6 +22,11 @@ msgid "Borders, corners, blur and shadows of your windows."
 msgstr "الحدود والزوايا والتمويه والظلال لنوافذك."
 
 #: roudix-config-gui.py
+msgid ""
+"Minimize, maximize and close buttons. Tiled windows have no minimize button."
+msgstr "أزرار التصغير والتكبير والإغلاق. النوافذ المبلطة بلا زر تصغير."
+
+#: roudix-config-gui.py
 msgid "How windows are placed and sized on screen."
 msgstr "كيفية وضع النوافذ وتحديد حجمها على الشاشة."
 
@@ -64,6 +69,42 @@ msgstr "ثابت"
 #: roudix-config-gui.py roudix_config_core.py
 msgid "Off"
 msgstr "متوقف"
+
+#: roudix-config-gui.py
+msgid "Carousel"
+msgstr "دوّار"
+
+#: roudix-config-gui.py
+msgid "Compact"
+msgstr "مضغوط"
+
+#: roudix-config-gui.py
+msgid "Grid"
+msgstr "شبكة"
+
+#: roudix-config-gui.py
+msgid "Icons"
+msgstr "أيقونات"
+
+#: roudix-config-gui.py
+msgid "If the app asks"
+msgstr "إذا طلب التطبيق"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "On"
+msgstr "قيد التشغيل"
+
+#: roudix-config-gui.py
+msgid "Center"
+msgstr "وسط"
+
+#: roudix-config-gui.py
+msgid "Left"
+msgstr "يسار"
+
+#: roudix-config-gui.py
+msgid "Right"
+msgstr "يمين"
 
 #: roudix-config-gui.py
 msgid "Dwindle"
@@ -288,6 +329,10 @@ msgstr "تبقى النوافذ الخلفية قابلة للنقر"
 msgid "Hide when its last window closes"
 msgstr "إخفاء عند إغلاق آخر نافذة"
 
+#: roudix-config-gui.py roudix-config.py
+msgid "Hidden from screenshots and recordings"
+msgstr "مخفية من اللقطات والتسجيلات"
+
 #: roudix-config-gui.py
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
@@ -343,10 +388,6 @@ msgstr "يعكس الصورة أفقيًا"
 #: roudix-config-gui.py
 msgid "Fullscreen only"
 msgstr "في وضع ملء الشاشة فقط"
-
-#: roudix-config-gui.py roudix_config_core.py
-msgid "On"
-msgstr "قيد التشغيل"
 
 #: roudix-config-gui.py roudix-config.py
 msgid "Variable refresh rate"
@@ -1342,6 +1383,10 @@ msgid "Appearance"
 msgstr "المظهر"
 
 #: roudix_config_backends.py
+msgid "Title bar"
+msgstr "شريط العنوان"
+
+#: roudix_config_backends.py
 msgid "Layout"
 msgstr "التخطيط"
 
@@ -1810,12 +1855,32 @@ msgid "Window shadows"
 msgstr "ظلال النوافذ"
 
 #: roudix_config_backends.py
+msgid "Title bar with window buttons"
+msgstr "شريط عنوان بأزرار النافذة"
+
+#: roudix_config_backends.py
 msgid "Prefer server-side decorations"
 msgstr "تفضيل الزخارف من جهة الخادم"
 
 #: roudix_config_backends.py
+msgid "Button side"
+msgstr "جهة الأزرار"
+
+#: roudix_config_backends.py
+msgid "Title position"
+msgstr "موضع العنوان"
+
+#: roudix_config_backends.py
+msgid "Title bar height (px)"
+msgstr "ارتفاع شريط العنوان (px)"
+
+#: roudix_config_backends.py
 msgid "Title bar button symbols"
 msgstr "رموز أزرار شريط العنوان"
+
+#: roudix_config_backends.py
+msgid "Coloured button backgrounds"
+msgstr "خلفيات ملونة للأزرار"
 
 #: roudix_config_backends.py
 msgid "Default layout"
@@ -1832,6 +1897,10 @@ msgstr "العرض الافتراضي للأعمدة"
 #: roudix_config_backends.py
 msgid "Master area width"
 msgstr "عرض المنطقة الرئيسية (master)"
+
+#: roudix_config_backends.py
+msgid "Darken unfocused windows"
+msgstr "تعتيم النوافذ غير النشطة"
 
 #: roudix_config_backends.py
 msgid "Fade window opacity and blur on focus change"
@@ -1868,6 +1937,10 @@ msgstr "سمة المؤشر"
 #: roudix_config_backends.py
 msgid "Focus windows that ask for attention"
 msgstr "منح التركيز للنوافذ التي تطلب الانتباه"
+
+#: roudix_config_backends.py
+msgid "Umbriel window switcher style"
+msgstr "نمط مبدّل نوافذ Umbriel"
 
 #: roudix_config_backends.py
 msgid "Workspace back-and-forth"

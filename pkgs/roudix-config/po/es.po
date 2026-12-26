@@ -21,6 +21,13 @@ msgid "Borders, corners, blur and shadows of your windows."
 msgstr "Bordes, esquinas, desenfoque y sombras de tus ventanas."
 
 #: roudix-config-gui.py
+msgid ""
+"Minimize, maximize and close buttons. Tiled windows have no minimize button."
+msgstr ""
+"Botones minimizar, maximizar y cerrar. Las ventanas en mosaico no tienen "
+"minimizar."
+
+#: roudix-config-gui.py
 msgid "How windows are placed and sized on screen."
 msgstr "Cómo se colocan y dimensionan las ventanas en pantalla."
 
@@ -63,6 +70,42 @@ msgstr "Constante"
 #: roudix-config-gui.py roudix_config_core.py
 msgid "Off"
 msgstr "Desactivado"
+
+#: roudix-config-gui.py
+msgid "Carousel"
+msgstr "Carrusel"
+
+#: roudix-config-gui.py
+msgid "Compact"
+msgstr "Compacto"
+
+#: roudix-config-gui.py
+msgid "Grid"
+msgstr "Cuadrícula"
+
+#: roudix-config-gui.py
+msgid "Icons"
+msgstr "Iconos"
+
+#: roudix-config-gui.py
+msgid "If the app asks"
+msgstr "Si la app lo pide"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "On"
+msgstr "Activado"
+
+#: roudix-config-gui.py
+msgid "Center"
+msgstr "Centro"
+
+#: roudix-config-gui.py
+msgid "Left"
+msgstr "Izquierda"
+
+#: roudix-config-gui.py
+msgid "Right"
+msgstr "Derecha"
 
 #: roudix-config-gui.py
 msgid "Dwindle"
@@ -288,6 +331,10 @@ msgstr "Las ventanas de detrás siguen activas"
 msgid "Hide when its last window closes"
 msgstr "Ocultar al cerrar la última ventana"
 
+#: roudix-config-gui.py roudix-config.py
+msgid "Hidden from screenshots and recordings"
+msgstr "Oculto en capturas y grabaciones"
+
 #: roudix-config-gui.py
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
@@ -343,10 +390,6 @@ msgstr "Refleja la imagen horizontalmente"
 #: roudix-config-gui.py
 msgid "Fullscreen only"
 msgstr "Solo en pantalla completa"
-
-#: roudix-config-gui.py roudix_config_core.py
-msgid "On"
-msgstr "Activado"
 
 #: roudix-config-gui.py roudix-config.py
 msgid "Variable refresh rate"
@@ -1379,6 +1422,10 @@ msgid "Appearance"
 msgstr "Apariencia"
 
 #: roudix_config_backends.py
+msgid "Title bar"
+msgstr "Barra de título"
+
+#: roudix_config_backends.py
 msgid "Layout"
 msgstr "Disposición"
 
@@ -1862,12 +1909,32 @@ msgid "Window shadows"
 msgstr "Sombras de las ventanas"
 
 #: roudix_config_backends.py
+msgid "Title bar with window buttons"
+msgstr "Barra de título con botones"
+
+#: roudix_config_backends.py
 msgid "Prefer server-side decorations"
 msgstr "Preferir decoraciones del lado del servidor"
 
 #: roudix_config_backends.py
+msgid "Button side"
+msgstr "Lado de los botones"
+
+#: roudix_config_backends.py
+msgid "Title position"
+msgstr "Posición del título"
+
+#: roudix_config_backends.py
+msgid "Title bar height (px)"
+msgstr "Altura de la barra (px)"
+
+#: roudix_config_backends.py
 msgid "Title bar button symbols"
 msgstr "Símbolos de los botones de la barra de título"
+
+#: roudix_config_backends.py
+msgid "Coloured button backgrounds"
+msgstr "Botones con fondo de color"
 
 #: roudix_config_backends.py
 msgid "Default layout"
@@ -1884,6 +1951,10 @@ msgstr "Ancho predeterminado de las columnas"
 #: roudix_config_backends.py
 msgid "Master area width"
 msgstr "Ancho del área principal (master)"
+
+#: roudix_config_backends.py
+msgid "Darken unfocused windows"
+msgstr "Oscurecer ventanas sin foco"
 
 #: roudix_config_backends.py
 msgid "Fade window opacity and blur on focus change"
@@ -1920,6 +1991,10 @@ msgstr "Tema del cursor"
 #: roudix_config_backends.py
 msgid "Focus windows that ask for attention"
 msgstr "Dar el foco a las ventanas que lo piden"
+
+#: roudix_config_backends.py
+msgid "Umbriel window switcher style"
+msgstr "Estilo del selector de ventanas de Umbriel"
 
 #: roudix_config_backends.py
 msgid "Workspace back-and-forth"

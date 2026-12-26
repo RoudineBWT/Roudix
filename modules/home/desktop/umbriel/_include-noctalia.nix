@@ -17,6 +17,32 @@
 ## it tries to edit/create config.toml, which Home Manager owns (read-only
 ## store symlink). Keep this string as is.
 { ... }:
+let
+  color = name: "\"{{colors.${name}.default.hex}}\"";
+in
 {
-  programs.umbriel.settings.include.optional.files = [ "noctalia.toml" "noctalia-shaders.toml" ];
+  # Noctalia's umbriel template has no title bar colours: our own user template.
+  xdg.configFile."noctalia/templates/umbriel-titlebar.toml".text = ''
+    [colors.title_bar]
+    background = ${color "surface_container"}
+    background_unfocused = ${color "surface"}
+    text = ${color "on_surface"}
+    text_unfocused = ${color "on_surface_variant"}
+    close = ${color "error"}
+    close_glyph = ${color "on_error"}
+    close_glyph_hover = ${color "on_error"}
+    maximize = ${color "tertiary"}
+    maximize_glyph = ${color "on_tertiary"}
+    maximize_glyph_hover = ${color "on_tertiary"}
+    minimize = ${color "primary"}
+    minimize_glyph = ${color "on_primary"}
+    minimize_glyph_hover = ${color "on_primary"}
+  '';
+  xdg.configFile."noctalia/52-umbriel-titlebar.toml".text = ''
+    [theme.templates.user.umbriel_titlebar]
+    input_path  = "~/.config/noctalia/templates/umbriel-titlebar.toml"
+    output_path = "~/.config/umbriel/noctalia-titlebar.toml"
+  '';
+
+  programs.umbriel.settings.include.optional.files = [ "noctalia.toml" "noctalia-shaders.toml" "noctalia-titlebar.toml" ];
 }

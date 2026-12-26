@@ -19,6 +19,9 @@
 
 ### ✨ Added
 
+- **Umbriel · liquid glass** (opt-in) · `roudix.umbriel.liquidGlass` puts a glass effect behind Noctalia's bar and panels.
+- **Roudix Config · private workspace** · a temporary workspace can be hidden from screenshots and screen sharing. New setting for the style of Umbriel's window switcher.
+- **Umbriel · title bars** (opt-in, Roudix Config → Title bar) · minimize, maximize and close buttons, coloured from the Noctalia palette. GTK apps get the same buttons; dialogs only get close. New "Darken unfocused windows" setting.
 - **Roudix Config · special workspaces** (Umbriel) · create scratchpads, or temporary workspaces that only exist while used, with shortcuts, an app that opens there, a command run when empty, tiling, sticky and more.
 - **Umbriel · native screenshots** · `Print` (region), `Shift+Print` (screen), `Ctrl+Print` (window). With Noctalia, `Ctrl+Shift+1/2/3` now use Umbriel's capture too. With DMS, `Alt+Tab` opens Umbriel's window switcher.
 - **Umbriel · scratchpad** · the generic one is now named `misc`. In hand-written binds, `scratchpad-toggle` becomes `scratchpad-toggle misc` (same for the other scratchpad actions).

@@ -62,6 +62,16 @@ in
       '';
     };
 
+    liquidGlass = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = ''
+        Umbriel only. "Liquid glass" refraction behind Noctalia's bar, panels,
+        dock, notifications and OSD. Needs translucent surfaces in Noctalia to
+        be visible, and costs some GPU.
+      '';
+    };
+
     cursorEffect = lib.mkOption {
       type = lib.types.enum [ "default" "trail" "shake" "trail-shake" ];
       default = "default";

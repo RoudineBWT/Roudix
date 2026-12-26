@@ -6,8 +6,16 @@
 ## (programs.umbriel.settings.include.files, see _include-noctalia.nix)
 ## that loads ~/.config/umbriel/noctalia.toml, regenerated live by
 ## Noctalia's matugen on every wallpaper change.
-{ config, ... }:
+{ config, lib, ... }:
+let
+  titleBar = (config.programs.umbriel.settings.appearance.title_bar.mode or "off") != "off";
+in
 {
+  # GTK apps draw their own headerbar: give them the same three buttons.
+  dconf.settings = lib.mkIf titleBar {
+    "org/gnome/desktop/wm/preferences".button-layout = "appmenu:minimize,maximize,close";
+  };
+
   programs.umbriel.settings = {
     appearance = {
       prefer_no_csd = true;

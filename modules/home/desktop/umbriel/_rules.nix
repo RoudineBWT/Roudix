@@ -56,6 +56,11 @@ in
   # scratchpads never match it (use `match.is_scratchpad`). Example:
   #   { match.app_id = "^org.signal.Signal$"; match.workspace = "work"; block_capture = true; }
   window_rule = [
+    # Title bars are opt-in (roudix-config → Title bar): dialogs only get "close".
+    {
+      match.is_dialog = true;
+      title_bar_buttons = [ "close" ];
+    }
     # Keep compositor shortcuts (Mod+...) working inside VM / remote-desktop
     # windows that would otherwise grab the keyboard (umbriel 155665c).
     # Mod+Ctrl+Shift+Escape still toggles passthrough by hand.

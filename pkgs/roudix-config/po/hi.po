@@ -21,6 +21,11 @@ msgid "Borders, corners, blur and shadows of your windows."
 msgstr "आपकी विंडो के बॉर्डर, कोने, ब्लर और शैडो।"
 
 #: roudix-config-gui.py
+msgid ""
+"Minimize, maximize and close buttons. Tiled windows have no minimize button."
+msgstr "छोटा, बड़ा और बंद बटन। टाइल विंडो में छोटा करने का बटन नहीं होता।"
+
+#: roudix-config-gui.py
 msgid "How windows are placed and sized on screen."
 msgstr "स्क्रीन पर विंडो कैसे रखी और आकार दी जाती हैं।"
 
@@ -63,6 +68,42 @@ msgstr "स्थिर"
 #: roudix-config-gui.py roudix_config_core.py
 msgid "Off"
 msgstr "बंद"
+
+#: roudix-config-gui.py
+msgid "Carousel"
+msgstr "कैरोसेल"
+
+#: roudix-config-gui.py
+msgid "Compact"
+msgstr "सघन"
+
+#: roudix-config-gui.py
+msgid "Grid"
+msgstr "ग्रिड"
+
+#: roudix-config-gui.py
+msgid "Icons"
+msgstr "आइकन"
+
+#: roudix-config-gui.py
+msgid "If the app asks"
+msgstr "अगर ऐप माँगे"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "On"
+msgstr "चालू"
+
+#: roudix-config-gui.py
+msgid "Center"
+msgstr "बीच में"
+
+#: roudix-config-gui.py
+msgid "Left"
+msgstr "बाएँ"
+
+#: roudix-config-gui.py
+msgid "Right"
+msgstr "दाएँ"
 
 #: roudix-config-gui.py
 msgid "Dwindle"
@@ -288,6 +329,10 @@ msgstr "पीछे की विंडो क्लिक करने यो�
 msgid "Hide when its last window closes"
 msgstr "आखिरी विंडो बंद होने पर छिपाएँ"
 
+#: roudix-config-gui.py roudix-config.py
+msgid "Hidden from screenshots and recordings"
+msgstr "स्क्रीनशॉट और रिकॉर्डिंग से छिपा"
+
 #: roudix-config-gui.py
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
@@ -343,10 +388,6 @@ msgstr "छवि को क्षैतिज रूप से उलटता 
 #: roudix-config-gui.py
 msgid "Fullscreen only"
 msgstr "केवल फ़ुलस्क्रीन में"
-
-#: roudix-config-gui.py roudix_config_core.py
-msgid "On"
-msgstr "चालू"
 
 #: roudix-config-gui.py roudix-config.py
 msgid "Variable refresh rate"
@@ -1336,6 +1377,10 @@ msgid "Appearance"
 msgstr "रूप-रंग"
 
 #: roudix_config_backends.py
+msgid "Title bar"
+msgstr "टाइटल बार"
+
+#: roudix_config_backends.py
 msgid "Layout"
 msgstr "लेआउट"
 
@@ -1802,12 +1847,32 @@ msgid "Window shadows"
 msgstr "विंडो की छायाएँ"
 
 #: roudix_config_backends.py
+msgid "Title bar with window buttons"
+msgstr "विंडो बटन वाला टाइटल बार"
+
+#: roudix_config_backends.py
 msgid "Prefer server-side decorations"
 msgstr "सर्वर-साइड डेकोरेशन को प्राथमिकता दें"
 
 #: roudix_config_backends.py
+msgid "Button side"
+msgstr "बटन की तरफ़"
+
+#: roudix_config_backends.py
+msgid "Title position"
+msgstr "शीर्षक की स्थिति"
+
+#: roudix_config_backends.py
+msgid "Title bar height (px)"
+msgstr "टाइटल बार ऊँचाई (px)"
+
+#: roudix_config_backends.py
 msgid "Title bar button symbols"
 msgstr "टाइटल बार बटन के प्रतीक"
+
+#: roudix_config_backends.py
+msgid "Coloured button backgrounds"
+msgstr "रंगीन बटन पृष्ठभूमि"
 
 #: roudix_config_backends.py
 msgid "Default layout"
@@ -1824,6 +1889,10 @@ msgstr "कॉलम की डिफ़ॉल्ट चौड़ाई"
 #: roudix_config_backends.py
 msgid "Master area width"
 msgstr "मुख्य क्षेत्र की चौड़ाई (master)"
+
+#: roudix_config_backends.py
+msgid "Darken unfocused windows"
+msgstr "निष्क्रिय विंडो को गहरा करें"
 
 #: roudix_config_backends.py
 msgid "Fade window opacity and blur on focus change"
@@ -1860,6 +1929,10 @@ msgstr "कर्सर थीम"
 #: roudix_config_backends.py
 msgid "Focus windows that ask for attention"
 msgstr "ध्यान माँगने वाली विंडो को फ़ोकस दें"
+
+#: roudix_config_backends.py
+msgid "Umbriel window switcher style"
+msgstr "Umbriel विंडो स्विचर की शैली"
 
 #: roudix_config_backends.py
 msgid "Workspace back-and-forth"

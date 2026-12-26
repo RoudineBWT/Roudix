@@ -887,7 +887,7 @@ def _key_id(key: str) -> tuple:
 def build_pad(name: str, key: str, send_key: str = "", app_id: str = "", command: str = "",
               layout: str = "", size: str = "", sticky: bool = False, non_modal: bool = False,
               hide_when_empty: bool = False, index: int | None = None,
-              temporary: bool = False, output: str = "") -> dict:
+              temporary: bool = False, output: str = "", private: bool = False) -> dict:
     """Validate one special workspace. `index` = position of the one being edited."""
     name, key, send_key = name.strip(), key.strip(), send_key.strip()
     pads = load_pads()
@@ -910,7 +910,7 @@ def build_pad(name: str, key: str, send_key: str = "", app_id: str = "", command
             raise ValueError(tr("This name is already taken"))
         command, size, sticky, non_modal, hide_when_empty = "", "", False, False, False
     else:
-        output = ""
+        output, private = "", False
     if not key:
         raise ValueError(tr("A show / hide shortcut is required"))
     if send_key and _key_id(send_key) == _key_id(key):
@@ -934,7 +934,8 @@ def build_pad(name: str, key: str, send_key: str = "", app_id: str = "", command
     pad: dict = {"name": name, "key": key}
     for field, value in (("send_key", send_key), ("app_id", app_id.strip()), ("command", command.strip()),
                          ("layout", layout), ("sticky", sticky), ("non_modal", non_modal),
-                         ("hide_when_empty", hide_when_empty), ("temporary", temporary), ("output", output)):
+                         ("hide_when_empty", hide_when_empty), ("temporary", temporary), ("output", output),
+                         ("private", private)):
         if value:
             pad[field] = value
     size = str(size).strip().rstrip("%")
@@ -978,6 +979,8 @@ def pad_summary(pad: dict) -> str:
     if pad.get("send_key"):
         parts.append(tr("send: {key}").format(key=pad["send_key"]))
     parts += [pad[k] for k in ("output", "app_id", "command", "layout") if pad.get(k)]
+    if pad.get("private"):
+        parts.append(tr("Hidden from captures"))
     return "  ·  ".join(parts)
 
 

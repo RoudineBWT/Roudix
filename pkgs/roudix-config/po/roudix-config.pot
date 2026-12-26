@@ -25,6 +25,11 @@ msgid "Borders, corners, blur and shadows of your windows."
 msgstr ""
 
 #: roudix-config-gui.py
+msgid ""
+"Minimize, maximize and close buttons. Tiled windows have no minimize button."
+msgstr ""
+
+#: roudix-config-gui.py
 msgid "How windows are placed and sized on screen."
 msgstr ""
 
@@ -66,6 +71,42 @@ msgstr ""
 
 #: roudix-config-gui.py roudix_config_core.py
 msgid "Off"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Carousel"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Compact"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Grid"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Icons"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "If the app asks"
+msgstr ""
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "On"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Center"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Left"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Right"
 msgstr ""
 
 #: roudix-config-gui.py
@@ -290,6 +331,10 @@ msgstr ""
 msgid "Hide when its last window closes"
 msgstr ""
 
+#: roudix-config-gui.py roudix-config.py
+msgid "Hidden from screenshots and recordings"
+msgstr ""
+
 #: roudix-config-gui.py
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
@@ -342,10 +387,6 @@ msgstr ""
 
 #: roudix-config-gui.py
 msgid "Fullscreen only"
-msgstr ""
-
-#: roudix-config-gui.py roudix_config_core.py
-msgid "On"
 msgstr ""
 
 #: roudix-config-gui.py roudix-config.py
@@ -1302,6 +1343,10 @@ msgid "Appearance"
 msgstr ""
 
 #: roudix_config_backends.py
+msgid "Title bar"
+msgstr ""
+
+#: roudix_config_backends.py
 msgid "Layout"
 msgstr ""
 
@@ -1768,11 +1813,31 @@ msgid "Window shadows"
 msgstr ""
 
 #: roudix_config_backends.py
+msgid "Title bar with window buttons"
+msgstr ""
+
+#: roudix_config_backends.py
 msgid "Prefer server-side decorations"
 msgstr ""
 
 #: roudix_config_backends.py
+msgid "Button side"
+msgstr ""
+
+#: roudix_config_backends.py
+msgid "Title position"
+msgstr ""
+
+#: roudix_config_backends.py
+msgid "Title bar height (px)"
+msgstr ""
+
+#: roudix_config_backends.py
 msgid "Title bar button symbols"
+msgstr ""
+
+#: roudix_config_backends.py
+msgid "Coloured button backgrounds"
 msgstr ""
 
 #: roudix_config_backends.py
@@ -1789,6 +1854,10 @@ msgstr ""
 
 #: roudix_config_backends.py
 msgid "Master area width"
+msgstr ""
+
+#: roudix_config_backends.py
+msgid "Darken unfocused windows"
 msgstr ""
 
 #: roudix_config_backends.py
@@ -1825,6 +1894,10 @@ msgstr ""
 
 #: roudix_config_backends.py
 msgid "Focus windows that ask for attention"
+msgstr ""
+
+#: roudix_config_backends.py
+msgid "Umbriel window switcher style"
 msgstr ""
 
 #: roudix_config_backends.py

@@ -402,6 +402,9 @@ def make_app():
                         yield Label(label)
                         yield Select([(tr("on"), "on"), (tr("off"), "off")], id=wid,
                                      value="on" if pad.get(wid) else "off", allow_blank=False)
+                    yield Label(tr("Hidden from screenshots and recordings") + " (" + tr("Temporary workspace") + ")")
+                    yield Select([(tr("on"), "on"), (tr("off"), "off")], id="private",
+                                 value="on" if pad.get("private") else "off", allow_blank=False)
                 yield from self.footer_widgets()
 
         def result(self) -> dict:
@@ -412,6 +415,7 @@ def make_app():
                      for k in ("sticky", "non_modal", "hide_when_empty")}
             return build_pad(layout="" if layout == "float" else layout, index=self.index,
                              temporary=self.query_one("#kind", Select).value == "temp",
+                             private=self.query_one("#private", Select).value == "on",
                              output=chosen(self.query_one("#output", Select)) or "", **text, **flags)
 
     class ConfigApp(App):
