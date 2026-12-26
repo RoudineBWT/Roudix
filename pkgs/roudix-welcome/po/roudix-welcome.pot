@@ -33,19 +33,11 @@ msgid "Desktop, shell, apps and system tweaks"
 msgstr ""
 
 #: roudix-welcome.py
-msgid "Kernel Switcher"
+msgid "Hardware & Performance"
 msgstr ""
 
 #: roudix-welcome.py
-msgid "Pick your CachyOS kernel variant"
-msgstr ""
-
-#: roudix-welcome.py
-msgid "SCX Scheduler"
-msgstr ""
-
-#: roudix-welcome.py
-msgid "Choose and apply an SCX scheduler"
+msgid "Kernel, SCX scheduler and hardware sync"
 msgstr ""
 
 #: roudix-welcome.py
@@ -65,11 +57,11 @@ msgid "Open ports and trusted interfaces"
 msgstr ""
 
 #: roudix-welcome.py
-msgid "Hardware Sync"
+msgid "Network Shares"
 msgstr ""
 
 #: roudix-welcome.py
-msgid "Changed PC? Update your CPU/GPU settings"
+msgid "Mount Samba shares"
 msgstr ""
 
 #: roudix-welcome.py

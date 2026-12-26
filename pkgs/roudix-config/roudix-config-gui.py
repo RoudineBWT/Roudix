@@ -18,6 +18,8 @@ from __future__ import annotations
 import copy
 import re
 import sys
+import os
+import threading
 from pathlib import Path
 
 _here = Path(__file__).resolve().parent
@@ -30,13 +32,15 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
+from roudix_config_backends import BACKENDS, PAD_LAYOUTS
 from roudix_config_core import (  # noqa: E402
-    PLACEMENTS, TRANSFORMS, availability, tr, backend, bind_action, blur_label, bootstrap, build_rule, capture_label,
+    PLACEMENTS, TRANSFORMS, availability, use_wm, prefetch_refs, needs_wm, desktop_type, tr, backend, bind_action, blur_label, bootstrap, build_rule, capture_label,
     build_sources, custom_path, effective_binds, effective_outputs, get_overrides, list_desktop_apps,
     list_outputs, list_outputs_full, list_windows, load_data, load_live, load_seen, nix_parse_check, screen_names,
     placement_label, remember_windows, reset_override, rule_preview, rule_summary, save_binds_override,
     save_data, save_output_override, set_bind,
     changed_bind_keys, delete_bind as delete_bind_override, edit_bind as edit_bind_override, binds_frozen,
+    build_pad, pad_summary, save_pad,
 )
 from roudix_config_core import (  # noqa: E402
     effective_settings, reset_setting, set_setting_override, settings_catalog, spawn_rebuild,
@@ -50,6 +54,7 @@ UNSET = tr("(unchanged)")
 # Sidebar categories of the Settings pages: (catalog group id, icon).
 CATEGORIES = [
     ("look", "preferences-desktop-appearance-symbolic"),
+    ("titlebar", "window-new-symbolic"),
     ("layout", "view-grid-symbolic"),
     ("anim", "media-playback-start-symbolic"),
     ("input", "input-mouse-symbolic"),
@@ -57,6 +62,7 @@ CATEGORIES = [
 ]
 GROUP_HINTS = {
     "look": tr_noop("Borders, corners, blur and shadows of your windows."),
+    "titlebar": tr_noop("Minimize, maximize and close buttons. Tiled windows have no minimize button."),
     "layout": tr_noop("How windows are placed and sized on screen."),
     "anim": tr_noop("Movement and transitions."),
     "input": tr_noop("Mouse, touchpad, keyboard and cursor."),
@@ -69,6 +75,9 @@ VALUE_LABELS = {
     "never": tr_noop("Never"), "always": tr_noop("Always"), "hover": tr_noop("On hover"),
     "on_overflow": tr_noop("Only when needed"), "on-overflow": tr_noop("Only when needed"),
     "flat": tr_noop("Flat"), "adaptive": tr_noop("Adaptive"), "off": tr_noop("Off"),
+    "carousel": tr_noop("Carousel"), "grid": tr_noop("Grid"), "compact": tr_noop("Compact"), "icons": tr_noop("Icons"),
+    "negotiated": tr_noop("If the app asks"), "on": tr_noop("On"), "forced": tr_noop("Always"),
+    "left": tr_noop("Left"), "right": tr_noop("Right"), "center": tr_noop("Center"),
     "sloppy": tr_noop("Sloppy"), "scrolling": tr_noop("Scrolling"), "dwindle": tr_noop("Dwindle"),
     "master": tr_noop("Master and stack"), "stacking": tr_noop("Stacking"),
     "button-areas": tr_noop("Button areas"), "clickfinger": tr_noop("Number of fingers"),
@@ -302,6 +311,80 @@ class RuleDialog(FormDialog):
             self.preview.set_text(f"⚠ {e}")
 
 
+# ───────────────────────── special workspaces ─────────────────────────
+
+class PadDialog(FormDialog):
+    def __init__(self, parent, sources, outputs, initial, index, on_done):
+        super().__init__(parent, tr("Special workspace"), on_done)
+        pad = initial or {}
+        self.sources, self.index = sources, index
+        self.outputs = list(outputs)
+        if pad.get("output") and pad["output"] not in self.outputs:
+            self.outputs.append(pad["output"])          # screen currently unplugged
+        g0 = self.group()
+        self.kind = combo(tr("Type"), [tr("Scratchpad (opens on top)"), tr("Temporary workspace")])
+        self.kind.set_selected(1 if pad.get("temporary") else 0)
+        self.output = combo(tr("Screen"), [UNSET] + self.outputs)
+        if pad.get("output"):
+            self.output.set_selected(self.outputs.index(pad["output"]) + 1)
+        g0.add(self.kind)
+        g0.add(self.output)
+        g = self.group(tr("Shortcuts"), tr("e.g. Mod+Y. “Send” moves the focused window there."))
+        self.name = entry(tr("Name"), pad.get("name", ""))
+        self.key = entry(tr("Show / hide shortcut"), pad.get("key", ""))
+        self.send_key = entry(tr("Send window shortcut (optional)"), pad.get("send_key", ""))
+        for w in (self.name, self.key, self.send_key):
+            g.add(w)
+        g2 = self.group(tr("Application"), tr("Both are optional"))
+        self.command = entry(tr("Command run when empty"), pad.get("command", ""))
+        self.pick = combo(tr("Pick an app"), [tr("(type it by hand)")] + [s["label"].strip() for s in sources],
+                          searchable=True)
+        self.pick.connect("notify::selected", self.on_pick)
+        self.app_id = entry(tr("Windows that always open here (app_id)"), pad.get("app_id", ""))
+        self.size = entry(tr("Their size in % of the screen (optional)"),
+                          str(round(pad["size"] * 100)) if pad.get("size") else "")
+        for w in (self.command, self.pick, self.app_id, self.size):
+            g2.add(w)
+        g3 = self.group(tr("Behaviour"))
+        self.layout = combo(tr("Window layout"), [tr("Default")] + list(PAD_LAYOUTS[1:]))
+        if pad.get("layout") in PAD_LAYOUTS:
+            self.layout.set_selected(PAD_LAYOUTS.index(pad["layout"]))
+        g3.add(self.layout)
+        self.flags = {}
+        for field, title in (("sticky", tr("Stays visible when switching workspace")),
+                             ("non_modal", tr("Windows behind stay clickable")),
+                             ("hide_when_empty", tr("Hide when its last window closes"))):
+            row = Adw.SwitchRow(title=title, active=bool(pad.get(field)))
+            self.flags[field] = row
+            g3.add(row)
+        self.private = Adw.SwitchRow(title=tr("Hidden from screenshots and recordings"),
+                                     active=bool(pad.get("private")))
+        g3.add(self.private)
+        self.kind.connect("notify::selected", lambda *_: self.sync_kind())
+        self.sync_kind()
+
+    def sync_kind(self) -> None:
+        temp = self.kind.get_selected() == 1
+        self.output.set_visible(temp)
+        self.private.set_visible(temp)
+        for w in (self.command, self.size, *self.flags.values()):
+            w.set_visible(not temp)
+
+    def on_pick(self, *_):
+        i = self.pick.get_selected()
+        if 1 <= i <= len(self.sources):
+            self.app_id.set_text(self.sources[i - 1]["pattern"])
+
+    def result(self) -> dict:
+        return build_pad(self.name.get_text(), self.key.get_text(), self.send_key.get_text(),
+                         self.app_id.get_text(), self.command.get_text(),
+                         PAD_LAYOUTS[self.layout.get_selected()], self.size.get_text(),
+                         index=self.index, temporary=self.kind.get_selected() == 1,
+                         private=self.private.get_active(),
+                         output=self.outputs[self.output.get_selected() - 1] if self.output.get_selected() else "",
+                         **{k: r.get_active() for k, r in self.flags.items()})
+
+
 # ───────────────────────── screens page ─────────────────────────
 
 ROTATIONS = ["normal", "90", "180", "270"]
@@ -505,6 +588,8 @@ class ScreensPage(Gtk.Box):
         self._parsed: list[tuple[int, int, float, str]] = []
         self._res: list[tuple[int, int]] = []
         self._hz: list[tuple[float, str]] = []
+        self._ws_rows: list[Adw.ComboRow] = []
+        self._ws_modes: list[str] = []
 
         hint = Gtk.Label(xalign=0, wrap=True, label=tr(
             "Drag a screen to arrange them (they snap to each other's edges). Changes are applied by "
@@ -619,6 +704,14 @@ class ScreensPage(Gtk.Box):
             self.ws_row.connect("changed", lambda *_: self.on_ws())
             wg.add(self.ws_row)
 
+        self.ws_layout_group = None
+        if B.ws_layout_modes:
+            self.ws_layout_group = Adw.PreferencesGroup(
+                title=tr("Workspace tiling"),
+                description=tr("Tiling mode of each workspace on this screen. A workspace keeps the mode "
+                               "chosen here until you change it again."))
+            self.prefs.add(self.ws_layout_group)
+
         self.reset_group = Adw.PreferencesGroup()
         self.prefs.add(self.reset_group)
         self.reset_row = Adw.ActionRow(title=tr("Restore this screen's default values"))
@@ -634,6 +727,9 @@ class ScreensPage(Gtk.Box):
         self.names = self.win.screen_names()
         eff = effective_outputs(self.win.live(), get_overrides(self.win.data))
         self.base = {n: copy.deepcopy(eff.get(n, {})) for n in self.names}
+        if self.B.ws_layout_modes:
+            for n in self.names:
+                self.base[n]["ws_layout"] = self.B.ws_layouts_effective(self.win.live(), get_overrides(self.win.data), n)
         self.draft = copy.deepcopy(self.base)
         if self.cur not in self.names:
             self.cur = self.names[0] if self.names else None
@@ -758,8 +854,9 @@ class ScreensPage(Gtk.Box):
             for name, b in getattr(self, "_tab_btns", {}).items():
                 b.set_active(name == n)
             has = n is not None
-            for w in (self.group, self.pos_group, self.reset_group):
-                w.set_sensitive(has)
+            for w in (self.group, self.pos_group, self.reset_group, self.ws_layout_group):
+                if w is not None:
+                    w.set_sensitive(has)
             if not has:
                 return
             self.group.set_title(n)
@@ -781,9 +878,54 @@ class ScreensPage(Gtk.Box):
             if self.ws_row is not None:
                 ws = self.draft.get(n, {}).get("workspaces")
                 self.ws_row.set_text(" ".join(ws) if isinstance(ws, list) else "")
-            self.reset_row.set_visible(n in (get_overrides(self.win.data).get("output") or {}))
+            self.fill_ws_layouts()
+            ov = get_overrides(self.win.data)
+            self.reset_row.set_visible(n in (ov.get("output") or {}) or n in (ov.get("workspace_layout") or {}))
         finally:
             self._loading = False
+
+    def fill_ws_layouts(self) -> None:
+        """One tiling-mode row per workspace position of the selected screen."""
+        if self.ws_layout_group is None:
+            return
+        for row in self._ws_rows:
+            self.ws_layout_group.remove(row)
+        self._ws_rows = []
+        n = self.cur
+        if not n:
+            return
+        B, live = self.B, self.win.live()
+        modes = list(B.ws_layout_modes)
+        labels = {"scrolling": tr("Scrolling"), "dwindle": tr("Dwindle"), "master": tr("Master"),
+                  "stacking": tr("Stacking")}
+        self._ws_modes = modes
+        cfg = self.draft.get(n, {})
+        names = cfg.get("workspaces") if isinstance(cfg.get("workspaces"), list) else []
+        default = B.ws_layout_default(live, n)
+        chosen = cfg.get("ws_layout") or {}
+        for i in range(1, B.ws_count(live, cfg, n) + 1):
+            label = names[i - 1] if i <= len(names) else ""
+            row = combo(tr("Workspace {i}").format(i=i), [labels.get(m, m) for m in modes], label)
+            plain(row)
+            row.set_selected(modes.index(chosen.get(i, default)) if chosen.get(i, default) in modes else 0)
+            row.connect("notify::selected", lambda r, _pspec, i=i: self.on_ws_layout(i, r))
+            self.ws_layout_group.add(row)
+            self._ws_rows.append(row)
+
+    def on_ws_layout(self, index: int, row) -> None:
+        if self._loading or not self.cur:
+            return
+        n = self.cur
+        mode = self._ws_modes[min(row.get_selected(), len(self._ws_modes) - 1)]
+        base = self.base.get(n, {}).get("ws_layout") or {}
+        baseline = base.get(index, self.B.ws_layout_default(self.win.live(), n))
+        cur = dict(self.draft.setdefault(n, {}).get("ws_layout") or {})
+        if mode == baseline and index not in base:
+            cur.pop(index, None)                  # back to what the repo gives: no override
+        else:
+            cur[index] = mode
+        self.draft[n]["ws_layout"] = cur
+        self.update_dirty()
 
     def fill_modes(self) -> None:
         """Resolution list, then the refresh rates of the selected resolution."""
@@ -876,6 +1018,10 @@ class ScreensPage(Gtk.Box):
 
     def on_ws(self) -> None:
         self.set_field("workspaces", self.ws_row.get_text().split())
+        if self.ws_layout_group is not None and not self._loading:
+            was, self._loading = self._loading, True      # the number of rows follows the names
+            self.fill_ws_layouts()
+            self._loading = was
 
     def on_pos_spin(self) -> None:
         if self._loading or not self.cur:
@@ -926,9 +1072,15 @@ class ScreensPage(Gtk.Box):
         if self.win.blocked():
             return
         saved = [n for n in self.names if self.changed(n)]
-        for n in saved:
-            desired = {k: v for k, v in self.draft[n].items() if v not in (None, "", [])}
-            save_output_override(n, desired)
+        try:
+            for n in saved:
+                desired = {k: v for k, v in self.draft[n].items() if v not in (None, "", [])}
+                save_output_override(n, desired)
+        except Exception as e:                     # never fail silently: tell what went wrong
+            import traceback
+            traceback.print_exc()
+            self.win.toast(f"Not saved — {type(e).__name__}: {e}")   # raw error: no new string to translate
+            return
         self.win.reload()
         self.refresh()
         if saved:
@@ -1047,6 +1199,10 @@ class ConfigWindow(Adw.ApplicationWindow):
         self.stack.add_titled(self.screens_page, "screens", tr("Screens"))
         self.binds_list = self.make_list_page("binds", tr("Shortcuts"), searchable=True,
                                               hint=self.binds_hint())
+        if "pads" in backend().features:
+            self.pads_list = self.make_list_page(
+                "pads", tr("Special workspaces"),
+                hint=tr("Scratchpads, or workspaces that only exist while you use them."))
         self.make_settings_pages()
         self.make_nix_page()
 
@@ -1073,6 +1229,10 @@ class ConfigWindow(Adw.ApplicationWindow):
         content_view = Adw.ToolbarView(content=self.stack)
         content_view.add_top_bar(header)
         content_view.add_top_bar(self.banner)
+        if backend().id != desktop_type():
+            content_view.add_top_bar(Adw.Banner(revealed=True, title=tr(
+                "You're on {t}: these settings will apply when you switch to {wm}.").format(
+                    t=desktop_type(), wm=backend().label)))
         self.content_page = Adw.NavigationPage(title=tr("Settings"), child=content_view)
 
         # ── sidebar: search + categories ──
@@ -1089,6 +1249,7 @@ class ConfigWindow(Adw.ApplicationWindow):
         search_box = Gtk.Box(margin_start=8, margin_end=8, margin_bottom=8)
         search_box.append(self.search)
         side_view = Adw.ToolbarView()
+        side_view.add_top_bar(self.make_wm_picker())
         side_view.add_top_bar(side_head)
         side_view.add_top_bar(search_box)
         side_view.set_content(Gtk.ScrolledWindow(child=self.nav, hscrollbar_policy=Gtk.PolicyType.NEVER))
@@ -1126,6 +1287,8 @@ class ConfigWindow(Adw.ApplicationWindow):
         items += [("screens", tr("Screens"), "video-display-symbolic", windows),
                   ("rules", tr("Rules"), "view-list-symbolic", windows),
                   ("binds", tr("Shortcuts"), "input-keyboard-symbolic", windows)]
+        if "pads" in backend().features:
+            items.insert(-1, ("pads", tr("Special workspaces"), "view-paged-symbolic", windows))
         if any(g == "other" or g.startswith("all:") for g in present):
             items.append(("advanced", tr("All options"), "preferences-other-symbolic", advanced))
         items.append(("nix", tr("File"), "text-x-generic-symbolic", advanced))
@@ -1249,7 +1412,9 @@ class ConfigWindow(Adw.ApplicationWindow):
 
     # ── state helpers ──
     def toast(self, msg: str) -> None:
-        self.overlay.add_toast(Adw.Toast(title=msg, timeout=5))
+        # Adw.Toast titles are Pango markup: an unescaped "<" or "&" (error messages!) made the
+        # toast render empty.
+        self.overlay.add_toast(Adw.Toast(title=GLib.markup_escape_text(str(msg)), timeout=5))
 
     def page_name(self) -> str:
         return self.stack.get_visible_child_name() or "rules"
@@ -1259,7 +1424,7 @@ class ConfigWindow(Adw.ApplicationWindow):
         child = self.stack.get_visible_child()
         if child is not None:
             self.content_page.set_title(self.stack.get_page(child).get_title() or "")
-        self.add_btn.set_visible(p in ("rules", "binds"))
+        self.add_btn.set_visible(p in ("rules", "binds", "pads"))
         self.reset_btn.set_visible(p in ("binds", "screens", "advanced") or p.startswith("set-"))
         self.save_btn.set_visible(p == "nix")
         if p == "nix":
@@ -1559,6 +1724,7 @@ class ConfigWindow(Adw.ApplicationWindow):
         self.render_rules()
         self.render_screens()
         self.render_binds()
+        self.render_pads()
         self.render_settings()
 
     def row(self, title: str, subtitle: str, on_edit, on_delete=None) -> Adw.ActionRow:
@@ -1607,11 +1773,47 @@ class ConfigWindow(Adw.ApplicationWindow):
         for text, r in getattr(self, "_bind_rows", []):
             r.set_visible(q in text)
 
+    def render_pads(self) -> None:
+        if "pads" not in backend().features:
+            return
+        clear(self.pads_list)
+        pads = self.data.get("scratchpad", [])
+        if not pads:
+            self.pads_list.append(Adw.ActionRow(title=tr("No special workspace"),
+                                                subtitle=tr("Add one with the + button")))
+        for i, p in enumerate(pads):
+            self.pads_list.append(self.row(p["name"], pad_summary(p), lambda i=i: self.edit_pad(i),
+                                           lambda i=i: self.delete_pad(i)))
+
+    def edit_pad(self, index) -> None:
+        if self.blocked():
+            return
+        windows = list_windows()
+        remember_windows(windows)
+        sources = build_sources(windows, load_seen(), list_desktop_apps())
+        initial = self.data.get("scratchpad", [])[index] if index is not None else None
+
+        def done(pad):
+            save_pad(pad, index)
+            self.reload()
+            self.render_pads()
+            self.toast(tr("Saved — rebuild required."))
+        PadDialog(self, sources, list_outputs(), initial, index, done).present()
+
+    def delete_pad(self, index) -> None:
+        if self.blocked():
+            return
+        save_pad(None, index)
+        self.reload()
+        self.render_pads()
+        self.toast(tr("Deleted — rebuild required."))
+
     # ── actions ──
     def on_add(self) -> None:
         if self.blocked():
             return
-        {"rules": lambda: self.edit_rule(None), "binds": lambda: self.edit_bind(None)}.get(
+        {"rules": lambda: self.edit_rule(None), "binds": lambda: self.edit_bind(None),
+         "pads": lambda: self.edit_pad(None)}.get(
             self.page_name(), lambda: None)()
 
     def on_reset(self) -> None:
@@ -1709,6 +1911,44 @@ class ConfigWindow(Adw.ApplicationWindow):
 
 # ───────────────────────── application ─────────────────────────
 
+def _wm_picker(self) -> Gtk.DropDown:
+    ids = list(BACKENDS)
+    pick = Gtk.DropDown.new_from_strings([BACKENDS[i].label for i in ids])
+    pick.set_selected(ids.index(backend().id))
+    for side in ("start", "end", "bottom"):
+        getattr(pick, f"set_margin_{side}")(8)
+
+    def done(error):
+        if error is None:  # restart so that every page reloads with the new backend
+            os.execv(sys.executable, [sys.executable, *sys.argv])
+        pick.set_sensitive(True)
+        pick.set_selected(ids.index(backend().id))
+        dialog = Adw.MessageDialog(transient_for=self, heading=tr("Couldn't load this compositor"), body=error)
+        dialog.add_response("ok", "OK")
+        dialog.present()
+
+    def work(wm):
+        try:
+            use_wm(wm)
+            GLib.idle_add(done, None)
+        except Exception as e:  # noqa: BLE001 - shown in the dialog
+            GLib.idle_add(done, str(e))
+
+    def changed(*_):
+        wm = ids[pick.get_selected()]
+        if wm == backend().id:
+            return
+        pick.set_sensitive(False)
+        self.overlay.add_toast(Adw.Toast(title=tr("Loading the configuration, please wait…")))
+        threading.Thread(target=work, args=(wm,), daemon=True).start()
+
+    pick.connect("notify::selected", changed)
+    return pick
+
+
+ConfigWindow.make_wm_picker = _wm_picker
+
+
 class App(Adw.Application):
     def __init__(self):
         super().__init__(application_id=APP_ID)
@@ -1725,6 +1965,8 @@ class App(Adw.Application):
         reason = availability()
         if reason:
             self.win = self.unavailable(reason)
+        elif needs_wm():
+            self.win = self.chooser()
         else:
             try:
                 msgs = bootstrap()
@@ -1733,7 +1975,47 @@ class App(Adw.Application):
                 self.win.present()
                 return
             self.win = ConfigWindow(self, msgs)
+            if desktop_type() in BACKENDS:  # on a DE, only build what is picked
+                threading.Thread(target=prefetch_refs, daemon=True).start()
         self.win.present()
+
+    def chooser(self) -> Adw.ApplicationWindow:
+        """First screen on a desktop without a backend: pick what to set up."""
+        win = Adw.ApplicationWindow(application=self, title="Roudix Config", default_width=520, default_height=480)
+        page = Adw.StatusPage(
+            icon_name=APP_ID, title=tr("Which compositor do you want to set up?"),
+            description=tr("Your current desktop stays {t}. Your changes will apply when you "
+                           "switch to the compositor you pick.").format(t=desktop_type()))
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, halign=Gtk.Align.CENTER)
+
+        def done(error):
+            if error is None:  # ROUDIX_BACKEND is now set: restart on it
+                os.execv(sys.executable, [sys.executable, *sys.argv])
+            box.set_sensitive(True)
+            page.set_description(GLib.markup_escape_text(error))
+
+        def work(wm):
+            try:
+                use_wm(wm)
+                GLib.idle_add(done, None)
+            except Exception as e:  # noqa: BLE001 - shown on the page
+                GLib.idle_add(done, str(e))
+
+        def pick(_button, wm):
+            box.set_sensitive(False)
+            page.set_description(tr("Loading the configuration, please wait…"))
+            threading.Thread(target=work, args=(wm,), daemon=True).start()
+
+        for wm, b in BACKENDS.items():
+            button = Gtk.Button(label=b.label, width_request=220)
+            button.add_css_class("pill")
+            button.connect("clicked", pick, wm)
+            box.append(button)
+        page.set_child(box)
+        view = Adw.ToolbarView(content=page)
+        view.add_top_bar(Adw.HeaderBar())
+        win.set_content(view)
+        return win
 
     def unavailable(self, reason: str) -> Adw.ApplicationWindow:
         win = Adw.ApplicationWindow(application=self, title="Roudix Config", default_width=520, default_height=360)

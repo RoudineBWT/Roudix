@@ -36,19 +36,31 @@ let
 in
 {
   programs.umbriel.settings = {
-  # scratchpad = [] while scratchpadApps is false: no [[scratchpad]] entry
-  # in TOML → Umbriel keeps the implicit "default" scratchpad, so
-  # Mod+Shift+Space/Mod+Space/etc. below work without a suffix.
   # "communication" only relaunches Discord when the scratchpad holds no window
   # at all (Telegram open = not empty, so no spawn); "misc" has no command.
-  scratchpad = lib.optionals scratchpadApps [
+  scratchpad = [
+    # Always declared: defining ANY named scratchpad removes Umbriel's implicit
+    # "default", so the generic binds (_binds.nix) target "misc" and keep
+    # working when more pads are added (roudix-config → Special workspaces).
     { name = "misc"; }
+  ] ++ lib.optionals scratchpadApps [
     { name = "communication"; spawn_when_empty = "discord"; }
     ({ name = "music"; }
       // lib.optionalAttrs (musicPlayerCmd != null) { spawn_when_empty = musicPlayerCmd; })
   ];
 
+  # Per-workspace rules: `match.workspace` takes an exact workspace name
+  # (string) or a one-based position on its output (integer); combine it with
+  # `match.output` to limit a position to one monitor. It is for live
+  # settings (opacity, block_capture...) rather than initial placement, and
+  # scratchpads never match it (use `match.is_scratchpad`). Example:
+  #   { match.app_id = "^org.signal.Signal$"; match.workspace = "work"; block_capture = true; }
   window_rule = [
+    # Title bars are opt-in (roudix-config → Title bar): dialogs only get "close".
+    {
+      match.is_dialog = true;
+      title_bar_buttons = [ "close" ];
+    }
     # Keep compositor shortcuts (Mod+...) working inside VM / remote-desktop
     # windows that would otherwise grab the keyboard (umbriel 155665c).
     # Mod+Ctrl+Shift+Escape still toggles passthrough by hand.

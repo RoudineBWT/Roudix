@@ -104,7 +104,8 @@ msgstr "未找到配置"
 msgid ""
 "Could not find {file}. Set ROUDIX_HOST or NH_FLAKE if your configuration "
 "lives elsewhere."
-msgstr "找不到 {file}。如果你的配置在其他位置，请设置 ROUDIX_HOST 或 NH_FLAKE。"
+msgstr ""
+"找不到 {file}。如果你的配置在其他位置，请设置 ROUDIX_HOST 或 NH_FLAKE。"
 
 #: roudix-disk.py
 msgid "This configuration can't be edited here"
@@ -126,12 +127,12 @@ msgid "No disks found"
 msgstr "未找到磁盘"
 
 #: roudix-disk.py
-msgid "removable"
-msgstr "可移动"
-
-#: roudix-disk.py
 msgid "Unknown disk"
 msgstr "未知磁盘"
+
+#: roudix-disk.py
+msgid "removable"
+msgstr "可移动"
 
 #: roudix-disk.py
 msgid "Format…"
@@ -209,7 +210,8 @@ msgstr "格式化 {device}？"
 msgid ""
 "All data on {device} ({model}, {size}) will be permanently erased and "
 "replaced by a single GPT partition."
-msgstr "{device}（{model}，{size}）上的所有数据将被永久擦除，并替换为单个 GPT 分区。"
+msgstr ""
+"{device}（{model}，{size}）上的所有数据将被永久擦除，并替换为单个 GPT 分区。"
 
 #: roudix-disk.py
 msgid "Filesystem"
@@ -259,7 +261,8 @@ msgstr "应用更改？"
 msgid ""
 "{file} will be updated and Roudix rebuilt. The current file is backed up "
 "first, and restored if the rebuild fails."
-msgstr "将更新 {file} 并重新构建 Roudix。会先备份当前文件，如果重新构建失败则恢复。"
+msgstr ""
+"将更新 {file} 并重新构建 Roudix。会先备份当前文件，如果重新构建失败则恢复。"
 
 #: roudix-disk.py
 msgid "At next boot"

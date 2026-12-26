@@ -246,14 +246,13 @@
       roudixBranding = pkgs.callPackage ./pkgs/roudix-branding {
         wallpapers = "${inputs.roudix-wallpapers}/wallpapers";
       };
-      roudix-kernel-switcher = pkgs.callPackage ./pkgs/roudix-kernel-switcher {};
-      roudix-hw-sync = pkgs.callPackage ./pkgs/roudix-hw-sync {};
-      roudix-firewall = pkgs.callPackage ./pkgs/roudix-firewall {};
-      roudix-transfer = pkgs.callPackage ./pkgs/roudix-transfer {};
-      roudix-disk = pkgs.callPackage ./pkgs/roudix-disk {};
-      roudix-scheduler-switcher = pkgs.callPackage ./pkgs/roudix-scheduler-switcher {
+      roudix-hardware = pkgs.callPackage ./pkgs/roudix-hardware {
         scxctl = inputs.roudix-caches.packages.${system}.scxctl;
       };
+      roudix-firewall = pkgs.callPackage ./pkgs/roudix-firewall {};
+      roudix-samba = pkgs.callPackage ./pkgs/roudix-samba {};
+      roudix-transfer = pkgs.callPackage ./pkgs/roudix-transfer {};
+      roudix-disk = pkgs.callPackage ./pkgs/roudix-disk {};
       roudixWelcome = pkgs.callPackage ./pkgs/roudix-welcome {};
       roudixConfig = pkgs.callPackage ./pkgs/roudix-config {};
       roudix-cursor = pkgs.callPackage ./pkgs/roudix-cursor {};

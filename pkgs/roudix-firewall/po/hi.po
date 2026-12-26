@@ -3,6 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: roudix-firewall\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 05:55+0000\n"
 "PO-Revision-Date: 2026-10-25 00:00+0000\n"
 "Last-Translator: Claude\n"
 "Language-Team: Hindi\n"
@@ -20,6 +21,14 @@ msgstr "कम से कम एक पोर्ट दर्ज करें।
 #, python-brace-format
 msgid "Not a valid port or range: {token} (ports go from 1 to 65535)."
 msgstr "अमान्य पोर्ट या रेंज: {token} (पोर्ट 1 से 65535 तक होते हैं)।"
+
+#: roudix-firewall.py
+msgid "This opens every port: the firewall would no longer protect anything."
+msgstr "इससे हर पोर्ट खुल जाएगा: फ़ायरवॉल किसी चीज़ की सुरक्षा नहीं करेगा।"
+
+#: roudix-firewall.py
+msgid "Wide range: this opens a lot of ports at once."
+msgstr "बड़ी रेंज: इससे एक साथ बहुत सारे पोर्ट खुल जाते हैं।"
 
 #: roudix-firewall.py
 msgid "Edit rule"
@@ -50,6 +59,11 @@ msgid "Save"
 msgstr "सहेजें"
 
 #: roudix-firewall.py
+#, python-brace-format
+msgid "Ports covered: {n}"
+msgstr "शामिल पोर्ट: {n}"
+
+#: roudix-firewall.py
 msgid "Give the rule a name."
 msgstr "नियम को एक नाम दें।"
 
@@ -70,6 +84,38 @@ msgid "Add"
 msgstr "जोड़ें"
 
 #: roudix-firewall.py
+msgid "Search presets"
+msgstr "प्रीसेट खोजें"
+
+#: roudix-firewall.py
+msgid "Services listening now"
+msgstr "अभी सुनने वाली सेवाएँ"
+
+#: roudix-firewall.py
+msgid ""
+"Programs waiting for connections from the network. Add the ones other "
+"devices must reach."
+msgstr ""
+"नेटवर्क से कनेक्शन की प्रतीक्षा कर रहे प्रोग्राम। जिन तक अन्य डिवाइस को पहुँचना है उन्हें जोड़ें।"
+
+#: roudix-firewall.py
+msgid "Nothing is listening for outside connections right now."
+msgstr "अभी कोई भी बाहरी कनेक्शन के लिए प्रतीक्षा नहीं कर रहा है।"
+
+#: roudix-firewall.py
+#, python-brace-format
+msgid "Port {port}"
+msgstr "पोर्ट {port}"
+
+#: roudix-firewall.py
+msgid "Generated file"
+msgstr "बनाई गई फ़ाइल"
+
+#: roudix-firewall.py
+msgid "Copy"
+msgstr "कॉपी करें"
+
+#: roudix-firewall.py
 msgid "Applying the firewall"
 msgstr "फ़ायरवॉल लागू हो रहा है"
 
@@ -80,6 +126,10 @@ msgstr "रीबिल्ड हो रहा है… इसमें कु�
 #: roudix-firewall.py
 msgid "Close"
 msgstr "बंद करें"
+
+#: roudix-firewall.py
+msgid "Copy log"
+msgstr "लॉग कॉपी करें"
 
 #: roudix-firewall.py
 msgid "ERROR: 'nh' not found in PATH."
@@ -102,7 +152,8 @@ msgstr "✓ रीबिल्ड सफलतापूर्वक पूरा
 #, python-brace-format
 msgid ""
 "✗ The rebuild failed (exit {rc}). Your previous firewall file was restored."
-msgstr "✗ रीबिल्ड विफल रहा (एग्ज़िट कोड {rc})। आपकी पिछली फ़ायरवॉल फ़ाइल बहाल कर दी गई है।"
+msgstr ""
+"✗ रीबिल्ड विफल रहा (एग्ज़िट कोड {rc})। आपकी पिछली फ़ायरवॉल फ़ाइल बहाल कर दी गई है।"
 
 #: roudix-firewall.py
 #, python-brace-format
@@ -114,38 +165,62 @@ msgid "Roudix Firewall"
 msgstr "Roudix फ़ायरवॉल"
 
 #: roudix-firewall.py
+msgid "Services listening now…"
+msgstr "अभी सुनने वाली सेवाएँ…"
+
+#: roudix-firewall.py
+msgid "Preview the Nix file"
+msgstr "Nix फ़ाइल का पूर्वावलोकन"
+
+#: roudix-firewall.py
+msgid "Discard changes"
+msgstr "बदलाव रद्द करें"
+
+#: roudix-firewall.py
+msgid "Open the log file"
+msgstr "लॉग फ़ाइल खोलें"
+
+#: roudix-firewall.py
+msgid "Main menu"
+msgstr "मुख्य मेनू"
+
+#: roudix-firewall.py
 #, python-brace-format
 msgid ""
 "Host directory not found: {path}. Set ROUDIX_HOST to the name of your hosts/ "
 "directory."
-msgstr "होस्ट डायरेक्टरी नहीं मिली: {path}। ROUDIX_HOST को अपनी hosts/ डायरेक्टरी के नाम पर सेट करें।"
+msgstr ""
+"होस्ट डायरेक्टरी नहीं मिली: {path}। ROUDIX_HOST को अपनी hosts/ डायरेक्टरी के नाम पर "
+"सेट करें।"
 
 #: roudix-firewall.py
 msgid ""
 "This host's configuration.nix does not import firewall.local.nix yet: "
 "nothing saved here will apply. Update Roudix first."
-msgstr "इस होस्ट की configuration.nix अभी firewall.local.nix को इम्पोर्ट नहीं करती: यहाँ सहेजा गया कुछ भी लागू नहीं होगा। पहले Roudix अपडेट करें।"
+msgstr ""
+"इस होस्ट की configuration.nix अभी firewall.local.nix को इम्पोर्ट नहीं करती: यहाँ "
+"सहेजा गया कुछ भी लागू नहीं होगा। पहले Roudix अपडेट करें।"
 
 #: roudix-firewall.py
 msgid ""
 "This file was edited by hand and has been read back from its Nix. Saving "
 "will regenerate it."
-msgstr "इस फ़ाइल को हाथ से संपादित किया गया था और इसे इसके Nix से दोबारा पढ़ा गया है। सहेजने पर यह फिर से बनाई जाएगी।"
+msgstr ""
+"इस फ़ाइल को हाथ से संपादित किया गया था और इसे इसके Nix से दोबारा पढ़ा गया है। सहेजने "
+"पर यह फिर से बनाई जाएगी।"
 
 #: roudix-firewall.py
 #, python-brace-format
 msgid ""
 "Saved in {path}, which git ignores: git pull and the auto-update never "
 "overwrite it."
-msgstr "{path} में सहेजा गया, जिसे git अनदेखा करता है: git pull और ऑटो-अपडेट इसे कभी ओवरराइट नहीं करते।"
+msgstr ""
+"{path} में सहेजा गया, जिसे git अनदेखा करता है: git pull और ऑटो-अपडेट इसे कभी ओवरराइट "
+"नहीं करते।"
 
 #: roudix-firewall.py
 msgid "Firewall"
 msgstr "फ़ायरवॉल"
-
-#: roudix-firewall.py
-msgid "Block incoming connections that are not allowed below"
-msgstr "नीचे अनुमति न दिए गए आने वाले कनेक्शन ब्लॉक करें"
 
 #: roudix-firewall.py
 msgid "Allowed ports"
@@ -185,7 +260,22 @@ msgstr "सहेजें और लागू करें"
 msgid ""
 "local.nix also sets networking.firewall options ({n} line(s)). They keep "
 "working and add up to the ones below, but cannot be edited here."
-msgstr "local.nix भी networking.firewall विकल्प सेट करता है ({n} पंक्ति)। वे काम करते रहते हैं और नीचे दिए गए विकल्पों में जुड़ जाते हैं, लेकिन यहाँ संपादित नहीं किए जा सकते।"
+msgstr ""
+"local.nix भी networking.firewall विकल्प सेट करता है ({n} पंक्ति)। वे काम करते रहते हैं "
+"और नीचे दिए गए विकल्पों में जुड़ जाते हैं, लेकिन यहाँ संपादित नहीं किए जा सकते।"
+
+#: roudix-firewall.py
+#, python-brace-format
+msgid "Active · Open ports: {ports} · Trusted interfaces: {ifaces}"
+msgstr "चालू · खुले पोर्ट: {ports} · भरोसेमंद इंटरफ़ेस: {ifaces}"
+
+#: roudix-firewall.py
+msgid "Off · Every port is reachable from the network"
+msgstr "बंद · हर पोर्ट नेटवर्क से पहुँच योग्य है"
+
+#: roudix-firewall.py
+msgid "The firewall is off: these rules are kept but not enforced."
+msgstr "फ़ायरवॉल बंद है: ये नियम सहेजे रहेंगे लेकिन लागू नहीं होंगे।"
 
 #: roudix-firewall.py
 msgid "Unsaved changes"
@@ -204,6 +294,11 @@ msgid "disabled"
 msgstr "अक्षम"
 
 #: roudix-firewall.py
+#, python-brace-format
+msgid "already covered by {name}"
+msgstr "पहले से {name} में शामिल"
+
+#: roudix-firewall.py
 msgid "Enable or disable this rule"
 msgstr "इस नियम को सक्षम या अक्षम करें"
 
@@ -218,6 +313,40 @@ msgstr "हटाएँ"
 #: roudix-firewall.py
 msgid "Remove"
 msgstr "निकालें"
+
+#: roudix-firewall.py
+msgid "Detected on this machine"
+msgstr "इस मशीन पर मिला"
+
+#: roudix-firewall.py
+#, python-brace-format
+msgid "Could not save: {error}"
+msgstr "सहेजा नहीं जा सका: {error}"
+
+#: roudix-firewall.py
+msgid "Nothing to discard."
+msgstr "रद्द करने के लिए कुछ नहीं है।"
+
+#: roudix-firewall.py
+msgid "Discard unsaved changes?"
+msgstr "बिना सहेजे बदलाव छोड़ दें?"
+
+#: roudix-firewall.py
+msgid "Your changes have not been saved."
+msgstr "आपके बदलाव सहेजे नहीं गए हैं।"
+
+#: roudix-firewall.py
+msgid "Discard"
+msgstr "छोड़ दें"
+
+#: roudix-firewall.py
+#, python-brace-format
+msgid "Deleted {name}"
+msgstr "{name} हटाया गया"
+
+#: roudix-firewall.py
+msgid "Undo"
+msgstr "पूर्ववत करें"
 
 #: roudix-firewall.py
 #, python-brace-format
@@ -239,30 +368,14 @@ msgid "Turn off"
 msgstr "बंद कर दें"
 
 #: roudix-firewall.py
-#, python-brace-format
-msgid "Could not save: {error}"
-msgstr "सहेजा नहीं जा सका: {error}"
-
-#: roudix-firewall.py
 msgid "Saved. It takes effect at the next rebuild (or use Save & apply)."
-msgstr "सहेज लिया गया। यह अगले रीबिल्ड पर प्रभावी होगा (या «सहेजें और लागू करें» का उपयोग करें)।"
+msgstr ""
+"सहेज लिया गया। यह अगले रीबिल्ड पर प्रभावी होगा (या «सहेजें और लागू करें» का उपयोग करें)।"
 
 #: roudix-firewall.py
 #, python-brace-format
 msgid "Could not restore the previous file: {error}"
 msgstr "पिछली फ़ाइल बहाल नहीं की जा सकी: {error}"
-
-#: roudix-firewall.py
-msgid "Discard unsaved changes?"
-msgstr "बिना सहेजे बदलाव छोड़ दें?"
-
-#: roudix-firewall.py
-msgid "Your changes have not been saved."
-msgstr "आपके बदलाव सहेजे नहीं गए हैं।"
-
-#: roudix-firewall.py
-msgid "Discard"
-msgstr "छोड़ दें"
 
 #: roudix_firewall_core.py
 msgid "Common services"
@@ -355,3 +468,27 @@ msgstr "Tailscale"
 #: roudix_firewall_core.py
 msgid "WireGuard"
 msgstr "WireGuard"
+
+#: roudix_firewall_core.py
+msgid "Telnet sends everything unencrypted."
+msgstr "Telnet सब कुछ बिना एन्क्रिप्शन के भेजता है।"
+
+#: roudix_firewall_core.py
+msgid "Windows RPC: a frequent target of attacks."
+msgstr "Windows RPC: हमलों का आम निशाना।"
+
+#: roudix_firewall_core.py
+msgid "Samba / NetBIOS: only open it on a network you trust."
+msgstr "Samba / NetBIOS: इसे केवल भरोसेमंद नेटवर्क पर खोलें।"
+
+#: roudix_firewall_core.py
+msgid "Samba / SMB: only open it on a network you trust."
+msgstr "Samba / SMB: इसे केवल भरोसेमंद नेटवर्क पर खोलें।"
+
+#: roudix_firewall_core.py
+msgid "Remote Desktop: a frequent target of attacks."
+msgstr "रिमोट डेस्कटॉप: हमलों का आम निशाना।"
+
+#: roudix_firewall_core.py
+msgid "VNC is often unencrypted or weakly protected."
+msgstr "VNC अक्सर एन्क्रिप्टेड नहीं होता या कमज़ोर रूप से सुरक्षित होता है।"

@@ -64,6 +64,7 @@ MACHINE_FILES = ("modules/system/boot/boot.local.nix",)
 PATTERNS = (
     "hosts/{host}/local.nix",
     "hosts/{host}/firewall.local.nix",
+    "hosts/{host}/samba.local.nix",
     "modules/home/local.nix",
     "modules/home/*-custom.nix",
     "modules/system/boot/boot.local.nix",

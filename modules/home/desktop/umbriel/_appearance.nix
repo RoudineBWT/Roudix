@@ -6,8 +6,31 @@
 ## (programs.umbriel.settings.include.files, see _include-noctalia.nix)
 ## that loads ~/.config/umbriel/noctalia.toml, regenerated live by
 ## Noctalia's matugen on every wallpaper change.
-{ config, ... }:
+{ config, lib, ... }:
+let
+  titleBarMode = config.programs.umbriel.settings.appearance.title_bar.mode or "off";
+  # "on" / "forced": Umbriel draws the bar on GTK apps too, so it owns the
+  # window buttons. "negotiated": GTK apps get no Umbriel bar (they never ask
+  # for server-side decorations), so they must keep their own buttons.
+  umbrielOwnsButtons = titleBarMode == "on" || titleBarMode == "forced";
+  gtkButtons =
+    if umbrielOwnsButtons then "appmenu:" else "appmenu:minimize,maximize,close";
+in
 {
+  # GTK apps draw their own headerbar (Umbriel cannot remove it), only its
+  # buttons can be hidden. dconf covers Wayland, settings.ini the rest.
+  dconf.settings = lib.mkIf (titleBarMode != "off") {
+    "org/gnome/desktop/wm/preferences".button-layout = gtkButtons;
+  };
+  gtk.gtk3.extraConfig = lib.mkIf umbrielOwnsButtons { gtk-decoration-layout = gtkButtons; };
+  gtk.gtk4.extraConfig = lib.mkIf umbrielOwnsButtons { gtk-decoration-layout = gtkButtons; };
+
+  # Cannot be forced from here: making prefer_no_csd depend on another key of
+  # the same `settings` is an infinite recursion.
+  warnings = lib.optional
+    (umbrielOwnsButtons && !(config.programs.umbriel.settings.appearance.prefer_no_csd or true))
+    "Umbriel title bar is on but prefer_no_csd is false: some apps will keep their own decorations. Enable \"Prefer server-side decorations\" in Roudix Config.";
+
   programs.umbriel.settings = {
     appearance = {
       prefer_no_csd = true;
@@ -32,8 +55,16 @@
 
       # Bar of a tab group (ec677ac). Colors ([colors.tab_bar]) keep Umbriel's
       # defaults unless the included noctalia.toml provides them.
+      # `style` ("titles" / "indicator") was removed upstream (#984): titles
+      # are the default, and `title_format = ""` gives the old "indicator"
+      # look (slots without titles, pair with a small `height`).
       tab_bar = {
-        style = "titles";
+        # How the bar meets its window: "none" keeps it apart by `gap` (the
+        # previous behaviour), "joined" sets it against the window's border
+        # with a straight seam, "framed" runs one border around bar + window
+        # like a title bar. Joined/framed bars also use [colors.tab_bar]
+        # `tab_gap` between the slots.
+        attach = "none";
         hide_when_single = true; # no bar (and no reserved space) for a one-window group
       };
 

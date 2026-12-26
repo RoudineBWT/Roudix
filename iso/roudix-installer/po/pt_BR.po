@@ -971,7 +971,7 @@ msgid "Unknown disk"
 msgstr "Disco desconhecido"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/summary_rows.py
-#: src/roudix_installer/tui.py
+#: src/roudix_installer/tui.py src/roudix_installer/ui_helpers.py
 msgid "Disk"
 msgstr "Disco"
 
@@ -1008,6 +1008,7 @@ msgid "Manual (partition it yourself)"
 msgstr "Manual (particione você mesmo)"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
+#: src/roudix_installer/pages/summary.py src/roudix_installer/ui_helpers.py
 msgid "Options"
 msgstr "Opções"
 
@@ -1089,6 +1090,12 @@ msgstr ""
 "Se você já particionou por conta própria (fdisk, cfdisk…) em um terminal"
 
 #: src/roudix_installer/pages/disk.py
+msgid ""
+"Formatted partitions will be erased. Partitions left on “Skip” are never "
+"touched."
+msgstr "As partições formatadas serão apagadas. As partições deixadas em “Ignorar” nunca são alteradas."
+
+#: src/roudix_installer/pages/disk.py
 msgid "Assign mountpoints"
 msgstr "Atribuir pontos de montagem"
 
@@ -1097,6 +1104,11 @@ msgid "Once partitioning is done, assign each partition to a mountpoint."
 msgstr ""
 "Depois de concluir o particionamento, atribua cada partição a um ponto de "
 "montagem."
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/runner.py
+#: src/roudix_installer/tui.py
+msgid "No partition assigned to / — cannot continue"
+msgstr "Nenhuma partição atribuída a / — não é possível continuar"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid ""
@@ -1118,6 +1130,18 @@ msgstr "Escolher"
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Select a disko.nix"
 msgstr "Selecionar um disko.nix"
+
+#: src/roudix_installer/pages/disk.py
+msgid "Unallocated"
+msgstr "Não alocado"
+
+#: src/roudix_installer/pages/disk.py
+msgid "used"
+msgstr "usado"
+
+#: src/roudix_installer/pages/disk.py
+msgid "Format"
+msgstr "Formatar"
 
 #: src/roudix_installer/pages/import_group.py
 msgid "invalid repository URL"
@@ -1291,6 +1315,20 @@ msgstr "Backup do Roudix (.tar.gz, .zip)"
 msgid "User"
 msgstr "Usuário"
 
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
+msgid "Hardware"
+msgstr "Hardware"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
+msgid "Desktop"
+msgstr "Desktop"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "System"
+msgstr "Sistema"
+
 #: src/roudix_installer/pages/options.py src/roudix_installer/tui.py
 msgid "Username"
 msgstr "Nome de usuário"
@@ -1308,11 +1346,6 @@ msgstr "Confirmar senha"
 #, python-brace-format
 msgid "Answers pre-filled with the “{hostname}” profile's values."
 msgstr "Respostas preenchidas com os valores do perfil “{hostname}”."
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-#: src/roudix_installer/summary_rows.py
-msgid "Hardware"
-msgstr "Hardware"
 
 #: src/roudix_installer/pages/options.py
 msgid "GPU"
@@ -1446,11 +1479,6 @@ msgid "Sine mods (comma-separated)"
 msgstr "Mods do Sine (separados por vírgula)"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-#: src/roudix_installer/summary_rows.py
-msgid "Desktop"
-msgstr "Desktop"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Compositor / desktop"
 msgstr "Compositor / desktop"
 
@@ -1494,10 +1522,6 @@ msgstr "Editor de código"
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Keyring / xdg-desktop-portal"
 msgstr "Chaveiro / xdg-desktop-portal"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "System"
-msgstr "Sistema"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Installing inside a VM"
@@ -1980,6 +2004,7 @@ msgid "Passwords don't match."
 msgstr "As senhas não coincidem."
 
 #: src/roudix_installer/pages/progress.py src/roudix_installer/tui.py
+#: src/roudix_installer/ui_helpers.py
 msgid "Installation"
 msgstr "Instalação"
 
@@ -2011,7 +2036,7 @@ msgstr "Voltar ao resumo"
 msgid "Rebooting…"
 msgstr "Reiniciando…"
 
-#: src/roudix_installer/pages/summary.py
+#: src/roudix_installer/pages/summary.py src/roudix_installer/ui_helpers.py
 msgid "Summary"
 msgstr "Resumo"
 
@@ -2259,9 +2284,10 @@ msgstr "Particionando o disco…"
 msgid "Mounting partitions…"
 msgstr "Montando as partições…"
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
-msgid "No partition assigned to / — cannot continue"
-msgstr "Nenhuma partição atribuída a / — não é possível continuar"
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Formatting {dev} as {fs}…"
+msgstr "Formatando {dev} como {fs}…"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2509,6 +2535,10 @@ msgstr "apagado"
 #: src/roudix_installer/summary_rows.py
 msgid "custom disko"
 msgstr "disko personalizado"
+
+#: src/roudix_installer/summary_rows.py
+msgid "format"
+msgstr "formatar"
 
 #: src/roudix_installer/summary_rows.py
 msgid "no partition assigned"

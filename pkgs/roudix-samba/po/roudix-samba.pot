@@ -1,0 +1,265 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the roudix-samba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: roudix-samba\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: roudix-samba.py
+msgid "Searching…"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Nothing found."
+msgstr ""
+
+#: roudix-samba.py
+msgid "Shared folder"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Share name"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Folder"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Browse"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Guest access (no password)"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Read only"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Your Samba password (empty: unchanged)"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Turn on the Samba server to share this folder."
+msgstr ""
+
+#: roudix-samba.py
+msgid "OK"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Samba share"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Name"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Server (name or IP)"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Mount point (empty: /mnt/name)"
+msgstr ""
+
+#: roudix-samba.py
+msgid "User name"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Password"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Password (empty: keep current)"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Domain (optional)"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Mount on first access"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Automatic"
+msgstr ""
+
+#: roudix-samba.py
+msgid "SMB version"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Find"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Servers"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Shares"
+msgstr ""
+
+#: roudix-samba.py
+msgid "List"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Enter a user name, or use guest access."
+msgstr ""
+
+#: roudix-samba.py
+msgid "Enter the password."
+msgstr ""
+
+#: roudix-samba.py
+msgid "Roudix Samba"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Apply"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Remote shares"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Local shares"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Services"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Samba server"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Share folders from this PC (opens the Samba ports)"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Find servers on the network (Avahi, opens UDP 5353)"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Network discovery"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Manage your remote Samba shares"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Remote share"
+msgstr ""
+
+#: roudix-samba.py
+msgid "List remote shares"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Add remote share"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Local share"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Share a local folder on your network via Samba"
+msgstr ""
+
+#: roudix-samba.py
+msgid "List local shares"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Add local share"
+msgstr ""
+
+#: roudix-samba.py
+msgid "configuration.nix does not import samba.local.nix: update Roudix first."
+msgstr ""
+
+#: roudix-samba.py
+msgid "Mounted"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Not mounted"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Open"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Edit"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Remove"
+msgstr ""
+
+#: roudix-samba.py
+msgid "No share yet."
+msgstr ""
+
+#: roudix-samba.py
+msgid "Applying…"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Done"
+msgstr ""
+
+#: roudix-samba.py
+msgid "Failed"
+msgstr ""
+
+#: roudix_samba_core.py
+msgid "Enter a name."
+msgstr ""
+
+#: roudix_samba_core.py
+msgid "Invalid server (host name or IP address)."
+msgstr ""
+
+#: roudix_samba_core.py
+msgid "Invalid share name."
+msgstr ""
+
+#: roudix_samba_core.py
+msgid "The mount point must be under /mnt or /media, without spaces."
+msgstr ""
+
+#: roudix_samba_core.py
+msgid "This mount point is already used."
+msgstr ""
+
+#: roudix_samba_core.py
+msgid "This name is already used."
+msgstr ""
+
+#: roudix_samba_core.py
+msgid "Choose an existing personal folder (not a system one)."
+msgstr ""

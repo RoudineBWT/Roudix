@@ -2321,3 +2321,183 @@ msgstr "Centralizar uma coluna única"
 
 msgid "Touchpad speed"
 msgstr "Velocidade do touchpad"
+
+msgid "Search options (Ctrl+F)"
+msgstr "Pesquisar opções (Ctrl+F)"
+
+msgid "Search options…"
+msgstr "Pesquisar opções…"
+
+msgid "No results"
+msgstr "Nenhum resultado"
+
+msgid "Try a different word."
+msgstr "Tente outra palavra."
+
+msgid "Apply & Rebuild (Ctrl+Enter)"
+msgstr "Aplicar e reconstruir (Ctrl+Enter)"
+
+msgid "No changes to apply"
+msgstr "Nenhuma alteração para aplicar"
+
+msgid "Copy log"
+msgstr "Copiar registro"
+
+msgid "Log copied to clipboard"
+msgstr "Registro copiado para a área de transferência"
+
+msgid "Rebuild in progress"
+msgstr "Reconstrução em andamento"
+
+msgid "Closing this window now may interrupt the rebuild. It's safer to wait until it finishes."
+msgstr "Fechar esta janela agora pode interromper a reconstrução. É mais seguro esperar até que termine."
+
+msgid "Keep Open"
+msgstr "Manter aberta"
+
+msgid "Close Anyway"
+msgstr "Fechar mesmo assim"
+
+msgid "Discard unapplied changes?"
+msgstr "Descartar alterações não aplicadas?"
+
+msgid "You changed some options but haven't applied them yet."
+msgstr "Você alterou algumas opções, mas ainda não as aplicou."
+
+msgid "Keep Editing"
+msgstr "Continuar editando"
+
+msgid "Apply…"
+msgstr "Aplicar…"
+
+msgid "Rebuild finished"
+msgstr "Reconstrução concluída"
+
+msgid "Rebuild failed"
+msgstr "Falha na reconstrução"
+
+msgid "Restart to apply your changes."
+msgstr "Reinicie para aplicar suas alterações."
+
+msgid "Your changes are applied."
+msgstr "Suas alterações foram aplicadas."
+
+msgid "Open the app to see the log."
+msgstr "Abra o aplicativo para ver o registro."
+
+msgid "Formatted partitions will be erased. Partitions left on “Skip” are never touched."
+msgstr "As partições formatadas serão apagadas. As partições deixadas em “Ignorar” nunca são alteradas."
+
+msgid "Unallocated"
+msgstr "Não alocado"
+
+msgid "used"
+msgstr "usado"
+
+msgid "Formatting {dev} as {fs}…"
+msgstr "Formatando {dev} como {fs}…"
+
+msgid "Format"
+msgstr "Formatar"
+
+msgid "format"
+msgstr "formatar"
+
+msgid "Couldn't load this compositor"
+msgstr "Não foi possível carregar este compositor"
+
+msgid "Loading the configuration, please wait…"
+msgstr "Carregando a configuração, aguarde…"
+
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "configurar este compositor, mesmo que não seja o ativo"
+
+msgid "Which compositor do you want to set up?"
+msgstr "Qual compositor você quer configurar?"
+
+msgid "Your current desktop stays {t}. Your changes will apply when you switch to the compositor you pick."
+msgstr "Sua área de trabalho atual continua sendo {t}. As alterações serão aplicadas quando você mudar para o compositor escolhido."
+
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "Você está no {t}: essas configurações serão aplicadas quando você mudar para o {wm}."
+
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "Escolha um compositor com --wm (umbriel, niri ou mangowc)."
+
+msgid "Minimal"
+msgstr "Mínimo"
+
+msgid "Icons only, with a row of colour dots"
+msgstr "Só ícones, com uma fileira de pontos coloridos"
+
+msgid "Tree"
+msgstr "Árvore"
+
+msgid "Tree layout, one colour per group"
+msgstr "Layout em árvore, uma cor por grupo"
+
+msgid "Boxed"
+msgstr "Emoldurado"
+
+msgid "Framed System, Hardware and Software blocks"
+msgstr "Blocos de Sistema, Hardware e Software emoldurados"
+
+msgid "Compact"
+msgstr "Compacto"
+
+msgid "A few short lines, for small terminals"
+msgstr "Poucas linhas curtas, para terminais pequenos"
+
+msgid "Specs"
+msgstr "Especificações"
+
+msgid "Hardware sheet: machine, components and screen"
+msgstr "Ficha de hardware: máquina, componentes e tela"
+
+msgid "Generation, Nix version, last build and packages"
+msgstr "Geração, versão do Nix, última compilação e pacotes"
+
+msgid "Bars"
+msgstr "Barras"
+
+msgid "Usage bars for memory, swap and disk"
+msgstr "Barras de uso de memória, swap e disco"
+
+msgid "Random logo"
+msgstr "Logo aleatório"
+
+msgid "Random logo at each run"
+msgstr "Logo aleatório a cada execução"
+
+msgid "Compact Roudix emblem"
+msgstr "Emblema do Roudix compacto"
+
+msgid "Pixel-art Roudix emblem"
+msgstr "Emblema do Roudix em pixel art"
+
+msgid "Roudix emblem in braille dots"
+msgstr "Emblema do Roudix em pontos braille"
+
+msgid "Roudix emblem in a hexagon"
+msgstr "Emblema do Roudix em um hexágono"
+
+msgid "Roudix emblem with orbits"
+msgstr "Emblema do Roudix com órbitas"
+
+msgid "Line-art Roudix emblem"
+msgstr "Emblema do Roudix em traços"
+
+msgid "Roudix emblem with a shockwave"
+msgstr "Emblema do Roudix com uma onda de choque"
+
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "Explosões estelares, brasas e ondas de choque (paleta Roudix fixa)"
+
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "Como roudix-supernova, com as cores do Noctalia"
+
+msgid "Logo effects"
+msgstr "Efeitos do logo"
+
+msgid "Animate the Roudix Orbit logo"
+msgstr "Animar o logo Roudix Orbit"

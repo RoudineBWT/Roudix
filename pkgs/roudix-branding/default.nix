@@ -153,7 +153,7 @@ stdenvNoCC.mkDerivation {
       $out/share/backgrounds/roudix/roudix-amber-repose.png
 
     # ── Extra wallpapers PNG (GNOME) ──────────────────────────────────────────
-    for WP in roudix-ember-cove roudix-bamboo-dusk roudix-emberlit-valley roudix-emblem roudix-solstice roudix-ember-halo roudix-kaede-shrine roudix-forge roudix-kirigami roudix-amber roudix-relic roudix-basalt roudix-vortex roudix-honey roudix-filament roudix-dawn roudix-skyward roudix-firefly roudix-papercraft roudix-sumi roudix-hologram roudix-origami roudix-graffiti roudix-vitrail roudix-breeze roudix-wisp roudix-grove roudix-clockwork roudix-sanctuary roudix-rooftop roudix-charge roudix-hero roudix-ready roudix-harvest roudix-canopy roudix-millstream roudix-furrow roudix-mesa roudix-hamlet roudix-beacon roudix-nocturne; do
+    for WP in roudix-ember-cove roudix-bamboo-dusk roudix-emberlit-valley roudix-emblem roudix-solstice roudix-ember-halo roudix-kaede-shrine roudix-forge roudix-kirigami roudix-amber roudix-relic roudix-basalt roudix-vortex roudix-honey roudix-filament roudix-dawn roudix-skyward roudix-firefly roudix-papercraft roudix-sumi roudix-hologram roudix-origami roudix-graffiti roudix-vitrail roudix-breeze roudix-wisp roudix-grove roudix-clockwork roudix-sanctuary roudix-rooftop roudix-charge roudix-hero roudix-ready roudix-harvest roudix-canopy roudix-millstream roudix-furrow roudix-mesa roudix-hamlet roudix-beacon roudix-nocturne roudix-leap roudix-jubilee roudix-supernova roudix-spacewalk roudix-confluence roudix-corona roudix-flare; do
       convert ${wallpapers}/$WP.png \
         -strip \
         -define png:color-type=2 \
@@ -552,8 +552,8 @@ JSONEOF
 }
 JSONEOF
 
-    # ── Wallpapers KDE: Forge, Kirigami, Amber, Relic, Basalt, Vortex, Honey, Filament, Dawn, Skyward, Firefly, Papercraft, Sumi, Hologram, Origami, Graffiti, Vitrail, Breeze, Wisp, Grove, Clockwork, Sanctuary, Rooftop, Charge, Hero, Ready, Harvest, Canopy, Millstream, Furrow, Mesa, Hamlet, Beacon, Nocturne ──
-    for WP in forge kirigami amber relic basalt vortex honey filament dawn skyward firefly papercraft sumi hologram origami graffiti vitrail breeze wisp grove clockwork sanctuary rooftop charge hero ready harvest canopy millstream furrow mesa hamlet beacon nocturne; do
+    # ── Wallpapers KDE: Forge, Kirigami, Amber, Relic, Basalt, Vortex, Honey, Filament, Dawn, Skyward, Firefly, Papercraft, Sumi, Hologram, Origami, Graffiti, Vitrail, Breeze, Wisp, Grove, Clockwork, Sanctuary, Rooftop, Charge, Hero, Ready, Harvest, Canopy, Millstream, Furrow, Mesa, Hamlet, Beacon, Nocturne, Leap, Jubilee, Supernova, Spacewalk, Confluence, Corona, Flare ──
+    for WP in forge kirigami amber relic basalt vortex honey filament dawn skyward firefly papercraft sumi hologram origami graffiti vitrail breeze wisp grove clockwork sanctuary rooftop charge hero ready harvest canopy millstream furrow mesa hamlet beacon nocturne leap jubilee supernova spacewalk confluence corona flare; do
       NAME="$(echo "$WP" | sed 's/^./\U&/')"
       mkdir -p $out/share/wallpapers/Roudix$NAME/contents/images
 
@@ -916,6 +916,62 @@ JSONEOF
   <wallpaper deleted="false">
     <name>Roudix Nocturne</name>
     <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-nocturne.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Leap</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-leap.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Jubilee</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-jubilee.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Supernova</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-supernova.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Spacewalk</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-spacewalk.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Confluence</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-confluence.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Corona</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-corona.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#14100D</pcolor>
+    <scolor>#14100D</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Roudix Flare</name>
+    <filename>/run/current-system/sw/share/backgrounds/roudix/roudix-flare.png</filename>
     <options>zoom</options>
     <shade_type>solid</shade_type>
     <pcolor>#14100D</pcolor>

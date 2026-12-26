@@ -1,0 +1,378 @@
+# Translations of roudix-kernel-switcher (Roudix).
+msgid ""
+msgstr ""
+"Project-Id-Version: roudix-kernel-switcher\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 22:08+0000\n"
+"PO-Revision-Date: 2026-10-23 00:00+0000\n"
+"Last-Translator: Claude\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: pages/kernel.py
+msgid ""
+"linux-zen — mainline nixpkgs kernel, cached on cache.nixos.org, independent "
+"of the xddxdd overlay"
+msgstr ""
+"linux-zen — kernel mainline de nixpkgs, en caché en cache.nixos.org, "
+"independiente del overlay xddxdd"
+
+#: pages/kernel.py
+msgid "linux LTS — nixpkgs default kernel, cached on cache.nixos.org"
+msgstr ""
+"linux LTS — kernel predeterminado de nixpkgs, en caché en cache.nixos.org"
+
+#: pages/kernel.py
+msgid "linux latest — newest mainline stable, cached on cache.nixos.org"
+msgstr ""
+"linux latest — la última versión estable mainline, en caché en "
+"cache.nixos.org"
+
+#: pages/kernel.py
+msgid "linux_testing — mainline RC/testing kernel, cached on cache.nixos.org"
+msgstr ""
+"linux_testing — kernel mainline RC/de pruebas, en caché en cache.nixos.org"
+
+#: pages/kernel.py
+msgid "XanMod LTS — nixpkgs, performance governor + lazy preemption + BBRv3"
+msgstr ""
+"XanMod LTS — nixpkgs, gobernador performance + preempción perezosa + BBRv3"
+
+#: pages/kernel.py
+msgid "XanMod main branch — nixpkgs, newest XanMod"
+msgstr "Rama principal de XanMod — nixpkgs, el XanMod más reciente"
+
+#: pages/kernel.py
+msgid "Standard latest"
+msgstr "Estándar, la más reciente"
+
+#: pages/kernel.py
+msgid "x86_64-v3  —  recommended for modern CPUs"
+msgstr "x86_64-v3  —  recomendado para CPU modernas"
+
+#: pages/kernel.py
+msgid "AMD Zen 4 optimised"
+msgstr "Optimizado para AMD Zen 4"
+
+#: pages/kernel.py
+msgid "LTO + v3  —  best perf on modern CPUs"
+msgstr "LTO + v3  —  mejor rendimiento en CPU modernas"
+
+#: pages/kernel.py
+msgid "Long-term support"
+msgstr "Soporte a largo plazo"
+
+#: pages/kernel.py
+msgid "LTS + LTO + v3  —  stable + performance"
+msgstr "LTS + LTO + v3  —  estabilidad + rendimiento"
+
+#: pages/kernel.py
+msgid "BORE scheduler"
+msgstr "Planificador BORE"
+
+#: pages/kernel.py
+msgid "BMQ scheduler"
+msgstr "Planificador BMQ"
+
+#: pages/kernel.py
+msgid "EEVDF scheduler"
+msgstr "Planificador EEVDF"
+
+#: pages/kernel.py
+msgid "Security hardened"
+msgstr "Seguridad reforzada"
+
+#: pages/kernel.py
+msgid "Hardened + LTO"
+msgstr "Reforzado + LTO"
+
+#: pages/kernel.py
+msgid "Real-time + BORE"
+msgstr "Tiempo real + BORE"
+
+#: pages/kernel.py
+msgid "Real-time + BORE + LTO"
+msgstr "Tiempo real + BORE + LTO"
+
+#: pages/kernel.py
+msgid "Steam Deck optimised"
+msgstr "Optimizado para Steam Deck"
+
+#: pages/kernel.py
+msgid "Server optimised"
+msgstr "Optimizado para servidores"
+
+#: pages/kernel.py
+msgid "Server + LTO"
+msgstr "Servidor + LTO"
+
+#: pages/kernel.py
+msgid "Release candidate  —  unstable"
+msgstr "Versión candidata  —  inestable"
+
+#: pages/kernel.py
+msgid ""
+"linux-zen — nvidia module cached only with the open driver; closed driver "
+"compiles locally on every bump"
+msgstr ""
+"linux-zen — módulo nvidia en caché solo con el controlador abierto; el "
+"controlador propietario se compila localmente en cada actualización"
+
+#: pages/kernel.py
+msgid "linux LTS — same nvidia module caveat as zen"
+msgstr "linux LTS — misma advertencia del módulo nvidia que zen"
+
+#: pages/kernel.py
+msgid "linux latest — same nvidia module caveat as zen"
+msgstr "linux latest — misma advertencia del módulo nvidia que zen"
+
+#: pages/kernel.py
+msgid ""
+"linux_testing — mainline RC/testing kernel, same nvidia module caveat as zen"
+msgstr ""
+"linux_testing — kernel mainline RC/de pruebas, misma advertencia del módulo "
+"nvidia que zen"
+
+#: pages/kernel.py
+msgid "XanMod LTS — same nvidia module caveat as zen"
+msgstr "XanMod LTS — misma advertencia del módulo nvidia que zen"
+
+#: pages/kernel.py
+msgid "XanMod main branch — same nvidia module caveat as zen"
+msgstr "Rama principal de XanMod — misma advertencia del módulo nvidia que zen"
+
+#: pages/kernel.py
+msgid "Default  —  LTO + BORE, ships nvidia_cachyos"
+msgstr "Predeterminado  —  LTO + BORE, incluye nvidia_cachyos"
+
+#: pages/kernel.py
+msgid "Server optimised  —  no desktop tuning"
+msgstr "Optimizado para servidores  —  sin ajustes de escritorio"
+
+#: pages/kernel.py
+msgid "Latest"
+msgstr "Últimos"
+
+#: pages/kernel.py
+msgid "Variants"
+msgstr "Variantes"
+
+#: pages/kernel.py
+msgid "Search kernels"
+msgstr "Buscar kernels"
+
+#: pages/kernel.py
+msgid "About Kernel Switcher"
+msgstr "Acerca de Kernel Switcher"
+
+#: pages/kernel.py
+msgid "Quit"
+msgstr "Salir"
+
+#: pages/kernel.py
+msgid "Active kernel"
+msgstr "Kernel activo"
+
+#: pages/kernel.py
+msgid "Kernel source"
+msgstr "Origen del kernel"
+
+#: pages/kernel.py
+msgid "Nvidia options"
+msgstr "Opciones de Nvidia"
+
+#: pages/kernel.py
+msgid ""
+"Chaotic-Nyx: precompiled Nvidia module. xddxdd: more kernels, Nvidia module "
+"built locally."
+msgstr ""
+"Chaotic-Nyx: módulo Nvidia precompilado. xddxdd: más kernels, módulo Nvidia "
+"compilado localmente."
+
+#: pages/kernel.py
+msgid "Beta driver"
+msgstr "Controlador beta"
+
+#: pages/kernel.py
+msgid ""
+"Test the beta Nvidia driver. Always built locally, so rebuilds take longer."
+msgstr ""
+"Probar el controlador Nvidia beta. Siempre se compila localmente, por lo que "
+"las reconstrucciones tardan más."
+
+#: pages/kernel.py
+msgid "No results"
+msgstr "Sin resultados"
+
+#: pages/kernel.py
+msgid "No kernel matches your search."
+msgstr "Ningún kernel coincide con la búsqueda."
+
+#: pages/kernel.py
+msgid "Apply & Rebuild"
+msgstr "Aplicar y reconstruir"
+
+#: pages/kernel.py
+msgid "Done"
+msgstr "Hecho"
+
+#: pages/kernel.py
+msgid "Details"
+msgstr "Detalles"
+
+#: pages/kernel.py
+msgid "Building…"
+msgstr "Construyendo…"
+
+#: pages/kernel.py
+msgid "Chaotic-Nyx (GPU: nvidia)"
+msgstr "Chaotic-Nyx (GPU: nvidia)"
+
+#: pages/kernel.py
+msgid ""
+"Nvidia GPU detected — only Chaotic-Nyx variants are shown, so nvidia_cachyos "
+"(precompiled driver) stays matched to your kernel."
+msgstr ""
+"GPU Nvidia detectada — solo se muestran las variantes de Chaotic-Nyx, para "
+"que nvidia_cachyos (controlador precompilado) siga siendo compatible con tu "
+"kernel."
+
+#: pages/kernel.py
+msgid ""
+"Nvidia GPU detected — these kernels build the Nvidia module locally, so "
+"rebuilds take longer."
+msgstr ""
+"GPU Nvidia detectada — estos kernels compilan el módulo Nvidia localmente, "
+"por lo que las reconstrucciones tardan más."
+
+#: pages/kernel.py
+msgid "Active"
+msgstr "Activo"
+
+#: pages/kernel.py
+msgid "Select a kernel variant above."
+msgstr "Elige una variante de kernel arriba."
+
+#: pages/kernel.py
+#, python-brace-format
+msgid "Will switch to: {variant}"
+msgstr "Se cambiará a: {variant}"
+
+#: pages/kernel.py
+msgid "Nvidia options changed."
+msgstr "Opciones de Nvidia modificadas."
+
+#: pages/kernel.py
+#, python-brace-format
+msgid "Kernel: <b>{current}</b> → <b>{selected}</b>"
+msgstr "Kernel: <b>{current}</b> → <b>{selected}</b>"
+
+#: pages/kernel.py
+#, python-brace-format
+msgid "Nvidia options: {source}, beta driver: {beta}"
+msgstr "Opciones de Nvidia: {source}, controlador beta: {beta}"
+
+#: pages/kernel.py
+msgid "Apply changes?"
+msgstr "¿Aplicar los cambios?"
+
+#: pages/kernel.py
+msgid "Your NixOS configuration will be rebuilt. This may take a few minutes."
+msgstr ""
+"Se reconstruirá tu configuración de NixOS. Esto puede tardar unos minutos."
+
+#: pages/kernel.py
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: pages/kernel.py
+#, python-brace-format
+msgid "✗ Error writing config: {error}"
+msgstr "✗ Error al escribir la configuración: {error}"
+
+#: pages/kernel.py
+msgid "Your NixOS configuration is being rebuilt. This may take a few minutes."
+msgstr ""
+"Se está reconstruyendo tu configuración de NixOS. Esto puede tardar unos "
+"minutos."
+
+#: pages/kernel.py
+msgid "Important Notices:"
+msgstr "Avisos importantes:"
+
+#: pages/kernel.py
+msgid "No issues currently reported."
+msgstr "Actualmente no hay problemas reportados."
+
+#: pages/kernel.py
+#, python-brace-format
+msgid "Running: {cmd}"
+msgstr "Ejecutando: {cmd}"
+
+#: pages/kernel.py
+msgid "Checking repositories..."
+msgstr "Comprobando repositorios..."
+
+#: pages/kernel.py
+msgid "ERROR: 'nh' not found in PATH."
+msgstr "ERROR: no se encontró «nh» en el PATH."
+
+#: pages/kernel.py
+#, python-brace-format
+msgid "ERROR: {error}"
+msgstr "ERROR: {error}"
+
+#: pages/kernel.py
+msgid "Kernel switched"
+msgstr "Kernel cambiado"
+
+#: pages/kernel.py
+#, python-brace-format
+msgid "Reboot to start using {kernel}."
+msgstr "Reinicia para empezar a usar {kernel}."
+
+#: pages/kernel.py
+msgid "✓ Rebuild completed successfully. Reboot to apply changes."
+msgstr ""
+"✓ Reconstrucción completada con éxito. Reinicia para aplicar los cambios."
+
+#: pages/kernel.py
+msgid "Build failed"
+msgstr "Error de compilación"
+
+#: pages/kernel.py
+#, python-brace-format
+msgid "Exit code {rc}. See the details below."
+msgstr "Código de salida {rc}. Consulta los detalles a continuación."
+
+#: pages/kernel.py
+msgid "Back"
+msgstr "Atrás"
+
+#: pages/kernel.py
+#, python-brace-format
+msgid "✗ Rebuild failed (exit code {rc})."
+msgstr "✗ Falló la reconstrucción (código de salida {rc})."
+
+#: pages/kernel.py
+msgid "Switch between CachyOS kernel variants"
+msgstr "Cambia entre las variantes del kernel de CachyOS"
+
+#, python-brace-format
+#~ msgid "Kernel source: {source}"
+#~ msgstr "Origen del kernel: {source}"
+
+#~ msgid "Already the active kernel."
+#~ msgstr "Ya es el kernel activo."
+
+#, python-brace-format
+#~ msgid "✓ Done — reboot to apply {kernel}."
+#~ msgstr "✓ Listo — reinicia para aplicar {kernel}."
+
+#, python-brace-format
+#~ msgid "✗ Build failed (exit {rc}). See log."
+#~ msgstr "✗ Falló la construcción (código {rc}). Consulta el registro."

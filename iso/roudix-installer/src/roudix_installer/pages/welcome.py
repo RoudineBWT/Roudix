@@ -33,14 +33,15 @@ class WelcomePage(Adw.NavigationPage):
 
         self.logo = Gtk.Picture.new_for_filename(str(logo_path))
         self.logo.set_content_fit(Gtk.ContentFit.CONTAIN)
-        self.logo.set_size_request(120, 120)
+        self.logo.set_size_request(168, 168)
+        self.logo.add_css_class("hero-logo")
         self.logo.set_halign(Gtk.Align.CENTER)
         self.box.append(self.logo)
 
-        self.title_label = Gtk.Label(label="Roudix", css_classes=["title-1"])
+        self.title_label = Gtk.Label(label="Roudix", css_classes=["hero-title"])
         self.box.append(self.title_label)
 
-        self.header_wrap = page_with_header("Roudix", self.box)
+        self.header_wrap = page_with_header("", self.box)
         self.set_child(self.header_wrap)
 
         # Where is this machine? Asked in the background while the person looks at the
@@ -79,7 +80,7 @@ class WelcomePage(Adw.NavigationPage):
         # One line, every language: nobody has chosen theirs yet.
         subtitle = Gtk.Label(
             label=" · ".join(prompt for _code, _name, prompt in i18n.LANGUAGES),
-            css_classes=["dim-label"], wrap=True, justify=Gtk.Justification.CENTER,
+            css_classes=["dim-label", "hero-sub"], wrap=True, justify=Gtk.Justification.CENTER,
         )
         self.box.append(subtitle)
 
@@ -132,7 +133,8 @@ class WelcomePage(Adw.NavigationPage):
         self._clear_below_title()
 
         text = welcome_text(self.state.mode == existing_nixos.MODE_EXISTING)
-        subtitle = Gtk.Label(label=text, css_classes=["dim-label"], wrap=True)
+        subtitle = Gtk.Label(label=text, css_classes=["dim-label", "hero-sub"], wrap=True,
+                             justify=Gtk.Justification.CENTER, max_width_chars=60)
         self.box.append(subtitle)
 
         # Which hosts/<name>/ profile to install. Asked here, before the

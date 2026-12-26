@@ -1,5 +1,7 @@
 [🇬🇧](features.md "English") · [🇫🇷](features.fr.md "Français") · [🇪🇸](features.es.md "Español") · [🇧🇷](features.pt_BR.md "Português (Brasil)") · [🇷🇺](features.ru.md "Русский") · [🇨🇳](features.zh_CN.md "简体中文") · **🇮🇳** · [🇸🇦](features.ar.md "العربية")
 
+> Kernel Switcher, SCX Scheduler और Hardware Sync अब एक ही ऐप है: **Roudix Hardware**।
+
 <img src="../assets/mascot/stickers/pandoudix-gamer.png" align="right" width="110" alt="Pandoudix"/>
 
 # सुविधाएँ

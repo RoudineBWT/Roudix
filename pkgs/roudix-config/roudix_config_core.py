@@ -8,6 +8,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import hashlib
+import threading
+import socket
+import getpass
 import re
 import shlex
 import shutil
@@ -349,7 +353,7 @@ def list_windows() -> list[dict]:
 
 
 def list_outputs() -> list[str]:
-    return list(backend().outputs_runtime())
+    return list(list_outputs_full())
 
 
 def _desktop_dirs() -> list[Path]:
@@ -514,12 +518,13 @@ def rule_summary(rule: dict) -> str:
 # ───────────────────────── availability (which compositor?) ─────────────────────────
 
 SUPPORTED = {"umbriel", "niri", "mangowc"}
-NATIVE_DE = {"gnome", "kde", "cinnamon", "xfce", "cosmic"}
 TRANSFORMS = ["normal", "90", "180", "270", "flipped", "flipped-90", "flipped-180", "flipped-270"]
 
 
 def config_home() -> Path:
-    return Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+    # ROUDIX_REF_DIR: reference config of an inactive compositor (see use_wm).
+    return Path(os.environ.get("ROUDIX_REF_DIR")
+                or os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
 
 
 def data_home() -> Path:
@@ -546,16 +551,107 @@ def desktop_type() -> str | None:
     return None
 
 
+_REF_LOCK = threading.Lock()
+
+
+def _fingerprint(wm: str) -> str:
+    """Hash of everything in the repo that can change `wm`'s config."""
+    from roudix_config_backends import BACKENDS
+    root = repo_root().resolve()
+    own = BACKENDS[wm].custom_name
+    others = {b.custom_name for b in BACKENDS.values()} - {own}
+    h = hashlib.sha256()
+    for folder, dirs, files in os.walk(root):
+        dirs[:] = sorted(d for d in dirs if d not in (".git", "__pycache__"))
+        for name in sorted(files):
+            p = Path(folder) / name
+            if name in others or name.endswith(".bak") or not p.is_file():
+                continue
+            data = p.read_bytes()
+            example = p.with_name(name + ".example")
+            # An untouched template counts as "no custom file yet".
+            if name == own and example.exists() and data == example.read_bytes():
+                continue
+            h.update(str(p.relative_to(root)).encode() + b"\0" + hashlib.sha256(data).digest())
+    return h.hexdigest()
+
+
+def build_ref(wm: str) -> Path:
+    """Folder holding `wm`'s config, rebuilt by Nix only when the repo changed."""
+    out = Path.home() / ".cache" / "roudix" / f"ref-{wm}"
+    stamp = out.with_name(out.name + ".hash")
+    key = _fingerprint(wm)
+
+    def fresh() -> bool:
+        return out.exists() and stamp.exists() and stamp.read_text() == key
+
+    if fresh():
+        return out
+    with _REF_LOCK:
+        if not fresh():
+            _nix_build(wm, out)
+            stamp.write_text(key)
+    return out
+
+
+def prefetch_refs() -> None:
+    """Build the inactive compositors ahead of time (errors show up when picked)."""
+    from roudix_config_backends import BACKENDS
+    for wm in BACKENDS:
+        if wm != desktop_type():
+            try:
+                build_ref(wm)
+            except Exception:  # noqa: BLE001
+                pass
+
+
+def use_wm(wm: str) -> None:
+    """Edit `wm` even when it isn't the active compositor. Its default config is
+    built by Nix from the repo (nothing is activated). Raises on failure."""
+    if wm == desktop_type():
+        os.environ.pop("ROUDIX_BACKEND", None)
+        os.environ.pop("ROUDIX_REF_DIR", None)
+        return
+    out = build_ref(wm)
+    os.environ["ROUDIX_BACKEND"] = wm
+    os.environ["ROUDIX_REF_DIR"] = str(out)
+
+
+def _nix_build(wm: str, out: Path) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    prefix = json.dumps({"mangowc": "mango"}.get(wm, wm) + "/")
+    expr = f"""
+      let
+        sys = (builtins.getFlake {json.dumps("path:" + str(repo_root().resolve()))})
+          .nixosConfigurations.{json.dumps(socket.gethostname())};
+        other = sys.extendModules {{ modules = [ ({{ lib, ... }}: {{
+          roudix.desktop.type = lib.mkForce {json.dumps(wm)}; }}) ]; }};
+        lib = sys.pkgs.lib;
+        hm = other.config.home-manager.users.{json.dumps(getpass.getuser())};
+        # Home-Manager targets are relative to $HOME: ".config/niri/config.kdl".
+        base = lib.removePrefix "${{hm.home.homeDirectory}}/" hm.xdg.configHome + "/";
+        files = builtins.filter (f: f.enable && lib.hasPrefix (base + {prefix}) f.target)
+          (builtins.attrValues hm.xdg.configFile);
+      in
+        assert files != [ ];
+        sys.pkgs.linkFarm "roudix-ref" (map (f: {{ name = lib.removePrefix base f.target; path = f.source; }}) files)
+    """
+    r = subprocess.run(["nix", "--extra-experimental-features", "nix-command flakes", "build",
+                        "--impure", "--accept-flake-config", "--out-link", str(out), "--expr", expr],
+                       capture_output=True, text=True)
+    if r.returncode:
+        raise ValueError(r.stderr.strip()[-1500:])
+
+
+def needs_wm() -> bool:
+    """True on a desktop the app can't configure (GNOME, KDE…) until a compositor is picked."""
+    return desktop_type() not in SUPPORTED and not os.environ.get("ROUDIX_BACKEND")
+
+
 def availability() -> str | None:
     """None when the tool can run, else the reason it can't."""
-    t = desktop_type()
-    if t in SUPPORTED:
+    if desktop_type():
         return None
-    if t in NATIVE_DE:
-        return tr("Roudix Config isn't available on {t}: use its native settings (System "
-                "Settings).").format(t=t)
-    if t:
-        return tr("Roudix Config doesn't support {t} yet (for now: {join}).").format(t=t, join=', '.join(sorted(SUPPORTED)))
     return tr("Can't determine the desktop (roudix.desktop.type). Rebuild so that "
              "~/.local/share/roudix/desktop-type gets created.")
 
@@ -610,11 +706,22 @@ def save_output_override(name: str, desired: dict) -> None:
     """`desired` is the full state the form shows for this output. Only what differs
     from the live config is stored (so the rest keeps following the repo's defaults),
     and it REPLACES any previous override of that output: clearing or restoring a
-    field drops its override."""
-    base = backend().effective_outputs(backend().load_live(), {}).get(name, {})
-    keep = {k: v for k, v in desired.items() if not _same(base.get(k), v)}
+    field drops its override.
+
+    The pseudo-field `ws_layout` ({position: tiling mode}, backends with ws_layout_modes)
+    is not an output key: it goes to overrides.workspace_layout[name], again only where it
+    differs from what the repo's workspace rules already give."""
+    B = backend()
+    desired = dict(desired)
+    ws_desired = desired.pop("ws_layout", None)
+    live = B.load_live()
+    base = B.effective_outputs(live, {}).get(name, {})
     data = load_data()
     ov = data.setdefault("overrides", {})
+    # A key already overridden stays: after a rebuild the live config contains it,
+    # so comparing with `live` alone would silently drop it on the next save.
+    prev = ov.get("output", {}).get(name, {})
+    keep = {k: v for k, v in desired.items() if k in prev or not _same(base.get(k), v)}
     outs = ov.setdefault("output", {})
     if keep:
         outs[name] = keep
@@ -622,6 +729,19 @@ def save_output_override(name: str, desired: dict) -> None:
         outs.pop(name, None)
     if not outs:
         ov.pop("output", None)
+    if ws_desired is not None and B.ws_layout_modes:
+        rules, default = B.ws_layout_rules(live, name), B.ws_layout_default(live, name)
+        wl = ov.setdefault("workspace_layout", {})
+        prev_ws = wl.get(name, {})
+        keep_ws = {str(i): m for i, m in sorted(ws_desired.items())
+                   if m in B.ws_layout_modes
+                   and (str(i) in prev_ws or m != rules.get(int(i), default))}
+        if keep_ws:
+            wl[name] = keep_ws
+        else:
+            wl.pop(name, None)
+        if not wl:
+            ov.pop("workspace_layout", None)
     if not ov:
         data.pop("overrides", None)
     save_data(data)
@@ -634,11 +754,16 @@ def reset_override(section: str, name: str | None = None) -> None:
         ov.get("output", {}).pop(name, None)
         if not ov.get("output"):
             ov.pop("output", None)
+        ov.get("workspace_layout", {}).pop(name, None)
+        if not ov.get("workspace_layout"):
+            ov.pop("workspace_layout", None)
     elif section == "keybinds":
         ov.pop(backend().binds_table_key, None)
         ov.pop(backend().binds_diff_key, None)
     else:
         ov.pop(section, None)
+        if section == "output":                  # "all screens" also covers their workspace tiling
+            ov.pop("workspace_layout", None)
     if not ov:
         data.pop("overrides", None)
     save_data(data)
@@ -745,6 +870,120 @@ def reset_bind(key: str) -> None:
         _put_binds(data, diff=diff)
 
 
+# ── special workspaces (scratchpads, temporary named workspaces) ──
+
+RESERVED_PADS = {"default", "misc", "communication", "music"}   # used by Umbriel / the repo
+
+
+def load_pads() -> list[dict]:
+    return list(load_data().get("scratchpad", []))
+
+
+def _key_id(key: str) -> tuple:
+    *mods, last = key.strip().lower().split("+")
+    return tuple(sorted("mod" if m == "super" else m for m in mods)), last
+
+
+def build_pad(name: str, key: str, send_key: str = "", app_id: str = "", command: str = "",
+              layout: str = "", size: str = "", sticky: bool = False, non_modal: bool = False,
+              hide_when_empty: bool = False, index: int | None = None,
+              temporary: bool = False, output: str = "", private: bool = False) -> dict:
+    """Validate one special workspace. `index` = position of the one being edited."""
+    name, key, send_key = name.strip(), key.strip(), send_key.strip()
+    pads = load_pads()
+    if index is not None:
+        pads.pop(index)
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+        raise ValueError(tr("Name: letters, digits, - and _ only"))
+    if name in RESERVED_PADS or any(p["name"] == name for p in pads):
+        raise ValueError(tr("This name is already taken"))
+    if temporary:
+        if name.isdigit():
+            raise ValueError(tr("The name cannot be only digits"))
+        live = load_live()
+        ours = {p["name"] for p in load_pads()}          # may still be in the last build
+        taken = {w.get("name") for w in live.get("workspace") or []}
+        for o in (live.get("output") or {}).values():
+            if isinstance(o.get("workspaces"), list):
+                taken.update(o["workspaces"])
+        if name in taken - ours:
+            raise ValueError(tr("This name is already taken"))
+        command, size, sticky, non_modal, hide_when_empty = "", "", False, False, False
+    else:
+        output, private = "", False
+    if not key:
+        raise ValueError(tr("A show / hide shortcut is required"))
+    if send_key and _key_id(send_key) == _key_id(key):
+        raise ValueError(tr("The two shortcuts must be different"))
+    used: dict = {}
+    for k, v in effective_binds(load_live(), get_overrides()).items():
+        action = bind_action(v).split()
+        # ignore our own pads' binds still present in the last build (the repo never
+        # switches workspaces by name, only with --index)
+        if len(action) == 2 and action[1] not in RESERVED_PADS and (
+                "scratchpad" in action[0] or action[0] in ("workspace-switch", "window-move-to-workspace")):
+            continue
+        used[_key_id(k)] = bind_action(v)
+    for p in pads:
+        for k in (p.get("key"), p.get("send_key")):
+            if k:
+                used[_key_id(k)] = p["name"]
+    for k in (key, send_key):
+        if k and _key_id(k) in used:
+            raise ValueError(tr("{key} is already used by: {action}").format(key=k, action=used[_key_id(k)]))
+    pad: dict = {"name": name, "key": key}
+    for field, value in (("send_key", send_key), ("app_id", app_id.strip()), ("command", command.strip()),
+                         ("layout", layout), ("sticky", sticky), ("non_modal", non_modal),
+                         ("hide_when_empty", hide_when_empty), ("temporary", temporary), ("output", output),
+                         ("private", private)):
+        if value:
+            pad[field] = value
+    size = str(size).strip().rstrip("%")
+    if size:
+        try:
+            pct = float(size)
+        except ValueError:
+            raise ValueError(tr("Size: a percentage between 20 and 100"))
+        pct = pct * 100 if pct <= 1 else pct
+        if not 20 <= pct <= 100:
+            raise ValueError(tr("Size: a percentage between 20 and 100"))
+        pad["size"] = round(pct / 100, 3)
+    return pad
+
+
+def save_pad(pad: dict | None, index: int | None = None) -> None:
+    """Add (index None), replace, or delete (pad None) a special workspace."""
+    data = load_data()
+    pads = list(data.get("scratchpad", []))
+    old = pads[index] if index is not None else None
+    if pad is None:
+        pads.pop(index)
+    elif index is None:
+        pads.append(pad)
+    else:
+        pads[index] = pad
+    data["scratchpad"] = pads
+    # a frozen shortcut table built earlier may still hold the old pad's binds
+    table = (data.get("overrides") or {}).get("keybinds")
+    if old and isinstance(table, dict):
+        for k, v in list(table.items()):
+            if bind_action(v) in {f"{a} {old['name']}" for a in (
+                    "scratchpad-toggle", "window-toggle-scratchpad",
+                    "workspace-switch", "window-move-to-workspace")}:
+                del table[k]
+    save_data(data)
+
+
+def pad_summary(pad: dict) -> str:
+    parts = [tr("Temporary workspace") if pad.get("temporary") else "Scratchpad", pad.get("key", "")]
+    if pad.get("send_key"):
+        parts.append(tr("send: {key}").format(key=pad["send_key"]))
+    parts += [pad[k] for k in ("output", "app_id", "command", "layout") if pad.get(k)]
+    if pad.get("private"):
+        parts.append(tr("Hidden from captures"))
+    return "  ·  ".join(parts)
+
+
 # ── Settings tab (curated knobs, see roudix_config_backends.*_SETTINGS) ──
 
 def settings_catalog() -> list:
@@ -830,9 +1069,68 @@ def spawn_rebuild() -> str:
     raise ValueError(tr("No terminal found: run the rebuild by hand (the `rebuild` alias)."))
 
 
+# ── screens read from the kernel: works from any desktop (GNOME, KDE, X11…) ──
+
+DRM_ROOT = Path("/sys/class/drm")
+
+
+def _edid_timings(edid: bytes):
+    """(width, height, refresh) of every detailed timing: base block, CTA, DisplayID."""
+    def dtd(d: bytes):
+        clock = int.from_bytes(d[0:2], "little") * 10_000
+        if not clock or d[17] & 0x80:          # text descriptor / interlaced
+            return
+        w, hb = d[2] | (d[4] & 0xF0) << 4, d[3] | (d[4] & 0x0F) << 8
+        h, vb = d[5] | (d[7] & 0xF0) << 4, d[6] | (d[7] & 0x0F) << 8
+        if w and h:
+            yield w, h, clock / ((w + hb) * (h + vb))
+
+    for start in range(0, len(edid) - 127, 128):
+        b = edid[start:start + 128]
+        if start == 0 or b[0] == 0x02:
+            first = 54 if start == 0 else b[2]
+            for i in range(first, 126 - 17, 18) if first >= 4 else ():
+                yield from dtd(b[i:i + 18])
+        elif b[0] == 0x70:                     # DisplayID: high refresh rates live here
+            i, end = 5, min(5 + b[2], 127)
+            while i + 3 <= end:
+                tag, size = b[i], b[i + 2]
+                unit = {0x03: 10_000, 0x22: 1_000}.get(tag)
+                for j in range(i + 3, i + 3 + size - 19, 20) if unit else ():
+                    t = b[j:j + 20]
+                    if len(t) < 20 or t[3] & 0x10:
+                        continue
+                    n = lambda k: int.from_bytes(t[k:k + 2], "little") + 1
+                    clock = (int.from_bytes(t[0:3], "little") + 1) * unit
+                    w, hb, h, vb = n(4), n(6), n(12), n(14)
+                    yield w, h, clock / ((w + hb) * (h + vb))
+                i += 3 + size
+
+
+def drm_outputs() -> dict[str, dict]:
+    """Connected screens as the kernel sees them (same names as the compositors).
+    Position, scale and current mode are left to the config."""
+    res: dict[str, dict] = {}
+    for folder in sorted(DRM_ROOT.glob("card*-*")):
+        try:
+            if (folder / "status").read_text().strip() != "connected":
+                continue
+            edid = (folder / "edid").read_bytes()
+        except OSError:
+            continue
+        found = sorted(set(_edid_timings(edid)), key=lambda m: (m[0] * m[1], m[2]), reverse=True)
+        info = {"modes": list(dict.fromkeys(f"{w}x{h}@{r:.3f}" for w, h, r in found)),
+                "current": None}
+        for i in range(54, min(len(edid), 126) - 17, 18):
+            if edid[i:i + 4] == b"\0\0\0\xfc":    # monitor name descriptor
+                info["label"] = edid[i + 5:i + 18].split(b"\n")[0].decode("ascii", "replace").strip()
+        res[folder.name.split("-", 1)[1]] = info
+    return res
+
+
 def list_outputs_full() -> dict[str, dict]:
     """name -> {modes: ["2560x1440@240.000", ...], current: str|None}"""
-    return backend().outputs_runtime()
+    return backend().outputs_runtime() or drm_outputs()
 
 
 def screen_names(effective: dict, detected: dict) -> list[str]:

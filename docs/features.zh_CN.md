@@ -1,5 +1,7 @@
 [🇬🇧](features.md "English") · [🇫🇷](features.fr.md "Français") · [🇪🇸](features.es.md "Español") · [🇧🇷](features.pt_BR.md "Português (Brasil)") · [🇷🇺](features.ru.md "Русский") · **🇨🇳** · [🇮🇳](features.hi.md "हिन्दी") · [🇸🇦](features.ar.md "العربية")
 
+> Kernel Switcher、SCX Scheduler 和 Hardware Sync 现已合并为一个应用：**Roudix Hardware**。
+
 <img src="../assets/mascot/stickers/pandoudix-gamer.png" align="right" width="110" alt="Pandoudix"/>
 
 # 功能

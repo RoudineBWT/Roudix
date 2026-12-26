@@ -106,6 +106,18 @@ def port_error_text(exc: Exception) -> str:
     return str(exc)
 
 
+def warning_text(code: str) -> str:
+    """Translate a code returned by fw.rule_warnings()."""
+    if code == "ALL":
+        return tr("This opens every port: the firewall would no longer protect anything.")
+    if code == "WIDE":
+        return tr("Wide range: this opens a lot of ports at once.")
+    if code.startswith("RISKY:"):
+        port = int(code.split(":")[1])
+        return f"{port}: " + tr(fw.RISKY_PORTS[port])
+    return code
+
+
 def strip_ansi(text: str) -> str:
     return ANSI_ESCAPE.sub("", text)
 
@@ -147,6 +159,13 @@ class RuleDialog(Adw.Dialog):
         self._error = Gtk.Label(xalign=0, wrap=True)
         self._error.add_css_class("error")
         self._error.set_visible(False)
+        # live feedback while typing (never an error: errors only appear on Save)
+        self._hint = Gtk.Label(xalign=0, wrap=True)
+        self._hint.add_css_class("dim-label")
+        self._hint.set_visible(False)
+        self._warn = Gtk.Label(xalign=0, wrap=True)
+        self._warn.add_css_class("warning")
+        self._warn.set_visible(False)
 
         if rule:
             self._name.set_text(rule.name)
@@ -160,6 +179,8 @@ class RuleDialog(Adw.Dialog):
         for m in ("top", "bottom", "start", "end"):
             getattr(box, f"set_margin_{m}")(18)
         box.append(group)
+        box.append(self._hint)
+        box.append(self._warn)
         box.append(self._error)
 
         cancel = Gtk.Button(label=tr("Cancel"))
@@ -179,6 +200,29 @@ class RuleDialog(Adw.Dialog):
         self.set_default_widget(save)
         self._name.connect("entry-activated", lambda _r: self._ports.grab_focus())
         self._ports.connect("entry-activated", self._on_save)
+        self._ports.connect("changed", self._update_hint)
+        self._proto.connect("notify::selected", self._update_hint)
+        self._update_hint()
+
+    def _update_hint(self, *_a):
+        self._error.set_visible(False)
+        try:
+            spec = fw.parse_port_spec(self._ports.get_text())
+        except fw.FirewallError:
+            self._hint.set_visible(False)
+            self._warn.set_visible(False)
+            return
+        proto = fw.PROTOS[self._proto.get_selected()]
+        hint = tr("Ports covered: {n}").format(n=fw.port_count(spec))
+        if len(spec) == 1 and spec[0][0] == spec[0][1]:
+            svc = fw.service_name(spec[0][0], "udp" if proto == "udp" else "tcp")
+            if svc:
+                hint += f" · {svc}"
+        self._hint.set_label(hint)
+        self._hint.set_visible(True)
+        warns = [warning_text(c) for c in fw.rule_warnings(proto, spec)]
+        self._warn.set_label("\n".join(warns))
+        self._warn.set_visible(bool(warns))
 
     def _fail(self, msg: str):
         self._error.set_label(msg)
@@ -211,13 +255,15 @@ class PresetsDialog(Adw.Dialog):
         self.set_content_width(480)
         self.set_content_height(560)
         page = Adw.PreferencesPage()
-        groups: dict[str, Adw.PreferencesGroup] = {}
+        self._groups: dict[str, Adw.PreferencesGroup] = {}
+        self._items: list[tuple[Adw.ActionRow, str, str]] = []   # (row, haystack, category)
         for cat, name, proto, ports in fw.PRESETS:
-            if cat not in groups:
-                groups[cat] = Adw.PreferencesGroup(title=tr(cat))
-                page.add(groups[cat])
+            if cat not in self._groups:
+                self._groups[cat] = Adw.PreferencesGroup(title=tr(cat))
+                page.add(self._groups[cat])
             spec = fw.parse_port_spec(ports)
-            row = make_row(tr(name), f"{fw.PROTO_LABEL[proto]} · {fw.format_port_spec(spec)}")
+            sub = f"{fw.PROTO_LABEL[proto]} · {fw.format_port_spec(spec)}"
+            row = make_row(tr(name), sub)
             btn = Gtk.Button(valign=Gtk.Align.CENTER)
             if (proto, tuple(spec)) in existing_keys:
                 btn.set_label(tr("Added"))
@@ -226,7 +272,71 @@ class PresetsDialog(Adw.Dialog):
                 btn.set_label(tr("Add"))
                 btn.connect("clicked", self._clicked, fw.Rule(tr(name), proto, spec))
             row.add_suffix(btn)
-            groups[cat].add(row)
+            self._groups[cat].add(row)
+            self._items.append((row, f"{tr(name)} {name} {sub} {tr(cat)}".lower(), cat))
+
+        self._search = Gtk.SearchEntry(placeholder_text=tr("Search presets"))
+        self._search.connect("search-changed", self._filter)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        self._search.set_margin_top(6)
+        self._search.set_margin_start(18)
+        self._search.set_margin_end(18)
+        page.set_vexpand(True)
+        box.append(self._search)
+        box.append(page)
+        toolbar = Adw.ToolbarView()
+        toolbar.add_top_bar(Adw.HeaderBar())
+        toolbar.set_content(box)
+        self.set_child(toolbar)
+        self.set_focus(self._search)
+
+    def _filter(self, entry):
+        q = entry.get_text().strip().lower()
+        shown: set[str] = set()
+        for row, hay, cat in self._items:
+            ok = q in hay
+            row.set_visible(ok)
+            if ok:
+                shown.add(cat)
+        for cat, group in self._groups.items():
+            group.set_visible(cat in shown)
+
+    def _clicked(self, btn, rule):
+        if self._on_add(rule):
+            btn.set_label(tr("Added"))
+            btn.set_sensitive(False)
+
+
+# ── Services listening right now ──────────────────────────────────────────────
+
+class ListeningDialog(Adw.Dialog):
+    """What is actually listening on this machine, with one click to open its port."""
+
+    def __init__(self, cfg: fw.Config, on_add):
+        super().__init__()
+        self._on_add = on_add
+        self.set_title(tr("Services listening now"))
+        self.set_content_width(480)
+        self.set_content_height(560)
+        page = Adw.PreferencesPage()
+        group = Adw.PreferencesGroup(description=tr(
+            "Programs waiting for connections from the network. Add the ones other devices must reach."))
+        page.add(group)
+        listeners = fw.listening_ports()
+        if not listeners:
+            group.add(make_row(tr("Nothing is listening for outside connections right now.")))
+        for l in listeners:
+            title = l.process or fw.service_name(l.port, l.proto) or tr("Port {port}").format(port=l.port)
+            row = make_row(title, f"{fw.PROTO_LABEL[l.proto]} · {l.port} · {l.address}")
+            btn = Gtk.Button(valign=Gtk.Align.CENTER)
+            if fw.is_allowed(cfg, l.proto, l.port):
+                btn.set_label(tr("Added"))
+                btn.set_sensitive(False)
+            else:
+                btn.set_label(tr("Add"))
+                btn.connect("clicked", self._clicked, fw.Rule(fw.clean_name(title), l.proto, [(l.port, l.port)]))
+            row.add_suffix(btn)
+            group.add(row)
         toolbar = Adw.ToolbarView()
         toolbar.add_top_bar(Adw.HeaderBar())
         toolbar.set_content(page)
@@ -236,6 +346,30 @@ class PresetsDialog(Adw.Dialog):
         if self._on_add(rule):
             btn.set_label(tr("Added"))
             btn.set_sensitive(False)
+
+
+# ── Preview of the file that would be written ─────────────────────────────────
+
+class PreviewDialog(Adw.Dialog):
+    def __init__(self, text: str):
+        super().__init__()
+        self.set_title(tr("Generated file"))
+        self.set_content_width(620)
+        self.set_content_height(520)
+        view = Gtk.TextView(editable=False, cursor_visible=False, monospace=True,
+                            wrap_mode=Gtk.WrapMode.WORD_CHAR, top_margin=12, bottom_margin=12,
+                            left_margin=12, right_margin=12)
+        view.get_buffer().set_text(text)
+        scroll = Gtk.ScrolledWindow(vexpand=True)
+        scroll.set_child(view)
+        copy = Gtk.Button(label=tr("Copy"))
+        copy.connect("clicked", lambda _b: self.get_clipboard().set(text))
+        header = Adw.HeaderBar()
+        header.pack_start(copy)
+        toolbar = Adw.ToolbarView()
+        toolbar.add_top_bar(header)
+        toolbar.set_content(scroll)
+        self.set_child(toolbar)
 
 
 # ── Rebuild (log window) ──────────────────────────────────────────────────────
@@ -271,7 +405,10 @@ class RebuildDialog(Adw.Dialog):
         self._close = Gtk.Button(label=tr("Close"))
         self._close.set_sensitive(False)
         self._close.connect("clicked", lambda _b: self.close())
-        bottom = Gtk.Box(halign=Gtk.Align.END)
+        copy = Gtk.Button(label=tr("Copy log"))
+        copy.connect("clicked", self._copy_log)
+        bottom = Gtk.Box(spacing=6, halign=Gtk.Align.END)
+        bottom.append(copy)
         bottom.append(self._close)
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
@@ -287,6 +424,10 @@ class RebuildDialog(Adw.Dialog):
 
     def start(self):
         threading.Thread(target=self._run, daemon=True).start()
+
+    def _copy_log(self, _btn):
+        buf = self._buf
+        self.get_clipboard().set(buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False))
 
     def _line(self, text: str, tag: str | None = None):
         end = self._buf.get_end_iter()
@@ -381,6 +522,14 @@ class FirewallWindow(Adw.ApplicationWindow):
 
         header = Adw.HeaderBar()
         header.set_title_widget(Adw.WindowTitle(title=tr("Roudix Firewall"), subtitle=fw.ROUDIX_HOST))
+        menu = Gio.Menu()
+        menu.append(tr("Services listening now…"), "win.listening")
+        menu.append(tr("Preview the Nix file"), "win.preview")
+        menu.append(tr("Discard changes"), "win.revert")
+        menu.append(tr("Open the log file"), "win.openlog")
+        header.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu,
+                                       tooltip_text=tr("Main menu"), primary=True))
+        self._install_actions(app)
 
         # ── banners (shown only when relevant, see _refresh_banners) ──
         self._banners = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -396,8 +545,9 @@ class FirewallWindow(Adw.ApplicationWindow):
         main.set_description(GLib.markup_escape_text(
             tr("Saved in {path}, which git ignores: git pull and the auto-update never overwrite it.")
             .format(path=fw.firewall_file())))
-        self._switch = Adw.SwitchRow(title=tr("Firewall"),
-                                     subtitle=tr("Block incoming connections that are not allowed below"))
+        self._switch = Adw.SwitchRow(title=tr("Firewall"))
+        self._shield = Gtk.Image(pixel_size=24)
+        self._switch.add_prefix(self._shield)
         self._switch.set_active(self._cfg.enabled)
         self._switch.connect("notify::active", self._on_enable_toggled)
         main.add(self._switch)
@@ -464,8 +614,14 @@ class FirewallWindow(Adw.ApplicationWindow):
         self._banners.append(b)
         return b
 
-    def _toast(self, text: str):
-        self._toasts.add_toast(Adw.Toast(title=text))
+    def _toast(self, text: str, button: str = "", on_button=None):
+        toast = Adw.Toast(title=text)
+        if hasattr(toast, "set_use_markup"):
+            toast.set_use_markup(False)      # texts can hold user input (rule names, paths)
+        if button:
+            toast.set_button_label(button)
+            toast.connect("button-clicked", lambda _t: on_button())
+        self._toasts.add_toast(toast)
 
     def _rule_keys(self, skip: fw.Rule | None = None) -> set:
         return {r.key() for r in self._cfg.rules if r is not skip}
@@ -491,7 +647,24 @@ class FirewallWindow(Adw.ApplicationWindow):
                 "to the ones below, but cannot be edited here.").format(n=len(lines)))
         self._b_local.set_revealed(bool(lines))
 
+    def _refresh_summary(self):
+        on = self._cfg.enabled
+        if on:
+            ports, ifaces = fw.summary(self._cfg)
+            self._switch.set_subtitle(tr("Active · Open ports: {ports} · Trusted interfaces: {ifaces}")
+                                      .format(ports=ports, ifaces=ifaces))
+        else:
+            self._switch.set_subtitle(tr("Off · Every port is reachable from the network"))
+        self._shield.set_from_icon_name("security-high-symbolic" if on else "security-low-symbolic")
+        for css in ("success", "error"):
+            self._shield.remove_css_class(css)
+        self._shield.add_css_class("success" if on else "error")
+        self._rules_group.set_description(
+            tr("Incoming connections on these ports are allowed.") if on
+            else tr("The firewall is off: these rules are kept but not enforced."))
+
     def _refresh_state(self):
+        self._refresh_summary()
         dirty = self._dirty()
         self._status.set_label(tr("Unsaved changes") if dirty else "")
         self._save_btn.set_sensitive(dirty and not self._busy)
@@ -505,6 +678,9 @@ class FirewallWindow(Adw.ApplicationWindow):
         self._rule_rows = []
         if not self._cfg.rules:
             row = make_row(tr("No rules yet"), tr("Add a rule or pick a preset."))
+            browse = Gtk.Button(label=tr("Presets"), valign=Gtk.Align.CENTER)
+            browse.connect("clicked", self._open_presets)
+            row.add_suffix(browse)
             self._rules_group.add(row)
             self._rule_rows.append(row)
             return
@@ -512,7 +688,19 @@ class FirewallWindow(Adw.ApplicationWindow):
             sub = f"{fw.PROTO_LABEL[rule.proto]} · {rule.ports_text()}"
             if not rule.enabled:
                 sub += " · " + tr("disabled")
+            else:
+                twin = fw.covered_by(rule, self._cfg.rules)
+                if twin:
+                    sub += " · " + tr("already covered by {name}").format(name=twin.name)
             row = make_row(rule.name, sub)
+            if not rule.enabled:
+                row.add_css_class("dim-label")
+            warns = [warning_text(c) for c in fw.rule_warnings(rule.proto, rule.spec)] if rule.enabled else []
+            if warns:
+                icon = Gtk.Image.new_from_icon_name("dialog-warning-symbolic")
+                icon.add_css_class("warning")
+                icon.set_tooltip_text("\n".join(warns))
+                row.add_prefix(icon)
             sw = Gtk.Switch(valign=Gtk.Align.CENTER, active=rule.enabled)
             sw.set_tooltip_text(tr("Enable or disable this rule"))
             sw.connect("notify::active", self._on_rule_toggled, rule)
@@ -540,16 +728,80 @@ class FirewallWindow(Adw.ApplicationWindow):
         for row in self._suggest_rows:
             self._suggest.remove(row)
         self._suggest_rows = []
-        for name, label in fw.INTERFACE_PRESETS:
+        labels = dict(fw.INTERFACE_PRESETS)
+        candidates = [(n, tr(labels[n]) if n in labels else tr("Detected on this machine"))
+                      for n in fw.network_interfaces()]
+        candidates += [(n, tr(l)) for n, l in fw.INTERFACE_PRESETS
+                       if n not in {c[0] for c in candidates}]
+        for name, label in candidates:
             if name in self._cfg.trusted_interfaces:
                 continue
-            row = make_row(name, tr(label))
+            row = make_row(name, label)
             add = icon_button("list-add-symbolic", tr("Add"))
             add.connect("clicked", lambda _b, n=name: self._add_iface(n))
             row.add_suffix(add)
             self._suggest.add_row(row)
             self._suggest_rows.append(row)
         self._suggest_group.set_visible(bool(self._suggest_rows))
+
+    # ── actions (menu + keyboard shortcuts) ──
+    def _install_actions(self, app):
+        table = {
+            "save": (lambda: self._on_save(False), "<Control>s"),
+            "apply": (lambda: self._on_save(True), "<Control><Shift>s"),
+            "new-rule": (lambda: self._open_rule_dialog(None), "<Control>n"),
+            "presets": (lambda: self._open_presets(None), "<Control>p"),
+            "listening": (self._open_listening, None),
+            "preview": (self._open_preview, None),
+            "revert": (self._on_revert, None),
+            "openlog": (self._open_log, None),
+        }
+        for name, (fn, accel) in table.items():
+            act = Gio.SimpleAction.new(name, None)
+            act.connect("activate", lambda _a, _p, f=fn: (not self._busy) and f())
+            self.add_action(act)
+            if accel:
+                app.set_accels_for_action(f"win.{name}", [accel])
+
+    def _open_listening(self):
+        ListeningDialog(self._cfg, self._add_preset).present(self)
+
+    def _open_preview(self):
+        try:
+            text = fw.nix_preview(self._cfg)
+        except fw.FirewallError as e:
+            self._toast(tr("Could not save: {error}").format(error=e))
+            return
+        PreviewDialog(text).present(self)
+
+    def _open_log(self):
+        try:
+            Gtk.FileLauncher.new(Gio.File.new_for_path(LOG_FILE)).launch(self, None, None)
+        except (AttributeError, GLib.Error) as e:
+            log.error("cannot open log: %s", e)
+            self._toast(LOG_FILE)
+
+    def _on_revert(self):
+        if not self._dirty():
+            self._toast(tr("Nothing to discard."))
+            return
+        dlg = Adw.AlertDialog()
+        dlg.set_heading(tr("Discard unsaved changes?"))
+        dlg.set_body(tr("Your changes have not been saved."))
+        dlg.add_response("cancel", tr("Cancel"))
+        dlg.add_response("discard", tr("Discard"))
+        dlg.set_response_appearance("discard", Adw.ResponseAppearance.DESTRUCTIVE)
+        dlg.set_default_response("cancel")
+        dlg.set_close_response("cancel")
+        dlg.connect("response", lambda _d, r: r == "discard" and self._reload())
+        dlg.present(self)
+
+    def _reload(self):
+        self._cfg = fw.load()
+        self._saved_snapshot = self._cfg.snapshot()
+        self._saved_enabled = self._cfg.enabled
+        self._switch.set_active(self._cfg.enabled)
+        self._refresh_all()
 
     # ── rule actions ──
     def _open_rule_dialog(self, rule: fw.Rule | None):
@@ -576,9 +828,17 @@ class FirewallWindow(Adw.ApplicationWindow):
         return True
 
     def _delete_rule(self, rule: fw.Rule):
-        self._cfg.rules = [r for r in self._cfg.rules if r is not rule]
+        idx = next(i for i, r in enumerate(self._cfg.rules) if r is rule)
+        self._cfg.rules.pop(idx)
         self._refresh_rules()
         self._refresh_state()
+
+        def undo():
+            if rule.key() not in self._rule_keys():
+                self._cfg.rules.insert(min(idx, len(self._cfg.rules)), rule)
+                self._refresh_rules()
+                self._refresh_state()
+        self._toast(tr("Deleted {name}").format(name=rule.name), tr("Undo"), undo)
 
     def _on_rule_toggled(self, sw, _param, rule: fw.Rule):
         if rule.enabled == sw.get_active():

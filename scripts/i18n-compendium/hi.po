@@ -2281,3 +2281,183 @@ msgstr "अकेले कॉलम को बीच में रखें"
 
 msgid "Touchpad speed"
 msgstr "टचपैड की गति"
+
+msgid "Search options (Ctrl+F)"
+msgstr "विकल्प खोजें (Ctrl+F)"
+
+msgid "Search options…"
+msgstr "विकल्प खोजें…"
+
+msgid "No results"
+msgstr "कोई परिणाम नहीं"
+
+msgid "Try a different word."
+msgstr "कोई दूसरा शब्द आज़माएँ।"
+
+msgid "Apply & Rebuild (Ctrl+Enter)"
+msgstr "लागू करें और रीबिल्ड करें (Ctrl+Enter)"
+
+msgid "No changes to apply"
+msgstr "लागू करने के लिए कोई बदलाव नहीं"
+
+msgid "Copy log"
+msgstr "लॉग कॉपी करें"
+
+msgid "Log copied to clipboard"
+msgstr "लॉग क्लिपबोर्ड पर कॉपी हो गया"
+
+msgid "Rebuild in progress"
+msgstr "रीबिल्ड जारी है"
+
+msgid "Closing this window now may interrupt the rebuild. It's safer to wait until it finishes."
+msgstr "अभी यह विंडो बंद करने से रीबिल्ड बाधित हो सकता है। इसके पूरा होने तक प्रतीक्षा करना सुरक्षित है।"
+
+msgid "Keep Open"
+msgstr "खुला रखें"
+
+msgid "Close Anyway"
+msgstr "फिर भी बंद करें"
+
+msgid "Discard unapplied changes?"
+msgstr "लागू न किए गए बदलाव छोड़ दें?"
+
+msgid "You changed some options but haven't applied them yet."
+msgstr "आपने कुछ विकल्प बदले हैं, लेकिन अभी उन्हें लागू नहीं किया है।"
+
+msgid "Keep Editing"
+msgstr "संपादन जारी रखें"
+
+msgid "Apply…"
+msgstr "लागू करें…"
+
+msgid "Rebuild finished"
+msgstr "रीबिल्ड पूरा हुआ"
+
+msgid "Rebuild failed"
+msgstr "रीबिल्ड विफल रहा"
+
+msgid "Restart to apply your changes."
+msgstr "अपने बदलाव लागू करने के लिए रीस्टार्ट करें।"
+
+msgid "Your changes are applied."
+msgstr "आपके बदलाव लागू हो गए हैं।"
+
+msgid "Open the app to see the log."
+msgstr "लॉग देखने के लिए ऐप खोलें।"
+
+msgid "Formatted partitions will be erased. Partitions left on “Skip” are never touched."
+msgstr "फ़ॉर्मैट किए गए विभाजन मिटा दिए जाएँगे। “छोड़ें” पर रखे गए विभाजनों को कभी नहीं छुआ जाता।"
+
+msgid "Unallocated"
+msgstr "अआवंटित"
+
+msgid "used"
+msgstr "उपयोग में"
+
+msgid "Formatting {dev} as {fs}…"
+msgstr "{dev} को {fs} के रूप में फ़ॉर्मैट किया जा रहा है…"
+
+msgid "Format"
+msgstr "फ़ॉर्मैट करें"
+
+msgid "format"
+msgstr "फ़ॉर्मैट करें"
+
+msgid "Couldn't load this compositor"
+msgstr "यह कंपोज़िटर लोड नहीं हो सका"
+
+msgid "Loading the configuration, please wait…"
+msgstr "कॉन्फ़िगरेशन लोड हो रहा है, कृपया प्रतीक्षा करें…"
+
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "इस कंपोज़िटर को कॉन्फ़िगर करें, भले ही यह सक्रिय न हो"
+
+msgid "Which compositor do you want to set up?"
+msgstr "आप कौन-सा कंपोज़िटर कॉन्फ़िगर करना चाहते हैं?"
+
+msgid "Your current desktop stays {t}. Your changes will apply when you switch to the compositor you pick."
+msgstr "आपका मौजूदा डेस्कटॉप {t} ही रहेगा। चुने हुए कंपोज़िटर पर जाने के बाद बदलाव लागू होंगे।"
+
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "आप {t} पर हैं: ये सेटिंग्स {wm} पर जाने के बाद लागू होंगी।"
+
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "--wm से कंपोज़िटर चुनें (umbriel, niri या mangowc)।"
+
+msgid "Minimal"
+msgstr "न्यूनतम"
+
+msgid "Icons only, with a row of colour dots"
+msgstr "केवल आइकन, रंगीन बिंदुओं की एक पंक्ति के साथ"
+
+msgid "Tree"
+msgstr "ट्री"
+
+msgid "Tree layout, one colour per group"
+msgstr "ट्री लेआउट, हर समूह का अलग रंग"
+
+msgid "Boxed"
+msgstr "बॉक्स"
+
+msgid "Framed System, Hardware and Software blocks"
+msgstr "फ़्रेम वाले सिस्टम, हार्डवेयर और सॉफ़्टवेयर ब्लॉक"
+
+msgid "Compact"
+msgstr "कॉम्पैक्ट"
+
+msgid "A few short lines, for small terminals"
+msgstr "छोटे टर्मिनलों के लिए कुछ छोटी पंक्तियाँ"
+
+msgid "Specs"
+msgstr "विनिर्देश"
+
+msgid "Hardware sheet: machine, components and screen"
+msgstr "हार्डवेयर विवरण: मशीन, घटक और स्क्रीन"
+
+msgid "Generation, Nix version, last build and packages"
+msgstr "जनरेशन, Nix संस्करण, पिछला बिल्ड और पैकेज"
+
+msgid "Bars"
+msgstr "बार"
+
+msgid "Usage bars for memory, swap and disk"
+msgstr "मेमोरी, स्वैप और डिस्क के उपयोग बार"
+
+msgid "Random logo"
+msgstr "यादृच्छिक लोगो"
+
+msgid "Random logo at each run"
+msgstr "हर बार चलाने पर यादृच्छिक लोगो"
+
+msgid "Compact Roudix emblem"
+msgstr "कॉम्पैक्ट Roudix प्रतीक"
+
+msgid "Pixel-art Roudix emblem"
+msgstr "पिक्सेल आर्ट Roudix प्रतीक"
+
+msgid "Roudix emblem in braille dots"
+msgstr "ब्रेल बिंदुओं में Roudix प्रतीक"
+
+msgid "Roudix emblem in a hexagon"
+msgstr "षट्भुज में Roudix प्रतीक"
+
+msgid "Roudix emblem with orbits"
+msgstr "कक्षाओं के साथ Roudix प्रतीक"
+
+msgid "Line-art Roudix emblem"
+msgstr "रेखाचित्र Roudix प्रतीक"
+
+msgid "Roudix emblem with a shockwave"
+msgstr "शॉकवेव के साथ Roudix प्रतीक"
+
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "तारा-विस्फोट, अंगारे और शॉकवेव (स्थिर Roudix पैलेट)"
+
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "roudix-supernova जैसा, Noctalia रंग"
+
+msgid "Logo effects"
+msgstr "लोगो प्रभाव"
+
+msgid "Animate the Roudix Orbit logo"
+msgstr "Roudix Orbit लोगो को एनिमेट करें"

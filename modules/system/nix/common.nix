@@ -82,6 +82,11 @@
     shell = if config.roudix.shell == "bash" then pkgs.bash else pkgs.fish;
   };
 
+  # ── Documentation ───────────────────────────────────────────────────────
+  # Skips the "doc" outputs of system packages: python3-doc currently fails
+  # to build (Sphinx error) and blocks updates. Man pages are kept.
+  documentation.doc.enable = false;
+
   # ── System packages ─────────────────────────────────────────────────────
   environment.systemPackages = with pkgs; [
     git wget curl

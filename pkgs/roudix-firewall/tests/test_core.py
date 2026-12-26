@@ -162,5 +162,47 @@ class Presets(unittest.TestCase):
             self.assertTrue(fw.valid_interface(iface), iface)
 
 
+class Helpers(unittest.TestCase):
+    def test_twins_merge_into_both(self):
+        back = fw.parse(fw.generate(sample()).replace("allowedTCPPorts = [ 22 80 443 ];",
+                                                      "allowedTCPPorts = [ 22 ];"))
+        steam = [r for r in back.rules if r.spec == [(27015, 27030)]]
+        self.assertEqual([(r.proto, r.name) for r in steam], [("both", "Steam")])
+
+    def test_warnings(self):
+        self.assertEqual(fw.rule_warnings("tcp", [(80, 80)]), [])
+        self.assertEqual(fw.rule_warnings("tcp", [(1, 65535)]), ["ALL"])
+        self.assertEqual(fw.rule_warnings("udp", [(2000, 4000)]), ["WIDE", "RISKY:3389"])
+        self.assertEqual(fw.rule_warnings("tcp", [(445, 445)]), ["RISKY:445"])
+
+    def test_covered_by(self):
+        wide = fw.Rule("wide", "both", [(8000, 9000)])
+        small = fw.Rule("small", "tcp", [(8080, 8080)])
+        other = fw.Rule("other", "udp", [(9500, 9500)])
+        self.assertIs(fw.covered_by(small, [wide, small, other]), wide)
+        self.assertIsNone(fw.covered_by(other, [wide, small, other]))
+        wide.enabled = False
+        self.assertIsNone(fw.covered_by(small, [wide, small]))
+
+    def test_summary_counts_unique_open_ports(self):
+        ports, ifaces = fw.summary(sample())     # 22 + 27015-27030 (16) + 80,443,8000-8010 (11) = 30
+        self.assertEqual((ports, ifaces), (30, 2))
+
+    def test_parse_ss(self):
+        out = ("tcp LISTEN 0 128 0.0.0.0:22 0.0.0.0:* users:((\"sshd\",pid=1,fd=3))\n"
+               "tcp LISTEN 0 128 127.0.0.1:631 0.0.0.0:*\n"
+               "tcp LISTEN 0 128 [::]:22 [::]:* users:((\"sshd\",pid=1,fd=4))\n"
+               "udp UNCONN 0 0 *:5353 *:*\n"
+               "udp UNCONN 0 0 [::1]:323 [::]:*\n"
+               "udp UNCONN 0 0 *%eth0:68 *:*\n")
+        got = [(l.proto, l.port, l.process) for l in fw.parse_ss(out)]
+        self.assertEqual(got, [("tcp", 22, "sshd"), ("udp", 68, ""), ("udp", 5353, "")])
+
+    def test_is_allowed(self):
+        self.assertTrue(fw.is_allowed(sample(), "udp", 27020))
+        self.assertFalse(fw.is_allowed(sample(), "udp", 1234))     # rule disabled
+        self.assertFalse(fw.is_allowed(sample(), "udp", 22))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

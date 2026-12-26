@@ -10,51 +10,17 @@ import logging
 import configparser
 import stat
 import tempfile
+import unicodedata
+import html as _html
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Gtk, Adw, GLib, Pango, Gdk
+from gi.repository import Gtk, Adw, GLib, Pango, Gdk, Gio, GObject
 
-def write_text_atomic(path, text):
-    """Replace `path` with `text` without ever leaving it truncated: write a temp
-    file next to it, fsync, then os.replace(). A symlink is followed (the link
-    survives, its target is replaced) and the original mode / owner are kept.
-    If the directory is not writable but the file is, falls back to an in-place
-    write rather than failing."""
-    real = os.path.realpath(path)
-    directory = os.path.dirname(real) or "."
-    try:
-        st = os.stat(real)
-    except FileNotFoundError:
-        st = None
-    try:
-        fd, tmp = tempfile.mkstemp(dir=directory, prefix="." + os.path.basename(real) + ".", suffix=".tmp")
-    except OSError:
-        with open(real, "w", encoding="utf-8") as f:
-            f.write(text)
-        return
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write(text)
-            f.flush()
-            os.fsync(f.fileno())
-        if st is not None:
-            os.chmod(tmp, stat.S_IMODE(st.st_mode))
-            try:
-                os.chown(tmp, st.st_uid, st.st_gid)
-            except OSError:
-                pass
-        else:
-            umask = os.umask(0)
-            os.umask(umask)
-            os.chmod(tmp, 0o666 & ~umask)
-        os.replace(tmp, real)
-    except BaseException:
-        try:
-            os.unlink(tmp)
-        except OSError:
-            pass
-        raise
+import sys as _sys, os as _os
+_d = _os.path.dirname(_os.path.realpath(__file__))
+_sys.path[:0] = [_os.path.join(_d, "..", "lib", "roudix-switcher"), _os.path.join(_d, "..", "roudix-common")]
+from roudix_common import write_text_atomic
 
 
 # Multi-host: the machine's own hostname doubles as its hosts/<name>/
@@ -159,6 +125,44 @@ trc = _translation.pgettext      # trc("context", "text")
 def tr_noop(text):
     """Mark a string for extraction now, translate it later with tr()."""
     return text
+
+
+# ── UX helpers ────────────────────────────────────────────────────────────
+# Terminal colours per theme: the log view follows the libadwaita card
+# background, so a single fixed palette is unreadable in either light or dark.
+TERM_COLORS = {
+    "dark": {
+        "section": "#81a1c1", "info": "#d8dee9", "ok": "#a3be8c",
+        "error": "#e5848d",   "warn": "#ebcb8b", "dim": "#8a93a6",
+    },
+    "light": {
+        "section": "#3b5f8f", "info": "#2e3440", "ok": "#3f7d2d",
+        "error": "#b3202f",   "warn": "#8a6100", "dim": "#6b7280",
+    },
+}
+
+SEARCH_MAX_RESULTS = 60
+
+
+def _plain(text) -> str:
+    """Row titles/subtitles may carry Pango markup: reduce them to plain text."""
+    if not text:
+        return ""
+    return _html.unescape(re.sub(r"<[^>]*>", "", text)).strip()
+
+
+def _fold(text: str) -> str:
+    """Case- and accent-insensitive form used for search matching."""
+    text = unicodedata.normalize("NFKD", text.casefold())
+    return "".join(c for c in text if not unicodedata.combining(c))
+
+
+def _iter_descendants(widget):
+    child = widget.get_first_child()
+    while child is not None:
+        yield child
+        yield from _iter_descendants(child)
+        child = child.get_next_sibling()
 
 
 ENVIRONMENTS = [
@@ -293,6 +297,13 @@ def latest_option_key(component: str) -> str:
 def latest_switch_label(component: str) -> str:
     name = LATEST_LABEL[component]
     return tr("{name} — latest version (flake)").format(name=name)
+
+
+# roudix.<de>.roudixTheme (modules/system/desktop/{cinnamon,gnome}.nix), on by default.
+ROUDIX_THEME_KEYS = {
+    "cinnamon": "roudix.desktop.cinnamon.roudixTheme",
+    "gnome":    "roudix.gnome.roudixTheme",
+}
 
 
 def scratchpad_option_key(de_id: str) -> str:
@@ -785,6 +796,8 @@ UMBRIEL_EFFECTS = [
     {"id": "roudix-orbit",         "name": "roudix-orbit",         "subtitle": tr("\"Snowflake braid\" border + comet (Noctalia palette)")},
     {"id": "roudix-full",          "name": "roudix-full",          "subtitle": tr("Everything: logo, wobble, aurora (fixed Roudix palette)")},
     {"id": "roudix-full-noctalia", "name": "roudix-full-noctalia", "subtitle": tr("Like roudix-full, Noctalia colors")},
+    {"id": "roudix-supernova",     "name": "roudix-supernova",     "subtitle": tr("Star blasts, embers and shockwaves (fixed Roudix palette)")},
+    {"id": "roudix-supernova-noctalia", "name": "roudix-supernova-noctalia", "subtitle": tr("Like roudix-supernova, Noctalia colors")},
     {"id": "sakura-overdrive",     "name": "sakura-overdrive",     "subtitle": tr("Ly-sec's sakura suite — Noctalia colors")},
 ]
 
@@ -1239,6 +1252,13 @@ FASTFETCH_MAIN_TOGGLES = [
      "default": True, "file": HOME_CONFIG_FILE},
 ]
 
+FASTFETCH_RANDOM_TOGGLES = [
+    {"id": "fastfetchRandom", "name": tr("Random logo at each run"),
+     "key": "roudix.fastfetch.logo.random.enable", "default": False, "file": HOME_CONFIG_FILE},
+    {"id": "fastfetchAnimation", "name": tr("Animate the Roudix Orbit logo"),
+     "key": "roudix.fastfetch.logo.animation.enable", "default": True, "file": HOME_CONFIG_FILE},
+]
+
 # Default of roudix.fastfetch.footer.text in fastfetch.nix.
 FASTFETCH_FOOTER_TEXT_KEY = "roudix.fastfetch.footer.text"
 FASTFETCH_FOOTER_TEXT_DEFAULT = "Romeo, Oscar, Uniform, Delta, India, X-ray!"
@@ -1254,6 +1274,13 @@ FASTFETCH_PRESETS = [
     {"id": "roudix", "name": "Roudix", "subtitle": tr("System, Hardware and Software sections")},
     {"id": "panda-head", "name": tr("Panda (head)"),
      "subtitle": tr("Same layout, with nix + flatpak package counts")},
+    {"id": "minimal", "name": tr("Minimal"), "subtitle": tr("Icons only, with a row of colour dots")},
+    {"id": "tree", "name": tr("Tree"), "subtitle": tr("Tree layout, one colour per group")},
+    {"id": "boxed", "name": tr("Boxed"), "subtitle": tr("Framed System, Hardware and Software blocks")},
+    {"id": "compact", "name": tr("Compact"), "subtitle": tr("A few short lines, for small terminals")},
+    {"id": "specs", "name": tr("Specs"), "subtitle": tr("Hardware sheet: machine, components and screen")},
+    {"id": "nix", "name": "Nix", "subtitle": tr("Generation, Nix version, last build and packages")},
+    {"id": "bars", "name": tr("Bars"), "subtitle": tr("Usage bars for memory, swap and disk")},
 ]
 
 FASTFETCH_TRACKERS = [
@@ -1284,9 +1311,32 @@ FASTFETCH_BUTTERFLY_COLORS = {
     "2": "#f2b05e", "3": "#f5ebdd", "4": "#ffc878",
 }
 
+FASTFETCH_NIXOS_COLORS = {
+    "2": "#ffc878", "3": "#FF8C42", "4": "#ffc878", "5": "#FF8C42", "6": "#ffc878",
+}
+
 FASTFETCH_ASCII_LOGOS = [
     {"id": "roudix", "name": "Roudix", "subtitle": tr("Roudix emblem"),
      "ascii_preview": "roudix-ascii.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_ROUDIX_COLORS},
+    {"id": "roudix-small", "name": "Roudix Small", "subtitle": tr("Compact Roudix emblem"),
+     "ascii_preview": "roudix-small-ascii.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_ROUDIX_COLORS},
+    {"id": "roudix-pixel", "name": "Roudix Pixel", "subtitle": tr("Pixel-art Roudix emblem"),
+     "ascii_preview": "roudix-pixel-ascii.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_ROUDIX_COLORS},
+    {"id": "roudix-braille", "name": "Roudix Braille", "subtitle": tr("Roudix emblem in braille dots"),
+     "ascii_preview": "roudix-braille-ascii.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_ROUDIX_COLORS},
+    {"id": "roudix-badge", "name": "Roudix Badge", "subtitle": tr("Roudix emblem in a hexagon"),
+     "ascii_preview": "roudix-badge-ascii.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_ROUDIX_COLORS},
+    {"id": "roudix-orbit", "name": "Roudix Orbit", "subtitle": tr("Roudix emblem with orbits"),
+     "ascii_preview": "roudix-orbit-ascii.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_ROUDIX_COLORS},
+    {"id": "supernova", "name": "Supernova",
+     "subtitle": tr("Roudix emblem with a shockwave"),
+     "ascii_preview": "supernova-ascii.txt", "preview_dir": FASTFETCH_DIR,
      "ascii_colors": FASTFETCH_ROUDIX_COLORS},
     {"id": "panda-head", "name": tr("Panda (head)"),
      "subtitle": tr("Red panda head, multi-colour"),
@@ -1296,11 +1346,27 @@ FASTFETCH_ASCII_LOGOS = [
      "subtitle": tr("Butterfly, multi-colour"),
      "ascii_preview": "butterfly.txt", "preview_dir": FASTFETCH_DIR,
      "ascii_colors": FASTFETCH_BUTTERFLY_COLORS},
+    {"id": "nixos", "name": "NixOS",
+     "subtitle": tr("NixOS snowflake, Roudix colours"),
+     "ascii_preview": "nixos-ascii.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_NIXOS_COLORS},
 ]
 
 FASTFETCH_PNG_LOGOS = [
+    {"id": "nixos",        "name": "NixOS",            "subtitle": tr("NixOS snowflake, Roudix colours"),
+     "preview": "nixos-logo.png",    "preview_dir": FASTFETCH_DIR, "preview_contain": True},
     {"id": "roudix",       "name": "Roudix",           "subtitle": tr("Roudix emblem"),
      "preview": "roudix-logo.png",   "preview_dir": FASTFETCH_DIR, "preview_contain": True},
+    {"id": "roudix-badge", "name": "Roudix Badge", "subtitle": tr("Roudix emblem in a hexagon"),
+     "preview": "roudix-badge.png", "preview_dir": FASTFETCH_DIR, "preview_contain": True},
+    {"id": "roudix-orbit", "name": "Roudix Orbit", "subtitle": tr("Roudix emblem with orbits"),
+     "preview": "roudix-orbit.png", "preview_dir": FASTFETCH_DIR, "preview_contain": True},
+    {"id": "roudix-outline", "name": "Roudix Outline", "subtitle": tr("Line-art Roudix emblem"),
+     "preview": "roudix-outline.png", "preview_dir": FASTFETCH_DIR, "preview_contain": True},
+    {"id": "roudix-pixel", "name": "Roudix Pixel", "subtitle": tr("Pixel-art Roudix emblem"),
+     "preview": "roudix-pixel.png", "preview_dir": FASTFETCH_DIR, "preview_contain": True},
+    {"id": "supernova", "name": "Supernova", "subtitle": tr("Roudix emblem with a shockwave"),
+     "preview": "supernova-logo.png", "preview_dir": FASTFETCH_DIR, "preview_contain": True},
     {"id": "panda-hoodie", "name": tr("Panda (hoodie)"),   "subtitle": tr("Red panda wearing the Roudix hoodie"),
      "preview": "panda-hoodie.png",  "preview_dir": FASTFETCH_DIR, "preview_contain": True},
     {"id": "panda-head",   "name": tr("Panda (head)"),     "subtitle": tr("Red panda, head only"),
@@ -2708,6 +2774,10 @@ class ChoiceRow(Adw.ComboRow):
 class RoudixSwitcherWindow(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app)
+        self._rebuilding = False        # a `nh os ...` run is in progress
+        self._rebuild_ok = False
+        self._rebuild_mode = "boot"
+        self._close_confirmed = False   # close guard already answered
         self.set_title(tr("Roudix — Customizer"))
         self.set_default_size(980, 720)
         self.set_size_request(360, 400)
@@ -2724,6 +2794,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         css_provider = Gtk.CssProvider()
         css_provider.load_from_data(
             b".roudix-content-bg { background-color: @window_bg_color; }"
+            b".roudix-flash { background-color: alpha(@accent_bg_color, 0.28); }"
         )
         Gtk.StyleContext.add_provider_for_display(
             Gdk.Display.get_default(),
@@ -2762,7 +2833,10 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.content_title = Adw.WindowTitle(title="", subtitle="")
         self._content_header.set_title_widget(self.content_title)
         content_toolbar.add_top_bar(self._content_header)
-        self._content_page = Adw.NavigationPage.new(content_toolbar, "")
+        # Toasts (short, non-blocking feedback) live on top of the page.
+        self.toast_overlay = Adw.ToastOverlay()
+        self.toast_overlay.set_child(content_toolbar)
+        self._content_page = Adw.NavigationPage.new(self.toast_overlay, "")
         self.split_view.set_content(self._content_page)
 
         # Intro text (shown at the top of the Desktop page).
@@ -2784,6 +2858,22 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         sidebar_header = Adw.HeaderBar()
         sidebar_header.set_title_widget(Adw.WindowTitle(title=tr("Roudix — Customizer"), subtitle=""))
         sidebar_toolbar.add_top_bar(sidebar_header)
+
+        # Search across every option of every page (Ctrl+F).
+        self._search_toggle = Gtk.ToggleButton(icon_name="system-search-symbolic")
+        self._search_toggle.set_tooltip_text(tr("Search options (Ctrl+F)"))
+        sidebar_header.pack_end(self._search_toggle)
+        self._search_entry = Gtk.SearchEntry()
+        self._search_entry.set_placeholder_text(tr("Search options…"))
+        self._search_entry.set_hexpand(True)
+        self._search_bar = Gtk.SearchBar()
+        self._search_bar.set_child(self._search_entry)
+        self._search_bar.connect_entry(self._search_entry)
+        self._search_toggle.bind_property(
+            "active", self._search_bar, "search-mode-enabled",
+            GObject.BindingFlags.BIDIRECTIONAL | GObject.BindingFlags.SYNC_CREATE,
+        )
+        sidebar_toolbar.add_top_bar(self._search_bar)
 
         self.category_list = Gtk.ListBox()
         self.category_list.set_selection_mode(Gtk.SelectionMode.SINGLE)
@@ -2839,7 +2929,10 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         sidebar_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         sidebar_scroll.set_vexpand(True)
         sidebar_scroll.set_child(self.category_list)
-        sidebar_toolbar.set_content(sidebar_scroll)
+        self._sidebar_stack = Gtk.Stack()
+        self._sidebar_stack.add_named(sidebar_scroll, "categories")
+        self._build_search_results()
+        sidebar_toolbar.set_content(self._sidebar_stack)
 
         # Only "Gaming" has a real notion of "N/M enabled" (packages that
         # get installed or not) — the other categories are exclusive
@@ -2943,6 +3036,16 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.scratchpad_row.set_visible(current_de in SCRATCHPAD_SUPPORTED_DE)
         desktop_page.append(self.scratchpad_row)
         self.scratchpad_note = _GroupNote(self.scratchpad_row)
+
+        # Roudix palette theme, GNOME and Cinnamon only.
+        self.theme_row, _th_row, self.theme_switch = _switch_row(
+            tr("Roudix theme"),
+            get_bool_option(ROUDIX_THEME_KEYS.get(current_de, ROUDIX_THEME_KEYS["gnome"]), True),
+        )
+        self.theme_row.set_description(GLib.markup_escape_text(
+            tr("Roudix colours for applications. On Cinnamon, also adds the Roudix panel themes.")))
+        self.theme_row.set_visible(current_de in ROUDIX_THEME_KEYS)
+        desktop_page.append(self.theme_row)
 
         # roudix.umbriel.effects — shader/animation setup, Umbriel only.
         self.umbriel_effects_selector = SelectorGroup(
@@ -3880,6 +3983,14 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             tr("Logo type"), FASTFETCH_LOGO_TYPES, "roudix.fastfetch.logo.type", "ascii")
         fastfetch_page.append(self.fastfetch_logo_type_selector)
 
+        self.fastfetch_random_toggles = host_filter_items(FASTFETCH_RANDOM_TOGGLES)
+        self.fastfetch_random_group = ToggleListGroup(
+            tr("Logo effects"), self.fastfetch_random_toggles,
+            {t["id"]: get_bool_option(t["key"], t["default"], path=t["file"])
+             for t in self.fastfetch_random_toggles},
+        )
+        fastfetch_page.append(self.fastfetch_random_group)
+
         self.fastfetch_ascii_selector = _ff_selector(
             tr("ASCII logo"), FASTFETCH_ASCII_LOGOS, "roudix.fastfetch.logo.ascii", "roudix")
         fastfetch_page.append(self.fastfetch_ascii_selector)
@@ -3900,6 +4011,9 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         ff_footer_switch = self.fastfetch_footer_group.switches.get("footer")
         if ff_footer_switch is not None:
             ff_footer_switch.connect("notify::active", lambda *_: self._update_fastfetch_visibility())
+        ff_random_switch = self.fastfetch_random_group.switches.get("fastfetchRandom")
+        if ff_random_switch is not None:
+            ff_random_switch.connect("notify::active", lambda *_: self._update_fastfetch_visibility())
         self.fastfetch_logo_type_selector.on_selected = lambda _id: self._update_fastfetch_visibility()
         self._update_fastfetch_visibility()
 
@@ -4175,6 +4289,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             ("tune",  self.tuning_items,        self.tuning_group,          lambda de: self._tuning_master_on()),
             ("spice", self.spicetify_toggles,   self.spicetify_group,       lambda de: self.music_player_selector.selected_id == "spotify"),
             ("ffmain", self.fastfetch_main_toggles,   self.fastfetch_main_group,   lambda de: True),
+            ("ffrand", self.fastfetch_random_toggles, self.fastfetch_random_group, lambda de: self._fastfetch_nix_on()),
             ("fffoot", self.fastfetch_footer_toggles, self.fastfetch_footer_group, lambda de: self._fastfetch_nix_on()),
             ("noct",  self.noctalia_toggles,    self.noctalia_toggle_group, lambda de: self._noctalia_relevant(de)),
         ]
@@ -4233,12 +4348,14 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.term_buf = self.term_view.get_buffer()
 
         # Text tags for coloured output
-        self.tag_section  = self.term_buf.create_tag("section",  foreground="#5e81ac", weight=Pango.Weight.BOLD)
-        self.tag_info     = self.term_buf.create_tag("info",     foreground="#c8c8c8")
-        self.tag_ok       = self.term_buf.create_tag("ok",       foreground="#a3be8c")
-        self.tag_error    = self.term_buf.create_tag("error",    foreground="#bf616a")
-        self.tag_warn     = self.term_buf.create_tag("warn",     foreground="#ebcb8b")
-        self.tag_dim      = self.term_buf.create_tag("dim",      foreground="#555555")
+        # Colours are set by _apply_term_colors() (they depend on light/dark).
+        self.tag_section  = self.term_buf.create_tag("section",  weight=Pango.Weight.BOLD)
+        self.tag_info     = self.term_buf.create_tag("info")
+        self.tag_ok       = self.term_buf.create_tag("ok")
+        self.tag_error    = self.term_buf.create_tag("error")
+        self.tag_warn     = self.term_buf.create_tag("warn")
+        self.tag_dim      = self.term_buf.create_tag("dim")
+        self._apply_term_colors(self.style_manager.get_dark())
 
         # Progress bar (thin, below the terminal)
         self.progress_bar = Gtk.ProgressBar()
@@ -4258,7 +4375,20 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.log_label.set_visible(False)
 
         term_scroll.set_child(self.term_view)
-        term_frame.set_child(term_scroll)
+        # Small "copy" button floating over the log (handy for bug reports).
+        term_overlay = Gtk.Overlay()
+        term_overlay.set_child(term_scroll)
+        copy_btn = Gtk.Button(icon_name="edit-copy-symbolic")
+        copy_btn.set_tooltip_text(tr("Copy log"))
+        copy_btn.add_css_class("flat")
+        copy_btn.add_css_class("circular")
+        copy_btn.set_halign(Gtk.Align.END)
+        copy_btn.set_valign(Gtk.Align.START)
+        copy_btn.set_margin_top(6)
+        copy_btn.set_margin_end(18)
+        copy_btn.connect("clicked", self._on_copy_log)
+        term_overlay.add_overlay(copy_btn)
+        term_frame.set_child(term_overlay)
 
         # Status bar under the page: only takes room while there is something
         # to show (terminal output, progress, result message).
@@ -4300,7 +4430,281 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.exit_btn.connect("clicked", lambda _: self.close())
         self.exit_btn.set_visible(False)
 
+        self.apply_btn.set_tooltip_text(tr("Apply & Rebuild (Ctrl+Enter)"))
+        self._install_shortcuts()
+        self.connect("close-request", self._on_close_request)
+
     # ── Helpers ───────────────────────────────────────────────────────────
+
+    # ── UX: toasts, terminal colours, shortcuts, search, close guard ──────
+
+    def _toast(self, text: str, timeout: int = 3):
+        toast = Adw.Toast.new(text)
+        toast.set_timeout(timeout)
+        self.toast_overlay.add_toast(toast)
+
+    def _apply_term_colors(self, dark: bool):
+        palette = TERM_COLORS["dark" if dark else "light"]
+        table = self.term_buf.get_tag_table()
+        for name, color in palette.items():
+            tag = table.lookup(name)
+            if tag is not None:
+                tag.set_property("foreground", color)
+
+    def _on_copy_log(self, _btn):
+        buf = self.term_buf
+        text = buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False)
+        self.get_clipboard().set(text)
+        self._toast(tr("Log copied to clipboard"))
+
+    def _install_shortcuts(self):
+        controller = Gtk.ShortcutController()
+        controller.set_scope(Gtk.ShortcutScope.GLOBAL)
+
+        def add(accel, callback):
+            controller.add_shortcut(Gtk.Shortcut.new(
+                Gtk.ShortcutTrigger.parse_string(accel),
+                Gtk.CallbackAction.new(lambda _w, _a, cb=callback: cb()),
+            ))
+
+        add("<Control>f", self._focus_search)
+        add("<Control>Return|<Control>KP_Enter", self._apply_shortcut)
+        add("<Control>q", lambda: (self.close(), True)[1])
+        self.add_controller(controller)
+
+    def _apply_shortcut(self):
+        if self.apply_btn.get_sensitive():
+            self.on_apply(self.apply_btn)
+        return True
+
+    # ── search across all options ─────────────────────────────────────────
+
+    def _build_search_results(self):
+        self._results_list = Gtk.ListBox()
+        self._results_list.set_selection_mode(Gtk.SelectionMode.NONE)
+        self._results_list.add_css_class("navigation-sidebar")
+        self._results_list.connect("row-activated", self._on_result_activated)
+
+        self._results_empty = Adw.StatusPage()
+        self._results_empty.set_icon_name("system-search-symbolic")
+        self._results_empty.set_title(tr("No results"))
+        self._results_empty.set_description(tr("Try a different word."))
+        self._results_empty.add_css_class("compact")
+        self._results_empty.set_visible(False)
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        box.append(self._results_list)
+        box.append(self._results_empty)
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scroll.set_vexpand(True)
+        scroll.set_child(box)
+        self._sidebar_stack.add_named(scroll, "results")
+
+        self._search_entry.connect("search-changed", self._on_search_changed)
+        self._search_entry.connect("activate", self._on_search_activate)
+        self._search_bar.connect("notify::search-mode-enabled", self._on_search_mode)
+        keys = Gtk.EventControllerKey()
+        keys.connect("key-pressed", self._on_search_key)
+        self._search_entry.add_controller(keys)
+
+    def _focus_search(self):
+        if self.split_view.get_collapsed():
+            self.split_view.set_show_content(False)
+        self._search_bar.set_search_mode(True)
+        self._search_entry.grab_focus()
+        return True
+
+    def _on_search_mode(self, bar, _param):
+        if not bar.get_search_mode():
+            self._search_entry.set_text("")
+            self._sidebar_stack.set_visible_child_name("categories")
+
+    def _on_search_key(self, _ctrl, keyval, _keycode, _state):
+        if keyval == Gdk.KEY_Down:
+            row = self._results_list.get_row_at_index(0)
+            if row is not None:
+                row.grab_focus()
+                return True
+        return False
+
+    def _on_search_activate(self, _entry):
+        row = self._results_list.get_row_at_index(0)
+        if row is not None:
+            self._on_result_activated(self._results_list, row)
+
+    def _collect_search_index(self) -> list:
+        """(category id, category name, title, subtitle, row widget) for every
+        option currently visible on every page. Rebuilt per query so that rows
+        shown/hidden by other switches (and the per-host filter) are honoured."""
+        entries = []
+        for cat_id, cat_row in self._category_rows.items():
+            if not cat_row.get_visible():
+                continue
+            page = self.content_stack.get_child_by_name(cat_id)
+            if page is None:
+                continue
+            for w in _iter_descendants(page):
+                if not isinstance(w, Adw.PreferencesRow):
+                    continue
+                title = _plain(w.get_title())
+                if not title:
+                    continue
+                p, shown = w, True
+                while p is not None and p is not page:
+                    if not p.get_visible():
+                        shown = False
+                        break
+                    p = p.get_parent()
+                if not shown:
+                    continue
+                get_sub = getattr(w, "get_subtitle", None)
+                subtitle = _plain(get_sub()) if get_sub else ""
+                entries.append((cat_id, cat_row.category_name, title, subtitle, w))
+        return entries
+
+    def _on_search_changed(self, entry):
+        query = _fold(entry.get_text().strip())
+        if not query:
+            self._sidebar_stack.set_visible_child_name("categories")
+            return
+        tokens = query.split()
+        scored = []
+        for order, (cat_id, cat_name, title, subtitle, widget) in enumerate(self._collect_search_index()):
+            in_title = _fold(title)
+            haystack = in_title + " " + _fold(subtitle) + " " + _fold(cat_name)
+            if all(t in haystack for t in tokens):
+                # title match > title+page match > subtitle-only match
+                with_page = in_title + " " + _fold(cat_name)
+                rank = (0 if all(t in in_title for t in tokens)
+                        else 1 if all(t in with_page for t in tokens) else 2)
+                scored.append((rank, order, cat_id, cat_name, title, widget))
+        scored.sort(key=lambda s: (s[0], s[1]))
+
+        child = self._results_list.get_first_child()
+        while child is not None:
+            nxt = child.get_next_sibling()
+            self._results_list.remove(child)
+            child = nxt
+        for _score, _order, cat_id, cat_name, title, widget in scored[:SEARCH_MAX_RESULTS]:
+            row = Gtk.ListBoxRow()
+            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+            box.set_margin_top(6)
+            box.set_margin_bottom(6)
+            box.set_margin_start(6)
+            box.set_margin_end(6)
+            name = Gtk.Label(label=title, xalign=0)
+            name.set_ellipsize(Pango.EllipsizeMode.END)
+            where = Gtk.Label(label=cat_name, xalign=0)
+            where.add_css_class("dim-label")
+            where.add_css_class("caption")
+            where.set_ellipsize(Pango.EllipsizeMode.END)
+            box.append(name)
+            box.append(where)
+            row.set_child(box)
+            row._target = (cat_id, widget)
+            self._results_list.append(row)
+        self._results_empty.set_visible(not scored)
+        self._sidebar_stack.set_visible_child_name("results")
+
+    def _on_result_activated(self, _listbox, row):
+        target = getattr(row, "_target", None)
+        if target is None:
+            return
+        cat_id, widget = target
+        self.category_list.select_row(self._category_rows[cat_id])
+        self.split_view.set_show_content(True)
+        # An option inside a collapsed expander must be revealed first.
+        p = widget.get_parent()
+        while p is not None:
+            if isinstance(p, Adw.ExpanderRow):
+                p.set_expanded(True)
+            p = p.get_parent()
+
+        def _reveal():
+            # Scroll first by hand: rows inside a disabled group can't take
+            # focus, so relying on focus-follows-scroll isn't enough.
+            pt = widget.translate_coordinates(self.content_scroll, 0, 0)
+            if pt is not None:
+                view_h = self.content_scroll.get_height()
+                if pt[1] < 0 or pt[1] + widget.get_height() > view_h:
+                    adj = self.content_scroll.get_vadjustment()
+                    adj.set_value(adj.get_value() + pt[1] - (view_h - widget.get_height()) / 2)
+            widget.grab_focus()
+            widget.add_css_class("roudix-flash")
+            GLib.timeout_add(1600, lambda: (widget.remove_css_class("roudix-flash"), False)[1])
+            return False
+        GLib.timeout_add(120, _reveal)
+
+    # ── close guard ───────────────────────────────────────────────────────
+
+    def _on_close_request(self, _win):
+        if self._close_confirmed:
+            return False
+
+        if self._rebuilding:
+            dialog = Adw.AlertDialog()
+            dialog.set_heading(tr("Rebuild in progress"))
+            dialog.set_body(tr("Closing this window now may interrupt the rebuild. "
+                               "It's safer to wait until it finishes."))
+            dialog.add_response("stay", tr("Keep Open"))
+            dialog.add_response("close", tr("Close Anyway"))
+            dialog.set_response_appearance("close", Adw.ResponseAppearance.DESTRUCTIVE)
+            dialog.set_default_response("stay")
+            dialog.set_close_response("stay")
+            dialog.connect("response", self._on_close_response)
+            dialog.present(self)
+            return True
+
+        try:
+            dirty = bool(self.on_apply(None, dry_run=True))
+        except Exception:
+            log.exception("Could not check for unapplied changes.")
+            dirty = False
+        if not dirty:
+            return False
+
+        dialog = Adw.AlertDialog()
+        dialog.set_heading(tr("Discard unapplied changes?"))
+        dialog.set_body(tr("You changed some options but haven't applied them yet."))
+        dialog.add_response("stay", tr("Keep Editing"))
+        dialog.add_response("discard", tr("Discard"))
+        dialog.add_response("apply", tr("Apply…"))
+        dialog.set_response_appearance("discard", Adw.ResponseAppearance.DESTRUCTIVE)
+        dialog.set_response_appearance("apply", Adw.ResponseAppearance.SUGGESTED)
+        dialog.set_default_response("apply")
+        dialog.set_close_response("stay")
+        dialog.connect("response", self._on_close_response)
+        dialog.present(self)
+        return True
+
+    def _on_close_response(self, _dialog, response):
+        if response in ("close", "discard"):
+            self._close_confirmed = True
+            self.close()
+        elif response == "apply":
+            self.on_apply(self.apply_btn)
+
+    # ── rebuild bookkeeping ───────────────────────────────────────────────
+
+    def _rebuild_finished(self):
+        """Runs on the main thread once the rebuild thread is done."""
+        self._rebuilding = False
+        # A rebuild takes minutes: if the user went elsewhere, tell them.
+        if not self.is_active():
+            if self._rebuild_ok:
+                note = Gio.Notification.new(tr("Rebuild finished"))
+                note.set_body(tr("Restart to apply your changes.")
+                              if self._rebuild_mode == "boot"
+                              else tr("Your changes are applied."))
+            else:
+                note = Gio.Notification.new(tr("Rebuild failed"))
+                note.set_body(tr("Open the app to see the log."))
+            note.set_default_action("app.present")
+            app = self.get_application()
+            if app is not None:
+                app.send_notification("rebuild-done", note)
+        return False
 
     def _term_append(self, text: str, tag_name: str = "info"):
         """Append a line to the integrated terminal (must be called from the main thread)."""
@@ -4390,6 +4794,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                 (self.shell_selector,  host_lists("roudix.desktop.shell")),
                 (self.scratchpad_row,  host_lists(*scratchpad_keys)),
                 (self.scratchpad_note, host_lists(*scratchpad_keys)),
+                (self.theme_row,       host_lists(*ROUDIX_THEME_KEYS.values())),
                 (self.latest_group,    host_lists(*latest_keys)),
                 (self.umbriel_effects_selector, host_lists("roudix.umbriel.effects")),
                 (self.umbriel_disabled_group,   host_lists("roudix.umbriel.disabledEffects")),
@@ -4828,8 +5233,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.fastfetch_footer_group.set_visible(on)
         self.fastfetch_footer_text_group.set_visible(on and self._fastfetch_footer_on())
         self.fastfetch_logo_type_selector.set_visible(on)
-        self.fastfetch_ascii_selector.set_visible(on and not png)
-        self.fastfetch_png_selector.set_visible(on and png)
+        random_sw = self.fastfetch_random_group.switches.get("fastfetchRandom")
+        random = random_sw is not None and random_sw.get_active()
+        self.fastfetch_random_group.set_visible(on)
+        self.fastfetch_ascii_selector.set_visible(on and not png and not random)
+        self.fastfetch_png_selector.set_visible(on and png and not random)
         self.fastfetch_protocol_selector.set_visible(on and png)
 
     def _update_plymouth_cascade(self):
@@ -4945,6 +5353,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             self.scratchpad_note.set_label(SCRATCHPAD_NOTE[new_de])
             self.scratchpad_switch.set_active(get_bool_option(scratchpad_option_key(new_de), False))
 
+        self.theme_row.set_visible(new_de in ROUDIX_THEME_KEYS
+                                   and host_lists(*ROUDIX_THEME_KEYS.values()))
+        if new_de in ROUDIX_THEME_KEYS:
+            self.theme_switch.set_active(get_bool_option(ROUDIX_THEME_KEYS[new_de], True))
+
         umbriel_on = new_de == "umbriel"
         self.umbriel_effects_selector.set_visible(umbriel_on)
         self.umbriel_disabled_group.set_visible(umbriel_on)
@@ -4974,6 +5387,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
     def on_theme_changed(self, style_manager, _param):
         dark = style_manager.get_dark()
         log.debug("Theme changed — dark: %s", dark)
+        self._apply_term_colors(dark)
         self.de_selector.update_icons(dark)
         self.shell_selector.update_icons(dark)
         self.integration_selector.update_icons(dark)
@@ -5000,7 +5414,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
     # ── Apply logic ───────────────────────────────────────────────────────
 
-    def on_apply(self, btn):
+    def on_apply(self, btn, dry_run=False):
         new_de    = self.de_selector.selected_id
         cur_de    = get_current_de()
         cur_shell = get_current_shell()
@@ -5049,6 +5463,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         cur_scratchpad = get_bool_option(scratchpad_key, False) if scratchpad_relevant else False
         new_scratchpad = self.scratchpad_switch.get_active() if scratchpad_relevant else cur_scratchpad
         scratchpad_changed = scratchpad_relevant and (new_scratchpad != cur_scratchpad)
+
+        theme_key = ROUDIX_THEME_KEYS.get(new_de)
+        cur_theme = get_bool_option(theme_key, True) if theme_key else True
+        new_theme = self.theme_switch.get_active() if theme_key else cur_theme
+        theme_changed = new_theme != cur_theme
 
         # roudix.desktop.latest.<id> — nixpkgs (false) or latest/flake (true)
         # for the compositor and for the shell being applied. The key follows
@@ -5232,7 +5651,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
 
         if not any([de_changed, shell_changed, integration_changed, editor_changed,
                     terminal_changed, browsers_changed, zen_changed, zen_variant_changed, sine_changed,
-                    zen_mods_changed, scratchpad_changed,
+                    zen_mods_changed, scratchpad_changed, theme_changed,
                     latest_de_changed, latest_shell_changed,
                     login_shell_changed, filemanager_changed, matrix_changed,
                     discord_changed, telegram_changed,
@@ -5245,11 +5664,15 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                     cc_master_changed, cc_changes, obs_plugins_changes, video_editor_changed,
                     extra_bool_changes, extra_sel_changes, extra_list_changes,
                     extra_text_changes]):
+            if dry_run:
+                return False
             log.info("No changes detected — nothing to do.")
-            self.status.set_markup(
-                tr("<span color='gray'>No changes detected — nothing to do.</span>")
-            )
+            self.status.set_markup("")
+            self._toast(tr("No changes to apply"))
             return
+
+        if dry_run:
+            return True   # only asked whether something is pending
 
         # Build a human-readable summary of what will change
         _en = tr("enabled")
@@ -5278,6 +5701,8 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             changes.append(f"{tr('Zen mods')}: <b>{', '.join(new_zen_mods) or _none}</b>")
         if scratchpad_changed:
             changes.append(f"{tr('Scratchpad apps')} ({SCRATCHPAD_DE_LABEL[new_de]}): <b>{_en if new_scratchpad else _dis}</b>")
+        if theme_changed:
+            changes.append(f"{tr('Roudix theme')}: <b>{_en if new_theme else _dis}</b>")
         _latest_txt = tr("latest version (flake)")
         _nixpkgs_txt = tr("nixpkgs version")
         if latest_de_changed:
@@ -5355,6 +5780,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             "sine_changed": sine_changed, "new_sine": new_sine,
             "zen_mods_changed": zen_mods_changed, "new_zen_mods": new_zen_mods, "zen_mods_key": zen_mods_key,
             "scratchpad_changed": scratchpad_changed, "new_scratchpad": new_scratchpad, "scratchpad_key": scratchpad_key,
+            "theme_changed": theme_changed, "new_theme": new_theme, "theme_key": theme_key,
             "latest_de_changed": latest_de_changed, "new_latest_de": new_latest_de, "latest_de_key": latest_de_key,
             "latest_shell_changed": latest_shell_changed, "new_latest_shell": new_latest_shell, "latest_shell_key": latest_shell_key,
             "login_shell_changed": login_shell_changed, "new_login_shell": new_login_shell,
@@ -5523,6 +5949,15 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             if result is not True:
                 self.status.set_markup(
                     tr("<span color='red'>Error writing scratchpad config: "
+                            "{markup_escape_text}</span>").format(markup_escape_text=GLib.markup_escape_text(result))
+                )
+                return
+
+        if pending["theme_changed"]:
+            result = set_bool_option(pending["theme_key"], pending["new_theme"])
+            if result is not True:
+                self.status.set_markup(
+                    tr("<span color='red'>Error writing theme config: "
                             "{markup_escape_text}</span>").format(markup_escape_text=GLib.markup_escape_text(result))
                 )
                 return
@@ -5784,6 +6219,9 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         GLib.idle_add(self._start_progress)
         self.apply_btn.set_sensitive(False)
         self.exit_btn.set_sensitive(False)
+        self._rebuilding = True
+        self._rebuild_ok = False
+        self._rebuild_mode = mode
 
         reset_log()
         log.info(
@@ -5895,6 +6333,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                 raise subprocess.CalledProcessError(proc.returncode, "nh")
 
             log.info("Rebuild completed successfully.")
+            self._rebuild_ok = True
             GLib.idle_add(self._term_append, "", "dim")
             if mode == "switch":
                 GLib.idle_add(self._term_append, tr("✓ Rebuild completed and applied to your running session."), "ok")
@@ -5933,6 +6372,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         finally:
             GLib.idle_add(self.apply_btn.set_sensitive, True)
             GLib.idle_add(self.exit_btn.set_sensitive, True)
+            GLib.idle_add(self._rebuild_finished)
 
 
 # ── Application ───────────────────────────────────────────────────────────────
@@ -5941,9 +6381,15 @@ class RoudixSwitcherApp(Adw.Application):
     def __init__(self):
         super().__init__(application_id="io.roudix.switcher")
         self.connect("activate", self.on_activate)
+        present = Gio.SimpleAction.new("present", None)
+        present.connect("activate", lambda *_: self.on_activate(self))
+        self.add_action(present)
 
     def on_activate(self, app):
-        win = RoudixSwitcherWindow(app)
+        # Launching the app again (or clicking its notification) brings the
+        # existing window forward instead of opening a second editor on the
+        # same local.nix.
+        win = self.props.active_window or RoudixSwitcherWindow(app)
         win.present()
 
 

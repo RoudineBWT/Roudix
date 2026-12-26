@@ -7,6 +7,7 @@
 , gobject-introspection
 , wrapGAppsHook4
 , gettext
+, iproute2
 }:
 
 let
@@ -14,7 +15,7 @@ let
 in
 stdenv.mkDerivation {
   pname = "roudix-firewall";
-  version = "1.0.0";
+  version = "1.1.0";
 
   # The whole directory: the app, its GTK-free core, po/ (compiled to .mo below).
   src = ./.;
@@ -83,6 +84,11 @@ stdenv.mkDerivation {
     done
 
     runHook postInstall
+  '';
+
+  # `ss` (iproute2) lists the services listening right now ("Services listening now").
+  preFixup = ''
+    gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ iproute2 ]})
   '';
 
   meta = {

@@ -17,6 +17,41 @@
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **Fastfetch · more presets and logos** · new `compact`, `specs`, `nix` and `bars` presets, five ASCII and four PNG variants of the Roudix emblem.
+- **Fastfetch · random logo** (opt-in) · `roudix.fastfetch.logo.random.enable` draws a new logo at each run; `logo.random.pool` limits the choice.
+- **Fastfetch · animated logo** · the planets of `roudix-orbit` move when fastfetch starts, until a key is pressed (`logo.animation.*`). With the PNG logo, kitty and ghostty 1.4+ play it without blocking the shell.
+- **Umbriel: Roudix Supernova effects** — `roudix.umbriel.effects = "roudix-supernova"` (or `"roudix-supernova-noctalia"`): star-blast window open, ember implosion close, shockwave workspace reveal, solar corona border, iris scratchpad, stardust pointer wake. Original shaders.
+- **Umbriel · liquid glass** (opt-in) · `roudix.umbriel.liquidGlass` puts a glass effect behind Noctalia's bar and panels.
+- **Roudix Config · private workspace** · a temporary workspace can be hidden from screenshots and screen sharing. New setting for the style of Umbriel's window switcher.
+- **Umbriel · title bars** (opt-in, Roudix Config → Title bar) · minimize, maximize and close buttons, coloured from the Noctalia palette. GTK apps get the same buttons; dialogs only get close. New "Darken unfocused windows" setting.
+- **Roudix Config · special workspaces** (Umbriel) · create scratchpads, or temporary workspaces that only exist while used, with shortcuts, an app that opens there, a command run when empty, tiling, sticky and more.
+- **Umbriel · native screenshots** · `Print` (region), `Shift+Print` (screen), `Ctrl+Print` (window). With Noctalia, `Ctrl+Shift+1/2/3` now use Umbriel's capture too. With DMS, `Alt+Tab` opens Umbriel's window switcher.
+- **Umbriel · scratchpad** · the generic one is now named `misc`. In hand-written binds, `scratchpad-toggle` becomes `scratchpad-toggle misc` (same for the other scratchpad actions).
+- **Roudix Config · shortcuts** · changing `Mod+Return`, `Mod+B` or `Mod+E` no longer conflicts with the repo's own binds at rebuild.
+- **`roudix-samba`** · a new window for Samba shares. Mount the shares of a NAS or another PC (on first access, read-only, guest or with credentials), find servers on the network and list their shares, and share your own folders. Settings go to the gitignored `hosts/<host>/samba.local.nix`; mount passwords stay in root-only files under `/etc/roudix-samba/`, never in the Nix store. Translated into every Roudix language, with a tile in Welcome. The installer and `roudix-transfer` carry `samba.local.nix` over, but not the passwords.
+- **Samba services** · `roudix.samba.server.enable` (Samba + `wsdd`) and `roudix.samba.discovery.enable` (Avahi), both off by default and switchable from `roudix-samba`. Mounting a share needs neither.
+- **GNOME and Cinnamon · Roudix palette** · `roudix.gnome.roudixTheme` and `roudix.desktop.cinnamon.roudixTheme` (on by default) recolour GTK and libadwaita apps; Cinnamon gets `Roudix` and `Roudix-Mint` themes.
+- **Fastfetch** · new layout presets (`minimal`, `tree`, `boxed` next to `roudix` and `panda-head`) and a NixOS logo in Roudix colours; the PNG logo width follows the preset.
+- **Roudix Config · other compositors** · set up Umbriel, Niri or MangoWC before switching to it (drop-down in the window, `--wm` in a terminal), including from the other desktops.
+- **Umbriel settings** · per-workspace tiling mode, skipping empty workspaces, direct keyboard layout keybinds, tab bar and backdrop blur options, window rules matching a workspace by name or position.
+- **Installer · manual partitioning** · partitions can now be formatted (ext4, btrfs, XFS, FAT32, swap) from the disk page.
+- **Website** · full-screen screenshot viewer with zoom.
+
+### 🔄 Changed
+
+- **Roudix Hardware** · Kernel Switcher, SCX Scheduler and Hardware Sync are now one app with a sidebar. The old commands still work and open the matching page.
+- **Roudix Firewall** · service names, port counts and warnings on rules, services listening right now, search, preview of the Nix file and log; a TCP and a UDP rule on the same ports show as one.
+- **Roudix Disks** · follows the Roudix accent colours and scrolls properly.
+- **Installer** · step bar adapted to existing NixOS installs (no Disk step), slightly larger window.
+
+### 🐛 Fixed
+
+- **Installer** · file dialogs did not open on the live ISO (the installer runs as root).
+- **Niri** · an empty keyboard variant is handled.
+- **Roudix Config** · screens are detected from the kernel, and screen settings already changed are no longer dropped on the next save.
+
 ---
 
 ## [2026.12.17] - 2026-12-17

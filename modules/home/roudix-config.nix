@@ -8,10 +8,10 @@ in
 {
   options.roudix.configApp.enable = mkOption {
     type = types.bool;
-    # The app configures the compositor selected by roudix.desktop.type and only
-    # knows the ones listed here; on GNOME / KDE / Cinnamon / COSMIC it would just say
-    # "non disponible", so it isn't installed there by default.
-    default = builtins.elem osConfig.roudix.desktop.type [ "umbriel" "niri" "mangowc" ];
+    # Installed on every desktop: from GNOME, KDE… the app can set up Umbriel,
+    # Niri or MangoWC before switching. Not on X11-only machines (old GPU),
+    # where those compositors aren't available.
+    default = !osConfig.roudix.desktop.x11Only;
     description = ''
       Installe Roudix Config (GUI `roudix-config`, version terminal
       `roudix-config-tui`) : une interface pour ajouter des règles de fenêtres,

@@ -21,6 +21,11 @@ msgid "Borders, corners, blur and shadows of your windows."
 msgstr "आपकी विंडो के बॉर्डर, कोने, ब्लर और शैडो।"
 
 #: roudix-config-gui.py
+msgid ""
+"Minimize, maximize and close buttons. Tiled windows have no minimize button."
+msgstr "छोटा, बड़ा और बंद बटन। टाइल विंडो में छोटा करने का बटन नहीं होता।"
+
+#: roudix-config-gui.py
 msgid "How windows are placed and sized on screen."
 msgstr "स्क्रीन पर विंडो कैसे रखी और आकार दी जाती हैं।"
 
@@ -63,6 +68,42 @@ msgstr "स्थिर"
 #: roudix-config-gui.py roudix_config_core.py
 msgid "Off"
 msgstr "बंद"
+
+#: roudix-config-gui.py
+msgid "Carousel"
+msgstr "कैरोसेल"
+
+#: roudix-config-gui.py
+msgid "Compact"
+msgstr "सघन"
+
+#: roudix-config-gui.py
+msgid "Grid"
+msgstr "ग्रिड"
+
+#: roudix-config-gui.py
+msgid "Icons"
+msgstr "आइकन"
+
+#: roudix-config-gui.py
+msgid "If the app asks"
+msgstr "अगर ऐप माँगे"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "On"
+msgstr "चालू"
+
+#: roudix-config-gui.py
+msgid "Center"
+msgstr "बीच में"
+
+#: roudix-config-gui.py
+msgid "Left"
+msgstr "बाएँ"
+
+#: roudix-config-gui.py
+msgid "Right"
+msgstr "दाएँ"
 
 #: roudix-config-gui.py
 msgid "Dwindle"
@@ -212,6 +253,86 @@ msgstr "स्क्रीनशॉट और रिकॉर्डिंग"
 msgid "Opacity: a number between 0 and 1"
 msgstr "अपारदर्शिता: 0 और 1 के बीच की संख्या"
 
+#: roudix-config-gui.py roudix-config.py
+msgid "Special workspace"
+msgstr "विशेष वर्कस्पेस"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Scratchpad (opens on top)"
+msgstr "Scratchpad (ऊपर खुलता है)"
+
+#: roudix-config-gui.py roudix-config.py roudix_config_core.py
+msgid "Temporary workspace"
+msgstr "अस्थायी वर्कस्पेस"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Type"
+msgstr "प्रकार"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Shortcuts"
+msgstr "शॉर्टकट"
+
+#: roudix-config-gui.py
+msgid "e.g. Mod+Y. “Send” moves the focused window there."
+msgstr "उदा. Mod+Y। “भेजें” सक्रिय विंडो को वहाँ ले जाता है।"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Name"
+msgstr "नाम"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Show / hide shortcut"
+msgstr "दिखाएँ / छिपाएँ शॉर्टकट"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Send window shortcut (optional)"
+msgstr "विंडो भेजने का शॉर्टकट (वैकल्पिक)"
+
+#: roudix-config-gui.py
+msgid "Both are optional"
+msgstr "दोनों वैकल्पिक हैं"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Command run when empty"
+msgstr "खाली होने पर चलने वाली कमांड"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows that always open here (app_id)"
+msgstr "हमेशा यहाँ खुलने वाली विंडो (app_id)"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Their size in % of the screen (optional)"
+msgstr "स्क्रीन के % में आकार (वैकल्पिक)"
+
+#: roudix-config-gui.py
+msgid "Behaviour"
+msgstr "व्यवहार"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Default"
+msgstr "डिफ़ॉल्ट"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Window layout"
+msgstr "विंडो लेआउट"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Stays visible when switching workspace"
+msgstr "वर्कस्पेस बदलने पर भी दिखता रहे"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows behind stay clickable"
+msgstr "पीछे की विंडो क्लिक करने योग्य रहें"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Hide when its last window closes"
+msgstr "आखिरी विंडो बंद होने पर छिपाएँ"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Hidden from screenshots and recordings"
+msgstr "स्क्रीनशॉट और रिकॉर्डिंग से छिपा"
+
 #: roudix-config-gui.py
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
@@ -268,10 +389,6 @@ msgstr "छवि को क्षैतिज रूप से उलटता 
 msgid "Fullscreen only"
 msgstr "केवल फ़ुलस्क्रीन में"
 
-#: roudix-config-gui.py roudix_config_core.py
-msgid "On"
-msgstr "चालू"
-
 #: roudix-config-gui.py roudix-config.py
 msgid "Variable refresh rate"
 msgstr "वेरिएबल रिफ़्रेश रेट (VRR)"
@@ -308,12 +425,29 @@ msgid "This screen's workspace names"
 msgstr "इस स्क्रीन के workspace नाम"
 
 #: roudix-config-gui.py
+msgid "Workspace tiling"
+msgstr "Workspace टाइलिंग"
+
+#: roudix-config-gui.py
+msgid ""
+"Tiling mode of each workspace on this screen. A workspace keeps the mode "
+"chosen here until you change it again."
+msgstr ""
+"इस स्क्रीन के हर workspace का टाइलिंग मोड। workspace यहाँ चुना गया मोड तब तक रखता "
+"है जब तक आप उसे फिर से नहीं बदलते।"
+
+#: roudix-config-gui.py
 msgid "Restore this screen's default values"
 msgstr "इस स्क्रीन के डिफ़ॉल्ट मान बहाल करें"
 
 #: roudix-config-gui.py
-msgid "Default"
-msgstr "डिफ़ॉल्ट"
+msgid "Master"
+msgstr "Master"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "Workspace {i}"
+msgstr "Workspace {i}"
 
 #: roudix-config-gui.py
 msgid ""
@@ -379,8 +513,12 @@ msgid "Screens"
 msgstr "स्क्रीन"
 
 #: roudix-config-gui.py roudix-config.py
-msgid "Shortcuts"
-msgstr "शॉर्टकट"
+msgid "Special workspaces"
+msgstr "विशेष वर्कस्पेस"
+
+#: roudix-config-gui.py
+msgid "Scratchpads, or workspaces that only exist while you use them."
+msgstr "Scratchpads, या वर्कस्पेस जो उपयोग के समय ही रहते हैं।"
 
 #: roudix-config-gui.py
 msgid "Changes saved. Rebuild to apply them."
@@ -405,6 +543,11 @@ msgstr "इस पेज पर आपके बदलाव रद्द कर
 #: roudix-config-gui.py
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "टर्मिनल में `nh os switch` चलाता है (आपके बदलाव लागू करता है)"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "आप {t} पर हैं: ये सेटिंग्स {wm} पर जाने के बाद लागू होंगी।"
 
 #: roudix-config-gui.py roudix-config.py
 msgid "Settings"
@@ -579,6 +722,18 @@ msgstr "+ बटन से एक जोड़ें"
 msgid "  ·  title: {m}"
 msgstr "  ·  शीर्षक: {m}"
 
+#: roudix-config-gui.py
+msgid "No special workspace"
+msgstr "कोई विशेष वर्कस्पेस नहीं"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Saved — rebuild required."
+msgstr "सहेजा गया — rebuild आवश्यक।"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Deleted — rebuild required."
+msgstr "हटाया गया — rebuild आवश्यक।"
+
 #: roudix-config-gui.py roudix-config.py
 msgid "Shortcuts reset — rebuild required."
 msgstr "शॉर्टकट रीसेट हुए — rebuild आवश्यक है।"
@@ -615,9 +770,29 @@ msgid "{key} deleted — rebuild required."
 msgstr "{key} हटाया गया — rebuild आवश्यक है।"
 
 #: roudix-config-gui.py
+msgid "Couldn't load this compositor"
+msgstr "यह कंपोज़िटर लोड नहीं हो सका"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Loading the configuration, please wait…"
+msgstr "कॉन्फ़िगरेशन लोड हो रहा है, कृपया प्रतीक्षा करें…"
+
+#: roudix-config-gui.py
 #, python-brace-format
 msgid "Couldn't prepare {custom_name}: {e}"
 msgstr "{custom_name} तैयार नहीं किया जा सका: {e}"
+
+#: roudix-config-gui.py
+msgid "Which compositor do you want to set up?"
+msgstr "आप कौन-सा कंपोज़िटर कॉन्फ़िगर करना चाहते हैं?"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"Your current desktop stays {t}. Your changes will apply when you switch to "
+"the compositor you pick."
+msgstr ""
+"आपका मौजूदा डेस्कटॉप {t} ही रहेगा। चुने हुए कंपोज़िटर पर जाने के बाद बदलाव लागू होंगे।"
 
 #: roudix-config-gui.py
 msgid "Not available"
@@ -958,6 +1133,14 @@ msgid "only create the -custom.nix file, then exit"
 msgstr "केवल -custom.nix फ़ाइल बनाता है, फिर बाहर निकलता है"
 
 #: roudix-config.py
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "इस कंपोज़िटर को कॉन्फ़िगर करें, भले ही यह सक्रिय न हो"
+
+#: roudix-config.py
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "--wm से कंपोज़िटर चुनें (umbriel, niri या mangowc)।"
+
+#: roudix-config.py
 msgid "Nothing to do."
 msgstr "करने के लिए कुछ नहीं।"
 
@@ -1192,6 +1375,10 @@ msgstr "फ़्लोटिंग विंडो को चिपकने �
 #: roudix_config_backends.py
 msgid "Appearance"
 msgstr "रूप-रंग"
+
+#: roudix_config_backends.py
+msgid "Title bar"
+msgstr "टाइटल बार"
 
 #: roudix_config_backends.py
 msgid "Layout"
@@ -1660,12 +1847,32 @@ msgid "Window shadows"
 msgstr "विंडो की छायाएँ"
 
 #: roudix_config_backends.py
+msgid "Title bar with window buttons"
+msgstr "विंडो बटन वाला टाइटल बार"
+
+#: roudix_config_backends.py
 msgid "Prefer server-side decorations"
 msgstr "सर्वर-साइड डेकोरेशन को प्राथमिकता दें"
 
 #: roudix_config_backends.py
+msgid "Button side"
+msgstr "बटन की तरफ़"
+
+#: roudix_config_backends.py
+msgid "Title position"
+msgstr "शीर्षक की स्थिति"
+
+#: roudix_config_backends.py
+msgid "Title bar height (px)"
+msgstr "टाइटल बार ऊँचाई (px)"
+
+#: roudix_config_backends.py
 msgid "Title bar button symbols"
 msgstr "टाइटल बार बटन के प्रतीक"
+
+#: roudix_config_backends.py
+msgid "Coloured button backgrounds"
+msgstr "रंगीन बटन पृष्ठभूमि"
 
 #: roudix_config_backends.py
 msgid "Default layout"
@@ -1682,6 +1889,10 @@ msgstr "कॉलम की डिफ़ॉल्ट चौड़ाई"
 #: roudix_config_backends.py
 msgid "Master area width"
 msgstr "मुख्य क्षेत्र की चौड़ाई (master)"
+
+#: roudix_config_backends.py
+msgid "Darken unfocused windows"
+msgstr "निष्क्रिय विंडो को गहरा करें"
 
 #: roudix_config_backends.py
 msgid "Fade window opacity and blur on focus change"
@@ -1718,6 +1929,10 @@ msgstr "कर्सर थीम"
 #: roudix_config_backends.py
 msgid "Focus windows that ask for attention"
 msgstr "ध्यान माँगने वाली विंडो को फ़ोकस दें"
+
+#: roudix_config_backends.py
+msgid "Umbriel window switcher style"
+msgstr "Umbriel विंडो स्विचर की शैली"
 
 #: roudix_config_backends.py
 msgid "Workspace back-and-forth"
@@ -1994,25 +2209,46 @@ msgid "choose at least one setting"
 msgstr "कम से कम एक सेटिंग चुनें"
 
 #: roudix_config_core.py
-#, python-brace-format
-msgid ""
-"Roudix Config isn't available on {t}: use its native settings (System "
-"Settings)."
-msgstr ""
-"Roudix Config {t} पर उपलब्ध नहीं है: उसकी अपनी सेटिंग्स (सिस्टम सेटिंग्स) इस्तेमाल करें।"
-
-#: roudix_config_core.py
-#, python-brace-format
-msgid "Roudix Config doesn't support {t} yet (for now: {join})."
-msgstr "Roudix Config अभी {t} का समर्थन नहीं करता (फ़िलहाल: {join})।"
-
-#: roudix_config_core.py
 msgid ""
 "Can't determine the desktop (roudix.desktop.type). Rebuild so that ~/.local/"
 "share/roudix/desktop-type gets created."
 msgstr ""
-"डेस्कटॉप का पता नहीं लगाया जा सकता (roudix.desktop.type)। rebuild करें ताकि ~/."
-"local/share/roudix/desktop-type बन जाए।"
+"डेस्कटॉप का पता नहीं लगाया जा सकता (roudix.desktop.type)। rebuild करें ताकि "
+"~/.local/share/roudix/desktop-type बन जाए।"
+
+#: roudix_config_core.py
+msgid "Name: letters, digits, - and _ only"
+msgstr "नाम: केवल अक्षर, अंक, - और _"
+
+#: roudix_config_core.py
+msgid "This name is already taken"
+msgstr "यह नाम पहले से लिया गया है"
+
+#: roudix_config_core.py
+msgid "The name cannot be only digits"
+msgstr "नाम केवल अंकों का नहीं हो सकता"
+
+#: roudix_config_core.py
+msgid "A show / hide shortcut is required"
+msgstr "दिखाएँ / छिपाएँ शॉर्टकट आवश्यक है"
+
+#: roudix_config_core.py
+msgid "The two shortcuts must be different"
+msgstr "दोनों शॉर्टकट अलग होने चाहिए"
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "{key} is already used by: {action}"
+msgstr "{key} पहले से इसमें उपयोग है: {action}"
+
+#: roudix_config_core.py
+msgid "Size: a percentage between 20 and 100"
+msgstr "आकार: 20 से 100 के बीच प्रतिशत"
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "send: {key}"
+msgstr "भेजें: {key}"
 
 #: roudix_config_core.py
 #, python-brace-format
@@ -2050,6 +2286,17 @@ msgstr "मान्य Nix सिंटैक्स"
 #: roudix_config_core.py
 msgid "syntax error"
 msgstr "सिंटैक्स त्रुटि"
+
+#, python-brace-format
+#~ msgid ""
+#~ "Roudix Config isn't available on {t}: use its native settings (System "
+#~ "Settings)."
+#~ msgstr ""
+#~ "Roudix Config {t} पर उपलब्ध नहीं है: उसकी अपनी सेटिंग्स (सिस्टम सेटिंग्स) इस्तेमाल करें।"
+
+#, python-brace-format
+#~ msgid "Roudix Config doesn't support {t} yet (for now: {join})."
+#~ msgstr "Roudix Config अभी {t} का समर्थन नहीं करता (फ़िलहाल: {join})।"
 
 #~ msgid ""
 #~ "The most common settings. A value you changed is marked ✎ (↶ to restore "

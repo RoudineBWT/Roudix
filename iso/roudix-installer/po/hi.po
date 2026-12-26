@@ -962,7 +962,7 @@ msgid "Unknown disk"
 msgstr "अज्ञात डिस्क"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/summary_rows.py
-#: src/roudix_installer/tui.py
+#: src/roudix_installer/tui.py src/roudix_installer/ui_helpers.py
 msgid "Disk"
 msgstr "डिस्क"
 
@@ -999,6 +999,7 @@ msgid "Manual (partition it yourself)"
 msgstr "मैनुअल (पार्टिशन खुद बनाएँ)"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/pages/options.py
+#: src/roudix_installer/pages/summary.py src/roudix_installer/ui_helpers.py
 msgid "Options"
 msgstr "विकल्प"
 
@@ -1079,12 +1080,23 @@ msgid "If you already partitioned it yourself (fdisk, cfdisk…) in a terminal"
 msgstr "यदि आप टर्मिनल में (fdisk, cfdisk…) खुद पार्टिशन कर चुके हैं"
 
 #: src/roudix_installer/pages/disk.py
+msgid ""
+"Formatted partitions will be erased. Partitions left on “Skip” are never "
+"touched."
+msgstr "फ़ॉर्मैट किए गए विभाजन मिटा दिए जाएँगे। “छोड़ें” पर रखे गए विभाजनों को कभी नहीं छुआ जाता।"
+
+#: src/roudix_installer/pages/disk.py
 msgid "Assign mountpoints"
 msgstr "माउंट पॉइंट असाइन करें"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Once partitioning is done, assign each partition to a mountpoint."
 msgstr "पार्टिशनिंग पूरी होने के बाद, हर पार्टिशन को एक माउंट पॉइंट असाइन करें।"
+
+#: src/roudix_installer/pages/disk.py src/roudix_installer/runner.py
+#: src/roudix_installer/tui.py
+msgid "No partition assigned to / — cannot continue"
+msgstr "/ को कोई पार्टिशन असाइन नहीं किया गया — आगे नहीं बढ़ सकते"
 
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid ""
@@ -1105,6 +1117,18 @@ msgstr "चुनें"
 #: src/roudix_installer/pages/disk.py src/roudix_installer/tui.py
 msgid "Select a disko.nix"
 msgstr "एक disko.nix चुनें"
+
+#: src/roudix_installer/pages/disk.py
+msgid "Unallocated"
+msgstr "अआवंटित"
+
+#: src/roudix_installer/pages/disk.py
+msgid "used"
+msgstr "उपयोग में"
+
+#: src/roudix_installer/pages/disk.py
+msgid "Format"
+msgstr "फ़ॉर्मैट करें"
 
 #: src/roudix_installer/pages/import_group.py
 msgid "invalid repository URL"
@@ -1274,6 +1298,20 @@ msgstr "Roudix बैकअप (.tar.gz, .zip)"
 msgid "User"
 msgstr "उपयोगकर्ता"
 
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
+msgid "Hardware"
+msgstr "हार्डवेयर"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
+msgid "Desktop"
+msgstr "डेस्कटॉप"
+
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+msgid "System"
+msgstr "सिस्टम"
+
 #: src/roudix_installer/pages/options.py src/roudix_installer/tui.py
 msgid "Username"
 msgstr "उपयोगकर्ता नाम"
@@ -1291,11 +1329,6 @@ msgstr "पासवर्ड की पुष्टि करें"
 #, python-brace-format
 msgid "Answers pre-filled with the “{hostname}” profile's values."
 msgstr "उत्तर “{hostname}” प्रोफ़ाइल के मानों से पहले से भरे गए हैं।"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-#: src/roudix_installer/summary_rows.py
-msgid "Hardware"
-msgstr "हार्डवेयर"
 
 #: src/roudix_installer/pages/options.py
 msgid "GPU"
@@ -1428,11 +1461,6 @@ msgid "Sine mods (comma-separated)"
 msgstr "Sine मॉड (कॉमा से अलग करें)"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-#: src/roudix_installer/summary_rows.py
-msgid "Desktop"
-msgstr "डेस्कटॉप"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Compositor / desktop"
 msgstr "कंपोज़िटर / डेस्कटॉप"
 
@@ -1475,10 +1503,6 @@ msgstr "कोड एडिटर"
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Keyring / xdg-desktop-portal"
 msgstr "कीरिंग / xdg-desktop-portal"
-
-#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
-msgid "System"
-msgstr "सिस्टम"
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 msgid "Installing inside a VM"
@@ -1949,6 +1973,7 @@ msgid "Passwords don't match."
 msgstr "पासवर्ड मेल नहीं खाते।"
 
 #: src/roudix_installer/pages/progress.py src/roudix_installer/tui.py
+#: src/roudix_installer/ui_helpers.py
 msgid "Installation"
 msgstr "इंस्टॉलेशन"
 
@@ -1980,7 +2005,7 @@ msgstr "सारांश पर वापस जाएँ"
 msgid "Rebooting…"
 msgstr "रीबूट हो रहा है…"
 
-#: src/roudix_installer/pages/summary.py
+#: src/roudix_installer/pages/summary.py src/roudix_installer/ui_helpers.py
 msgid "Summary"
 msgstr "सारांश"
 
@@ -2219,9 +2244,10 @@ msgstr "डिस्क का पार्टिशन हो रहा है�
 msgid "Mounting partitions…"
 msgstr "पार्टिशन माउंट हो रहे हैं…"
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
-msgid "No partition assigned to / — cannot continue"
-msgstr "/ को कोई पार्टिशन असाइन नहीं किया गया — आगे नहीं बढ़ सकते"
+#: src/roudix_installer/runner.py
+#, python-brace-format
+msgid "Formatting {dev} as {fs}…"
+msgstr "{dev} को {fs} के रूप में फ़ॉर्मैट किया जा रहा है…"
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2462,6 +2488,10 @@ msgstr "मिटाई जाएगी"
 #: src/roudix_installer/summary_rows.py
 msgid "custom disko"
 msgstr "कस्टम disko"
+
+#: src/roudix_installer/summary_rows.py
+msgid "format"
+msgstr "फ़ॉर्मैट करें"
 
 #: src/roudix_installer/summary_rows.py
 msgid "no partition assigned"

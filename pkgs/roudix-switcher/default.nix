@@ -45,6 +45,7 @@ pkgs.stdenv.mkDerivation {
     # Install the Python script
     cp roudix-switcher.py $out/bin/roudix-switcher
     chmod +x $out/bin/roudix-switcher
+    install -Dm644 ${../roudix-common/roudix_common.py} $out/lib/roudix-switcher/roudix_common.py
     patchShebangs $out/bin/roudix-switcher
     # Install the custom icons folders
     cp -r icons $out/share/roudix-switcher/

@@ -18,6 +18,7 @@ import json
 import os
 import re
 import socket
+import subprocess
 import tempfile
 from dataclasses import dataclass, field
 
@@ -293,7 +294,30 @@ def _parse_nix(content: str, names: dict[tuple, str]) -> Config:
                               if valid_interface(i)]
     # drop anything out of range rather than failing on a hand-edited file
     cfg.rules = [r for r in cfg.rules if all(1 <= a <= b <= 65535 for a, b in r.spec)]
+    cfg.rules = _merge_twins(cfg.rules)
     return cfg
+
+
+def _merge_twins(rules: list[Rule]) -> list[Rule]:
+    """A TCP rule and a UDP rule on the same ports read back from the Nix are one
+    "both" rule in the app (that is how a TCP+UDP rule is written out)."""
+    out: list[Rule] = []
+    udp_by_spec = {tuple(r.spec): r for r in rules if r.proto == "udp"}
+    merged: set[tuple] = set()
+    for r in rules:
+        k = tuple(r.spec)
+        if r.proto == "tcp" and k in udp_by_spec:
+            twin = udp_by_spec[k]
+            name = r.name if not r.name.startswith("TCP ") else twin.name
+            if name.startswith("UDP "):
+                name = name.replace("UDP ", "TCP+UDP ", 1)
+            out.append(Rule(name, "both", list(r.spec)))
+            merged.add(k)
+        elif r.proto == "udp" and k in merged:
+            continue
+        else:
+            out.append(r)
+    return out
 
 
 def parse(content: str) -> Config:
@@ -321,6 +345,137 @@ def parse(content: str) -> Config:
         except (KeyError, TypeError, ValueError):
             names = {}
     return _parse_nix(content, names)
+
+
+# ── Helpers for the GUI (all GTK-free, all testable) ──────────────────────────
+
+WIDE_RANGE = 1000            # a range this big is worth a second look
+RISKY_PORTS = {              # port -> short reason shown as a hint (translated by the GUI)
+    23: tr_noop("Telnet sends everything unencrypted."),
+    135: tr_noop("Windows RPC: a frequent target of attacks."),
+    139: tr_noop("Samba / NetBIOS: only open it on a network you trust."),
+    445: tr_noop("Samba / SMB: only open it on a network you trust."),
+    3389: tr_noop("Remote Desktop: a frequent target of attacks."),
+    5900: tr_noop("VNC is often unencrypted or weakly protected."),
+}
+
+
+def port_count(spec: PortSpec) -> int:
+    return sum(b - a + 1 for a, b in spec)
+
+
+def service_name(port: int, proto: str = "tcp") -> str:
+    """Name of a well-known port from /etc/services ('' if unknown)."""
+    try:
+        return socket.getservbyport(port, "udp" if proto == "udp" else "tcp")
+    except (OSError, OverflowError):
+        return ""
+
+
+def rule_warnings(proto: str, spec: PortSpec) -> list[str]:
+    """Untranslated hints about a rule that is legal but probably too open.
+    Returned strings are keys for the GUI's tr(); {n} / {ports} are filled by it."""
+    out: list[str] = []
+    n = port_count(spec)
+    if n >= 60000:
+        return ["ALL"]          # says it all: no point listing each risky port
+    if n >= WIDE_RANGE:
+        out.append("WIDE")
+    risky = sorted(p for a, b in spec for p in RISKY_PORTS if a <= p <= b)
+    out += [f"RISKY:{p}" for p in risky]
+    return out
+
+
+def covered_by(rule: Rule, others: list[Rule]) -> Rule | None:
+    """Another enabled rule that already opens everything `rule` opens, or None."""
+    def protos(r: Rule) -> set[str]:
+        return {"tcp", "udp"} if r.proto == "both" else {r.proto}
+
+    for o in others:
+        if o is rule or not o.enabled or not protos(rule) <= protos(o):
+            continue
+        if all(any(oa <= a and b <= ob for oa, ob in o.spec) for a, b in rule.spec):
+            return o
+    return None
+
+
+def summary(cfg: Config) -> tuple[int, int]:
+    """(ports open, trusted interfaces) as actually emitted (disabled rules excluded)."""
+    opened: set[tuple[str, int]] = set()
+    for r in cfg.rules:
+        if not r.enabled:
+            continue
+        for proto in (("tcp", "udp") if r.proto == "both" else (r.proto,)):
+            for a, b in r.spec:
+                opened.update((proto, p) for p in range(a, b + 1))
+    return len({p for _proto, p in opened}), len(cfg.trusted_interfaces)
+
+
+def network_interfaces() -> list[str]:
+    """Virtual interfaces that exist on this machine (docker0, virbr0, tailscale0…).
+
+    Physical NICs (wlan0, enp3s0: they have a /sys/class/net/<n>/device link) are left
+    out on purpose: trusting one would open the machine to its whole network. Per-container
+    veth* devices are noise, so they are skipped too."""
+    try:
+        names = sorted(os.listdir("/sys/class/net"))
+    except OSError:
+        return []
+    return [n for n in names
+            if n != "lo" and not n.startswith("veth") and valid_interface(n)
+            and not os.path.exists(f"/sys/class/net/{n}/device")]
+
+
+@dataclass
+class Listener:
+    proto: str       # "tcp" | "udp"
+    port: int
+    address: str
+    process: str = ""
+
+    def key(self) -> tuple:
+        return (self.proto, ((self.port, self.port),))
+
+
+def parse_ss(text: str) -> list[Listener]:
+    """Parse `ss -H -tulnp`; keeps what is reachable from outside (not 127.x / ::1)."""
+    seen: dict[tuple[str, int], Listener] = {}
+    for line in text.splitlines():
+        cols = line.split()
+        if len(cols) < 5 or cols[0] not in ("tcp", "udp"):
+            continue
+        local = cols[4]
+        addr, _, port = local.rpartition(":")
+        addr = addr.strip("[]")
+        if not port.isdigit() or addr.startswith("127.") or addr in ("::1",):
+            continue
+        # '%lo' / '%eth0' scope suffixes: the socket is bound to one interface
+        if "%" in addr:
+            addr = addr.split("%")[0] or addr
+        m = re.search(r'users:\(\("([^"]+)"', line)
+        key = (cols[0], int(port))
+        if key not in seen:
+            seen[key] = Listener(cols[0], int(port), addr, m.group(1) if m else "")
+    return sorted(seen.values(), key=lambda l: (l.port, l.proto))
+
+
+def listening_ports() -> list[Listener]:
+    """Services listening on this machine right now ([] if `ss` is not available)."""
+    try:
+        res = subprocess.run(["ss", "-H", "-tulnp"], capture_output=True, text=True, timeout=5)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    return parse_ss(res.stdout)
+
+
+def is_allowed(cfg: Config, proto: str, port: int) -> bool:
+    return any(r.enabled and r.proto in (proto, "both") and any(a <= port <= b for a, b in r.spec)
+               for r in cfg.rules)
+
+
+def nix_preview(cfg: Config) -> str:
+    """The file exactly as save() would write it (raises FirewallError if invalid)."""
+    return generate(cfg)
 
 
 # ── Disk ──────────────────────────────────────────────────────────────────────

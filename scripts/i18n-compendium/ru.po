@@ -2306,3 +2306,183 @@ msgstr "Центрировать одиночную колонку"
 
 msgid "Touchpad speed"
 msgstr "Скорость тачпада"
+
+msgid "Search options (Ctrl+F)"
+msgstr "Поиск параметров (Ctrl+F)"
+
+msgid "Search options…"
+msgstr "Поиск параметров…"
+
+msgid "No results"
+msgstr "Ничего не найдено"
+
+msgid "Try a different word."
+msgstr "Попробуйте другое слово."
+
+msgid "Apply & Rebuild (Ctrl+Enter)"
+msgstr "Применить и пересобрать (Ctrl+Enter)"
+
+msgid "No changes to apply"
+msgstr "Нет изменений для применения"
+
+msgid "Copy log"
+msgstr "Копировать журнал"
+
+msgid "Log copied to clipboard"
+msgstr "Журнал скопирован в буфер обмена"
+
+msgid "Rebuild in progress"
+msgstr "Идёт пересборка"
+
+msgid "Closing this window now may interrupt the rebuild. It's safer to wait until it finishes."
+msgstr "Закрытие окна сейчас может прервать пересборку. Безопаснее дождаться её завершения."
+
+msgid "Keep Open"
+msgstr "Оставить открытым"
+
+msgid "Close Anyway"
+msgstr "Всё равно закрыть"
+
+msgid "Discard unapplied changes?"
+msgstr "Отбросить неприменённые изменения?"
+
+msgid "You changed some options but haven't applied them yet."
+msgstr "Вы изменили некоторые параметры, но ещё не применили их."
+
+msgid "Keep Editing"
+msgstr "Продолжить редактирование"
+
+msgid "Apply…"
+msgstr "Применить…"
+
+msgid "Rebuild finished"
+msgstr "Пересборка завершена"
+
+msgid "Rebuild failed"
+msgstr "Пересборка не удалась"
+
+msgid "Restart to apply your changes."
+msgstr "Перезагрузите систему, чтобы применить изменения."
+
+msgid "Your changes are applied."
+msgstr "Изменения применены."
+
+msgid "Open the app to see the log."
+msgstr "Откройте приложение, чтобы посмотреть журнал."
+
+msgid "Formatted partitions will be erased. Partitions left on “Skip” are never touched."
+msgstr "Отформатированные разделы будут стёрты. Разделы, помеченные «Пропустить», не затрагиваются."
+
+msgid "Unallocated"
+msgstr "Не размечено"
+
+msgid "used"
+msgstr "занято"
+
+msgid "Formatting {dev} as {fs}…"
+msgstr "Форматирование {dev} в {fs}…"
+
+msgid "Format"
+msgstr "Форматировать"
+
+msgid "format"
+msgstr "форматировать"
+
+msgid "Couldn't load this compositor"
+msgstr "Не удалось загрузить этот композитор"
+
+msgid "Loading the configuration, please wait…"
+msgstr "Загрузка конфигурации, подождите…"
+
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "настроить этот композитор, даже если он не активен"
+
+msgid "Which compositor do you want to set up?"
+msgstr "Какой композитор вы хотите настроить?"
+
+msgid "Your current desktop stays {t}. Your changes will apply when you switch to the compositor you pick."
+msgstr "Ваше текущее окружение остаётся {t}. Изменения вступят в силу после перехода на выбранный композитор."
+
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "Вы используете {t}: эти настройки применятся после перехода на {wm}."
+
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "Выберите композитор с помощью --wm (umbriel, niri или mangowc)."
+
+msgid "Minimal"
+msgstr "Минимальный"
+
+msgid "Icons only, with a row of colour dots"
+msgstr "Только значки и ряд цветных точек"
+
+msgid "Tree"
+msgstr "Дерево"
+
+msgid "Tree layout, one colour per group"
+msgstr "Древовидный макет, свой цвет для каждой группы"
+
+msgid "Boxed"
+msgstr "В рамке"
+
+msgid "Framed System, Hardware and Software blocks"
+msgstr "Блоки «Система», «Оборудование» и «Программы» в рамке"
+
+msgid "Compact"
+msgstr "Компактный"
+
+msgid "A few short lines, for small terminals"
+msgstr "Несколько коротких строк для маленьких терминалов"
+
+msgid "Specs"
+msgstr "Характеристики"
+
+msgid "Hardware sheet: machine, components and screen"
+msgstr "Сведения о железе: компьютер, компоненты и экран"
+
+msgid "Generation, Nix version, last build and packages"
+msgstr "Поколение, версия Nix, последняя сборка и пакеты"
+
+msgid "Bars"
+msgstr "Полосы"
+
+msgid "Usage bars for memory, swap and disk"
+msgstr "Полосы использования памяти, подкачки и диска"
+
+msgid "Random logo"
+msgstr "Случайный логотип"
+
+msgid "Random logo at each run"
+msgstr "Случайный логотип при каждом запуске"
+
+msgid "Compact Roudix emblem"
+msgstr "Компактная эмблема Roudix"
+
+msgid "Pixel-art Roudix emblem"
+msgstr "Эмблема Roudix в стиле пиксель-арт"
+
+msgid "Roudix emblem in braille dots"
+msgstr "Эмблема Roudix точками Брайля"
+
+msgid "Roudix emblem in a hexagon"
+msgstr "Эмблема Roudix в шестиугольнике"
+
+msgid "Roudix emblem with orbits"
+msgstr "Эмблема Roudix с орбитами"
+
+msgid "Line-art Roudix emblem"
+msgstr "Контурная эмблема Roudix"
+
+msgid "Roudix emblem with a shockwave"
+msgstr "Эмблема Roudix с ударной волной"
+
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "Звёздные взрывы, тлеющие искры и ударные волны (фиксированная палитра Roudix)"
+
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "Как roudix-supernova, цвета Noctalia"
+
+msgid "Logo effects"
+msgstr "Эффекты логотипа"
+
+msgid "Animate the Roudix Orbit logo"
+msgstr "Анимировать логотип Roudix Orbit"

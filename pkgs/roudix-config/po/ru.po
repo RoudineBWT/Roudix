@@ -22,6 +22,12 @@ msgid "Borders, corners, blur and shadows of your windows."
 msgstr "Рамки, углы, размытие и тени ваших окон."
 
 #: roudix-config-gui.py
+msgid ""
+"Minimize, maximize and close buttons. Tiled windows have no minimize button."
+msgstr ""
+"Кнопки свернуть, развернуть и закрыть. У тайловых окон нет кнопки свернуть."
+
+#: roudix-config-gui.py
 msgid "How windows are placed and sized on screen."
 msgstr "Как окна располагаются и масштабируются на экране."
 
@@ -64,6 +70,42 @@ msgstr "Постоянное"
 #: roudix-config-gui.py roudix_config_core.py
 msgid "Off"
 msgstr "Выключено"
+
+#: roudix-config-gui.py
+msgid "Carousel"
+msgstr "Карусель"
+
+#: roudix-config-gui.py
+msgid "Compact"
+msgstr "Компактный"
+
+#: roudix-config-gui.py
+msgid "Grid"
+msgstr "Сетка"
+
+#: roudix-config-gui.py
+msgid "Icons"
+msgstr "Значки"
+
+#: roudix-config-gui.py
+msgid "If the app asks"
+msgstr "По запросу приложения"
+
+#: roudix-config-gui.py roudix_config_core.py
+msgid "On"
+msgstr "Включено"
+
+#: roudix-config-gui.py
+msgid "Center"
+msgstr "По центру"
+
+#: roudix-config-gui.py
+msgid "Left"
+msgstr "Слева"
+
+#: roudix-config-gui.py
+msgid "Right"
+msgstr "Справа"
 
 #: roudix-config-gui.py
 msgid "Dwindle"
@@ -214,6 +256,86 @@ msgstr "Снимки экрана и записи"
 msgid "Opacity: a number between 0 and 1"
 msgstr "Непрозрачность: число от 0 до 1"
 
+#: roudix-config-gui.py roudix-config.py
+msgid "Special workspace"
+msgstr "Особое рабочее пространство"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Scratchpad (opens on top)"
+msgstr "Scratchpad (открывается поверх)"
+
+#: roudix-config-gui.py roudix-config.py roudix_config_core.py
+msgid "Temporary workspace"
+msgstr "Временное пространство"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Type"
+msgstr "Тип"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Shortcuts"
+msgstr "Сочетания клавиш"
+
+#: roudix-config-gui.py
+msgid "e.g. Mod+Y. “Send” moves the focused window there."
+msgstr "напр. Mod+Y. «Отправить» перемещает туда активное окно."
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Name"
+msgstr "Имя"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Show / hide shortcut"
+msgstr "Сочетание «показать / скрыть»"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Send window shortcut (optional)"
+msgstr "Сочетание для отправки окна (необязательно)"
+
+#: roudix-config-gui.py
+msgid "Both are optional"
+msgstr "Оба поля необязательны"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Command run when empty"
+msgstr "Команда, если пусто"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows that always open here (app_id)"
+msgstr "Окна, всегда открывающиеся здесь (app_id)"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Their size in % of the screen (optional)"
+msgstr "Их размер в % экрана (необязательно)"
+
+#: roudix-config-gui.py
+msgid "Behaviour"
+msgstr "Поведение"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Default"
+msgstr "По умолчанию"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Window layout"
+msgstr "Расположение окон"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Stays visible when switching workspace"
+msgstr "Остаётся при смене рабочего стола"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows behind stay clickable"
+msgstr "Окна позади остаются доступны"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Hide when its last window closes"
+msgstr "Скрывать после закрытия последнего окна"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Hidden from screenshots and recordings"
+msgstr "Скрыто из снимков и записей"
+
 #: roudix-config-gui.py
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
@@ -271,10 +393,6 @@ msgstr "Отражает изображение по горизонтали"
 msgid "Fullscreen only"
 msgstr "Только в полноэкранном режиме"
 
-#: roudix-config-gui.py roudix_config_core.py
-msgid "On"
-msgstr "Включено"
-
 #: roudix-config-gui.py roudix-config.py
 msgid "Variable refresh rate"
 msgstr "Переменная частота обновления (VRR)"
@@ -314,12 +432,29 @@ msgid "This screen's workspace names"
 msgstr "Имена workspace этого экрана"
 
 #: roudix-config-gui.py
+msgid "Workspace tiling"
+msgstr "Тайлинг workspace"
+
+#: roudix-config-gui.py
+msgid ""
+"Tiling mode of each workspace on this screen. A workspace keeps the mode "
+"chosen here until you change it again."
+msgstr ""
+"Режим тайлинга каждого workspace на этом экране. Workspace сохраняет "
+"выбранный здесь режим, пока вы не измените его снова."
+
+#: roudix-config-gui.py
 msgid "Restore this screen's default values"
 msgstr "Вернуть значения по умолчанию для этого экрана"
 
 #: roudix-config-gui.py
-msgid "Default"
-msgstr "По умолчанию"
+msgid "Master"
+msgstr "Master"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "Workspace {i}"
+msgstr "Workspace {i}"
 
 #: roudix-config-gui.py
 msgid ""
@@ -386,8 +521,13 @@ msgid "Screens"
 msgstr "Экраны"
 
 #: roudix-config-gui.py roudix-config.py
-msgid "Shortcuts"
-msgstr "Сочетания клавиш"
+msgid "Special workspaces"
+msgstr "Особые пространства"
+
+#: roudix-config-gui.py
+msgid "Scratchpads, or workspaces that only exist while you use them."
+msgstr ""
+"Scratchpads или пространства, существующие только во время использования."
 
 #: roudix-config-gui.py
 msgid "Changes saved. Rebuild to apply them."
@@ -412,6 +552,11 @@ msgstr "Отменяет ваши изменения на этой страни�
 #: roudix-config-gui.py
 msgid "Runs `nh os switch` in a terminal (applies your changes)"
 msgstr "Запускает `nh os switch` в терминале (применяет ваши изменения)"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "Вы используете {t}: эти настройки применятся после перехода на {wm}."
 
 #: roudix-config-gui.py roudix-config.py
 msgid "Settings"
@@ -591,6 +736,18 @@ msgstr "Добавьте правило кнопкой +"
 msgid "  ·  title: {m}"
 msgstr "  ·  заголовок: {m}"
 
+#: roudix-config-gui.py
+msgid "No special workspace"
+msgstr "Нет особых пространств"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Saved — rebuild required."
+msgstr "Сохранено — нужна пересборка."
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Deleted — rebuild required."
+msgstr "Удалено — нужна пересборка."
+
 #: roudix-config-gui.py roudix-config.py
 msgid "Shortcuts reset — rebuild required."
 msgstr "Сочетания сброшены — требуется rebuild."
@@ -627,9 +784,30 @@ msgid "{key} deleted — rebuild required."
 msgstr "{key} удалено — требуется rebuild."
 
 #: roudix-config-gui.py
+msgid "Couldn't load this compositor"
+msgstr "Не удалось загрузить этот композитор"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Loading the configuration, please wait…"
+msgstr "Загрузка конфигурации, подождите…"
+
+#: roudix-config-gui.py
 #, python-brace-format
 msgid "Couldn't prepare {custom_name}: {e}"
 msgstr "Не удалось подготовить {custom_name}: {e}"
+
+#: roudix-config-gui.py
+msgid "Which compositor do you want to set up?"
+msgstr "Какой композитор вы хотите настроить?"
+
+#: roudix-config-gui.py
+#, python-brace-format
+msgid ""
+"Your current desktop stays {t}. Your changes will apply when you switch to "
+"the compositor you pick."
+msgstr ""
+"Ваше текущее окружение остаётся {t}. Изменения вступят в силу после перехода "
+"на выбранный композитор."
 
 #: roudix-config-gui.py
 msgid "Not available"
@@ -980,6 +1158,14 @@ msgid "only create the -custom.nix file, then exit"
 msgstr "только создаёт файл -custom.nix и завершает работу"
 
 #: roudix-config.py
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "настроить этот композитор, даже если он не активен"
+
+#: roudix-config.py
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "Выберите композитор с помощью --wm (umbriel, niri или mangowc)."
+
+#: roudix-config.py
 msgid "Nothing to do."
 msgstr "Делать нечего."
 
@@ -1223,6 +1409,10 @@ msgstr ""
 #: roudix_config_backends.py
 msgid "Appearance"
 msgstr "Внешний вид"
+
+#: roudix_config_backends.py
+msgid "Title bar"
+msgstr "Заголовок окна"
 
 #: roudix_config_backends.py
 msgid "Layout"
@@ -1701,12 +1891,32 @@ msgid "Window shadows"
 msgstr "Тени окон"
 
 #: roudix_config_backends.py
+msgid "Title bar with window buttons"
+msgstr "Заголовок с кнопками окна"
+
+#: roudix_config_backends.py
 msgid "Prefer server-side decorations"
 msgstr "Предпочитать серверные декорации"
 
 #: roudix_config_backends.py
+msgid "Button side"
+msgstr "Сторона кнопок"
+
+#: roudix_config_backends.py
+msgid "Title position"
+msgstr "Положение названия"
+
+#: roudix_config_backends.py
+msgid "Title bar height (px)"
+msgstr "Высота заголовка (px)"
+
+#: roudix_config_backends.py
 msgid "Title bar button symbols"
 msgstr "Символы кнопок заголовка окна"
+
+#: roudix_config_backends.py
+msgid "Coloured button backgrounds"
+msgstr "Цветной фон кнопок"
 
 #: roudix_config_backends.py
 msgid "Default layout"
@@ -1723,6 +1933,10 @@ msgstr "Ширина колонок по умолчанию"
 #: roudix_config_backends.py
 msgid "Master area width"
 msgstr "Ширина основной области (master)"
+
+#: roudix_config_backends.py
+msgid "Darken unfocused windows"
+msgstr "Затемнять неактивные окна"
 
 #: roudix_config_backends.py
 msgid "Fade window opacity and blur on focus change"
@@ -1759,6 +1973,10 @@ msgstr "Тема курсора"
 #: roudix_config_backends.py
 msgid "Focus windows that ask for attention"
 msgstr "Переводить фокус на окна, запрашивающие внимание"
+
+#: roudix_config_backends.py
+msgid "Umbriel window switcher style"
+msgstr "Стиль переключателя окон Umbriel"
 
 #: roudix_config_backends.py
 msgid "Workspace back-and-forth"
@@ -2040,26 +2258,46 @@ msgid "choose at least one setting"
 msgstr "выберите хотя бы один параметр"
 
 #: roudix_config_core.py
-#, python-brace-format
-msgid ""
-"Roudix Config isn't available on {t}: use its native settings (System "
-"Settings)."
-msgstr ""
-"Roudix Config недоступен в {t}: используйте его собственные настройки "
-"(Параметры системы)."
-
-#: roudix_config_core.py
-#, python-brace-format
-msgid "Roudix Config doesn't support {t} yet (for now: {join})."
-msgstr "Roudix Config пока не поддерживает {t} (сейчас: {join})."
-
-#: roudix_config_core.py
 msgid ""
 "Can't determine the desktop (roudix.desktop.type). Rebuild so that ~/.local/"
 "share/roudix/desktop-type gets created."
 msgstr ""
 "Не удаётся определить рабочий стол (roudix.desktop.type). Выполните rebuild, "
 "чтобы был создан ~/.local/share/roudix/desktop-type."
+
+#: roudix_config_core.py
+msgid "Name: letters, digits, - and _ only"
+msgstr "Имя: только буквы, цифры, - и _"
+
+#: roudix_config_core.py
+msgid "This name is already taken"
+msgstr "Это имя уже занято"
+
+#: roudix_config_core.py
+msgid "The name cannot be only digits"
+msgstr "Имя не может состоять только из цифр"
+
+#: roudix_config_core.py
+msgid "A show / hide shortcut is required"
+msgstr "Нужно сочетание «показать / скрыть»"
+
+#: roudix_config_core.py
+msgid "The two shortcuts must be different"
+msgstr "Сочетания должны различаться"
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "{key} is already used by: {action}"
+msgstr "{key} уже занято: {action}"
+
+#: roudix_config_core.py
+msgid "Size: a percentage between 20 and 100"
+msgstr "Размер: от 20 до 100 процентов"
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "send: {key}"
+msgstr "отправить: {key}"
 
 #: roudix_config_core.py
 #, python-brace-format
@@ -2099,6 +2337,18 @@ msgstr "синтаксис Nix корректен"
 #: roudix_config_core.py
 msgid "syntax error"
 msgstr "синтаксическая ошибка"
+
+#, python-brace-format
+#~ msgid ""
+#~ "Roudix Config isn't available on {t}: use its native settings (System "
+#~ "Settings)."
+#~ msgstr ""
+#~ "Roudix Config недоступен в {t}: используйте его собственные настройки "
+#~ "(Параметры системы)."
+
+#, python-brace-format
+#~ msgid "Roudix Config doesn't support {t} yet (for now: {join})."
+#~ msgstr "Roudix Config пока не поддерживает {t} (сейчас: {join})."
 
 #~ msgid ""
 #~ "The most common settings. A value you changed is marked ✎ (↶ to restore "

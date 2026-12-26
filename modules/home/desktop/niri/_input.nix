@@ -5,7 +5,8 @@
     keyboard = {
       xkb = {
         layout = osConfig.roudix.keyboardLayout;
-        variant = osConfig.roudix.keyboardVariant;
+        # niri-flake refuses "" (no variant): pass null instead.
+        variant = if osConfig.roudix.keyboardVariant == "" then null else osConfig.roudix.keyboardVariant;
       };
       numlock = true;
     };

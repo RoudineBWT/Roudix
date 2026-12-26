@@ -1,0 +1,23 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Kernel"
+msgstr "कर्नल"
+
+msgid "CachyOS variant"
+msgstr "CachyOS वेरिएंट"
+
+msgid "Scheduler"
+msgstr "शेड्यूलर"
+
+msgid "SCX, applied live"
+msgstr "SCX, तुरंत लागू"
+
+msgid "Hardware"
+msgstr "हार्डवेयर"
+
+msgid "After a CPU or GPU change"
+msgstr "CPU या GPU बदलने के बाद"
+
+msgid "Settings"
+msgstr "सेटिंग्स"

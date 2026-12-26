@@ -16,6 +16,8 @@
     ../../modules/system/virtualization
      inputs.roudix-browser.nixosModules.default
   ] ++ lib.optional (builtins.pathExists ./local.nix) ./local.nix
+  # Written by roudix-samba (gitignored): network shares
+  ++ lib.optional (builtins.pathExists ./samba.local.nix) ./samba.local.nix
   # Written by roudix-firewall (gitignored, like local.nix): ports, trusted interfaces
   ++ lib.optional (builtins.pathExists ./firewall.local.nix) ./firewall.local.nix
   ++ lib.optional (builtins.pathExists ../../modules/system/gpu/undervolt.nix) ../../modules/system/gpu/undervolt.nix;
@@ -43,6 +45,8 @@
   roudix.flatpak.enable        = lib.mkDefault false;
   roudix.printing.enable       = lib.mkDefault false; # CUPS + Avahi + drivers, see modules/system/apps/utilities/printing.nix
   roudix.printing.scanners.enable = lib.mkDefault false; # SANE (sane-airscan + HPLIP), same file
+  roudix.samba.server.enable    = lib.mkDefault false; # switched in roudix-samba
+  roudix.samba.discovery.enable = lib.mkDefault false; # same
   roudix.vpn.openvpn.enable    = lib.mkDefault false; # NetworkManager OpenVPN plugin, see modules/system/core/vpn.nix
   roudix.fstrim.enable         = lib.mkDefault true;
   roudix.tuning.enable         = lib.mkDefault true;  # CachyOS-Settings-style tuning, see modules/system/core/tuning.nix

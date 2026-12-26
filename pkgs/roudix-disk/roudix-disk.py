@@ -683,12 +683,52 @@ if __name__ == "__main__" and len(sys.argv) > 1:
 import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 import threading  # noqa: E402
 
 ANSI_ESCAPE = re.compile(r'\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])')
 esc = GLib.markup_escape_text
+
+
+# ── look ─────────────────────────────────────────────────────────────────────
+# Only libadwaita named colors are used so the cards follow the Roudix accent.
+CSS = """
+.disk-card { background: @card_bg_color; border-radius: 18px;
+             border: 1px solid alpha(@window_fg_color, .10);
+             box-shadow: 0 4px 18px alpha(black, .30); }
+.disk-head { padding: 14px 12px 12px 18px; }
+.disk-badge { background: @accent_bg_color; color: @accent_fg_color;
+              border-radius: 12px; min-width: 42px; min-height: 42px; }
+.disk-path { font-family: monospace; }
+.chip { background: alpha(@window_fg_color, .08); color: alpha(@window_fg_color, .65);
+        border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 500; }
+.chip.accent { background: alpha(@accent_bg_color, .18); color: @accent_color; }
+.disk-rows { background: transparent; }
+.disk-rows > row { background: transparent; padding: 3px 6px;
+                   border-top: 1px solid alpha(@window_fg_color, .08); }
+button.mount-btn { background: none; box-shadow: none; border-radius: 99px;
+                   padding: 4px 14px; color: @accent_color;
+                   border: 1px solid alpha(@accent_bg_color, .85); }
+button.mount-btn:hover { background: alpha(@accent_bg_color, .16); }
+button.fmt-btn { color: @error_color; border-radius: 99px; padding: 4px 12px; }
+button.fmt-btn:disabled { opacity: .35; }
+"""
+_css_loaded = False
+
+
+def load_css():
+    global _css_loaded
+    if _css_loaded:
+        return
+    _css_loaded = True
+    provider = Gtk.CssProvider()
+    try:
+        provider.load_from_string(CSS)              # GTK >= 4.12
+    except AttributeError:
+        provider.load_from_data(CSS.encode())
+    Gtk.StyleContext.add_provider_for_display(
+        Gdk.Display.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
 
 def self_launcher() -> str:
@@ -805,10 +845,15 @@ class DiskWindow(Adw.ApplicationWindow):
             banners.append(b)
         toolbar.add_top_bar(banners)
 
+        load_css()
         self.stack = Gtk.Stack()
-        self.page = Adw.PreferencesPage()
+        self.page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18,
+                            margin_top=20, margin_bottom=24, margin_start=16, margin_end=16)
+        self.scroller = Gtk.ScrolledWindow(
+            hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True,
+            child=Adw.Clamp(maximum_size=760, tightening_threshold=620, child=self.page))
         self.status = Adw.StatusPage(icon_name="dialog-warning-symbolic")
-        self.stack.add_named(self.page, "disks")
+        self.stack.add_named(self.scroller, "disks")
         self.stack.add_named(self.status, "error")
         toolbar.set_content(self.stack)
         self.toasts.set_child(toolbar)
@@ -890,30 +935,49 @@ class DiskWindow(Adw.ApplicationWindow):
             self._add_group(self._disk_group(disk))
 
     def _add_group(self, g):
-        self.page.add(g)
+        self.page.append(g)
         self._groups.append(g)
 
     def _disk_group(self, disk):
         kind = "HDD" if disk.rotational else "SSD"
-        extra = " · " + tr("removable") if disk.removable else ""
-        g = Adw.PreferencesGroup(
-            title=esc(f"{disk.path} — {disk.model or tr('Unknown disk')}"),
-            description=esc(f"{human_size(disk.size)} · {kind}{extra}"))
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, css_classes=["disk-card"])
+
+        badge = Gtk.Image(
+            icon_name="drive-removable-media-symbolic" if disk.removable else "drive-harddisk-symbolic",
+            pixel_size=22, halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER,
+            css_classes=["disk-badge"])
+        titles = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1, hexpand=True,
+                         valign=Gtk.Align.CENTER)
+        titles.append(Gtk.Label(label=disk.model or tr("Unknown disk"), xalign=0,
+                                ellipsize=3, css_classes=["heading"]))
+        titles.append(Gtk.Label(label=disk.path, xalign=0, css_classes=["caption", "dim-label", "disk-path"]))
+        chips = Gtk.Box(spacing=6, valign=Gtk.Align.CENTER)
+        for text in (human_size(disk.size), kind) + ((tr("removable"),) if disk.removable else ()):
+            chips.append(Gtk.Label(label=text, css_classes=["chip"]))
+
+        head = Gtk.Box(spacing=14, css_classes=["disk-head"])
+        for w in (badge, titles, chips):
+            head.append(w)
         if not disk.system:
-            fmt = Gtk.Button(label=tr("Format…"), valign=Gtk.Align.CENTER)
+            fmt = Gtk.Button(label=tr("Format…"), valign=Gtk.Align.CENTER,
+                             css_classes=["flat", "fmt-btn"])
             if disk.in_use:
                 fmt.set_sensitive(False)
                 fmt.set_tooltip_text(tr("Mounted — unmount it first"))
             else:
                 fmt.connect("clicked", lambda *_: self._on_format(disk))
-            g.set_header_suffix(fmt)
+            head.append(fmt)
+        card.append(head)
+
+        rows = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE, css_classes=["disk-rows"])
         if not disk.partitions:
-            row = Adw.ActionRow(title=tr("Empty disk"),
-                                subtitle=tr("No partition table or filesystem. Use Format… to prepare it."))
-            g.add(row)
+            rows.append(Adw.ActionRow(
+                title=tr("Empty disk"),
+                subtitle=tr("No partition table or filesystem. Use Format… to prepare it.")))
         for part in disk.partitions:
-            g.add(self._partition_row(disk, part))
-        return g
+            rows.append(self._partition_row(disk, part))
+        card.append(rows)
+        return card
 
     def _partition_row(self, disk, part):
         bits = [part.path, part.fstype or tr("unknown filesystem"), human_size(part.size)]
@@ -923,30 +987,39 @@ class DiskWindow(Adw.ApplicationWindow):
             bits.append(tr("mounted at {mp}").format(mp=live[0]))
         row = Adw.ActionRow(title=esc(part.label or part.name), subtitle=esc(" · ".join(bits)))
 
-        def suffix_label(text):
-            row.add_suffix(Gtk.Label(label=text, css_classes=["dim-label"], valign=Gtk.Align.CENTER))
+        def chip(text, accent=False):
+            row.add_suffix(Gtk.Label(label=text, valign=Gtk.Align.CENTER,
+                                     css_classes=["chip"] + (["accent"] if accent else [])))
+
+        def folder(accent=False):
+            row.add_prefix(Gtk.Image(icon_name="folder-symbolic",
+                                     css_classes=["accent"] if accent else ["dim-label"]))
 
         if part.system:
             row.add_prefix(Gtk.Image.new_from_icon_name("changes-prevent-symbolic"))
-            suffix_label(tr("System"))
+            chip(tr("System"))
         elif part.fstype == "swap" or "[SWAP]" in part.mountpoints:
-            suffix_label("swap")
+            chip("swap")
         elif entry:
-            suffix_label(entry.mountpoint)
+            folder(accent=True)
+            chip(entry.mountpoint, accent=True)
             edit = Gtk.Button(icon_name="document-edit-symbolic", valign=Gtk.Align.CENTER,
-                              css_classes=["flat"], tooltip_text=tr("Change mount point"))
+                              css_classes=["flat", "circular"], tooltip_text=tr("Change mount point"))
             edit.connect("clicked", lambda *_: self._ask_mountpoint(disk, part, entry))
             rm = Gtk.Button(icon_name="user-trash-symbolic", valign=Gtk.Align.CENTER,
-                            css_classes=["flat"], tooltip_text=tr("Remove mount point"))
+                            css_classes=["flat", "circular"], tooltip_text=tr("Remove mount point"))
             rm.connect("clicked", lambda *_: self._on_remove(entry))
             row.add_suffix(edit)
             row.add_suffix(rm)
         elif part.manageable:
-            add = Gtk.Button(label=tr("Mount…"), valign=Gtk.Align.CENTER)
+            folder()
+            add = Gtk.Button(valign=Gtk.Align.CENTER, css_classes=["mount-btn"],
+                             child=Adw.ButtonContent(icon_name="list-add-symbolic", label=tr("Mount…")))
             add.connect("clicked", lambda *_: self._ask_mountpoint(disk, part, None))
             row.add_suffix(add)
         else:
-            suffix_label(tr("Not supported"))
+            folder()
+            chip(tr("Not supported"))
         return row
 
     # ── mount points ─────────────────────────────────────────────────────────

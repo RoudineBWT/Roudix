@@ -1870,3 +1870,177 @@ msgstr "fichier swap ({size} Gio)"
 
 msgid "Hibernation: after the reboot, run `sudo roudix-hibernation offset`, put the number in roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), then rebuild once more and reboot."
 msgstr "Hibernation : après le redémarrage, lance `sudo roudix-hibernation offset`, mets le nombre obtenu dans roudix.boot.hibernation.swapFile.resumeOffset (hosts/{hostname}/local.nix), puis reconstruis une dernière fois et redémarre."
+
+msgid "Search options (Ctrl+F)"
+msgstr "Rechercher une option (Ctrl+F)"
+
+msgid "Search options…"
+msgstr "Rechercher une option…"
+
+msgid "No results"
+msgstr "Aucun résultat"
+
+msgid "Try a different word."
+msgstr "Essaie un autre mot."
+
+msgid "Apply & Rebuild (Ctrl+Enter)"
+msgstr "Appliquer et reconstruire (Ctrl+Entrée)"
+
+msgid "No changes to apply"
+msgstr "Aucune modification à appliquer"
+
+msgid "Copy log"
+msgstr "Copier le journal"
+
+msgid "Log copied to clipboard"
+msgstr "Journal copié dans le presse-papiers"
+
+msgid "Rebuild in progress"
+msgstr "Reconstruction en cours"
+
+msgid "Closing this window now may interrupt the rebuild. It's safer to wait until it finishes."
+msgstr "Fermer cette fenêtre maintenant peut interrompre la reconstruction. Il est plus sûr d'attendre la fin."
+
+msgid "Keep Open"
+msgstr "Garder ouverte"
+
+msgid "Close Anyway"
+msgstr "Fermer quand même"
+
+msgid "Discard unapplied changes?"
+msgstr "Abandonner les modifications non appliquées ?"
+
+msgid "You changed some options but haven't applied them yet."
+msgstr "Tu as modifié des options sans les appliquer."
+
+msgid "Keep Editing"
+msgstr "Continuer à modifier"
+
+msgid "Apply…"
+msgstr "Appliquer…"
+
+msgid "Rebuild finished"
+msgstr "Reconstruction terminée"
+
+msgid "Rebuild failed"
+msgstr "Échec de la reconstruction"
+
+msgid "Restart to apply your changes."
+msgstr "Redémarre pour appliquer tes modifications."
+
+msgid "Your changes are applied."
+msgstr "Tes modifications sont appliquées."
+
+msgid "Open the app to see the log."
+msgstr "Ouvre l'application pour voir le journal."
+
+msgid "Formatted partitions will be erased. Partitions left on “Skip” are never touched."
+msgstr "Les partitions formatées seront effacées. Les partitions laissées sur « Ignorer » ne sont jamais modifiées."
+
+msgid "Unallocated"
+msgstr "Non alloué"
+
+msgid "used"
+msgstr "utilisé"
+
+msgid "Formatting {dev} as {fs}…"
+msgstr "Formatage de {dev} en {fs}…"
+
+msgid "Format"
+msgstr "Formater"
+
+msgid "format"
+msgstr "formater"
+
+msgid "Couldn't load this compositor"
+msgstr "Impossible de charger ce compositeur"
+
+msgid "Loading the configuration, please wait…"
+msgstr "Chargement de la configuration, patientez…"
+
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "configurer ce compositeur, même s'il n'est pas actif"
+
+msgid "Which compositor do you want to set up?"
+msgstr "Quel compositeur veux-tu préparer ?"
+
+msgid "Your current desktop stays {t}. Your changes will apply when you switch to the compositor you pick."
+msgstr "Ton bureau actuel reste {t}. Tes changements s’appliqueront quand tu passeras sur le compositeur choisi."
+
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "Tu es sur {t} : ces réglages s’appliqueront quand tu passeras sur {wm}."
+
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "Choisis un compositeur avec --wm (umbriel, niri ou mangowc)."
+
+msgid "Minimal"
+msgstr "Minimal"
+
+msgid "Icons only, with a row of colour dots"
+msgstr "Icônes seules, avec une rangée de points de couleur"
+
+msgid "Tree"
+msgstr "Arbre"
+
+msgid "Tree layout, one colour per group"
+msgstr "Disposition en arbre, une couleur par groupe"
+
+msgid "Boxed"
+msgstr "Encadré"
+
+msgid "Framed System, Hardware and Software blocks"
+msgstr "Blocs Système, Matériel et Logiciel encadrés"
+
+msgid "Compact"
+msgstr "Compact"
+
+msgid "A few short lines, for small terminals"
+msgstr "Quelques lignes courtes, pour les petits terminaux"
+
+msgid "Specs"
+msgstr "Fiche matérielle"
+
+msgid "Hardware sheet: machine, components and screen"
+msgstr "Fiche matérielle : machine, composants et écran"
+
+msgid "Generation, Nix version, last build and packages"
+msgstr "Génération, version de Nix, dernier build et paquets"
+
+msgid "Bars"
+msgstr "Barres"
+
+msgid "Usage bars for memory, swap and disk"
+msgstr "Barres d'utilisation de la mémoire, du swap et du disque"
+
+msgid "Random logo"
+msgstr "Logo aléatoire"
+
+msgid "Random logo at each run"
+msgstr "Logo aléatoire à chaque lancement"
+
+msgid "Compact Roudix emblem"
+msgstr "Emblème Roudix compact"
+
+msgid "Pixel-art Roudix emblem"
+msgstr "Emblème Roudix en pixel art"
+
+msgid "Roudix emblem in braille dots"
+msgstr "Emblème Roudix en points braille"
+
+msgid "Roudix emblem in a hexagon"
+msgstr "Emblème Roudix dans un hexagone"
+
+msgid "Roudix emblem with orbits"
+msgstr "Emblème Roudix avec des orbites"
+
+msgid "Line-art Roudix emblem"
+msgstr "Emblème Roudix au trait"
+
+msgid "Roudix emblem with a shockwave"
+msgstr "Emblème Roudix avec une onde de choc"
+
+msgid "Logo effects"
+msgstr "Effets du logo"
+
+msgid "Animate the Roudix Orbit logo"
+msgstr "Animer le logo Roudix Orbit"

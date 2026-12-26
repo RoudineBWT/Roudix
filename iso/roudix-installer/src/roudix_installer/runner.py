@@ -341,6 +341,14 @@ class InstallRunner:
         if not root:
             raise ValueError(tr("No partition assigned to / — cannot continue"))
 
+        # "Format" ticked on the disk page: make the new filesystems first.
+        mkfs = {"ext4": ["mkfs.ext4", "-F"], "btrfs": ["mkfs.btrfs", "-f"], "xfs": ["mkfs.xfs", "-f"],
+                "vfat": ["mkfs.fat", "-F", "32"], "swap": ["mkswap"]}
+        for dev, fs in self.state.disk.manual_format.items():
+            if dev in mapping and fs in mkfs:
+                self.log(tr("Formatting {dev} as {fs}…").format(dev=dev, fs=fs))
+                self._run_cmd([*mkfs[fs], dev])
+
         self._run_cmd(["mount", root, "/mnt"])
 
         boot = next((dev for dev, mp in mapping.items() if mp == "/boot"), None)

@@ -104,7 +104,7 @@ in
       kdePackages.qtmultimedia
       mpvpaper
 
-      mission-center
+      # mission-center
       gpu-screen-recorder
 
       nwg-look

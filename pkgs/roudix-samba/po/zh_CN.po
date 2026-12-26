@@ -1,0 +1,259 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: roudix-samba\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-25 00:00+0000\n"
+"Last-Translator: Claude\n"
+"Language-Team: zh_CN\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: roudix-samba.py
+msgid "Searching…"
+msgstr "正在搜索…"
+
+#: roudix-samba.py
+msgid "Nothing found."
+msgstr "未找到任何内容。"
+
+#: roudix-samba.py
+msgid "Shared folder"
+msgstr "共享文件夹"
+
+#: roudix-samba.py
+msgid "Share name"
+msgstr "共享名称"
+
+#: roudix-samba.py
+msgid "Folder"
+msgstr "文件夹"
+
+#: roudix-samba.py
+msgid "Browse"
+msgstr "浏览"
+
+#: roudix-samba.py
+msgid "Guest access (no password)"
+msgstr "访客访问（无需密码）"
+
+#: roudix-samba.py
+msgid "Read only"
+msgstr "只读"
+
+#: roudix-samba.py
+msgid "Your Samba password (empty: unchanged)"
+msgstr "你的 Samba 密码（留空：不更改）"
+
+#: roudix-samba.py
+msgid "Turn on the Samba server to share this folder."
+msgstr "请开启 Samba 服务器以共享此文件夹。"
+
+#: roudix-samba.py
+msgid "OK"
+msgstr "OK"
+
+#: roudix-samba.py
+msgid "Samba share"
+msgstr "Samba 共享"
+
+#: roudix-samba.py
+msgid "Name"
+msgstr "名称"
+
+#: roudix-samba.py
+msgid "Server (name or IP)"
+msgstr "服务器（名称或 IP）"
+
+#: roudix-samba.py
+msgid "Mount point (empty: /mnt/name)"
+msgstr "挂载点（留空：/mnt/名称）"
+
+#: roudix-samba.py
+msgid "User name"
+msgstr "用户名"
+
+#: roudix-samba.py
+msgid "Password"
+msgstr "密码"
+
+#: roudix-samba.py
+msgid "Password (empty: keep current)"
+msgstr "密码（留空：保持不变）"
+
+#: roudix-samba.py
+msgid "Domain (optional)"
+msgstr "域（可选）"
+
+#: roudix-samba.py
+msgid "Mount on first access"
+msgstr "首次访问时挂载"
+
+#: roudix-samba.py
+msgid "Automatic"
+msgstr "自动"
+
+#: roudix-samba.py
+msgid "SMB version"
+msgstr "SMB 版本"
+
+#: roudix-samba.py
+msgid "Find"
+msgstr "查找"
+
+#: roudix-samba.py
+msgid "Servers"
+msgstr "服务器"
+
+#: roudix-samba.py
+msgid "Shares"
+msgstr "共享"
+
+#: roudix-samba.py
+msgid "List"
+msgstr "列出"
+
+#: roudix-samba.py
+msgid "Enter a user name, or use guest access."
+msgstr "请输入用户名，或使用访客访问。"
+
+#: roudix-samba.py
+msgid "Enter the password."
+msgstr "请输入密码。"
+
+#: roudix-samba.py
+msgid "Roudix Samba"
+msgstr "Roudix Samba"
+
+#: roudix-samba.py
+msgid "Apply"
+msgstr "应用"
+
+#: roudix-samba.py
+msgid "Remote shares"
+msgstr "远程共享"
+
+#: roudix-samba.py
+msgid "Local shares"
+msgstr "本地共享"
+
+#: roudix-samba.py
+msgid "Services"
+msgstr "服务"
+
+#: roudix-samba.py
+msgid "Samba server"
+msgstr "Samba 服务器"
+
+#: roudix-samba.py
+msgid "Share folders from this PC (opens the Samba ports)"
+msgstr "从本机共享文件夹（开放 Samba 端口）"
+
+#: roudix-samba.py
+msgid "Find servers on the network (Avahi, opens UDP 5353)"
+msgstr "查找网络中的服务器（Avahi，开放 UDP 5353）"
+
+#: roudix-samba.py
+msgid "Network discovery"
+msgstr "网络发现"
+
+#: roudix-samba.py
+msgid "Manage your remote Samba shares"
+msgstr "管理远程 Samba 共享"
+
+#: roudix-samba.py
+msgid "Remote share"
+msgstr "远程共享"
+
+#: roudix-samba.py
+msgid "List remote shares"
+msgstr "列出远程共享"
+
+#: roudix-samba.py
+msgid "Add remote share"
+msgstr "添加远程共享"
+
+#: roudix-samba.py
+msgid "Local share"
+msgstr "本地共享"
+
+#: roudix-samba.py
+msgid "Share a local folder on your network via Samba"
+msgstr "通过 Samba 在网络上共享本地文件夹"
+
+#: roudix-samba.py
+msgid "List local shares"
+msgstr "列出本地共享"
+
+#: roudix-samba.py
+msgid "Add local share"
+msgstr "添加本地共享"
+
+#: roudix-samba.py
+msgid "configuration.nix does not import samba.local.nix: update Roudix first."
+msgstr "configuration.nix 未导入 samba.local.nix：请先更新 Roudix。"
+
+#: roudix-samba.py
+msgid "Mounted"
+msgstr "已挂载"
+
+#: roudix-samba.py
+msgid "Not mounted"
+msgstr "未挂载"
+
+#: roudix-samba.py
+msgid "Open"
+msgstr "打开"
+
+#: roudix-samba.py
+msgid "Edit"
+msgstr "编辑"
+
+#: roudix-samba.py
+msgid "Remove"
+msgstr "移除"
+
+#: roudix-samba.py
+msgid "No share yet."
+msgstr "暂无共享。"
+
+#: roudix-samba.py
+msgid "Applying…"
+msgstr "正在应用…"
+
+#: roudix-samba.py
+msgid "Done"
+msgstr "完成"
+
+#: roudix-samba.py
+msgid "Failed"
+msgstr "失败"
+
+#: roudix_samba_core.py
+msgid "Enter a name."
+msgstr "请输入名称。"
+
+#: roudix_samba_core.py
+msgid "Invalid server (host name or IP address)."
+msgstr "服务器无效（主机名或 IP 地址）。"
+
+#: roudix_samba_core.py
+msgid "Invalid share name."
+msgstr "共享名称无效。"
+
+#: roudix_samba_core.py
+msgid "The mount point must be under /mnt or /media, without spaces."
+msgstr "挂载点必须位于 /mnt 或 /media 下，且不含空格。"
+
+#: roudix_samba_core.py
+msgid "This mount point is already used."
+msgstr "该挂载点已被使用。"
+
+#: roudix_samba_core.py
+msgid "This name is already used."
+msgstr "该名称已被使用。"
+
+#: roudix_samba_core.py
+msgid "Choose an existing personal folder (not a system one)."
+msgstr "请选择一个现有的个人文件夹（非系统文件夹）。"

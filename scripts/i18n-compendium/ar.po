@@ -2256,3 +2256,183 @@ msgstr "توسيط العمود الوحيد"
 
 msgid "Touchpad speed"
 msgstr "سرعة لوحة اللمس"
+
+msgid "Search options (Ctrl+F)"
+msgstr "بحث في الخيارات (Ctrl+F)"
+
+msgid "Search options…"
+msgstr "بحث في الخيارات…"
+
+msgid "No results"
+msgstr "لا توجد نتائج"
+
+msgid "Try a different word."
+msgstr "جرّب كلمة مختلفة."
+
+msgid "Apply & Rebuild (Ctrl+Enter)"
+msgstr "تطبيق وإعادة بناء (Ctrl+Enter)"
+
+msgid "No changes to apply"
+msgstr "لا توجد تغييرات لتطبيقها"
+
+msgid "Copy log"
+msgstr "نسخ السجل"
+
+msgid "Log copied to clipboard"
+msgstr "تم نسخ السجل إلى الحافظة"
+
+msgid "Rebuild in progress"
+msgstr "إعادة البناء قيد التنفيذ"
+
+msgid "Closing this window now may interrupt the rebuild. It's safer to wait until it finishes."
+msgstr "قد يؤدي إغلاق هذه النافذة الآن إلى مقاطعة إعادة البناء. من الأفضل الانتظار حتى تنتهي."
+
+msgid "Keep Open"
+msgstr "إبقاء النافذة مفتوحة"
+
+msgid "Close Anyway"
+msgstr "إغلاق على أي حال"
+
+msgid "Discard unapplied changes?"
+msgstr "تجاهل التغييرات غير المطبقة؟"
+
+msgid "You changed some options but haven't applied them yet."
+msgstr "لقد غيّرت بعض الخيارات لكنك لم تطبّقها بعد."
+
+msgid "Keep Editing"
+msgstr "متابعة التعديل"
+
+msgid "Apply…"
+msgstr "تطبيق…"
+
+msgid "Rebuild finished"
+msgstr "اكتملت إعادة البناء"
+
+msgid "Rebuild failed"
+msgstr "فشلت إعادة البناء"
+
+msgid "Restart to apply your changes."
+msgstr "أعد التشغيل لتطبيق تغييراتك."
+
+msgid "Your changes are applied."
+msgstr "تم تطبيق تغييراتك."
+
+msgid "Open the app to see the log."
+msgstr "افتح التطبيق لعرض السجل."
+
+msgid "Formatted partitions will be erased. Partitions left on “Skip” are never touched."
+msgstr "سيتم مسح الأقسام التي تمت تهيئتها. الأقسام المتروكة على «تخطّي» لا يتم المساس بها أبدًا."
+
+msgid "Unallocated"
+msgstr "غير مخصّص"
+
+msgid "used"
+msgstr "مستخدم"
+
+msgid "Formatting {dev} as {fs}…"
+msgstr "جارٍ تهيئة {dev} بنظام {fs}…"
+
+msgid "Format"
+msgstr "تهيئة"
+
+msgid "format"
+msgstr "تهيئة"
+
+msgid "Couldn't load this compositor"
+msgstr "تعذّر تحميل هذا المُركِّب"
+
+msgid "Loading the configuration, please wait…"
+msgstr "جارٍ تحميل الإعدادات، يُرجى الانتظار…"
+
+msgid "configure this compositor, even if it isn't the active one"
+msgstr "إعداد هذا المُركِّب حتى لو لم يكن النشط"
+
+msgid "Which compositor do you want to set up?"
+msgstr "أي مُركِّب تريد إعداده؟"
+
+msgid "Your current desktop stays {t}. Your changes will apply when you switch to the compositor you pick."
+msgstr "يبقى سطح المكتب الحالي {t}. ستُطبَّق تغييراتك عند الانتقال إلى المُركِّب الذي تختاره."
+
+msgid "You're on {t}: these settings will apply when you switch to {wm}."
+msgstr "أنت على {t}: ستُطبَّق هذه الإعدادات عند الانتقال إلى {wm}."
+
+msgid "Choose a compositor with --wm (umbriel, niri or mangowc)."
+msgstr "اختر مُركِّبًا باستخدام ‎--wm (umbriel أو niri أو mangowc)."
+
+msgid "Minimal"
+msgstr "الحد الأدنى"
+
+msgid "Icons only, with a row of colour dots"
+msgstr "أيقونات فقط مع صف من النقاط الملونة"
+
+msgid "Tree"
+msgstr "شجرة"
+
+msgid "Tree layout, one colour per group"
+msgstr "تخطيط شجري بلون لكل مجموعة"
+
+msgid "Boxed"
+msgstr "مؤطَّر"
+
+msgid "Framed System, Hardware and Software blocks"
+msgstr "أقسام النظام والعتاد والبرمجيات داخل إطارات"
+
+msgid "Compact"
+msgstr "مدمج"
+
+msgid "A few short lines, for small terminals"
+msgstr "بضعة أسطر قصيرة للطرفيات الصغيرة"
+
+msgid "Specs"
+msgstr "المواصفات"
+
+msgid "Hardware sheet: machine, components and screen"
+msgstr "بطاقة العتاد: الجهاز والمكوّنات والشاشة"
+
+msgid "Generation, Nix version, last build and packages"
+msgstr "الجيل وإصدار Nix وآخر بناء والحزم"
+
+msgid "Bars"
+msgstr "أشرطة"
+
+msgid "Usage bars for memory, swap and disk"
+msgstr "أشرطة استخدام الذاكرة والمبادلة والقرص"
+
+msgid "Random logo"
+msgstr "شعار عشوائي"
+
+msgid "Random logo at each run"
+msgstr "شعار عشوائي عند كل تشغيل"
+
+msgid "Compact Roudix emblem"
+msgstr "شعار Roudix مدمج"
+
+msgid "Pixel-art Roudix emblem"
+msgstr "شعار Roudix بفن البكسل"
+
+msgid "Roudix emblem in braille dots"
+msgstr "شعار Roudix بنقاط برايل"
+
+msgid "Roudix emblem in a hexagon"
+msgstr "شعار Roudix داخل شكل سداسي"
+
+msgid "Roudix emblem with orbits"
+msgstr "شعار Roudix مع مدارات"
+
+msgid "Line-art Roudix emblem"
+msgstr "شعار Roudix بالخطوط"
+
+msgid "Roudix emblem with a shockwave"
+msgstr "شعار Roudix مع موجة صدمة"
+
+msgid "Star blasts, embers and shockwaves (fixed Roudix palette)"
+msgstr "انفجارات نجمية وجمرات وموجات صدمة (لوحة Roudix ثابتة)"
+
+msgid "Like roudix-supernova, Noctalia colors"
+msgstr "مثل roudix-supernova بألوان Noctalia"
+
+msgid "Logo effects"
+msgstr "تأثيرات الشعار"
+
+msgid "Animate the Roudix Orbit logo"
+msgstr "تحريك شعار Roudix Orbit"

@@ -34,12 +34,13 @@ from roudix_installer.pages.progress import ProgressPage
 from roudix_installer.pages.summary import SummaryPage
 from roudix_installer.pages.welcome import WelcomePage
 from roudix_installer.state import InstallState
+from roudix_installer.ui_helpers import set_flow
 
 
 class RoudixInstallerWindow(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="Roudix Installer")
-        self.set_default_size(880, 620)
+        self.set_default_size(960, 680)
 
         self.state = InstallState()
         self.state.mode = existing_nixos.detect_mode()
@@ -47,6 +48,8 @@ class RoudixInstallerWindow(Adw.ApplicationWindow):
             # The wizard converts the account that is running it: the user
             # must already exist, and keeps its own password.
             self.state.username = existing_nixos.current_user()
+
+        set_flow(self.state.mode == existing_nixos.MODE_EXISTING)
 
         # NavigationView *is* the window content — each page brings its own
         # Adw.ToolbarView/HeaderBar (see ui_helpers.page_with_header), which

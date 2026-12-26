@@ -114,8 +114,9 @@ roudix/
 ├── pkgs/
 │   ├── roudix-branding / roudix-config / roudix-welcome
 │   ├── roudix-switcher/             # GUI Roudix Customizer/Settings (рабочий стол, игры, редактор, терминал, браузер, оболочка, файловый менеджер, чат, система, интеграция)
-│   ├── roudix-kernel-switcher / roudix-scheduler-switcher / roudix-hw-sync
+│   ├── roudix-hardware
 │   ├── roudix-firewall/             # GUI межсетевого экрана (порты, доверенные интерфейсы → hosts/<host>/firewall.local.nix)
+│   ├── roudix-samba/                # Общие ресурсы Samba
 │   ├── roudix-disk/ · roudix-store/ # Дисковая утилита · центр приложений (Nix + Flatpak)
 │   └── nemo-terminal/
 │

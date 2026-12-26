@@ -9,6 +9,7 @@ function shot(n){
   var t=T[cur],s=t.s;if(!s.length)return;idx=(n+s.length)%s.length;
   $('td-img').src=s[idx][0];$('td-img').alt=s[idx][L()==='en'?2:1];
   put($('td-cap'),[s[idx][1],s[idx][2]]);
+  $('td-img').setAttribute('aria-label',(L()==='en'?'Enlarge: ':'Agrandir : ')+s[idx][L()==='en'?2:1]);
   $('td-thumbs').childNodes.forEach(function(b,k){b.setAttribute('aria-current',k===idx)});
 }
 function render(){
@@ -33,6 +34,15 @@ document.querySelectorAll('.app[data-tool]').forEach(function(el){
   el.addEventListener('click',function(){open(el.dataset.tool,el)});
   el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(el.dataset.tool,el)}});
 });
+// clic sur la capture : visionneuse plein écran
+function enlarge(){
+  if(!window.RoudixLightbox)return;
+  var t=T[cur];
+  window.RoudixLightbox.open(t.s.map(function(s){return{src:s[0],label:t.t+' : '+s[L()==='en'?2:1]}}),idx);
+}
+var big=$('td-img');big.classList.add('zoomable');big.tabIndex=0;big.setAttribute('role','button');
+big.addEventListener('click',enlarge);
+big.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();enlarge()}});
 dlg.querySelector('.td-x').addEventListener('click',function(){dlg.close()});
 dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',function(){if(opener)opener.focus()});

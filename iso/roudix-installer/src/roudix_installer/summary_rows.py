@@ -34,7 +34,8 @@ def summary_rows(s) -> list:
     disk_label = {
         "simple": f"{s.disk.device} — {s.disk.filesystem}, /boot {s.disk.boot_size_gb}G{swap_label} ({wiped})",
         "advanced": f"{s.disk.advanced_disko_path} (" + tr("custom disko") + ")",
-        "manual": (", ".join(f"{dev} → {mp}" for dev, mp in s.disk.manual_partitions.items())
+        "manual": (", ".join(f"{dev} → {mp}" + (f" [{tr('format')} {s.disk.manual_format[dev]}]" if dev in s.disk.manual_format else "")
+                              for dev, mp in s.disk.manual_partitions.items())
                    or tr("no partition assigned"))
                   + (tr(", hibernation") if s.disk.hibernation and "swap" in s.disk.manual_partitions.values() else ""),
     }[s.disk.mode]
