@@ -42,6 +42,12 @@
 ##                        noctalia.toml, so it follows the active Noctalia
 ##                        scheme/wallpaper. The logo outline then takes
 ##                        accent_primary / accent_secondary instead of Peach/Maroon.
+##   "roudix-supernova" — a full theme of its own (_effects/roudix-supernova/):
+##                        star-blast open / ember implosion close, shockwave
+##                        workspace reveal, corona border + focus flash,
+##                        iris scratchpad, panel glint, colour split on move,
+##                        stardust pointer wake. Roudix oranges.
+##   "roudix-supernova-noctalia" — the same, following the Noctalia palette.
 ##   "sakura-overdrive" — Ly-sec's full shader suite: animated border, screen
 ##                        and cursor effects + per-event animations
 ##                        (_effects/sakura-overdrive/, from Ly-sec/nixos).
@@ -259,6 +265,57 @@ let
       };
     };
 
+    # Supernova (_effects/roudix-supernova/): windows ignite from a star and
+    # implode into embers, shockwave workspace reveal, corona border, stardust
+    # pointer wake. Self-contained: does not build on roudix-plus. The shaders
+    # that time themselves (supernova) use a linear curve.
+    roudix-supernova = {
+      files = [ "${./_effects/roudix-supernova}/effect.toml" ];
+      colors = mocha;
+      effects = {
+        border = "roudix-supernova-corona";
+        cursor = "roudix-supernova-stardust";
+        max_fps = 60;
+      };
+      animation = {
+        windows_in = {
+          duration_ms = 650;
+          curve = "linear";
+          effect = "roudix-supernova";
+        };
+        windows_out = {
+          duration_ms = 480;
+          curve = "linear";
+          effect = "roudix-supernova";
+        };
+        windows_move.effect = "roudix-supernova-drift";
+        windows_drag.physics = true;
+        workspaces = {
+          style = "reveal";
+          duration_ms = 450;
+          curve = "easeout";
+          effect = "roudix-supernova-warp";
+        };
+        scratchpad = {
+          duration_ms = 380;
+          curve = "easeout";
+          effect = "roudix-supernova-eclipse";
+        };
+        layers = {
+          duration_ms = 260;
+          effect = "roudix-supernova-flare";
+        };
+        border = {
+          duration_ms = 500;
+          curve = "easeout";
+          effect = "roudix-supernova-pulse";
+        };
+      };
+    };
+
+    # Same, but colors follow the Noctalia palette.
+    roudix-supernova-noctalia = removeAttrs setups.roudix-supernova [ "colors" ];
+
     sakura-overdrive = sakuraCommon // {
       files = [ "${sakuraSrc}/effect.toml" ];
     };
@@ -276,7 +333,8 @@ let
 
   stripEffect = events: anim:
     anim // lib.genAttrs (lib.filter (e: anim ? ${e}) events)
-      (e: builtins.removeAttrs anim.${e} [ "effect" ]);
+      # `style = "reveal"` needs a shader, so it goes away with the effect.
+      (e: builtins.removeAttrs anim.${e} [ "effect" "style" ]);
 
   applyDisabled = anim:
     let

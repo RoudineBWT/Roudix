@@ -1,0 +1,56 @@
+# Roudix Supernova — Umbriel effect presets (original shaders for Roudix).
+# Selected by roudix.umbriel.effects = "roudix-supernova[-noctalia]", see
+# _animation.nix. Shader paths are relative to this file. All presets read the
+# [colors] palette (Roudix oranges, or Noctalia's in the -noctalia setup).
+
+# windows_in + windows_out: a star ignites then blasts the window open;
+# closing implodes it into embers.
+[effects.preset.roudix-supernova]
+kind = "animation"
+shader = "supernova.glsl"
+palette = true
+
+# workspaces (needs style = "reveal"): shockwave revealing the next workspace.
+[effects.preset.roudix-supernova-warp]
+kind = "animation"
+shader = "warp.glsl"
+palette = true
+
+# scratchpad: an iris rising from the bottom edge, rimmed with light.
+[effects.preset.roudix-supernova-eclipse]
+kind = "animation"
+shader = "eclipse.glsl"
+palette = true
+
+# layers (panels, notifications, launcher).
+[effects.preset.roudix-supernova-flare]
+kind = "animation"
+shader = "flare.glsl"
+palette = true
+
+# windows_move: a brief colour split while windows re-tile.
+[effects.preset.roudix-supernova-drift]
+kind = "animation"
+shader = "drift.glsl"
+
+# border event (focus change): the ring flashes white-hot.
+[effects.preset.roudix-supernova-pulse]
+kind = "animation"
+shader = "pulse.glsl"
+palette = true
+
+# Focused window: a solar corona. `padding` MUST equal PAD in corona.glsl.
+[effects.preset.roudix-supernova-corona]
+kind = "border"
+shader = "corona.glsl"
+palette = true
+padding = 7
+speed = 1.0
+# animated = false   # frozen corona, no per-frame cost
+
+# Stardust falling behind the pointer (uses the pointer path history).
+[effects.preset.roudix-supernova-stardust]
+kind = "cursor"
+shader = "stardust.glsl"
+palette = true
+radius = 40

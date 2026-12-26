@@ -26,7 +26,7 @@ in
     };
 
     effects = lib.mkOption {
-      type = lib.types.enum [ "none" "roudix" "roudix-plus" "roudix-aurora" "roudix-wobbly" "roudix-logo" "roudix-logo-wobbly" "roudix-orbit" "roudix-full" "roudix-full-noctalia" "sakura-overdrive" ];
+      type = lib.types.enum [ "none" "roudix" "roudix-plus" "roudix-aurora" "roudix-wobbly" "roudix-logo" "roudix-logo-wobbly" "roudix-orbit" "roudix-full" "roudix-full-noctalia" "roudix-supernova" "roudix-supernova-noctalia" "sakura-overdrive" ];
       default = "roudix";
       description = ''
         Umbriel only. Shader/animation setup:
@@ -55,6 +55,11 @@ in
           "roudix-full-noctalia": same as "roudix-full" but the colors follow the
                                Noctalia palette (logo outline, aurora border,
                                cursor halo). Use it with the Noctalia shell.
+          "roudix-supernova" : windows ignite from a star and implode into
+                               embers, shockwave workspace switch, solar
+                               corona border, stardust pointer wake (Roudix
+                               oranges, fixed).
+          "roudix-supernova-noctalia": same, with the Noctalia palette.
           "sakura-overdrive" : Ly-sec's full sakura/magical-girl suite — animated
                                border, screen and cursor effects and shader
                                animations on every event. Colors come from the
@@ -136,7 +141,7 @@ in
     warnings = lib.optional
       (isDms && builtins.elem config.roudix.umbriel.effects [
         "roudix-plus" "roudix-aurora" "roudix-wobbly" "roudix-orbit"
-        "roudix-full-noctalia" "sakura-overdrive"
+        "roudix-full-noctalia" "roudix-supernova-noctalia" "sakura-overdrive"
       ])
       "roudix: roudix.umbriel.effects = \"${config.roudix.umbriel.effects}\" takes its colors from Noctalia's palette; with roudix.desktop.shell = \"dms\" Umbriel's default colors are used. Prefer \"none\", \"roudix\", \"roudix-logo\" or \"roudix-full\".";
 

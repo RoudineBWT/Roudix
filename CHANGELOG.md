@@ -19,6 +19,7 @@
 
 ### ✨ Added
 
+- **Umbriel: Roudix Supernova effects** — `roudix.umbriel.effects = "roudix-supernova"` (or `"roudix-supernova-noctalia"`): star-blast window open, ember implosion close, shockwave workspace reveal, solar corona border, iris scratchpad, stardust pointer wake. Original shaders.
 - **Umbriel · liquid glass** (opt-in) · `roudix.umbriel.liquidGlass` puts a glass effect behind Noctalia's bar and panels.
 - **Roudix Config · private workspace** · a temporary workspace can be hidden from screenshots and screen sharing. New setting for the style of Umbriel's window switcher.
 - **Umbriel · title bars** (opt-in, Roudix Config → Title bar) · minimize, maximize and close buttons, coloured from the Noctalia palette. GTK apps get the same buttons; dialogs only get close. New "Darken unfocused windows" setting.

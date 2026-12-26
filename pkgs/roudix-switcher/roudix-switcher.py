@@ -796,6 +796,8 @@ UMBRIEL_EFFECTS = [
     {"id": "roudix-orbit",         "name": "roudix-orbit",         "subtitle": tr("\"Snowflake braid\" border + comet (Noctalia palette)")},
     {"id": "roudix-full",          "name": "roudix-full",          "subtitle": tr("Everything: logo, wobble, aurora (fixed Roudix palette)")},
     {"id": "roudix-full-noctalia", "name": "roudix-full-noctalia", "subtitle": tr("Like roudix-full, Noctalia colors")},
+    {"id": "roudix-supernova",     "name": "roudix-supernova",     "subtitle": tr("Star blasts, embers and shockwaves (fixed Roudix palette)")},
+    {"id": "roudix-supernova-noctalia", "name": "roudix-supernova-noctalia", "subtitle": tr("Like roudix-supernova, Noctalia colors")},
     {"id": "sakura-overdrive",     "name": "sakura-overdrive",     "subtitle": tr("Ly-sec's sakura suite — Noctalia colors")},
 ]
 
