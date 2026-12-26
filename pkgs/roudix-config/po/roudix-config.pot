@@ -214,6 +214,82 @@ msgstr ""
 msgid "Opacity: a number between 0 and 1"
 msgstr ""
 
+#: roudix-config-gui.py roudix-config.py
+msgid "Special workspace"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Scratchpad (opens on top)"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py roudix_config_core.py
+msgid "Temporary workspace"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Type"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Shortcuts"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "e.g. Mod+Y. “Send” moves the focused window there."
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Name"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Show / hide shortcut"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Send window shortcut (optional)"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Both are optional"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Command run when empty"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows that always open here (app_id)"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Their size in % of the screen (optional)"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Behaviour"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Default"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Window layout"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Stays visible when switching workspace"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows behind stay clickable"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Hide when its last window closes"
+msgstr ""
+
 #: roudix-config-gui.py
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
@@ -320,10 +396,6 @@ msgid "Restore this screen's default values"
 msgstr ""
 
 #: roudix-config-gui.py
-msgid "Default"
-msgstr ""
-
-#: roudix-config-gui.py
 msgid "Master"
 msgstr ""
 
@@ -396,7 +468,11 @@ msgid "Screens"
 msgstr ""
 
 #: roudix-config-gui.py roudix-config.py
-msgid "Shortcuts"
+msgid "Special workspaces"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "Scratchpads, or workspaces that only exist while you use them."
 msgstr ""
 
 #: roudix-config-gui.py
@@ -586,6 +662,18 @@ msgstr ""
 #: roudix-config-gui.py
 #, python-brace-format
 msgid "  ·  title: {m}"
+msgstr ""
+
+#: roudix-config-gui.py
+msgid "No special workspace"
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Saved — rebuild required."
+msgstr ""
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Deleted — rebuild required."
 msgstr ""
 
 #: roudix-config-gui.py roudix-config.py
@@ -2011,6 +2099,40 @@ msgstr ""
 msgid ""
 "Can't determine the desktop (roudix.desktop.type). Rebuild so that ~/.local/"
 "share/roudix/desktop-type gets created."
+msgstr ""
+
+#: roudix_config_core.py
+msgid "Name: letters, digits, - and _ only"
+msgstr ""
+
+#: roudix_config_core.py
+msgid "This name is already taken"
+msgstr ""
+
+#: roudix_config_core.py
+msgid "The name cannot be only digits"
+msgstr ""
+
+#: roudix_config_core.py
+msgid "A show / hide shortcut is required"
+msgstr ""
+
+#: roudix_config_core.py
+msgid "The two shortcuts must be different"
+msgstr ""
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "{key} is already used by: {action}"
+msgstr ""
+
+#: roudix_config_core.py
+msgid "Size: a percentage between 20 and 100"
+msgstr ""
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "send: {key}"
 msgstr ""
 
 #: roudix_config_core.py

@@ -29,14 +29,14 @@
     "Alt+Tab" = "spawn noctalia msg window-switcher hold";
 
     # ─── Screenshots ───
-    "Ctrl+Shift+1" = "spawn noctalia msg screenshot-region";
-    "Ctrl+Shift+2" = "spawn noctalia msg screenshot-fullscreen";
+    "Ctrl+Shift+1" = "screenshot-region";
+    "Ctrl+Shift+2" = "screenshot-output";
     # Noctalia annotation editor: freeze the screen and draw on it / live
     # transparent drawing overlay for presentations (noctalia 5.1+).
     "Mod+Shift+A" = "spawn noctalia msg screenshot-annotate";
     "Mod+Ctrl+A" = "spawn noctalia msg annotate";
     # Active-window capture via grim+slurp with manual targeting (click on
     # the window) — Umbriel has no native "focused window" action.
-    "Ctrl+Shift+3" = "spawn noctalia msg screenshot-window";
+    "Ctrl+Shift+3" = "screenshot-window";
   };
 }

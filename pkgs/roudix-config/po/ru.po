@@ -214,6 +214,82 @@ msgstr "Снимки экрана и записи"
 msgid "Opacity: a number between 0 and 1"
 msgstr "Непрозрачность: число от 0 до 1"
 
+#: roudix-config-gui.py roudix-config.py
+msgid "Special workspace"
+msgstr "Особое рабочее пространство"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Scratchpad (opens on top)"
+msgstr "Scratchpad (открывается поверх)"
+
+#: roudix-config-gui.py roudix-config.py roudix_config_core.py
+msgid "Temporary workspace"
+msgstr "Временное пространство"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Type"
+msgstr "Тип"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Shortcuts"
+msgstr "Сочетания клавиш"
+
+#: roudix-config-gui.py
+msgid "e.g. Mod+Y. “Send” moves the focused window there."
+msgstr "напр. Mod+Y. «Отправить» перемещает туда активное окно."
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Name"
+msgstr "Имя"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Show / hide shortcut"
+msgstr "Сочетание «показать / скрыть»"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Send window shortcut (optional)"
+msgstr "Сочетание для отправки окна (необязательно)"
+
+#: roudix-config-gui.py
+msgid "Both are optional"
+msgstr "Оба поля необязательны"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Command run when empty"
+msgstr "Команда, если пусто"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows that always open here (app_id)"
+msgstr "Окна, всегда открывающиеся здесь (app_id)"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Their size in % of the screen (optional)"
+msgstr "Их размер в % экрана (необязательно)"
+
+#: roudix-config-gui.py
+msgid "Behaviour"
+msgstr "Поведение"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Default"
+msgstr "По умолчанию"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Window layout"
+msgstr "Расположение окон"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Stays visible when switching workspace"
+msgstr "Остаётся при смене рабочего стола"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows behind stay clickable"
+msgstr "Окна позади остаются доступны"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Hide when its last window closes"
+msgstr "Скрывать после закрытия последнего окна"
+
 #: roudix-config-gui.py
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
@@ -330,10 +406,6 @@ msgid "Restore this screen's default values"
 msgstr "Вернуть значения по умолчанию для этого экрана"
 
 #: roudix-config-gui.py
-msgid "Default"
-msgstr "По умолчанию"
-
-#: roudix-config-gui.py
 msgid "Master"
 msgstr "Master"
 
@@ -407,8 +479,13 @@ msgid "Screens"
 msgstr "Экраны"
 
 #: roudix-config-gui.py roudix-config.py
-msgid "Shortcuts"
-msgstr "Сочетания клавиш"
+msgid "Special workspaces"
+msgstr "Особые пространства"
+
+#: roudix-config-gui.py
+msgid "Scratchpads, or workspaces that only exist while you use them."
+msgstr ""
+"Scratchpads или пространства, существующие только во время использования."
 
 #: roudix-config-gui.py
 msgid "Changes saved. Rebuild to apply them."
@@ -616,6 +693,18 @@ msgstr "Добавьте правило кнопкой +"
 #, python-brace-format
 msgid "  ·  title: {m}"
 msgstr "  ·  заголовок: {m}"
+
+#: roudix-config-gui.py
+msgid "No special workspace"
+msgstr "Нет особых пространств"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Saved — rebuild required."
+msgstr "Сохранено — нужна пересборка."
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Deleted — rebuild required."
+msgstr "Удалено — нужна пересборка."
 
 #: roudix-config-gui.py roudix-config.py
 msgid "Shortcuts reset — rebuild required."
@@ -2101,6 +2190,40 @@ msgid ""
 msgstr ""
 "Не удаётся определить рабочий стол (roudix.desktop.type). Выполните rebuild, "
 "чтобы был создан ~/.local/share/roudix/desktop-type."
+
+#: roudix_config_core.py
+msgid "Name: letters, digits, - and _ only"
+msgstr "Имя: только буквы, цифры, - и _"
+
+#: roudix_config_core.py
+msgid "This name is already taken"
+msgstr "Это имя уже занято"
+
+#: roudix_config_core.py
+msgid "The name cannot be only digits"
+msgstr "Имя не может состоять только из цифр"
+
+#: roudix_config_core.py
+msgid "A show / hide shortcut is required"
+msgstr "Нужно сочетание «показать / скрыть»"
+
+#: roudix_config_core.py
+msgid "The two shortcuts must be different"
+msgstr "Сочетания должны различаться"
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "{key} is already used by: {action}"
+msgstr "{key} уже занято: {action}"
+
+#: roudix_config_core.py
+msgid "Size: a percentage between 20 and 100"
+msgstr "Размер: от 20 до 100 процентов"
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "send: {key}"
+msgstr "отправить: {key}"
 
 #: roudix_config_core.py
 #, python-brace-format

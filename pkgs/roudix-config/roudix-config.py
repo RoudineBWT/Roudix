@@ -30,7 +30,7 @@ for _p in (_here.parent / "lib" / "roudix-config", _here):  # package layout, th
 from roudix_config_core import *  # noqa: F401,F403  (shared logic)
 from roudix_config_core import _collect, _run_json  # noqa: F401
 from roudix_config_core import edit_bind as edit_bind_override, delete_bind as delete_bind_override  # noqa: F401
-from roudix_config_backends import GROUPS, _coerce_setting  # noqa: E402
+from roudix_config_backends import GROUPS, PAD_LAYOUTS, _coerce_setting  # noqa: E402
 
 # ───────────────────────── TUI ─────────────────────────
 
@@ -364,6 +364,56 @@ def make_app():
                 raise ValueError(str(e) or tr("invalid value"))
 
     # ── main app ──
+    class PadForm(Modal):
+        def __init__(self, initial: dict | None, index):
+            super().__init__()
+            self.initial, self.index = initial or {}, index
+
+        def compose(self) -> ComposeResult:
+            pad = self.initial
+            with Vertical(id="box"):
+                yield Label(tr("Special workspace") + " — Ctrl+S / Esc")
+                with VerticalScroll(id="form"):
+                    yield Label(tr("Type"))
+                    yield Select([(tr("Scratchpad (opens on top)"), "pad"), (tr("Temporary workspace"), "temp")],
+                                 id="kind", value="temp" if pad.get("temporary") else "pad", allow_blank=False)
+                    yield Label(tr("Screen") + " (" + tr("Temporary workspace") + ")")
+                    screens = list_outputs()
+                    if pad.get("output") and pad["output"] not in screens:
+                        screens = [*screens, pad["output"]]
+                    yield Select([(o, o) for o in screens], id="output", prompt=UNSET, allow_blank=True,
+                                 **({"value": pad["output"]} if pad.get("output") else {}))
+                    for wid, label, value in (
+                            ("name", tr("Name"), pad.get("name", "")),
+                            ("key", tr("Show / hide shortcut"), pad.get("key", "")),
+                            ("send_key", tr("Send window shortcut (optional)"), pad.get("send_key", "")),
+                            ("command", tr("Command run when empty"), pad.get("command", "")),
+                            ("app_id", tr("Windows that always open here (app_id)"), pad.get("app_id", "")),
+                            ("size", tr("Their size in % of the screen (optional)"),
+                             str(round(pad["size"] * 100)) if pad.get("size") else "")):
+                        yield Label(label)
+                        yield Input(value=value, id=wid)
+                    yield Label(tr("Window layout"))
+                    yield Select([(tr("Default") if not m else m, m or "float") for m in PAD_LAYOUTS],
+                                 id="layout", value=pad.get("layout") or "float", allow_blank=False)
+                    for wid, label in (("sticky", tr("Stays visible when switching workspace")),
+                                       ("non_modal", tr("Windows behind stay clickable")),
+                                       ("hide_when_empty", tr("Hide when its last window closes"))):
+                        yield Label(label)
+                        yield Select([(tr("on"), "on"), (tr("off"), "off")], id=wid,
+                                     value="on" if pad.get(wid) else "off", allow_blank=False)
+                yield from self.footer_widgets()
+
+        def result(self) -> dict:
+            text = {k: self.query_one("#" + k, Input).value
+                    for k in ("name", "key", "send_key", "command", "app_id", "size")}
+            layout = self.query_one("#layout", Select).value
+            flags = {k: self.query_one("#" + k, Select).value == "on"
+                     for k in ("sticky", "non_modal", "hide_when_empty")}
+            return build_pad(layout="" if layout == "float" else layout, index=self.index,
+                             temporary=self.query_one("#kind", Select).value == "temp",
+                             output=chosen(self.query_one("#output", Select)) or "", **text, **flags)
+
     class ConfigApp(App):
         TITLE = "roudix-config"
         BINDINGS = [("a", "add", tr("Add")), ("e", "edit", tr("Edit")),
@@ -446,6 +496,10 @@ def make_app():
                                  "Once changed, the table is frozen: new default shortcuts added to the repo "
                                  "won't reach you any more (r to go back).")
                     yield Static(hint, classes="hint")
+                if "pads" in B.features:
+                    with TabPane(tr("Special workspaces"), id="t-pads"):
+                        yield DataTable(id="pads", cursor_type="row")
+                        yield Static(tr("a add · e edit · d delete"), classes="hint")
                 with TabPane(tr("Settings"), id="t-settings"):
                     yield DataTable(id="settings", cursor_type="row")
                     yield Static(tr("e edit · r restore this setting's default · F5 rebuild\n"
@@ -463,6 +517,8 @@ def make_app():
                 *(["workspaces"] if backend().workspace_names else []))
             self.query_one("#binds", DataTable).add_columns(tr("shortcut"), "action")
             self.query_one("#settings", DataTable).add_columns(tr("group"), tr("setting"), tr("value"))
+            if "pads" in backend().features:
+                self.query_one("#pads", DataTable).add_columns(tr("Name"), tr("settings"))
             nix = custom_path()
             ta = self.query_one("#nixedit", TextArea)
             ta.load_text(nix.read_text(encoding="utf-8") if nix.exists() else "")
@@ -472,7 +528,7 @@ def make_app():
 
         # rendering
         def render_all(self) -> None:
-            self.render_rules(); self.render_screens(); self.render_binds(); self.render_settings()
+            self.render_rules(); self.render_screens(); self.render_binds(); self.render_pads(); self.render_settings()
 
         def render_rules(self) -> None:
             t = self.query_one("#rules", DataTable); t.clear()
@@ -506,6 +562,25 @@ def make_app():
             mine = changed_bind_keys(get_overrides(self.data))
             for k, v in self.binds().items():
                 t.add_row(k + ("  ✎" if k in mine else ""), bind_action(v), key=k)
+
+        def render_pads(self) -> None:
+            if "pads" not in backend().features:
+                return
+            t = self.query_one("#pads", DataTable); t.clear()
+            for p in self.data.get("scratchpad", []):
+                t.add_row(p["name"], pad_summary(p))
+
+        def open_pad(self, index) -> None:
+            initial = self.data.get("scratchpad", [])[index] if index is not None else None
+
+            def done(pad):
+                if pad is None:
+                    return
+                save_pad(pad, index)
+                self.reload()
+                self.render_pads()
+                self.status(tr("Saved — rebuild required."))
+            self.push_screen(PadForm(initial, index), done)
 
         @staticmethod
         def show_value(sp, v, changed: bool) -> str:
@@ -544,6 +619,8 @@ def make_app():
                 self.open_bind(None)
             elif tab == "t-screens":
                 self.open_output(None)
+            elif tab == "t-pads":
+                self.open_pad(None)
 
         def action_edit(self) -> None:
             if self.blocked():
@@ -557,6 +634,10 @@ def make_app():
                 self.open_bind(self.cursor_key("#binds"))
             elif tab == "t-screens":
                 self.open_output(self.cursor_key("#screens"))
+            elif tab == "t-pads":
+                t = self.query_one("#pads", DataTable)
+                if t.row_count:
+                    self.open_pad(t.cursor_row)
             elif tab == "t-settings":
                 self.open_setting(self.cursor_key("#settings"))
 
@@ -570,6 +651,13 @@ def make_app():
                     del self.rules()[t.cursor_row]
                     self.persist(); self.render_rules()
                     self.status(tr("Rule deleted — rebuild required."))
+            elif tab == "t-pads":
+                t = self.query_one("#pads", DataTable)
+                if t.row_count:
+                    save_pad(None, t.cursor_row)
+                    self.reload()
+                    self.render_pads()
+                    self.status(tr("Deleted — rebuild required."))
             elif tab == "t-binds":
                 if not backend().can_delete_binds:
                     self.status(tr("{label}: deleting a default shortcut is done in the File tab.").format(label=backend().label))

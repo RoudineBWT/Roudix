@@ -215,6 +215,10 @@ in
     "Mod+Shift+T" = "window-toggle-pinned"; # pins above fullscreen
 
     # ─── Screenshots ───
+    # Umbriel's native capture (Print key), independent of the shell.
+    "Print" = "screenshot-region";
+    "Shift+Print" = "screenshot-output";
+    "Ctrl+Print" = "screenshot-window";
     # Ctrl+Shift+1/2/3 (region / screen / window) are shell-specific: see
     # _binds-noctalia.nix and _binds-dms.nix.
 
@@ -236,22 +240,17 @@ in
     # "Mod+Shift+Alt+3" = "workspace-swap --index 3";
   }
   # ─── Scratchpad ───
-  # scratchpadApps=false: implicit "default" scratchpad (no [[scratchpad]]
-  # entry in _rules.nix), so the 4 actions below have no suffix.
-  // (if !scratchpadApps then {
-    "Mod+Shift+Space" = "window-move-to-scratchpad";
-    "Mod+Space" = "scratchpad-toggle";
-    "Mod+Ctrl+Space" = "window-restore-from-scratchpad";
-    "Mod+Alt+Space" = "scratchpad-focus-next";
-  } else {
-    # scratchpadApps=true: 3 named scratchpads (see _rules.nix). Declaring
-    # a named scratchpad disables the implicit "default", so every action
-    # takes a ":name" suffix.
-
-    "Mod+Shift+Space" = ''spawn sh -c "umbriel msg window-toggle-pinned; umbriel msg window-move-to-scratchpad misc"'';
+  # "misc" is always declared (_rules.nix): every action takes its name.
+  // {
     "Mod+Space" = "scratchpad-toggle misc";
     "Mod+Ctrl+Space" = "window-restore-from-scratchpad misc";
     "Mod+Alt+Space" = "scratchpad-focus-next misc";
+  }
+  // (if !scratchpadApps then {
+    "Mod+Shift+Space" = "window-move-to-scratchpad misc";
+  } else {
+    # Unpin first: communication/music windows open pinned.
+    "Mod+Shift+Space" = ''spawn sh -c "umbriel msg window-toggle-pinned; umbriel msg window-move-to-scratchpad misc"'';
 
     # "communication" (Discord+Telegram) and "music" (Spotify): *-toggle
     # shows/hides everything the rule assigned there. *-Shift-* uses

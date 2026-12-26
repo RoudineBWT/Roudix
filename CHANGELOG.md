@@ -19,6 +19,10 @@
 
 ### ✨ Added
 
+- **Roudix Config · special workspaces** (Umbriel) · create scratchpads, or temporary workspaces that only exist while used, with shortcuts, an app that opens there, a command run when empty, tiling, sticky and more.
+- **Umbriel · native screenshots** · `Print` (region), `Shift+Print` (screen), `Ctrl+Print` (window). With Noctalia, `Ctrl+Shift+1/2/3` now use Umbriel's capture too. With DMS, `Alt+Tab` opens Umbriel's window switcher.
+- **Umbriel · scratchpad** · the generic one is now named `misc`. In hand-written binds, `scratchpad-toggle` becomes `scratchpad-toggle misc` (same for the other scratchpad actions).
+- **Roudix Config · shortcuts** · changing `Mod+Return`, `Mod+B` or `Mod+E` no longer conflicts with the repo's own binds at rebuild.
 - **`roudix-samba`** · a new window for Samba shares. Mount the shares of a NAS or another PC (on first access, read-only, guest or with credentials), find servers on the network and list their shares, and share your own folders. Settings go to the gitignored `hosts/<host>/samba.local.nix`; mount passwords stay in root-only files under `/etc/roudix-samba/`, never in the Nix store. Translated into every Roudix language, with a tile in Welcome. The installer and `roudix-transfer` carry `samba.local.nix` over, but not the passwords.
 - **Samba services** · `roudix.samba.server.enable` (Samba + `wsdd`) and `roudix.samba.discovery.enable` (Avahi), both off by default and switchable from `roudix-samba`. Mounting a share needs neither.
 - **GNOME and Cinnamon · Roudix palette** · `roudix.gnome.roudixTheme` and `roudix.desktop.cinnamon.roudixTheme` (on by default) recolour GTK and libadwaita apps; Cinnamon gets `Roudix` and `Roudix-Mint` themes.

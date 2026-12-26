@@ -212,6 +212,82 @@ msgstr "لقطات الشاشة والتسجيلات"
 msgid "Opacity: a number between 0 and 1"
 msgstr "الشفافية: رقم بين 0 و1"
 
+#: roudix-config-gui.py roudix-config.py
+msgid "Special workspace"
+msgstr "مساحة عمل خاصة"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Scratchpad (opens on top)"
+msgstr "Scratchpad (يظهر في الأعلى)"
+
+#: roudix-config-gui.py roudix-config.py roudix_config_core.py
+msgid "Temporary workspace"
+msgstr "مساحة عمل مؤقتة"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Type"
+msgstr "النوع"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Shortcuts"
+msgstr "الاختصارات"
+
+#: roudix-config-gui.py
+msgid "e.g. Mod+Y. “Send” moves the focused window there."
+msgstr "مثلاً Mod+Y. «الإرسال» ينقل النافذة النشطة إليها."
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Name"
+msgstr "الاسم"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Show / hide shortcut"
+msgstr "اختصار الإظهار / الإخفاء"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Send window shortcut (optional)"
+msgstr "اختصار إرسال النافذة (اختياري)"
+
+#: roudix-config-gui.py
+msgid "Both are optional"
+msgstr "كلاهما اختياري"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Command run when empty"
+msgstr "أمر يُشغَّل عندما تكون فارغة"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows that always open here (app_id)"
+msgstr "نوافذ تُفتح هنا دائماً (app_id)"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Their size in % of the screen (optional)"
+msgstr "حجمها كنسبة % من الشاشة (اختياري)"
+
+#: roudix-config-gui.py
+msgid "Behaviour"
+msgstr "السلوك"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Default"
+msgstr "الافتراضي"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Window layout"
+msgstr "تخطيط النوافذ"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Stays visible when switching workspace"
+msgstr "تبقى ظاهرة عند تبديل مساحة العمل"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows behind stay clickable"
+msgstr "تبقى النوافذ الخلفية قابلة للنقر"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Hide when its last window closes"
+msgstr "إخفاء عند إغلاق آخر نافذة"
+
 #: roudix-config-gui.py
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
@@ -326,10 +402,6 @@ msgid "Restore this screen's default values"
 msgstr "استعادة القيم الافتراضية لهذه الشاشة"
 
 #: roudix-config-gui.py
-msgid "Default"
-msgstr "الافتراضي"
-
-#: roudix-config-gui.py
 msgid "Master"
 msgstr "Master"
 
@@ -404,8 +476,12 @@ msgid "Screens"
 msgstr "الشاشات"
 
 #: roudix-config-gui.py roudix-config.py
-msgid "Shortcuts"
-msgstr "الاختصارات"
+msgid "Special workspaces"
+msgstr "مساحات عمل خاصة"
+
+#: roudix-config-gui.py
+msgid "Scratchpads, or workspaces that only exist while you use them."
+msgstr "Scratchpads أو مساحات لا توجد إلا أثناء استخدامها."
 
 #: roudix-config-gui.py
 msgid "Changes saved. Rebuild to apply them."
@@ -608,6 +684,18 @@ msgstr "أضف واحدة بزر +"
 #, python-brace-format
 msgid "  ·  title: {m}"
 msgstr "  ·  العنوان: {m}"
+
+#: roudix-config-gui.py
+msgid "No special workspace"
+msgstr "لا توجد مساحة خاصة"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Saved — rebuild required."
+msgstr "تم الحفظ — يلزم إعادة البناء."
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Deleted — rebuild required."
+msgstr "تم الحذف — يلزم إعادة البناء."
 
 #: roudix-config-gui.py roudix-config.py
 msgid "Shortcuts reset — rebuild required."
@@ -2062,6 +2150,40 @@ msgid ""
 msgstr ""
 "تعذّر تحديد سطح المكتب (roudix.desktop.type). نفّذ rebuild كي يُنشأ ~/.local/"
 "share/roudix/desktop-type."
+
+#: roudix_config_core.py
+msgid "Name: letters, digits, - and _ only"
+msgstr "الاسم: حروف وأرقام و - و _ فقط"
+
+#: roudix_config_core.py
+msgid "This name is already taken"
+msgstr "هذا الاسم مستخدم"
+
+#: roudix_config_core.py
+msgid "The name cannot be only digits"
+msgstr "لا يمكن أن يكون الاسم أرقاماً فقط"
+
+#: roudix_config_core.py
+msgid "A show / hide shortcut is required"
+msgstr "اختصار الإظهار / الإخفاء مطلوب"
+
+#: roudix_config_core.py
+msgid "The two shortcuts must be different"
+msgstr "يجب أن يختلف الاختصاران"
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "{key} is already used by: {action}"
+msgstr "{key} مستخدم بالفعل من: {action}"
+
+#: roudix_config_core.py
+msgid "Size: a percentage between 20 and 100"
+msgstr "الحجم: نسبة بين 20 و100"
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "send: {key}"
+msgstr "إرسال: {key}"
 
 #: roudix_config_core.py
 #, python-brace-format

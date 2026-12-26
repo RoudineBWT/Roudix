@@ -1214,6 +1214,66 @@ class Backend:
 
 # ───────────────────────── Umbriel ─────────────────────────
 
+PAD_ACTIONS = ("window-move-to-scratchpad", "scratchpad-toggle", "window-restore-from-scratchpad",
+               "window-toggle-scratchpad", "scratchpad-focus-next", "scratchpad-window-show-next",
+               "scratchpad-window-show-previous", "scratchpad-window-cycle", "scratchpad-window-cycle-previous")
+PAD_LAYOUTS = ("", "scrolling", "dwindle", "master", "stacking")   # "" = not set
+
+
+def pads_native(pads: list) -> dict:
+    """Special workspaces -> the Umbriel settings Nix merges in: scratchpads, or (temporary)
+    named workspaces that only exist while they are used."""
+    entries, spaces, rules, binds = [], [], [], {}
+    for p in pads:
+        name = p.get("name")
+        if not name:
+            continue
+        if p.get("temporary"):
+            w: dict = {"name": name, "persistent": False}
+            if p.get("output"):
+                w["home_output"] = p["output"]
+            if p.get("layout"):
+                w["layout"] = {"mode": p["layout"]}
+            spaces.append(w)
+            if p.get("app_id"):
+                rules.append({"match": {"app_id": p["app_id"]}, "default_workspace": name})
+            if p.get("key"):
+                binds[p["key"]] = f"workspace-switch {name}"
+            if p.get("send_key"):
+                binds[p["send_key"]] = f"window-move-to-workspace {name}"
+            continue
+        e: dict = {"name": name}
+        if p.get("command"):
+            e["spawn_when_empty"] = p["command"]
+        if p.get("layout") in PAD_LAYOUTS[1:]:
+            e["layout"] = {"mode": p["layout"]}
+        for flag in ("sticky", "hide_when_empty"):
+            if p.get(flag):
+                e[flag] = True
+        if p.get("non_modal"):
+            e["modal"] = False
+        entries.append(e)
+        if p.get("app_id"):
+            r: dict = {"match": {"app_id": p["app_id"]}, "default_scratchpad": name}
+            if p.get("size"):
+                r["default_floating_size"] = {"width": p["size"], "height": p["size"]}
+            rules.append(r)
+        if p.get("key"):
+            binds[p["key"]] = f"scratchpad-toggle {name}"
+        if p.get("send_key"):
+            binds[p["send_key"]] = f"window-toggle-scratchpad {name}"
+    out: dict = {}
+    if entries:
+        out["scratchpad"] = entries
+    if spaces:
+        out["workspace"] = spaces
+    if rules:
+        out["window_rule"] = rules
+    if binds:
+        out["keybinds"] = binds
+    return out
+
+
 class Umbriel(Backend):
     id = "umbriel"
     custom_name = "umbriel-custom.nix"
@@ -1228,10 +1288,12 @@ class Umbriel(Backend):
     vrr_choices = ("off", "on", "fullscreen")
     ws_layout_modes = ("scrolling", "dwindle", "master", "stacking")
     cli = "umbriel"
+    features = Backend.features | {"pads"}
 
     TEMPLATE = _HEAD + """\
         ov = data.overrides or {{ }};
         n = data.native or {{ }};
+        pads = n.keybinds or {{ }};
       in
       {{
         # window_rule: appended AFTER the repo's rules (Umbriel applies the last match).
@@ -1245,7 +1307,9 @@ class Umbriel(Backend):
         #   Written as [[workspace]] index+output rules appended AFTER the repo's own (the most
         #   specific, latest rule wins), so a position you did not touch keeps the repo's mode.
         programs.umbriel.settings = lib.mkMerge [
-          (lib.mkAfter {{ window_rule = data.window_rule or [ ]; }})
+          (lib.mkAfter {{ window_rule = (data.window_rule or [ ]) ++ (n.window_rule or [ ]); }})
+          (lib.optionalAttrs (n ? scratchpad) {{ scratchpad = lib.mkAfter n.scratchpad; }})
+          (lib.optionalAttrs (n ? workspace) {{ workspace = lib.mkAfter n.workspace; }})
           (lib.mkIf (ov ? workspace_layout) (lib.mkAfter {{
             workspace = lib.concatLists (lib.mapAttrsToList
               (out: modes: lib.mapAttrsToList
@@ -1257,10 +1321,11 @@ class Umbriel(Backend):
           (lib.optionalAttrs (ov ? output) {{
             output = lib.mapAttrsRecursive (_: lib.mkForce) ov.output;
           }})
-          (lib.optionalAttrs (ov ? keybinds_set) {{
-            keybinds = lib.mapAttrs (_: lib.mkForce) ov.keybinds_set;
+          # Priority 40: stronger than the repo's own mkForce (Mod+Return, Mod+B...).
+          (lib.optionalAttrs (!(ov ? keybinds) && (ov ? keybinds_set || pads != {{ }})) {{
+            keybinds = lib.mapAttrs (_: lib.mkOverride 40) ((ov.keybinds_set or {{ }}) // pads);
           }})
-          (lib.optionalAttrs (ov ? keybinds) {{ keybinds = lib.mkForce ov.keybinds; }})
+          (lib.optionalAttrs (ov ? keybinds) {{ keybinds = lib.mkOverride 40 (ov.keybinds // pads); }})
         ];
       }})
     {end}
@@ -1425,6 +1490,18 @@ class Umbriel(Backend):
             _nest(out, s.path.split("."), values[s.id])
         return out
 
+    def reconcile(self, data: dict) -> tuple[dict, list[str]]:
+        data, msgs = super().reconcile(data)
+        # The repo now always names its scratchpad "misc": stored bare actions would do nothing.
+        new = copy.deepcopy(data)
+        for key in ("keybinds", "keybinds_set"):
+            table = (new.get("overrides") or {}).get(key)
+            for k, v in (table.items() if isinstance(table, dict) else []):
+                action = self.bind_action(v)
+                if action in PAD_ACTIONS:
+                    table[k] = dict(v, action=action + " misc") if isinstance(v, dict) else action + " misc"
+        return new, msgs
+
     def _clean_ws_layouts(self, data: dict) -> dict:
         """Drop workspace-layout overrides that would break the build (unknown mode, bad index)."""
         wl = (data.get("overrides") or {}).get("workspace_layout")
@@ -1452,7 +1529,9 @@ class Umbriel(Backend):
         data, _ = self.reconcile(data)          # never write an override that no longer fits
         data = self._clean_ws_layouts(data)
         nat = self.native_settings((data.get("overrides") or {}).get("settings") or {})
-        full = dict(data, native={"settings": nat}) if nat else data
+        native = {"settings": nat} if nat else {}
+        native.update(pads_native(data.get("scratchpad") or []))
+        full = dict(data, native=native) if native else data
         return _render(self.TEMPLATE, tr("generated by Roudix Config — edit it through the app"), full)
 
 

@@ -21,6 +21,12 @@ MangoWC on Roudix without writing Nix by hand.
 Changes go to `modules/home/<compositor>-custom.nix` (`mango-custom.nix` for
 MangoWC) in `~/.config/roudix`. **Save**, then **Rebuild** (`nh os switch`).
 
+## Special workspaces (Umbriel)
+
+A page to create temporary workspaces (`persistent = false`) or named scratchpads: show/hide shortcut, send-window shortcut,
+app or command, floating or tiled, sticky, non-modal, hide when empty. The repo
+keeps its own `misc` scratchpad (`Mod+Space`).
+
 ## Configuring another compositor
 
 Pick it in the drop-down at the top of the sidebar, or run

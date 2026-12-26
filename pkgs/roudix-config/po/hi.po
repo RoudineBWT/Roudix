@@ -212,6 +212,82 @@ msgstr "स्क्रीनशॉट और रिकॉर्डिंग"
 msgid "Opacity: a number between 0 and 1"
 msgstr "अपारदर्शिता: 0 और 1 के बीच की संख्या"
 
+#: roudix-config-gui.py roudix-config.py
+msgid "Special workspace"
+msgstr "विशेष वर्कस्पेस"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Scratchpad (opens on top)"
+msgstr "Scratchpad (ऊपर खुलता है)"
+
+#: roudix-config-gui.py roudix-config.py roudix_config_core.py
+msgid "Temporary workspace"
+msgstr "अस्थायी वर्कस्पेस"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Type"
+msgstr "प्रकार"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Shortcuts"
+msgstr "शॉर्टकट"
+
+#: roudix-config-gui.py
+msgid "e.g. Mod+Y. “Send” moves the focused window there."
+msgstr "उदा. Mod+Y। “भेजें” सक्रिय विंडो को वहाँ ले जाता है।"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Name"
+msgstr "नाम"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Show / hide shortcut"
+msgstr "दिखाएँ / छिपाएँ शॉर्टकट"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Send window shortcut (optional)"
+msgstr "विंडो भेजने का शॉर्टकट (वैकल्पिक)"
+
+#: roudix-config-gui.py
+msgid "Both are optional"
+msgstr "दोनों वैकल्पिक हैं"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Command run when empty"
+msgstr "खाली होने पर चलने वाली कमांड"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows that always open here (app_id)"
+msgstr "हमेशा यहाँ खुलने वाली विंडो (app_id)"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Their size in % of the screen (optional)"
+msgstr "स्क्रीन के % में आकार (वैकल्पिक)"
+
+#: roudix-config-gui.py
+msgid "Behaviour"
+msgstr "व्यवहार"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Default"
+msgstr "डिफ़ॉल्ट"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Window layout"
+msgstr "विंडो लेआउट"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Stays visible when switching workspace"
+msgstr "वर्कस्पेस बदलने पर भी दिखता रहे"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows behind stay clickable"
+msgstr "पीछे की विंडो क्लिक करने योग्य रहें"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Hide when its last window closes"
+msgstr "आखिरी विंडो बंद होने पर छिपाएँ"
+
 #: roudix-config-gui.py
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
@@ -324,10 +400,6 @@ msgid "Restore this screen's default values"
 msgstr "इस स्क्रीन के डिफ़ॉल्ट मान बहाल करें"
 
 #: roudix-config-gui.py
-msgid "Default"
-msgstr "डिफ़ॉल्ट"
-
-#: roudix-config-gui.py
 msgid "Master"
 msgstr "Master"
 
@@ -400,8 +472,12 @@ msgid "Screens"
 msgstr "स्क्रीन"
 
 #: roudix-config-gui.py roudix-config.py
-msgid "Shortcuts"
-msgstr "शॉर्टकट"
+msgid "Special workspaces"
+msgstr "विशेष वर्कस्पेस"
+
+#: roudix-config-gui.py
+msgid "Scratchpads, or workspaces that only exist while you use them."
+msgstr "Scratchpads, या वर्कस्पेस जो उपयोग के समय ही रहते हैं।"
 
 #: roudix-config-gui.py
 msgid "Changes saved. Rebuild to apply them."
@@ -604,6 +680,18 @@ msgstr "+ बटन से एक जोड़ें"
 #, python-brace-format
 msgid "  ·  title: {m}"
 msgstr "  ·  शीर्षक: {m}"
+
+#: roudix-config-gui.py
+msgid "No special workspace"
+msgstr "कोई विशेष वर्कस्पेस नहीं"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Saved — rebuild required."
+msgstr "सहेजा गया — rebuild आवश्यक।"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Deleted — rebuild required."
+msgstr "हटाया गया — rebuild आवश्यक।"
 
 #: roudix-config-gui.py roudix-config.py
 msgid "Shortcuts reset — rebuild required."
@@ -2054,6 +2142,40 @@ msgid ""
 msgstr ""
 "डेस्कटॉप का पता नहीं लगाया जा सकता (roudix.desktop.type)। rebuild करें ताकि "
 "~/.local/share/roudix/desktop-type बन जाए।"
+
+#: roudix_config_core.py
+msgid "Name: letters, digits, - and _ only"
+msgstr "नाम: केवल अक्षर, अंक, - और _"
+
+#: roudix_config_core.py
+msgid "This name is already taken"
+msgstr "यह नाम पहले से लिया गया है"
+
+#: roudix_config_core.py
+msgid "The name cannot be only digits"
+msgstr "नाम केवल अंकों का नहीं हो सकता"
+
+#: roudix_config_core.py
+msgid "A show / hide shortcut is required"
+msgstr "दिखाएँ / छिपाएँ शॉर्टकट आवश्यक है"
+
+#: roudix_config_core.py
+msgid "The two shortcuts must be different"
+msgstr "दोनों शॉर्टकट अलग होने चाहिए"
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "{key} is already used by: {action}"
+msgstr "{key} पहले से इसमें उपयोग है: {action}"
+
+#: roudix_config_core.py
+msgid "Size: a percentage between 20 and 100"
+msgstr "आकार: 20 से 100 के बीच प्रतिशत"
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "send: {key}"
+msgstr "भेजें: {key}"
 
 #: roudix_config_core.py
 #, python-brace-format

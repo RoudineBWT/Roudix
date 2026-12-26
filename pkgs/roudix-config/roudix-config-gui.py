@@ -32,7 +32,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 
-from roudix_config_backends import BACKENDS
+from roudix_config_backends import BACKENDS, PAD_LAYOUTS
 from roudix_config_core import (  # noqa: E402
     PLACEMENTS, TRANSFORMS, availability, use_wm, prefetch_refs, needs_wm, desktop_type, tr, backend, bind_action, blur_label, bootstrap, build_rule, capture_label,
     build_sources, custom_path, effective_binds, effective_outputs, get_overrides, list_desktop_apps,
@@ -40,6 +40,7 @@ from roudix_config_core import (  # noqa: E402
     placement_label, remember_windows, reset_override, rule_preview, rule_summary, save_binds_override,
     save_data, save_output_override, set_bind,
     changed_bind_keys, delete_bind as delete_bind_override, edit_bind as edit_bind_override, binds_frozen,
+    build_pad, pad_summary, save_pad,
 )
 from roudix_config_core import (  # noqa: E402
     effective_settings, reset_setting, set_setting_override, settings_catalog, spawn_rebuild,
@@ -303,6 +304,75 @@ class RuleDialog(FormDialog):
             self.preview.set_text(rule_preview(self.result()))
         except ValueError as e:
             self.preview.set_text(f"⚠ {e}")
+
+
+# ───────────────────────── special workspaces ─────────────────────────
+
+class PadDialog(FormDialog):
+    def __init__(self, parent, sources, outputs, initial, index, on_done):
+        super().__init__(parent, tr("Special workspace"), on_done)
+        pad = initial or {}
+        self.sources, self.index = sources, index
+        self.outputs = list(outputs)
+        if pad.get("output") and pad["output"] not in self.outputs:
+            self.outputs.append(pad["output"])          # screen currently unplugged
+        g0 = self.group()
+        self.kind = combo(tr("Type"), [tr("Scratchpad (opens on top)"), tr("Temporary workspace")])
+        self.kind.set_selected(1 if pad.get("temporary") else 0)
+        self.output = combo(tr("Screen"), [UNSET] + self.outputs)
+        if pad.get("output"):
+            self.output.set_selected(self.outputs.index(pad["output"]) + 1)
+        g0.add(self.kind)
+        g0.add(self.output)
+        g = self.group(tr("Shortcuts"), tr("e.g. Mod+Y. “Send” moves the focused window there."))
+        self.name = entry(tr("Name"), pad.get("name", ""))
+        self.key = entry(tr("Show / hide shortcut"), pad.get("key", ""))
+        self.send_key = entry(tr("Send window shortcut (optional)"), pad.get("send_key", ""))
+        for w in (self.name, self.key, self.send_key):
+            g.add(w)
+        g2 = self.group(tr("Application"), tr("Both are optional"))
+        self.command = entry(tr("Command run when empty"), pad.get("command", ""))
+        self.pick = combo(tr("Pick an app"), [tr("(type it by hand)")] + [s["label"].strip() for s in sources],
+                          searchable=True)
+        self.pick.connect("notify::selected", self.on_pick)
+        self.app_id = entry(tr("Windows that always open here (app_id)"), pad.get("app_id", ""))
+        self.size = entry(tr("Their size in % of the screen (optional)"),
+                          str(round(pad["size"] * 100)) if pad.get("size") else "")
+        for w in (self.command, self.pick, self.app_id, self.size):
+            g2.add(w)
+        g3 = self.group(tr("Behaviour"))
+        self.layout = combo(tr("Window layout"), [tr("Default")] + list(PAD_LAYOUTS[1:]))
+        if pad.get("layout") in PAD_LAYOUTS:
+            self.layout.set_selected(PAD_LAYOUTS.index(pad["layout"]))
+        g3.add(self.layout)
+        self.flags = {}
+        for field, title in (("sticky", tr("Stays visible when switching workspace")),
+                             ("non_modal", tr("Windows behind stay clickable")),
+                             ("hide_when_empty", tr("Hide when its last window closes"))):
+            row = Adw.SwitchRow(title=title, active=bool(pad.get(field)))
+            self.flags[field] = row
+            g3.add(row)
+        self.kind.connect("notify::selected", lambda *_: self.sync_kind())
+        self.sync_kind()
+
+    def sync_kind(self) -> None:
+        temp = self.kind.get_selected() == 1
+        self.output.set_visible(temp)
+        for w in (self.command, self.size, *self.flags.values()):
+            w.set_visible(not temp)
+
+    def on_pick(self, *_):
+        i = self.pick.get_selected()
+        if 1 <= i <= len(self.sources):
+            self.app_id.set_text(self.sources[i - 1]["pattern"])
+
+    def result(self) -> dict:
+        return build_pad(self.name.get_text(), self.key.get_text(), self.send_key.get_text(),
+                         self.app_id.get_text(), self.command.get_text(),
+                         PAD_LAYOUTS[self.layout.get_selected()], self.size.get_text(),
+                         index=self.index, temporary=self.kind.get_selected() == 1,
+                         output=self.outputs[self.output.get_selected() - 1] if self.output.get_selected() else "",
+                         **{k: r.get_active() for k, r in self.flags.items()})
 
 
 # ───────────────────────── screens page ─────────────────────────
@@ -1119,6 +1189,10 @@ class ConfigWindow(Adw.ApplicationWindow):
         self.stack.add_titled(self.screens_page, "screens", tr("Screens"))
         self.binds_list = self.make_list_page("binds", tr("Shortcuts"), searchable=True,
                                               hint=self.binds_hint())
+        if "pads" in backend().features:
+            self.pads_list = self.make_list_page(
+                "pads", tr("Special workspaces"),
+                hint=tr("Scratchpads, or workspaces that only exist while you use them."))
         self.make_settings_pages()
         self.make_nix_page()
 
@@ -1203,6 +1277,8 @@ class ConfigWindow(Adw.ApplicationWindow):
         items += [("screens", tr("Screens"), "video-display-symbolic", windows),
                   ("rules", tr("Rules"), "view-list-symbolic", windows),
                   ("binds", tr("Shortcuts"), "input-keyboard-symbolic", windows)]
+        if "pads" in backend().features:
+            items.insert(-1, ("pads", tr("Special workspaces"), "view-paged-symbolic", windows))
         if any(g == "other" or g.startswith("all:") for g in present):
             items.append(("advanced", tr("All options"), "preferences-other-symbolic", advanced))
         items.append(("nix", tr("File"), "text-x-generic-symbolic", advanced))
@@ -1338,7 +1414,7 @@ class ConfigWindow(Adw.ApplicationWindow):
         child = self.stack.get_visible_child()
         if child is not None:
             self.content_page.set_title(self.stack.get_page(child).get_title() or "")
-        self.add_btn.set_visible(p in ("rules", "binds"))
+        self.add_btn.set_visible(p in ("rules", "binds", "pads"))
         self.reset_btn.set_visible(p in ("binds", "screens", "advanced") or p.startswith("set-"))
         self.save_btn.set_visible(p == "nix")
         if p == "nix":
@@ -1638,6 +1714,7 @@ class ConfigWindow(Adw.ApplicationWindow):
         self.render_rules()
         self.render_screens()
         self.render_binds()
+        self.render_pads()
         self.render_settings()
 
     def row(self, title: str, subtitle: str, on_edit, on_delete=None) -> Adw.ActionRow:
@@ -1686,11 +1763,47 @@ class ConfigWindow(Adw.ApplicationWindow):
         for text, r in getattr(self, "_bind_rows", []):
             r.set_visible(q in text)
 
+    def render_pads(self) -> None:
+        if "pads" not in backend().features:
+            return
+        clear(self.pads_list)
+        pads = self.data.get("scratchpad", [])
+        if not pads:
+            self.pads_list.append(Adw.ActionRow(title=tr("No special workspace"),
+                                                subtitle=tr("Add one with the + button")))
+        for i, p in enumerate(pads):
+            self.pads_list.append(self.row(p["name"], pad_summary(p), lambda i=i: self.edit_pad(i),
+                                           lambda i=i: self.delete_pad(i)))
+
+    def edit_pad(self, index) -> None:
+        if self.blocked():
+            return
+        windows = list_windows()
+        remember_windows(windows)
+        sources = build_sources(windows, load_seen(), list_desktop_apps())
+        initial = self.data.get("scratchpad", [])[index] if index is not None else None
+
+        def done(pad):
+            save_pad(pad, index)
+            self.reload()
+            self.render_pads()
+            self.toast(tr("Saved — rebuild required."))
+        PadDialog(self, sources, list_outputs(), initial, index, done).present()
+
+    def delete_pad(self, index) -> None:
+        if self.blocked():
+            return
+        save_pad(None, index)
+        self.reload()
+        self.render_pads()
+        self.toast(tr("Deleted — rebuild required."))
+
     # ── actions ──
     def on_add(self) -> None:
         if self.blocked():
             return
-        {"rules": lambda: self.edit_rule(None), "binds": lambda: self.edit_bind(None)}.get(
+        {"rules": lambda: self.edit_rule(None), "binds": lambda: self.edit_bind(None),
+         "pads": lambda: self.edit_pad(None)}.get(
             self.page_name(), lambda: None)()
 
     def on_reset(self) -> None:

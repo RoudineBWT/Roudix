@@ -36,13 +36,14 @@ let
 in
 {
   programs.umbriel.settings = {
-  # scratchpad = [] while scratchpadApps is false: no [[scratchpad]] entry
-  # in TOML → Umbriel keeps the implicit "default" scratchpad, so
-  # Mod+Shift+Space/Mod+Space/etc. below work without a suffix.
   # "communication" only relaunches Discord when the scratchpad holds no window
   # at all (Telegram open = not empty, so no spawn); "misc" has no command.
-  scratchpad = lib.optionals scratchpadApps [
+  scratchpad = [
+    # Always declared: defining ANY named scratchpad removes Umbriel's implicit
+    # "default", so the generic binds (_binds.nix) target "misc" and keep
+    # working when more pads are added (roudix-config → Special workspaces).
     { name = "misc"; }
+  ] ++ lib.optionals scratchpadApps [
     { name = "communication"; spawn_when_empty = "discord"; }
     ({ name = "music"; }
       // lib.optionalAttrs (musicPlayerCmd != null) { spawn_when_empty = musicPlayerCmd; })

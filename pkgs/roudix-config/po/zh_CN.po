@@ -211,6 +211,82 @@ msgstr "截图和录屏"
 msgid "Opacity: a number between 0 and 1"
 msgstr "不透明度：0 到 1 之间的数字"
 
+#: roudix-config-gui.py roudix-config.py
+msgid "Special workspace"
+msgstr "特殊工作区"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Scratchpad (opens on top)"
+msgstr "Scratchpad（在上层打开）"
+
+#: roudix-config-gui.py roudix-config.py roudix_config_core.py
+msgid "Temporary workspace"
+msgstr "临时工作区"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Type"
+msgstr "类型"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Shortcuts"
+msgstr "快捷键"
+
+#: roudix-config-gui.py
+msgid "e.g. Mod+Y. “Send” moves the focused window there."
+msgstr "例如 Mod+Y。“发送”会把当前窗口移到那里。"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Name"
+msgstr "名称"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Show / hide shortcut"
+msgstr "显示/隐藏快捷键"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Send window shortcut (optional)"
+msgstr "发送窗口快捷键（可选）"
+
+#: roudix-config-gui.py
+msgid "Both are optional"
+msgstr "两项均为可选"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Command run when empty"
+msgstr "为空时运行的命令"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows that always open here (app_id)"
+msgstr "始终在此打开的窗口（app_id）"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Their size in % of the screen (optional)"
+msgstr "占屏幕的百分比大小（可选）"
+
+#: roudix-config-gui.py
+msgid "Behaviour"
+msgstr "行为"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Default"
+msgstr "默认"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Window layout"
+msgstr "窗口布局"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Stays visible when switching workspace"
+msgstr "切换工作区时保持显示"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Windows behind stay clickable"
+msgstr "后方窗口仍可点击"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Hide when its last window closes"
+msgstr "最后一个窗口关闭时隐藏"
+
 #: roudix-config-gui.py
 msgid ""
 "Drag a screen to arrange them (they snap to each other's edges). Changes are "
@@ -323,10 +399,6 @@ msgid "Restore this screen's default values"
 msgstr "恢复此屏幕的默认值"
 
 #: roudix-config-gui.py
-msgid "Default"
-msgstr "默认"
-
-#: roudix-config-gui.py
 msgid "Master"
 msgstr "Master"
 
@@ -399,8 +471,12 @@ msgid "Screens"
 msgstr "屏幕"
 
 #: roudix-config-gui.py roudix-config.py
-msgid "Shortcuts"
-msgstr "快捷键"
+msgid "Special workspaces"
+msgstr "特殊工作区"
+
+#: roudix-config-gui.py
+msgid "Scratchpads, or workspaces that only exist while you use them."
+msgstr "Scratchpad，或仅在使用时存在的工作区。"
 
 #: roudix-config-gui.py
 msgid "Changes saved. Rebuild to apply them."
@@ -602,6 +678,18 @@ msgstr "使用 + 按钮添加一条"
 #, python-brace-format
 msgid "  ·  title: {m}"
 msgstr "  ·  标题：{m}"
+
+#: roudix-config-gui.py
+msgid "No special workspace"
+msgstr "没有特殊工作区"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Saved — rebuild required."
+msgstr "已保存 — 需要重新构建。"
+
+#: roudix-config-gui.py roudix-config.py
+msgid "Deleted — rebuild required."
+msgstr "已删除 — 需要重新构建。"
 
 #: roudix-config-gui.py roudix-config.py
 msgid "Shortcuts reset — rebuild required."
@@ -2047,6 +2135,40 @@ msgid ""
 msgstr ""
 "无法确定桌面环境（roudix.desktop.type）。请执行 rebuild，以创建 ~/.local/"
 "share/roudix/desktop-type。"
+
+#: roudix_config_core.py
+msgid "Name: letters, digits, - and _ only"
+msgstr "名称：只能用字母、数字、- 和 _"
+
+#: roudix_config_core.py
+msgid "This name is already taken"
+msgstr "该名称已被使用"
+
+#: roudix_config_core.py
+msgid "The name cannot be only digits"
+msgstr "名称不能全是数字"
+
+#: roudix_config_core.py
+msgid "A show / hide shortcut is required"
+msgstr "必须设置显示/隐藏快捷键"
+
+#: roudix_config_core.py
+msgid "The two shortcuts must be different"
+msgstr "两个快捷键必须不同"
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "{key} is already used by: {action}"
+msgstr "{key} 已被占用：{action}"
+
+#: roudix_config_core.py
+msgid "Size: a percentage between 20 and 100"
+msgstr "大小：20 到 100 之间的百分比"
+
+#: roudix_config_core.py
+#, python-brace-format
+msgid "send: {key}"
+msgstr "发送：{key}"
 
 #: roudix_config_core.py
 #, python-brace-format

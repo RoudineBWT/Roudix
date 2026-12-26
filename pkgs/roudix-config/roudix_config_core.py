@@ -870,6 +870,117 @@ def reset_bind(key: str) -> None:
         _put_binds(data, diff=diff)
 
 
+# ── special workspaces (scratchpads, temporary named workspaces) ──
+
+RESERVED_PADS = {"default", "misc", "communication", "music"}   # used by Umbriel / the repo
+
+
+def load_pads() -> list[dict]:
+    return list(load_data().get("scratchpad", []))
+
+
+def _key_id(key: str) -> tuple:
+    *mods, last = key.strip().lower().split("+")
+    return tuple(sorted("mod" if m == "super" else m for m in mods)), last
+
+
+def build_pad(name: str, key: str, send_key: str = "", app_id: str = "", command: str = "",
+              layout: str = "", size: str = "", sticky: bool = False, non_modal: bool = False,
+              hide_when_empty: bool = False, index: int | None = None,
+              temporary: bool = False, output: str = "") -> dict:
+    """Validate one special workspace. `index` = position of the one being edited."""
+    name, key, send_key = name.strip(), key.strip(), send_key.strip()
+    pads = load_pads()
+    if index is not None:
+        pads.pop(index)
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+        raise ValueError(tr("Name: letters, digits, - and _ only"))
+    if name in RESERVED_PADS or any(p["name"] == name for p in pads):
+        raise ValueError(tr("This name is already taken"))
+    if temporary:
+        if name.isdigit():
+            raise ValueError(tr("The name cannot be only digits"))
+        live = load_live()
+        ours = {p["name"] for p in load_pads()}          # may still be in the last build
+        taken = {w.get("name") for w in live.get("workspace") or []}
+        for o in (live.get("output") or {}).values():
+            if isinstance(o.get("workspaces"), list):
+                taken.update(o["workspaces"])
+        if name in taken - ours:
+            raise ValueError(tr("This name is already taken"))
+        command, size, sticky, non_modal, hide_when_empty = "", "", False, False, False
+    else:
+        output = ""
+    if not key:
+        raise ValueError(tr("A show / hide shortcut is required"))
+    if send_key and _key_id(send_key) == _key_id(key):
+        raise ValueError(tr("The two shortcuts must be different"))
+    used: dict = {}
+    for k, v in effective_binds(load_live(), get_overrides()).items():
+        action = bind_action(v).split()
+        # ignore our own pads' binds still present in the last build (the repo never
+        # switches workspaces by name, only with --index)
+        if len(action) == 2 and action[1] not in RESERVED_PADS and (
+                "scratchpad" in action[0] or action[0] in ("workspace-switch", "window-move-to-workspace")):
+            continue
+        used[_key_id(k)] = bind_action(v)
+    for p in pads:
+        for k in (p.get("key"), p.get("send_key")):
+            if k:
+                used[_key_id(k)] = p["name"]
+    for k in (key, send_key):
+        if k and _key_id(k) in used:
+            raise ValueError(tr("{key} is already used by: {action}").format(key=k, action=used[_key_id(k)]))
+    pad: dict = {"name": name, "key": key}
+    for field, value in (("send_key", send_key), ("app_id", app_id.strip()), ("command", command.strip()),
+                         ("layout", layout), ("sticky", sticky), ("non_modal", non_modal),
+                         ("hide_when_empty", hide_when_empty), ("temporary", temporary), ("output", output)):
+        if value:
+            pad[field] = value
+    size = str(size).strip().rstrip("%")
+    if size:
+        try:
+            pct = float(size)
+        except ValueError:
+            raise ValueError(tr("Size: a percentage between 20 and 100"))
+        pct = pct * 100 if pct <= 1 else pct
+        if not 20 <= pct <= 100:
+            raise ValueError(tr("Size: a percentage between 20 and 100"))
+        pad["size"] = round(pct / 100, 3)
+    return pad
+
+
+def save_pad(pad: dict | None, index: int | None = None) -> None:
+    """Add (index None), replace, or delete (pad None) a special workspace."""
+    data = load_data()
+    pads = list(data.get("scratchpad", []))
+    old = pads[index] if index is not None else None
+    if pad is None:
+        pads.pop(index)
+    elif index is None:
+        pads.append(pad)
+    else:
+        pads[index] = pad
+    data["scratchpad"] = pads
+    # a frozen shortcut table built earlier may still hold the old pad's binds
+    table = (data.get("overrides") or {}).get("keybinds")
+    if old and isinstance(table, dict):
+        for k, v in list(table.items()):
+            if bind_action(v) in {f"{a} {old['name']}" for a in (
+                    "scratchpad-toggle", "window-toggle-scratchpad",
+                    "workspace-switch", "window-move-to-workspace")}:
+                del table[k]
+    save_data(data)
+
+
+def pad_summary(pad: dict) -> str:
+    parts = [tr("Temporary workspace") if pad.get("temporary") else "Scratchpad", pad.get("key", "")]
+    if pad.get("send_key"):
+        parts.append(tr("send: {key}").format(key=pad["send_key"]))
+    parts += [pad[k] for k in ("output", "app_id", "command", "layout") if pad.get(k)]
+    return "  ·  ".join(parts)
+
+
 # ── Settings tab (curated knobs, see roudix_config_backends.*_SETTINGS) ──
 
 def settings_catalog() -> list:
