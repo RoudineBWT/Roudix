@@ -1156,6 +1156,14 @@ msgid "Roudix fastfetch config"
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Random logo at each run"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Animate the Roudix Orbit logo"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Footer line (separator + text)"
 msgstr ""
 
@@ -1192,6 +1200,30 @@ msgid "Framed System, Hardware and Software blocks"
 msgstr ""
 
 #: roudix-switcher.py
+msgid "A few short lines, for small terminals"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Hardware sheet: machine, components and screen"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Specs"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Generation, Nix version, last build and packages"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Bars"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Usage bars for memory, swap and disk"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "730-day challenge with a progress bar"
 msgstr ""
 
@@ -1224,6 +1256,26 @@ msgid "Roudix emblem"
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Compact Roudix emblem"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Pixel-art Roudix emblem"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Roudix emblem in braille dots"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Roudix emblem in a hexagon"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Roudix emblem with orbits"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Roudix emblem with a shockwave"
 msgstr ""
 
@@ -1241,6 +1293,10 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "NixOS snowflake, Roudix colours"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Line-art Roudix emblem"
 msgstr ""
 
 #: roudix-switcher.py
@@ -1884,6 +1940,10 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "Logo type"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Logo effects"
 msgstr ""
 
 #: roudix-switcher.py

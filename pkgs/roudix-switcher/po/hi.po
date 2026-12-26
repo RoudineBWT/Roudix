@@ -1192,6 +1192,14 @@ msgid "Roudix fastfetch config"
 msgstr "Roudix का fastfetch कॉन्फ़िग"
 
 #: roudix-switcher.py
+msgid "Random logo at each run"
+msgstr "हर बार चलाने पर यादृच्छिक लोगो"
+
+#: roudix-switcher.py
+msgid "Animate the Roudix Orbit logo"
+msgstr "Roudix Orbit लोगो को एनिमेट करें"
+
+#: roudix-switcher.py
 msgid "Footer line (separator + text)"
 msgstr "अंतिम पंक्ति (विभाजक + टेक्स्ट)"
 
@@ -1228,6 +1236,30 @@ msgid "Framed System, Hardware and Software blocks"
 msgstr "फ़्रेम वाले सिस्टम, हार्डवेयर और सॉफ़्टवेयर ब्लॉक"
 
 #: roudix-switcher.py
+msgid "A few short lines, for small terminals"
+msgstr "छोटे टर्मिनलों के लिए कुछ छोटी पंक्तियाँ"
+
+#: roudix-switcher.py
+msgid "Hardware sheet: machine, components and screen"
+msgstr "हार्डवेयर विवरण: मशीन, घटक और स्क्रीन"
+
+#: roudix-switcher.py
+msgid "Specs"
+msgstr "विनिर्देश"
+
+#: roudix-switcher.py
+msgid "Generation, Nix version, last build and packages"
+msgstr "जनरेशन, Nix संस्करण, पिछला बिल्ड और पैकेज"
+
+#: roudix-switcher.py
+msgid "Bars"
+msgstr "बार"
+
+#: roudix-switcher.py
+msgid "Usage bars for memory, swap and disk"
+msgstr "मेमोरी, स्वैप और डिस्क के उपयोग बार"
+
+#: roudix-switcher.py
 msgid "730-day challenge with a progress bar"
 msgstr "प्रगति बार के साथ 730 दिन की चुनौती"
 
@@ -1260,6 +1292,26 @@ msgid "Roudix emblem"
 msgstr "Roudix प्रतीक"
 
 #: roudix-switcher.py
+msgid "Compact Roudix emblem"
+msgstr "कॉम्पैक्ट Roudix प्रतीक"
+
+#: roudix-switcher.py
+msgid "Pixel-art Roudix emblem"
+msgstr "पिक्सेल आर्ट Roudix प्रतीक"
+
+#: roudix-switcher.py
+msgid "Roudix emblem in braille dots"
+msgstr "ब्रेल बिंदुओं में Roudix प्रतीक"
+
+#: roudix-switcher.py
+msgid "Roudix emblem in a hexagon"
+msgstr "षट्भुज में Roudix प्रतीक"
+
+#: roudix-switcher.py
+msgid "Roudix emblem with orbits"
+msgstr "कक्षाओं के साथ Roudix प्रतीक"
+
+#: roudix-switcher.py
 msgid "Roudix emblem with a shockwave"
 msgstr "शॉकवेव के साथ Roudix प्रतीक"
 
@@ -1278,6 +1330,10 @@ msgstr "बहुरंगी तितली"
 #: roudix-switcher.py
 msgid "NixOS snowflake, Roudix colours"
 msgstr "NixOS स्नोफ्लेक, Roudix के रंगों में"
+
+#: roudix-switcher.py
+msgid "Line-art Roudix emblem"
+msgstr "रेखाचित्र Roudix प्रतीक"
 
 #: roudix-switcher.py
 msgid "Panda (hoodie)"
@@ -1967,6 +2023,10 @@ msgstr "डिफ़ॉल्ट टेक्स्ट पर लौटाएँ
 #: roudix-switcher.py
 msgid "Logo type"
 msgstr "लोगो का प्रकार"
+
+#: roudix-switcher.py
+msgid "Logo effects"
+msgstr "लोगो प्रभाव"
 
 #: roudix-switcher.py
 msgid "ASCII logo"
@@ -2684,6 +2744,9 @@ msgstr ""
 #, python-brace-format
 msgid "✗ Unexpected error: {e}"
 msgstr "✗ अप्रत्याशित त्रुटि: {e}"
+
+#~ msgid "Random logo"
+#~ msgstr "यादृच्छिक लोगो"
 
 #~ msgid "<span color='gray'>No changes detected — nothing to do.</span>"
 #~ msgstr "<span color='gray'>कोई बदलाव नहीं मिला — कुछ करने को नहीं।</span>"

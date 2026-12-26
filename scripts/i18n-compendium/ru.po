@@ -2427,6 +2427,51 @@ msgstr "В рамке"
 msgid "Framed System, Hardware and Software blocks"
 msgstr "Блоки «Система», «Оборудование» и «Программы» в рамке"
 
+msgid "Compact"
+msgstr "Компактный"
+
+msgid "A few short lines, for small terminals"
+msgstr "Несколько коротких строк для маленьких терминалов"
+
+msgid "Specs"
+msgstr "Характеристики"
+
+msgid "Hardware sheet: machine, components and screen"
+msgstr "Сведения о железе: компьютер, компоненты и экран"
+
+msgid "Generation, Nix version, last build and packages"
+msgstr "Поколение, версия Nix, последняя сборка и пакеты"
+
+msgid "Bars"
+msgstr "Полосы"
+
+msgid "Usage bars for memory, swap and disk"
+msgstr "Полосы использования памяти, подкачки и диска"
+
+msgid "Random logo"
+msgstr "Случайный логотип"
+
+msgid "Random logo at each run"
+msgstr "Случайный логотип при каждом запуске"
+
+msgid "Compact Roudix emblem"
+msgstr "Компактная эмблема Roudix"
+
+msgid "Pixel-art Roudix emblem"
+msgstr "Эмблема Roudix в стиле пиксель-арт"
+
+msgid "Roudix emblem in braille dots"
+msgstr "Эмблема Roudix точками Брайля"
+
+msgid "Roudix emblem in a hexagon"
+msgstr "Эмблема Roudix в шестиугольнике"
+
+msgid "Roudix emblem with orbits"
+msgstr "Эмблема Roudix с орбитами"
+
+msgid "Line-art Roudix emblem"
+msgstr "Контурная эмблема Roudix"
+
 msgid "Roudix emblem with a shockwave"
 msgstr "Эмблема Roudix с ударной волной"
 
@@ -2435,3 +2480,9 @@ msgstr "Звёздные взрывы, тлеющие искры и ударны
 
 msgid "Like roudix-supernova, Noctalia colors"
 msgstr "Как roudix-supernova, цвета Noctalia"
+
+msgid "Logo effects"
+msgstr "Эффекты логотипа"
+
+msgid "Animate the Roudix Orbit logo"
+msgstr "Анимировать логотип Roudix Orbit"

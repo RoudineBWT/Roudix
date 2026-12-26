@@ -1234,6 +1234,14 @@ msgid "Roudix fastfetch config"
 msgstr "Configuración de fastfetch de Roudix"
 
 #: roudix-switcher.py
+msgid "Random logo at each run"
+msgstr "Logo aleatorio en cada ejecución"
+
+#: roudix-switcher.py
+msgid "Animate the Roudix Orbit logo"
+msgstr "Animar el logo Roudix Orbit"
+
+#: roudix-switcher.py
 msgid "Footer line (separator + text)"
 msgstr "Línea final (separador + texto)"
 
@@ -1270,6 +1278,30 @@ msgid "Framed System, Hardware and Software blocks"
 msgstr "Bloques de Sistema, Hardware y Software enmarcados"
 
 #: roudix-switcher.py
+msgid "A few short lines, for small terminals"
+msgstr "Unas pocas líneas cortas, para terminales pequeños"
+
+#: roudix-switcher.py
+msgid "Hardware sheet: machine, components and screen"
+msgstr "Ficha de hardware: equipo, componentes y pantalla"
+
+#: roudix-switcher.py
+msgid "Specs"
+msgstr "Especificaciones"
+
+#: roudix-switcher.py
+msgid "Generation, Nix version, last build and packages"
+msgstr "Generación, versión de Nix, última compilación y paquetes"
+
+#: roudix-switcher.py
+msgid "Bars"
+msgstr "Barras"
+
+#: roudix-switcher.py
+msgid "Usage bars for memory, swap and disk"
+msgstr "Barras de uso de memoria, swap y disco"
+
+#: roudix-switcher.py
 msgid "730-day challenge with a progress bar"
 msgstr "Reto de 730 días con barra de progreso"
 
@@ -1302,6 +1334,26 @@ msgid "Roudix emblem"
 msgstr "Emblema de Roudix"
 
 #: roudix-switcher.py
+msgid "Compact Roudix emblem"
+msgstr "Emblema de Roudix compacto"
+
+#: roudix-switcher.py
+msgid "Pixel-art Roudix emblem"
+msgstr "Emblema de Roudix en pixel art"
+
+#: roudix-switcher.py
+msgid "Roudix emblem in braille dots"
+msgstr "Emblema de Roudix en puntos braille"
+
+#: roudix-switcher.py
+msgid "Roudix emblem in a hexagon"
+msgstr "Emblema de Roudix en un hexágono"
+
+#: roudix-switcher.py
+msgid "Roudix emblem with orbits"
+msgstr "Emblema de Roudix con órbitas"
+
+#: roudix-switcher.py
 msgid "Roudix emblem with a shockwave"
 msgstr "Emblema de Roudix con una onda expansiva"
 
@@ -1320,6 +1372,10 @@ msgstr "Mariposa multicolor"
 #: roudix-switcher.py
 msgid "NixOS snowflake, Roudix colours"
 msgstr "Copo de NixOS, colores de Roudix"
+
+#: roudix-switcher.py
+msgid "Line-art Roudix emblem"
+msgstr "Emblema de Roudix en líneas"
 
 #: roudix-switcher.py
 msgid "Panda (hoodie)"
@@ -2027,6 +2083,10 @@ msgstr "Restablecer el texto predeterminado"
 #: roudix-switcher.py
 msgid "Logo type"
 msgstr "Tipo de logo"
+
+#: roudix-switcher.py
+msgid "Logo effects"
+msgstr "Efectos del logo"
 
 #: roudix-switcher.py
 msgid "ASCII logo"
@@ -2755,6 +2815,9 @@ msgstr ""
 #, python-brace-format
 msgid "✗ Unexpected error: {e}"
 msgstr "✗ Error inesperado: {e}"
+
+#~ msgid "Random logo"
+#~ msgstr "Logo aleatorio"
 
 #~ msgid "<span color='gray'>No changes detected — nothing to do.</span>"
 #~ msgstr ""

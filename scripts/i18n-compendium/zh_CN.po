@@ -2274,6 +2274,51 @@ msgstr "边框"
 msgid "Framed System, Hardware and Software blocks"
 msgstr "带边框的系统、硬件和软件区块"
 
+msgid "Compact"
+msgstr "紧凑"
+
+msgid "A few short lines, for small terminals"
+msgstr "几行简短内容，适合小终端"
+
+msgid "Specs"
+msgstr "硬件规格"
+
+msgid "Hardware sheet: machine, components and screen"
+msgstr "硬件信息：整机、组件与屏幕"
+
+msgid "Generation, Nix version, last build and packages"
+msgstr "系统代数、Nix 版本、上次构建与软件包"
+
+msgid "Bars"
+msgstr "进度条"
+
+msgid "Usage bars for memory, swap and disk"
+msgstr "内存、交换分区和磁盘的使用条"
+
+msgid "Random logo"
+msgstr "随机徽标"
+
+msgid "Random logo at each run"
+msgstr "每次运行时随机徽标"
+
+msgid "Compact Roudix emblem"
+msgstr "紧凑版 Roudix 徽标"
+
+msgid "Pixel-art Roudix emblem"
+msgstr "像素风 Roudix 徽标"
+
+msgid "Roudix emblem in braille dots"
+msgstr "盲文点阵 Roudix 徽标"
+
+msgid "Roudix emblem in a hexagon"
+msgstr "六边形中的 Roudix 徽标"
+
+msgid "Roudix emblem with orbits"
+msgstr "带轨道的 Roudix 徽标"
+
+msgid "Line-art Roudix emblem"
+msgstr "线条版 Roudix 徽标"
+
 msgid "Roudix emblem with a shockwave"
 msgstr "带冲击波的 Roudix 徽标"
 
@@ -2282,3 +2327,9 @@ msgstr "星爆、余烬与冲击波（固定 Roudix 配色）"
 
 msgid "Like roudix-supernova, Noctalia colors"
 msgstr "同 roudix-supernova，使用 Noctalia 配色"
+
+msgid "Logo effects"
+msgstr "徽标效果"
+
+msgid "Animate the Roudix Orbit logo"
+msgstr "让 Roudix Orbit 徽标动起来"

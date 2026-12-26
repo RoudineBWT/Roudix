@@ -1178,6 +1178,14 @@ msgid "Roudix fastfetch config"
 msgstr "Roudix 的 fastfetch 配置"
 
 #: roudix-switcher.py
+msgid "Random logo at each run"
+msgstr "每次运行时随机徽标"
+
+#: roudix-switcher.py
+msgid "Animate the Roudix Orbit logo"
+msgstr "让 Roudix Orbit 徽标动起来"
+
+#: roudix-switcher.py
 msgid "Footer line (separator + text)"
 msgstr "底部行(分隔线 + 文字)"
 
@@ -1214,6 +1222,30 @@ msgid "Framed System, Hardware and Software blocks"
 msgstr "带边框的系统、硬件和软件区块"
 
 #: roudix-switcher.py
+msgid "A few short lines, for small terminals"
+msgstr "几行简短内容，适合小终端"
+
+#: roudix-switcher.py
+msgid "Hardware sheet: machine, components and screen"
+msgstr "硬件信息：整机、组件与屏幕"
+
+#: roudix-switcher.py
+msgid "Specs"
+msgstr "硬件规格"
+
+#: roudix-switcher.py
+msgid "Generation, Nix version, last build and packages"
+msgstr "系统代数、Nix 版本、上次构建与软件包"
+
+#: roudix-switcher.py
+msgid "Bars"
+msgstr "进度条"
+
+#: roudix-switcher.py
+msgid "Usage bars for memory, swap and disk"
+msgstr "内存、交换分区和磁盘的使用条"
+
+#: roudix-switcher.py
 msgid "730-day challenge with a progress bar"
 msgstr "730 天挑战,带进度条"
 
@@ -1246,6 +1278,26 @@ msgid "Roudix emblem"
 msgstr "Roudix 徽标"
 
 #: roudix-switcher.py
+msgid "Compact Roudix emblem"
+msgstr "紧凑版 Roudix 徽标"
+
+#: roudix-switcher.py
+msgid "Pixel-art Roudix emblem"
+msgstr "像素风 Roudix 徽标"
+
+#: roudix-switcher.py
+msgid "Roudix emblem in braille dots"
+msgstr "盲文点阵 Roudix 徽标"
+
+#: roudix-switcher.py
+msgid "Roudix emblem in a hexagon"
+msgstr "六边形中的 Roudix 徽标"
+
+#: roudix-switcher.py
+msgid "Roudix emblem with orbits"
+msgstr "带轨道的 Roudix 徽标"
+
+#: roudix-switcher.py
 msgid "Roudix emblem with a shockwave"
 msgstr "带冲击波的 Roudix 徽标"
 
@@ -1264,6 +1316,10 @@ msgstr "彩色蝴蝶"
 #: roudix-switcher.py
 msgid "NixOS snowflake, Roudix colours"
 msgstr "NixOS 雪花，Roudix 配色"
+
+#: roudix-switcher.py
+msgid "Line-art Roudix emblem"
+msgstr "线条版 Roudix 徽标"
 
 #: roudix-switcher.py
 msgid "Panda (hoodie)"
@@ -1945,6 +2001,10 @@ msgid "Logo type"
 msgstr "标志类型"
 
 #: roudix-switcher.py
+msgid "Logo effects"
+msgstr "徽标效果"
+
+#: roudix-switcher.py
 msgid "ASCII logo"
 msgstr "ASCII 标志"
 
@@ -2616,6 +2676,9 @@ msgstr ""
 #, python-brace-format
 msgid "✗ Unexpected error: {e}"
 msgstr "✗ 意外错误：{e}"
+
+#~ msgid "Random logo"
+#~ msgstr "随机徽标"
 
 #~ msgid "<span color='gray'>No changes detected — nothing to do.</span>"
 #~ msgstr "<span color='gray'>未检测到更改 — 无需操作。</span>"

@@ -19,6 +19,9 @@
 
 ### ✨ Added
 
+- **Fastfetch · more presets and logos** · new `compact`, `specs`, `nix` and `bars` presets, five ASCII and four PNG variants of the Roudix emblem.
+- **Fastfetch · random logo** (opt-in) · `roudix.fastfetch.logo.random.enable` draws a new logo at each run; `logo.random.pool` limits the choice.
+- **Fastfetch · animated logo** · the planets of `roudix-orbit` move when fastfetch starts, until a key is pressed (`logo.animation.*`). With the PNG logo, kitty and ghostty 1.4+ play it without blocking the shell.
 - **Umbriel: Roudix Supernova effects** — `roudix.umbriel.effects = "roudix-supernova"` (or `"roudix-supernova-noctalia"`): star-blast window open, ember implosion close, shockwave workspace reveal, solar corona border, iris scratchpad, stardust pointer wake. Original shaders.
 - **Umbriel · liquid glass** (opt-in) · `roudix.umbriel.liquidGlass` puts a glass effect behind Noctalia's bar and panels.
 - **Roudix Config · private workspace** · a temporary workspace can be hidden from screenshots and screen sharing. New setting for the style of Umbriel's window switcher.

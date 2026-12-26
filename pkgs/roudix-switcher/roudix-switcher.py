@@ -1252,6 +1252,13 @@ FASTFETCH_MAIN_TOGGLES = [
      "default": True, "file": HOME_CONFIG_FILE},
 ]
 
+FASTFETCH_RANDOM_TOGGLES = [
+    {"id": "fastfetchRandom", "name": tr("Random logo at each run"),
+     "key": "roudix.fastfetch.logo.random.enable", "default": False, "file": HOME_CONFIG_FILE},
+    {"id": "fastfetchAnimation", "name": tr("Animate the Roudix Orbit logo"),
+     "key": "roudix.fastfetch.logo.animation.enable", "default": True, "file": HOME_CONFIG_FILE},
+]
+
 # Default of roudix.fastfetch.footer.text in fastfetch.nix.
 FASTFETCH_FOOTER_TEXT_KEY = "roudix.fastfetch.footer.text"
 FASTFETCH_FOOTER_TEXT_DEFAULT = "Romeo, Oscar, Uniform, Delta, India, X-ray!"
@@ -1270,6 +1277,10 @@ FASTFETCH_PRESETS = [
     {"id": "minimal", "name": tr("Minimal"), "subtitle": tr("Icons only, with a row of colour dots")},
     {"id": "tree", "name": tr("Tree"), "subtitle": tr("Tree layout, one colour per group")},
     {"id": "boxed", "name": tr("Boxed"), "subtitle": tr("Framed System, Hardware and Software blocks")},
+    {"id": "compact", "name": tr("Compact"), "subtitle": tr("A few short lines, for small terminals")},
+    {"id": "specs", "name": tr("Specs"), "subtitle": tr("Hardware sheet: machine, components and screen")},
+    {"id": "nix", "name": "Nix", "subtitle": tr("Generation, Nix version, last build and packages")},
+    {"id": "bars", "name": tr("Bars"), "subtitle": tr("Usage bars for memory, swap and disk")},
 ]
 
 FASTFETCH_TRACKERS = [
@@ -1308,6 +1319,21 @@ FASTFETCH_ASCII_LOGOS = [
     {"id": "roudix", "name": "Roudix", "subtitle": tr("Roudix emblem"),
      "ascii_preview": "roudix-ascii.txt", "preview_dir": FASTFETCH_DIR,
      "ascii_colors": FASTFETCH_ROUDIX_COLORS},
+    {"id": "roudix-small", "name": "Roudix Small", "subtitle": tr("Compact Roudix emblem"),
+     "ascii_preview": "roudix-small-ascii.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_ROUDIX_COLORS},
+    {"id": "roudix-pixel", "name": "Roudix Pixel", "subtitle": tr("Pixel-art Roudix emblem"),
+     "ascii_preview": "roudix-pixel-ascii.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_ROUDIX_COLORS},
+    {"id": "roudix-braille", "name": "Roudix Braille", "subtitle": tr("Roudix emblem in braille dots"),
+     "ascii_preview": "roudix-braille-ascii.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_ROUDIX_COLORS},
+    {"id": "roudix-badge", "name": "Roudix Badge", "subtitle": tr("Roudix emblem in a hexagon"),
+     "ascii_preview": "roudix-badge-ascii.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_ROUDIX_COLORS},
+    {"id": "roudix-orbit", "name": "Roudix Orbit", "subtitle": tr("Roudix emblem with orbits"),
+     "ascii_preview": "roudix-orbit-ascii.txt", "preview_dir": FASTFETCH_DIR,
+     "ascii_colors": FASTFETCH_ROUDIX_COLORS},
     {"id": "supernova", "name": "Supernova",
      "subtitle": tr("Roudix emblem with a shockwave"),
      "ascii_preview": "supernova-ascii.txt", "preview_dir": FASTFETCH_DIR,
@@ -1331,6 +1357,16 @@ FASTFETCH_PNG_LOGOS = [
      "preview": "nixos-logo.png",    "preview_dir": FASTFETCH_DIR, "preview_contain": True},
     {"id": "roudix",       "name": "Roudix",           "subtitle": tr("Roudix emblem"),
      "preview": "roudix-logo.png",   "preview_dir": FASTFETCH_DIR, "preview_contain": True},
+    {"id": "roudix-badge", "name": "Roudix Badge", "subtitle": tr("Roudix emblem in a hexagon"),
+     "preview": "roudix-badge.png", "preview_dir": FASTFETCH_DIR, "preview_contain": True},
+    {"id": "roudix-orbit", "name": "Roudix Orbit", "subtitle": tr("Roudix emblem with orbits"),
+     "preview": "roudix-orbit.png", "preview_dir": FASTFETCH_DIR, "preview_contain": True},
+    {"id": "roudix-outline", "name": "Roudix Outline", "subtitle": tr("Line-art Roudix emblem"),
+     "preview": "roudix-outline.png", "preview_dir": FASTFETCH_DIR, "preview_contain": True},
+    {"id": "roudix-pixel", "name": "Roudix Pixel", "subtitle": tr("Pixel-art Roudix emblem"),
+     "preview": "roudix-pixel.png", "preview_dir": FASTFETCH_DIR, "preview_contain": True},
+    {"id": "supernova", "name": "Supernova", "subtitle": tr("Roudix emblem with a shockwave"),
+     "preview": "supernova-logo.png", "preview_dir": FASTFETCH_DIR, "preview_contain": True},
     {"id": "panda-hoodie", "name": tr("Panda (hoodie)"),   "subtitle": tr("Red panda wearing the Roudix hoodie"),
      "preview": "panda-hoodie.png",  "preview_dir": FASTFETCH_DIR, "preview_contain": True},
     {"id": "panda-head",   "name": tr("Panda (head)"),     "subtitle": tr("Red panda, head only"),
@@ -3947,6 +3983,14 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             tr("Logo type"), FASTFETCH_LOGO_TYPES, "roudix.fastfetch.logo.type", "ascii")
         fastfetch_page.append(self.fastfetch_logo_type_selector)
 
+        self.fastfetch_random_toggles = host_filter_items(FASTFETCH_RANDOM_TOGGLES)
+        self.fastfetch_random_group = ToggleListGroup(
+            tr("Logo effects"), self.fastfetch_random_toggles,
+            {t["id"]: get_bool_option(t["key"], t["default"], path=t["file"])
+             for t in self.fastfetch_random_toggles},
+        )
+        fastfetch_page.append(self.fastfetch_random_group)
+
         self.fastfetch_ascii_selector = _ff_selector(
             tr("ASCII logo"), FASTFETCH_ASCII_LOGOS, "roudix.fastfetch.logo.ascii", "roudix")
         fastfetch_page.append(self.fastfetch_ascii_selector)
@@ -3967,6 +4011,9 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         ff_footer_switch = self.fastfetch_footer_group.switches.get("footer")
         if ff_footer_switch is not None:
             ff_footer_switch.connect("notify::active", lambda *_: self._update_fastfetch_visibility())
+        ff_random_switch = self.fastfetch_random_group.switches.get("fastfetchRandom")
+        if ff_random_switch is not None:
+            ff_random_switch.connect("notify::active", lambda *_: self._update_fastfetch_visibility())
         self.fastfetch_logo_type_selector.on_selected = lambda _id: self._update_fastfetch_visibility()
         self._update_fastfetch_visibility()
 
@@ -4242,6 +4289,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             ("tune",  self.tuning_items,        self.tuning_group,          lambda de: self._tuning_master_on()),
             ("spice", self.spicetify_toggles,   self.spicetify_group,       lambda de: self.music_player_selector.selected_id == "spotify"),
             ("ffmain", self.fastfetch_main_toggles,   self.fastfetch_main_group,   lambda de: True),
+            ("ffrand", self.fastfetch_random_toggles, self.fastfetch_random_group, lambda de: self._fastfetch_nix_on()),
             ("fffoot", self.fastfetch_footer_toggles, self.fastfetch_footer_group, lambda de: self._fastfetch_nix_on()),
             ("noct",  self.noctalia_toggles,    self.noctalia_toggle_group, lambda de: self._noctalia_relevant(de)),
         ]
@@ -5185,8 +5233,11 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.fastfetch_footer_group.set_visible(on)
         self.fastfetch_footer_text_group.set_visible(on and self._fastfetch_footer_on())
         self.fastfetch_logo_type_selector.set_visible(on)
-        self.fastfetch_ascii_selector.set_visible(on and not png)
-        self.fastfetch_png_selector.set_visible(on and png)
+        random_sw = self.fastfetch_random_group.switches.get("fastfetchRandom")
+        random = random_sw is not None and random_sw.get_active()
+        self.fastfetch_random_group.set_visible(on)
+        self.fastfetch_ascii_selector.set_visible(on and not png and not random)
+        self.fastfetch_png_selector.set_visible(on and png and not random)
         self.fastfetch_protocol_selector.set_visible(on and png)
 
     def _update_plymouth_cascade(self):
