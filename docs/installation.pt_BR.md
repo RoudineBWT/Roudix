@@ -145,6 +145,7 @@ Edite o `hosts/roudix/local.nix` para corresponder ao seu hardware:
   # roudix.gaming.apps.heroic.enable        = false;
   # roudix.gaming.apps.faugus.enable        = false;
   # roudix.gaming.apps.epic.enable          = false;
+  # roudix.gaming.apps.openbnet.enable      = false;
   # roudix.gaming.apps.prismlauncher.enable = false;
   # roudix.gaming.apps.vintagestory.enable  = false;
   # roudix.gaming.apps.bedrock.enable       = false;

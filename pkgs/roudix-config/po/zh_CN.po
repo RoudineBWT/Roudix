@@ -301,6 +301,7 @@ msgid "Windows that always open here (app_id)"
 msgstr "始终在此打开的窗口（app_id）"
 
 #: roudix-config-gui.py roudix-config.py
+#, no-python-format
 msgid "Their size in % of the screen (optional)"
 msgstr "占屏幕的百分比大小（可选）"
 

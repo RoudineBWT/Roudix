@@ -1091,7 +1091,9 @@ msgstr "Если вы уже разметили диск сами (fdisk, cfdisk
 msgid ""
 "Formatted partitions will be erased. Partitions left on “Skip” are never "
 "touched."
-msgstr "Отформатированные разделы будут стёрты. Разделы, помеченные «Пропустить», не затрагиваются."
+msgstr ""
+"Отформатированные разделы будут стёрты. Разделы, помеченные «Пропустить», не "
+"затрагиваются."
 
 #: src/roudix_installer/pages/disk.py
 msgid "Assign mountpoints"

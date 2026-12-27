@@ -1088,7 +1088,9 @@ msgstr "Si tu as déjà partitionné toi-même (fdisk, cfdisk…) dans un termin
 msgid ""
 "Formatted partitions will be erased. Partitions left on “Skip” are never "
 "touched."
-msgstr "Les partitions formatées seront effacées. Les partitions laissées sur « Ignorer » ne sont jamais modifiées."
+msgstr ""
+"Les partitions formatées seront effacées. Les partitions laissées sur "
+"« Ignorer » ne sont jamais modifiées."
 
 #: src/roudix_installer/pages/disk.py
 msgid "Assign mountpoints"

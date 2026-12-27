@@ -2436,3 +2436,9 @@ msgstr "تأثيرات الشعار"
 
 msgid "Animate the Roudix Orbit logo"
 msgstr "تحريك شعار Roudix Orbit"
+
+msgid "Roudix — supernova"
+msgstr "Roudix — سوبرنوفا"
+
+msgid "A star ignites into the logo, shock wave and sparks"
+msgstr "نجمة تتحول إلى الشعار، مع موجة صدمية وشرر"

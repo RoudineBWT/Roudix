@@ -28,12 +28,14 @@ in
           roudix-orbit     logo inside a ring of dots, a comet runs around it
           roudix-sonar     rings spreading from the logo like a sonar ping,
                            thin progress bar
+          roudix-supernova a star ignites into the logo, then a shock wave and
+                           sparks, thin progress bar
           roudix-light     light theme: cream background, orange progress
                            line along the bottom of the screen
       '';
       type = lib.types.enum [
         "roudix" "roudix-spin" "roudix-gradient" "roudix-ember" "roudix-panda"
-        "roudix-dots" "roudix-orbit" "roudix-sonar" "roudix-light"
+        "roudix-dots" "roudix-orbit" "roudix-sonar" "roudix-light" "roudix-supernova"
       ];
       default = "roudix";
     };

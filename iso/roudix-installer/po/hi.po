@@ -1083,7 +1083,8 @@ msgstr "यदि आप टर्मिनल में (fdisk, cfdisk…) ख�
 msgid ""
 "Formatted partitions will be erased. Partitions left on “Skip” are never "
 "touched."
-msgstr "फ़ॉर्मैट किए गए विभाजन मिटा दिए जाएँगे। “छोड़ें” पर रखे गए विभाजनों को कभी नहीं छुआ जाता।"
+msgstr ""
+"फ़ॉर्मैट किए गए विभाजन मिटा दिए जाएँगे। “छोड़ें” पर रखे गए विभाजनों को कभी नहीं छुआ जाता।"
 
 #: src/roudix_installer/pages/disk.py
 msgid "Assign mountpoints"

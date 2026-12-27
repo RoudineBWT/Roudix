@@ -2333,3 +2333,9 @@ msgstr "徽标效果"
 
 msgid "Animate the Roudix Orbit logo"
 msgstr "让 Roudix Orbit 徽标动起来"
+
+msgid "Roudix — supernova"
+msgstr "Roudix — 超新星"
+
+msgid "A star ignites into the logo, shock wave and sparks"
+msgstr "星星点燃化为徽标，伴随冲击波和火花"
