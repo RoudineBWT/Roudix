@@ -2461,3 +2461,9 @@ msgstr "लोगो प्रभाव"
 
 msgid "Animate the Roudix Orbit logo"
 msgstr "Roudix Orbit लोगो को एनिमेट करें"
+
+msgid "Roudix — supernova"
+msgstr "Roudix — सुपरनोवा"
+
+msgid "A star ignites into the logo, shock wave and sparks"
+msgstr "एक तारा लोगो बन जाता है, शॉकवेव और चिंगारियाँ"

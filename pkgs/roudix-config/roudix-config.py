@@ -389,6 +389,7 @@ def make_app():
                             ("send_key", tr("Send window shortcut (optional)"), pad.get("send_key", "")),
                             ("command", tr("Command run when empty"), pad.get("command", "")),
                             ("app_id", tr("Windows that always open here (app_id)"), pad.get("app_id", "")),
+                            # xgettext:no-python-format
                             ("size", tr("Their size in % of the screen (optional)"),
                              str(round(pad["size"] * 100)) if pad.get("size") else "")):
                         yield Label(label)

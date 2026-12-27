@@ -1086,7 +1086,9 @@ msgstr "إذا كنت قد قسّمت القرص بنفسك (fdisk وcfdisk…) 
 msgid ""
 "Formatted partitions will be erased. Partitions left on “Skip” are never "
 "touched."
-msgstr "سيتم مسح الأقسام التي تمت تهيئتها. الأقسام المتروكة على «تخطّي» لا يتم المساس بها أبدًا."
+msgstr ""
+"سيتم مسح الأقسام التي تمت تهيئتها. الأقسام المتروكة على «تخطّي» لا يتم المساس "
+"بها أبدًا."
 
 #: src/roudix_installer/pages/disk.py
 msgid "Assign mountpoints"

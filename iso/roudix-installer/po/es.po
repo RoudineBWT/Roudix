@@ -1091,7 +1091,9 @@ msgstr "Si ya lo has particionado tú mismo (fdisk, cfdisk…) en una terminal"
 msgid ""
 "Formatted partitions will be erased. Partitions left on “Skip” are never "
 "touched."
-msgstr "Las particiones formateadas se borrarán. Las particiones dejadas en «Omitir» nunca se tocan."
+msgstr ""
+"Las particiones formateadas se borrarán. Las particiones dejadas en «Omitir» "
+"nunca se tocan."
 
 #: src/roudix_installer/pages/disk.py
 msgid "Assign mountpoints"

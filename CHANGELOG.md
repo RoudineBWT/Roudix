@@ -19,6 +19,7 @@
 
 ### ✨ Added
 
+- **Plymouth: `roudix-supernova`** boot splash: a star ignites into the logo, six-arc shock wave and sparks, thin progress bar.
 - **roudix** · OpenBattlenet, an open-source Battle.net launcher, as an opt-in gaming app (`roudix.gaming.apps.openbnet.enable`, off by default), from roudix-caches
 
 ---

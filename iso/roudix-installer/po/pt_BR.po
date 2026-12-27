@@ -1093,7 +1093,9 @@ msgstr ""
 msgid ""
 "Formatted partitions will be erased. Partitions left on “Skip” are never "
 "touched."
-msgstr "As partições formatadas serão apagadas. As partições deixadas em “Ignorar” nunca são alteradas."
+msgstr ""
+"As partições formatadas serão apagadas. As partições deixadas em “Ignorar” "
+"nunca são alteradas."
 
 #: src/roudix_installer/pages/disk.py
 msgid "Assign mountpoints"

@@ -341,6 +341,7 @@ class PadDialog(FormDialog):
                           searchable=True)
         self.pick.connect("notify::selected", self.on_pick)
         self.app_id = entry(tr("Windows that always open here (app_id)"), pad.get("app_id", ""))
+        # xgettext:no-python-format
         self.size = entry(tr("Their size in % of the screen (optional)"),
                           str(round(pad["size"] * 100)) if pad.get("size") else "")
         for w in (self.command, self.pick, self.app_id, self.size):

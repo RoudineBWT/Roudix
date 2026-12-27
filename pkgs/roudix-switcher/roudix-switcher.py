@@ -846,6 +846,8 @@ PLYMOUTH_THEMES = [
      "preview": "roudix-sonar.png"},
     {"id": "roudix-light",    "name": tr("Roudix — light"),  "subtitle": tr("Cream background, progress line along the bottom"),
      "preview": "roudix-light.png"},
+    {"id": "roudix-supernova", "name": tr("Roudix — supernova"), "subtitle": tr("A star ignites into the logo, shock wave and sparks"),
+     "preview": "roudix-supernova.png"},
 ]
 
 # roudix.gaming.mangohud.defaultPreset (modules/system/gaming/gaming.nix) — niveau

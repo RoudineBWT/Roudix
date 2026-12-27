@@ -652,6 +652,14 @@ msgid "Roudix — light"
 msgstr "Roudix — light"
 
 #: roudix-switcher.py
+msgid "A star ignites into the logo, shock wave and sparks"
+msgstr "Una estrella se convierte en el logo, onda expansiva y chispas"
+
+#: roudix-switcher.py
+msgid "Roudix — supernova"
+msgstr "Roudix — supernova"
+
+#: roudix-switcher.py
 msgid "Hidden"
 msgstr "Oculto"
 

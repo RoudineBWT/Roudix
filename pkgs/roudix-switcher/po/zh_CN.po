@@ -636,6 +636,14 @@ msgid "Roudix — light"
 msgstr "Roudix — light"
 
 #: roudix-switcher.py
+msgid "A star ignites into the logo, shock wave and sparks"
+msgstr "星星点燃化为徽标，伴随冲击波和火花"
+
+#: roudix-switcher.py
+msgid "Roudix — supernova"
+msgstr "Roudix — 超新星"
+
+#: roudix-switcher.py
 msgid "Hidden"
 msgstr "隐藏"
 

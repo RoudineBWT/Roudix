@@ -2501,3 +2501,9 @@ msgstr "Efeitos do logo"
 
 msgid "Animate the Roudix Orbit logo"
 msgstr "Animar o logo Roudix Orbit"
+
+msgid "Roudix — supernova"
+msgstr "Roudix — supernova"
+
+msgid "A star ignites into the logo, shock wave and sparks"
+msgstr "Uma estrela vira o logo, onda de choque e faíscas"
