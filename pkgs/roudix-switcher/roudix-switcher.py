@@ -418,6 +418,7 @@ GAMING_APPS = [
     {"id": "heroic",        "name": "Heroic",         "key": "roudix.gaming.apps.heroic.enable",        "default": False},
     {"id": "faugus",        "name": "Faugus Launcher","key": "roudix.gaming.apps.faugus.enable",        "default": False},
     {"id": "epic",          "name": "Epic Games Launcher", "key": "roudix.gaming.apps.epic.enable",     "default": False},
+    {"id": "openbnet",      "name": "OpenBattlenet", "key": "roudix.gaming.apps.openbnet.enable",   "default": False},
     {"id": "prismlauncher", "name": "Prism Launcher", "key": "roudix.gaming.apps.prismlauncher.enable", "default": False},
     {"id": "modrinth",      "name": "Modrinth",       "key": "roudix.gaming.apps.modrinth.enable",      "default": False},
     {"id": "vintagestory",  "name": "Vintage Story",  "key": "roudix.gaming.apps.vintagestory.enable",  "default": False},

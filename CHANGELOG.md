@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **roudix** · OpenBattlenet, an open-source Battle.net launcher, as an opt-in gaming app (`roudix.gaming.apps.openbnet.enable`, off by default), from roudix-caches
+
 ---
 
 ## [2026.12.26] - 2026-12-26

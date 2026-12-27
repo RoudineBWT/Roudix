@@ -394,6 +394,7 @@ def build() -> list:
                  ("roudix.gaming.apps.heroic.enable",)),
             Item("gaming_apps_faugus", tr_noop("Faugus Launcher"), ("roudix.gaming.apps.faugus.enable",)),
             Item("gaming_apps_epic", tr_noop("Epic Games Launcher"), ("roudix.gaming.apps.epic.enable",)),
+            Item("gaming_apps_openbnet", "OpenBattlenet", ("roudix.gaming.apps.openbnet.enable",)),
             Item("gaming_apps_prismlauncher", tr_noop("Prism Launcher (Minecraft)"),
                  ("roudix.gaming.apps.prismlauncher.enable",)),
             Item("gaming_apps_modrinth", tr_noop("Modrinth App (alternative to Prism)"),
