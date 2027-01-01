@@ -19,10 +19,7 @@
 
 ### ✨ Added
 
-- **roudix** · Add your own flakes in `/etc/roudix-user/flake.nix` (linked as `~/.config/roudix-user`): `git pull` never touches it, and `update` takes their latest version
-
-### ✨ Added
-
+- **roudix** · Add your own flakes in `/etc/roudix-user/flake.nix` (linked as `~/.config/roudix-user`): `git pull` never touches it, and `update` takes their latest version. NixOS modules go in `modules/`, Home Manager modules in `home/`, and your inputs are available as `userInputs`
 - **Plymouth: `roudix-supernova`** boot splash: a star ignites into the logo, six-arc shock wave and sparks, thin progress bar.
 - **roudix** · OpenBattlenet, an open-source Battle.net launcher, as an opt-in gaming app (`roudix.gaming.apps.openbnet.enable`, off by default), from roudix-caches
 

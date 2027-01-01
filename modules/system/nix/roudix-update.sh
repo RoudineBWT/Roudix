@@ -303,8 +303,21 @@ fi
 # ── Restore flake.lock if a bumped lock does not build ──────────────────────
 LOCK_BACKUP=""
 BUILD_OK=0
+USER_LOCK=/etc/roudix-user/flake.lock
+USER_LOCK_BACKUP=""
+USER_LOCK_NEW=0
 
 cleanup() {
+  if [ "$BUILD_OK" -ne 1 ]; then
+    if [ -n "$USER_LOCK_BACKUP" ] && cp -p -- "$USER_LOCK_BACKUP" "$USER_LOCK"; then
+      warn "$(L "flake.lock perso restauré dans son état d'avant cette exécution." "personal flake.lock restored to its state before this run.")"
+    elif [ "$USER_LOCK_NEW" -eq 1 ]; then
+      rm -f -- "$USER_LOCK"
+    fi
+  fi
+  if [ -n "$USER_LOCK_BACKUP" ]; then
+    rm -f -- "$USER_LOCK_BACKUP"
+  fi
   if [ -n "$LOCK_BACKUP" ] && [ -f "$LOCK_BACKUP" ]; then
     if [ "$BUILD_OK" -ne 1 ]; then
       if cp -p -- "$LOCK_BACKUP" "$CONFIG_PATH/flake.lock"; then
@@ -354,6 +367,12 @@ fi
 # ── Personal flakes (/etc/roudix-user): always their latest version ─────────
 if [ "$DRY" -eq 0 ] && [ -f /etc/roudix-user/flake.nix ]; then
   step "$(L "Mise à jour de tes flakes persos" "Updating your personal flakes")"
+  if [ -f "$USER_LOCK" ]; then
+    USER_LOCK_BACKUP=$(mktemp)
+    cp -p -- "$USER_LOCK" "$USER_LOCK_BACKUP"
+  else
+    USER_LOCK_NEW=1
+  fi
   nix flake update --flake path:/etc/roudix-user ||
     warn "$(L "impossible de les mettre à jour — on garde les versions actuelles." "could not update them — keeping the current versions.")"
 fi

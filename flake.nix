@@ -269,7 +269,12 @@
     # username is NOT here anymore: it's per-host, read from
     # hosts/<hostName>/username.nix (gitignored). Base args shared by
     # every host — each mkHost call adds its own `username`.
-    baseSpecialArgs = { inherit inputs; dotfiles = self + /dotfiles; } // roudixPkgs;
+    baseSpecialArgs = {
+      inherit inputs;
+      # inputs declared in /etc/roudix-user/flake.nix
+      userInputs = inputs.roudix-user.inputs or { };
+      dotfiles = self + /dotfiles;
+    } // roudixPkgs;
 
     # ── Host builder ──────────────────────────────────────────────────────
     # One host = one directory under ./hosts/<hostName>/ containing:
@@ -310,7 +315,6 @@
           (./hosts + "/${hostName}/configuration.nix")
           ./version.nix
           ./branding.nix
-          inputs.roudix-user.nixosModules.default
           inputs.home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;

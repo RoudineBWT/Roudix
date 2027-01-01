@@ -2151,6 +2151,14 @@ msgstr ""
 "كتابتها تؤدي إلى فشل البناء — تتحقق المحاكاة من ذلك أولًا."
 
 #: src/roudix_installer/runner.py
+msgid ""
+"✓ personal flake and modules restored to /etc/roudix-user: they apply at the "
+"next `rebuild`."
+msgstr ""
+"✓ استُعيد flake والوحدات الشخصية إلى /etc/roudix-user: ستُطبَّق عند `rebuild` "
+"التالي."
+
+#: src/roudix_installer/runner.py
 #, python-brace-format
 msgid "Warning: could not apply this PC's hardware to {rel}: {err}"
 msgstr "تحذير: تعذر تطبيق عتاد هذا الحاسوب على {rel}: {err}"

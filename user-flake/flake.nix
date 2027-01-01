@@ -5,34 +5,21 @@
 # Then run `update` (latest versions) or `rebuild`.
 #
 # Only add repositories you trust: their code can run as root on your machine.
+# N'ajoute que des dépôts de confiance : leur code peut tourner en root.
+#
+# No secrets here: this whole folder is copied to /nix/store, readable by all.
+# Pas de secrets ici : tout le dossier est copié dans /nix/store, lisible par tous.
 {
   inputs = {
     # pengvin-nix.url = "github:potjesoep/pengvin-nix";
   };
 
-  # Nothing to change below: every .nix file in ./modules is loaded.
-  # Rien à changer en dessous : chaque fichier .nix de ./modules est chargé.
+  # Roudix loads every .nix file in ./modules (NixOS) and ./home (Home Manager).
+  # Your inputs above are available as `userInputs`:
+  # Roudix charge chaque fichier .nix de ./modules (NixOS) et ./home (Home
+  # Manager). Les inputs ci-dessus sont disponibles dans `userInputs` :
   #
-  #   normal module / module normal :   { pkgs, ... }: { ... }
-  #   module using your flakes above / qui utilise tes flakes ci-dessus :
-  #     inputs: { imports = [ inputs.pengvin-nix.nixosModules.default ]; ... }
-  outputs = inputs: {
-    nixosModules.default = {
-      imports =
-        let
-          dir = ./modules;
-          names = if builtins.pathExists dir then builtins.attrNames (builtins.readDir dir) else [ ];
-          load = name:
-            let
-              file = dir + "/${name}";
-              module = import file;
-            in
-            # `inputs: ...` has no named arguments, `{ pkgs, ... }: ...` does
-            if builtins.isFunction module && builtins.functionArgs module == { }
-            then { _file = toString file; imports = [ (module inputs) ]; }
-            else file;
-        in
-        map load (builtins.filter (name: builtins.match ".*\\.nix" name != null) names);
-    };
-  };
+  #   { userInputs, pkgs, ... }:
+  #   { imports = [ userInputs.pengvin-nix.nixosModules.default ]; }
+  outputs = _: { };
 }

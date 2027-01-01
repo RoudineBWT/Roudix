@@ -90,6 +90,15 @@ msgstr ""
 
 #: roudix-transfer.py
 #, python-brace-format
+msgid ""
+"roudix-user files left out: {path} is missing or not writable. Update and "
+"rebuild Roudix first, then restore again."
+msgstr ""
+"Fichiers roudix-user ignorés : {path} est absent ou non modifiable. Mettez à "
+"jour et reconstruisez Roudix, puis relancez la restauration."
+
+#: roudix-transfer.py
+#, python-brace-format
 msgid "Roudix configuration: {path}"
 msgstr "Configuration Roudix : {path}"
 
@@ -101,8 +110,8 @@ msgstr "✓ {count} fichier(s) sauvegardé(s) : {dest}"
 #: roudix-transfer.py
 #, python-brace-format
 msgid ""
-"Import it from the installer (Options → Previous Roudix), or: roudix-transfer"
-" restore {dest}"
+"Import it from the installer (Options → Previous Roudix), or: roudix-"
+"transfer restore {dest}"
 msgstr ""
 "Importez-la depuis l'installeur (Options → Roudix précédente), ou : roudix-"
 "transfer restore {dest}"
@@ -276,11 +285,11 @@ msgstr "Restaurer sur ce système"
 #: roudix-transfer.py
 msgid ""
 "Puts the files back into your Roudix folder; yours are kept as .pre-"
-"restore.bak. For a brand-new PC use the installer instead: it keeps this PC's"
-" hardware."
+"restore.bak. For a brand-new PC use the installer instead: it keeps this "
+"PC's hardware."
 msgstr ""
-"Remet les fichiers dans votre dossier Roudix ; les vôtres sont gardés en "
-".pre-restore.bak. Pour un PC tout neuf, utilisez plutôt l'installeur : il "
+"Remet les fichiers dans votre dossier Roudix ; les vôtres sont gardés "
+"en .pre-restore.bak. Pour un PC tout neuf, utilisez plutôt l'installeur : il "
 "garde le matériel de ce PC."
 
 #: roudix-transfer.py

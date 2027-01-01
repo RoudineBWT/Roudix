@@ -2442,3 +2442,6 @@ msgstr "Roudix — سوبرنوفا"
 
 msgid "A star ignites into the logo, shock wave and sparks"
 msgstr "نجمة تتحول إلى الشعار، مع موجة صدمية وشرر"
+
+msgid "✓ personal flake and modules restored to /etc/roudix-user: they apply at the next `rebuild`."
+msgstr "✓ استُعيد flake والوحدات الشخصية إلى /etc/roudix-user: ستُطبَّق عند `rebuild` التالي."

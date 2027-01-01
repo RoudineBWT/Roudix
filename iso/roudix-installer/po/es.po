@@ -2189,6 +2189,14 @@ msgstr ""
 "simulación lo comprueba antes."
 
 #: src/roudix_installer/runner.py
+msgid ""
+"✓ personal flake and modules restored to /etc/roudix-user: they apply at the "
+"next `rebuild`."
+msgstr ""
+"✓ flake y módulos personales restaurados en /etc/roudix-user: se aplicarán "
+"en el próximo `rebuild`."
+
+#: src/roudix_installer/runner.py
 #, python-brace-format
 msgid "Warning: could not apply this PC's hardware to {rel}: {err}"
 msgstr "Aviso: no se pudo aplicar el hardware de este PC a {rel}: {err}"

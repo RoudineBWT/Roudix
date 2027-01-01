@@ -2507,3 +2507,6 @@ msgstr "Roudix — supernova"
 
 msgid "A star ignites into the logo, shock wave and sparks"
 msgstr "Uma estrela vira o logo, onda de choque e faíscas"
+
+msgid "✓ personal flake and modules restored to /etc/roudix-user: they apply at the next `rebuild`."
+msgstr "✓ flake e módulos pessoais restaurados em /etc/roudix-user: serão aplicados no próximo `rebuild`."

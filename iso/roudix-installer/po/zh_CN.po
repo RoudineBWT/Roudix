@@ -2127,6 +2127,13 @@ msgstr ""
 "进行检查。"
 
 #: src/roudix_installer/runner.py
+msgid ""
+"✓ personal flake and modules restored to /etc/roudix-user: they apply at the "
+"next `rebuild`."
+msgstr ""
+"✓ 个人 flake 和模块已恢复到 /etc/roudix-user：将在下次 `rebuild` 时生效。"
+
+#: src/roudix_installer/runner.py
 #, python-brace-format
 msgid "Warning: could not apply this PC's hardware to {rel}: {err}"
 msgstr "警告：无法将这台电脑的硬件设置应用到 {rel}：{err}"

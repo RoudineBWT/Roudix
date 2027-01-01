@@ -133,6 +133,18 @@ class InstallRunner:
         self.log(tr("Imported files are used as they are: options removed or renamed since "
                     "they were written make the build fail — Simulate checks it first."))
 
+    def _install_user_files(self, dest: str, owner: str):
+        """The imported roudix-user/ files go to /etc/roudix-user, not into the checkout.
+        The build of the installer does not load them: they apply at the next rebuild."""
+        if not any(r.startswith(import_local.USER_PREFIX) for r in (self._import_rels if self._import_dir else [])):
+            return
+        self._run_cmd(["mkdir", "-p", dest])
+        self._run_cmd(["cp", "-r", "--backup=simple", "--suffix=.installer.bak",
+                       f"{self._import_dir}/{import_local.USER_PREFIX}.", dest])
+        self._run_cmd(["chown", "-R", owner, dest])
+        self.log(tr("✓ personal flake and modules restored to /etc/roudix-user: "
+                    "they apply at the next `rebuild`."))
+
     def _keep_machine_options(self, root: Path):
         """The imported local.nix may describe another PC: re-apply what the wizard asked / detected
         for THIS one (GPU, CPU, laptop, RGB, VM, BIOS disk, hibernation). Nothing else is touched."""
@@ -616,6 +628,7 @@ class InstallRunner:
         if os.geteuid() == 0:  # started with sudo: the checkout must belong to the user
             pw = pwd.getpwnam(s.username)
             self._run_cmd(["chown", "-R", f"{pw.pw_uid}:{pw.pw_gid}", str(cfg)])
+            self._install_user_files(import_local.USER_DIR, f"{pw.pw_uid}:{pw.pw_gid}")
 
         # ── Backup, BEFORE anything touches the system
         if Path("/etc/nixos").is_dir():
@@ -753,3 +766,4 @@ class InstallRunner:
         self._run_cmd(["mkdir", "-p", config_dir])
         self._run_cmd(["cp", "-r", "/mnt/etc/nixos/.", config_dir])
         self._run_cmd(["chown", "-R", "1000:1000", f"/mnt/home/{self.state.username}/.config"])
+        self._install_user_files("/mnt/etc/roudix-user", "1000:1000")

@@ -2339,3 +2339,6 @@ msgstr "Roudix — 超新星"
 
 msgid "A star ignites into the logo, shock wave and sparks"
 msgstr "星星点燃化为徽标，伴随冲击波和火花"
+
+msgid "✓ personal flake and modules restored to /etc/roudix-user: they apply at the next `rebuild`."
+msgstr "✓ 个人 flake 和模块已恢复到 /etc/roudix-user：将在下次 `rebuild` 时生效。"

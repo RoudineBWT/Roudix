@@ -2148,6 +2148,14 @@ msgstr ""
 "बदले गए विकल्प बिल्ड को विफल कर देते हैं — सिमुलेशन पहले इसकी जाँच करता है।"
 
 #: src/roudix_installer/runner.py
+msgid ""
+"✓ personal flake and modules restored to /etc/roudix-user: they apply at the "
+"next `rebuild`."
+msgstr ""
+"✓ निजी flake और मॉड्यूल /etc/roudix-user में बहाल कर दिए गए: वे अगले `rebuild` पर "
+"लागू होंगे।"
+
+#: src/roudix_installer/runner.py
 #, python-brace-format
 msgid "Warning: could not apply this PC's hardware to {rel}: {err}"
 msgstr "चेतावनी: इस PC का हार्डवेयर {rel} पर लागू नहीं हो सका: {err}"
