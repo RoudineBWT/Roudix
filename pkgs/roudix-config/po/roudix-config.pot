@@ -304,6 +304,7 @@ msgid "Windows that always open here (app_id)"
 msgstr ""
 
 #: roudix-config-gui.py roudix-config.py
+#, no-python-format
 msgid "Their size in % of the screen (optional)"
 msgstr ""
 

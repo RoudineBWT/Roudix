@@ -60,6 +60,7 @@ OPTION_TO_ATTR = {
     "roudix.gaming.apps.heroic.enable": "gaming_apps_heroic",
     "roudix.gaming.apps.faugus.enable": "gaming_apps_faugus",
     "roudix.gaming.apps.epic.enable": "gaming_apps_epic",
+    "roudix.gaming.apps.openbnet.enable": "gaming_apps_openbnet",
     "roudix.gaming.apps.prismlauncher.enable": "gaming_apps_prismlauncher",
     "roudix.gaming.apps.modrinth.enable": "gaming_apps_modrinth",
     "roudix.gaming.apps.vintagestory.enable": "gaming_apps_vintagestory",

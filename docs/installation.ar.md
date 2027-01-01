@@ -145,6 +145,7 @@ cp modules/system/boot/boot.local.nix.example modules/system/boot/boot.local.nix
   # roudix.gaming.apps.heroic.enable        = false;
   # roudix.gaming.apps.faugus.enable        = false;
   # roudix.gaming.apps.epic.enable          = false;
+  # roudix.gaming.apps.openbnet.enable      = false;
   # roudix.gaming.apps.prismlauncher.enable = false;
   # roudix.gaming.apps.vintagestory.enable  = false;
   # roudix.gaming.apps.bedrock.enable       = false;

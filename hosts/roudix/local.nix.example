@@ -203,7 +203,7 @@
   roudix.boot.eac.addToBootOrder = false;          # list "NixOS EAC" in the firmware boot menu (otherwise: sudo eac-reboot)
   roudix.boot.eac.generations = 3;                 # EAC generations kept on the ESP
   roudix.boot.plymouth.enable = true;      # boot splash (Plymouth); false = plain text boot
-  roudix.boot.plymouth.theme  = "roudix";   # "roudix" (logo, gentle pulse), "roudix-spin" (logo turning), "roudix-gradient" (gradient + glow), "roudix-ember" (embers + progress ring), "roudix-panda" (Pandoudix: waves on boot, sleeps on shutdown), "roudix-dots", "roudix-orbit", "roudix-sonar" or "roudix-light" (cream background). roudix-switcher shows a preview of each
+  roudix.boot.plymouth.theme  = "roudix";   # "roudix" (logo, gentle pulse), "roudix-spin" (logo turning), "roudix-gradient" (gradient + glow), "roudix-supernova" (star + shock wave), "roudix-ember" (embers + progress ring), "roudix-panda" (Pandoudix: waves on boot, sleeps on shutdown), "roudix-dots", "roudix-orbit", "roudix-sonar" or "roudix-light" (cream background). roudix-switcher shows a preview of each
   roudix.boot.plymouth.quiet  = true;       # hide kernel/initrd messages during boot (false to debug a boot problem)
   roudix.terminal = "ghostty"; # "ghostty", "kitty", "alacritty", "foot" or "wezterm"
   roudix.fileManager = "nautilus"; # dolphin, thunar, nautilus, nemo, "luciole" (only with roudix.desktop.shell = "noctalia") or "dux-files" (only with "dms")
@@ -217,6 +217,7 @@
   roudix.gaming.apps.heroic.enable        = false;
   roudix.gaming.apps.faugus.enable        = false;
   roudix.gaming.apps.epic.enable          = false; # Epic Games Launcher (official Linux build, via roudix-caches)
+  roudix.gaming.apps.openbnet.enable      = false; # OpenBattlenet (open-source Battle.net launcher, early, via roudix-caches)
   roudix.gaming.apps.prismlauncher.enable = false;
   roudix.gaming.apps.modrinth.enable      = false; # alternative to Prism Launcher
   roudix.gaming.apps.vintagestory.enable  = false;

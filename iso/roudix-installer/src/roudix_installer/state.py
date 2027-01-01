@@ -221,6 +221,7 @@ class InstallState:
     gaming_apps_heroic: bool = False        # roudix.gaming.apps.heroic.enable
     gaming_apps_faugus: bool = False        # roudix.gaming.apps.faugus.enable
     gaming_apps_epic: bool = False          # roudix.gaming.apps.epic.enable
+    gaming_apps_openbnet: bool = False      # roudix.gaming.apps.openbnet.enable
     gaming_apps_prismlauncher: bool = False # roudix.gaming.apps.prismlauncher.enable
     gaming_apps_modrinth: bool = False      # roudix.gaming.apps.modrinth.enable — alt. to Prism
     gaming_apps_vintagestory: bool = False  # roudix.gaming.apps.vintagestory.enable

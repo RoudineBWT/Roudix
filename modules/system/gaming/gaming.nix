@@ -134,6 +134,11 @@ in
       defaultText = lib.literalExpression "config.roudix.gaming.enable";
       description = "Installer Epic Games Launcher (build Linux officiel, via roudix-caches).";
     };
+    openbnet.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Installer OpenBattlenet, un launcher Battle.net open source encore jeune (via roudix-caches).";
+    };
     prismlauncher.enable = lib.mkOption {
       type = lib.types.bool;
       default = config.roudix.gaming.enable;

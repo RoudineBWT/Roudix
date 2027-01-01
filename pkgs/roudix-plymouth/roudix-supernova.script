@@ -1,0 +1,108 @@
+# Roudix Plymouth theme "roudix-supernova"
+#   - a point of light ignites, a flash reveals the Roudix logo, and a shock wave
+#     in six arcs (same shape as the fastfetch logo) leaves it; softer waves
+#     follow while sparks fly outwards. Thin progress bar.
+#   - on shutdown / reboot the waves run backwards, into the logo (no ignition).
+
+Window.SetBackgroundTopColor(0.051, 0.047, 0.078);     # #0d0c14
+Window.SetBackgroundBottomColor(0.024, 0.020, 0.035);  # #060509
+
+ecy = cy - px(30);
+
+# Centre a sprite on the star.
+fun centered(img, z) {
+  local.s = Sprite(img);
+  s.SetPosition(cx - img.GetWidth() / 2, ecy - img.GetHeight() / 2, z);
+  s.SetOpacity(0);
+  return s;
+}
+
+glow.sprite  = centered(load_w("glow.png", 640), 3);
+flash.sprite = centered(load_w("flash.png", 520), 12);
+star.sprite  = centered(load_w("flash.png", 90), 13);
+logo.sprite  = centered(load_w("logo.png", 200), 10);
+
+# Shock wave: 24 pre-drawn sizes. One sprite, the image changes.
+ring.count = 24;
+for (n = 0; n < ring.count; n++) {
+  ring.img[n] = load_w("ring-" + n + ".png", 900);
+}
+ring.sprite = centered(ring.img[0], 6);
+ring.last = 0;
+
+# Sparks leaving the star.
+spark.count = 28;
+spark.img[0] = load_w("ember-s.png", 7);
+spark.img[1] = load_w("ember-m.png", 11);
+for (i = 0; i < spark.count; i++) {
+  spark.sprite[i] = Sprite(spark.img[i % 2]);
+  spark.sprite[i].SetOpacity(0);
+  spark.angle[i] = (i + rnd_next() * 0.7) * 6.283185 / spark.count;
+  spark.offset[i] = rnd_next();
+  spark.speed[i] = 0.004 + rnd_next() * 0.006;
+}
+
+bar_init(cx, ecy + px(190));
+bar.track.SetOpacity(0);      # appears with the blast
+
+IGNITE = 30;           # frames (0.6 s) before the blast
+
+fun theme_frame() {
+  # t: frames since the blast (negative while the star is still charging).
+  t = frame - IGNITE;
+  if (ui.off == 1) t = frame + 200;    # shutdown: skip the ignition
+
+  if (t < 0) {
+    k = frame / IGNITE;
+    star.sprite.SetOpacity(k * (0.75 + 0.25 * Math.Sin(frame * 0.9)));
+    return;
+  }
+  star.sprite.SetOpacity(0);
+
+  # Flash: instant, fades over 0.7 s.
+  f = 1 - t / 35.0;
+  if (f < 0 || ui.off == 1) f = 0;
+  flash.sprite.SetOpacity(f);
+
+  a = t / 20.0;
+  if (a > 1) a = 1;
+  logo.sprite.SetOpacity(a);
+  glow.sprite.SetOpacity(a * (0.45 + 0.30 * prog.shown + 0.10 * Math.Sin(frame * 0.05)));
+
+  # First wave is bright and fast (1 s); then a soft one every 3 s.
+  if (t < 50) {
+    u = t / 50.0;
+    strength = 1;
+  } else {
+    u = ((t - 50) % 150) / 100.0;
+    strength = 0.45;
+  }
+  if (u > 1) {
+    ring.sprite.SetOpacity(0);
+  } else {
+    e = 1 - (1 - u) * (1 - u);             # fast start, slows down
+    if (ui.off == 1) e = 1 - e;            # implosion
+    n = Math.Int(e * (ring.count - 1));
+    if (n != ring.last) {
+      ring.sprite.SetImage(ring.img[n]);
+      ring.sprite.SetPosition(cx - ring.img[n].GetWidth() / 2, ecy - ring.img[n].GetHeight() / 2, 6);
+      ring.last = n;
+    }
+    ring.sprite.SetOpacity((1 - u) * strength);
+  }
+
+  for (i = 0; i < spark.count; i++) {
+    d = spark.offset[i] + t * spark.speed[i];
+    d = d - Math.Int(d);
+    fade = Math.Sin(d * 3.14159);
+    if (ui.off == 1) d = 1 - d;
+    r = px(120) + d * px(330);
+    spark.sprite[i].SetPosition(cx + r * Math.Cos(spark.angle[i]), ecy + r * Math.Sin(spark.angle[i]), 5);
+    spark.sprite[i].SetOpacity(fade * 0.8 * a);
+  }
+
+  bar.track.SetOpacity(a * (1 - ui.off));
+  if (ui.off == 0) bar_update(prog.shown);
+}
+
+ui.box_y = ecy + px(230);

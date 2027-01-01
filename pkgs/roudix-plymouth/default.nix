@@ -3,7 +3,7 @@
   imagemagick,
 }:
 
-# Plymouth boot splashes for Roudix. One package, nine themes (pick one with
+# Plymouth boot splashes for Roudix. One package, ten themes (pick one with
 # roudix.boot.plymouth.theme, modules/system/boot/plymouth.nix):
 #
 #   roudix           logo, gentle pulse, thin progress bar        (default)
@@ -14,6 +14,7 @@
 #   roudix-dots      logo + five bouncing dots, no bar
 #   roudix-orbit     logo inside a ring of dots, a comet runs around it
 #   roudix-sonar     the logo sends out sonar pings (flash + rings) + thin bar
+#   roudix-supernova a star ignites into the logo, shock wave + sparks, thin bar
 #   roudix-light     cream background, progress line along the bottom of the screen
 #
 # All of them share the Limine menu colours and a LUKS password prompt. Every
@@ -160,6 +161,44 @@ stdenvNoCC.mkDerivation {
       magick -size 1000x1000 xc:none -fill none -stroke '#ff8c42' \
         -strokewidth "$((w100 / 100)).$(printf '%02d' $((w100 % 100)))" \
         -draw "circle 500,500 500,$((500 - r))" "$theme/ring-$i.png"
+    done
+
+    # ── roudix-supernova: ignition, six-arc shock wave, sparks ──────────────
+    common roudix-supernova "Roudix boot splash, supernova"
+    magick $logo -resize 512x512 "$theme/logo.png"
+    mkglow "$theme/glow.png"
+    # White-hot flash, also used (small) as the charging star
+    magick -size 720x720 xc:'#ffe6c2' \
+      \( -size 720x720 radial-gradient:'white-black' -level 0%,85% -gamma 0.6 \) \
+      -alpha off -compose copy_opacity -composite "$theme/flash.png"
+    # Night-blue background: cooler box and track than the brown themes
+    magick -size 640x8 xc:none -fill '#2a2436' \
+      -draw 'roundrectangle 0,0 639,7 4,4' "$theme/track.png"
+    magick -size 640x80 xc:none -fill '#17131f' -stroke '#5c2a12' -strokewidth 2 \
+      -draw 'roundrectangle 2,2 637,77 16,16' "$theme/box.png"
+    mkember 18 s
+    mkember 30 m
+    # The wave: two wavy rings cut into six arcs, gaps facing the logo's arms
+    # (same shape as the fastfetch logo), then shrunk into 24 sizes.
+    arcs() {
+      for k in 0 1 2 3 4 5; do
+        awk -v k=$k -v R=$1 'BEGIN {
+          pi = atan2(0, -1); printf "polyline";
+          for (j = 0; j <= 40; j++) {
+            a = k * pi / 3 + 0.17 + j / 40 * (pi / 3 - 0.34);
+            r = R + 7 * sin(a * 18) + 4 * sin(a * 42);
+            printf " %.1f,%.1f", 900 + r * sin(a), 900 - r * cos(a);
+          }
+        }'
+        echo
+      done
+    }
+    magick -size 1800x1800 xc:none -fill none \
+      -stroke '#ff8c42' -strokewidth 22 -draw "$(arcs 790)" \
+      -stroke '#ffc878' -strokewidth 8 -draw "$(arcs 862)" "$TMPDIR/wave.png"
+    for i in $(seq 0 23); do
+      s=$((420 + i * 1380 / 23))
+      magick "$TMPDIR/wave.png" -resize ''${s}x$s "$theme/ring-$i.png"
     done
 
     # ── roudix-light: cream background, progress line along the bottom ──────
