@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+---
+
+## [2027.01.01] - 2027-01-01
+
 ### ✨ Added
 
 - **Plymouth: `roudix-supernova`** boot splash: a star ignites into the logo, six-arc shock wave and sparks, thin progress bar.
