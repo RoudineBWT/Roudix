@@ -95,6 +95,9 @@ ALLOWLIST: set[str] = {
     "hosts/roudix/../../evil/local.nix",
     "modules/home/big-custom.nix",
     "modules/home/hyprland-custom.nix",
+    # test_import_user_dir.py: synthetic files created at runtime in a temp dir.
+    "modules/a.nix",
+    "modules/leak.nix",
 }
 
 DEFAULT_SCAN_DIRS = ("pkgs", "iso/roudix-installer")

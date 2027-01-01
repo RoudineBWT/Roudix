@@ -159,7 +159,7 @@ in
     # Wayland-only. LightDM, its wallpaper, the X11 keyboard layout and the
     # keyring unlock are shared with Xfce: see lightdm.nix.
     services.displayManager.defaultSession = "cinnamon";
-    services.xserver.desktopManager.cinnamon.enable = true;
+    services.desktopManager.cinnamon.enable = true;
 
     # ── Dark GTK4 ─────────────────────────────────────────────────────────────
     # The settings portal backend that serves color-scheme to libadwaita apps
