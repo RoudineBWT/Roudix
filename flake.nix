@@ -158,6 +158,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Personal flakes. Empty by default; /etc/roudix-user replaces it
+    # (modules/system/nix/user-flake.nix).
+    roudix-user.url = "path:./user-flake";
+
     roudix-caches = {
       url = "github:RoudineBWT/Roudix-caches";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -306,6 +310,7 @@
           (./hosts + "/${hostName}/configuration.nix")
           ./version.nix
           ./branding.nix
+          inputs.roudix-user.nixosModules.default
           inputs.home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;

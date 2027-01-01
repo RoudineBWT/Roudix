@@ -351,6 +351,13 @@ if [ "$BUMP_INPUTS" -eq 1 ]; then
     die "$(L "nix flake update a échoué." "nix flake update failed.")"
 fi
 
+# ── Personal flakes (/etc/roudix-user): always their latest version ─────────
+if [ "$DRY" -eq 0 ] && [ -f /etc/roudix-user/flake.nix ]; then
+  step "$(L "Mise à jour de tes flakes persos" "Updating your personal flakes")"
+  nix flake update --flake path:/etc/roudix-user ||
+    warn "$(L "impossible de les mettre à jour — on garde les versions actuelles." "could not update them — keeping the current versions.")"
+fi
+
 # ── 3. Rebuild ──────────────────────────────────────────────────────────────
 # No '#<attr>': nh picks the nixosConfigurations entry matching this machine's
 # hostname (see the note in roudix-autoupdate).

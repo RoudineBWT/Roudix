@@ -1,10 +1,13 @@
-{ pkgs, lib, username, osConfig, roudixSwitcher, roudixBranding, roudix-hardware, roudix-disk, roudix-firewall, roudix-samba, roudix-transfer, roudixStore, ... }:
+{ pkgs, lib, config, username, osConfig, roudixSwitcher, roudixBranding, roudix-hardware, roudix-disk, roudix-firewall, roudix-samba, roudix-transfer, roudixStore, ... }:
 let
   desktopType = osConfig.roudix.desktop.type;
   shellType = osConfig.roudix.desktop.shell or "noctalia";
   isHyprlandOrNiri = desktopType == "hyprland" || desktopType == "niri";
 in
 {
+  # Your personal flakes, within easy reach (real files in /etc/roudix-user).
+  xdg.configFile."roudix-user".source = config.lib.file.mkOutOfStoreSymlink "/etc/roudix-user";
+
   home.username = username;
   home.homeDirectory = "/home/${username}";
   home.stateVersion = "26.11";
