@@ -3,7 +3,7 @@
 roudix-transfer — save and bring back the personal files of a Roudix.
 
 local.nix, home/local.nix, the *-custom.nix of the compositors, firewall.local.nix and boot.local.nix are
-gitignored: `git clone` never gives them back. This tool keeps them somewhere safe, in a form the
+gitignored, and /etc/roudix-user (personal flake and modules) is outside the repository: `git clone` never gives them back. This tool keeps them somewhere safe, in a form the
 Roudix installer reads directly (Options → Previous Roudix):
 
     roudix-transfer save [PATH]      a .tar.gz (default ~/roudix-transfer-<date>.tar.gz), or a folder
@@ -104,6 +104,24 @@ def config_dir(arg=None) -> Path:
     return Path(arg or os.environ.get("ROUDIX_CONFIG_DIR") or Path.home() / ".config" / "roudix")
 
 
+def user_dir() -> Path:
+    """The personal flake folder: $ROUDIX_USER_DIR or /etc/roudix-user."""
+    return Path(os.environ.get("ROUDIX_USER_DIR") or il.USER_DIR)
+
+
+def user_dir_ready() -> bool:
+    return user_dir().is_dir() and os.access(user_dir(), os.W_OK)
+
+
+def skipped_user_files(src) -> bool:
+    """True when `src` holds personal flake files that this system cannot take yet."""
+    return not user_dir_ready() and any(r.startswith(il.USER_PREFIX) for r in src.files)
+
+
+NO_USER_DIR_NOTE = tr_noop("roudix-user files left out: {path} is missing or not writable. "
+                           "Update and rebuild Roudix first, then restore again.")
+
+
 def state_file() -> Path:
     base = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
     return base / "roudix-transfer" / "settings.json"
@@ -142,13 +160,13 @@ def op_save(cfg: Path, target) -> tuple:
     """Archive when `target` looks like one, else a folder. Returns (path written, files)."""
     target = Path(target)
     if il.is_archive(target):
-        return target, il.make_archive(cfg, target)
+        return target, il.make_archive(cfg, target, user_dir=user_dir())
     dest = target if target.name == "roudix-transfer" else target / "roudix-transfer"
-    return dest, il.copy_to_dir(cfg, dest)
+    return dest, il.copy_to_dir(cfg, dest, user_dir=user_dir())
 
 
 def op_push(cfg: Path, remote: str, branch: str = "main") -> str:
-    result = il.git_backup(cfg, remote, workdir(), branch=branch)
+    result = il.git_backup(cfg, remote, workdir(), branch=branch, user_dir=user_dir())
     save_settings(remote=remote, branch=branch)
     return result
 
@@ -173,19 +191,22 @@ def op_restore_plan(cfg: Path, src, include_machine_files: bool = False) -> list
             continue
         if rel in il.MACHINE_FILES and not include_machine_files:
             continue
+        if rel.startswith(il.USER_PREFIX) and not user_dir_ready():
+            continue
         out.append(rel)
     return out
 
 
 def op_restore(cfg: Path, src, rels: list) -> list:
     snap = Path(src.path)
-    return il.restore(snap, rels, cfg, bak_suffix=".pre-restore.bak")
+    return il.restore(snap, rels, cfg, bak_suffix=".pre-restore.bak", user_dir=user_dir())
 
 
 def replaces(cfg: Path, src, rel: str) -> bool:
     """True when restoring `rel` would change a file that is already there."""
     try:
-        return (cfg / rel).is_file() and (cfg / rel).read_bytes() != (Path(src.path) / rel).read_bytes()
+        dst = il.locate(cfg, rel, user_dir())
+        return dst.is_file() and dst.read_bytes() != (Path(src.path) / rel).read_bytes()
     except OSError:
         return False
 
@@ -199,7 +220,7 @@ def cleanup(src):
 
 def cmd_list(args) -> int:
     cfg = config_dir(args.config_dir)
-    rels = il.collect(cfg, "*")
+    rels = il.collect(cfg, "*", user_dir())
     print(tr("Roudix configuration: {path}").format(path=cfg))
     if not rels:
         print(tr("Nothing to save: no local.nix / *-custom.nix found in {path}").format(path=cfg))
@@ -253,6 +274,8 @@ def cmd_restore(args) -> int:
         return 1
     try:
         rels = op_restore_plan(cfg, src, args.all)
+        if skipped_user_files(src):
+            print(tr(NO_USER_DIR_NOTE).format(path=user_dir()), file=sys.stderr)
         if not rels:
             print(tr("Nothing to restore from {source} for the profiles of this system.").format(source=args.source),
                   file=sys.stderr)
@@ -394,7 +417,7 @@ def run_gui(config_arg=None) -> int:
             for row in self._file_rows:
                 self.files_group.remove(row)
             self._file_rows.clear()
-            rels = il.collect(self.cfg, "*")
+            rels = il.collect(self.cfg, "*", user_dir())
             if not rels:
                 rels_text = tr("Nothing found in {path}").format(path=self.cfg)
                 row = Adw.ActionRow(title=rels_text)
@@ -525,6 +548,8 @@ def run_gui(config_arg=None) -> int:
                     self.toast(err)
                     return
                 rels = op_restore_plan(self.cfg, src)
+                if skipped_user_files(src):
+                    self.toast(tr(NO_USER_DIR_NOTE).format(path=user_dir()))
                 if not rels:
                     cleanup(src)
                     self.toast(tr("Nothing to restore from there for the profiles of this system."))

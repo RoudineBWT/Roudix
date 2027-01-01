@@ -526,3 +526,35 @@ sudo nixos-rebuild boot --flake path:$(pwd)#roudix --accept-flake-config
 Une fois le build terminé, utilisez les alias fish pour toutes les opérations futures.
 
 > Les trois fichiers `local.nix` et `boot.local.nix` sont listés dans `.gitignore` — ils ne seront jamais écrasés par un `git pull`.
+
+---
+
+## Flakes et modules personnels
+
+`/etc/roudix-user/` (aussi `~/.config/roudix-user`) contient vos propres ajouts. `git pull` n'y touche jamais.
+
+| Chemin | Contenu |
+|---|---|
+| `flake.nix` | vos inputs de flake |
+| `modules/*.nix` | modules NixOS |
+| `home/*.nix` | modules Home Manager |
+
+Ajoutez un input dans `flake.nix` :
+
+```nix
+inputs = {
+  pengvin-nix.url = "github:potjesoep/pengvin-nix";
+};
+```
+
+Utilisez-le ensuite dans `modules/pengvin.nix`, puis lancez `rebuild` :
+
+```nix
+{ userInputs, ... }:
+{ imports = [ userInputs.pengvin-nix.nixosModules.default ]; }
+```
+
+- `update` passe vos inputs à leur dernière version, et restaure l'ancien `flake.lock` si le build échoue.
+- Seuls `update`, `rebuild`, les applis Roudix et la mise à jour automatique chargent ce dossier. Un `nixos-rebuild` direct l'ignore, sauf avec `--override-input roudix-user path:/etc/roudix-user`.
+- Le dossier est copié dans `/nix/store`, lisible par tous les utilisateurs : n'y mettez pas de secrets.
+- `roudix-transfer` sauvegarde et restaure ce dossier (`flake.nix`, `flake.lock`, `modules/*.nix`, `home/*.nix`), et l'installeur le rétablit depuis une telle sauvegarde. Les sous-dossiers et les autres fichiers ne sont pas sauvegardés.

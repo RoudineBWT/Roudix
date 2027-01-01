@@ -158,6 +158,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Personal flakes. Empty by default; /etc/roudix-user replaces it
+    # (modules/system/nix/user-flake.nix).
+    roudix-user.url = "path:./user-flake";
+
     roudix-caches = {
       url = "github:RoudineBWT/Roudix-caches";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -265,7 +269,12 @@
     # username is NOT here anymore: it's per-host, read from
     # hosts/<hostName>/username.nix (gitignored). Base args shared by
     # every host — each mkHost call adds its own `username`.
-    baseSpecialArgs = { inherit inputs; dotfiles = self + /dotfiles; } // roudixPkgs;
+    baseSpecialArgs = {
+      inherit inputs;
+      # inputs declared in /etc/roudix-user/flake.nix
+      userInputs = inputs.roudix-user.inputs or { };
+      dotfiles = self + /dotfiles;
+    } // roudixPkgs;
 
     # ── Host builder ──────────────────────────────────────────────────────
     # One host = one directory under ./hosts/<hostName>/ containing:

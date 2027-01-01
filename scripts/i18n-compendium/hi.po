@@ -2467,3 +2467,6 @@ msgstr "Roudix — सुपरनोवा"
 
 msgid "A star ignites into the logo, shock wave and sparks"
 msgstr "एक तारा लोगो बन जाता है, शॉकवेव और चिंगारियाँ"
+
+msgid "✓ personal flake and modules restored to /etc/roudix-user: they apply at the next `rebuild`."
+msgstr "✓ निजी flake और मॉड्यूल /etc/roudix-user में बहाल कर दिए गए: वे अगले `rebuild` पर लागू होंगे।"

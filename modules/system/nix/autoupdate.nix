@@ -222,7 +222,13 @@ in {
         #  - --no-write-lock-file: root must never leave a root-owned
         #    flake.lock in the user's checkout (it would break the next
         #    `git merge --ff-only`). CI already ships a complete lock.
+        USER_FLAKE=()
+        if [ -f /etc/roudix-user/flake.nix ]; then
+          USER_FLAKE=(--override-input roudix-user path:/etc/roudix-user)
+        fi
+
         if ! nixos-rebuild boot \
+              "''${USER_FLAKE[@]}" \
               --flake "path:${cfg.configPath}#${config.networking.hostName}" \
               --accept-flake-config \
               --no-write-lock-file; then

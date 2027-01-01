@@ -2492,3 +2492,6 @@ msgstr "Roudix — сверхновая"
 
 msgid "A star ignites into the logo, shock wave and sparks"
 msgstr "Звезда превращается в логотип: ударная волна и искры"
+
+msgid "✓ personal flake and modules restored to /etc/roudix-user: they apply at the next `rebuild`."
+msgstr "✓ личный flake и модули восстановлены в /etc/roudix-user: они применятся при следующем `rebuild`."

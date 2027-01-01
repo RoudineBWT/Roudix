@@ -7,5 +7,6 @@
     ./autoupdate.nix
     ./update.nix
     ./roudix-update.nix
+    ./user-flake.nix
   ];
 }

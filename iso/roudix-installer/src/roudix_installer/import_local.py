@@ -10,6 +10,11 @@ every tweak. What is imported (relative to the repository root):
     modules/home/local.nix              Home Manager tweaks
     modules/home/*-custom.nix           niri / mango / umbriel / hyprland blocks
     modules/system/boot/boot.local.nix  other systems in the Limine menu
+    roudix-user/...                     /etc/roudix-user: personal flake, NixOS and HM modules
+
+roudix-user/ is the one folder that does not live in the repository: a backup holds it under that
+name, an installed system in /etc/roudix-user (`user_dir` below). It is never written into the
+checkout.
 
 NOT imported on purpose: hardware-configuration.nix (belongs to this machine,
 regenerated) and username.nix (comes from the wizard).
@@ -51,7 +56,7 @@ from urllib.parse import urlparse
 
 ENV_SOURCE = "ROUDIX_IMPORT_FROM"
 MAX_FILE_BYTES = 1024 * 1024          # a hand-written .nix is a few KiB; refuse anything absurd
-MAX_FILES = 64                        # per archive: a real backup holds a dozen
+MAX_FILES = 256                       # per archive: a real backup holds a few dozen
 MANIFEST = "ROUDIX-BACKUP.txt"        # written next to the files by the backup tool; informative only
 ARCHIVE_SUFFIXES = (".tar.gz", ".tgz", ".tar.xz", ".tar.bz2", ".tar", ".zip")
 
@@ -68,7 +73,15 @@ PATTERNS = (
     "modules/home/local.nix",
     "modules/home/*-custom.nix",
     "modules/system/boot/boot.local.nix",
+    "roudix-user/flake.nix",
+    "roudix-user/flake.lock",
+    "roudix-user/modules/*.nix",
+    "roudix-user/home/*.nix",
 )
+
+# The installed system's personal flake folder, and its name inside a backup.
+USER_DIR = "/etc/roudix-user"
+USER_PREFIX = "roudix-user/"
 
 # Where a previous Roudix may be found without asking. `~` is the target user's home.
 _STATIC_CANDIDATES = (
@@ -102,17 +115,29 @@ def _inside(root: Path, p: Path) -> bool:
         return False
 
 
-def collect(src: Path, host: str) -> list:
+def locate(root, rel: str, user_dir=None) -> Path:
+    """Where `rel` really is: under `root`, or in `user_dir` for roudix-user/ files."""
+    if user_dir and rel.startswith(USER_PREFIX):
+        return Path(user_dir) / rel[len(USER_PREFIX):]
+    return Path(root) / rel
+
+
+def collect(src: Path, host: str, user_dir=None) -> list:
     """Relative paths of the personal files present in `src` for `host`.
-    Only regular files that really live inside `src` (a symlink pointing out of
-    the tree is skipped), small, and text."""
+    `user_dir` is where roudix-user/ files are read from (default: inside `src`, as in a backup).
+    Only regular files that really live inside their tree (a symlink pointing out of
+    it is skipped), small, and text."""
     src = Path(src)
     found = []
     for pattern in PATTERNS:
-        for hit in sorted(glob.glob(str(src / pattern.format(host=host)))):
+        pattern = pattern.format(host=host)
+        root, prefix = src, ""
+        if user_dir and pattern.startswith(USER_PREFIX):
+            root, prefix, pattern = Path(user_dir), USER_PREFIX, pattern[len(USER_PREFIX):]
+        for hit in sorted(glob.glob(str(root / pattern))):
             p = Path(hit)
-            rel = p.relative_to(src).as_posix()
-            if rel in found or p.is_symlink() or not p.is_file() or not _inside(src, p):
+            rel = prefix + p.relative_to(root).as_posix()
+            if rel in found or p.is_symlink() or not p.is_file() or not _inside(root, p):
                 continue
             try:
                 if p.stat().st_size > MAX_FILE_BYTES or b"\0" in p.read_bytes()[:4096]:
@@ -223,9 +248,10 @@ def snapshot(src, host: str, dest=None):
     return tmp, rels
 
 
-def restore(snap, rels, dest_root, bak_suffix: str = ".installer.bak") -> list:
+def restore(snap, rels, dest_root, bak_suffix: str = ".installer.bak", user_dir=None) -> list:
     """Write the snapshot into the new tree. A file already there with different content is
-    kept as `<name><bak_suffix>` (gitignored by `*.bak`). Returns [(rel, replaced)]."""
+    kept as `<name><bak_suffix>` (gitignored by `*.bak`). roudix-user/ files go to `user_dir`,
+    and are left out without one. Returns [(rel, replaced)]."""
     snap, dest_root = Path(snap), Path(dest_root)
     done = []
     for rel in rels:
@@ -233,7 +259,9 @@ def restore(snap, rels, dest_root, bak_suffix: str = ".installer.bak") -> list:
         parts = Path(rel).parts
         if Path(rel).is_absolute() or ".." in parts:
             continue
-        src, dst = snap / rel, dest_root / rel
+        if rel.startswith(USER_PREFIX) and not user_dir:
+            continue
+        src, dst = snap / rel, locate(dest_root, rel, user_dir)
         if not src.is_file():
             continue
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -424,23 +452,24 @@ def _manifest(rels, host_note: str = "") -> str:
     return "\n".join(lines)
 
 
-def make_archive(src, dest_file, host: str = "*") -> list:
+def make_archive(src, dest_file, host: str = "*", user_dir=None) -> list:
     """Write the personal files of `src` into a .tar.gz (0600: they can hold private choices).
     Written next to the target then renamed, so a full USB stick never leaves half an archive.
     Returns the relative paths. host="*" = every profile (what a backup wants)."""
     src, dest_file = Path(src), Path(dest_file)
-    rels = collect(src, host)
+    rels = collect(src, host, user_dir)
     if not rels:
         raise ImportSourceError("nothing to save: no local.nix / *-custom.nix found in " + str(src))
     tmp = dest_file.with_name(dest_file.name + ".part")
     try:
         with tarfile.open(tmp, "w:gz") as tf:
             for rel in rels:
-                info = tf.gettarinfo(str(src / rel), arcname=rel)
+                path = locate(src, rel, user_dir)
+                info = tf.gettarinfo(str(path), arcname=rel)
                 info.uid = info.gid = 0
                 info.uname = info.gname = ""
                 info.mode = 0o600
-                with open(src / rel, "rb") as fh:
+                with open(path, "rb") as fh:
                     tf.addfile(info, fh)
             data = _manifest(rels).encode()
             mi = tarfile.TarInfo(MANIFEST)
@@ -454,18 +483,18 @@ def make_archive(src, dest_file, host: str = "*") -> list:
     return rels
 
 
-def copy_to_dir(src, dest_dir, host: str = "*") -> list:
+def copy_to_dir(src, dest_dir, host: str = "*", user_dir=None) -> list:
     """Same files, as a plain folder (same layout as the repository): readable by roudix-transfer
     restore and by the installer's "folder" source."""
     src, dest_dir = Path(src), Path(dest_dir)
-    rels = collect(src, host)
+    rels = collect(src, host, user_dir)
     if not rels:
         raise ImportSourceError("nothing to save: no local.nix / *-custom.nix found in " + str(src))
     try:
         for rel in rels:
             target = dest_dir / rel
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(src / rel, target)
+            shutil.copyfile(locate(src, rel, user_dir), target)
         (dest_dir / MANIFEST).write_text(_manifest(rels))
     except OSError as exc:
         raise ImportSourceError(str(exc)) from exc
@@ -476,12 +505,13 @@ def _git(args, cwd, env=None, timeout=120):
     return subprocess.run(["git", *args], cwd=str(cwd), env=env, capture_output=True, text=True, timeout=timeout)
 
 
-def git_backup(src, remote: str, workdir, branch: str = "main", host: str = "*") -> str:
+def git_backup(src, remote: str, workdir, branch: str = "main", host: str = "*",
+               user_dir=None) -> str:
     """Mirror the personal files into the user's own Git repository (their git/ssh setup is used
     as it is — this runs on the installed system). `workdir` is a persistent clone, so the next
     backup is a plain commit. Returns "pushed" or "unchanged"; raises ImportSourceError."""
     src, workdir = Path(src), Path(workdir)
-    rels = collect(src, host)
+    rels = collect(src, host, user_dir)
     if not rels:
         raise ImportSourceError("nothing to save: no local.nix / *-custom.nix found in " + str(src))
     remote = normalize_git_url(remote, allow_ssh=True)
@@ -516,7 +546,7 @@ def git_backup(src, remote: str, workdir, branch: str = "main", host: str = "*")
         for rel in rels:
             target = workdir / rel
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(src / rel, target)
+            shutil.copyfile(locate(src, rel, user_dir), target)
         (workdir / MANIFEST).write_text(_manifest(rels))
         (workdir / "README.md").write_text(
             "# Roudix personal files\n\nSaved by `roudix-transfer`. Keep this repository **private**: "

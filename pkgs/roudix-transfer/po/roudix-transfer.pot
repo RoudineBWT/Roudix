@@ -90,6 +90,13 @@ msgstr ""
 
 #: roudix-transfer.py
 #, python-brace-format
+msgid ""
+"roudix-user files left out: {path} is missing or not writable. Update and "
+"rebuild Roudix first, then restore again."
+msgstr ""
+
+#: roudix-transfer.py
+#, python-brace-format
 msgid "Roudix configuration: {path}"
 msgstr ""
 
