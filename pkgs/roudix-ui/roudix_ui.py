@@ -25,10 +25,11 @@ def _node(kind, handler=None, **props):
     return node
 
 
-def page(title, nodes, *, name=None, actions=(), back=None, follow=False):
-    """One screen. `back` is a callback: it adds a back button to the header."""
+def page(title, nodes, *, name=None, actions=(), back=None, follow=False, sidebar=()):
+    """One screen. `back` is a callback: it adds a back button to the header.
+    `sidebar` widgets go in a column on the left, which scrolls on its own."""
     return {"title": title, "page": name or title, "nodes": list(nodes), "actions": list(actions),
-            "follow": follow, "_back": back}
+            "follow": follow, "sidebar": list(sidebar), "_back": back}
 
 
 def row(*nodes): return _node("row", nodes=list(nodes))
@@ -43,9 +44,9 @@ def glyph(name, size=20):
     return _node("glyph", name=name, size=size)
 def centered(node):
     return row(label("", grow=True), node, label("", grow=True))
-def button(text, on_click, variant=None, enabled=True, glyph=None):
-    """`glyph` is a Tabler icon name, drawn next to the text."""
-    return _node("button", on_click, text=text, variant=variant, enabled=enabled, glyph=glyph)
+def button(text, on_click, variant=None, enabled=True, glyph=None, align=None):
+    """`glyph` is a Tabler icon name, drawn next to the text. `align="start"` for menu entries."""
+    return _node("button", on_click, text=text, variant=variant, enabled=enabled, glyph=glyph, align=align)
 def toggle(value, on_change, enabled=True):
     return _node("toggle", on_change, value=bool(value), enabled=enabled)
 def entry(value, on_change, *, placeholder=None, password=False, enabled=True, grow=True, key=None):
@@ -94,9 +95,10 @@ class App:
                 out["nodes"] = [walk(child) for child in node["nodes"]]
             return out
 
-        result = {k: v for k, v in spec.items() if k not in ("nodes", "actions", "_back")}
+        result = {k: v for k, v in spec.items() if k not in ("nodes", "actions", "sidebar", "_back")}
         result.update(type="render", icon=self.icon or "", width=self.width, height=self.height,
-                      actions=[walk(n) for n in spec["actions"]], nodes=[walk(n) for n in spec["nodes"]])
+                      actions=[walk(n) for n in spec["actions"]], nodes=[walk(n) for n in spec["nodes"]],
+                      sidebar=[walk(n) for n in spec.get("sidebar", ())])
         if spec["_back"]:
             handlers["back"] = spec["_back"]
             result["back"] = "back"

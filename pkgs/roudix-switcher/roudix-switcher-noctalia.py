@@ -67,10 +67,10 @@ class Option:
 
 class Switcher:
     def __init__(self):
-        self.app = ui.App(APP_ID, width=780, height=760, icon=APP_ID)
+        self.app = ui.App(APP_ID, width=1040, height=760, icon=APP_ID)
         self.app.view = self.view
         self.edits = {}                  # option id -> value picked, not yet written
-        self.page = "home"
+        self.page = self.category = "desktop"
         self.query = self.searched = ""
         self.template_name = self.message = self.error = ""
         self.ask = None                  # (template, new name or None) being managed
@@ -663,10 +663,40 @@ class Switcher:
         self.app.render()
 
     def view(self):
-        self.cache = {}
+        # The category left open may no longer apply (other desktop or shell picked).
+        shown = [pid for pid in self.pages if self.page_visible(pid)]
+        if self.category not in shown and shown:
+            if self.page == self.category:
+                self.page = shown[0]
+            self.category = shown[0]
         if self.page in self.pages:
-            return self.page_options(self.page)
-        return getattr(self, "page_" + self.page)()
+            screen = self.page_options(self.page)
+        else:
+            screen = getattr(self, "page_" + self.page)()
+        screen["sidebar"] = self.sidebar(shown)
+        return screen
+
+    def sidebar(self, shown):
+        nodes = [ui.row(ui.entry(self.query, lambda v: setattr(self, "query", v),
+                                 placeholder=tr("Search options…"), key="search"),
+                        ui.button("", self.search, glyph="search"))]
+        for pid in shown:
+            title, glyph, _entries = self.pages[pid]
+            nodes.append(ui.button(title, lambda p=pid: self.open_category(p),
+                                   "primary" if pid == self.page else "ghost", glyph=glyph, align="start"))
+        if self.running or self.rc is not None:
+            nodes.append(ui.button(tr("Rebuild in progress") if self.running else "Log", lambda: self.go("run"),
+                                   "primary" if self.page == "run" else "ghost", glyph="file-text", align="start"))
+        return nodes
+
+    def open_category(self, pid):
+        self.category = pid
+        self.error = ""
+        self.go(pid)
+
+    def leave(self):
+        """Back to the category left open, from the review and log screens."""
+        self.go(self.category)
 
     def visible(self, option):
         return option.listed and (not option.shown or bool(option.shown()))
@@ -686,27 +716,13 @@ class Switcher:
     def apply_action(self):
         return [ui.button(tr("Apply & Rebuild"), self.review, "primary", not self.running)]
 
-    def page_home(self):
-        nodes = [ui.label(plain(tr("<b>Customize your Roudix</b>\n"
-                                   "<span size='small'>Pick your desktop, shell and tweaks below.\n"
-                                   "The system will rebuild after your selection — this may take a few minutes.</span>"))),
-                 ui.row(ui.entry(self.query, lambda v: setattr(self, "query", v),
-                                 placeholder=tr("Search options…"), key="search"),
-                        ui.button("", self.search, glyph="search"))]
-        if self.error:
-            nodes.append(ui.label(self.error, "error"))
-        if self.running or self.rc is not None:
-            nodes.append(ui.button(tr("Rebuild in progress") if self.running else "Log", lambda: self.go("run"), glyph="terminal-2"))
-        if self.searched:
-            nodes += self.results()
-        for pid, (title, glyph, _entries) in self.pages.items():
-            if self.page_visible(pid):
-                nodes.append(ui.button(title, lambda p=pid: self.go(p), glyph=glyph))
-        return ui.page(tr("Roudix — Customizer"), nodes, name="home", actions=self.apply_action())
+    def page_search(self):
+        return ui.page(tr("Search options…"), self.results(), name="search", actions=self.apply_action(),
+                       back=self.leave)
 
     def search(self):
         self.searched = self.query.strip()
-        self.app.render()
+        self.go("search" if self.searched else self.category)
 
     def results(self):
         words = core._fold(self.searched).split()
@@ -721,7 +737,7 @@ class Switcher:
                 text = core._fold(" ".join([title, o.title, o.id, o.note]
                                            + [f"{i.get('name', '')} {i.get('subtitle', '')}" for i in choices]))
                 if all(w in text for w in words):
-                    found.append(ui.button(f"{title} → {o.title}", lambda p=pid: self.go(p)))
+                    found.append(ui.button(f"{title} → {o.title}", lambda p=pid: self.open_category(p)))
         found = found[:core.SEARCH_MAX_RESULTS] or [ui.label("—", "caption")]
         return [ui.card(*found)]
 
@@ -733,7 +749,7 @@ class Switcher:
                 nodes += entry()
             elif self.visible(entry):
                 nodes.append(getattr(self, "draw_" + entry.kind)(entry))
-        return ui.page(title, nodes, name=pid, actions=self.apply_action(), back=lambda: self.go("home"))
+        return ui.page(title, nodes, name=pid, actions=self.apply_action())
 
     def icon(self, item):
         if item.get("preview") and os.path.exists(item["preview"]):
@@ -800,7 +816,7 @@ class Switcher:
         self.error = ""
         if not self.changes():
             self.error = tr("No changes to apply")
-            return self.go("home")
+            return self.leave()
         self.go("review")
 
     def page_review(self):
@@ -812,12 +828,12 @@ class Switcher:
                    "like the desktop/shell, only fully take effect after you log out). "
                    "Apply at next boot just prepares the new generation — nothing "
                    "changes until you restart."))
-        buttons = [ui.label("", grow=True), ui.button(tr("Cancel"), lambda: self.go("home")),
+        buttons = [ui.label("", grow=True), ui.button(tr("Cancel"), self.leave),
                    ui.button(tr("Apply at Next Boot"), lambda: self.apply("boot"), "primary" if desktop else None)]
         if not desktop:
             buttons.append(ui.button(tr("Apply Now"), lambda: self.apply("switch"), "primary"))
         nodes = [ui.card(*[ui.label(self.describe(*change)) for change in changes]), ui.label(body), ui.row(*buttons)]
-        return ui.page(tr("Apply changes?"), nodes, name="review", back=lambda: self.go("home"))
+        return ui.page(tr("Apply changes?"), nodes, name="review", back=self.leave)
 
     def apply(self, mode):
         if self.running:
@@ -834,7 +850,7 @@ class Switcher:
                 self.error = plain(tr("<span color='red'>Error writing {name} config: "
                                       "{markup_escape_text}</span>")).format(name=option.title,
                                                                              markup_escape_text=result)
-                return self.go("home")
+                return self.leave()
         self.edits = {}
         self.running, self.rc, self.mode, self.output = True, None, mode, []
         core.reset_log()
@@ -896,9 +912,9 @@ class Switcher:
                 ui.label(tr("Restart now?"), "heading"),
                 ui.label(tr("The new generation is ready. Restart now to apply your changes, "
                             "or later — nothing changes until you restart.")),
-                ui.row(ui.label("", grow=True), ui.button(tr("Later"), lambda: self.go("home")),
+                ui.row(ui.label("", grow=True), ui.button(tr("Later"), self.leave),
                        ui.button(tr("Restart Now"), lambda: subprocess.Popen(["systemctl", "reboot"]), "primary"))))
-        back = None if self.running else (lambda: self.go("home"))
+        back = None if self.running else (self.leave)
         return ui.page(tr("Apply & Rebuild"), nodes, name="run", actions=actions, back=back, follow=True)
 
     def copy_log(self):

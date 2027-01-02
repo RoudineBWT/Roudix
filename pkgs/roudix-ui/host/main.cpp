@@ -208,9 +208,23 @@ namespace {
       header->addChild(std::move(controls));
       column->addChild(std::move(header));
 
+      // Optional column on the left; its scroll position outlives page changes.
+      auto body = ui::row({.align = FlexAlign::Stretch, .gap = 0.F, .flexGrow = 1.F});
+      if (const auto side = m_spec.value("sidebar", json::array()); !side.empty()) {
+        ScrollView* sideScroll = nullptr;
+        body->addChild(ui::scrollView({.out = &sideScroll, .state = &m_sideScroll, .viewportPaddingH = Style::spaceSm,
+                                       .viewportPaddingV = Style::spaceMd, .width = 230.F}));
+        auto* entries = sideScroll->content();
+        entries->setAlign(FlexAlign::Stretch);
+        entries->setGap(Style::spaceSm);
+        for (const auto& node : side) {
+          entries->addChild(widget(node));
+        }
+      }
       ScrollView* scroll = nullptr;
-      column->addChild(ui::scrollView({.out = &scroll, .state = &m_scroll, .viewportPaddingH = Style::spaceLg,
-                                       .viewportPaddingV = Style::spaceMd, .flexGrow = 1.F}));
+      body->addChild(ui::scrollView({.out = &scroll, .state = &m_scroll, .viewportPaddingH = Style::spaceLg,
+                                     .viewportPaddingV = Style::spaceMd, .flexGrow = 1.F}));
+      column->addChild(std::move(body));
       auto* content = scroll->content();
       content->setAlign(FlexAlign::Stretch);
       content->setGap(Style::spaceMd);
@@ -288,8 +302,12 @@ namespace {
         return ui::button({.text = text.empty() ? std::nullopt : std::optional<std::string>(text),
                            .glyph = glyph.empty() ? std::nullopt : std::optional<std::string>(glyph),
                            .enabled = enabled,
+                           .contentAlign = n.value("align", "") == "start"
+                                               ? std::optional<ButtonContentAlign>(ButtonContentAlign::Start)
+                                               : std::nullopt,
                            .variant = variant == "primary"       ? ButtonVariant::Primary
                                       : variant == "destructive" ? ButtonVariant::Destructive
+                                      : variant == "ghost"       ? ButtonVariant::Ghost
                                                                  : ButtonVariant::Secondary,
                            .onClick = [id] { emit({{"type", "click"}, {"id", id}}); }});
       }
@@ -381,6 +399,7 @@ namespace {
     InputDispatcher m_dispatcher;
     ui::WindowControls m_controls;
     ScrollViewState m_scroll;
+    ScrollViewState m_sideScroll;
     std::unique_ptr<Box> m_root;
     Flex* m_column = nullptr;
     std::map<std::string, Input*> m_inputs;
