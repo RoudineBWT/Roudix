@@ -25,6 +25,7 @@ OUT = SHOTS / "preview-slideshow.webp"
 
 # (screenshot file in assets/screenshot, label shown in the footer)
 SLIDES = [
+    ("pollen.png", "Umbriel · Pollen"),
     ("noctalia-1.png", "Umbriel · Noctalia"),
     ("noctalia-2.png", "Umbriel · Noctalia"),
     ("noctalia-3.png", "Umbriel · Noctalia"),
