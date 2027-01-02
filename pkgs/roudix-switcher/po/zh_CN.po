@@ -2731,3 +2731,6 @@ msgstr "✗ 意外错误：{e}"
 #~ msgstr ""
 #~ "Bazzite OGC 内核 — 需要先注册一次 Universal Blue 的密钥（sudo eacnix-"
 #~ "enroll-mok）"
+
+msgid "Template"
+msgstr "模板"

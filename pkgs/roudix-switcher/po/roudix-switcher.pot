@@ -2617,3 +2617,7 @@ msgstr ""
 #, python-brace-format
 msgid "✗ Unexpected error: {e}"
 msgstr ""
+
+#: roudix-switcher-noctalia.py
+msgid "Template"
+msgstr ""

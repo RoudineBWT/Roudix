@@ -18,9 +18,10 @@ toolkit (the one behind Pollen and Luciole), instead of GTK.
     nix run .#roudix-welcome-noctalia
     nix run .#roudix-disk-noctalia
     nix run .#roudix-hardware-noctalia
+    nix run .#roudix-switcher-noctalia
 
 With `roudix.desktop.appStyle = "noctalia"` and the `"noctalia"` or `"pollen"` shell,
-the installed `roudix-samba`, `roudix-firewall`, `roudix-transfer`, `roudix-disk`, `roudix-hardware` and `roudix-welcome` (command and menu entry) open
+the installed `roudix-samba`, `roudix-firewall`, `roudix-transfer`, `roudix-disk`, `roudix-hardware`, `roudix-switcher` and `roudix-welcome` (command and menu entry) open
 these versions; elsewhere, and on X11, the GTK ones (`modules/home/theming/with-toolkit-ui.nix`). The default is `"gtk"`. The choice is offered by the
 installer and roudix-switcher.
 

@@ -261,6 +261,10 @@
       roudixSwitcher = pkgs.callPackage ./pkgs/roudix-switcher {
         roudix-icon-theme = roudixIconTheme;   # live folder preview on its "Icon Theme" page
       };
+      roudix-switcher-noctalia = pkgs.callPackage ./pkgs/roudix-switcher/noctalia.nix {
+        roudix-icon-theme = roudixIconTheme;
+        inherit roudix-ui-host;
+      };
       roudixBranding = pkgs.callPackage ./pkgs/roudix-branding {
         wallpapers = "${inputs.roudix-wallpapers}/wallpapers";
       };

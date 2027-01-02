@@ -2875,3 +2875,6 @@ msgstr "✗ Error inesperado: {e}"
 #~ msgstr ""
 #~ "Kernel OGC de Bazzite — la clave de Universal Blue debe registrarse una "
 #~ "vez (sudo eacnix-enroll-mok)"
+
+msgid "Template"
+msgstr "Plantilla"

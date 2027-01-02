@@ -2797,3 +2797,6 @@ msgstr "✗ خطأ غير متوقع: {e}"
 #~ msgstr ""
 #~ "نواة OGC من Bazzite — يجب تسجيل مفتاح Universal Blue مرة واحدة (sudo "
 #~ "eacnix-enroll-mok)"
+
+msgid "Template"
+msgstr "القالب"

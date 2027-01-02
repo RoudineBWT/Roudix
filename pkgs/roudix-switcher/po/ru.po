@@ -2863,3 +2863,6 @@ msgstr "✗ Непредвиденная ошибка: {e}"
 #~ msgstr ""
 #~ "Ядро OGC от Bazzite — ключ Universal Blue нужно один раз зарегистрировать "
 #~ "(sudo eacnix-enroll-mok)"
+
+msgid "Template"
+msgstr "Шаблон"
