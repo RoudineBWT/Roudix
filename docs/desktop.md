@@ -67,8 +67,10 @@ DMS must not be started both by systemd and by the compositor: its official docu
 To change it, edit `hosts/roudix/local.nix`:
 
 ```nix
-roudix.desktop.shell = "noctalia"; # "noctalia", "dms" or "caelestia"
+roudix.desktop.shell = "noctalia"; # "noctalia", "dms", "caelestia" or "pollen"
 ```
+
+`"pollen"` ([Pollen](https://github.com/noctalia-dev/pollen)) only works with Umbriel. It brings its own Umbriel, has no release yet and no binary cache, so the first rebuild compiles it.
 
 Then rebuild:
 

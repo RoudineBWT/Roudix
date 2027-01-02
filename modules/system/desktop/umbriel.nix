@@ -4,8 +4,19 @@ let
   shellType  = config.roudix.desktop.shell or "noctalia";
   isDms      = shellType == "dms";
   isNoctalia = shellType == "noctalia";
+  isPollen   = shellType == "pollen";
+  pollen = (import ../../desktop-pkgs.nix { inherit pkgs inputs; }).pollen;
   isKdeIntegration = config.roudix.desktopIntegration == "kde";
   fp = config.roudix.filePicker;   # file picker follows roudix.fileManager
+  # portals.conf of the Umbriel session (also the base of the Pollen one).
+  portalConfig = {
+    default = [ "umbriel" (if isKdeIntegration then "kde" else "gtk") ];
+    "org.freedesktop.impl.portal.FileChooser" = fp.chain;
+  } // lib.optionalAttrs isKdeIntegration {
+    # gtk portal only for Settings: dark/light follows dconf
+    # (color-scheme) instead of the KDE portal's kdeglobals (= light).
+    "org.freedesktop.impl.portal.Settings" = [ "gtk" ];
+  };
 in
 {
   imports = [ inputs.umbriel.nixosModules.default ];
@@ -137,13 +148,13 @@ in
     };
   };
 
-  config = lib.mkIf isUmbriel {
+  config = lib.mkIf isUmbriel (lib.mkMerge [ {
     warnings = lib.optional
-      (isDms && builtins.elem config.roudix.umbriel.effects [
+      ((isDms || isPollen) && builtins.elem config.roudix.umbriel.effects [
         "roudix-plus" "roudix-aurora" "roudix-wobbly" "roudix-orbit"
         "roudix-full-noctalia" "roudix-supernova-noctalia" "sakura-overdrive"
       ])
-      "roudix: roudix.umbriel.effects = \"${config.roudix.umbriel.effects}\" takes its colors from Noctalia's palette; with roudix.desktop.shell = \"dms\" Umbriel's default colors are used. Prefer \"none\", \"roudix\", \"roudix-logo\" or \"roudix-full\".";
+      "roudix: roudix.umbriel.effects = \"${config.roudix.umbriel.effects}\" takes its colors from Noctalia's palette; with roudix.desktop.shell = \"${shellType}\" Noctalia's palette is not available. Prefer \"none\", \"roudix\", \"roudix-logo\" or \"roudix-full\".";
 
     # ── Compositor ────────────────────────────────────────────────────
     # inputs.umbriel = { url = "github:noctalia-dev/umbriel"; inputs.nixpkgs.follows = "nixpkgs"; };
@@ -177,7 +188,7 @@ in
     # compositor.package only puts niri on the greeter's PATH: it adds no
     # extra "niri" session to the login screen. nixpkgs' niri on purpose:
     # cached, no flake rebuild just for the login screen.
-    programs.dms-greeter = lib.mkIf (!isNoctalia) {
+    programs.dms-greeter = lib.mkIf (!isNoctalia && !isPollen) {
       enable = true;
       compositor.name = "niri";
       compositor.package = pkgs.niri;
@@ -187,9 +198,11 @@ in
     # noctalia-greeter is a generic greetd greeter. It only understands
     # `--session NAME` (.desktop Name= or filename); check the exact name with
     # `noctalia-greeter sessions`.
-    services.displayManager.noctalia-greeter = lib.mkIf isNoctalia {
+    # Pollen has no NixOS module for its login manager: keep noctalia-greeter
+    # and preselect the "Pollen" session.
+    services.displayManager.noctalia-greeter = lib.mkIf (isNoctalia || isPollen) {
       enable = true;
-      greeter-args = "--session Umbriel";
+      greeter-args = "--session ${if isPollen then "Pollen" else "Umbriel"}";
       settings = {
         keyboard = {
           layout  = config.roudix.keyboardLayout;
@@ -216,18 +229,12 @@ in
       # one shipped by the umbriel module, no merging between files), so it
       # must be complete: default backend (umbriel, which does ScreenCast and
       # Screenshot) + FileChooser following roudix.fileManager.
-      config.umbriel = {
-        default = [ "umbriel" (if isKdeIntegration then "kde" else "gtk") ];
-        "org.freedesktop.impl.portal.FileChooser" = fp.chain;
-      } // lib.optionalAttrs isKdeIntegration {
-        # gtk portal only for Settings: dark/light follows dconf
-        # (color-scheme) instead of the KDE portal's kdeglobals (= light).
-        "org.freedesktop.impl.portal.Settings" = [ "gtk" ];
-      };
+      config.umbriel = portalConfig;
     };
 
     # ── Polkit ────────────────────────────────────────────────────────────
-    systemd.user.services.polkit-agent = {
+    # Pollen's session starts its own agent (pollen-polkit.service).
+    systemd.user.services.polkit-agent = lib.mkIf (!isPollen) {
       description =
         if isKdeIntegration
         then "KDE Polkit authentication agent"
@@ -261,5 +268,37 @@ in
     environment.systemPackages = with pkgs;
       lib.optional (!isKdeIntegration) polkit_gnome
       ++ lib.optional isKdeIntegration kdePackages.polkit-kde-agent-1;
-  };
+  }
+
+  # ── Pollen (roudix.desktop.shell = "pollen") ───────────────────────────
+  # Same wiring as Pollen's NixOS guide (docs/install-nixos.md). Pollen ships
+  # its own Umbriel, which replaces the one from the umbriel flake: the
+  # compositor, the portal and the desktop must come from the same revision.
+  (lib.mkIf isPollen {
+    programs.umbriel.package = pollen.umbriel;
+    programs.umbriel.portalPackage = pollen.xdg-desktop-portal-umbriel;
+
+    environment.systemPackages = [
+      pollen.pollen-session
+      pollen.pollen-desktop
+      pollen.pollen-settings
+      pollen.pollen-greeter # lock screen (umbriel msg session-lock)
+      pollen.pollen-calc
+    ];
+    services.displayManager.sessionPackages = [ pollen.pollen-session ];
+    systemd.packages = [ pollen.pollen-session ];
+
+    xdg.portal.configPackages = [ pollen.pollen-session ];
+    xdg.portal.extraPortals = [ pollen.pollen-desktop ];
+    # The Pollen session is XDG_CURRENT_DESKTOP=pollen:umbriel, so its file is
+    # read before umbriel-portals.conf. Same content, plus Pollen's Settings.
+    xdg.portal.config.pollen = portalConfig // {
+      "org.freedesktop.impl.portal.Settings" = [ "gtk" "pollen" ];
+    };
+
+    # Network folders, phones and USB drives (used by Luciole).
+    services.gvfs.enable = lib.mkDefault true;
+    services.udisks2.enable = lib.mkDefault true;
+  })
+  ]);
 }

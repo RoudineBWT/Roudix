@@ -191,6 +191,15 @@
         url = "github:noctalia-dev/umbriel/cachix";
       };
 
+    # Pollen (github:noctalia-dev/pollen): desktop built around its own copy
+    # of Umbriel (compositor, shell, lock screen, settings). Only used with
+    # roudix.desktop.shell = "pollen", which requires the umbriel desktop.
+    # No binary cache: it is built locally.
+    pollen = {
+      url = "github:noctalia-dev/pollen";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Sonora — native (Rust/GPUI) music client: Spotify, YouTube Music, Apple
     # Music, Deezer, Subsonic... One of the roudix.musicPlayer choices. No
     # `nixpkgs.follows` on purpose: its default package is a prebuilt release

@@ -68,8 +68,8 @@ in
   };
   # ── Desktop shell option ─────────────────────────────────────────────────
   options.roudix.desktop.shell = lib.mkOption {
-    description = "Shell/bar stack for Wayland compositors (niri, hyprland,mangowc). Set in local.nix.";
-    type = lib.types.enum [ "noctalia" "dms" "caelestia" ];
+    description = "Shell/bar stack for Wayland compositors (niri, hyprland, mangowc, umbriel). \"pollen\" is umbriel only. Set in local.nix.";
+    type = lib.types.enum [ "noctalia" "dms" "caelestia" "pollen" ];
     default = "noctalia";
   };
 
@@ -122,6 +122,9 @@ in
       assertions = [{
         assertion = !(usesShell && cfg.shell == "caelestia" && cfg.type != "hyprland");
         message = "roudix: roudix.desktop.shell = \"caelestia\" only works with roudix.desktop.type = \"hyprland\" (use noctalia or dms with niri, mangowc or umbriel).";
+      } {
+        assertion = !(usesShell && cfg.shell == "pollen" && cfg.type != "umbriel");
+        message = "roudix: roudix.desktop.shell = \"pollen\" only works with roudix.desktop.type = \"umbriel\" (currently \"${cfg.type}\").";
       }];
     }
 
@@ -131,7 +134,7 @@ in
         lib.optional (usesShell && cfg.shell == "dms" && dp.useNixpkgs "dms"
                       && !has [ "programs" "dank-material-shell" "package" ])
           "roudix: DMS from nixpkgs is not available with the flake module (no `package` option): the flake version is used. Set roudix.desktop.latest.dms = true to silence this."
-        ++ lib.optional (usesShell && cfg.shell != "noctalia" && dp.useNixpkgs dmsGreeterKey
+        ++ lib.optional (usesShell && (cfg.shell == "dms" || cfg.shell == "caelestia") && dp.useNixpkgs dmsGreeterKey
                          && !has [ "programs" "dms-greeter" "package" ])
           "roudix: dms-greeter from nixpkgs is not available with the flake module (no `package` option): the flake version is used.";
     }

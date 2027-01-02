@@ -6,10 +6,10 @@ let
   onUmbriel   = (osConfig.roudix.desktop.type or "") == "umbriel";
   onTilingDE  = onNiri || onHyprland || onMangoWC || onUmbriel;
   shellType           = osConfig.roudix.desktop.shell or "noctalia";
-  availableShells     = if onHyprland then "noctalia|dms|caelestia" else "noctalia|dms";
-  availableShellsList = if onHyprland then "noctalia, dms, caelestia" else "noctalia, dms";
+  availableShells     = if onHyprland then "noctalia|dms|caelestia" else if onUmbriel then "noctalia|dms|pollen" else "noctalia|dms";
+  availableShellsList = if onHyprland then "noctalia, dms, caelestia" else if onUmbriel then "noctalia, dms, pollen" else "noctalia, dms";
 
-  fnArgs = { inherit lib onHyprland availableShells availableShellsList; };
+  fnArgs = { inherit lib onHyprland onUmbriel availableShells availableShellsList; };
   switchFn       = import ./functions/roudix-switch.nix       fnArgs;
   kernelSwitchFn = import ./functions/roudix-kernel-switch.nix fnArgs;
   shellSwitchFn  = import ./functions/roudix-shell-switch.nix  (fnArgs // {

@@ -44,6 +44,10 @@ in
   # and is always applied (see modules/system/desktop/umbriel.nix).
   umbriel = pkgs.umbriel;
 
+  # roudix.desktop.shell = "pollen" (Umbriel only): compositor, portal and
+  # shell all come from the same Pollen revision. No nixpkgs version.
+  pollen = inputs.pollen.packages.${sys};
+
   # No `umbrielPortal` here anymore: xdg-desktop-portal-umbriel is an input of
   # the umbriel flake itself, and its NixOS module sets
   # programs.umbriel.portalPackage by default (see modules/system/desktop/umbriel.nix).

@@ -49,6 +49,11 @@ let
 
   # `command` = the binary actually launched (used by the niri MOD+E bind).
   # The attribute names below already match the real binaries.
+  luciole =
+    if config.roudix.desktop.type == "umbriel" && config.roudix.desktop.shell == "pollen"
+    then inputs.pollen.packages.${pkgs.stdenv.hostPlatform.system}.luciole
+    else inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default;
+
   fileManagerDefs = {
     "nautilus"   = { package = pkgs.nautilus;             command = "nautilus";   extras = [ pkgs.gvfs ]; };
     "dolphin"    = { package = pkgs.kdePackages.dolphin;   command = "dolphin";    extras = [ pkgs.kdePackages.kio-extras pkgs.kdePackages.kio-admin pkgs.kdePackages.ark pkgs.kdePackages.kdegraphics-thumbnailers ]; };
@@ -59,21 +64,22 @@ let
     "thunar"     = { package = pkgs.thunar;           command = "thunar";     extras = [ pkgs.gvfs pkgs.thunar-volman ]; };
     "pcmanfm-qt" = { package = pkgs.lxqt.pcmanfm-qt; command = "pcmanfm-qt"; extras = []; };
     # Luciole (Noctalia family, native Wayland / OpenGL ES, no Qt or GTK).
-    # Only valid with roudix.desktop.shell = "noctalia" (assertion below).
+    # Only valid with roudix.desktop.shell = "noctalia" or "pollen" (assertion
+    # below). With Pollen, Pollen's own Luciole is used.
     # Package from its flake (no nixpkgs attribute yet). Its wrapper already
     # brings ffmpeg / poppler / 7zip / xdg-terminal-exec and the GIO modules;
     # gvfs is added (like nautilus) for the Trash and SFTP/SMB/WebDAV daemons.
     # It is also an Open/Save portal backend, but that stays opt-in
     # (portals.conf), so nothing else is switched here.
-    "luciole"    = { package = inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default; command = "luciole"; extras = [ pkgs.gvfs ]; };
+    "luciole"    = { package = luciole; command = "luciole"; extras = [ pkgs.gvfs ]; };
     # Dux Files (Dux Labs). Only valid with roudix.desktop.shell = "dms".
     "dux-files"  = { package = duxFiles;                  command = "dux-files";  extras = [ duxFilesLauncher pkgs.gvfs ]; };
   };
 
   # Managers that only make sense with a given shell. Everything not listed
   # here works with any shell.
-  shellOnlyFileManagers = { luciole = "noctalia"; "dux-files" = "dms"; };
-  neededShell = shellOnlyFileManagers.${config.roudix.fileManager} or null;
+  shellOnlyFileManagers = { luciole = [ "noctalia" "pollen" ]; "dux-files" = [ "dms" ]; };
+  neededShells = shellOnlyFileManagers.${config.roudix.fileManager} or null;
 
   # ── File picker (xdg-desktop-portal FileChooser) per file manager ──────────
   # The Open/Save dialog of every app (Zen, Discord, Steam, ...) goes through
@@ -111,7 +117,7 @@ in
       nautilus-open-any-terminal, nemo via a Cinnamon dconf default).
 
       "luciole" (Noctalia's native Wayland file manager) is only available
-      with roudix.desktop.shell = "noctalia".
+      with roudix.desktop.shell = "noctalia" or "pollen".
       "dux-files" (Dux Files) is only available with
       roudix.desktop.shell = "dms".
 
@@ -162,8 +168,8 @@ in
     # fail with a readable message instead of installing a file manager that
     # doesn't belong to the selected shell.
     assertions = [{
-      assertion = neededShell == null || neededShell == config.roudix.desktop.shell;
-      message = "roudix: roudix.fileManager = \"${config.roudix.fileManager}\" needs roudix.desktop.shell = \"${toString neededShell}\" (currently \"${config.roudix.desktop.shell}\"). Pick another file manager (nautilus, dolphin, thunar, nemo, pcmanfm-qt) or switch the shell back.";
+      assertion = neededShells == null || elem config.roudix.desktop.shell neededShells;
+      message = "roudix: roudix.fileManager = \"${config.roudix.fileManager}\" needs roudix.desktop.shell = \"${concatStringsSep "\" or \"" neededShells}\" (currently \"${config.roudix.desktop.shell}\"). Pick another file manager (nautilus, dolphin, thunar, nemo, pcmanfm-qt) or switch the shell back.";
     }];
 
     environment.systemPackages =

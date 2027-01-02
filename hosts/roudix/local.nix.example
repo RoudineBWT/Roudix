@@ -25,6 +25,8 @@
   #   "noctalia"  — Noctalia shell   (github:noctalia-dev/noctalia-shell)
   #   "dms"       — Dux Shell (github:duxlabs-dev/dux-shell)
   #   "caelestia" — Caelestia shell  (github:caelestia-dots/shell)
+  #   "pollen"    — Pollen desktop   (github:noctalia-dev/pollen), umbriel only,
+  #                 brings its own Umbriel, built from source
   roudix.desktop.shell = "noctalia";
 
   # ── Versions : nixpkgs (default) or latest (flake) ────────────────────────
@@ -206,7 +208,7 @@
   roudix.boot.plymouth.theme  = "roudix";   # "roudix" (logo, gentle pulse), "roudix-spin" (logo turning), "roudix-gradient" (gradient + glow), "roudix-supernova" (star + shock wave), "roudix-ember" (embers + progress ring), "roudix-panda" (Pandoudix: waves on boot, sleeps on shutdown), "roudix-dots", "roudix-orbit", "roudix-sonar" or "roudix-light" (cream background). roudix-switcher shows a preview of each
   roudix.boot.plymouth.quiet  = true;       # hide kernel/initrd messages during boot (false to debug a boot problem)
   roudix.terminal = "ghostty"; # "ghostty", "kitty", "alacritty", "foot" or "wezterm"
-  roudix.fileManager = "nautilus"; # dolphin, thunar, nautilus, nemo, "luciole" (only with roudix.desktop.shell = "noctalia") or "dux-files" (only with "dms")
+  roudix.fileManager = "nautilus"; # dolphin, thunar, nautilus, nemo, "luciole" (only with roudix.desktop.shell = "noctalia" or "pollen") or "dux-files" (only with "dms")
   # Default apps on niri / hyprland / mangowc / umbriel (xdg mime: links, folders, videos...).
   # The file manager, video player, mail and torrent clients follow their own option above.
   # roudix.defaultApps.browser    = "firefox";     # one of roudix.browsers, or "zen"; unset = the first browser

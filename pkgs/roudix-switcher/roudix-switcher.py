@@ -248,9 +248,19 @@ CAELESTIA = [
     },
 ]
 
+POLLEN = [
+    {
+        "id":       "pollen",
+        "name":     "Pollen",
+        "subtitle": tr("Pollen desktop, with its own Umbriel (built from source)"),
+        "icon":     "pollen.svg",
+    },
+]
+
 # Compositors that support choosing a graphical shell
 SHELL_SUPPORTED_DE    = {"niri", "hyprland", "mangowc", "umbriel"}
 CAELESTIA_SUPPORTED_DE = {"hyprland"}
+POLLEN_SUPPORTED_DE    = {"umbriel"}
 
 # roudix.<de>.scratchpadApps (modules/system/desktop/{mangowc,umbriel}.nix) —
 # each of these compositors has its own independent scratchpadApps option,
@@ -481,9 +491,8 @@ FILE_MANAGERS = [
 # Like Integration: no effect on gnome/kde, which keep their native manager.
 FILE_MANAGER_SUPPORTED_DE = {"niri", "hyprland", "mangowc", "umbriel"}
 
-# Only offered while the graphical shell is Noctalia (the NixOS module asserts
-# the same thing: roudix.fileManager = "luciole" needs roudix.desktop.shell =
-# "noctalia").
+# Only offered while the graphical shell is Noctalia or Pollen (the NixOS module
+# asserts the same thing).
 FILE_MANAGER_LUCIOLE = [
     {"id": "luciole", "name": "Luciole", "subtitle": tr("Noctalia's native Wayland file manager"), "icon": "luciole.svg"},
 ]
@@ -497,7 +506,8 @@ FILE_MANAGER_DUX = [
 
 def file_managers_for_shell(shell_id: str) -> list:
     """Return the file manager list appropriate for the given graphical shell."""
-    extra = {"noctalia": FILE_MANAGER_LUCIOLE, "dms": FILE_MANAGER_DUX}
+    extra = {"noctalia": FILE_MANAGER_LUCIOLE, "pollen": FILE_MANAGER_LUCIOLE,
+             "dms": FILE_MANAGER_DUX}
     return FILE_MANAGERS + extra.get(shell_id, [])
 
 # ── Default apps (xdg mime associations) ──────────────────────────────────────
@@ -1390,7 +1400,9 @@ FASTFETCH_IMAGE_PROTOCOLS = [
 
 def shells_for_de(de_id: str) -> list:
     """Return the shell list appropriate for the given DE."""
-    return SHELLS + (CAELESTIA if de_id in CAELESTIA_SUPPORTED_DE else [])
+    return (SHELLS
+            + (CAELESTIA if de_id in CAELESTIA_SUPPORTED_DE else [])
+            + (POLLEN if de_id in POLLEN_SUPPORTED_DE else []))
 
 
 # ── Logging setup ─────────────────────────────────────────────────────────────

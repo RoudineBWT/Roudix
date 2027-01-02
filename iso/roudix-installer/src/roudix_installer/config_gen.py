@@ -152,7 +152,7 @@ def _eac_vendor(state: InstallState) -> str:
 def _file_manager_value(state: InstallState) -> str:
     """Luciole only works with the Noctalia shell (the NixOS module asserts it):
     never write that pair, whatever the state was seeded or left with."""
-    if state.file_manager == "luciole" and state.desktop_shell != "noctalia":
+    if state.file_manager == "luciole" and state.desktop_shell not in ("noctalia", "pollen"):
         return "nautilus"
     if state.file_manager == "dux-files" and state.desktop_shell != "dms":
         return "nautilus"

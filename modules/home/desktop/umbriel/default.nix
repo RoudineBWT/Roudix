@@ -3,6 +3,7 @@ let
   shellType = osConfig.roudix.desktop.shell or "noctalia";
   isNoctalia = shellType == "noctalia";
   isDms      = shellType == "dms";
+  isPollen   = shellType == "pollen";
 
   dp = import ../../../desktop-pkgs.nix {
     inherit pkgs inputs;
@@ -55,6 +56,11 @@ in
   ++ lib.optionals (osConfig.roudix.desktop.type == "umbriel" && isDms) [
     ./_binds-dms.nix
     ./_rules-dms.nix
+  ]
+  # Pollen: its desktop is started by the Pollen session (systemd), so there is
+  # no autostart entry in _general.nix.
+  ++ lib.optionals (osConfig.roudix.desktop.type == "umbriel" && isPollen) [
+    ./_binds-pollen.nix
   ];
 
   config = lib.mkIf (osConfig.roudix.desktop.type == "umbriel") {
@@ -67,8 +73,10 @@ in
 
     programs.umbriel = {
       enable = true;
+      package = lib.mkIf isPollen osConfig.programs.umbriel.package;
     };
-    # The HM module's own default (the flake package) applies.
+    # The HM module's own default (the flake package) applies, except with
+    # Pollen: that default would shadow Pollen's Umbriel in the user profile.
 
     # ── Terminal / browser / files resolved from roudix.* ──────────
     # Same key ("Mod+Return" etc.) as in _binds.nix: attrsOf merges per

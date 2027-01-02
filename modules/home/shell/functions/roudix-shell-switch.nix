@@ -1,4 +1,4 @@
-{ lib, onHyprland, shellList, availableShells, availableShellsList, ... }: {
+{ lib, onHyprland, onUmbriel, shellList, availableShells, availableShellsList, ... }: {
   fish = ''
     set shell $argv[1]
     set config_file "$NH_FLAKE/hosts/"(hostname)"/local.nix"
@@ -10,6 +10,7 @@
       echo "  noctalia  — Roudix default shell"
       echo "  dms       — Dux Shell"
       ${lib.optionalString onHyprland ''echo "  caelestia  — Caelestia shell"''}
+      ${lib.optionalString onUmbriel ''echo "  pollen     — Pollen desktop"''}
       return 1
     end
 
@@ -42,6 +43,7 @@
         echo "  noctalia  — Roudix default shell"
         echo "  dms       — Dux Shell"
         ${lib.optionalString onHyprland ''echo "  caelestia  — Caelestia shell"''}
+        ${lib.optionalString onUmbriel ''echo "  pollen     — Pollen desktop"''}
         return 1
       fi
 

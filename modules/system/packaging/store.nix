@@ -204,7 +204,7 @@ in
         "nixpkgs" "nixpkgs-master" "nixpkgs-staging-next" "nixpkgs-stable" "nixos-appstream-data"
         "chaotic" "niri" "home-manager" "noctalia" "noctalia-greeter" "luciole" "caelestia-shell"
         "dms" "dank-greeter" "dux-files" "nix-cachyos-kernel" "spicetify-nix" "nix-flatpak" "plasma-manager"
-        "jovian" "lanzaboote"
+        "jovian" "lanzaboote" "pollen"
       ];
 
       environment.etc."roudix-store/featured-url" = lib.mkIf (cfg.featuredUrl != "") { text = cfg.featuredUrl + "\n"; };

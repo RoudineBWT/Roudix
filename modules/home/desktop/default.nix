@@ -27,5 +27,7 @@
     # Noctalia settings templates (roudix.noctalia.*): bar/widgets defaults,
     # Home Manager-managed or unmanaged; theme & wallpaper stay GUI-owned.
     ./noctalia
+    # Pollen Desktop bar + Roudix palette (roudix.desktop.shell = "pollen").
+    ./pollen
   ];
 }

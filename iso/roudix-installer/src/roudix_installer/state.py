@@ -201,7 +201,7 @@ class InstallState:
 
     # ── Desktop ───────────────────────────────────────────────────────────
     desktop: str = "niri"            # niri | gnome | kde | cinnamon | cosmic | hyprland | mangowc | umbriel
-    desktop_shell: str = "noctalia"  # noctalia | dms | caelestia (niri/hyprland/mangowc/umbriel; caelestia: hyprland only)
+    desktop_shell: str = "noctalia"  # noctalia | dms | caelestia | pollen (niri/hyprland/mangowc/umbriel; caelestia: hyprland only; pollen: umbriel only)
     # roudix.desktop.latest.<id> — False (default) = nixpkgs version,
     # True = latest version built from the project's flake. Only the
     # compositor / shell actually chosen matter (see options.py).

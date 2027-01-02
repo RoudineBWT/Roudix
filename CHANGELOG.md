@@ -17,6 +17,10 @@
 
 ## [Unreleased]
 
+### ✨ Added
+
+- **Umbriel · Pollen** (opt-in) · `roudix.desktop.shell = "pollen"` installs the [Pollen](https://github.com/noctalia-dev/pollen) desktop with its own Umbriel. Umbriel only, built from source.
+
 ---
 
 ## [2027.01.01] - 2027-01-01

@@ -136,6 +136,8 @@ def _shells(desktop=None):
                 tr("Caelestia — Quickshell setup"),
             )
         ]
+    if desktop == "umbriel":
+        base = base + [("pollen", tr("Pollen — desktop with its own Umbriel"))]
     return base
 
 
@@ -170,10 +172,9 @@ def _file_managers(shell=None):
         ("thunar", tr("Thunar — XFCE, lightweight")),
         ("nemo", tr("Nemo — Cinnamon")),
     ]
-    # Luciole is Noctalia's own file manager: only offered with the Noctalia
-    # shell (the NixOS module asserts roudix.fileManager = "luciole" needs
-    # roudix.desktop.shell = "noctalia").
-    if shell == "noctalia":
+    # Luciole comes from the Noctalia family and is part of Pollen: only offered
+    # with those two shells (the NixOS module asserts the same thing).
+    if shell in ("noctalia", "pollen"):
         base = base + [("luciole", tr("Luciole — Noctalia, native Wayland"))]
     # Same for Dux Files with the DMS shell.
     if shell == "dms":
