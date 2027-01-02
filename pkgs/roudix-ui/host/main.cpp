@@ -30,6 +30,7 @@
 #include "wayland/toplevel_surface.h"
 #include "wayland/wayland_connection.h"
 
+#include <algorithm>
 #include <cerrno>
 #include <csignal>
 #include <cstdlib>
@@ -194,7 +195,7 @@ namespace {
                                      .onClick = [back] { emit({{"type", "click"}, {"id", back}}); }}));
       }
       if (const auto icon = m_spec.value("icon", ""); !icon.empty()) {
-        header->addChild(image(icon, 24.F));
+        header->addChild(image(icon, 24.F, 24.F));
       }
       header->addChild(ui::label({.text = m_spec.value("title", "Roudix"),
                                   .font = {.size = Style::fontSizeHeader, .weight = FontWeight::SemiBold},
@@ -242,10 +243,11 @@ namespace {
 
     // `source` is an icon name (looked up in the XDG icon directories) or a file path.
     // A missing icon leaves a blank square, so rows stay aligned.
-    std::unique_ptr<Node> image(const std::string& source, float size) {
+    std::unique_ptr<Node> image(const std::string& source, float width, float height) {
       Image* view = nullptr;
-      auto node = ui::image({.out = &view, .fit = ImageFit::Contain, .width = size, .height = size});
-      const int pixels = static_cast<int>(size);
+      auto node = ui::image({.out = &view, .fit = ImageFit::Contain, .width = width, .height = height});
+      // Previews (not square) are decoded at twice their size, to stay sharp on scaled screens.
+      const int pixels = static_cast<int>(std::max(width, height) * (width == height ? 1.F : 2.F));
       if (const auto path = m_icons.resolveImage(source, pixels); !path.empty()) {
         // Decoded on a worker thread: redraw once it is there.
         view->setAsyncReadyCallback([this] { m_surface.requestLayout(); });
@@ -289,7 +291,8 @@ namespace {
                           .flexGrow = n.value("grow", false) ? 1.F : 0.F});
       }
       if (type == "image") {
-        return image(n.value("source", ""), n.value("size", 32.F));
+        const float size = n.value("size", 32.F);
+        return image(n.value("source", ""), size, n.value("height", size));
       }
       if (type == "glyph") {
         return ui::glyph({.glyph = n.value("name", ""),

@@ -7,6 +7,8 @@ from pathlib import Path
 # (start marker or None for the top of the file, end marker)
 BLOCKS = [
     (None, "# id (as used in EDITORS"),
+    ("# id (as used in EDITORS", "_ROUDIX_THEME_UNSET = object()"),   # APP_ICON_THEME_NAMES
+    ("# ── ASCII logo thumbnails", "_ascii_preview_css_loaded = False"),
     ("# roudix.iconTheme id -> the on-disk variant", "class _RowTitle"),
     ("# ── Noctalia: screen", "class RadiusRow"),
 ]

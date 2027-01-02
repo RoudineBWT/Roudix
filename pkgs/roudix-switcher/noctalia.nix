@@ -1,12 +1,13 @@
 # roudix-switcher drawn with the Noctalia team's toolkit. Wayland only:
 # modules/home/common.nix keeps the GTK package (default.nix) as fallback.
-{ lib, stdenv, python3, gettext, gtk4, gobject-introspection, wrapGAppsNoGuiHook
+{ lib, stdenv, python3, gettext, gtk4, pango, gsettings-desktop-schemas, gobject-introspection, wrapGAppsNoGuiHook
 , libnotify, wl-clipboard, papirus-icon-theme, tela-icon-theme, qogir-icon-theme
 , whitesur-icon-theme, colloid-icon-theme, roudix-icon-theme, roudix-ui-host }:
 
 let
-  # PyGObject + Gdk: to list the screens for the Noctalia widgets.
-  pythonEnv = python3.withPackages (ps: [ ps.pygobject3 ]);
+  # PyGObject: screens (Gdk), icon theme of the session (Gtk), ASCII logo
+  # thumbnails (PangoCairo).
+  pythonEnv = python3.withPackages (ps: [ ps.pygobject3 ps.pycairo ]);
   # Folder previews of the "Icon Theme" page (see default.nix).
   iconThemesForPreview = [
     papirus-icon-theme tela-icon-theme qogir-icon-theme
@@ -20,7 +21,8 @@ stdenv.mkDerivation {
   src = ./.;
 
   nativeBuildInputs = [ gettext gobject-introspection wrapGAppsNoGuiHook python3 ];
-  buildInputs = [ gtk4 ];
+  # The schemas: without them GTK does not know the icon theme of the session.
+  buildInputs = [ gtk4 pango gsettings-desktop-schemas ];
   dontBuild = true;
 
   installPhase = ''

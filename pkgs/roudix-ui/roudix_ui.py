@@ -36,9 +36,10 @@ def row(*nodes): return _node("row", nodes=list(nodes))
 def column(*nodes): return _node("column", nodes=list(nodes))
 def card(*nodes): return _node("card", nodes=list(nodes))
 def label(text, style="body", grow=False): return _node("label", text=text, style=style, grow=grow)
-def image(source, size=32):
-    """An icon name (e.g. "io.roudix.store") or a file path, drawn in a size x size square."""
-    return _node("image", source=source, size=size)
+def image(source, size=32, height=None):
+    """An icon name (e.g. "io.roudix.store") or a file path, drawn in a size x size square,
+    or fitted in size x height."""
+    return _node("image", source=source, size=size, height=height)
 def glyph(name, size=20):
     """A Tabler icon in the theme's color."""
     return _node("glyph", name=name, size=size)

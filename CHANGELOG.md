@@ -22,7 +22,7 @@
 - **Noctalia versions of the Roudix apps** · the Roudix logo and app icons in Welcome, and each app’s icon in the header of Samba, Firewall and Transfer.
 - **Roudix Disks · Noctalia version** · used with `roudix.desktop.appStyle = "noctalia"`; same disk logic as the GTK app.
 - **Roudix Hardware · Noctalia version** · kernel, SCX scheduler and hardware sync, with the same logic as the GTK app.
-- **Roudix Customizer · Noctalia version** · every page of `roudix-switcher`, writing `local.nix` with the same code as the GTK app.
+- **Roudix Customizer · Noctalia version** · every page of `roudix-switcher`, writing `local.nix` with the same code as the GTK app. Same previews as the GTK app (Fastfetch ASCII and PNG logos, MangoHud levels, boot splash) and app icons from your icon theme.
 - **Umbriel · Pollen** (opt-in) · `roudix.desktop.shell = "pollen"` installs the [Pollen](https://github.com/noctalia-dev/pollen) desktop with its own Umbriel. Umbriel only, built from source.
 
 ---

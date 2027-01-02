@@ -3,7 +3,7 @@
 # Data and local.nix editing come from roudix-switcher.py, extracted by
 # extract_core.py into roudix_switcher_core.py. Only the screens live here: an
 # option added to the GTK window must be added to build() below too.
-import os, re, shutil, subprocess, sys, threading, time
+import hashlib, os, re, shutil, subprocess, sys, threading, time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -22,19 +22,117 @@ def plain(text):
     return re.sub(r"<[^>]+>", "", text)
 
 
-def connect_screens():
-    """noctalia_screen_items() asks Gdk for the monitors: initialise GTK for it."""
+def connect_gtk():
+    """GTK draws nothing here, but Gdk lists the screens, Gtk reads the icon
+    theme of the session and Pango draws the ASCII logo thumbnails."""
     try:
         import gi
         gi.require_version("Gtk", "4.0")
         gi.require_version("Gdk", "4.0")
-        from gi.repository import Gdk, Gtk
+        from gi.repository import Gdk, GLib, Gtk
+        core.GLib = GLib   # ascii_preview_markup() escapes with it
         Gtk.init_check()  # Gdk aborts the process if used before this
         if Gdk.Display.get_default() is None:
             raise RuntimeError("no display")
         core.Gdk = Gdk
-    except Exception as e:  # noqa: BLE001 (the list then only has "Automatic")
-        log.warning("Screens cannot be listed: %s", e)
+        _gtk.update(Gtk=Gtk, Gdk=Gdk)
+    except Exception as e:  # noqa: BLE001 (only "Automatic", bundled icons, no ASCII thumbnails)
+        log.warning("No display for GTK: %s", e)
+
+
+# ── icons and thumbnails ─────────────────────────────────────────────────────
+# The host draws files: every icon and preview is resolved to a path here.
+_gtk = {}
+
+
+def icon_themes():
+    """The session's icon theme, then roudix-icon-theme: same order as load_icon() in the GTK app."""
+    if "themes" not in _gtk:
+        themes = []
+        if "Gtk" in _gtk:
+            Gtk = _gtk["Gtk"]
+            themes.append(Gtk.IconTheme.get_for_display(_gtk["Gdk"].Display.get_default()))
+            dirs = [d for d in os.environ.get("ROUDIX_ICON_THEME_PREVIEW_PATH", "").split(":")
+                    if d and os.path.isdir(os.path.join(d, "Roudix"))]
+            if dirs:
+                roudix = Gtk.IconTheme()
+                roudix.set_search_path(dirs)
+                roudix.set_theme_name("Roudix")
+                themes.append(roudix)
+        _gtk["themes"] = themes
+    return _gtk["themes"]
+
+
+def themed_icon(names):
+    """File of the first of these names that a theme ships, or None."""
+    names = [names] if isinstance(names, str) else list(names or ())
+    for theme in icon_themes():
+        Gtk = _gtk["Gtk"]
+        for name in names:
+            if theme.has_icon(name):
+                found = theme.lookup_icon(name, None, 32, 2, Gtk.TextDirection.NONE,
+                                          Gtk.IconLookupFlags.FORCE_REGULAR).get_file()
+                if found and found.get_path():
+                    return found.get_path()
+    return None
+
+
+_ascii_cache = {}
+
+
+def ascii_thumbnail(path, colors=None):
+    """(png, width, height) of an ASCII logo on a terminal-dark card, as the
+    GTK app shows it. None if it cannot be drawn."""
+    if path not in _ascii_cache:
+        try:
+            _ascii_cache[path] = _draw_ascii(path, colors)
+        except Exception as e:  # noqa: BLE001 (a thumbnail is never worth a crash)
+            log.warning("No thumbnail for %s: %s", path, e)
+            _ascii_cache[path] = None
+    return _ascii_cache[path]
+
+
+def _draw_ascii(path, colors):
+    import cairo, gi
+    gi.require_version("PangoCairo", "1.0")
+    from gi.repository import PangoCairo
+
+    markup = core.ascii_preview_markup(path, colors)
+    if markup is None:
+        return None
+    # Same text size as the GTK label; drawn 3x larger to stay sharp on HiDPI.
+    markup = f'<span font_family="monospace" font_size="2560" line_height="1.0">{markup}</span>'
+    scale, pad_x, pad_y, radius = 3, 8, 6, 8
+
+    def layout_on(context):
+        layout = PangoCairo.create_layout(context)
+        layout.set_markup(markup, -1)
+        return layout
+
+    text_w, text_h = layout_on(cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 1, 1))).get_pixel_size()
+    width, height = text_w + 2 * pad_x, text_h + 2 * pad_y
+    surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, width * scale, height * scale)
+    cr = cairo.Context(surface)
+    cr.scale(scale, scale)
+    for x, y, start in ((width - radius, radius, -1), (width - radius, height - radius, 0),
+                        (radius, height - radius, 1), (radius, radius, 2)):
+        cr.arc(x, y, radius, start * 1.5707963, (start + 1) * 1.5707963)
+    cr.close_path()
+    cr.set_source_rgb(0x1e / 255, 0x1e / 255, 0x2e / 255)
+    cr.fill()
+    cr.move_to(pad_x, pad_y)
+    cr.set_source_rgb(0.80, 0.84, 0.96)   # text without a $N colour
+    PangoCairo.show_layout(cr, layout_on(cr))
+
+    folder = Path(os.environ.get("XDG_CACHE_HOME") or "~/.cache").expanduser() / "roudix-switcher"
+    folder.mkdir(parents=True, exist_ok=True)
+    # Named after the content: a new palette or logo gives a new file.
+    png = folder / f"ascii-{hashlib.sha256(markup.encode()).hexdigest()[:20]}.png"
+    if not png.exists():
+        tmp = png.with_suffix(".tmp")
+        surface.write_to_png(str(tmp))
+        tmp.replace(png)
+    return str(png), width, height
 
 
 def light_theme():
@@ -75,6 +173,7 @@ class Switcher:
         self.template_name = self.message = self.error = ""
         self.ask = None                  # (template, new name or None) being managed
         self.running, self.rc, self.mode, self.output = False, None, "boot", []
+        self.copied = False
         self.pages = {}                  # page id -> (title, glyph, [option | callable -> nodes])
         self.options = {}
         self.cache = {}
@@ -188,6 +287,19 @@ class Switcher:
             write or (lambda v: core.set_active_text_option(key, v, path=path)), default=default,
             listed=core.host_lists(key), **extra))
 
+    def heading(self, page, text, shown=None):
+        self.pages[page][2].append(lambda: [ui.label(text, "heading")] if not shown or shown() else [])
+
+    def gaming_counter(self):
+        apps = [o for o in (self.options.get(i["key"]) for i in core.GAMING_APPS) if o]
+        if not apps:
+            return []
+        if not self.val("roudix.gaming.enable"):
+            return [ui.label(tr("Gaming disabled"), "caption")]
+        enabled = sum(bool(self.val(o.id)) for o in apps)
+        return [ui.label(tr("{enabled}/{len} gaming apps enabled").format(enabled=enabled, len=len(apps)),
+                         "caption")]
+
     def note(self, page, text, shown=None):
         self.pages[page][2].append(lambda: [ui.label(text, "caption")] if not shown or shown() else [])
 
@@ -258,6 +370,13 @@ class Switcher:
                   shown=umbriel, relevant=umbriel,
                   note=tr("Checked = switched off, on top of the effects chosen above. If a game "
                           "flips between composition and direct scanout, turn off “Screen” and “Cursor”."))
+        def versions_shown():
+            used = [de()] if de() in c.LATEST_DE_IDS else []
+            if with_shell() and shell() in c.LATEST_SHELL_IDS:
+                used.append(shell())
+            return any(self.options[c.latest_option_key(x)].listed for x in used)
+
+        self.heading(page, tr("Versions"), versions_shown)
         for component in sorted(c.LATEST_DE_IDS | c.LATEST_SHELL_IDS):
             if component in c.LATEST_DE_IDS:
                 on = lambda x=component: de() == x
@@ -287,12 +406,15 @@ class Switcher:
         c, page = core, "gaming"
         self.boolean(page, "roudix.gaming.enable", "Gaming", False, note=tr("Launchers and tools installed for gaming."))
         master = lambda: self.val("roudix.gaming.enable")
+        self.pages[page][2].append(self.gaming_counter)
         self.toggles(page, c.GAMING_APPS, enabled=lambda _i: master)
         self.toggles(page, c.GAMING_EXTRAS, heading="Tweaks")
         mangohud_key = "roudix.gaming.apps.mangohud.enable"
         mangohud = lambda: master() and (mangohud_key not in self.options or self.val(mangohud_key))
         self.one(page, "roudix.gaming.mangohud.defaultPreset", tr("MangoHud — default overlay level"),
                  c.MANGOHUD_PRESETS, "full", enabled=mangohud, relevant=mangohud)
+        self.heading(page, tr("MangoHud — FPS limits and labels"),
+                     lambda: self.options[c.MANGOHUD_FPS_LIMITS_KEY].listed)
         self.text(page, c.MANGOHUD_FPS_LIMITS_KEY, tr("FPS limits (comma-separated)"), c.MANGOHUD_FPS_LIMITS_DEFAULT,
                   read=c.get_mangohud_fps_limits, write=c.set_mangohud_fps_limits,
                   normalize=c.normalize_fps_limits, enabled=mangohud, relevant=mangohud,
@@ -325,6 +447,8 @@ class Switcher:
             chosen = lambda s=with_sine: sine() == s
             self.many(page, key, tr("Mods") if c.ZEN_MODS else tr("Zen mods"), c.ZEN_MODS, active=False,
                       relevant=chosen, shown=lambda chosen=chosen: zen() and sine() and chosen() and bool(c.ZEN_MODS))
+        if not c.ZEN_MODS:
+            self.note(page, tr("No mods listed yet — add your mod IDs to ZEN_MODS in the script."), zen)
         self.toggles(page, c.ZEN_TWEAKS, heading=tr("Zen tweaks"), shown=zen, relevant=zen)
 
         def profiles(key, bases, subtitle):
@@ -571,6 +695,8 @@ class Switcher:
         self.toggles(page, c.NOCTALIA_TOGGLES, heading=tr("Appearance"), relevant=here)
         features = [{"id": "template", "name": tr("Template")}, {"id": "true", "name": tr("On")},
                     {"id": "false", "name": tr("Off")}]
+        self.heading(page, tr("Features"), lambda: managed() and any(
+            self.options[f"roudix.noctalia.features.{n}"].listed for n, _t in c.NOCTALIA_FEATURES))
         for name, title in c.NOCTALIA_FEATURES:
             self.one(page, f"roudix.noctalia.features.{name}", title, features, "template",
                      read=lambda n=name: c.get_noctalia_feature(n),
@@ -738,7 +864,8 @@ class Switcher:
                                            + [f"{i.get('name', '')} {i.get('subtitle', '')}" for i in choices]))
                 if all(w in text for w in words):
                     found.append(ui.button(f"{title} → {o.title}", lambda p=pid: self.open_category(p)))
-        found = found[:core.SEARCH_MAX_RESULTS] or [ui.label("—", "caption")]
+        found = found[:core.SEARCH_MAX_RESULTS] or [ui.label(tr("No results"), "heading"),
+                                                     ui.label(tr("Try a different word."), "caption")]
         return [ui.card(*found)]
 
     def page_options(self, pid):
@@ -752,19 +879,37 @@ class Switcher:
         return ui.page(title, nodes, name=pid, actions=self.apply_action())
 
     def icon(self, item):
-        if item.get("preview") and os.path.exists(item["preview"]):
-            return [ui.image(item["preview"], 96)]
+        """What goes before an item's name: app icon, picture preview, ASCII thumbnail."""
+        nodes = []
         name = item.get("icon")
-        if not name:
-            return []
-        bundled = os.path.join(core.ICONS_DIR, "light" if light_theme() else "dark", name)
-        return [ui.image(bundled if os.path.isfile(bundled) else name.removesuffix(".svg"), 28)]
+        if name:
+            # Themed first (as load_icon() in the GTK app), then the bundled art.
+            source = themed_icon(core.APP_ICON_THEME_NAMES.get(item["id"]))
+            if not source:
+                bundled = os.path.join(core.ICONS_DIR, "light" if light_theme() else "dark", name)
+                if os.path.isabs(name) or not name.endswith(".svg"):
+                    source = themed_icon(name) or name
+                else:
+                    source = bundled if os.path.isfile(bundled) else name.removesuffix(".svg")
+            nodes.append(ui.image(source, 32))
+        if item.get("preview"):
+            path = os.path.join(item.get("preview_dir", core.PLYMOUTH_PREVIEW_DIR), item["preview"])
+            if os.path.isfile(path):
+                # Logos are shown whole in a square, wallpapers and overlays in 16:9.
+                nodes.append(ui.image(path, 72 if item.get("preview_contain") else 128, 72))
+        if item.get("ascii_preview"):
+            drawn = ascii_thumbnail(os.path.join(item.get("preview_dir", core.FASTFETCH_DIR), item["ascii_preview"]),
+                                    item.get("ascii_colors"))
+            if drawn:
+                nodes.append(ui.image(*drawn))
+        return nodes
 
     def draw_one(self, o):
         value, active = self.val(o.id), not o.enabled or bool(o.enabled())
         items = o.items()
         head = [ui.label(o.title, "heading")] + ([ui.label(o.note, "caption")] if o.note else [])
-        if all(not i.get("subtitle") and not i.get("icon") for i in items) and len(items) <= 4:
+        pictured = ("icon", "preview", "ascii_preview")
+        if all(not i.get("subtitle") and not any(i.get(k) for k in pictured) for i in items) and len(items) <= 4:
             ids = [i["id"] for i in items]
             return ui.card(*head, ui.segmented([i["name"] for i in items], ids.index(value),
                                                lambda n: self.pick(o.id, ids[n]), active))
@@ -853,6 +998,7 @@ class Switcher:
                 return self.leave()
         self.edits = {}
         self.running, self.rc, self.mode, self.output = True, None, mode, []
+        self.copied = False
         core.reset_log()
         self.go("run")
         # Not a daemon thread: closing the window must not cut a rebuild short.
@@ -903,9 +1049,16 @@ class Switcher:
                          else tr("✓ Rebuild completed successfully. Reboot to apply changes."))
             else:
                 self.say(tr("✗ Rebuild failed (exit code {returncode}).").format(returncode=rc))
+            # A rebuild takes minutes: the user has often gone elsewhere.
+            if rc != 0:
+                self.notify(tr("Rebuild failed"), tr("Open the app to see the log."))
+            else:
+                self.notify(tr("Rebuild finished"), tr("Restart to apply your changes.") if mode == "boot"
+                            else tr("Your changes are applied."))
 
     def page_run(self):
-        nodes = [ui.label("\n".join(self.output[-200:]), "caption")]
+        nodes = [ui.label(tr("Log copied to clipboard"), "caption")] if self.copied else []
+        nodes.append(ui.label("\n".join(self.output[-200:]), "caption"))
         actions = [ui.button("", self.copy_log, glyph="copy")]
         if not self.running and self.rc == 0 and self.mode == "boot":
             nodes.append(ui.card(
@@ -920,6 +1073,8 @@ class Switcher:
     def copy_log(self):
         if shutil.which("wl-copy"):
             subprocess.run(["wl-copy"], input="\n".join(self.output), text=True, check=False)
+            self.copied = True
+            self.app.render()
 
     def notify(self, title, text):
         if shutil.which("notify-send"):
@@ -929,7 +1084,7 @@ class Switcher:
 def main():
     core.setup_logging()
     log.info("=== Roudix Switcher started (Noctalia) ===")
-    connect_screens()
+    connect_gtk()
     switcher = Switcher()
     rc = switcher.app.run()
     # The window cannot refuse to close: tell the user what happens next.
@@ -938,8 +1093,6 @@ def main():
         for thread in threading.enumerate():
             if thread is not threading.current_thread() and not thread.daemon:
                 thread.join()
-        switcher.notify(tr("Rebuild finished") if switcher.rc == 0 else tr("Rebuild failed"),
-                        "" if switcher.rc == 0 else tr("Open the app to see the log."))
     elif switcher.changes():
         switcher.notify(tr("Discard unapplied changes?"), tr("You changed some options but haven't applied them yet."))
     return rc
