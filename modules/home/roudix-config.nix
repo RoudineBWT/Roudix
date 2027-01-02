@@ -1,9 +1,10 @@
-{ config, lib, osConfig, roudixConfig, ... }:
+{ config, lib, osConfig, pkgs, roudixConfig, roudix-config-noctalia, ... }:
 
 with lib;
 
 let
   cfg = config.roudix.configApp;
+  withToolkitUi = import ./theming/with-toolkit-ui.nix { inherit pkgs lib osConfig; };
 in
 {
   options.roudix.configApp.enable = mkOption {
@@ -22,6 +23,6 @@ in
   };
 
   config = mkIf cfg.enable {
-    home.packages = [ roudixConfig ];
+    home.packages = [ (withToolkitUi "roudix-config" roudixConfig roudix-config-noctalia) ];
   };
 }

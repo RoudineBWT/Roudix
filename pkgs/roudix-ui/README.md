@@ -19,6 +19,7 @@ toolkit (the one behind Pollen and Luciole), instead of GTK.
     nix run .#roudix-disk-noctalia
     nix run .#roudix-hardware-noctalia
     nix run .#roudix-switcher-noctalia
+    nix run .#roudix-config-noctalia     # window rules only, rest via the GTK app
 
 With `roudix.desktop.appStyle = "noctalia"` and the `"noctalia"` or `"pollen"` shell,
 the installed `roudix-samba`, `roudix-firewall`, `roudix-transfer`, `roudix-disk`, `roudix-hardware`, `roudix-switcher` and `roudix-welcome` (command and menu entry) open
