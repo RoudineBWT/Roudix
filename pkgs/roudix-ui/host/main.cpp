@@ -270,6 +270,13 @@ namespace {
         const bool row = type == "row";
         auto box = ui::flex(row ? FlexDirection::Horizontal : FlexDirection::Vertical,
                             {.align = row ? FlexAlign::Center : FlexAlign::Stretch, .gap = Style::spaceSm});
+        if (n.value("wrap", false)) {
+          box->setWrap(true); // children flow onto new lines, like a GTK FlowBox
+        }
+        if (const float width = n.value("width", 0.F); width > 0.F) {
+          box->setMinWidth(width);
+          box->setMaxWidth(width);
+        }
         if (type == "card") {
           box->setCardStyle();
           box->setPadding(Style::cardPadding);

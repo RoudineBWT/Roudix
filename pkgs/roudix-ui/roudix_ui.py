@@ -32,9 +32,9 @@ def page(title, nodes, *, name=None, actions=(), back=None, follow=False, sideba
             "follow": follow, "sidebar": list(sidebar), "_back": back}
 
 
-def row(*nodes): return _node("row", nodes=list(nodes))
-def column(*nodes): return _node("column", nodes=list(nodes))
-def card(*nodes): return _node("card", nodes=list(nodes))
+def row(*nodes, wrap=False): return _node("row", nodes=list(nodes), wrap=wrap)
+def column(*nodes, width=0): return _node("column", nodes=list(nodes), width=width)
+def card(*nodes, width=0): return _node("card", nodes=list(nodes), width=width)
 def label(text, style="body", grow=False): return _node("label", text=text, style=style, grow=grow)
 def image(source, size=32, height=None):
     """An icon name (e.g. "io.roudix.store") or a file path, drawn in a size x size square,
