@@ -8,13 +8,15 @@ toolkit (the one behind Pollen and Luciole), instead of GTK.
 | `roudix_ui.py` | what an app imports: `page`, `card`, `row`, `label`, `button`, `toggle`, `entry`, `segmented` |
 | `host/main.cpp` | `roudix-ui-host`, the window; talks JSON with Python over stdin/stdout |
 | `default.nix` | builds the host against the `pollen` flake input |
-| `roudix-ui.toml` | Noctalia user template for the colors |
+| `roudix-ui.toml` | Noctalia and Pollen user template for the colors |
 
 ## Try it
 
     nix run .#roudix-samba-noctalia
 
-The GTK `roudix-samba` stays installed and unchanged in the menu.
+With `roudix.desktop.shell = "noctalia"` or `"pollen"`, the installed `roudix-samba`
+(command and menu entry) opens this version; elsewhere, and on X11, the GTK one
+(`withToolkitUi` in `modules/home/common.nix`).
 
 ## Limits
 

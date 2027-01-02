@@ -264,7 +264,7 @@
       };
       roudix-firewall = pkgs.callPackage ./pkgs/roudix-firewall {};
       roudix-samba = pkgs.callPackage ./pkgs/roudix-samba {};
-      # Same app drawn with the Noctalia team's toolkit (pkgs/roudix-ui). Not installed by default.
+      # Same app drawn with the Noctalia team's toolkit (pkgs/roudix-ui). Picked by modules/home/common.nix.
       roudix-samba-noctalia = pkgs.callPackage ./pkgs/roudix-samba/noctalia.nix {
         roudix-ui-host = pkgs.callPackage ./pkgs/roudix-ui {
           pollen-toolkit = inputs.pollen.packages.${system}.pollen-toolkit;

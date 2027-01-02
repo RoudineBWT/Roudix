@@ -1,8 +1,30 @@
-{ pkgs, lib, config, username, osConfig, roudixSwitcher, roudixBranding, roudix-hardware, roudix-disk, roudix-firewall, roudix-samba, roudix-transfer, roudixStore, ... }:
+{ pkgs, lib, config, username, osConfig, roudixSwitcher, roudixBranding, roudix-hardware, roudix-disk, roudix-firewall, roudix-samba, roudix-samba-noctalia, roudix-transfer, roudixStore, ... }:
 let
   desktopType = osConfig.roudix.desktop.type;
   shellType = osConfig.roudix.desktop.shell or "noctalia";
   isHyprlandOrNiri = desktopType == "hyprland" || desktopType == "niri";
+
+  # Noctalia / Pollen shell: the same `roudix-samba` command and .desktop entry
+  # open the version drawn with their toolkit. Everywhere else: GTK.
+  toolkitUi = builtins.elem desktopType [ "niri" "hyprland" "mangowc" "umbriel" ]
+    && builtins.elem shellType [ "noctalia" "pollen" ];
+  withToolkitUi = name: gtkApp: toolkitApp:
+    if !toolkitUi then gtkApp else pkgs.symlinkJoin {
+      name = "${name}-auto";
+      paths = [ gtkApp ]; # keeps the .desktop file, icons and translations
+      postBuild = ''
+        rm $out/bin/${name}
+        cat > $out/bin/${name} <<'EOF'
+        #!${pkgs.runtimeShell}
+        # An X11 session has no Wayland socket: fall back to GTK.
+        if [ -n "$WAYLAND_DISPLAY" ]; then
+          exec ${lib.getExe toolkitApp} "$@"
+        fi
+        exec ${gtkApp}/bin/${name} "$@"
+        EOF
+        chmod +x $out/bin/${name}
+      '';
+    };
 in
 {
   # Your personal flakes, within easy reach (real files in /etc/roudix-user).
@@ -31,7 +53,7 @@ in
     # Live recolour of the cursor from the Noctalia palette (bare compositors +
     # Noctalia only; no-op elsewhere). Static theme: pkgs/roudix-cursor.
     ./theming/cursor.nix
-    # Noctalia palette for the apps using its toolkit (pkgs/roudix-ui).
+    # Noctalia / Pollen palette for the apps using their toolkit (pkgs/roudix-ui).
     ./theming/roudix-ui.nix
     # App-selection implementations (which package for each roudix.*
     # choice — discord, terminal, editor, browsers, content creation...).
@@ -89,7 +111,7 @@ in
     roudix-hardware
     roudix-disk
     roudix-firewall
-    roudix-samba
+    (withToolkitUi "roudix-samba" roudix-samba roudix-samba-noctalia)
     roudix-transfer
     roudixStore
     btop

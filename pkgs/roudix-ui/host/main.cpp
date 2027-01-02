@@ -45,16 +45,16 @@ namespace {
 
   void emit(const json& event) { std::cout << event.dump(-1, ' ', false, json::error_handler_t::replace) << std::endl; }
 
-  // Colors written by Noctalia from templates/roudix-ui.toml; toolkit default otherwise.
+  // Colors written by Noctalia or Pollen from roudix-ui.toml; toolkit default otherwise.
   class Theme {
   public:
     Theme() {
       if (const char* file = std::getenv("ROUDIX_UI_COLORS"); file != nullptr && *file != '\0') {
         m_file = file;
       } else if (const char* config = std::getenv("XDG_CONFIG_HOME"); config != nullptr && *config != '\0') {
-        m_file = fs::path(config) / "noctalia/generated/roudix-ui.toml";
+        m_file = fs::path(config) / "roudix-ui/colors.toml";
       } else if (const char* home = std::getenv("HOME")) {
-        m_file = fs::path(home) / ".config/noctalia/generated/roudix-ui.toml";
+        m_file = fs::path(home) / ".config/roudix-ui/colors.toml";
       }
       setPalette(ui::defaultDarkPalette());
     }

@@ -1,5 +1,5 @@
-# roudix-samba drawn with the Noctalia team's toolkit. Wayland only: the GTK
-# package (default.nix) stays the installed one.
+# roudix-samba drawn with the Noctalia team's toolkit. Wayland only:
+# modules/home/common.nix keeps the GTK package (default.nix) as fallback.
 { lib, stdenv, python3, gettext, makeWrapper, samba, avahi, libnotify, roudix-ui-host }:
 
 stdenv.mkDerivation {
