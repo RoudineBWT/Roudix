@@ -10,6 +10,7 @@ changes. roudix-ui-host (host/main.cpp) does the drawing.
 """
 import json
 import os
+import re
 import secrets
 import subprocess
 import threading
@@ -53,6 +54,18 @@ def entry(value, on_change, *, placeholder=None, password=False, enabled=True, g
                  enabled=enabled, grow=grow, key=key)
 def segmented(options, value, on_change, enabled=True):
     return _node("segmented", on_change, options=list(options), value=value, enabled=enabled)
+
+
+def terminal_line(raw):
+    """A line of command output as a terminal would show it (colors, \\r, backspaces)."""
+    out, pos = [], 0
+    for char in re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", raw.rstrip("\r\n").split("\r")[-1]):
+        if char == "\b":
+            pos = max(pos - 1, 0)
+        else:
+            out[pos:pos + 1] = char
+            pos += 1
+    return "".join(out).rstrip()
 
 
 class App:

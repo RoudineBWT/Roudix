@@ -285,7 +285,7 @@ namespace {
       if (type == "button") {
         const auto glyph = n.value("glyph", "");
         const auto variant = n.value("variant", "secondary");
-        return ui::button({.text = text,
+        return ui::button({.text = text.empty() ? std::nullopt : std::optional<std::string>(text),
                            .glyph = glyph.empty() ? std::nullopt : std::optional<std::string>(glyph),
                            .enabled = enabled,
                            .variant = variant == "primary"       ? ButtonVariant::Primary

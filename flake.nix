@@ -267,6 +267,10 @@
       roudix-hardware = pkgs.callPackage ./pkgs/roudix-hardware {
         scxctl = inputs.roudix-caches.packages.${system}.scxctl;
       };
+      roudix-hardware-noctalia = pkgs.callPackage ./pkgs/roudix-hardware/noctalia.nix {
+        scxctl = inputs.roudix-caches.packages.${system}.scxctl;
+        inherit roudix-ui-host;
+      };
       roudix-firewall = pkgs.callPackage ./pkgs/roudix-firewall {};
       roudix-samba = pkgs.callPackage ./pkgs/roudix-samba {};
       # Same app drawn with the Noctalia team's toolkit (pkgs/roudix-ui). Picked by modules/home/common.nix.

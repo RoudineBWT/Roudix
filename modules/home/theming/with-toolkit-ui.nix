@@ -22,5 +22,10 @@ name: gtkApp: toolkitApp:
       exec ${gtkApp}/bin/${name} "$@"
       EOF
       chmod +x $out/bin/${name}
-    '';
+    '' + lib.concatStrings (lib.mapAttrsToList (alias: page: ''
+      # Old command names must open the same version as ${name}.
+      rm $out/bin/${alias}
+      printf '#!${pkgs.runtimeShell}\nexec %s/bin/${name} --page ${page}\n' "$out" > $out/bin/${alias}
+      chmod +x $out/bin/${alias}
+    '') (gtkApp.pageAliases or {}));
   }

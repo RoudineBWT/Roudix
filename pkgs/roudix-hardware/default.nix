@@ -61,5 +61,12 @@ stdenv.mkDerivation {
     gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ scxctl systemd ]})
   '';
 
+  # Old command names and their page (used by modules/home/theming/with-toolkit-ui.nix).
+  passthru.pageAliases = {
+    roudix-kernel-switcher = "kernel";
+    roudix-scheduler = "scheduler";
+    roudix-hw-sync-gui = "hardware";
+  };
+
   meta.platforms = lib.platforms.linux;
 }
