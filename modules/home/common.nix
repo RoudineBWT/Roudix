@@ -1,4 +1,4 @@
-{ pkgs, lib, config, username, osConfig, roudixSwitcher, roudixBranding, roudix-hardware, roudix-disk, roudix-firewall, roudix-firewall-noctalia, roudix-samba, roudix-samba-noctalia, roudix-transfer, roudixStore, ... }:
+{ pkgs, lib, config, username, osConfig, roudixSwitcher, roudixBranding, roudix-hardware, roudix-disk, roudix-firewall, roudix-firewall-noctalia, roudix-samba, roudix-samba-noctalia, roudix-transfer, roudix-transfer-noctalia, roudixStore, ... }:
 let
   desktopType = osConfig.roudix.desktop.type;
   shellType = osConfig.roudix.desktop.shell or "noctalia";
@@ -114,7 +114,7 @@ in
     roudix-disk
     (withToolkitUi "roudix-firewall" roudix-firewall roudix-firewall-noctalia)
     (withToolkitUi "roudix-samba" roudix-samba roudix-samba-noctalia)
-    roudix-transfer
+    (withToolkitUi "roudix-transfer" roudix-transfer roudix-transfer-noctalia)
     roudixStore
     btop
     ffmpeg

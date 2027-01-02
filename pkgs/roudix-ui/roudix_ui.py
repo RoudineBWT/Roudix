@@ -119,3 +119,45 @@ class App:
                 self.dispatch(event)
             self._proc = None
         return proc.returncode
+
+
+class Picker:
+    """File or folder chooser built from the widgets above (the host has no native one).
+
+    `on_pick` receives a path. With `accept` (a filter on file names), a click on a file picks it;
+    without, the button `choose` picks the current folder. `filename` adds a name field: the
+    result is then <folder>/<name>."""
+
+    def __init__(self, app, on_pick, *, choose=None, accept=None, filename=None, start=None):
+        self.app, self.on_pick, self.choose, self.accept = app, on_pick, choose, accept
+        self.filename = filename
+        self.path = os.path.abspath(start or os.path.expanduser("~"))
+
+    def open(self, path):
+        self.path = path
+        self.app.render()
+
+    def nodes(self):
+        places = [os.path.expanduser("~"), os.path.join("/run/media", os.environ.get("USER", "")), "/mnt"]
+        out = [row(*[button(p, lambda p=p: self.open(p)) for p in places if os.path.isdir(p)]),
+               row(button("↑", lambda: self.open(os.path.dirname(self.path))), label(self.path, "heading"))]
+        if self.filename is not None:
+            out.append(row(entry(self.filename, lambda v: setattr(self, "filename", v), key="picker-name")))
+        if self.choose:
+            def chosen():
+                name = (self.filename or "").strip()
+                if self.filename is None or name:
+                    self.on_pick(os.path.join(self.path, name) if name else self.path)
+            out.append(button(self.choose, chosen, "primary"))
+        try:
+            with os.scandir(self.path) as found:
+                items = sorted((not e.is_dir(), e.name.lower(), e.name, e.path) for e in found
+                               if not e.name.startswith(".") and (e.is_dir() or (self.accept and self.accept(e.name))))
+        except OSError as exc:
+            return out + [label(str(exc), "error")]
+        for is_file, _, name, path in items[:200]:
+            action = (lambda p=path: self.on_pick(p)) if is_file else (lambda p=path: self.open(p))
+            out.append(button(name if is_file else name + "/", action))
+        if len(items) > 200:
+            out.append(label("…", "caption"))
+        return out

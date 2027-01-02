@@ -277,6 +277,9 @@
         inherit roudix-ui-host;
       };
       roudix-transfer = pkgs.callPackage ./pkgs/roudix-transfer {};
+      roudix-transfer-noctalia = pkgs.callPackage ./pkgs/roudix-transfer/noctalia.nix {
+        inherit roudix-ui-host;
+      };
       roudix-disk = pkgs.callPackage ./pkgs/roudix-disk {};
       roudixWelcome = pkgs.callPackage ./pkgs/roudix-welcome {};
       roudixConfig = pkgs.callPackage ./pkgs/roudix-config {};

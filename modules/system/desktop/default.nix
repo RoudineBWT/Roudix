@@ -75,7 +75,7 @@ in
 
   # Look of the Roudix apps that exist in both versions (pkgs/roudix-ui).
   options.roudix.desktop.appStyle = lib.mkOption {
-    description = "Look of the Roudix apps (Samba, Firewall). \"gtk\": GTK4/libadwaita. \"noctalia\": the Noctalia toolkit, matching the shell (only with roudix.desktop.shell = \"noctalia\" or \"pollen\"; ignored elsewhere).";
+    description = "Look of the Roudix apps (Samba, Firewall, Transfer). \"gtk\": GTK4/libadwaita. \"noctalia\": the Noctalia toolkit, matching the shell (only with roudix.desktop.shell = \"noctalia\" or \"pollen\"; ignored elsewhere).";
     type = lib.types.enum [ "gtk" "noctalia" ];
     default = "gtk";
   };

@@ -61,7 +61,7 @@ stdenv.mkDerivation {
     Name[ar]=نسخ Roudix الاحتياطي
     Comment=Carry your local.nix and *-custom.nix files
     Comment[fr]=Emportez vos fichiers local.nix et *-custom.nix sur un autre PC
-    Exec=$out/bin/roudix-transfer
+    Exec=roudix-transfer
     Icon=io.roudix.transfer
     Terminal=false
     StartupNotify=true
