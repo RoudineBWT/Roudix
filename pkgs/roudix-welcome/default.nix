@@ -27,6 +27,7 @@ pkgs.stdenv.mkDerivation {
     cp roudix-welcome.py $out/bin/roudix-welcome
     chmod +x $out/bin/roudix-welcome
     install -Dm644 ${../roudix-common/roudix_common.py} $out/lib/roudix-welcome/roudix_common.py
+    install -Dm644 roudix_welcome_core.py $out/lib/roudix-welcome/roudix_welcome_core.py
     patchShebangs $out/bin/roudix-welcome
 
     # Pas d'icône propre : la fenêtre affiche roudix-logo (roudix-branding,

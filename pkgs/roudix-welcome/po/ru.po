@@ -13,398 +13,63 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: roudix-welcome.py
-msgid "Software Store"
-msgstr "Магазин приложений"
-
-#: roudix-welcome.py
-msgid "Install nixpkgs and Flatpak apps"
-msgstr "Установка приложений nixpkgs и Flatpak"
-
-#: roudix-welcome.py
-msgid "Customizer"
-msgstr "Настройка"
-
-#: roudix-welcome.py
-msgid "Desktop, shell, apps and system tweaks"
-msgstr "Рабочий стол, оболочка, приложения и системные параметры"
-
-#: roudix-welcome.py
-msgid "Hardware & Performance"
-msgstr "Оборудование и производительность"
-
-#: roudix-welcome.py
-msgid "Kernel, SCX scheduler and hardware sync"
-msgstr "Ядро, планировщик SCX и определение оборудования"
-
-#: roudix-welcome.py
-msgid "Disks"
-msgstr "Диски"
-
-#: roudix-welcome.py
-msgid "Mount, format and manage your extra disks"
-msgstr "Монтируйте, форматируйте и управляйте дополнительными дисками"
-
-#: roudix-welcome.py
-msgid "Firewall"
-msgstr "Брандмауэр"
-
-#: roudix-welcome.py
-msgid "Open ports and trusted interfaces"
-msgstr "Открытые порты и доверенные интерфейсы"
-
-#: roudix-welcome.py
-msgid "Network Shares"
-msgstr "Сетевые ресурсы"
-
-#: roudix-welcome.py
-msgid "Mount Samba shares"
-msgstr "Монтирование ресурсов Samba"
-
-#: roudix-welcome.py
-msgid "Compositor Config"
-msgstr "Настройка композитора"
-
-#: roudix-welcome.py
-msgid "Window rules, screens and shortcuts"
-msgstr "Правила окон, экраны и сочетания клавиш"
-
-#: roudix-welcome.py
-msgid "Documentation"
-msgstr "Документация"
-
-#: roudix-welcome.py
-msgid "Source code"
-msgstr "Исходный код"
-
-#: roudix-welcome.py
-msgid "Release notes"
-msgstr "Примечания к выпуску"
-
-#: roudix-welcome.py
-msgid "Report a bug"
-msgstr "Сообщить об ошибке"
-
-#: roudix-welcome.py
-msgid "YouTube"
-msgstr "YouTube"
-
-#: roudix-welcome.py
-msgid "Discord"
-msgstr "Discord"
-
-#: roudix-welcome.py
-msgid "Check for updates"
-msgstr "Проверить обновления"
-
-#: roudix-welcome.py
-msgid "See if new commits are available (nothing is changed)"
-msgstr "Проверить, есть ли новые коммиты (ничего не изменяется)"
-
-#: roudix-welcome.py
-msgid "Update system"
-msgstr "Обновить систему"
-
-#: roudix-welcome.py
-msgid "Pull, rebuild, switch and update Flatpaks (same as `update`)"
-msgstr "Загрузка, пересборка, переключение и обновление Flatpak (как `update`)"
-
-#: roudix-welcome.py
-msgid ""
-"Open a terminal and run the update? You will be asked for your password."
-msgstr "Открыть терминал и запустить обновление? Потребуется ввести пароль."
-
-#: roudix-welcome.py
-msgid "Apply configuration"
-msgstr "Применить конфигурацию"
-
-#: roudix-welcome.py
-msgid "Rebuild and switch now (same as `rebuild`)"
-msgstr "Пересобрать и переключиться сейчас (как `rebuild`)"
-
-#: roudix-welcome.py
-msgid "Rebuild the system now? This can take a while."
-msgstr "Пересобрать систему сейчас? Это может занять некоторое время."
-
-#: roudix-welcome.py
-msgid "Clean old generations"
-msgstr "Очистить старые поколения"
-
-#: roudix-welcome.py
-msgid "Keep the last 3 generations, then garbage-collect (same as `cleanup`)"
-msgstr "Оставить последние 3 поколения, затем очистить мусор (как `cleanup`)"
-
-#: roudix-welcome.py
-msgid ""
-"Remove old system generations? You will not be able to roll back to them."
-msgstr "Удалить старые поколения системы? Откатиться к ним будет невозможно."
-
-#: roudix-welcome.py
-msgid "Show last update log"
-msgstr "Показать последний журнал обновления"
-
-#: roudix-welcome.py
-msgid "Output of the last run of `update`"
-msgstr "Вывод последнего запуска `update`"
-
-#: roudix-welcome.py
-msgid "Press Enter to close…"
-msgstr "Нажмите Enter, чтобы закрыть…"
-
-#: roudix-welcome.py
-msgid "UEFI firmware"
-msgstr "Прошивка UEFI"
-
-#: roudix-welcome.py
-msgid "This PC started in legacy BIOS mode. Secure Boot and EAC need UEFI."
-msgstr ""
-"Этот ПК загрузился в режиме устаревшего BIOS (legacy). Для Secure Boot и EAC "
-"нужен UEFI."
-
-#: roudix-welcome.py
-msgid "TPM 2.0"
-msgstr "TPM 2.0"
-
-#: roudix-welcome.py
-msgid ""
-"No TPM 2.0 found. EAC needs one: look for fTPM (AMD) or PTT (Intel) in the "
-"firmware setup and turn it on."
-msgstr ""
-"TPM 2.0 не найден. Он нужен для EAC: найдите fTPM (AMD) или PTT (Intel) в "
-"настройках прошивки и включите его."
-
-#: roudix-welcome.py
-msgid "Limine bootloader"
-msgstr "Загрузчик Limine"
-
-#: roudix-welcome.py
-msgid ""
-"The EAC entry needs the Limine bootloader. Switch to it in the Customizer "
-"first."
-msgstr ""
-"Для записи EAC нужен загрузчик Limine. Сначала переключитесь на него в "
-"«Настройке»."
-
-#: roudix-welcome.py
-msgid "Signing keys"
-msgstr "Ключи подписи"
-
-#: roudix-welcome.py
-msgid ""
-"Create the keys Roudix signs its bootloader with. Back up /var/lib/sbctl "
-"afterwards."
-msgstr ""
-"Создайте ключи, которыми Roudix подписывает свой загрузчик. После этого "
-"сделайте резервную копию /var/lib/sbctl."
-
-#: roudix-welcome.py
-msgid "Create keys"
-msgstr "Создать ключи"
-
-#: roudix-welcome.py
-msgid "EAC boot entry"
-msgstr "Запись загрузки EAC"
-
-#: roudix-welcome.py
-msgid ""
-"Turn on the “NixOS EAC” entry and rebuild. This also puts the kernel "
-"vendor’s certificate next to your keys, so both can be enrolled in one go."
-msgstr ""
-"Включите запись «NixOS EAC» и пересоберите систему. Это также кладёт "
-"сертификат поставщика ядра рядом с вашими ключами, чтобы зарегистрировать "
-"оба сразу."
-
-#: roudix-welcome.py
-msgid "Enable and rebuild"
-msgstr "Включить и пересобрать"
-
-#: roudix-welcome.py
-msgid "Keys in the firmware"
-msgstr "Ключи в прошивке"
-
-#: roudix-welcome.py
-msgid ""
-"The firmware is in Setup Mode: enroll your keys now. Microsoft’s are kept."
-msgstr ""
-"Прошивка находится в Setup Mode: зарегистрируйте свои ключи сейчас. Ключи "
-"Microsoft сохраняются."
-
-#: roudix-welcome.py
-msgid "Enroll keys"
-msgstr "Зарегистрировать ключи"
-
-#: roudix-welcome.py
-msgid ""
-"The firmware has to be in Setup Mode first. In its setup, clear (do not "
-"restore) the Secure Boot keys and leave Secure Boot off. Then start Roudix "
-"again and come back here."
-msgstr ""
-"Сначала прошивка должна быть в Setup Mode. В её настройках удалите (не "
-"восстанавливайте) ключи Secure Boot и оставьте Secure Boot выключенным. "
-"Затем снова запустите Roudix и вернитесь сюда."
-
-#: roudix-welcome.py
-msgid "Restart into firmware setup"
-msgstr "Перезагрузиться в настройки прошивки"
-
-#: roudix-welcome.py
-msgid "Signed bootloader"
-msgstr "Подписанный загрузчик"
-
-#: roudix-welcome.py
-msgid ""
-"Turn on Secure Boot signing and rebuild, so the bootloader is signed with "
-"your keys."
-msgstr ""
-"Включите подпись Secure Boot и пересоберите систему, чтобы загрузчик был "
-"подписан вашими ключами."
-
-#: roudix-welcome.py
-msgid "Secure Boot"
-msgstr "Secure Boot"
-
-#: roudix-welcome.py
-msgid ""
-"Restart once with Secure Boot still off to check that Roudix starts "
-"normally. Then turn Secure Boot on in the firmware setup."
-msgstr ""
-"Перезагрузитесь один раз, оставив Secure Boot выключенным, и убедитесь, что "
-"Roudix запускается нормально. Затем включите Secure Boot в настройках "
-"прошивки."
-
-#: roudix-welcome.py
-msgid "“NixOS EAC” boot entry"
-msgstr "Запись загрузки «NixOS EAC»"
-
-#: roudix-welcome.py
-msgid ""
-"The entry is not in the firmware yet. Rebuild, and look for an eacnix "
-"warning in the build log."
-msgstr ""
-"Записи ещё нет в прошивке. Пересоберите систему и поищите предупреждение "
-"eacnix в журнале сборки."
-
-#: roudix-welcome.py
-msgid "Rebuild"
-msgstr "Пересобрать"
-
-#: roudix-welcome.py
-msgid "EAC service"
-msgstr "Служба EAC"
-
-#: roudix-welcome.py
-msgid ""
-"Epic installs it the first time a protected game starts. Start the game from "
-"a graphical session: it asks for your password."
-msgstr ""
-"Epic устанавливает её при первом запуске защищённой игры. Запустите игру из "
-"графического сеанса: она запросит ваш пароль."
-
-#: roudix-welcome.py
-msgid ""
-"Windows is installed: if it uses BitLocker, have its recovery key ready "
-"(aka.ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
-msgstr ""
-"Windows установлена: если она использует BitLocker, держите наготове ключ "
-"восстановления (aka.ms/myrecoverykey). После смены ключей Secure Boot она "
-"может его запросить."
-
-#: roudix-welcome.py
-msgid "Close"
-msgstr "Закрыть"
-
-#: roudix-welcome.py
-msgid "Running…"
-msgstr "Выполняется…"
-
-#: roudix-welcome.py
-#, python-brace-format
-msgid "ERROR: '{cmd}' not found in PATH."
-msgstr "ОШИБКА: «{cmd}» не найден в PATH."
-
-#: roudix-welcome.py
-#, python-brace-format
-msgid "ERROR: {error}"
-msgstr "ОШИБКА: {error}"
-
-#: roudix-welcome.py
-msgid "✓ Done"
-msgstr "✓ Готово"
-
-#: roudix-welcome.py
-#, python-brace-format
-msgid "✗ Failed (exit code {rc})"
-msgstr "✗ Сбой (код выхода {rc})"
-
-#: roudix-welcome.py
-msgid "Welcome to Roudix"
-msgstr "Добро пожаловать в Roudix"
-
-#: roudix-welcome.py
-msgid "Welcome"
-msgstr "Добро пожаловать"
-
-#: roudix-welcome.py
-msgid "Tweaks"
-msgstr "Настройки"
-
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "EAC"
 msgstr "EAC"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
+msgid "Tweaks"
+msgstr "Настройки"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
+msgid "Welcome to Roudix"
+msgstr "Добро пожаловать в Roudix"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "NixOS, made simple. Made yours."
 msgstr "NixOS — просто. И по-вашему."
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "System tools"
 msgstr "Системные инструменты"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Resources"
 msgstr "Ресурсы"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Show at startup"
 msgstr "Показывать при запуске"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Show this window again on every login"
 msgstr "Показывать это окно при каждом входе в систему"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Maintenance"
 msgstr "Обслуживание"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Common system tasks, one click away."
 msgstr "Типичные задачи системы — в один клик."
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Run"
 msgstr "Запустить"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Configuration"
 msgstr "Конфигурация"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Open configuration folder"
 msgstr "Открыть папку конфигурации"
 
-#: roudix-welcome.py
-msgid "Cancel"
-msgstr "Отмена"
-
-#: roudix-welcome.py
-msgid "No terminal found"
-msgstr "Терминал не найден"
-
-#: roudix-welcome.py
-msgid "Open a terminal yourself and run `update`."
-msgstr "Откройте терминал самостоятельно и выполните `update`."
-
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid ""
 "Easy Anti-Cheat for Linux (v2) wants Secure Boot, a TPM 2.0 and a kernel "
 "signed by a well-known vendor. Roudix adds a separate “NixOS EAC” boot entry "
@@ -416,11 +81,11 @@ msgstr ""
 "запись загрузки «NixOS EAC»; ваша обычная система не затрагивается. Epic "
 "пока не подтвердила, что такая конфигурация принимается."
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Kernel for the EAC entry"
 msgstr "Ядро для записи EAC"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid ""
 "Whose signed kernel the “NixOS EAC” entry boots. Pick it before enabling the "
 "entry."
@@ -428,23 +93,35 @@ msgstr ""
 "Подписанное ядро, которое загружает запись «NixOS EAC». Выберите его до "
 "включения записи."
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
+msgid "Check again"
+msgstr "Проверить снова"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Check my setup"
 msgstr "Проверить мою конфигурацию"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Setup steps"
 msgstr "Шаги настройки"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
+msgid "Done"
+msgstr "Готово"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
+msgid "Comes after the steps above."
+msgstr "Идёт после шагов выше."
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Ready"
 msgstr "Готово"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Restart into EAC"
 msgstr "Перезагрузиться в EAC"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid ""
 "Restarts once into the “NixOS EAC” entry. The next restart goes back to your "
 "normal system."
@@ -452,15 +129,15 @@ msgstr ""
 "Один раз перезагружается в запись «NixOS EAC». Следующая перезагрузка вернёт "
 "вас в обычную систему."
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Restart"
 msgstr "Перезагрузить"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Check the requirements"
 msgstr "Проверить требования"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid ""
 "Run it while the “NixOS EAC” entry is running. It tests that boot against "
 "Epic’s published requirements."
@@ -468,61 +145,92 @@ msgstr ""
 "Запустите, пока работает запись «NixOS EAC». Проверяет эту загрузку на "
 "соответствие требованиям, опубликованным Epic."
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Check the EAC requirements"
 msgstr "Проверка требований EAC"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
+msgid "Cancel"
+msgstr "Отмена"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
+msgid "Close"
+msgstr "Закрыть"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
+msgid "Running…"
+msgstr "Выполняется…"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
+msgid "✓ Done"
+msgstr "✓ Готово"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
+#, python-brace-format
+msgid "✗ Failed (exit code {rc})"
+msgstr "✗ Сбой (код выхода {rc})"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
+msgid "No terminal found"
+msgstr "Терминал не найден"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
+msgid "Open a terminal yourself and run `update`."
+msgstr "Откройте терминал самостоятельно и выполните `update`."
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
+#, python-brace-format
+msgid "ERROR: '{cmd}' not found in PATH."
+msgstr "ОШИБКА: «{cmd}» не найден в PATH."
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
+#, python-brace-format
+msgid "ERROR: {error}"
+msgstr "ОШИБКА: {error}"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Could not run the command"
 msgstr "Не удалось выполнить команду"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Checking… your password is needed to read the keys."
 msgstr "Проверка… для чтения ключей нужен ваш пароль."
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Timed out."
 msgstr "Время ожидания истекло."
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Authentication cancelled."
 msgstr "Аутентификация отменена."
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 #, python-brace-format
 msgid "Could not read the setup state: {error}"
 msgstr "Не удалось прочитать состояние настройки: {error}"
 
-#: roudix-welcome.py
-msgid "Done"
-msgstr "Готово"
-
-#: roudix-welcome.py
-msgid "Comes after the steps above."
-msgstr "Идёт после шагов выше."
-
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Everything is in place."
 msgstr "Всё на месте."
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "This PC cannot use EAC for now (see below)."
 msgstr "Этот ПК пока не может использовать EAC (см. ниже)."
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 #, python-brace-format
 msgid "Next step: {step}"
 msgstr "Следующий шаг: {step}"
 
-#: roudix-welcome.py
-msgid "Check again"
-msgstr "Проверить снова"
+#: roudix-welcome-noctalia.py roudix-welcome.py roudix_welcome_core.py
+msgid "Create keys"
+msgstr "Создать ключи"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Enable the EAC boot entry"
 msgstr "Включить запись загрузки EAC"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid ""
 "This turns on the “NixOS EAC” boot entry in your configuration and rebuilds "
 "the system. Your normal boot entry stays as it is. Continue?"
@@ -530,11 +238,15 @@ msgstr ""
 "Это включит запись загрузки «NixOS EAC» в вашей конфигурации и пересоберёт "
 "систему. Ваша обычная запись загрузки останется без изменений. Продолжить?"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py roudix_welcome_core.py
+msgid "Enable and rebuild"
+msgstr "Включить и пересобрать"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Sign the bootloader"
 msgstr "Подписать загрузчик"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid ""
 "This turns on Secure Boot signing in your configuration and rebuilds, so the "
 "bootloader is signed with your keys. Secure Boot stays off in the firmware "
@@ -544,35 +256,322 @@ msgstr ""
 "чтобы загрузчик был подписан вашими ключами. Secure Boot в прошивке остаётся "
 "выключенным, пока вы сами его не включите. Продолжить?"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py roudix_welcome_core.py
+msgid "Apply configuration"
+msgstr "Применить конфигурацию"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py roudix_welcome_core.py
+msgid "Rebuild the system now? This can take a while."
+msgstr "Пересобрать систему сейчас? Это может занять некоторое время."
+
+#: roudix-welcome-noctalia.py roudix-welcome.py roudix_welcome_core.py
+msgid "Rebuild"
+msgstr "Пересобрать"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py roudix_welcome_core.py
+msgid "Enroll keys"
+msgstr "Зарегистрировать ключи"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py roudix_welcome_core.py
+msgid "Restart into firmware setup"
+msgstr "Перезагрузиться в настройки прошивки"
+
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid ""
 "Save your work first. The computer restarts straight into the firmware setup."
 msgstr ""
 "Сначала сохраните свою работу. Компьютер перезагрузится сразу в настройки "
 "прошивки."
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "Could not update your configuration"
 msgstr "Не удалось обновить вашу конфигурацию"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid "EAC restart not available"
 msgstr "Перезагрузка в EAC недоступна"
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid ""
 "roudix-eac-reboot was not found. Run `sudo eac-reboot` in a terminal instead."
 msgstr ""
 "roudix-eac-reboot не найден. Вместо этого выполните `sudo eac-reboot` в "
 "терминале."
 
-#: roudix-welcome.py
+#: roudix-welcome-noctalia.py roudix-welcome.py
 msgid ""
 "Save your work first. The computer restarts once into the “NixOS EAC” entry; "
 "the next restart goes back to your normal system."
 msgstr ""
 "Сначала сохраните свою работу. Компьютер один раз перезагрузится в запись "
 "«NixOS EAC»; следующая перезагрузка вернёт вас в обычную систему."
+
+#: roudix_welcome_core.py
+msgid "Software Store"
+msgstr "Магазин приложений"
+
+#: roudix_welcome_core.py
+msgid "Install nixpkgs and Flatpak apps"
+msgstr "Установка приложений nixpkgs и Flatpak"
+
+#: roudix_welcome_core.py
+msgid "Customizer"
+msgstr "Настройка"
+
+#: roudix_welcome_core.py
+msgid "Desktop, shell, apps and system tweaks"
+msgstr "Рабочий стол, оболочка, приложения и системные параметры"
+
+#: roudix_welcome_core.py
+msgid "Hardware & Performance"
+msgstr "Оборудование и производительность"
+
+#: roudix_welcome_core.py
+msgid "Kernel, SCX scheduler and hardware sync"
+msgstr "Ядро, планировщик SCX и определение оборудования"
+
+#: roudix_welcome_core.py
+msgid "Disks"
+msgstr "Диски"
+
+#: roudix_welcome_core.py
+msgid "Mount, format and manage your extra disks"
+msgstr "Монтируйте, форматируйте и управляйте дополнительными дисками"
+
+#: roudix_welcome_core.py
+msgid "Firewall"
+msgstr "Брандмауэр"
+
+#: roudix_welcome_core.py
+msgid "Open ports and trusted interfaces"
+msgstr "Открытые порты и доверенные интерфейсы"
+
+#: roudix_welcome_core.py
+msgid "Network Shares"
+msgstr "Сетевые ресурсы"
+
+#: roudix_welcome_core.py
+msgid "Mount Samba shares"
+msgstr "Монтирование ресурсов Samba"
+
+#: roudix_welcome_core.py
+msgid "Compositor Config"
+msgstr "Настройка композитора"
+
+#: roudix_welcome_core.py
+msgid "Window rules, screens and shortcuts"
+msgstr "Правила окон, экраны и сочетания клавиш"
+
+#: roudix_welcome_core.py
+msgid "Documentation"
+msgstr "Документация"
+
+#: roudix_welcome_core.py
+msgid "Source code"
+msgstr "Исходный код"
+
+#: roudix_welcome_core.py
+msgid "Release notes"
+msgstr "Примечания к выпуску"
+
+#: roudix_welcome_core.py
+msgid "Report a bug"
+msgstr "Сообщить об ошибке"
+
+#: roudix_welcome_core.py
+msgid "YouTube"
+msgstr "YouTube"
+
+#: roudix_welcome_core.py
+msgid "Discord"
+msgstr "Discord"
+
+#: roudix_welcome_core.py
+msgid "Check for updates"
+msgstr "Проверить обновления"
+
+#: roudix_welcome_core.py
+msgid "See if new commits are available (nothing is changed)"
+msgstr "Проверить, есть ли новые коммиты (ничего не изменяется)"
+
+#: roudix_welcome_core.py
+msgid "Update system"
+msgstr "Обновить систему"
+
+#: roudix_welcome_core.py
+msgid "Pull, rebuild, switch and update Flatpaks (same as `update`)"
+msgstr "Загрузка, пересборка, переключение и обновление Flatpak (как `update`)"
+
+#: roudix_welcome_core.py
+msgid ""
+"Open a terminal and run the update? You will be asked for your password."
+msgstr "Открыть терминал и запустить обновление? Потребуется ввести пароль."
+
+#: roudix_welcome_core.py
+msgid "Rebuild and switch now (same as `rebuild`)"
+msgstr "Пересобрать и переключиться сейчас (как `rebuild`)"
+
+#: roudix_welcome_core.py
+msgid "Clean old generations"
+msgstr "Очистить старые поколения"
+
+#: roudix_welcome_core.py
+msgid "Keep the last 3 generations, then garbage-collect (same as `cleanup`)"
+msgstr "Оставить последние 3 поколения, затем очистить мусор (как `cleanup`)"
+
+#: roudix_welcome_core.py
+msgid ""
+"Remove old system generations? You will not be able to roll back to them."
+msgstr "Удалить старые поколения системы? Откатиться к ним будет невозможно."
+
+#: roudix_welcome_core.py
+msgid "Show last update log"
+msgstr "Показать последний журнал обновления"
+
+#: roudix_welcome_core.py
+msgid "Output of the last run of `update`"
+msgstr "Вывод последнего запуска `update`"
+
+#: roudix_welcome_core.py
+msgid "UEFI firmware"
+msgstr "Прошивка UEFI"
+
+#: roudix_welcome_core.py
+msgid "This PC started in legacy BIOS mode. Secure Boot and EAC need UEFI."
+msgstr ""
+"Этот ПК загрузился в режиме устаревшего BIOS (legacy). Для Secure Boot и EAC "
+"нужен UEFI."
+
+#: roudix_welcome_core.py
+msgid "TPM 2.0"
+msgstr "TPM 2.0"
+
+#: roudix_welcome_core.py
+msgid ""
+"No TPM 2.0 found. EAC needs one: look for fTPM (AMD) or PTT (Intel) in the "
+"firmware setup and turn it on."
+msgstr ""
+"TPM 2.0 не найден. Он нужен для EAC: найдите fTPM (AMD) или PTT (Intel) в "
+"настройках прошивки и включите его."
+
+#: roudix_welcome_core.py
+msgid "Limine bootloader"
+msgstr "Загрузчик Limine"
+
+#: roudix_welcome_core.py
+msgid ""
+"The EAC entry needs the Limine bootloader. Switch to it in the Customizer "
+"first."
+msgstr ""
+"Для записи EAC нужен загрузчик Limine. Сначала переключитесь на него в "
+"«Настройке»."
+
+#: roudix_welcome_core.py
+msgid "Signing keys"
+msgstr "Ключи подписи"
+
+#: roudix_welcome_core.py
+msgid ""
+"Create the keys Roudix signs its bootloader with. Back up /var/lib/sbctl "
+"afterwards."
+msgstr ""
+"Создайте ключи, которыми Roudix подписывает свой загрузчик. После этого "
+"сделайте резервную копию /var/lib/sbctl."
+
+#: roudix_welcome_core.py
+msgid "EAC boot entry"
+msgstr "Запись загрузки EAC"
+
+#: roudix_welcome_core.py
+msgid ""
+"Turn on the “NixOS EAC” entry and rebuild. This also puts the kernel "
+"vendor’s certificate next to your keys, so both can be enrolled in one go."
+msgstr ""
+"Включите запись «NixOS EAC» и пересоберите систему. Это также кладёт "
+"сертификат поставщика ядра рядом с вашими ключами, чтобы зарегистрировать "
+"оба сразу."
+
+#: roudix_welcome_core.py
+msgid "Keys in the firmware"
+msgstr "Ключи в прошивке"
+
+#: roudix_welcome_core.py
+msgid ""
+"The firmware is in Setup Mode: enroll your keys now. Microsoft’s are kept."
+msgstr ""
+"Прошивка находится в Setup Mode: зарегистрируйте свои ключи сейчас. Ключи "
+"Microsoft сохраняются."
+
+#: roudix_welcome_core.py
+msgid ""
+"The firmware has to be in Setup Mode first. In its setup, clear (do not "
+"restore) the Secure Boot keys and leave Secure Boot off. Then start Roudix "
+"again and come back here."
+msgstr ""
+"Сначала прошивка должна быть в Setup Mode. В её настройках удалите (не "
+"восстанавливайте) ключи Secure Boot и оставьте Secure Boot выключенным. "
+"Затем снова запустите Roudix и вернитесь сюда."
+
+#: roudix_welcome_core.py
+msgid "Signed bootloader"
+msgstr "Подписанный загрузчик"
+
+#: roudix_welcome_core.py
+msgid ""
+"Turn on Secure Boot signing and rebuild, so the bootloader is signed with "
+"your keys."
+msgstr ""
+"Включите подпись Secure Boot и пересоберите систему, чтобы загрузчик был "
+"подписан вашими ключами."
+
+#: roudix_welcome_core.py
+msgid "Secure Boot"
+msgstr "Secure Boot"
+
+#: roudix_welcome_core.py
+msgid ""
+"Restart once with Secure Boot still off to check that Roudix starts "
+"normally. Then turn Secure Boot on in the firmware setup."
+msgstr ""
+"Перезагрузитесь один раз, оставив Secure Boot выключенным, и убедитесь, что "
+"Roudix запускается нормально. Затем включите Secure Boot в настройках "
+"прошивки."
+
+#: roudix_welcome_core.py
+msgid "“NixOS EAC” boot entry"
+msgstr "Запись загрузки «NixOS EAC»"
+
+#: roudix_welcome_core.py
+msgid ""
+"The entry is not in the firmware yet. Rebuild, and look for an eacnix "
+"warning in the build log."
+msgstr ""
+"Записи ещё нет в прошивке. Пересоберите систему и поищите предупреждение "
+"eacnix в журнале сборки."
+
+#: roudix_welcome_core.py
+msgid "EAC service"
+msgstr "Служба EAC"
+
+#: roudix_welcome_core.py
+msgid ""
+"Epic installs it the first time a protected game starts. Start the game from "
+"a graphical session: it asks for your password."
+msgstr ""
+"Epic устанавливает её при первом запуске защищённой игры. Запустите игру из "
+"графического сеанса: она запросит ваш пароль."
+
+#: roudix_welcome_core.py
+msgid ""
+"Windows is installed: if it uses BitLocker, have its recovery key ready (aka."
+"ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
+msgstr ""
+"Windows установлена: если она использует BitLocker, держите наготове ключ "
+"восстановления (aka.ms/myrecoverykey). После смены ключей Secure Boot она "
+"может его запросить."
+
+#~ msgid "Press Enter to close…"
+#~ msgstr "Нажмите Enter, чтобы закрыть…"
 
 #~ msgid "Kernel Switcher"
 #~ msgstr "Выбор ядра"

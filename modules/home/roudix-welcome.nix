@@ -1,9 +1,11 @@
-{ config, lib, pkgs, roudixWelcome, ... }:
+{ config, lib, pkgs, osConfig, roudixWelcome, roudix-welcome-noctalia, ... }:
 
 with lib;
 
 let
   cfg = config.roudix.welcome;
+  withToolkitUi = import ./theming/with-toolkit-ui.nix { inherit pkgs lib osConfig; };
+  welcome = withToolkitUi "roudix-welcome" roudixWelcome roudix-welcome-noctalia;
 in
 {
   options.roudix.welcome.enable = mkOption {
@@ -21,7 +23,7 @@ in
   };
 
   config = mkIf cfg.enable {
-    home.packages = [ roudixWelcome ];
+    home.packages = [ welcome ];
 
     systemd.user.services.roudix-welcome = {
       Unit = {
@@ -47,7 +49,7 @@ in
       Service = {
         Type = "simple";
         ExecStartPre = "${pkgs.coreutils}/bin/touch %t/roudix-welcome-shown";
-        ExecStart = "${roudixWelcome}/bin/roudix-welcome";
+        ExecStart = "${welcome}/bin/roudix-welcome";
         KillMode = "process";
       };
 

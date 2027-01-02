@@ -282,6 +282,9 @@
       };
       roudix-disk = pkgs.callPackage ./pkgs/roudix-disk {};
       roudixWelcome = pkgs.callPackage ./pkgs/roudix-welcome {};
+      roudix-welcome-noctalia = pkgs.callPackage ./pkgs/roudix-welcome/noctalia.nix {
+        inherit roudix-ui-host;
+      };
       roudixConfig = pkgs.callPackage ./pkgs/roudix-config {};
       roudix-cursor = pkgs.callPackage ./pkgs/roudix-cursor {};
       roudix-icon-theme = roudixIconTheme;

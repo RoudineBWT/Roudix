@@ -4,29 +4,7 @@ let
   shellType = osConfig.roudix.desktop.shell or "noctalia";
   isHyprlandOrNiri = desktopType == "hyprland" || desktopType == "niri";
 
-  # Noctalia / Pollen shell with roudix.desktop.appStyle = "noctalia": the same
-  # command and .desktop entry open the version drawn with their toolkit.
-  # Everywhere else: GTK.
-  toolkitUi = builtins.elem desktopType [ "niri" "hyprland" "mangowc" "umbriel" ]
-    && builtins.elem shellType [ "noctalia" "pollen" ]
-    && (osConfig.roudix.desktop.appStyle or "gtk") == "noctalia";
-  withToolkitUi = name: gtkApp: toolkitApp:
-    if !toolkitUi then gtkApp else pkgs.symlinkJoin {
-      name = "${name}-auto";
-      paths = [ gtkApp ]; # keeps the .desktop file, icons and translations
-      postBuild = ''
-        rm $out/bin/${name}
-        cat > $out/bin/${name} <<'EOF'
-        #!${pkgs.runtimeShell}
-        # An X11 session has no Wayland socket: fall back to GTK.
-        if [ -n "$WAYLAND_DISPLAY" ]; then
-          exec ${lib.getExe toolkitApp} "$@"
-        fi
-        exec ${gtkApp}/bin/${name} "$@"
-        EOF
-        chmod +x $out/bin/${name}
-      '';
-    };
+  withToolkitUi = import ./theming/with-toolkit-ui.nix { inherit pkgs lib osConfig; };
 in
 {
   # Your personal flakes, within easy reach (real files in /etc/roudix-user).
