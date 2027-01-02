@@ -281,6 +281,9 @@
         inherit roudix-ui-host;
       };
       roudix-disk = pkgs.callPackage ./pkgs/roudix-disk {};
+      roudix-disk-noctalia = pkgs.callPackage ./pkgs/roudix-disk/noctalia.nix {
+        inherit roudix-ui-host;
+      };
       roudixWelcome = pkgs.callPackage ./pkgs/roudix-welcome {};
       roudix-welcome-noctalia = pkgs.callPackage ./pkgs/roudix-welcome/noctalia.nix {
         inherit roudix-ui-host;

@@ -1,4 +1,4 @@
-{ pkgs, lib, config, username, osConfig, roudixSwitcher, roudixBranding, roudix-hardware, roudix-disk, roudix-firewall, roudix-firewall-noctalia, roudix-samba, roudix-samba-noctalia, roudix-transfer, roudix-transfer-noctalia, roudixStore, ... }:
+{ pkgs, lib, config, username, osConfig, roudixSwitcher, roudixBranding, roudix-hardware, roudix-disk, roudix-disk-noctalia, roudix-firewall, roudix-firewall-noctalia, roudix-samba, roudix-samba-noctalia, roudix-transfer, roudix-transfer-noctalia, roudixStore, ... }:
 let
   desktopType = osConfig.roudix.desktop.type;
   shellType = osConfig.roudix.desktop.shell or "noctalia";
@@ -89,7 +89,7 @@ in
     # Common apps
     roudixSwitcher
     roudix-hardware
-    roudix-disk
+    (withToolkitUi "roudix-disk" roudix-disk roudix-disk-noctalia)
     (withToolkitUi "roudix-firewall" roudix-firewall roudix-firewall-noctalia)
     (withToolkitUi "roudix-samba" roudix-samba roudix-samba-noctalia)
     (withToolkitUi "roudix-transfer" roudix-transfer roudix-transfer-noctalia)

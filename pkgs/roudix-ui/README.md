@@ -5,7 +5,7 @@ toolkit (the one behind Pollen and Luciole), instead of GTK.
 
 | File | Role |
 | --- | --- |
-| `roudix_ui.py` | what an app imports: `page`, `card`, `row`, `label`, `button`, `toggle`, `entry`, `segmented`, `image`, `centered` |
+| `roudix_ui.py` | what an app imports: `page`, `card`, `row`, `label`, `button`, `toggle`, `entry`, `segmented`, `image`, `glyph`, `centered` |
 | `host/main.cpp` | `roudix-ui-host`, the window; talks JSON with Python over stdin/stdout |
 | `default.nix` | builds the host against the `pollen` flake input |
 | `roudix-ui.toml` | Noctalia and Pollen user template for the colors |
@@ -16,9 +16,10 @@ toolkit (the one behind Pollen and Luciole), instead of GTK.
     nix run .#roudix-firewall-noctalia
     nix run .#roudix-transfer-noctalia
     nix run .#roudix-welcome-noctalia
+    nix run .#roudix-disk-noctalia
 
 With `roudix.desktop.appStyle = "noctalia"` and the `"noctalia"` or `"pollen"` shell,
-the installed `roudix-samba`, `roudix-firewall`, `roudix-transfer` and `roudix-welcome` (command and menu entry) open
+the installed `roudix-samba`, `roudix-firewall`, `roudix-transfer`, `roudix-disk` and `roudix-welcome` (command and menu entry) open
 these versions; elsewhere, and on X11, the GTK ones (`modules/home/theming/with-toolkit-ui.nix`). The default is `"gtk"`. The choice is offered by the
 installer and roudix-switcher.
 

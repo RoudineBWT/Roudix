@@ -277,6 +277,11 @@ namespace {
       if (type == "image") {
         return image(n.value("source", ""), n.value("size", 32.F));
       }
+      if (type == "glyph") {
+        return ui::glyph({.glyph = n.value("name", ""),
+                          .glyphSize = n.value("size", 20.F),
+                          .color = colorSpecFromRole(ColorRole::OnSurface)});
+      }
       if (type == "button") {
         const auto glyph = n.value("glyph", "");
         const auto variant = n.value("variant", "secondary");

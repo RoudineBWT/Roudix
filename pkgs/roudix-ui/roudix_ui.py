@@ -37,6 +37,9 @@ def label(text, style="body", grow=False): return _node("label", text=text, styl
 def image(source, size=32):
     """An icon name (e.g. "io.roudix.store") or a file path, drawn in a size x size square."""
     return _node("image", source=source, size=size)
+def glyph(name, size=20):
+    """A Tabler icon in the theme's color."""
+    return _node("glyph", name=name, size=size)
 def centered(node):
     return row(label("", grow=True), node, label("", grow=True))
 def button(text, on_click, variant=None, enabled=True, glyph=None):
