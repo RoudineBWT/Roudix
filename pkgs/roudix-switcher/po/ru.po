@@ -76,6 +76,15 @@ msgstr ""
 "Рабочий стол Pollen с собственным Umbriel (собирается из исходного кода)"
 
 #: roudix-switcher.py
+msgid "GTK4/libadwaita apps (default)"
+msgstr "Приложения GTK4/libadwaita (по умолчанию)"
+
+#: roudix-switcher.py
+msgid "Same look and colors as Noctalia and Pollen (beta, built from source)"
+msgstr ""
+"Тот же вид и цвета, что у Noctalia и Pollen (бета, собирается из исходников)"
+
+#: roudix-switcher.py
 msgid ""
 "MangoWC only — Discord/Telegram/Element and Spotify live in named "
 "scratchpads (each with its own shortcut) instead of staying tiled on a fixed "
@@ -156,8 +165,8 @@ msgid ""
 "Auto-recolored to the current Noctalia accent if roudix.desktop.shell = "
 "\"noctalia\"; plain Tela otherwise"
 msgstr ""
-"Автоматически перекрашивается в текущий акцент Noctalia, если "
-"roudix.desktop.shell = \"noctalia\"; в остальных случаях обычная Tela"
+"Автоматически перекрашивается в текущий акцент Noctalia, если roudix.desktop."
+"shell = \"noctalia\"; в остальных случаях обычная Tela"
 
 #: roudix-switcher.py
 msgid "Flat, colorful Material-style set (pkgs.qogir-icon-theme)"
@@ -1622,13 +1631,16 @@ msgid ""
 "local.nix to choose another desktop."
 msgstr ""
 "На этой видеокарте композиторы Wayland работают плохо или не работают, "
-"поэтому подходят только Cinnamon и Xfce (X11). Задайте "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false в local.nix, чтобы выбрать "
-"другое окружение."
+"поэтому подходят только Cinnamon и Xfce (X11). Задайте roudix.desktop."
+"forceCinnamonOnLegacyGpu = false в local.nix, чтобы выбрать другое окружение."
 
 #: roudix-switcher.py
 msgid "Graphical shell"
 msgstr "Графическая оболочка"
+
+#: roudix-switcher.py
+msgid "Roudix apps style"
+msgstr "Стиль приложений Roudix"
 
 #: roudix-switcher.py
 msgid "Scratchpad apps"
@@ -2411,26 +2423,6 @@ msgid "none"
 msgstr "нет"
 
 #: roudix-switcher.py
-msgid "Shell"
-msgstr "Оболочка"
-
-#: roudix-switcher.py
-msgid "Keyring/portal"
-msgstr "Связка ключей/портал"
-
-#: roudix-switcher.py
-msgid "Terminal"
-msgstr "Терминал"
-
-#: roudix-switcher.py
-msgid "Browsers"
-msgstr "Браузеры"
-
-#: roudix-switcher.py
-msgid "Zen mods"
-msgstr "Моды Zen"
-
-#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr "последняя версия (flake)"
 
@@ -2741,10 +2733,6 @@ msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Непредвиденная ошибка: {markup_escape_text}</span>"
 
 #: roudix-switcher.py
-msgid "Running"
-msgstr "Выполняется"
-
-#: roudix-switcher.py
 msgid "Checking repositories..."
 msgstr "Проверка репозиториев..."
 
@@ -2819,6 +2807,24 @@ msgstr ""
 msgid "✗ Unexpected error: {e}"
 msgstr "✗ Непредвиденная ошибка: {e}"
 
+#~ msgid "Shell"
+#~ msgstr "Оболочка"
+
+#~ msgid "Keyring/portal"
+#~ msgstr "Связка ключей/портал"
+
+#~ msgid "Terminal"
+#~ msgstr "Терминал"
+
+#~ msgid "Browsers"
+#~ msgstr "Браузеры"
+
+#~ msgid "Zen mods"
+#~ msgstr "Моды Zen"
+
+#~ msgid "Running"
+#~ msgstr "Выполняется"
+
 #~ msgid "Random logo"
 #~ msgstr "Случайный логотип"
 
@@ -2831,9 +2837,9 @@ msgstr "✗ Непредвиденная ошибка: {e}"
 #~ "to choose another desktop."
 #~ msgstr ""
 #~ "Эта видеокарта плохо работает с композиторами Wayland или не работает "
-#~ "вовсе, поэтому используется Cinnamon (X11). Задайте "
-#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false в local.nix, чтобы "
-#~ "выбрать другое окружение."
+#~ "вовсе, поэтому используется Cinnamon (X11). Задайте roudix.desktop."
+#~ "forceCinnamonOnLegacyGpu = false в local.nix, чтобы выбрать другое "
+#~ "окружение."
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "То же, фиксированная палитра Roudix"

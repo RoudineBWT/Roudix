@@ -66,7 +66,7 @@ stdenv.mkDerivation {
     Comment[zh_CN]=管理防火墙：开放端口和受信任的接口
     Comment[hi]=फ़ायरवॉल प्रबंधित करें: खुले पोर्ट और भरोसेमंद इंटरफ़ेस
     Comment[ar]=إدارة جدار الحماية: المنافذ المفتوحة والواجهات الموثوقة
-    Exec=$out/bin/roudix-firewall
+    Exec=roudix-firewall
     Icon=io.roudix.firewall
     Terminal=false
     StartupNotify=true

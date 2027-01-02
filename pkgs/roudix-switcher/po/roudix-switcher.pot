@@ -72,6 +72,14 @@ msgid "Pollen desktop, with its own Umbriel (built from source)"
 msgstr ""
 
 #: roudix-switcher.py
+msgid "GTK4/libadwaita apps (default)"
+msgstr ""
+
+#: roudix-switcher.py
+msgid "Same look and colors as Noctalia and Pollen (beta, built from source)"
+msgstr ""
+
+#: roudix-switcher.py
 msgid ""
 "MangoWC only — Discord/Telegram/Element and Spotify live in named "
 "scratchpads (each with its own shortcut) instead of staying tiled on a fixed "
@@ -1549,6 +1557,10 @@ msgid "Graphical shell"
 msgstr ""
 
 #: roudix-switcher.py
+msgid "Roudix apps style"
+msgstr ""
+
+#: roudix-switcher.py
 msgid "Scratchpad apps"
 msgstr ""
 
@@ -2271,26 +2283,6 @@ msgid "none"
 msgstr ""
 
 #: roudix-switcher.py
-msgid "Shell"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Keyring/portal"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Terminal"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Browsers"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Zen mods"
-msgstr ""
-
-#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr ""
 
@@ -2535,10 +2527,6 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Running"
 msgstr ""
 
 #: roudix-switcher.py

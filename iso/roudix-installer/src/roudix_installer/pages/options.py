@@ -30,6 +30,8 @@ from roudix_installer.choices import (  # noqa: F401 — option lists live in ch
     _mark_detected,
     _shells,
     _latest_title,
+    APP_STYLE_SHELLS,
+    _app_styles,
     _default_shells,
     _terminals,
     _file_managers,
@@ -357,6 +359,14 @@ class OptionsPage(Adw.NavigationPage):
             state.desktop_shell,
         )
         desktop_group.add(self.shell_row)
+
+        # Only shown with the Noctalia / Pollen shells (see _sync_latest_rows).
+        self.app_style_row = self._combo(
+            tr("Roudix apps style"),
+            _app_styles(),
+            state.app_style,
+        )
+        desktop_group.add(self.app_style_row)
 
         # roudix.desktop.latest.<id>: off (default) = nixpkgs version, on =
         # latest version from the project's flake. One row for the chosen
@@ -1023,6 +1033,7 @@ class OptionsPage(Adw.NavigationPage):
         "zen_mods_row": ["roudix.zen.mods"], "zen_sine_row": ["roudix.zen.sine.enable"],
         "zen_sine_mods_row": ["roudix.zen.sine.mods"],
         "desktop_row": ["roudix.desktop.type"], "shell_row": ["roudix.desktop.shell"],
+        "app_style_row": ["roudix.desktop.appStyle"],
         "latest_de_row": [],
         "latest_shell_row": ["roudix.desktop.latest.noctalia", "roudix.desktop.latest.dms", "roudix.desktop.latest.caelestia"],
         "latest_note": ["roudix.desktop.latest.noctalia", "roudix.desktop.latest.dms", "roudix.desktop.latest.caelestia"],
@@ -1080,7 +1091,7 @@ class OptionsPage(Adw.NavigationPage):
     HOST_GROUP_ROWS = {
         "hw_group": ["gpu_row", "nvidia_laptop_row", "laptop_row", "laptop_backend_row", "thinkpad_row", "undervolt_row", "cpu_row", "kernel_row", "nvidia_kernel_source_row", "nvidia_driver_source_row", "nvidia_legacy_row", "nvidia_legacy_branch_row", "nvidia_open_row", "nvidia_beta_row"],
         "browser_group": ["browser_row", "brave_variant_row", "zen_row", "zen_variant_row", "zen_mods_row", "zen_sine_row", "zen_sine_mods_row"],
-        "desktop_group": ["desktop_row", "shell_row", "latest_de_row", "latest_shell_row", "latest_note", "default_shell_row", "terminal_row", "file_manager_row", "editor_row", "desktop_integration_row"],
+        "desktop_group": ["desktop_row", "shell_row", "app_style_row", "latest_de_row", "latest_shell_row", "latest_note", "default_shell_row", "terminal_row", "file_manager_row", "editor_row", "desktop_integration_row"],
         "sys_group": ["vm_guest_row", "gaming_row", "ananicy_row", "millennium_row", "gamescope_session_row", "gamescope_autostart_row", "mesa_git_row", "mesa_git_source_row", "timezone_row", "locale_row", "keymap_row", "gfx_keyboard_row"],
         "rgb_group": ["rgb_row", "memory_rgb_row", "memory_type_row", "memory_smbus_row", "memory_sku_row"],
         "extra_group": ["gta_fix_row", "flatpak_row", "virt_row", "autoupdate_row", "autoupdate_interval_row", "branch_row", "bootloader_row", "plymouth_row", "boot_aspect_row", "boot_resolution_row", "secure_boot_row", "eac_row", "eac_vendor_row", "hibernation_swapfile_row", "matrix_row", "discord_row", "telegram_row", "video_player_row", "torrent_client_row", "music_player_row", "mail_client_row", "password_manager_row", "office_row", "office_dictionaries_row", "printing_enable_row", "printing_scanners_row", "vpn_openvpn_row", "waydroid_row"],
@@ -1417,6 +1428,7 @@ class OptionsPage(Adw.NavigationPage):
             self.latest_shell_row.set_title(_latest_title(LATEST_SHELLS[shell]))
             self.latest_shell_row.set_active(getattr(self.state, f"latest_{shell}", False))
         self.latest_note.set_visible(de_visible or shell_visible)
+        self.app_style_row.set_visible(shell in APP_STYLE_SHELLS)
 
     def _sync_desktop_integration_row(self):
         # GNOME/KDE manage their own keyring/portal stack — this option
@@ -1584,6 +1596,7 @@ class OptionsPage(Adw.NavigationPage):
             setattr(s, f"latest_{s.desktop}", self.latest_de_row.get_active())
         if self.latest_shell_row.get_visible() and s.desktop_shell in LATEST_SHELLS:
             setattr(s, f"latest_{s.desktop_shell}", self.latest_shell_row.get_active())
+        s.app_style = self._selected_value(self.app_style_row)
         s.default_shell = self._selected_value(self.default_shell_row)
         s.terminal = self._selected_value(self.terminal_row)
         s.file_manager = self._selected_value(self.file_manager_row)

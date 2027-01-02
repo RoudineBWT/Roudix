@@ -146,6 +146,14 @@ msgid "{name} — latest version (flake)"
 msgstr "{name} — versão mais recente (flake)"
 
 #: src/roudix_installer/choices.py
+msgid "GTK — libadwaita (default)"
+msgstr "GTK — libadwaita (padrão)"
+
+#: src/roudix_installer/choices.py
+msgid "Noctalia — matches the shell (beta)"
+msgstr "Noctalia — combina com o shell (beta)"
+
+#: src/roudix_installer/choices.py
 msgid "Fish (recommended)"
 msgstr "Fish (recomendado)"
 
@@ -1492,6 +1500,11 @@ msgstr "Compositor / desktop"
 msgid "Graphical shell (bar/UI)"
 msgstr "Shell gráfico (barra/UI)"
 
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
+msgid "Roudix apps style"
+msgstr "Estilo dos aplicativos do Roudix"
+
 #: src/roudix_installer/pages/options.py
 msgid "Off: nixpkgs version"
 msgstr "Desativado: versão do nixpkgs"
@@ -1759,8 +1772,8 @@ msgid ""
 msgstr ""
 "Cria um arquivo swap do tamanho da sua RAM para guardar a imagem de "
 "hibernação. São dois passos: após a reinicialização, execute `sudo roudix-"
-"hibernation offset`, coloque o número em "
-"roudix.boot.hibernation.swapFile.resumeOffset (local.nix) e reconstrua."
+"hibernation offset`, coloque o número em roudix.boot.hibernation.swapFile."
+"resumeOffset (local.nix) e reconstrua."
 
 # --- installer terminal wizard (tui.py) ---
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
@@ -2102,9 +2115,9 @@ msgid ""
 "= false in local.nix to choose another desktop anyway."
 msgstr ""
 "esta GPU executa mal ou não executa compositores Wayland, então apenas "
-"Cinnamon e Xfce (sessões X11) são oferecidos. Defina "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false em local.nix para escolher "
-"outra área de trabalho mesmo assim."
+"Cinnamon e Xfce (sessões X11) são oferecidos. Defina roudix.desktop."
+"forceCinnamonOnLegacyGpu = false em local.nix para escolher outra área de "
+"trabalho mesmo assim."
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -2138,7 +2151,7 @@ msgstr "Plugins do OBS"
 msgid "Installation complete 🎉"
 msgstr "Instalação concluída 🎉"
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
+#: src/roudix_installer/runner.py
 msgid "Error"
 msgstr "Erro"
 
@@ -2171,8 +2184,8 @@ msgstr "Importação: {count} arquivo(s) lido(s) de {path}:"
 #, python-brace-format
 msgid "✓ imported {rel} (the wizard's version is kept as {rel}.installer.bak)."
 msgstr ""
-"✓ {rel} importado (a versão do assistente foi mantida como "
-"{rel}.installer.bak)."
+"✓ {rel} importado (a versão do assistente foi mantida como {rel}.installer."
+"bak)."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2382,8 +2395,8 @@ msgid ""
 "✓ hibernation: swap partition {device} found in hardware-configuration.nix "
 "(zram stays first in line)."
 msgstr ""
-"✓ hibernação: partição swap {device} encontrada em hardware-"
-"configuration.nix (o zram continua em primeiro lugar)."
+"✓ hibernação: partição swap {device} encontrada em hardware-configuration."
+"nix (o zram continua em primeiro lugar)."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2549,10 +2562,6 @@ msgstr "apagado"
 #: src/roudix_installer/summary_rows.py
 msgid "custom disko"
 msgstr "disko personalizado"
-
-#: src/roudix_installer/summary_rows.py
-msgid "format"
-msgstr "formatar"
 
 #: src/roudix_installer/summary_rows.py
 msgid "no partition assigned"
@@ -2891,6 +2900,9 @@ msgstr "Interrompido — a instalação pode estar incompleta."
 msgid "Aborted — nothing was changed."
 msgstr "Cancelado — nada foi alterado."
 
+#~ msgid "format"
+#~ msgstr "formatar"
+
 #~ msgid "Cancel"
 #~ msgstr "Cancelar"
 
@@ -2907,9 +2919,9 @@ msgstr "Cancelado — nada foi alterado."
 #~ "in local.nix to choose another desktop anyway."
 #~ msgstr ""
 #~ "esta GPU executa mal ou não executa os compositores Wayland, então o "
-#~ "Cinnamon (uma sessão X11) é usado. Defina "
-#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false no local.nix para "
-#~ "escolher outro desktop mesmo assim."
+#~ "Cinnamon (uma sessão X11) é usado. Defina roudix.desktop."
+#~ "forceCinnamonOnLegacyGpu = false no local.nix para escolher outro desktop "
+#~ "mesmo assim."
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Kernel do Fedora (nada para registrar)"

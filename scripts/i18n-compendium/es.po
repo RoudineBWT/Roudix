@@ -2533,3 +2533,18 @@ msgstr "Pollen — escritorio con su propio Umbriel"
 
 msgid "Pollen desktop, with its own Umbriel (built from source)"
 msgstr "Escritorio Pollen, con su propio Umbriel (compilado desde el código fuente)"
+
+msgid "Roudix apps style"
+msgstr "Estilo de las aplicaciones de Roudix"
+
+msgid "GTK4/libadwaita apps (default)"
+msgstr "Aplicaciones GTK4/libadwaita (predeterminado)"
+
+msgid "Same look and colors as Noctalia and Pollen (beta, built from source)"
+msgstr "Mismo aspecto y colores que Noctalia y Pollen (beta, compilado desde el código fuente)"
+
+msgid "GTK — libadwaita (default)"
+msgstr "GTK — libadwaita (predeterminado)"
+
+msgid "Noctalia — matches the shell (beta)"
+msgstr "Noctalia — a juego con el shell (beta)"

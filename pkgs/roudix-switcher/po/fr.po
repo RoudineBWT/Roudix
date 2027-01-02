@@ -71,6 +71,16 @@ msgid "Pollen desktop, with its own Umbriel (built from source)"
 msgstr "Bureau Pollen, avec son propre Umbriel (compilé depuis les sources)"
 
 #: roudix-switcher.py
+msgid "GTK4/libadwaita apps (default)"
+msgstr "Applications GTK4/libadwaita (par défaut)"
+
+#: roudix-switcher.py
+msgid "Same look and colors as Noctalia and Pollen (beta, built from source)"
+msgstr ""
+"Même apparence et couleurs que Noctalia et Pollen (bêta, compilé depuis les "
+"sources)"
+
+#: roudix-switcher.py
 msgid ""
 "MangoWC only — Discord/Telegram/Element and Spotify live in named "
 "scratchpads (each with its own shortcut) instead of staying tiled on a fixed "
@@ -101,8 +111,8 @@ msgstr ""
 "Désactivé (défaut) : version de nixpkgs. Activé : toute dernière version, "
 "construite depuis le flake du projet. ⚠ Les configurations Roudix sont "
 "écrites en priorité pour les versions flake : sur la version nixpkgs, une "
-"erreur de configuration disant qu'une option, un réglage ou une clé "
-"« n'existe pas » est normale (ajoutée après la version de nixpkgs). Patiente "
+"erreur de configuration disant qu'une option, un réglage ou une clé « "
+"n'existe pas » est normale (ajoutée après la version de nixpkgs). Patiente "
 "que nixpkgs la rattrape, ou active la dernière version."
 
 #: roudix-switcher.py
@@ -151,8 +161,8 @@ msgid ""
 "Auto-recolored to the current Noctalia accent if roudix.desktop.shell = "
 "\"noctalia\"; plain Tela otherwise"
 msgstr ""
-"Recoloré automatiquement sur l'accent Noctalia actuel si "
-"roudix.desktop.shell = \"noctalia\" ; sinon Tela classique"
+"Recoloré automatiquement sur l'accent Noctalia actuel si roudix.desktop."
+"shell = \"noctalia\" ; sinon Tela classique"
 
 #: roudix-switcher.py
 msgid "Flat, colorful Material-style set (pkgs.qogir-icon-theme)"
@@ -1622,13 +1632,16 @@ msgid ""
 "local.nix to choose another desktop."
 msgstr ""
 "Ce GPU fait mal tourner les compositeurs Wayland, ou pas du tout : seuls "
-"Cinnamon et Xfce (X11) fonctionnent. Mets "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false dans local.nix pour choisir "
-"un autre bureau."
+"Cinnamon et Xfce (X11) fonctionnent. Mets roudix.desktop."
+"forceCinnamonOnLegacyGpu = false dans local.nix pour choisir un autre bureau."
 
 #: roudix-switcher.py
 msgid "Graphical shell"
 msgstr "Shell graphique"
+
+#: roudix-switcher.py
+msgid "Roudix apps style"
+msgstr "Style des applications Roudix"
 
 #: roudix-switcher.py
 msgid "Scratchpad apps"
@@ -2411,26 +2424,6 @@ msgid "none"
 msgstr "aucun"
 
 #: roudix-switcher.py
-msgid "Shell"
-msgstr "Shell"
-
-#: roudix-switcher.py
-msgid "Keyring/portal"
-msgstr "Keyring/portail"
-
-#: roudix-switcher.py
-msgid "Terminal"
-msgstr "Terminal"
-
-#: roudix-switcher.py
-msgid "Browsers"
-msgstr "Navigateurs"
-
-#: roudix-switcher.py
-msgid "Zen mods"
-msgstr "Mods Zen"
-
-#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr "dernière version (flake)"
 
@@ -2742,10 +2735,6 @@ msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Erreur inattendue : {markup_escape_text}</span>"
 
 #: roudix-switcher.py
-msgid "Running"
-msgstr "Lancement"
-
-#: roudix-switcher.py
 msgid "Checking repositories..."
 msgstr "Vérification des dépôts..."
 
@@ -2821,6 +2810,24 @@ msgstr ""
 msgid "✗ Unexpected error: {e}"
 msgstr "✗ Erreur inattendue : {e}"
 
+#~ msgid "Shell"
+#~ msgstr "Shell"
+
+#~ msgid "Keyring/portal"
+#~ msgstr "Keyring/portail"
+
+#~ msgid "Terminal"
+#~ msgstr "Terminal"
+
+#~ msgid "Browsers"
+#~ msgstr "Navigateurs"
+
+#~ msgid "Zen mods"
+#~ msgstr "Mods Zen"
+
+#~ msgid "Running"
+#~ msgstr "Lancement"
+
 #~ msgid "Random logo"
 #~ msgstr "Logo aléatoire"
 
@@ -2833,9 +2840,9 @@ msgstr "✗ Erreur inattendue : {e}"
 #~ "to choose another desktop."
 #~ msgstr ""
 #~ "Ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland, "
-#~ "donc Cinnamon (X11) est utilisé. Mettez "
-#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false dans local.nix pour "
-#~ "choisir un autre bureau."
+#~ "donc Cinnamon (X11) est utilisé. Mettez roudix.desktop."
+#~ "forceCinnamonOnLegacyGpu = false dans local.nix pour choisir un autre "
+#~ "bureau."
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "Idem, palette Roudix fixe"

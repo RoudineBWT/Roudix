@@ -2476,3 +2476,18 @@ msgstr "Pollen — अपने खुद के Umbriel वाला डेस�
 
 msgid "Pollen desktop, with its own Umbriel (built from source)"
 msgstr "Pollen डेस्कटॉप, अपने खुद के Umbriel के साथ (सोर्स से बिल्ड)"
+
+msgid "Roudix apps style"
+msgstr "Roudix ऐप्स की शैली"
+
+msgid "GTK4/libadwaita apps (default)"
+msgstr "GTK4/libadwaita ऐप्स (डिफ़ॉल्ट)"
+
+msgid "Same look and colors as Noctalia and Pollen (beta, built from source)"
+msgstr "Noctalia और Pollen जैसा रूप और रंग (बीटा, सोर्स से बिल्ड)"
+
+msgid "GTK — libadwaita (default)"
+msgstr "GTK — libadwaita (डिफ़ॉल्ट)"
+
+msgid "Noctalia — matches the shell (beta)"
+msgstr "Noctalia — शेल से मेल खाता (बीटा)"

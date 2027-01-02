@@ -73,6 +73,16 @@ msgstr ""
 "Desktop Pollen, com seu próprio Umbriel (compilado a partir do código-fonte)"
 
 #: roudix-switcher.py
+msgid "GTK4/libadwaita apps (default)"
+msgstr "Aplicativos GTK4/libadwaita (padrão)"
+
+#: roudix-switcher.py
+msgid "Same look and colors as Noctalia and Pollen (beta, built from source)"
+msgstr ""
+"Mesma aparência e cores do Noctalia e do Pollen (beta, compilado a partir do "
+"código-fonte)"
+
+#: roudix-switcher.py
 msgid ""
 "MangoWC only — Discord/Telegram/Element and Spotify live in named "
 "scratchpads (each with its own shortcut) instead of staying tiled on a fixed "
@@ -153,8 +163,8 @@ msgid ""
 "Auto-recolored to the current Noctalia accent if roudix.desktop.shell = "
 "\"noctalia\"; plain Tela otherwise"
 msgstr ""
-"Recolorido automaticamente com o destaque atual do Noctalia se "
-"roudix.desktop.shell = \"noctalia\"; Tela comum nos outros casos"
+"Recolorido automaticamente com o destaque atual do Noctalia se roudix."
+"desktop.shell = \"noctalia\"; Tela comum nos outros casos"
 
 #: roudix-switcher.py
 msgid "Flat, colorful Material-style set (pkgs.qogir-icon-theme)"
@@ -1628,6 +1638,10 @@ msgid "Graphical shell"
 msgstr "Shell gráfico"
 
 #: roudix-switcher.py
+msgid "Roudix apps style"
+msgstr "Estilo dos aplicativos do Roudix"
+
+#: roudix-switcher.py
 msgid "Scratchpad apps"
 msgstr "Apps em scratchpad"
 
@@ -2407,26 +2421,6 @@ msgid "none"
 msgstr "nenhum"
 
 #: roudix-switcher.py
-msgid "Shell"
-msgstr "Shell"
-
-#: roudix-switcher.py
-msgid "Keyring/portal"
-msgstr "Chaveiro/portal"
-
-#: roudix-switcher.py
-msgid "Terminal"
-msgstr "Terminal"
-
-#: roudix-switcher.py
-msgid "Browsers"
-msgstr "Navegadores"
-
-#: roudix-switcher.py
-msgid "Zen mods"
-msgstr "Mods do Zen"
-
-#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr "versão mais recente (flake)"
 
@@ -2738,10 +2732,6 @@ msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Erro inesperado: {markup_escape_text}</span>"
 
 #: roudix-switcher.py
-msgid "Running"
-msgstr "Em execução"
-
-#: roudix-switcher.py
 msgid "Checking repositories..."
 msgstr "Verificando repositórios..."
 
@@ -2814,6 +2804,24 @@ msgstr ""
 #, python-brace-format
 msgid "✗ Unexpected error: {e}"
 msgstr "✗ Erro inesperado: {e}"
+
+#~ msgid "Shell"
+#~ msgstr "Shell"
+
+#~ msgid "Keyring/portal"
+#~ msgstr "Chaveiro/portal"
+
+#~ msgid "Terminal"
+#~ msgstr "Terminal"
+
+#~ msgid "Browsers"
+#~ msgstr "Navegadores"
+
+#~ msgid "Zen mods"
+#~ msgstr "Mods do Zen"
+
+#~ msgid "Running"
+#~ msgstr "Em execução"
 
 #~ msgid "Random logo"
 #~ msgstr "Logo aleatório"

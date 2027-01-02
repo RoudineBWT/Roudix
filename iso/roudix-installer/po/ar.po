@@ -144,6 +144,14 @@ msgid "{name} — latest version (flake)"
 msgstr "{name} — أحدث إصدار (flake)"
 
 #: src/roudix_installer/choices.py
+msgid "GTK — libadwaita (default)"
+msgstr "GTK — libadwaita (الافتراضي)"
+
+#: src/roudix_installer/choices.py
+msgid "Noctalia — matches the shell (beta)"
+msgstr "Noctalia — متناسق مع الصدفة (تجريبي)"
+
+#: src/roudix_installer/choices.py
 msgid "Fish (recommended)"
 msgstr "Fish (موصى به)"
 
@@ -1477,6 +1485,11 @@ msgstr "المُركِّب / سطح المكتب"
 msgid "Graphical shell (bar/UI)"
 msgstr "الواجهة الرسومية (الشريط/UI)"
 
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
+msgid "Roudix apps style"
+msgstr "نمط تطبيقات Roudix"
+
 #: src/roudix_installer/pages/options.py
 msgid "Off: nixpkgs version"
 msgstr "معطّل: إصدار nixpkgs"
@@ -1635,8 +1648,8 @@ msgid ""
 "SMBus / RAM SKU aren't auto-detected — find them via \"i2cdetect -l\" and "
 "\"sudo dmidecode -t memory | grep 'Part Number'\"."
 msgstr ""
-"لا يتم الكشف عن SMBus / SKU الذاكرة تلقائيًا — اعثر عليهما عبر \"i2cdetect "
-"-l\" و\"sudo dmidecode -t memory | grep 'Part Number'\"."
+"لا يتم الكشف عن SMBus / SKU الذاكرة تلقائيًا — اعثر عليهما عبر \"i2cdetect -"
+"l\" و\"sudo dmidecode -t memory | grep 'Part Number'\"."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 #: src/roudix_installer/summary_rows.py
@@ -2073,9 +2086,8 @@ msgid ""
 "= false in local.nix to choose another desktop anyway."
 msgstr ""
 "تعمل مُركِّبات Wayland على هذا المعالج الرسومي بشكل سيئ أو لا تعمل إطلاقًا، لذا "
-"يُعرض Cinnamon وXfce فقط (جلسات X11). اضبط "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false في local.nix لاختيار سطح "
-"مكتب آخر رغم ذلك."
+"يُعرض Cinnamon وXfce فقط (جلسات X11). اضبط roudix.desktop."
+"forceCinnamonOnLegacyGpu = false في local.nix لاختيار سطح مكتب آخر رغم ذلك."
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -2109,7 +2121,7 @@ msgstr "إضافات OBS"
 msgid "Installation complete 🎉"
 msgstr "اكتمل التثبيت 🎉"
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
+#: src/roudix_installer/runner.py
 msgid "Error"
 msgstr "خطأ"
 
@@ -2510,10 +2522,6 @@ msgid "custom disko"
 msgstr "disko مخصص"
 
 #: src/roudix_installer/summary_rows.py
-msgid "format"
-msgstr "تهيئة"
-
-#: src/roudix_installer/summary_rows.py
 msgid "no partition assigned"
 msgstr "لم يتم تعيين أي قسم"
 
@@ -2837,6 +2845,9 @@ msgstr "تمت المقاطعة — قد يكون التثبيت غير مكتم
 #: src/roudix_installer/tui.py
 msgid "Aborted — nothing was changed."
 msgstr "أُلغي — لم يتم تغيير أي شيء."
+
+#~ msgid "format"
+#~ msgstr "تهيئة"
 
 #~ msgid "Cancel"
 #~ msgstr "إلغاء"

@@ -1,13 +1,15 @@
-{ pkgs, lib, config, username, osConfig, roudixSwitcher, roudixBranding, roudix-hardware, roudix-disk, roudix-firewall, roudix-samba, roudix-samba-noctalia, roudix-transfer, roudixStore, ... }:
+{ pkgs, lib, config, username, osConfig, roudixSwitcher, roudixBranding, roudix-hardware, roudix-disk, roudix-firewall, roudix-firewall-noctalia, roudix-samba, roudix-samba-noctalia, roudix-transfer, roudixStore, ... }:
 let
   desktopType = osConfig.roudix.desktop.type;
   shellType = osConfig.roudix.desktop.shell or "noctalia";
   isHyprlandOrNiri = desktopType == "hyprland" || desktopType == "niri";
 
-  # Noctalia / Pollen shell: the same `roudix-samba` command and .desktop entry
-  # open the version drawn with their toolkit. Everywhere else: GTK.
+  # Noctalia / Pollen shell with roudix.desktop.appStyle = "noctalia": the same
+  # command and .desktop entry open the version drawn with their toolkit.
+  # Everywhere else: GTK.
   toolkitUi = builtins.elem desktopType [ "niri" "hyprland" "mangowc" "umbriel" ]
-    && builtins.elem shellType [ "noctalia" "pollen" ];
+    && builtins.elem shellType [ "noctalia" "pollen" ]
+    && (osConfig.roudix.desktop.appStyle or "gtk") == "noctalia";
   withToolkitUi = name: gtkApp: toolkitApp:
     if !toolkitUi then gtkApp else pkgs.symlinkJoin {
       name = "${name}-auto";
@@ -110,7 +112,7 @@ in
     roudixSwitcher
     roudix-hardware
     roudix-disk
-    roudix-firewall
+    (withToolkitUi "roudix-firewall" roudix-firewall roudix-firewall-noctalia)
     (withToolkitUi "roudix-samba" roudix-samba roudix-samba-noctalia)
     roudix-transfer
     roudixStore

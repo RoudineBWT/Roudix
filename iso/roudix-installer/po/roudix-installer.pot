@@ -146,6 +146,14 @@ msgid "{name} — latest version (flake)"
 msgstr ""
 
 #: src/roudix_installer/choices.py
+msgid "GTK — libadwaita (default)"
+msgstr ""
+
+#: src/roudix_installer/choices.py
+msgid "Noctalia — matches the shell (beta)"
+msgstr ""
+
+#: src/roudix_installer/choices.py
 msgid "Fish (recommended)"
 msgstr ""
 
@@ -1447,6 +1455,11 @@ msgstr ""
 msgid "Graphical shell (bar/UI)"
 msgstr ""
 
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
+msgid "Roudix apps style"
+msgstr ""
+
 #: src/roudix_installer/pages/options.py
 msgid "Off: nixpkgs version"
 msgstr ""
@@ -2043,7 +2056,7 @@ msgstr ""
 msgid "Installation complete 🎉"
 msgstr ""
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
+#: src/roudix_installer/runner.py
 msgid "Error"
 msgstr ""
 
@@ -2398,10 +2411,6 @@ msgstr ""
 
 #: src/roudix_installer/summary_rows.py
 msgid "custom disko"
-msgstr ""
-
-#: src/roudix_installer/summary_rows.py
-msgid "format"
 msgstr ""
 
 #: src/roudix_installer/summary_rows.py

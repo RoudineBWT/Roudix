@@ -28,6 +28,10 @@
   #   "pollen"    — Pollen desktop   (github:noctalia-dev/pollen), umbriel only,
   #                 brings its own Umbriel, built from source
   roudix.desktop.shell = "noctalia";
+  # Look of the Roudix apps (Samba, Firewall) with the "noctalia" or "pollen" shell:
+  #   "gtk"      — GTK4/libadwaita (default)
+  #   "noctalia" — drawn with the Noctalia toolkit, follows the shell's colors
+  roudix.desktop.appStyle = "gtk";
 
   # ── Versions : nixpkgs (default) or latest (flake) ────────────────────────
   # false — version shipped by nixpkgs (default): from cache.nixos.org

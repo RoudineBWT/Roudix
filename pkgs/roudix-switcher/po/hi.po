@@ -70,6 +70,14 @@ msgid "Pollen desktop, with its own Umbriel (built from source)"
 msgstr "Pollen डेस्कटॉप, अपने खुद के Umbriel के साथ (सोर्स से बिल्ड)"
 
 #: roudix-switcher.py
+msgid "GTK4/libadwaita apps (default)"
+msgstr "GTK4/libadwaita ऐप्स (डिफ़ॉल्ट)"
+
+#: roudix-switcher.py
+msgid "Same look and colors as Noctalia and Pollen (beta, built from source)"
+msgstr "Noctalia और Pollen जैसा रूप और रंग (बीटा, सोर्स से बिल्ड)"
+
+#: roudix-switcher.py
 msgid ""
 "MangoWC only — Discord/Telegram/Element and Spotify live in named "
 "scratchpads (each with its own shortcut) instead of staying tiled on a fixed "
@@ -1584,12 +1592,16 @@ msgid ""
 "local.nix to choose another desktop."
 msgstr ""
 "यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता, इसलिए केवल Cinnamon और Xfce "
-"(X11) काम करते हैं। दूसरा डेस्कटॉप चुनने के लिए local.nix में "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
+"(X11) काम करते हैं। दूसरा डेस्कटॉप चुनने के लिए local.nix में roudix.desktop."
+"forceCinnamonOnLegacyGpu = false सेट करें।"
 
 #: roudix-switcher.py
 msgid "Graphical shell"
 msgstr "ग्राफ़िकल शेल"
+
+#: roudix-switcher.py
+msgid "Roudix apps style"
+msgstr "Roudix ऐप्स की शैली"
 
 #: roudix-switcher.py
 msgid "Scratchpad apps"
@@ -2359,26 +2371,6 @@ msgid "none"
 msgstr "कोई नहीं"
 
 #: roudix-switcher.py
-msgid "Shell"
-msgstr "शेल"
-
-#: roudix-switcher.py
-msgid "Keyring/portal"
-msgstr "कीरिंग/पोर्टल"
-
-#: roudix-switcher.py
-msgid "Terminal"
-msgstr "टर्मिनल"
-
-#: roudix-switcher.py
-msgid "Browsers"
-msgstr "ब्राउज़र"
-
-#: roudix-switcher.py
-msgid "Zen mods"
-msgstr "Zen मॉड"
-
-#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr "नवीनतम संस्करण (flake)"
 
@@ -2683,10 +2675,6 @@ msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ अप्रत्याशित त्रुटि: {markup_escape_text}</span>"
 
 #: roudix-switcher.py
-msgid "Running"
-msgstr "चल रहा है"
-
-#: roudix-switcher.py
 msgid "Checking repositories..."
 msgstr "रिपॉज़िटरी जाँची जा रही हैं..."
 
@@ -2757,6 +2745,24 @@ msgstr ""
 msgid "✗ Unexpected error: {e}"
 msgstr "✗ अप्रत्याशित त्रुटि: {e}"
 
+#~ msgid "Shell"
+#~ msgstr "शेल"
+
+#~ msgid "Keyring/portal"
+#~ msgstr "कीरिंग/पोर्टल"
+
+#~ msgid "Terminal"
+#~ msgstr "टर्मिनल"
+
+#~ msgid "Browsers"
+#~ msgstr "ब्राउज़र"
+
+#~ msgid "Zen mods"
+#~ msgstr "Zen मॉड"
+
+#~ msgid "Running"
+#~ msgstr "चल रहा है"
+
 #~ msgid "Random logo"
 #~ msgstr "यादृच्छिक लोगो"
 
@@ -2769,8 +2775,8 @@ msgstr "✗ अप्रत्याशित त्रुटि: {e}"
 #~ "to choose another desktop."
 #~ msgstr ""
 #~ "यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता, इसलिए Cinnamon "
-#~ "(X11) इस्तेमाल होता है। दूसरा डेस्कटॉप चुनने के लिए local.nix में "
-#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
+#~ "(X11) इस्तेमाल होता है। दूसरा डेस्कटॉप चुनने के लिए local.nix में roudix.desktop."
+#~ "forceCinnamonOnLegacyGpu = false सेट करें।"
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "वही, स्थिर Roudix पैलेट"

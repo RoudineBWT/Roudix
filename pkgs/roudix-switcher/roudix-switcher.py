@@ -257,6 +257,13 @@ POLLEN = [
     },
 ]
 
+# roudix.desktop.appStyle: look of the Roudix apps, only with these shells.
+APP_STYLE_SHELLS = {"noctalia", "pollen"}
+APP_STYLES = [
+    {"id": "gtk",      "name": "GTK",      "subtitle": tr("GTK4/libadwaita apps (default)")},
+    {"id": "noctalia", "name": "Noctalia", "subtitle": tr("Same look and colors as Noctalia and Pollen (beta, built from source)")},
+]
+
 # Compositors that support choosing a graphical shell
 SHELL_SUPPORTED_DE    = {"niri", "hyprland", "mangowc", "umbriel"}
 CAELESTIA_SUPPORTED_DE = {"hyprland"}
@@ -3037,6 +3044,16 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self.shell_selector.set_visible(current_de in SHELL_SUPPORTED_DE)
         desktop_page.append(self.shell_selector)
 
+        self.app_style_selector = SelectorGroup(
+            tr("Roudix apps style"),
+            APP_STYLES,
+            get_active_string_option("roudix.desktop.appStyle", "gtk"),
+            dark,
+        )
+        self.app_style_selector.set_visible(
+            current_de in SHELL_SUPPORTED_DE and current_shell in APP_STYLE_SHELLS)
+        desktop_page.append(self.app_style_selector)
+
         # roudix.<de>.scratchpadApps (modules/system/desktop/{mangowc,umbriel}.nix)
         # — MangoWC and Umbriel each have their own scratchpadApps option:
         # toggles chat/Spotify apps between fixed tiling (false, default)
@@ -4180,6 +4197,8 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         # Spicetify nothing without Spotify, a hidden Zen profile nothing
         # without Zen...). "null_value": the selector id written as `null`.
         self.extra_selectors = [
+            {"widget": self.app_style_selector,           "key": "roudix.desktop.appStyle",    "default": "gtk",
+             "label": tr("Roudix apps style"),            "relevant": lambda de: self._app_style_relevant(de)},
             {"widget": self.umbriel_effects_selector,     "key": "roudix.umbriel.effects",     "default": "roudix",
              "label": tr("Umbriel effects"),              "relevant": lambda de: de == "umbriel"},
             {"widget": self.default_browser_selector,     "key": "roudix.defaultApps.browser", "default": DEFAULT_APP_AUTO,
@@ -4807,6 +4826,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
                 # its local.nix.example keeps the line "fixed" for the installer.
                 (self.de_selector,     host_lists("roudix.desktop.type") or bool(switcher_desktops())),
                 (self.shell_selector,  host_lists("roudix.desktop.shell")),
+                (self.app_style_selector, host_lists("roudix.desktop.appStyle")),
                 (self.scratchpad_row,  host_lists(*scratchpad_keys)),
                 (self.scratchpad_note, host_lists(*scratchpad_keys)),
                 (self.theme_row,       host_lists(*ROUDIX_THEME_KEYS.values())),
@@ -5321,6 +5341,14 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
             self.latest_de_switch.set_active(get_bool_option(latest_option_key(de), False))
         self._update_latest_group_visibility()
 
+    def _app_style_relevant(self, de):
+        return de in SHELL_SUPPORTED_DE and self.shell_selector.selected_id in APP_STYLE_SHELLS
+
+    def _update_app_style_visibility(self):
+        self.app_style_selector.set_visible(
+            self._app_style_relevant(self.de_selector.selected_id)
+            and (HOST_LISTED is None or host_lists("roudix.desktop.appStyle")))
+
     def _update_latest_shell_row(self):
         """Shell switch: shown only while the selected compositor supports a
         shell and the selected shell has a flake version."""
@@ -5337,6 +5365,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         """Shell changed: refresh the flake-version switch and the file
         managers that depend on the shell (Luciole needs Noctalia, Dux Files DMS)."""
         self._update_latest_shell_row()
+        self._update_app_style_visibility()
         self._sync_filemanager_items()
         self._update_noctalia_visibility()
 
@@ -5381,6 +5410,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         self._update_latest_de_row()
 
         if not visible:
+            self._update_app_style_visibility()
             self._update_latest_shell_row()
             self._update_noctalia_visibility()
             return
@@ -5389,6 +5419,7 @@ class RoudixSwitcherWindow(Adw.ApplicationWindow):
         # this DE (e.g.: Hyprland → Noctalia/DMS + Caelestia, any other
         # compositor → Noctalia/DMS)
         self.shell_selector.sync_items(shells_for_de(new_de))
+        self._update_app_style_visibility()
         self._update_latest_shell_row()
         self._sync_filemanager_items()
         self._update_noctalia_visibility()

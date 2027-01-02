@@ -80,6 +80,8 @@ def summary_rows(s) -> list:
         ("Kernel", f"{kernel_display} ({kernel_source})"),
         (tr("Browser"), s.browser + (" + Zen" if s.zen_browser else "")),
         (tr("Desktop"), f"{s.desktop}" + (f" + {s.desktop_shell}" if s.desktop in ("niri", "hyprland", "mangowc", "umbriel") else "")),
+        *([(tr("Roudix apps style"), s.app_style)]
+          if s.desktop in ("niri", "hyprland", "mangowc", "umbriel") and s.desktop_shell in ("noctalia", "pollen") else []),
         *_versions_rows(s),
         (tr("Editor"), s.editor),
         (

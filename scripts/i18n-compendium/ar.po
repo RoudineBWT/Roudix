@@ -2451,3 +2451,18 @@ msgstr "Pollen — سطح مكتب مع Umbriel خاص به"
 
 msgid "Pollen desktop, with its own Umbriel (built from source)"
 msgstr "سطح مكتب Pollen، مع Umbriel خاص به (يُبنى من المصدر)"
+
+msgid "Roudix apps style"
+msgstr "نمط تطبيقات Roudix"
+
+msgid "GTK4/libadwaita apps (default)"
+msgstr "تطبيقات GTK4/libadwaita (الافتراضي)"
+
+msgid "Same look and colors as Noctalia and Pollen (beta, built from source)"
+msgstr "المظهر والألوان نفسها في Noctalia وPollen (تجريبي، يُبنى من المصدر)"
+
+msgid "GTK — libadwaita (default)"
+msgstr "GTK — libadwaita (الافتراضي)"
+
+msgid "Noctalia — matches the shell (beta)"
+msgstr "Noctalia — متناسق مع الصدفة (تجريبي)"

@@ -252,6 +252,11 @@
     # names as before) and also exposed as `packages.${system}.*` below, so
     # e.g. `nix build .#roudix-disk` works.
     roudixIconTheme = inputs.roudix-icon-theme.packages.${system}.default;
+    # Window host shared by the Noctalia versions of the Roudix apps.
+    roudix-ui-host = pkgs.callPackage ./pkgs/roudix-ui {
+      pollen-toolkit = inputs.pollen.packages.${system}.pollen-toolkit;
+      pollenSrc = inputs.pollen;
+    };
     roudixPkgs = {
       roudixSwitcher = pkgs.callPackage ./pkgs/roudix-switcher {
         roudix-icon-theme = roudixIconTheme;   # live folder preview on its "Icon Theme" page
@@ -266,10 +271,10 @@
       roudix-samba = pkgs.callPackage ./pkgs/roudix-samba {};
       # Same app drawn with the Noctalia team's toolkit (pkgs/roudix-ui). Picked by modules/home/common.nix.
       roudix-samba-noctalia = pkgs.callPackage ./pkgs/roudix-samba/noctalia.nix {
-        roudix-ui-host = pkgs.callPackage ./pkgs/roudix-ui {
-          pollen-toolkit = inputs.pollen.packages.${system}.pollen-toolkit;
-          pollenSrc = inputs.pollen;
-        };
+        inherit roudix-ui-host;
+      };
+      roudix-firewall-noctalia = pkgs.callPackage ./pkgs/roudix-firewall/noctalia.nix {
+        inherit roudix-ui-host;
       };
       roudix-transfer = pkgs.callPackage ./pkgs/roudix-transfer {};
       roudix-disk = pkgs.callPackage ./pkgs/roudix-disk {};

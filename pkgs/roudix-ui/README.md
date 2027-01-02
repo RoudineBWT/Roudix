@@ -13,17 +13,22 @@ toolkit (the one behind Pollen and Luciole), instead of GTK.
 ## Try it
 
     nix run .#roudix-samba-noctalia
+    nix run .#roudix-firewall-noctalia
 
-With `roudix.desktop.shell = "noctalia"` or `"pollen"`, the installed `roudix-samba`
-(command and menu entry) opens this version; elsewhere, and on X11, the GTK one
-(`withToolkitUi` in `modules/home/common.nix`).
+With `roudix.desktop.appStyle = "noctalia"` and the `"noctalia"` or `"pollen"` shell,
+the installed `roudix-samba` and `roudix-firewall` (command and menu entry) open
+these versions; elsewhere, and on X11, the GTK ones (`withToolkitUi` in
+`modules/home/common.nix`). The default is `"gtk"`. The choice is offered by the
+installer and roudix-switcher.
 
 ## Limits
 
 - **Wayland only.** Xfce and Cinnamon (X11) must keep the GTK apps. GNOME and KDE are untested.
 - The toolkit is **private, with no stable ABI**: a `nix flake update pollen` can
   break `host/main.cpp`. It is the only file to fix.
-- No folder picker or dropdown yet; no window icon or `.desktop` entry.
+- No folder picker or dropdown yet; no window icon.
+- The window cannot refuse to close: roudix-firewall only sends a notification
+  when unsaved changes are lost.
 - It is compiled locally (no binary cache).
 
 ## Porting another app

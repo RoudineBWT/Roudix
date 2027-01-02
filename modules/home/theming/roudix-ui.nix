@@ -7,9 +7,10 @@ let
   shell = osConfig.roudix.desktop.shell or "noctalia";
   template = ../../../pkgs/roudix-ui/roudix-ui.toml;
   output = "~/.config/roudix-ui/colors.toml";
+  enabled = (osConfig.roudix.desktop.appStyle or "gtk") == "noctalia";
 in
 {
-  config = lib.mkIf (compositor && (shell == "noctalia" || shell == "pollen")) (lib.mkMerge [
+  config = lib.mkIf (enabled && compositor && (shell == "noctalia" || shell == "pollen")) (lib.mkMerge [
     # So that the output directory exists before the first render.
     { xdg.configFile."roudix-ui/.keep".text = ""; }
 

@@ -205,6 +205,7 @@ class InstallState:
     # roudix.desktop.latest.<id> — False (default) = nixpkgs version,
     # True = latest version built from the project's flake. Only the
     # compositor / shell actually chosen matter (see options.py).
+    app_style: str = "gtk"           # gtk | noctalia (roudix.desktop.appStyle, noctalia/pollen shells)
     latest_noctalia: bool = False
     latest_dms: bool = False
     latest_caelestia: bool = False

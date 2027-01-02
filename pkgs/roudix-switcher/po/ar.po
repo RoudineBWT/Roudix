@@ -71,6 +71,14 @@ msgid "Pollen desktop, with its own Umbriel (built from source)"
 msgstr "سطح مكتب Pollen، مع Umbriel خاص به (يُبنى من المصدر)"
 
 #: roudix-switcher.py
+msgid "GTK4/libadwaita apps (default)"
+msgstr "تطبيقات GTK4/libadwaita (الافتراضي)"
+
+#: roudix-switcher.py
+msgid "Same look and colors as Noctalia and Pollen (beta, built from source)"
+msgstr "المظهر والألوان نفسها في Noctalia وPollen (تجريبي، يُبنى من المصدر)"
+
+#: roudix-switcher.py
 msgid ""
 "MangoWC only — Discord/Telegram/Element and Spotify live in named "
 "scratchpads (each with its own shortcut) instead of staying tiled on a fixed "
@@ -147,8 +155,8 @@ msgid ""
 "Auto-recolored to the current Noctalia accent if roudix.desktop.shell = "
 "\"noctalia\"; plain Tela otherwise"
 msgstr ""
-"يُعاد تلوينها تلقائيًا بلون Noctalia المميز الحالي إذا كان "
-"roudix.desktop.shell = \"noctalia\"؛ وإلا فهي Tela العادية"
+"يُعاد تلوينها تلقائيًا بلون Noctalia المميز الحالي إذا كان roudix.desktop."
+"shell = \"noctalia\"؛ وإلا فهي Tela العادية"
 
 #: roudix-switcher.py
 msgid "Flat, colorful Material-style set (pkgs.qogir-icon-theme)"
@@ -1595,6 +1603,10 @@ msgid "Graphical shell"
 msgstr "الواجهة الرسومية"
 
 #: roudix-switcher.py
+msgid "Roudix apps style"
+msgstr "نمط تطبيقات Roudix"
+
+#: roudix-switcher.py
 msgid "Scratchpad apps"
 msgstr "تطبيقات scratchpad"
 
@@ -1982,8 +1994,8 @@ msgid ""
 "{len} additional theme(s) detected on the system (a package you added by "
 "hand, or dropped into ~/.icons)."
 msgstr ""
-"تم الكشف عن {len} سمة إضافية على النظام (حزمة أضفتها يدويًا، أو وُضعت في "
-"~/.icons)."
+"تم الكشف عن {len} سمة إضافية على النظام (حزمة أضفتها يدويًا، أو وُضعت في ~/."
+"icons)."
 
 #: roudix-switcher.py
 msgid ""
@@ -2361,26 +2373,6 @@ msgid "none"
 msgstr "بدون"
 
 #: roudix-switcher.py
-msgid "Shell"
-msgstr "الواجهة (Shell)"
-
-#: roudix-switcher.py
-msgid "Keyring/portal"
-msgstr "سلسلة المفاتيح/البوابة"
-
-#: roudix-switcher.py
-msgid "Terminal"
-msgstr "الطرفية"
-
-#: roudix-switcher.py
-msgid "Browsers"
-msgstr "المتصفحات"
-
-#: roudix-switcher.py
-msgid "Zen mods"
-msgstr "تعديلات Zen"
-
-#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr "أحدث إصدار (flake)"
 
@@ -2681,10 +2673,6 @@ msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ خطأ غير متوقع: {markup_escape_text}</span>"
 
 #: roudix-switcher.py
-msgid "Running"
-msgstr "قيد التشغيل"
-
-#: roudix-switcher.py
 msgid "Checking repositories..."
 msgstr "جارٍ فحص المستودعات..."
 
@@ -2754,6 +2742,24 @@ msgstr ""
 #, python-brace-format
 msgid "✗ Unexpected error: {e}"
 msgstr "✗ خطأ غير متوقع: {e}"
+
+#~ msgid "Shell"
+#~ msgstr "الواجهة (Shell)"
+
+#~ msgid "Keyring/portal"
+#~ msgstr "سلسلة المفاتيح/البوابة"
+
+#~ msgid "Terminal"
+#~ msgstr "الطرفية"
+
+#~ msgid "Browsers"
+#~ msgstr "المتصفحات"
+
+#~ msgid "Zen mods"
+#~ msgstr "تعديلات Zen"
+
+#~ msgid "Running"
+#~ msgstr "قيد التشغيل"
 
 #~ msgid "Random logo"
 #~ msgstr "شعار عشوائي"

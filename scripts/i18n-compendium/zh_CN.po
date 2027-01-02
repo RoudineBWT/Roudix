@@ -2348,3 +2348,18 @@ msgstr "Pollen — 自带 Umbriel 的桌面"
 
 msgid "Pollen desktop, with its own Umbriel (built from source)"
 msgstr "Pollen 桌面，自带 Umbriel（从源码构建）"
+
+msgid "Roudix apps style"
+msgstr "Roudix 应用风格"
+
+msgid "GTK4/libadwaita apps (default)"
+msgstr "GTK4/libadwaita 应用（默认）"
+
+msgid "Same look and colors as Noctalia and Pollen (beta, built from source)"
+msgstr "与 Noctalia 和 Pollen 一致的外观和配色（测试版，从源码编译）"
+
+msgid "GTK — libadwaita (default)"
+msgstr "GTK — libadwaita（默认）"
+
+msgid "Noctalia — matches the shell (beta)"
+msgstr "Noctalia — 与 Shell 风格一致（测试版）"

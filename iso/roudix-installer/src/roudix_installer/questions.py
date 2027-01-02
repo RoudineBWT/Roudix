@@ -21,7 +21,7 @@ from roudix_installer import geo_detect, hibernation, host_defaults, host_profil
 from roudix_installer.choices import (
     LATEST_DESKTOPS, LATEST_SHELLS,
     _boot_aspects, _boot_resolutions, _mark_detected, _bootloaders, _branches, _brave_variants, _browsers, _cpus,
-    _default_shells, _desktop_integrations, _desktops, _discord, _eac_vendors, _editors,
+    APP_STYLE_SHELLS, _app_styles, _default_shells, _desktop_integrations, _desktops, _discord, _eac_vendors, _editors,
     _file_managers, _fluxer_channel, _gfx_keyboard_layouts, _gpus, _kernels, _kernels_chaotic,
     _keymaps, _laptop_backends, _latest_title, _locales, _mail_client, _matrix, _memory_types,
     _mesa_git_sources, _music_player, _nvidia_driver_sources, _nvidia_kernel_sources,
@@ -367,6 +367,9 @@ def build() -> list:
           keys=_LATEST_KEYS, when=_latest_shell_visible,
           get=lambda s, c: getattr(s, _latest_shell_attr(s), False),
           set=lambda s, v: setattr(s, _latest_shell_attr(s), v), after=_latest_note),
+        Q("app_style", D, tr_noop("Roudix apps style"), "choice", "app_style", keys=("roudix.desktop.appStyle",),
+          when=lambda s, c: s.desktop in SHELL_DESKTOPS and s.desktop_shell in APP_STYLE_SHELLS,
+          choices=lambda s, c: _app_styles()),
         Q("default_shell", D, tr_noop("Default shell"), "choice", "default_shell", keys=("roudix.shell",),
           choices=lambda s, c: _default_shells()),
         Q("terminal", D, tr_noop("Terminal"), "choice", "terminal", keys=("roudix.terminal",),

@@ -70,6 +70,14 @@ msgid "Pollen desktop, with its own Umbriel (built from source)"
 msgstr "Pollen 桌面，自带 Umbriel（从源码构建）"
 
 #: roudix-switcher.py
+msgid "GTK4/libadwaita apps (default)"
+msgstr "GTK4/libadwaita 应用（默认）"
+
+#: roudix-switcher.py
+msgid "Same look and colors as Noctalia and Pollen (beta, built from source)"
+msgstr "与 Noctalia 和 Pollen 一致的外观和配色（测试版，从源码编译）"
+
+#: roudix-switcher.py
 msgid ""
 "MangoWC only — Discord/Telegram/Element and Spotify live in named "
 "scratchpads (each with its own shortcut) instead of staying tiled on a fixed "
@@ -1569,12 +1577,16 @@ msgid ""
 "local.nix to choose another desktop."
 msgstr ""
 "此显卡运行 Wayland 合成器效果很差或完全无法运行，因此只有 Cinnamon 和 Xfce"
-"（X11）可用。要选择其他桌面，请在 local.nix 中设置 "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false。"
+"（X11）可用。要选择其他桌面，请在 local.nix 中设置 roudix.desktop."
+"forceCinnamonOnLegacyGpu = false。"
 
 #: roudix-switcher.py
 msgid "Graphical shell"
 msgstr "图形 shell"
+
+#: roudix-switcher.py
+msgid "Roudix apps style"
+msgstr "Roudix 应用风格"
 
 #: roudix-switcher.py
 msgid "Scratchpad apps"
@@ -1875,8 +1887,8 @@ msgid ""
 "firmware (docs/secure-boot-eac.md). Epic has not confirmed that EAC accepts "
 "this setup yet."
 msgstr ""
-"请先创建并注册 sbctl 密钥，再在固件中开启 Secure Boot（docs/secure-boot-"
-"eac.md）。Epic 尚未确认 EAC 会接受这种配置。"
+"请先创建并注册 sbctl 密钥，再在固件中开启 Secure Boot（docs/secure-boot-eac."
+"md）。Epic 尚未确认 EAC 会接受这种配置。"
 
 #: roudix-switcher.py
 msgid "Audio (PipeWire)"
@@ -2331,26 +2343,6 @@ msgid "none"
 msgstr "无"
 
 #: roudix-switcher.py
-msgid "Shell"
-msgstr "Shell"
-
-#: roudix-switcher.py
-msgid "Keyring/portal"
-msgstr "密钥环/portal"
-
-#: roudix-switcher.py
-msgid "Terminal"
-msgstr "终端"
-
-#: roudix-switcher.py
-msgid "Browsers"
-msgstr "浏览器"
-
-#: roudix-switcher.py
-msgid "Zen mods"
-msgstr "Zen 模组"
-
-#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr "最新版本（flake）"
 
@@ -2616,10 +2608,6 @@ msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ 意外错误：{markup_escape_text}</span>"
 
 #: roudix-switcher.py
-msgid "Running"
-msgstr "运行中"
-
-#: roudix-switcher.py
 msgid "Checking repositories..."
 msgstr "正在检查仓库..."
 
@@ -2689,6 +2677,24 @@ msgstr ""
 msgid "✗ Unexpected error: {e}"
 msgstr "✗ 意外错误：{e}"
 
+#~ msgid "Shell"
+#~ msgstr "Shell"
+
+#~ msgid "Keyring/portal"
+#~ msgstr "密钥环/portal"
+
+#~ msgid "Terminal"
+#~ msgstr "终端"
+
+#~ msgid "Browsers"
+#~ msgstr "浏览器"
+
+#~ msgid "Zen mods"
+#~ msgstr "Zen 模组"
+
+#~ msgid "Running"
+#~ msgstr "运行中"
+
 #~ msgid "Random logo"
 #~ msgstr "随机徽标"
 
@@ -2701,8 +2707,8 @@ msgstr "✗ 意外错误：{e}"
 #~ "to choose another desktop."
 #~ msgstr ""
 #~ "此 GPU 运行 Wayland 合成器效果很差或完全无法运行，因此使用 Cinnamon"
-#~ "（X11）。如要选择其他桌面，请在 local.nix 中设置 "
-#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false。"
+#~ "（X11）。如要选择其他桌面，请在 local.nix 中设置 roudix.desktop."
+#~ "forceCinnamonOnLegacyGpu = false。"
 
 #~ msgid "Same, fixed Roudix palette"
 #~ msgstr "同上，固定使用 Roudix 配色"

@@ -45,6 +45,7 @@ OPTION_TO_ATTR = {
     "roudix.zen.sine.enable": "zen_sine_enable",
     "roudix.desktop.type": "desktop",
     "roudix.desktop.shell": "desktop_shell",
+    "roudix.desktop.appStyle": "app_style",
     "roudix.desktop.latest.noctalia": "latest_noctalia",
     "roudix.desktop.latest.dms": "latest_dms",
     "roudix.desktop.latest.caelestia": "latest_caelestia",

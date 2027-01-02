@@ -347,6 +347,7 @@ def patch_local_nix(state: InstallState, local_nix_text: str) -> str:
     t = _sub_list(t, "roudix.zen.sine.mods", state.zen_sine_mods)
     t = _sub_string(t, "roudix.desktop.type", effective_desktop(state))
     t = _sub_string(t, "roudix.desktop.shell", state.desktop_shell)
+    t = _sub_string(t, "roudix.desktop.appStyle", state.app_style)
     for component in ("noctalia", "dms", "caelestia"):
         t = _set_bool_option(t, f"roudix.desktop.latest.{component}", getattr(state, f"latest_{component}"))
     t = _sub_string(t, "roudix.editor", state.editor)
@@ -465,6 +466,7 @@ def _expected_values(state: InstallState) -> list:
     strings = {
         "roudix.rgb": state.rgb, "hardware.myGpu": state.gpu, "hardware.myCpu": state.cpu,
         "roudix.desktop.type": effective_desktop(state), "roudix.desktop.shell": state.desktop_shell,
+        "roudix.desktop.appStyle": state.app_style,
         "roudix.editor": state.editor, "roudix.desktopIntegration": state.desktop_integration,
         "roudix.terminal": state.terminal, "roudix.fileManager": _file_manager_value(state),
         "roudix.shell": state.default_shell, "time.timeZone": state.timezone,

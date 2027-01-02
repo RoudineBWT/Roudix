@@ -144,6 +144,14 @@ msgid "{name} — latest version (flake)"
 msgstr "{name} — नवीनतम संस्करण (flake)"
 
 #: src/roudix_installer/choices.py
+msgid "GTK — libadwaita (default)"
+msgstr "GTK — libadwaita (डिफ़ॉल्ट)"
+
+#: src/roudix_installer/choices.py
+msgid "Noctalia — matches the shell (beta)"
+msgstr "Noctalia — शेल से मेल खाता (बीटा)"
+
+#: src/roudix_installer/choices.py
 msgid "Fish (recommended)"
 msgstr "Fish (अनुशंसित)"
 
@@ -1473,6 +1481,11 @@ msgstr "कंपोज़िटर / डेस्कटॉप"
 msgid "Graphical shell (bar/UI)"
 msgstr "ग्राफ़िकल शेल (बार/UI)"
 
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
+msgid "Roudix apps style"
+msgstr "Roudix ऐप्स की शैली"
+
 #: src/roudix_installer/pages/options.py
 msgid "Off: nixpkgs version"
 msgstr "बंद: nixpkgs संस्करण"
@@ -1738,9 +1751,8 @@ msgid ""
 "rebuild."
 msgstr ""
 "हाइबरनेशन इमेज रखने के लिए आपकी RAM जितनी बड़ी swap फ़ाइल बनाता है। इसमें दो चरण हैं: "
-"रीबूट के बाद `sudo roudix-hibernation offset` चलाएँ, मिली संख्या को "
-"roudix.boot.hibernation.swapFile.resumeOffset (local.nix) में डालें और दोबारा "
-"रीबिल्ड करें।"
+"रीबूट के बाद `sudo roudix-hibernation offset` चलाएँ, मिली संख्या को roudix.boot."
+"hibernation.swapFile.resumeOffset (local.nix) में डालें और दोबारा रीबिल्ड करें।"
 
 # --- installer terminal wizard (tui.py) ---
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
@@ -2070,8 +2082,8 @@ msgid ""
 "= false in local.nix to choose another desktop anyway."
 msgstr ""
 "यह GPU Wayland कम्पोज़िटर ठीक से या बिल्कुल नहीं चलाता, इसलिए केवल Cinnamon और Xfce "
-"(X11 सत्र) दिए जाते हैं। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
+"(X11 सत्र) दिए जाते हैं। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में roudix.desktop."
+"forceCinnamonOnLegacyGpu = false सेट करें।"
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -2105,7 +2117,7 @@ msgstr "OBS प्लगइन"
 msgid "Installation complete 🎉"
 msgstr "इंस्टॉलेशन पूरा हुआ 🎉"
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
+#: src/roudix_installer/runner.py
 msgid "Error"
 msgstr "त्रुटि"
 
@@ -2278,8 +2290,8 @@ msgid ""
 "Warning: hosts/{host}/local.nix.example not found on branch '{branch}' — "
 "local.nix generation may fail."
 msgstr ""
-"चेतावनी: ब्रांच '{branch}' पर hosts/{host}/local.nix.example नहीं मिला — "
-"local.nix बनाना विफल हो सकता है।"
+"चेतावनी: ब्रांच '{branch}' पर hosts/{host}/local.nix.example नहीं मिला — local."
+"nix बनाना विफल हो सकता है।"
 
 #: src/roudix_installer/runner.py
 msgid "Copying the configuration…"
@@ -2501,10 +2513,6 @@ msgstr "मिटाई जाएगी"
 #: src/roudix_installer/summary_rows.py
 msgid "custom disko"
 msgstr "कस्टम disko"
-
-#: src/roudix_installer/summary_rows.py
-msgid "format"
-msgstr "फ़ॉर्मैट करें"
 
 #: src/roudix_installer/summary_rows.py
 msgid "no partition assigned"
@@ -2795,9 +2803,9 @@ msgid ""
 "kept as *.installer.bak). The questions your files already answer are "
 "skipped — use Simulate to check the result before installing."
 msgstr ""
-"इन्हें विज़ार्ड की अपनी फ़ाइलों के बाद जैसा है वैसा कॉपी किया जाता है (विज़ार्ड वाली "
-"*.installer.bak के रूप में रखी जाती हैं)। जिन सवालों के जवाब आपकी फ़ाइलें पहले ही देती हैं, "
-"वे छोड़ दिए जाते हैं — इंस्टॉल से पहले नतीजा सिमुलेशन से जाँचें।"
+"इन्हें विज़ार्ड की अपनी फ़ाइलों के बाद जैसा है वैसा कॉपी किया जाता है (विज़ार्ड वाली *."
+"installer.bak के रूप में रखी जाती हैं)। जिन सवालों के जवाब आपकी फ़ाइलें पहले ही देती हैं, वे "
+"छोड़ दिए जाते हैं — इंस्टॉल से पहले नतीजा सिमुलेशन से जाँचें।"
 
 #: src/roudix_installer/tui.py
 msgid ""
@@ -2829,6 +2837,9 @@ msgstr "बाधित — इंस्टॉलेशन अधूरा ह�
 msgid "Aborted — nothing was changed."
 msgstr "रद्द किया गया — कुछ भी नहीं बदला गया।"
 
+#~ msgid "format"
+#~ msgstr "फ़ॉर्मैट करें"
+
 #~ msgid "Cancel"
 #~ msgstr "रद्द करें"
 
@@ -2845,8 +2856,8 @@ msgstr "रद्द किया गया — कुछ भी नहीं �
 #~ "in local.nix to choose another desktop anyway."
 #~ msgstr ""
 #~ "यह GPU Wayland कंपोज़िटर ठीक से नहीं चलाता या बिल्कुल नहीं चलाता, इसलिए Cinnamon "
-#~ "(X11 सत्र) इस्तेमाल होता है। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में "
-#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
+#~ "(X11 सत्र) इस्तेमाल होता है। फिर भी दूसरा डेस्कटॉप चुनने के लिए local.nix में roudix."
+#~ "desktop.forceCinnamonOnLegacyGpu = false सेट करें।"
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Fedora कर्नेल (कुछ दर्ज करने की ज़रूरत नहीं)"

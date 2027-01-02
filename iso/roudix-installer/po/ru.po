@@ -147,6 +147,14 @@ msgid "{name} — latest version (flake)"
 msgstr "{name} — последняя версия (flake)"
 
 #: src/roudix_installer/choices.py
+msgid "GTK — libadwaita (default)"
+msgstr "GTK — libadwaita (по умолчанию)"
+
+#: src/roudix_installer/choices.py
+msgid "Noctalia — matches the shell (beta)"
+msgstr "Noctalia — в стиле оболочки (бета)"
+
+#: src/roudix_installer/choices.py
 msgid "Fish (recommended)"
 msgstr "Fish (рекомендуется)"
 
@@ -1489,6 +1497,11 @@ msgstr "Композитор / рабочий стол"
 msgid "Graphical shell (bar/UI)"
 msgstr "Графическая оболочка (панель/интерфейс)"
 
+#: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
+#: src/roudix_installer/summary_rows.py
+msgid "Roudix apps style"
+msgstr "Стиль приложений Roudix"
+
 #: src/roudix_installer/pages/options.py
 msgid "Off: nixpkgs version"
 msgstr "Выкл.: версия из nixpkgs"
@@ -1754,9 +1767,8 @@ msgid ""
 msgstr ""
 "Создаёт файл подкачки размером с вашу RAM для хранения образа гибернации. "
 "Это делается в два шага: после перезагрузки выполните `sudo roudix-"
-"hibernation offset`, укажите полученное число в "
-"roudix.boot.hibernation.swapFile.resumeOffset (local.nix) и пересоберите "
-"систему."
+"hibernation offset`, укажите полученное число в roudix.boot.hibernation."
+"swapFile.resumeOffset (local.nix) и пересоберите систему."
 
 # --- installer terminal wizard (tui.py) ---
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
@@ -2092,9 +2104,9 @@ msgid ""
 "= false in local.nix to choose another desktop anyway."
 msgstr ""
 "на этой видеокарте композиторы Wayland работают плохо или не работают, "
-"поэтому доступны только Cinnamon и Xfce (сеансы X11). Задайте "
-"roudix.desktop.forceCinnamonOnLegacyGpu = false в local.nix, чтобы всё равно "
-"выбрать другое окружение."
+"поэтому доступны только Cinnamon и Xfce (сеансы X11). Задайте roudix.desktop."
+"forceCinnamonOnLegacyGpu = false в local.nix, чтобы всё равно выбрать другое "
+"окружение."
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -2128,7 +2140,7 @@ msgstr "Плагины OBS"
 msgid "Installation complete 🎉"
 msgstr "Установка завершена 🎉"
 
-#: src/roudix_installer/runner.py src/roudix_installer/tui.py
+#: src/roudix_installer/runner.py
 msgid "Error"
 msgstr "Ошибка"
 
@@ -2540,10 +2552,6 @@ msgid "custom disko"
 msgstr "свой disko"
 
 #: src/roudix_installer/summary_rows.py
-msgid "format"
-msgstr "форматировать"
-
-#: src/roudix_installer/summary_rows.py
 msgid "no partition assigned"
 msgstr "ни один раздел не назначен"
 
@@ -2876,6 +2884,9 @@ msgstr "Прервано — установка может быть неполн
 msgid "Aborted — nothing was changed."
 msgstr "Отменено — ничего не изменено."
 
+#~ msgid "format"
+#~ msgstr "форматировать"
+
 #~ msgid "Cancel"
 #~ msgstr "Отмена"
 
@@ -2892,9 +2903,9 @@ msgstr "Отменено — ничего не изменено."
 #~ "in local.nix to choose another desktop anyway."
 #~ msgstr ""
 #~ "эта видеокарта плохо работает с композиторами Wayland или не работает "
-#~ "вовсе, поэтому используется Cinnamon (сеанс X11). Задайте "
-#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false в local.nix, чтобы всё же "
-#~ "выбрать другое окружение."
+#~ "вовсе, поэтому используется Cinnamon (сеанс X11). Задайте roudix.desktop."
+#~ "forceCinnamonOnLegacyGpu = false в local.nix, чтобы всё же выбрать другое "
+#~ "окружение."
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Ядро Fedora (ничего регистрировать не нужно)"

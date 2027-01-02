@@ -151,6 +151,16 @@ def _latest_title(name):
     return tr("{name} — latest version (flake)").format(name=name)
 
 
+APP_STYLE_SHELLS = ("noctalia", "pollen")
+
+
+def _app_styles():
+    return [
+        ("gtk", tr("GTK — libadwaita (default)")),
+        ("noctalia", tr("Noctalia — matches the shell (beta)")),
+    ]
+
+
 def _default_shells():
     return [("fish", tr("Fish (recommended)")), ("bash", "Bash")]
 
@@ -720,6 +730,7 @@ def seed_allowed():
         "browser": vals(_browsers()),
         "desktop": vals(_desktops()),
         "desktop_shell": lambda st: vals(_shells(st.desktop)),
+        "app_style": vals(_app_styles()),
         "default_shell": vals(_default_shells()),
         "terminal": vals(_terminals()),
         "file_manager": lambda st: vals(_file_managers(st.desktop_shell)),
