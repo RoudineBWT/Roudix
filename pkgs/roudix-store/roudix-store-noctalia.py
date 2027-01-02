@@ -10,12 +10,24 @@ for _p in (_here.parent / "share" / "roudix-store", _here, _here.parent / "roudi
     sys.path.insert(0, str(_p))
 
 import roudix_ui as ui  # noqa: E402
+from roudix_store.appstream_catalog import AppStreamCatalog  # noqa: E402
 from roudix_store.nix_backend import NixBackend  # noqa: E402
 
 app = ui.App("io.roudix.store", 960, 680, icon="io.roudix.store")
 backend = NixBackend(lazy=True)
 query, page, busy, log = "", "home", False, []
 queue = {}   # package -> (action, package, scope, title)
+catalog = {}   # package -> AppStream entry: real name, icon and translated summary
+
+
+def load_catalog():
+    try:
+        for entry in AppStreamCatalog().load():
+            if entry.primary_pkg:
+                catalog.setdefault(entry.primary_pkg, entry)
+    except Exception as error:   # without it: package names and generic icons
+        log.append(str(error))
+    app.render()
 PAGES = {
     "home": ("Découvrir", "star", ["firefox", "steam", "obs-studio", "gimp", "blender", "heroic"]),
     "games": ("Jeux", "device-gamepad-2", ["steam", "heroic", "lutris", "prismlauncher", "bottles"]),
@@ -111,6 +123,7 @@ def view():
     if not entries:
         nodes.append(ui.label("Rien à afficher (l’index charge peut-être encore).", "caption"))
     for entry in entries:
+        entry = catalog.get(entry.primary_pkg, entry)
         nodes.append(ui.card(ui.row(
             ui.image(entry.icon_path or entry.icon_name or "application-x-executable", 40),
             ui.column(ui.label(entry.name, "heading"), ui.label(entry.summary[:70], "caption")),
@@ -132,4 +145,5 @@ if __name__ == "__main__":
     app.view = view
     backend.when_index_ready(app.render)
     threading.Thread(target=lambda: (backend.reload_state(), app.render()), daemon=True).start()
+    threading.Thread(target=load_catalog, daemon=True).start()
     app.run()

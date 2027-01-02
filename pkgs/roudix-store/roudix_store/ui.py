@@ -3,7 +3,6 @@ from __future__ import annotations
 import hashlib
 import html
 import os
-import tomllib
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 import shutil
@@ -323,32 +322,6 @@ def _load_css() -> bytes:
 
 
 CSS = _load_css()
-
-
-def _noctalia_css() -> str:
-    """The Noctalia / Pollen palette (rendered by theming/roudix-ui.nix when
-    appStyle = "noctalia") as libadwaita colours, plus rounder shapes. "" without it."""
-    config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
-    try:
-        with open(config / "roudix-ui" / "colors.toml", "rb") as f:
-            c = tomllib.load(f)["colors"]
-        names = {
-            "window_bg_color": c["surface"], "window_fg_color": c["on_surface"],
-            "view_bg_color": c["surface"], "view_fg_color": c["on_surface"],
-            "headerbar_bg_color": c["surface_container_low"], "headerbar_fg_color": c["on_surface"],
-            "card_bg_color": c["surface_container"], "card_fg_color": c["on_surface"],
-            "popover_bg_color": c["surface_container_high"], "popover_fg_color": c["on_surface"],
-            "dialog_bg_color": c["surface_container_high"], "dialog_fg_color": c["on_surface"],
-            "accent_bg_color": c["primary"], "accent_fg_color": c["on_primary"],
-            "accent_color": c["primary"],
-        }
-    except (OSError, KeyError, ValueError):
-        return ""
-    colours = "".join(f"@define-color {k} {v};\n" for k, v in names.items())
-    variables = "".join(f"--{k.replace('_', '-')}: {v};" for k, v in names.items())
-    return (colours + ":root {" + variables + "}\n"
-            "button, entry, searchentry { border-radius: 12px; }\n"
-            ".card { border-radius: 16px; }\n")
 
 
 
@@ -1022,13 +995,6 @@ class MainWindow(Adw.ApplicationWindow):
         Gtk.StyleContext.add_provider_for_display(
             self.get_display(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
         )
-        noctalia = _noctalia_css()
-        if noctalia:  # above the user's gtk.css, which would otherwise win
-            theme = Gtk.CssProvider()
-            theme.load_from_bytes(GLib.Bytes.new(noctalia.encode()))
-            Gtk.StyleContext.add_provider_for_display(
-                self.get_display(), theme, Gtk.STYLE_PROVIDER_PRIORITY_USER + 1
-            )
 
         self.toast_overlay = Adw.ToastOverlay()
         self.set_content(self.toast_overlay)

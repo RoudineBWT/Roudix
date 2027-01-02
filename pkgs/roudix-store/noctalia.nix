@@ -1,6 +1,6 @@
 # Prototype of roudix-store with the Noctalia toolkit. Not installed by default.
 { lib, stdenv, python3, wrapGAppsNoGuiHook, gobject-introspection, glib, appstream
-, roudix-ui-host }:
+, roudix-ui-host, nixos-appstream-data }:
 
 let
   py = python3.withPackages (ps: [ ps.pygobject3 ps.brotli ]);
@@ -26,6 +26,7 @@ stdenv.mkDerivation {
 
   preFixup = ''
     gappsWrapperArgs+=(--set ROUDIX_UI_HOST ${lib.getExe roudix-ui-host}
+      --set ROUDIX_STORE_CATALOG ${nixos-appstream-data}/share/swcatalog
       --suffix XDG_DATA_DIRS : $out/share)
   '';
 

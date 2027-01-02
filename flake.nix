@@ -299,6 +299,7 @@
       roudixConfig = pkgs.callPackage ./pkgs/roudix-config {};
       roudix-store-noctalia = pkgs.callPackage ./pkgs/roudix-store/noctalia.nix {
         inherit roudix-ui-host;
+        nixos-appstream-data = inputs.nixos-appstream-data.packages.${system}.appstream-data;
       };
       roudix-cursor = pkgs.callPackage ./pkgs/roudix-cursor {};
       roudix-icon-theme = roudixIconTheme;
