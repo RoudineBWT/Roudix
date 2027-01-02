@@ -23,18 +23,16 @@ def plain(text):
 
 
 def connect_screens():
-    """noctalia_screen_items() asks Gdk for the monitors: open the display for it."""
+    """noctalia_screen_items() asks Gdk for the monitors: initialise GTK for it."""
     try:
         import gi
+        gi.require_version("Gtk", "4.0")
         gi.require_version("Gdk", "4.0")
-        from gi.repository import Gdk
-        display = Gdk.Display.open(os.environ.get("WAYLAND_DISPLAY", ""))
-
-        class Screens:
-            class Display:
-                get_default = staticmethod(lambda: display)
-
-        core.Gdk = Screens
+        from gi.repository import Gdk, Gtk
+        Gtk.init_check()  # Gdk aborts the process if used before this
+        if Gdk.Display.get_default() is None:
+            raise RuntimeError("no display")
+        core.Gdk = Gdk
     except Exception as e:  # noqa: BLE001 (the list then only has "Automatic")
         log.warning("Screens cannot be listed: %s", e)
 
