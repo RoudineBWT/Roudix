@@ -2470,3 +2470,9 @@ msgstr "एक तारा लोगो बन जाता है, शॉक�
 
 msgid "✓ personal flake and modules restored to /etc/roudix-user: they apply at the next `rebuild`."
 msgstr "✓ निजी flake और मॉड्यूल /etc/roudix-user में बहाल कर दिए गए: वे अगले `rebuild` पर लागू होंगे।"
+
+msgid "Pollen — desktop with its own Umbriel"
+msgstr "Pollen — अपने खुद के Umbriel वाला डेस्कटॉप"
+
+msgid "Pollen desktop, with its own Umbriel (built from source)"
+msgstr "Pollen डेस्कटॉप, अपने खुद के Umbriel के साथ (सोर्स से बिल्ड)"

@@ -66,6 +66,10 @@ msgid "Elegant Roudix shell with a focus on aesthetics"
 msgstr "注重美观的优雅 Roudix shell"
 
 #: roudix-switcher.py
+msgid "Pollen desktop, with its own Umbriel (built from source)"
+msgstr "Pollen 桌面，自带 Umbriel（从源码构建）"
+
+#: roudix-switcher.py
 msgid ""
 "MangoWC only — Discord/Telegram/Element and Spotify live in named "
 "scratchpads (each with its own shortcut) instead of staying tiled on a fixed "

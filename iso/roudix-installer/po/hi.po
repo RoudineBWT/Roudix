@@ -135,6 +135,10 @@ msgid "Caelestia — Quickshell setup"
 msgstr "Caelestia — Quickshell सेटअप"
 
 #: src/roudix_installer/choices.py
+msgid "Pollen — desktop with its own Umbriel"
+msgstr "Pollen — अपने खुद के Umbriel वाला डेस्कटॉप"
+
+#: src/roudix_installer/choices.py
 #, python-brace-format
 msgid "{name} — latest version (flake)"
 msgstr "{name} — नवीनतम संस्करण (flake)"

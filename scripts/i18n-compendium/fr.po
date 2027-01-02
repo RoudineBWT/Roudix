@@ -2053,3 +2053,9 @@ msgstr "Une étoile devient le logo, onde de choc et étincelles"
 
 msgid "✓ personal flake and modules restored to /etc/roudix-user: they apply at the next `rebuild`."
 msgstr "✓ flake et modules personnels restaurés dans /etc/roudix-user : ils s'appliquent au prochain `rebuild`."
+
+msgid "Pollen — desktop with its own Umbriel"
+msgstr "Pollen — bureau avec son propre Umbriel"
+
+msgid "Pollen desktop, with its own Umbriel (built from source)"
+msgstr "Bureau Pollen, avec son propre Umbriel (compilé depuis les sources)"

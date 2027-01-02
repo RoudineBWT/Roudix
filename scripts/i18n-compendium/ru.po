@@ -2495,3 +2495,9 @@ msgstr "Звезда превращается в логотип: ударная 
 
 msgid "✓ personal flake and modules restored to /etc/roudix-user: they apply at the next `rebuild`."
 msgstr "✓ личный flake и модули восстановлены в /etc/roudix-user: они применятся при следующем `rebuild`."
+
+msgid "Pollen — desktop with its own Umbriel"
+msgstr "Pollen — рабочий стол с собственным Umbriel"
+
+msgid "Pollen desktop, with its own Umbriel (built from source)"
+msgstr "Рабочий стол Pollen с собственным Umbriel (собирается из исходного кода)"

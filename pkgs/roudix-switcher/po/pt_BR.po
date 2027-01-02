@@ -68,6 +68,11 @@ msgid "Elegant Roudix shell with a focus on aesthetics"
 msgstr "Shell do Roudix elegante, focado na estética"
 
 #: roudix-switcher.py
+msgid "Pollen desktop, with its own Umbriel (built from source)"
+msgstr ""
+"Desktop Pollen, com seu próprio Umbriel (compilado a partir do código-fonte)"
+
+#: roudix-switcher.py
 msgid ""
 "MangoWC only — Discord/Telegram/Element and Spotify live in named "
 "scratchpads (each with its own shortcut) instead of staying tiled on a fixed "
