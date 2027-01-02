@@ -79,9 +79,9 @@ msgstr ""
 
 #: roudix-transfer-noctalia.py roudix-transfer.py
 msgid ""
-"Puts the files back into your Roudix folder; yours are kept as .pre-restore."
-"bak. For a brand-new PC use the installer instead: it keeps this PC's "
-"hardware."
+"Puts the files back into your Roudix folder; yours are kept as .pre-"
+"restore.bak. For a brand-new PC use the installer instead: it keeps this "
+"PC's hardware."
 msgstr ""
 
 #: roudix-transfer-noctalia.py roudix-transfer.py

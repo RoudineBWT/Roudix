@@ -435,6 +435,10 @@ msgid "Output of the last run of `update`"
 msgstr "Saída da última execução de `update`"
 
 #: roudix_welcome_core.py
+msgid "Press Enter to close…"
+msgstr "Pressione Enter para fechar…"
+
+#: roudix_welcome_core.py
 msgid "UEFI firmware"
 msgstr "Firmware UEFI"
 
@@ -565,15 +569,12 @@ msgstr ""
 
 #: roudix_welcome_core.py
 msgid ""
-"Windows is installed: if it uses BitLocker, have its recovery key ready (aka."
-"ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
+"Windows is installed: if it uses BitLocker, have its recovery key ready "
+"(aka.ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
 msgstr ""
 "O Windows está instalado: se ele usa BitLocker, deixe a chave de recuperação "
 "à mão (aka.ms/myrecoverykey). Alterar as chaves do Secure Boot pode fazer "
 "com que ele peça essa chave."
-
-#~ msgid "Press Enter to close…"
-#~ msgstr "Pressione Enter para fechar…"
 
 #~ msgid "Kernel Switcher"
 #~ msgstr "Seletor de kernel"

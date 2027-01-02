@@ -421,6 +421,10 @@ msgid "Output of the last run of `update`"
 msgstr "上次运行 `update` 的输出"
 
 #: roudix_welcome_core.py
+msgid "Press Enter to close…"
+msgstr "按回车键关闭…"
+
+#: roudix_welcome_core.py
 msgid "UEFI firmware"
 msgstr "UEFI 固件"
 
@@ -536,14 +540,11 @@ msgstr ""
 
 #: roudix_welcome_core.py
 msgid ""
-"Windows is installed: if it uses BitLocker, have its recovery key ready (aka."
-"ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
+"Windows is installed: if it uses BitLocker, have its recovery key ready "
+"(aka.ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
 msgstr ""
 "已安装 Windows:如果它使用 BitLocker,请准备好恢复密钥(aka.ms/myrecoverykey)。"
 "更改 Secure Boot 密钥可能会让它要求输入该密钥。"
-
-#~ msgid "Press Enter to close…"
-#~ msgstr "按回车键关闭…"
 
 #~ msgid "Kernel Switcher"
 #~ msgstr "内核切换器"

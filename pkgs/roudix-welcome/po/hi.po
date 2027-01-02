@@ -427,6 +427,10 @@ msgid "Output of the last run of `update`"
 msgstr "`update` के पिछले रन का आउटपुट"
 
 #: roudix_welcome_core.py
+msgid "Press Enter to close…"
+msgstr "बंद करने के लिए Enter दबाएँ…"
+
+#: roudix_welcome_core.py
 msgid "UEFI firmware"
 msgstr "UEFI फ़र्मवेयर"
 
@@ -547,14 +551,11 @@ msgstr ""
 
 #: roudix_welcome_core.py
 msgid ""
-"Windows is installed: if it uses BitLocker, have its recovery key ready (aka."
-"ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
+"Windows is installed: if it uses BitLocker, have its recovery key ready "
+"(aka.ms/myrecoverykey). Changing the Secure Boot keys can make it ask for it."
 msgstr ""
 "Windows इंस्टॉल है: अगर वह BitLocker इस्तेमाल करता है, तो उसकी रिकवरी कुंजी तैयार रखें "
 "(aka.ms/myrecoverykey)। Secure Boot की कीज़ बदलने पर वह इसे माँग सकता है।"
-
-#~ msgid "Press Enter to close…"
-#~ msgstr "बंद करने के लिए Enter दबाएँ…"
 
 #~ msgid "Kernel Switcher"
 #~ msgstr "कर्नेल स्विचर"
