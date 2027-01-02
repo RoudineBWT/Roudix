@@ -297,10 +297,6 @@
         inherit roudix-ui-host;
       };
       roudixConfig = pkgs.callPackage ./pkgs/roudix-config {};
-      roudix-config-noctalia = pkgs.callPackage ./pkgs/roudix-config/noctalia.nix {
-        inherit roudix-ui-host;
-        roudixConfig = pkgs.callPackage ./pkgs/roudix-config {};
-      };
       roudix-cursor = pkgs.callPackage ./pkgs/roudix-cursor {};
       roudix-icon-theme = roudixIconTheme;
       roudixStore = pkgs.callPackage ./pkgs/roudix-store {
