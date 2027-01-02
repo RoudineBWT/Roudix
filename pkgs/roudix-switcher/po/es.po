@@ -12,6 +12,800 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Desktop"
+msgstr "Escritorio"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Content Creation"
+msgstr "Creación de contenido"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Editor"
+msgstr "Editor"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Browser"
+msgstr "Navegador"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "File Manager"
+msgstr "Gestor de archivos"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Login Shell"
+msgstr "Shell de inicio de sesión"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Chat Client"
+msgstr "Cliente de chat"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Default Apps"
+msgstr "Aplicaciones predeterminadas"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Apps"
+msgstr "Aplicaciones"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Drivers"
+msgstr "Controladores"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "System"
+msgstr "Sistema"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Icon Theme"
+msgstr "Tema de iconos"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Integration"
+msgstr "Integración"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"This GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
+"Xfce (X11) work. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
+"local.nix to choose another desktop."
+msgstr ""
+"Esta GPU ejecuta mal o nada los compositores Wayland, así que solo funcionan "
+"Cinnamon y Xfce (X11). Pon roudix.desktop.forceCinnamonOnLegacyGpu = false "
+"en local.nix para elegir otro escritorio."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Desktop environment"
+msgstr "Entorno de escritorio"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Graphical shell"
+msgstr "Shell gráfico"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Roudix apps style"
+msgstr "Estilo de las aplicaciones de Roudix"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Scratchpad apps"
+msgstr "Apps en scratchpad"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Roudix theme"
+msgstr "Tema Roudix"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Roudix colours for applications. On Cinnamon, also adds the Roudix panel "
+"themes."
+msgstr ""
+"Colores de Roudix para las aplicaciones. En Cinnamon, añade también los "
+"temas de panel Roudix."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Umbriel effects"
+msgstr "Efectos de Umbriel"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Umbriel — disable effects"
+msgstr "Umbriel — desactivar efectos"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Checked = switched off, on top of the effects chosen above. If a game flips "
+"between composition and direct scanout, turn off “Screen” and “Cursor”."
+msgstr ""
+"Marcado = desactivado, además de los efectos elegidos arriba. Si un juego "
+"alterna entre composición y direct scanout, desactiva «Pantalla» y «Cursor»."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Default editor"
+msgstr "Editor por defecto"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Default terminal"
+msgstr "Terminal por defecto"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Login shell"
+msgstr "Shell de inicio de sesión"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"This is your terminal login shell — not the graphical shell under Desktop "
+"(noctalia/dms/caelestia)."
+msgstr ""
+"Este es el shell de inicio de sesión de tu terminal — no el shell gráfico de "
+"Escritorio (noctalia/dms/caelestia)."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "File manager"
+msgstr "Gestor de archivos"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Keyring & portal backend"
+msgstr "Llavero y backend de portal"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Only applies to niri, Hyprland, MangoWC and Umbriel — GNOME and KDE always "
+"keep their own native stack. With KDE, the GNOME apps (text editor, image "
+"viewer, disk utility, default file manager) are swapped for Kate, Gwenview, "
+"Partition Manager and Dolphin; adw-gtk3 stays installed."
+msgstr ""
+"Solo se aplica a niri, Hyprland, MangoWC y Umbriel — GNOME y KDE conservan "
+"siempre su propia pila nativa. Con KDE, las aplicaciones de GNOME (editor de "
+"texto, visor de imágenes, utilidad de discos, gestor de archivos por "
+"defecto) se sustituyen por Kate, Gwenview, Partition Manager y Dolphin; adw-"
+"gtk3 sigue instalado."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Launchers and tools installed for gaming."
+msgstr "Lanzadores y herramientas instalados para jugar."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "MangoHud — default overlay level"
+msgstr "MangoHud — nivel de overlay predeterminado"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "FPS limits (comma-separated)"
+msgstr "Límites de FPS (separados por comas)"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = "
+"unlimited). Labels replace GPU / CPU in the overlay, leave them empty for "
+"the defaults."
+msgstr ""
+"Los límites de FPS se alternan con Shift_L+F1; el primero se aplica al "
+"iniciar (0 = sin límite). Las etiquetas sustituyen a GPU / CPU en el "
+"overlay; déjalas vacías para usar las predeterminadas."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "GPU label"
+msgstr "Etiqueta de GPU"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "CPU label"
+msgstr "Etiqueta de CPU"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "OBS plugins"
+msgstr "Plugins de OBS"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Video editor"
+msgstr "Editor de vídeo"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Pick any number — the first one checked below becomes the default (niri's "
+"MOD+B shortcut)."
+msgstr ""
+"Elige los que quieras — el primero marcado abajo pasa a ser el "
+"predeterminado (atajo MOD+B de niri)."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Browsers"
+msgstr "Navegadores"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Zen channel"
+msgstr "Canal de Zen"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Sine mod loader"
+msgstr "Cargador de mods Sine"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Native Zen mods and Sine mods can't be active at the same time — the list "
+"below always targets whichever is on."
+msgstr ""
+"Los mods nativos de Zen y los de Sine no pueden estar activos a la vez — la "
+"lista de abajo siempre apunta a los que estén activados."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Mods"
+msgstr "Mods"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Zen mods"
+msgstr "Mods de Zen"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Zen tweaks"
+msgstr "Ajustes de Zen"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Zen profile for the tweaks"
+msgstr "Perfil de Zen para los ajustes"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "The profile Roudix manages"
+msgstr "El perfil que gestiona Roudix"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Firefox profile for the tweaks"
+msgstr "Perfil de Firefox para los ajustes"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "None: the Firefox tweaks are written nowhere"
+msgstr "Ninguno: los ajustes de Firefox no se escriben en ningún sitio"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Firefox tweaks"
+msgstr "Ajustes de Firefox"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Which app opens links, folders, text files, images and videos. The file "
+"manager, video player, mail client and torrent client follow the choice made "
+"on their own page."
+msgstr ""
+"Qué aplicación abre los enlaces, las carpetas, los archivos de texto, las "
+"imágenes y los vídeos. El gestor de archivos, el reproductor de vídeo, el "
+"cliente de correo y el cliente de torrents siguen la elección hecha en su "
+"propia página."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Automatic"
+msgstr "Automático"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"The first browser ticked on the Browser page (or Zen if it is the only one)"
+msgstr ""
+"El primer navegador marcado en la página Navegador (o Zen si es el único)"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Browser for links"
+msgstr "Navegador para enlaces"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Text files"
+msgstr "Archivos de texto"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Matrix client"
+msgstr "Cliente Matrix"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Optional apps"
+msgstr "Aplicaciones opcionales"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Fluxer channel"
+msgstr "Canal de Fluxer"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Video player"
+msgstr "Reproductor de vídeo"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Torrent client"
+msgstr "Cliente de torrents"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Music player"
+msgstr "Reproductor de música"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Spicetify theme"
+msgstr "Tema de Spicetify"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Spicetify"
+msgstr "Spicetify"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Mail client"
+msgstr "Cliente de correo"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Password manager"
+msgstr "Gestor de contraseñas"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Office suite"
+msgstr "Suite ofimática"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Office dictionaries"
+msgstr "Diccionarios de la suite ofimática"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Toggles"
+msgstr "Interruptores"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Laptop power backend"
+msgstr "Motor de energía del portátil"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "RGB backend"
+msgstr "Backend RGB"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Update branch"
+msgstr "Rama de actualización"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Update check interval"
+msgstr "Intervalo de comprobación de actualizaciones"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+#, python-brace-format
+msgid ""
+"Your main screen ({res}) looks like {aspect}, but the boot wallpaper is "
+"{current} — pick {aspect} if you changed screens."
+msgstr ""
+"Tu pantalla principal ({res}) es {aspect}, pero el fondo de arranque es "
+"{current} — elige {aspect} si cambiaste de pantalla."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+#, python-brace-format
+msgid "Main screen detected: {res}."
+msgstr "Pantalla principal detectada: {res}."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Could not detect your screen — pick the format closest to your main screen "
+"(the biggest one)."
+msgstr ""
+"No se pudo detectar tu pantalla — elige el formato más cercano a tu pantalla "
+"principal (la más grande)."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Boot wallpaper format (Limine)"
+msgstr "Formato del fondo de arranque (Limine)"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+#, python-brace-format
+msgid ""
+"{count} screens detected: Limine can use the smaller one — pick {res} (your "
+"main screen) to force the menu and its wallpaper to it."
+msgstr ""
+"{count} pantallas detectadas: Limine puede usar la más pequeña — elige {res} "
+"(tu pantalla principal) para forzar el menú y su fondo a esa resolución."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Only useful with several screens of different sizes. If the firmware doesn't "
+"offer the resolution, Limine falls back to another one."
+msgstr ""
+"Solo útil con varias pantallas de distinto tamaño. Si el firmware no ofrece "
+"esa resolución, Limine usa otra."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Limine menu resolution"
+msgstr "Resolución del menú de Limine"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Boot splash (Plymouth)"
+msgstr "Pantalla de arranque (Plymouth)"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Secure Boot and EAC (experimental)"
+msgstr "Secure Boot y EAC (experimental)"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "EAC kernel"
+msgstr "Kernel para EAC"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Create and enroll the sbctl keys before turning Secure Boot on in the "
+"firmware (docs/secure-boot-eac.md). Epic has not confirmed that EAC accepts "
+"this setup yet."
+msgstr ""
+"Crea y registra las claves de sbctl antes de activar Secure Boot en el "
+"firmware (docs/secure-boot-eac.md). Epic aún no ha confirmado que EAC acepte "
+"esta configuración."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Audio (PipeWire)"
+msgstr "Audio (PipeWire)"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "System tuning"
+msgstr "Ajuste del sistema"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Mesa"
+msgstr "Mesa"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Mesa-git source"
+msgstr "Origen de mesa-git"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Nvidia driver source"
+msgstr "Origen del controlador Nvidia"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Nvidia legacy driver branch"
+msgstr "Rama del driver legacy de Nvidia"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"The precompiled Nvidia module only exists for a Chaotic-Nyx kernel on the "
+"stable driver. With any other kernel, the beta driver or the nixpkgs source, "
+"the module is built locally and rebuilds take longer. The kernel itself is "
+"chosen in Roudix Kernel Switcher."
+msgstr ""
+"El módulo Nvidia precompilado solo existe para un kernel Chaotic-Nyx con el "
+"controlador estable. Con cualquier otro kernel, el controlador beta o el "
+"origen nixpkgs, el módulo se compila localmente y las reconstrucciones "
+"tardan más. El kernel se elige en Roudix Kernel Switcher."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Icon themes to install"
+msgstr "Temas de iconos que instalar"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Installed next to the default one so you can switch between them in your "
+"desktop's own settings (GNOME Tweaks, System Settings, nwg-look...) without "
+"a rebuild. The default theme is always installed."
+msgstr ""
+"Se instalan junto al predeterminado para que puedas alternar entre ellos en "
+"los ajustes de tu escritorio (GNOME Tweaks, Preferencias del sistema, nwg-"
+"look...) sin rebuild. El tema predeterminado siempre se instala."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Icon theme"
+msgstr "Tema de iconos"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+#, python-brace-format
+msgid ""
+"{len} additional theme(s) detected on the system (a package you added by "
+"hand, or dropped into ~/.icons)."
+msgstr ""
+"{len} tema(s) adicional(es) detectado(s) en el sistema (un paquete añadido a "
+"mano, o colocado en ~/.icons)."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Only applies to niri, Hyprland, MangoWC and Umbriel — GNOME and KDE keep "
+"their own native icon picker. With Tela, the first recolor happens on the "
+"next Noctalia theme/accent change."
+msgstr ""
+"Solo se aplica a niri, Hyprland, MangoWC y Umbriel — GNOME y KDE conservan "
+"su propio selector de iconos nativo. Con Tela, el primer recoloreado se "
+"produce en el siguiente cambio de tema/acento de Noctalia."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then "
+"only installs fastfetch."
+msgstr ""
+"Desactívalo para conservar tu propio ~/.config/fastfetch/config.jsonc: "
+"Roudix solo instalará fastfetch."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Layout preset"
+msgstr "Preset de disposición"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Install age"
+msgstr "Antigüedad de instalación"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Footer"
+msgstr "Pie de página"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Footer text"
+msgstr "Texto del pie"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Your own text on the last line of fastfetch. Leave it empty for a blank line."
+msgstr ""
+"Tu propio texto en la última línea de fastfetch. Déjalo vacío para una línea "
+"en blanco."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Logo type"
+msgstr "Tipo de logo"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Logo effects"
+msgstr "Efectos del logo"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "ASCII logo"
+msgstr "Logo ASCII"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "PNG logo"
+msgstr "Logo PNG"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Image protocol"
+msgstr "Protocolo de imagen"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Settings template"
+msgstr "Plantilla de ajustes"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Who manages the config"
+msgstr "Quién gestiona la configuración"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Screen for the widgets"
+msgstr "Pantalla para los widgets"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Appearance"
+msgstr "Apariencia"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "On"
+msgstr "Activado"
+
+#: roudix-switcher-noctalia.py
+msgid "Template"
+msgstr "Plantilla"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Off"
+msgstr "Desactivado"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Noctalia corner radius"
+msgstr "Radio de esquinas de Noctalia"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "System monitor in the bar"
+msgstr "Monitor del sistema en la barra"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Keep when the template changes"
+msgstr "Conservar cuando cambie la plantilla"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Theme and wallpapers are not part of the template: change them live in "
+"Noctalia's Settings, no rebuild needed, and a rebuild never overwrites them."
+msgstr ""
+"El tema y los fondos de pantalla no forman parte de la plantilla: cámbialos "
+"al momento en los Ajustes de Noctalia, sin rebuild, y un rebuild nunca los "
+"sobrescribe."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Your own template"
+msgstr "Tu propia plantilla"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Saves the current Noctalia setup (without theme and wallpaper) to a folder "
+"git ignores."
+msgstr ""
+"Guarda la configuración actual de Noctalia (sin tema ni fondo de pantalla) "
+"en una carpeta que git ignora."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Name"
+msgstr "Nombre"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Save"
+msgstr "Guardar"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Copy"
+msgstr "Copiar"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Copy the selected template instead"
+msgstr "Copiar en su lugar la plantilla seleccionada"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "To edit its files, under the name above"
+msgstr "Para editar sus archivos, con el nombre de arriba"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Manage your templates"
+msgstr "Gestionar tus plantillas"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Rename"
+msgstr "Renombrar"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Remove"
+msgstr "Eliminar"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Remove template?"
+msgstr "¿Eliminar plantilla?"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Rename template"
+msgstr "Renombrar plantilla"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Search options…"
+msgstr "Buscar opciones…"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Rebuild in progress"
+msgstr "Reconstrucción en curso"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Apply & Rebuild"
+msgstr "Aplicar y reconstruir"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "disabled"
+msgstr "desactivado"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "enabled"
+msgstr "activado"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "none"
+msgstr "ninguno"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "No changes to apply"
+msgstr "No hay cambios que aplicar"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Changing the desktop is applied at the next boot only: the new generation is "
+"prepared now, nothing changes until you restart."
+msgstr ""
+"El cambio de escritorio solo se aplica en el próximo arranque: la nueva "
+"generación se prepara ahora y nada cambia hasta que reinicies."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"Apply now switches your running session immediately (a few things, like the "
+"desktop/shell, only fully take effect after you log out). Apply at next boot "
+"just prepares the new generation — nothing changes until you restart."
+msgstr ""
+"«Aplicar ahora» cambia inmediatamente tu sesión en ejecución (algunas cosas, "
+"como el escritorio o el shell, solo surten efecto del todo tras cerrar la "
+"sesión). «Aplicar en el próximo arranque» solo prepara la nueva generación — "
+"no cambia nada hasta que reinicies."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Apply at Next Boot"
+msgstr "Aplicar en el próximo arranque"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Apply Now"
+msgstr "Aplicar ahora"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Apply changes?"
+msgstr "¿Aplicar los cambios?"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+#, python-brace-format
+msgid ""
+"<span color='red'>Error writing {name} config: {markup_escape_text}</span>"
+msgstr ""
+"<span color='red'>Error al escribir la configuración de {name}: "
+"{markup_escape_text}</span>"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+#, python-brace-format
+msgid "Switching to branch {new_branch}…"
+msgstr "Cambiando a la rama {new_branch}…"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+#, python-brace-format
+msgid "✗ Could not switch to {new_branch}: {msg}"
+msgstr "✗ No se pudo cambiar a {new_branch}: {msg}"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+#, python-brace-format
+msgid "✓ Repository on branch {new_branch}."
+msgstr "✓ Repositorio en la rama {new_branch}."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+#, python-brace-format
+msgid "⚠ Branch not written to local.nix: {res}"
+msgstr "⚠ Rama no escrita en local.nix: {res}"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Running"
+msgstr "En ejecución"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+#, python-brace-format
+msgid "✗ Unexpected error: {e}"
+msgstr "✗ Error inesperado: {e}"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "✓ Rebuild completed and applied to your running session."
+msgstr "✓ Reconstrucción completada y aplicada a tu sesión en ejecución."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "✓ Rebuild completed successfully. Reboot to apply changes."
+msgstr ""
+"✓ Reconstrucción completada correctamente. Reinicia para aplicar los cambios."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+#, python-brace-format
+msgid "✗ Rebuild failed (exit code {returncode})."
+msgstr "✗ Falló la reconstrucción (código de salida {returncode})."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Restart now?"
+msgstr "¿Reiniciar ahora?"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid ""
+"The new generation is ready. Restart now to apply your changes, or later — "
+"nothing changes until you restart."
+msgstr ""
+"La nueva generación está lista. Reinicia ahora para aplicar los cambios, o "
+"hazlo más tarde: nada cambia hasta que reinicies."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Later"
+msgstr "Más tarde"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Restart Now"
+msgstr "Reiniciar ahora"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Roudix — Customizer"
+msgstr "Roudix — Personalizador"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Rebuild failed"
+msgstr "Falló la reconstrucción"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Rebuild finished"
+msgstr "Reconstrucción terminada"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Open the app to see the log."
+msgstr "Abre la aplicación para ver el registro."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Discard unapplied changes?"
+msgstr "¿Descartar los cambios sin aplicar?"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "You changed some options but haven't applied them yet."
+msgstr "Has cambiado algunas opciones, pero aún no las has aplicado."
+
 #: roudix-switcher.py
 msgid "Scrollable tiling Wayland compositor"
 msgstr "Compositor Wayland de mosaico con desplazamiento"
@@ -373,10 +1167,6 @@ msgstr "Dev — últimos cambios, la menos estable"
 #, python-brace-format
 msgid "matches your main screen ({res})"
 msgstr "coincide con tu pantalla principal ({res})"
-
-#: roudix-switcher.py
-msgid "Automatic"
-msgstr "Automático"
 
 #: roudix-switcher.py
 msgid "Limine decides"
@@ -1219,10 +2009,6 @@ msgid "No template, only your own roudix.noctalia.settings"
 msgstr "Sin plantilla, solo tu propio roudix.noctalia.settings"
 
 #: roudix-switcher.py
-msgid "Settings template"
-msgstr "Plantilla de ajustes"
-
-#: roudix-switcher.py
 msgid "Your own template (modules/home/noctalia-templates)"
 msgstr "Tu propia plantilla (modules/home/noctalia-templates)"
 
@@ -1549,18 +2335,6 @@ msgid "Square"
 msgstr "Cuadrado"
 
 #: roudix-switcher.py
-msgid "Off"
-msgstr "Desactivado"
-
-#: roudix-switcher.py
-msgid "On"
-msgstr "Activado"
-
-#: roudix-switcher.py
-msgid "Roudix — Customizer"
-msgstr "Roudix — Personalizador"
-
-#: roudix-switcher.py
 msgid ""
 "<b>Customize your Roudix</b>\n"
 "<span size='small'>Pick your desktop, shell and tweaks below.\n"
@@ -1577,196 +2351,12 @@ msgid "Search options (Ctrl+F)"
 msgstr "Buscar opciones (Ctrl+F)"
 
 #: roudix-switcher.py
-msgid "Search options…"
-msgstr "Buscar opciones…"
-
-#: roudix-switcher.py
-msgid "Desktop"
-msgstr "Escritorio"
-
-#: roudix-switcher.py
-msgid "Content Creation"
-msgstr "Creación de contenido"
-
-#: roudix-switcher.py
-msgid "Editor"
-msgstr "Editor"
-
-#: roudix-switcher.py
-msgid "Browser"
-msgstr "Navegador"
-
-#: roudix-switcher.py
-msgid "Login Shell"
-msgstr "Shell de inicio de sesión"
-
-#: roudix-switcher.py
-msgid "File Manager"
-msgstr "Gestor de archivos"
-
-#: roudix-switcher.py
-msgid "Default Apps"
-msgstr "Aplicaciones predeterminadas"
-
-#: roudix-switcher.py
-msgid "Chat Client"
-msgstr "Cliente de chat"
-
-#: roudix-switcher.py
-msgid "Apps"
-msgstr "Aplicaciones"
-
-#: roudix-switcher.py
-msgid "Drivers"
-msgstr "Controladores"
-
-#: roudix-switcher.py
-msgid "System"
-msgstr "Sistema"
-
-#: roudix-switcher.py
-msgid "Integration"
-msgstr "Integración"
-
-#: roudix-switcher.py
-msgid "Icon Theme"
-msgstr "Tema de iconos"
-
-#: roudix-switcher.py
-msgid "Desktop environment"
-msgstr "Entorno de escritorio"
-
-#: roudix-switcher.py
-msgid ""
-"This GPU runs Wayland compositors poorly or not at all, so only Cinnamon and "
-"Xfce (X11) work. Set roudix.desktop.forceCinnamonOnLegacyGpu = false in "
-"local.nix to choose another desktop."
-msgstr ""
-"Esta GPU ejecuta mal o nada los compositores Wayland, así que solo funcionan "
-"Cinnamon y Xfce (X11). Pon roudix.desktop.forceCinnamonOnLegacyGpu = false "
-"en local.nix para elegir otro escritorio."
-
-#: roudix-switcher.py
-msgid "Graphical shell"
-msgstr "Shell gráfico"
-
-#: roudix-switcher.py
-msgid "Roudix apps style"
-msgstr "Estilo de las aplicaciones de Roudix"
-
-#: roudix-switcher.py
-msgid "Scratchpad apps"
-msgstr "Apps en scratchpad"
-
-#: roudix-switcher.py
-msgid "Roudix theme"
-msgstr "Tema Roudix"
-
-#: roudix-switcher.py
-msgid ""
-"Roudix colours for applications. On Cinnamon, also adds the Roudix panel "
-"themes."
-msgstr ""
-"Colores de Roudix para las aplicaciones. En Cinnamon, añade también los "
-"temas de panel Roudix."
-
-#: roudix-switcher.py
-msgid "Umbriel effects"
-msgstr "Efectos de Umbriel"
-
-#: roudix-switcher.py
-msgid "Umbriel — disable effects"
-msgstr "Umbriel — desactivar efectos"
-
-#: roudix-switcher.py
-msgid ""
-"Checked = switched off, on top of the effects chosen above. If a game flips "
-"between composition and direct scanout, turn off “Screen” and “Cursor”."
-msgstr ""
-"Marcado = desactivado, además de los efectos elegidos arriba. Si un juego "
-"alterna entre composición y direct scanout, desactiva «Pantalla» y «Cursor»."
-
-#: roudix-switcher.py
 msgid "Versions"
 msgstr "Versiones"
 
 #: roudix-switcher.py
-msgid "Launchers and tools installed for gaming."
-msgstr "Lanzadores y herramientas instalados para jugar."
-
-#: roudix-switcher.py
-msgid "MangoHud — default overlay level"
-msgstr "MangoHud — nivel de overlay predeterminado"
-
-#: roudix-switcher.py
 msgid "MangoHud — FPS limits and labels"
 msgstr "MangoHud — límites de FPS y etiquetas"
-
-#: roudix-switcher.py
-msgid ""
-"FPS limits cycle with Shift_L+F1; the first one applies at launch (0 = "
-"unlimited). Labels replace GPU / CPU in the overlay, leave them empty for "
-"the defaults."
-msgstr ""
-"Los límites de FPS se alternan con Shift_L+F1; el primero se aplica al "
-"iniciar (0 = sin límite). Las etiquetas sustituyen a GPU / CPU en el "
-"overlay; déjalas vacías para usar las predeterminadas."
-
-#: roudix-switcher.py
-msgid "FPS limits (comma-separated)"
-msgstr "Límites de FPS (separados por comas)"
-
-#: roudix-switcher.py
-msgid "GPU label"
-msgstr "Etiqueta de GPU"
-
-#: roudix-switcher.py
-msgid "CPU label"
-msgstr "Etiqueta de CPU"
-
-#: roudix-switcher.py
-msgid "OBS plugins"
-msgstr "Plugins de OBS"
-
-#: roudix-switcher.py
-msgid "Video editor"
-msgstr "Editor de vídeo"
-
-#: roudix-switcher.py
-msgid "Default editor"
-msgstr "Editor por defecto"
-
-#: roudix-switcher.py
-msgid "Default terminal"
-msgstr "Terminal por defecto"
-
-#: roudix-switcher.py
-msgid ""
-"Pick any number — the first one checked below becomes the default (niri's "
-"MOD+B shortcut)."
-msgstr ""
-"Elige los que quieras — el primero marcado abajo pasa a ser el "
-"predeterminado (atajo MOD+B de niri)."
-
-#: roudix-switcher.py
-msgid "Zen channel"
-msgstr "Canal de Zen"
-
-#: roudix-switcher.py
-msgid "Sine mod loader"
-msgstr "Cargador de mods Sine"
-
-#: roudix-switcher.py
-msgid ""
-"Native Zen mods and Sine mods can't be active at the same time — the list "
-"below always targets whichever is on."
-msgstr ""
-"Los mods nativos de Zen y los de Sine no pueden estar activos a la vez — la "
-"lista de abajo siempre apunta a los que estén activados."
-
-#: roudix-switcher.py
-msgid "Mods"
-msgstr "Mods"
 
 #: roudix-switcher.py
 msgid "No mods listed yet — add your mod IDs to ZEN_MODS in the script."
@@ -1775,329 +2365,12 @@ msgstr ""
 "script."
 
 #: roudix-switcher.py
-msgid "Zen tweaks"
-msgstr "Ajustes de Zen"
-
-#: roudix-switcher.py
-msgid "Zen profile for the tweaks"
-msgstr "Perfil de Zen para los ajustes"
-
-#: roudix-switcher.py
-msgid "The profile Roudix manages"
-msgstr "El perfil que gestiona Roudix"
-
-#: roudix-switcher.py
-msgid "Firefox tweaks"
-msgstr "Ajustes de Firefox"
-
-#: roudix-switcher.py
-msgid "Firefox profile for the tweaks"
-msgstr "Perfil de Firefox para los ajustes"
-
-#: roudix-switcher.py
-msgid "None: the Firefox tweaks are written nowhere"
-msgstr "Ninguno: los ajustes de Firefox no se escriben en ningún sitio"
-
-#: roudix-switcher.py
-msgid "Login shell"
-msgstr "Shell de inicio de sesión"
-
-#: roudix-switcher.py
-msgid ""
-"This is your terminal login shell — not the graphical shell under Desktop "
-"(noctalia/dms/caelestia)."
-msgstr ""
-"Este es el shell de inicio de sesión de tu terminal — no el shell gráfico de "
-"Escritorio (noctalia/dms/caelestia)."
-
-#: roudix-switcher.py
-msgid "File manager"
-msgstr "Gestor de archivos"
-
-#: roudix-switcher.py
-msgid ""
-"Which app opens links, folders, text files, images and videos. The file "
-"manager, video player, mail client and torrent client follow the choice made "
-"on their own page."
-msgstr ""
-"Qué aplicación abre los enlaces, las carpetas, los archivos de texto, las "
-"imágenes y los vídeos. El gestor de archivos, el reproductor de vídeo, el "
-"cliente de correo y el cliente de torrents siguen la elección hecha en su "
-"propia página."
-
-#: roudix-switcher.py
-msgid "Browser for links"
-msgstr "Navegador para enlaces"
-
-#: roudix-switcher.py
-msgid "Text files"
-msgstr "Archivos de texto"
-
-#: roudix-switcher.py
-msgid "Matrix client"
-msgstr "Cliente Matrix"
-
-#: roudix-switcher.py
-msgid "Optional apps"
-msgstr "Aplicaciones opcionales"
-
-#: roudix-switcher.py
-msgid "Fluxer channel"
-msgstr "Canal de Fluxer"
-
-#: roudix-switcher.py
-msgid "Video player"
-msgstr "Reproductor de vídeo"
-
-#: roudix-switcher.py
-msgid "Torrent client"
-msgstr "Cliente de torrents"
-
-#: roudix-switcher.py
-msgid "Music player"
-msgstr "Reproductor de música"
-
-#: roudix-switcher.py
-msgid "Spicetify theme"
-msgstr "Tema de Spicetify"
-
-#: roudix-switcher.py
-msgid "Spicetify"
-msgstr "Spicetify"
-
-#: roudix-switcher.py
-msgid "Mail client"
-msgstr "Cliente de correo"
-
-#: roudix-switcher.py
-msgid "Password manager"
-msgstr "Gestor de contraseñas"
-
-#: roudix-switcher.py
-msgid "Office suite"
-msgstr "Suite ofimática"
-
-#: roudix-switcher.py
-msgid "Office dictionaries"
-msgstr "Diccionarios de la suite ofimática"
-
-#: roudix-switcher.py
-msgid "Toggles"
-msgstr "Interruptores"
-
-#: roudix-switcher.py
-msgid "Laptop power backend"
-msgstr "Motor de energía del portátil"
-
-#: roudix-switcher.py
-msgid "RGB backend"
-msgstr "Backend RGB"
-
-#: roudix-switcher.py
-msgid "Update branch"
-msgstr "Rama de actualización"
-
-#: roudix-switcher.py
-msgid "Update check interval"
-msgstr "Intervalo de comprobación de actualizaciones"
-
-#: roudix-switcher.py
-msgid "Boot wallpaper format (Limine)"
-msgstr "Formato del fondo de arranque (Limine)"
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid ""
-"Your main screen ({res}) looks like {aspect}, but the boot wallpaper is "
-"{current} — pick {aspect} if you changed screens."
-msgstr ""
-"Tu pantalla principal ({res}) es {aspect}, pero el fondo de arranque es "
-"{current} — elige {aspect} si cambiaste de pantalla."
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid "Main screen detected: {res}."
-msgstr "Pantalla principal detectada: {res}."
-
-#: roudix-switcher.py
-msgid ""
-"Could not detect your screen — pick the format closest to your main screen "
-"(the biggest one)."
-msgstr ""
-"No se pudo detectar tu pantalla — elige el formato más cercano a tu pantalla "
-"principal (la más grande)."
-
-#: roudix-switcher.py
-msgid "Limine menu resolution"
-msgstr "Resolución del menú de Limine"
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid ""
-"{count} screens detected: Limine can use the smaller one — pick {res} (your "
-"main screen) to force the menu and its wallpaper to it."
-msgstr ""
-"{count} pantallas detectadas: Limine puede usar la más pequeña — elige {res} "
-"(tu pantalla principal) para forzar el menú y su fondo a esa resolución."
-
-#: roudix-switcher.py
-msgid ""
-"Only useful with several screens of different sizes. If the firmware doesn't "
-"offer the resolution, Limine falls back to another one."
-msgstr ""
-"Solo útil con varias pantallas de distinto tamaño. Si el firmware no ofrece "
-"esa resolución, Limine usa otra."
-
-#: roudix-switcher.py
-msgid "Boot splash (Plymouth)"
-msgstr "Pantalla de arranque (Plymouth)"
-
-#: roudix-switcher.py
-msgid "Secure Boot and EAC (experimental)"
-msgstr "Secure Boot y EAC (experimental)"
-
-#: roudix-switcher.py
-msgid "EAC kernel"
-msgstr "Kernel para EAC"
-
-#: roudix-switcher.py
-msgid ""
-"Create and enroll the sbctl keys before turning Secure Boot on in the "
-"firmware (docs/secure-boot-eac.md). Epic has not confirmed that EAC accepts "
-"this setup yet."
-msgstr ""
-"Crea y registra las claves de sbctl antes de activar Secure Boot en el "
-"firmware (docs/secure-boot-eac.md). Epic aún no ha confirmado que EAC acepte "
-"esta configuración."
-
-#: roudix-switcher.py
-msgid "Audio (PipeWire)"
-msgstr "Audio (PipeWire)"
-
-#: roudix-switcher.py
-msgid "System tuning"
-msgstr "Ajuste del sistema"
-
-#: roudix-switcher.py
-msgid "Mesa"
-msgstr "Mesa"
-
-#: roudix-switcher.py
-msgid "Mesa-git source"
-msgstr "Origen de mesa-git"
-
-#: roudix-switcher.py
 msgid "Nvidia"
 msgstr "Nvidia"
 
 #: roudix-switcher.py
-msgid "Nvidia driver source"
-msgstr "Origen del controlador Nvidia"
-
-#: roudix-switcher.py
-msgid "Nvidia legacy driver branch"
-msgstr "Rama del driver legacy de Nvidia"
-
-#: roudix-switcher.py
-msgid ""
-"The precompiled Nvidia module only exists for a Chaotic-Nyx kernel on the "
-"stable driver. With any other kernel, the beta driver or the nixpkgs source, "
-"the module is built locally and rebuilds take longer. The kernel itself is "
-"chosen in Roudix Kernel Switcher."
-msgstr ""
-"El módulo Nvidia precompilado solo existe para un kernel Chaotic-Nyx con el "
-"controlador estable. Con cualquier otro kernel, el controlador beta o el "
-"origen nixpkgs, el módulo se compila localmente y las reconstrucciones "
-"tardan más. El kernel se elige en Roudix Kernel Switcher."
-
-#: roudix-switcher.py
-msgid "Keyring & portal backend"
-msgstr "Llavero y backend de portal"
-
-#: roudix-switcher.py
-msgid ""
-"Only applies to niri, Hyprland, MangoWC and Umbriel — GNOME and KDE always "
-"keep their own native stack. With KDE, the GNOME apps (text editor, image "
-"viewer, disk utility, default file manager) are swapped for Kate, Gwenview, "
-"Partition Manager and Dolphin; adw-gtk3 stays installed."
-msgstr ""
-"Solo se aplica a niri, Hyprland, MangoWC y Umbriel — GNOME y KDE conservan "
-"siempre su propia pila nativa. Con KDE, las aplicaciones de GNOME (editor de "
-"texto, visor de imágenes, utilidad de discos, gestor de archivos por "
-"defecto) se sustituyen por Kate, Gwenview, Partition Manager y Dolphin; adw-"
-"gtk3 sigue instalado."
-
-#: roudix-switcher.py
-msgid "Icon themes to install"
-msgstr "Temas de iconos que instalar"
-
-#: roudix-switcher.py
-msgid ""
-"Installed next to the default one so you can switch between them in your "
-"desktop's own settings (GNOME Tweaks, System Settings, nwg-look...) without "
-"a rebuild. The default theme is always installed."
-msgstr ""
-"Se instalan junto al predeterminado para que puedas alternar entre ellos en "
-"los ajustes de tu escritorio (GNOME Tweaks, Preferencias del sistema, nwg-"
-"look...) sin rebuild. El tema predeterminado siempre se instala."
-
-#: roudix-switcher.py
-msgid "Icon theme"
-msgstr "Tema de iconos"
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid ""
-"{len} additional theme(s) detected on the system (a package you added by "
-"hand, or dropped into ~/.icons)."
-msgstr ""
-"{len} tema(s) adicional(es) detectado(s) en el sistema (un paquete añadido a "
-"mano, o colocado en ~/.icons)."
-
-#: roudix-switcher.py
-msgid ""
-"Only applies to niri, Hyprland, MangoWC and Umbriel — GNOME and KDE keep "
-"their own native icon picker. With Tela, the first recolor happens on the "
-"next Noctalia theme/accent change."
-msgstr ""
-"Solo se aplica a niri, Hyprland, MangoWC y Umbriel — GNOME y KDE conservan "
-"su propio selector de iconos nativo. Con Tela, el primer recoloreado se "
-"produce en el siguiente cambio de tema/acento de Noctalia."
-
-#: roudix-switcher.py
 msgid "Fastfetch"
 msgstr "Fastfetch"
-
-#: roudix-switcher.py
-msgid ""
-"Turn it off to keep your own ~/.config/fastfetch/config.jsonc: Roudix then "
-"only installs fastfetch."
-msgstr ""
-"Desactívalo para conservar tu propio ~/.config/fastfetch/config.jsonc: "
-"Roudix solo instalará fastfetch."
-
-#: roudix-switcher.py
-msgid "Layout preset"
-msgstr "Preset de disposición"
-
-#: roudix-switcher.py
-msgid "Install age"
-msgstr "Antigüedad de instalación"
-
-#: roudix-switcher.py
-msgid "Footer"
-msgstr "Pie de página"
-
-#: roudix-switcher.py
-msgid "Footer text"
-msgstr "Texto del pie"
-
-#: roudix-switcher.py
-msgid ""
-"Your own text on the last line of fastfetch. Leave it empty for a blank line."
-msgstr ""
-"Tu propio texto en la última línea de fastfetch. Déjalo vacío para una línea "
-"en blanco."
 
 #: roudix-switcher.py
 msgid "Text"
@@ -2108,93 +2381,8 @@ msgid "Reset to default text"
 msgstr "Restablecer el texto predeterminado"
 
 #: roudix-switcher.py
-msgid "Logo type"
-msgstr "Tipo de logo"
-
-#: roudix-switcher.py
-msgid "Logo effects"
-msgstr "Efectos del logo"
-
-#: roudix-switcher.py
-msgid "ASCII logo"
-msgstr "Logo ASCII"
-
-#: roudix-switcher.py
-msgid "PNG logo"
-msgstr "Logo PNG"
-
-#: roudix-switcher.py
-msgid "Image protocol"
-msgstr "Protocolo de imagen"
-
-#: roudix-switcher.py
-msgid "Who manages the config"
-msgstr "Quién gestiona la configuración"
-
-#: roudix-switcher.py
-msgid "Screen for the widgets"
-msgstr "Pantalla para los widgets"
-
-#: roudix-switcher.py
-msgid "Appearance"
-msgstr "Apariencia"
-
-#: roudix-switcher.py
 msgid "Features"
 msgstr "Funciones"
-
-#: roudix-switcher.py
-msgid "System monitor in the bar"
-msgstr "Monitor del sistema en la barra"
-
-#: roudix-switcher.py
-msgid "Your own template"
-msgstr "Tu propia plantilla"
-
-#: roudix-switcher.py
-msgid ""
-"Saves the current Noctalia setup (without theme and wallpaper) to a folder "
-"git ignores."
-msgstr ""
-"Guarda la configuración actual de Noctalia (sin tema ni fondo de pantalla) "
-"en una carpeta que git ignora."
-
-#: roudix-switcher.py
-msgid "Name"
-msgstr "Nombre"
-
-#: roudix-switcher.py
-msgid "Save"
-msgstr "Guardar"
-
-#: roudix-switcher.py
-msgid "Copy the selected template instead"
-msgstr "Copiar en su lugar la plantilla seleccionada"
-
-#: roudix-switcher.py
-msgid "To edit its files, under the name above"
-msgstr "Para editar sus archivos, con el nombre de arriba"
-
-#: roudix-switcher.py
-msgid "Copy"
-msgstr "Copiar"
-
-#: roudix-switcher.py
-msgid "Manage your templates"
-msgstr "Gestionar tus plantillas"
-
-#: roudix-switcher.py
-msgid "Keep when the template changes"
-msgstr "Conservar cuando cambie la plantilla"
-
-#: roudix-switcher.py
-msgid ""
-"Theme and wallpapers are not part of the template: change them live in "
-"Noctalia's Settings, no rebuild needed, and a rebuild never overwrites them."
-msgstr ""
-"El tema y los fondos de pantalla no forman parte de la plantilla: cámbialos "
-"al momento en los Ajustes de Noctalia, sin rebuild, y un rebuild nunca los "
-"sobrescribe."
 
 #: roudix-switcher.py
 msgid "Default browser"
@@ -2239,10 +2427,6 @@ msgstr "Gestión de la configuración de Noctalia"
 #: roudix-switcher.py
 msgid "Noctalia widgets screen"
 msgstr "Pantalla de widgets de Noctalia"
-
-#: roudix-switcher.py
-msgid "Noctalia corner radius"
-msgstr "Radio de esquinas de Noctalia"
 
 #: roudix-switcher.py
 msgid "Fastfetch layout preset"
@@ -2301,10 +2485,6 @@ msgid "Copy log"
 msgstr "Copiar registro"
 
 #: roudix-switcher.py
-msgid "Apply & Rebuild"
-msgstr "Aplicar y reconstruir"
-
-#: roudix-switcher.py
 msgid "Exit"
 msgstr "Salir"
 
@@ -2325,10 +2505,6 @@ msgid "Try a different word."
 msgstr "Prueba con otra palabra."
 
 #: roudix-switcher.py
-msgid "Rebuild in progress"
-msgstr "Reconstrucción en curso"
-
-#: roudix-switcher.py
 msgid ""
 "Closing this window now may interrupt the rebuild. It's safer to wait until "
 "it finishes."
@@ -2345,14 +2521,6 @@ msgid "Close Anyway"
 msgstr "Cerrar de todos modos"
 
 #: roudix-switcher.py
-msgid "Discard unapplied changes?"
-msgstr "¿Descartar los cambios sin aplicar?"
-
-#: roudix-switcher.py
-msgid "You changed some options but haven't applied them yet."
-msgstr "Has cambiado algunas opciones, pero aún no las has aplicado."
-
-#: roudix-switcher.py
 msgid "Keep Editing"
 msgstr "Seguir editando"
 
@@ -2365,24 +2533,12 @@ msgid "Apply…"
 msgstr "Aplicar…"
 
 #: roudix-switcher.py
-msgid "Rebuild finished"
-msgstr "Reconstrucción terminada"
-
-#: roudix-switcher.py
 msgid "Restart to apply your changes."
 msgstr "Reinicia para aplicar tus cambios."
 
 #: roudix-switcher.py
 msgid "Your changes are applied."
 msgstr "Tus cambios se han aplicado."
-
-#: roudix-switcher.py
-msgid "Rebuild failed"
-msgstr "Falló la reconstrucción"
-
-#: roudix-switcher.py
-msgid "Open the app to see the log."
-msgstr "Abre la aplicación para ver el registro."
 
 #: roudix-switcher.py
 msgid "Gaming disabled"
@@ -2392,48 +2548,6 @@ msgstr "Gaming desactivado"
 #, python-brace-format
 msgid "{enabled}/{len} gaming apps enabled"
 msgstr "{enabled}/{len} aplicaciones de gaming activadas"
-
-#: roudix-switcher.py
-msgid "Rename"
-msgstr "Renombrar"
-
-#: roudix-switcher.py
-msgid "Remove"
-msgstr "Eliminar"
-
-#: roudix-switcher.py
-msgid "Cancel"
-msgstr "Cancelar"
-
-#: roudix-switcher.py
-msgid "Rename template"
-msgstr "Renombrar plantilla"
-
-#: roudix-switcher.py
-msgid "Remove template?"
-msgstr "¿Eliminar plantilla?"
-
-#: roudix-switcher.py
-msgid ""
-"The first browser ticked on the Browser page (or Zen if it is the only one)"
-msgstr ""
-"El primer navegador marcado en la página Navegador (o Zen si es el único)"
-
-#: roudix-switcher.py
-msgid "No changes to apply"
-msgstr "No hay cambios que aplicar"
-
-#: roudix-switcher.py
-msgid "enabled"
-msgstr "activado"
-
-#: roudix-switcher.py
-msgid "disabled"
-msgstr "desactivado"
-
-#: roudix-switcher.py
-msgid "none"
-msgstr "ninguno"
 
 #: roudix-switcher.py
 msgid "Shell"
@@ -2448,51 +2562,12 @@ msgid "Terminal"
 msgstr "Terminal"
 
 #: roudix-switcher.py
-msgid "Browsers"
-msgstr "Navegadores"
-
-#: roudix-switcher.py
-msgid "Zen mods"
-msgstr "Mods de Zen"
-
-#: roudix-switcher.py
 msgid "latest version (flake)"
 msgstr "última versión (flake)"
 
 #: roudix-switcher.py
 msgid "nixpkgs version"
 msgstr "versión de nixpkgs"
-
-#: roudix-switcher.py
-msgid "Apply changes?"
-msgstr "¿Aplicar los cambios?"
-
-#: roudix-switcher.py
-msgid ""
-"Changing the desktop is applied at the next boot only: the new generation is "
-"prepared now, nothing changes until you restart."
-msgstr ""
-"El cambio de escritorio solo se aplica en el próximo arranque: la nueva "
-"generación se prepara ahora y nada cambia hasta que reinicies."
-
-#: roudix-switcher.py
-msgid ""
-"Apply now switches your running session immediately (a few things, like the "
-"desktop/shell, only fully take effect after you log out). Apply at next boot "
-"just prepares the new generation — nothing changes until you restart."
-msgstr ""
-"«Aplicar ahora» cambia inmediatamente tu sesión en ejecución (algunas cosas, "
-"como el escritorio o el shell, solo surten efecto del todo tras cerrar la "
-"sesión). «Aplicar en el próximo arranque» solo prepara la nueva generación — "
-"no cambia nada hasta que reinicies."
-
-#: roudix-switcher.py
-msgid "Apply at Next Boot"
-msgstr "Aplicar en el próximo arranque"
-
-#: roudix-switcher.py
-msgid "Apply Now"
-msgstr "Aplicar ahora"
 
 #: roudix-switcher.py
 #, python-brace-format
@@ -2710,14 +2785,6 @@ msgstr ""
 #: roudix-switcher.py
 #, python-brace-format
 msgid ""
-"<span color='red'>Error writing {name} config: {markup_escape_text}</span>"
-msgstr ""
-"<span color='red'>Error al escribir la configuración de {name}: "
-"{markup_escape_text}</span>"
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid ""
 "<span color='red'>Error writing Content Creation config: {markup_escape_text}"
 "</span>"
 msgstr ""
@@ -2742,47 +2809,13 @@ msgid "No issues currently reported."
 msgstr "No hay incidencias reportadas actualmente."
 
 #: roudix-switcher.py
-msgid "Restart now?"
-msgstr "¿Reiniciar ahora?"
-
-#: roudix-switcher.py
-msgid ""
-"The new generation is ready. Restart now to apply your changes, or later — "
-"nothing changes until you restart."
-msgstr ""
-"La nueva generación está lista. Reinicia ahora para aplicar los cambios, o "
-"hazlo más tarde: nada cambia hasta que reinicies."
-
-#: roudix-switcher.py
-msgid "Later"
-msgstr "Más tarde"
-
-#: roudix-switcher.py
-msgid "Restart Now"
-msgstr "Reiniciar ahora"
-
-#: roudix-switcher.py
 #, python-brace-format
 msgid "<span color='red'>✗ Unexpected error: {markup_escape_text}</span>"
 msgstr "<span color='red'>✗ Error inesperado: {markup_escape_text}</span>"
 
 #: roudix-switcher.py
-msgid "Running"
-msgstr "En ejecución"
-
-#: roudix-switcher.py
 msgid "Checking repositories..."
 msgstr "Comprobando repositorios..."
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid "Switching to branch {new_branch}…"
-msgstr "Cambiando a la rama {new_branch}…"
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid "✗ Could not switch to {new_branch}: {msg}"
-msgstr "✗ No se pudo cambiar a {new_branch}: {msg}"
 
 #: roudix-switcher.py
 #, python-brace-format
@@ -2794,20 +2827,6 @@ msgstr ""
 "{markup_escape_text}</span>"
 
 #: roudix-switcher.py
-#, python-brace-format
-msgid "✓ Repository on branch {new_branch}."
-msgstr "✓ Repositorio en la rama {new_branch}."
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid "⚠ Branch not written to local.nix: {res}"
-msgstr "⚠ Rama no escrita en local.nix: {res}"
-
-#: roudix-switcher.py
-msgid "✓ Rebuild completed and applied to your running session."
-msgstr "✓ Reconstrucción completada y aplicada a tu sesión en ejecución."
-
-#: roudix-switcher.py
 msgid ""
 "<span color='green'>✓ Done! Applied now — some things (desktop/shell) may "
 "still need a logout to fully take effect.</span>"
@@ -2816,19 +2835,9 @@ msgstr ""
 "shell) pueden requerir cerrar la sesión para surtir efecto del todo.</span>"
 
 #: roudix-switcher.py
-msgid "✓ Rebuild completed successfully. Reboot to apply changes."
-msgstr ""
-"✓ Reconstrucción completada correctamente. Reinicia para aplicar los cambios."
-
-#: roudix-switcher.py
 msgid "<span color='green'>✓ Done! Reboot to apply changes.</span>"
 msgstr ""
 "<span color='green'>✓ ¡Listo! Reinicia para aplicar los cambios.</span>"
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid "✗ Rebuild failed (exit code {returncode})."
-msgstr "✗ Falló la reconstrucción (código de salida {returncode})."
 
 #: roudix-switcher.py
 msgid ""
@@ -2837,11 +2846,6 @@ msgid ""
 msgstr ""
 "<span color='red'>✗ Falló la reconstrucción. Consulta <tt>~/.local/share/"
 "roudix-switcher/switcher.log</tt> para más detalles.</span>"
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid "✗ Unexpected error: {e}"
-msgstr "✗ Error inesperado: {e}"
 
 #~ msgid "Random logo"
 #~ msgstr "Logo aleatorio"
@@ -2875,6 +2879,3 @@ msgstr "✗ Error inesperado: {e}"
 #~ msgstr ""
 #~ "Kernel OGC de Bazzite — la clave de Universal Blue debe registrarse una "
 #~ "vez (sudo eacnix-enroll-mok)"
-
-msgid "Template"
-msgstr "Plantilla"
