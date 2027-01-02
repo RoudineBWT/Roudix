@@ -1,0 +1,121 @@
+"""Small declarative UI for Roudix apps, drawn by the Noctalia team's toolkit.
+
+An app builds its window as a list of widgets and re-renders when its state
+changes. roudix-ui-host (host/main.cpp) does the drawing.
+
+    import roudix_ui as ui
+    app = ui.App("io.roudix.demo")
+    app.view = lambda: ui.page("Demo", [ui.button("Quit", app.quit)])
+    app.run()
+"""
+import json
+import os
+import subprocess
+import threading
+
+HOST = os.environ.get("ROUDIX_UI_HOST", "roudix-ui-host")
+
+
+def _node(kind, handler=None, **props):
+    node = {"type": kind, **{k: v for k, v in props.items() if v is not None}}
+    if handler:
+        node["_handler"] = handler
+    return node
+
+
+def page(title, nodes, *, name=None, actions=(), back=None, follow=False):
+    """One screen. `back` is a callback: it adds a back button to the header."""
+    return {"title": title, "page": name or title, "nodes": list(nodes), "actions": list(actions),
+            "follow": follow, "_back": back}
+
+
+def row(*nodes): return _node("row", nodes=list(nodes))
+def column(*nodes): return _node("column", nodes=list(nodes))
+def card(*nodes): return _node("card", nodes=list(nodes))
+def label(text, style="body", grow=False): return _node("label", text=text, style=style, grow=grow)
+def button(text, on_click, variant=None, enabled=True):
+    return _node("button", on_click, text=text, variant=variant, enabled=enabled)
+def toggle(value, on_change, enabled=True):
+    return _node("toggle", on_change, value=bool(value), enabled=enabled)
+def entry(value, on_change, *, placeholder=None, password=False, enabled=True, grow=True, key=None):
+    """Text field. `key` keeps the focus on it across renders."""
+    return _node("input", on_change, value=value, placeholder=placeholder, password=password,
+                 enabled=enabled, grow=grow, key=key)
+def segmented(options, value, on_change, enabled=True):
+    return _node("segmented", on_change, options=list(options), value=value, enabled=enabled)
+
+
+class App:
+    def __init__(self, app_id, width=720, height=640):
+        self.app_id, self.width, self.height = app_id, width, height
+        self.view = None
+        self._handlers = {}
+        self._generation = 0
+        self._proc = None
+        self._lock = threading.RLock()
+
+    def _compile(self, spec):
+        """Swap callbacks for ids. Returns the JSON-ready spec and the id -> callback map."""
+        handlers = {}
+        # A click still in flight from a previous render must not hit another widget.
+        self._generation += 1
+
+        def walk(node):
+            out = {k: v for k, v in node.items() if not k.startswith("_") and k not in ("nodes", "key")}
+            handler = node.get("_handler")
+            if handler:
+                out["id"] = node.get("key") or f"{self._generation}.{len(handlers)}"
+                handlers[out["id"]] = handler
+            if "nodes" in node:
+                out["nodes"] = [walk(child) for child in node["nodes"]]
+            return out
+
+        result = {k: v for k, v in spec.items() if k not in ("nodes", "actions", "_back")}
+        result.update(type="render", width=self.width, height=self.height,
+                      actions=[walk(n) for n in spec["actions"]], nodes=[walk(n) for n in spec["nodes"]])
+        if spec["_back"]:
+            handlers["back"] = spec["_back"]
+            result["back"] = "back"
+        return result, handlers
+
+    def _send(self, message):
+        try:
+            self._proc.stdin.write(json.dumps(message) + "\n")
+            self._proc.stdin.flush()
+        except (BrokenPipeError, ValueError):
+            pass  # window already closed
+
+    def render(self):
+        """Redraw from self.view(). Safe to call from a worker thread."""
+        with self._lock:
+            if self._proc:
+                spec, self._handlers = self._compile(self.view())
+                self._send(spec)
+
+    def quit(self):
+        with self._lock:
+            self._send({"type": "quit"})
+
+    def dispatch(self, event):
+        with self._lock:
+            handler = self._handlers.get(event.get("id"))
+        if not handler or event.get("type") == "submit":
+            return
+        if "value" in event:
+            handler(event["value"])
+        else:
+            handler()
+
+    def run(self):
+        """Blocks until the window is closed. Returns the host's exit status."""
+        with subprocess.Popen([HOST, self.app_id], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                              text=True, encoding="utf-8") as proc:
+            self._proc = proc
+            self.render()
+            for line in proc.stdout:
+                event = json.loads(line)
+                if event.get("type") == "closed":
+                    break
+                self.dispatch(event)
+            self._proc = None
+        return proc.returncode

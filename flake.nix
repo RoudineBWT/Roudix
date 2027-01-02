@@ -264,6 +264,13 @@
       };
       roudix-firewall = pkgs.callPackage ./pkgs/roudix-firewall {};
       roudix-samba = pkgs.callPackage ./pkgs/roudix-samba {};
+      # Same app drawn with the Noctalia team's toolkit (pkgs/roudix-ui). Not installed by default.
+      roudix-samba-noctalia = pkgs.callPackage ./pkgs/roudix-samba/noctalia.nix {
+        roudix-ui-host = pkgs.callPackage ./pkgs/roudix-ui {
+          pollen-toolkit = inputs.pollen.packages.${system}.pollen-toolkit;
+          pollenSrc = inputs.pollen;
+        };
+      };
       roudix-transfer = pkgs.callPackage ./pkgs/roudix-transfer {};
       roudix-disk = pkgs.callPackage ./pkgs/roudix-disk {};
       roudixWelcome = pkgs.callPackage ./pkgs/roudix-welcome {};

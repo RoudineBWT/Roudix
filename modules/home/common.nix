@@ -31,6 +31,8 @@ in
     # Live recolour of the cursor from the Noctalia palette (bare compositors +
     # Noctalia only; no-op elsewhere). Static theme: pkgs/roudix-cursor.
     ./theming/cursor.nix
+    # Noctalia palette for the apps using its toolkit (pkgs/roudix-ui).
+    ./theming/roudix-ui.nix
     # App-selection implementations (which package for each roudix.*
     # choice — discord, terminal, editor, browsers, content creation...).
     # Mirrors modules/system/apps/, which only declares the options.

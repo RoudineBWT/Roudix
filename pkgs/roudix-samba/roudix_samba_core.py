@@ -193,6 +193,38 @@ def write_file(content):
     os.replace(tmp, path)
 
 
+def apply(shares, exports, services, creds, removed, saved, smb_password, self_path, on_line):
+    """Save, rebuild, then update the credential files. Blocking: run it in a thread.
+    `self_path` is the calling app, re-run through pkexec with --helper. Raises on failure."""
+    def run_helper(data):
+        subprocess.run(["pkexec", self_path, "--helper"], input=json.dumps(data), text=True, check=True)
+
+    previous, written = read_file(), False
+    try:
+        content = generate(shares, exports, services=services)
+        if creds:
+            run_helper({"write": creds})
+        write_file(content)
+        written = True
+        env = dict(os.environ, NO_COLOR="1")
+        with subprocess.Popen(rebuild_command(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              text=True, errors="replace", env=env) as proc:
+            for out in proc.stdout:
+                on_line(out)
+        if proc.returncode:
+            raise RuntimeError(f"nh: exit {proc.returncode}")
+        gone = [i for i in removed if i not in {s["id"] for s in shares}]
+        gone += [s["id"] for s in shares if s["guest"] and any(o["id"] == s["id"] and not o["guest"] for o in saved)]
+        if gone:
+            run_helper({"delete": gone})
+        if smb_password and services.get("server"):  # smbpasswd exists only once the server is installed
+            run_helper({"smbpasswd": {pwd.getpwuid(os.getuid()).pw_name: smb_password}})
+    except Exception as e:
+        if written and not isinstance(e, subprocess.CalledProcessError):
+            write_file(previous)
+        raise
+
+
 def helper(data, directory=CRED_DIR):
     """Root side (pkexec): write and delete credential files."""
     ids = list(data.get("write", {})) + list(data.get("delete", []))

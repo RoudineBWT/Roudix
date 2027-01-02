@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # roudix-samba: GTK4/Adwaita app to mount SMB/CIFS shares on Roudix.
-import gettext, json, os, pwd, subprocess, sys, threading
+import gettext, json, os, subprocess, sys, threading
 from pathlib import Path
 
 _here = Path(__file__).resolve().parent
@@ -317,34 +317,12 @@ class Window(Adw.ApplicationWindow):
                 self.saved, self.creds, self.removed, self.smb_password = list(self.shares), {}, set(), ""
                 self.refresh(dirty=False)
 
-        def helper(data):
-            subprocess.run(["pkexec", SELF, "--helper"], input=json.dumps(data), text=True, check=True)
-
         def work():
-            previous, written = core.read_file(), False
             try:
-                content = core.generate(self.shares, self.exports, services=self.services)
-                if self.creds:
-                    helper({"write": self.creds})
-                core.write_file(content)
-                written = True
-                env = dict(os.environ, NO_COLOR="1")
-                with subprocess.Popen(core.rebuild_command(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                      text=True, errors="replace", env=env) as proc:
-                    for out in proc.stdout:
-                        GLib.idle_add(line, out)
-                if proc.returncode:
-                    raise RuntimeError(f"nh: exit {proc.returncode}")
-                gone = [i for i in self.removed if i not in {s["id"] for s in self.shares}]
-                gone += [s["id"] for s in self.shares if s["guest"] and any(o["id"] == s["id"] and not o["guest"] for o in self.saved)]
-                if gone:
-                    helper({"delete": gone})
-                if self.smb_password and self.services.get("server"):  # smbpasswd exists only once the server is installed
-                    helper({"smbpasswd": {pwd.getpwuid(os.getuid()).pw_name: self.smb_password}})
+                core.apply(self.shares, self.exports, self.services, self.creds, self.removed, self.saved,
+                           self.smb_password, SELF, lambda out: GLib.idle_add(line, out))
                 GLib.idle_add(done, None)
             except Exception as e:
-                if written and not (isinstance(e, subprocess.CalledProcessError)):
-                    core.write_file(previous)
                 GLib.idle_add(done, str(e))
 
         for b in self.applies:
