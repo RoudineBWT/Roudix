@@ -63,8 +63,8 @@ def view():
     nodes.append(ui.card(
         ui.row(ui.entry(state["app_id"], lambda v: put("app_id", v),
                         placeholder="app_id (regex)", key="app_id")),
-        ui.segmented(labels, core.placement_label(state["placement"]),
-                     lambda v: put("placement", places[labels.index(v)])),
+        ui.segmented(labels, places.index(state["placement"]),
+                     lambda i: put("placement", places[i])),
         ui.button(tr("Add"), add, variant="primary"),
         *[ui.button(w, lambda w=w: put("app_id", core.exact_pattern(w)), align="start")
           for w in windows],
