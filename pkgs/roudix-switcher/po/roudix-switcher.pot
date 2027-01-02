@@ -17,6 +17,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Gaming disabled"
+msgstr ""
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+#, python-brace-format
+msgid "{enabled}/{len} gaming apps enabled"
+msgstr ""
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Desktop"
 msgstr ""
 
@@ -116,6 +125,10 @@ msgid ""
 msgstr ""
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Versions"
+msgstr ""
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Default editor"
 msgstr ""
 
@@ -155,6 +168,10 @@ msgstr ""
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "MangoHud — default overlay level"
+msgstr ""
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "MangoHud — FPS limits and labels"
 msgstr ""
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
@@ -214,6 +231,10 @@ msgstr ""
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Zen mods"
+msgstr ""
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "No mods listed yet — add your mod IDs to ZEN_MODS in the script."
 msgstr ""
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
@@ -527,6 +548,10 @@ msgid "Off"
 msgstr ""
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Features"
+msgstr ""
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Noctalia corner radius"
 msgstr ""
 
@@ -608,6 +633,14 @@ msgstr ""
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Apply & Rebuild"
+msgstr ""
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "No results"
+msgstr ""
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Try a different word."
 msgstr ""
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
@@ -700,6 +733,30 @@ msgid "✗ Rebuild failed (exit code {returncode})."
 msgstr ""
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Open the app to see the log."
+msgstr ""
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Rebuild failed"
+msgstr ""
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Rebuild finished"
+msgstr ""
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Restart to apply your changes."
+msgstr ""
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Your changes are applied."
+msgstr ""
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Log copied to clipboard"
+msgstr ""
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Restart now?"
 msgstr ""
 
@@ -719,18 +776,6 @@ msgstr ""
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Roudix — Customizer"
-msgstr ""
-
-#: roudix-switcher-noctalia.py roudix-switcher.py
-msgid "Rebuild failed"
-msgstr ""
-
-#: roudix-switcher-noctalia.py roudix-switcher.py
-msgid "Rebuild finished"
-msgstr ""
-
-#: roudix-switcher-noctalia.py roudix-switcher.py
-msgid "Open the app to see the log."
 msgstr ""
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
@@ -2191,18 +2236,6 @@ msgid "Search options (Ctrl+F)"
 msgstr ""
 
 #: roudix-switcher.py
-msgid "Versions"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "MangoHud — FPS limits and labels"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "No mods listed yet — add your mod IDs to ZEN_MODS in the script."
-msgstr ""
-
-#: roudix-switcher.py
 msgid "Nvidia"
 msgstr ""
 
@@ -2216,10 +2249,6 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "Reset to default text"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Features"
 msgstr ""
 
 #: roudix-switcher.py
@@ -2331,18 +2360,6 @@ msgid "Apply & Rebuild (Ctrl+Enter)"
 msgstr ""
 
 #: roudix-switcher.py
-msgid "Log copied to clipboard"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "No results"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Try a different word."
-msgstr ""
-
-#: roudix-switcher.py
 msgid ""
 "Closing this window now may interrupt the rebuild. It's safer to wait until "
 "it finishes."
@@ -2366,23 +2383,6 @@ msgstr ""
 
 #: roudix-switcher.py
 msgid "Apply…"
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Restart to apply your changes."
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Your changes are applied."
-msgstr ""
-
-#: roudix-switcher.py
-msgid "Gaming disabled"
-msgstr ""
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid "{enabled}/{len} gaming apps enabled"
 msgstr ""
 
 #: roudix-switcher.py

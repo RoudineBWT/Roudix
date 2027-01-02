@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # roudix-firewall drawn with the Noctalia team's toolkit (see ../roudix-ui).
 # Same logic (roudix_firewall_core) and translations as the GTK app.
-import gettext, logging, os, re, subprocess, sys, threading
+import gettext, logging, os, re, subprocess, sys, threading, shutil
 from pathlib import Path
 
 _here = Path(__file__).resolve().parent
@@ -43,6 +43,7 @@ class Firewall:
         self.page = "home"
         self.form, self.editing, self.error = {}, None, ""
         self.iface, self.category = "", 0
+        self.query = self.searched = ""
         self.listeners, self.deleted = [], None
         self.message = ""
         self.log, self.applying, self.result = [], False, None
@@ -176,9 +177,21 @@ class Firewall:
             self.category = index
             self.app.render()
 
-        nodes = [ui.segmented([tr(c) for c in categories], self.category, pick)]
+        def search():
+            self.searched = self.query.strip().lower()
+            self.app.render()
+
+        nodes = [ui.row(ui.entry(self.query, lambda v: setattr(self, "query", v),
+                                 placeholder=tr("Search presets"), key="preset-search"),
+                        ui.button("", search, glyph="search"))]
+        if not self.searched:
+            nodes.append(ui.segmented([tr(c) for c in categories], self.category, pick))
         for cat, name, proto, ports in fw.PRESETS:
-            if cat != categories[self.category]:
+            if self.searched:   # every category, as the search of the GTK dialog
+                text = f"{tr(name)} {name} {fw.PROTO_LABEL[proto]} {ports} {tr(cat)}".lower()
+                if self.searched not in text:
+                    continue
+            elif cat != categories[self.category]:
                 continue
             spec = fw.parse_port_spec(ports)
             added = (proto, tuple(spec)) in self.keys()
@@ -251,9 +264,14 @@ class Firewall:
         else:
             title = tr("Applying the firewall")
             nodes.append(ui.label(tr("✗ The rebuild failed (exit {rc}). Your previous firewall file was restored.").format(rc=self.result), "error"))
-        return self.screen(title, nodes, back=None if self.applying else "home", follow=True)
+        return self.screen(title, nodes, back=None if self.applying else "home", follow=True,
+                           actions=[ui.button(tr("Copy log"), self.copy_log, glyph="copy")])
 
     # ── Actions ──────────────────────────────────────────────────────────
+    def copy_log(self):
+        if shutil.which("wl-copy"):
+            subprocess.run(["wl-copy"], input="\n".join(self.log), text=True, check=False)
+
     def edit_rule(self, rule):
         self.editing = rule
         self.form = {"name": rule.name if rule else "",

@@ -58,6 +58,27 @@ def segmented(options, value, on_change, enabled=True):
     return _node("segmented", on_change, options=list(options), value=value, enabled=enabled)
 
 
+def icon_theme_name():
+    """The icon theme of the session, or "" (the host then only has hicolor and Adwaita)."""
+    try:   # dconf wins, as in GTK apps; empty when never set there
+        value = subprocess.run(["dconf", "read", "/org/gnome/desktop/interface/icon-theme"],
+                               capture_output=True, text=True, timeout=2).stdout.strip().strip("'")
+        if value:
+            return value
+    except (OSError, subprocess.SubprocessError):
+        pass
+    config = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
+    for version in ("gtk-4.0", "gtk-3.0"):
+        try:
+            with open(os.path.join(config, version, "settings.ini"), encoding="utf-8") as f:
+                found = re.search(r"(?m)^[ \t]*gtk-icon-theme-name[ \t]*=[ \t]*(.+?)[ \t]*$", f.read())
+        except (OSError, UnicodeDecodeError):
+            continue
+        if found:
+            return found.group(1).strip("\"'")
+    return ""
+
+
 def terminal_line(raw):
     """A line of command output as a terminal would show it (colors, \\r, backspaces)."""
     out, pos = [], 0
@@ -75,6 +96,7 @@ class App:
         self.app_id, self.width, self.height = app_id, width, height
         self.icon = icon                # shown in the header
         self.view = None
+        self.icon_theme = icon_theme_name()   # read once, at start
         self._handlers = {}
         self._generation = 0
         self._proc = None
@@ -97,7 +119,7 @@ class App:
             return out
 
         result = {k: v for k, v in spec.items() if k not in ("nodes", "actions", "sidebar", "_back")}
-        result.update(type="render", icon=self.icon or "", width=self.width, height=self.height,
+        result.update(type="render", icon=self.icon or "", iconTheme=self.icon_theme, width=self.width, height=self.height,
                       actions=[walk(n) for n in spec["actions"]], nodes=[walk(n) for n in spec["nodes"]],
                       sidebar=[walk(n) for n in spec.get("sidebar", ())])
         if spec["_back"]:

@@ -184,6 +184,9 @@ namespace {
       m_inputs.clear();
       m_dirty = false;
 
+      // Icon names are looked up in the session's theme, like in GTK apps.
+      IconResolver::setThemeName(m_spec.value("iconTheme", ""));
+
       m_root = ui::box({.fill = colorSpecFromRole(ColorRole::Surface)});
       m_root->setAnimationManager(&m_animations);
 

@@ -13,6 +13,15 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Gaming disabled"
+msgstr "游戏已禁用"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+#, python-brace-format
+msgid "{enabled}/{len} gaming apps enabled"
+msgstr "已启用 {enabled}/{len} 个游戏应用"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Desktop"
 msgstr "桌面"
 
@@ -117,6 +126,10 @@ msgstr ""
 "来回切换，请关闭“屏幕”和“光标”。"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Versions"
+msgstr "版本"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Default editor"
 msgstr "默认编辑器"
 
@@ -162,6 +175,10 @@ msgstr "为游戏安装的启动器和工具。"
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "MangoHud — default overlay level"
 msgstr "MangoHud — 默认悬浮显示级别"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "MangoHud — FPS limits and labels"
+msgstr "MangoHud — FPS 限制和标签"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "FPS limits (comma-separated)"
@@ -224,6 +241,10 @@ msgstr "模组"
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Zen mods"
 msgstr "Zen 模组"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "No mods listed yet — add your mod IDs to ZEN_MODS in the script."
+msgstr "列表中还没有模组 — 请把你的模组 ID 添加到脚本中的 ZEN_MODS。"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Zen tweaks"
@@ -556,6 +577,10 @@ msgid "Off"
 msgstr "关"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Features"
+msgstr "功能"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Noctalia corner radius"
 msgstr "Noctalia 圆角半径"
 
@@ -640,6 +665,14 @@ msgstr "正在重新构建"
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Apply & Rebuild"
 msgstr "应用并重新构建"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "No results"
+msgstr "没有结果"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Try a different word."
+msgstr "试试其他关键词。"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "disabled"
@@ -735,6 +768,30 @@ msgid "✗ Rebuild failed (exit code {returncode})."
 msgstr "✗ 重新构建失败（退出码 {returncode}）。"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Open the app to see the log."
+msgstr "打开应用以查看日志。"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Rebuild failed"
+msgstr "重新构建失败"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Rebuild finished"
+msgstr "重新构建已完成"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Restart to apply your changes."
+msgstr "重启以应用你的更改。"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Your changes are applied."
+msgstr "你的更改已应用。"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Log copied to clipboard"
+msgstr "日志已复制到剪贴板"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Restart now?"
 msgstr "现在重启吗？"
 
@@ -756,18 +813,6 @@ msgstr "立即重启"
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Roudix — Customizer"
 msgstr "Roudix — 定制器"
-
-#: roudix-switcher-noctalia.py roudix-switcher.py
-msgid "Rebuild failed"
-msgstr "重新构建失败"
-
-#: roudix-switcher-noctalia.py roudix-switcher.py
-msgid "Rebuild finished"
-msgstr "重新构建已完成"
-
-#: roudix-switcher-noctalia.py roudix-switcher.py
-msgid "Open the app to see the log."
-msgstr "打开应用以查看日志。"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Discard unapplied changes?"
@@ -2256,18 +2301,6 @@ msgid "Search options (Ctrl+F)"
 msgstr "搜索选项 (Ctrl+F)"
 
 #: roudix-switcher.py
-msgid "Versions"
-msgstr "版本"
-
-#: roudix-switcher.py
-msgid "MangoHud — FPS limits and labels"
-msgstr "MangoHud — FPS 限制和标签"
-
-#: roudix-switcher.py
-msgid "No mods listed yet — add your mod IDs to ZEN_MODS in the script."
-msgstr "列表中还没有模组 — 请把你的模组 ID 添加到脚本中的 ZEN_MODS。"
-
-#: roudix-switcher.py
 msgid "Nvidia"
 msgstr "Nvidia"
 
@@ -2282,10 +2315,6 @@ msgstr "文字"
 #: roudix-switcher.py
 msgid "Reset to default text"
 msgstr "恢复默认文字"
-
-#: roudix-switcher.py
-msgid "Features"
-msgstr "功能"
 
 #: roudix-switcher.py
 msgid "Default browser"
@@ -2396,18 +2425,6 @@ msgid "Apply & Rebuild (Ctrl+Enter)"
 msgstr "应用并重新构建 (Ctrl+Enter)"
 
 #: roudix-switcher.py
-msgid "Log copied to clipboard"
-msgstr "日志已复制到剪贴板"
-
-#: roudix-switcher.py
-msgid "No results"
-msgstr "没有结果"
-
-#: roudix-switcher.py
-msgid "Try a different word."
-msgstr "试试其他关键词。"
-
-#: roudix-switcher.py
 msgid ""
 "Closing this window now may interrupt the rebuild. It's safer to wait until "
 "it finishes."
@@ -2432,23 +2449,6 @@ msgstr "放弃"
 #: roudix-switcher.py
 msgid "Apply…"
 msgstr "应用…"
-
-#: roudix-switcher.py
-msgid "Restart to apply your changes."
-msgstr "重启以应用你的更改。"
-
-#: roudix-switcher.py
-msgid "Your changes are applied."
-msgstr "你的更改已应用。"
-
-#: roudix-switcher.py
-msgid "Gaming disabled"
-msgstr "游戏已禁用"
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid "{enabled}/{len} gaming apps enabled"
-msgstr "已启用 {enabled}/{len} 个游戏应用"
 
 #: roudix-switcher.py
 msgid "Shell"

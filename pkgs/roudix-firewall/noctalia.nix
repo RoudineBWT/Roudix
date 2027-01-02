@@ -1,6 +1,6 @@
 # roudix-firewall drawn with the Noctalia team's toolkit. Wayland only:
 # modules/home/common.nix keeps the GTK package (default.nix) as fallback.
-{ lib, stdenv, python3, gettext, makeWrapper, iproute2, libnotify, roudix-ui-host }:
+{ lib, stdenv, python3, gettext, makeWrapper, iproute2, libnotify, wl-clipboard, roudix-ui-host }:
 
 stdenv.mkDerivation {
   pname = "roudix-firewall-noctalia";
@@ -31,7 +31,7 @@ stdenv.mkDerivation {
     wrapProgram $out/bin/roudix-firewall-noctalia \
       --set ROUDIX_UI_HOST ${lib.getExe roudix-ui-host} \
       --suffix XDG_DATA_DIRS : $out/share \
-      --prefix PATH : ${lib.makeBinPath [ iproute2 libnotify ]}
+      --prefix PATH : ${lib.makeBinPath [ iproute2 libnotify wl-clipboard ]}
     runHook postInstall
   '';
 

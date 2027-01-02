@@ -39,9 +39,9 @@ class Welcome:
     def view(self):
         return getattr(self, "page_" + self.page)()
 
-    def item(self, title, subtitle, text, action, variant=None, enabled=True, icon=None):
+    def item(self, title, subtitle, text, action, variant=None, enabled=True, icon=None, glyph=None):
         """One line of a list: title and subtitle on the left, a button on the right."""
-        lead = [ui.image(icon, 36)] if icon else []
+        lead = [ui.image(icon, 36)] if icon else [ui.glyph(glyph)] if glyph else []
         return ui.card(ui.row(*lead, ui.column(ui.label(title, "heading"), ui.label(subtitle, "caption")),
                               ui.label("", grow=True),
                               ui.button(text, action, variant, enabled)))
@@ -82,8 +82,13 @@ class Welcome:
         variants = {"suggested-action": "primary", "destructive-action": "destructive"}
         nodes = [ui.label(tr("Maintenance"), "heading"),
                  ui.label(tr("Common system tasks, one click away."), "caption")]
+        # Stand-ins for the symbolic icons of the GTK app.
+        glyphs = {"software-update-available-symbolic": "download", "system-software-update-symbolic": "package",
+                  "view-refresh-symbolic": "refresh", "user-trash-symbolic": "trash",
+                  "text-x-generic-symbolic": "file-text"}
         nodes += [self.item(e["title"], e["subtitle"], tr("Run"), lambda e=e: self.tweak(e),
-                            variants.get(e.get("style")), not self.running) for e in core.TWEAKS]
+                            variants.get(e.get("style")), not self.running, glyph=glyphs.get(e["icon"]))
+                  for e in core.TWEAKS]
         nodes += [ui.label(tr("Configuration"), "heading"),
                   self.item(tr("Open configuration folder"), core.NH_FLAKE, "→",
                             lambda: self.open_uri(core.NH_FLAKE))]

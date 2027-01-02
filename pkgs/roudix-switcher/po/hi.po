@@ -13,6 +13,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Gaming disabled"
+msgstr "गेमिंग बंद"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+#, python-brace-format
+msgid "{enabled}/{len} gaming apps enabled"
+msgstr "{enabled}/{len} गेमिंग ऐप चालू"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Desktop"
 msgstr "डेस्कटॉप"
 
@@ -117,6 +126,10 @@ msgstr ""
 "scanout के बीच बदलता रहता है, तो “स्क्रीन” और “कर्सर” बंद करें।"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Versions"
+msgstr "संस्करण"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Default editor"
 msgstr "डिफ़ॉल्ट एडिटर"
 
@@ -163,6 +176,10 @@ msgstr "गेमिंग के लिए इंस्टॉल किए ग�
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "MangoHud — default overlay level"
 msgstr "MangoHud — डिफ़ॉल्ट ओवरले स्तर"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "MangoHud — FPS limits and labels"
+msgstr "MangoHud — FPS सीमाएँ और लेबल"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "FPS limits (comma-separated)"
@@ -226,6 +243,10 @@ msgstr "मॉड"
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Zen mods"
 msgstr "Zen मॉड"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "No mods listed yet — add your mod IDs to ZEN_MODS in the script."
+msgstr "सूची में अभी कोई मॉड नहीं है — अपने मॉड की ID स्क्रिप्ट में ZEN_MODS में जोड़ें।"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Zen tweaks"
@@ -565,6 +586,10 @@ msgid "Off"
 msgstr "बंद"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Features"
+msgstr "सुविधाएँ"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Noctalia corner radius"
 msgstr "Noctalia कोने की त्रिज्या"
 
@@ -651,6 +676,14 @@ msgstr "रीबिल्ड जारी है"
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Apply & Rebuild"
 msgstr "लागू करें और रीबिल्ड करें"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "No results"
+msgstr "कोई परिणाम नहीं"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Try a different word."
+msgstr "कोई दूसरा शब्द आज़माएँ।"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "disabled"
@@ -749,6 +782,30 @@ msgid "✗ Rebuild failed (exit code {returncode})."
 msgstr "✗ रीबिल्ड विफल रहा (एग्ज़िट कोड {returncode})।"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Open the app to see the log."
+msgstr "लॉग देखने के लिए ऐप खोलें।"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Rebuild failed"
+msgstr "रीबिल्ड विफल रहा"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Rebuild finished"
+msgstr "रीबिल्ड पूरा हुआ"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Restart to apply your changes."
+msgstr "अपने बदलाव लागू करने के लिए रीस्टार्ट करें।"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Your changes are applied."
+msgstr "आपके बदलाव लागू हो गए हैं।"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Log copied to clipboard"
+msgstr "लॉग क्लिपबोर्ड पर कॉपी हो गया"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Restart now?"
 msgstr "अभी रीस्टार्ट करें?"
 
@@ -771,18 +828,6 @@ msgstr "अभी रीस्टार्ट करें"
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Roudix — Customizer"
 msgstr "Roudix — कस्टमाइज़र"
-
-#: roudix-switcher-noctalia.py roudix-switcher.py
-msgid "Rebuild failed"
-msgstr "रीबिल्ड विफल रहा"
-
-#: roudix-switcher-noctalia.py roudix-switcher.py
-msgid "Rebuild finished"
-msgstr "रीबिल्ड पूरा हुआ"
-
-#: roudix-switcher-noctalia.py roudix-switcher.py
-msgid "Open the app to see the log."
-msgstr "लॉग देखने के लिए ऐप खोलें।"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Discard unapplied changes?"
@@ -2286,18 +2331,6 @@ msgid "Search options (Ctrl+F)"
 msgstr "विकल्प खोजें (Ctrl+F)"
 
 #: roudix-switcher.py
-msgid "Versions"
-msgstr "संस्करण"
-
-#: roudix-switcher.py
-msgid "MangoHud — FPS limits and labels"
-msgstr "MangoHud — FPS सीमाएँ और लेबल"
-
-#: roudix-switcher.py
-msgid "No mods listed yet — add your mod IDs to ZEN_MODS in the script."
-msgstr "सूची में अभी कोई मॉड नहीं है — अपने मॉड की ID स्क्रिप्ट में ZEN_MODS में जोड़ें।"
-
-#: roudix-switcher.py
 msgid "Nvidia"
 msgstr "Nvidia"
 
@@ -2312,10 +2345,6 @@ msgstr "टेक्स्ट"
 #: roudix-switcher.py
 msgid "Reset to default text"
 msgstr "डिफ़ॉल्ट टेक्स्ट पर लौटाएँ"
-
-#: roudix-switcher.py
-msgid "Features"
-msgstr "सुविधाएँ"
 
 #: roudix-switcher.py
 msgid "Default browser"
@@ -2426,18 +2455,6 @@ msgid "Apply & Rebuild (Ctrl+Enter)"
 msgstr "लागू करें और रीबिल्ड करें (Ctrl+Enter)"
 
 #: roudix-switcher.py
-msgid "Log copied to clipboard"
-msgstr "लॉग क्लिपबोर्ड पर कॉपी हो गया"
-
-#: roudix-switcher.py
-msgid "No results"
-msgstr "कोई परिणाम नहीं"
-
-#: roudix-switcher.py
-msgid "Try a different word."
-msgstr "कोई दूसरा शब्द आज़माएँ।"
-
-#: roudix-switcher.py
 msgid ""
 "Closing this window now may interrupt the rebuild. It's safer to wait until "
 "it finishes."
@@ -2464,23 +2481,6 @@ msgstr "छोड़ दें"
 #: roudix-switcher.py
 msgid "Apply…"
 msgstr "लागू करें…"
-
-#: roudix-switcher.py
-msgid "Restart to apply your changes."
-msgstr "अपने बदलाव लागू करने के लिए रीस्टार्ट करें।"
-
-#: roudix-switcher.py
-msgid "Your changes are applied."
-msgstr "आपके बदलाव लागू हो गए हैं।"
-
-#: roudix-switcher.py
-msgid "Gaming disabled"
-msgstr "गेमिंग बंद"
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid "{enabled}/{len} gaming apps enabled"
-msgstr "{enabled}/{len} गेमिंग ऐप चालू"
 
 #: roudix-switcher.py
 msgid "Shell"

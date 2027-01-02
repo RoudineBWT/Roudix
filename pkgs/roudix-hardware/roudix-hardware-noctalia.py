@@ -110,6 +110,7 @@ class Hardware:
         self.orig_source, self.orig_beta = self.source, self.beta
         self.active = kc.detect_current_kernel(self.is_chaotic)
         self.selected, self.group, self.kernel_error = self.active, 0, ""
+        self.query = self.searched = ""
         for i, entries in enumerate(self.catalogue.values()):
             if self.active in dict(entries):
                 self.group = i
@@ -140,6 +141,10 @@ class Hardware:
         self.group = index
         self.app.render()
 
+    def search_kernels(self):
+        self.searched = self.query.strip().lower()
+        self.app.render()
+
     def pick_kernel(self, variant):
         self.selected = variant
         self.app.render()
@@ -160,16 +165,34 @@ class Hardware:
                 or (changed and self.source == self.orig_source)
             nodes.append(ui.card(ui.row(ui.label(message, grow=True),
                                         ui.button(tr("Apply & Rebuild"), self.ask_kernel, "primary", ready))))
+        if not self.gpu_nvidia:
+            nodes.append(ui.label(f"{tr('Kernel source')} : xddxdd", "caption"))
         if self.gpu_nvidia:
+            note = tr("Nvidia GPU detected — only Chaotic-Nyx variants are shown, "
+                      "so nvidia_cachyos (precompiled driver) stays matched to your kernel.") if self.is_chaotic \
+                else tr("Nvidia GPU detected — these kernels build the Nvidia module locally, "
+                        "so rebuilds take longer.")
             nodes.append(ui.card(
                 ui.label(tr("Nvidia options"), "heading"),
+                ui.label(note, "caption"),
                 ui.label(tr("Chaotic-Nyx: precompiled Nvidia module. xddxdd: more kernels, Nvidia module built locally."), "caption"),
                 ui.segmented(["Chaotic-Nyx", "xddxdd"], 0 if self.source == "chaotic" else 1, self.set_source),
                 ui.row(ui.column(ui.label(tr("Beta driver")), ui.label(tr("Test the beta Nvidia driver. Always built locally, so rebuilds take longer."), "caption")),
                        ui.label("", grow=True), ui.toggle(self.beta, self.set_beta))))
+        nodes.append(ui.row(ui.entry(self.query, lambda v: setattr(self, "query", v),
+                                     placeholder=tr("Search kernels"), key="kernel-search"),
+                            ui.button("", self.search_kernels, glyph="search")))
         groups = list(self.catalogue)
-        nodes.append(ui.segmented([kc.GROUP_TITLES.get(g, g) for g in groups], self.group, self.set_group))
-        for variant, desc in self.catalogue[groups[self.group]]:
+        if self.searched:   # every group at once
+            entries = [(v, d) for g in groups for v, d in self.catalogue[g]
+                       if self.searched in f"{v} {d}".lower()]
+            if not entries:
+                nodes += [ui.label(tr("No results"), "heading"),
+                          ui.label(tr("No kernel matches your search."), "caption")]
+        else:
+            nodes.append(ui.segmented([kc.GROUP_TITLES.get(g, g) for g in groups], self.group, self.set_group))
+            entries = self.catalogue[groups[self.group]]
+        for variant, desc in entries:
             title = f"{variant}  ·  {tr('Active')}" if variant == self.current else variant
             nodes.append(choice(title, desc, variant == self.selected, lambda v=variant: self.pick_kernel(v)))
         return nodes
@@ -370,6 +393,7 @@ class Hardware:
 
             if self.gpu in ("nvidia", "nouveau"):
                 fields.append(switch(tr("Laptop with an NVIDIA graphics card"), "laptop"))
+                fields.append(ui.label(tr("Hybrid graphics (Optimus): Intel/AMD chip + NVIDIA card"), "caption"))
             if self.gpu == "nvidia":
                 fields.append(switch(tr("Older NVIDIA card (GTX 4xx - 10xx)"), "legacy"))
                 fields.append(ui.label(tr("Needed for GTX 750 Ti, 9xx, 10xx, Titan V and the older Kepler / Fermi cards: uses a legacy driver."), "caption"))

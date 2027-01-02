@@ -14,6 +14,15 @@ msgstr ""
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Gaming disabled"
+msgstr "الألعاب معطّلة"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+#, python-brace-format
+msgid "{enabled}/{len} gaming apps enabled"
+msgstr "تم تفعيل {enabled}/{len} من تطبيقات الألعاب"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Desktop"
 msgstr "سطح المكتب"
 
@@ -118,6 +127,10 @@ msgstr ""
 "التركيب وdirect scanout فعطّل «الشاشة» و«المؤشر»."
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Versions"
+msgstr "الإصدارات"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Default editor"
 msgstr "المحرر الافتراضي"
 
@@ -164,6 +177,10 @@ msgstr "المُشغِّلات والأدوات المثبّتة للألعاب.
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "MangoHud — default overlay level"
 msgstr "MangoHud — مستوى العرض الافتراضي"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "MangoHud — FPS limits and labels"
+msgstr "MangoHud — حدود FPS والتسميات"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "FPS limits (comma-separated)"
@@ -229,6 +246,11 @@ msgstr "التعديلات"
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Zen mods"
 msgstr "تعديلات Zen"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "No mods listed yet — add your mod IDs to ZEN_MODS in the script."
+msgstr ""
+"لا توجد تعديلات في القائمة بعد — أضف معرّفات تعديلاتك إلى ZEN_MODS في السكربت."
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Zen tweaks"
@@ -566,6 +588,10 @@ msgid "Off"
 msgstr "إيقاف"
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Features"
+msgstr "الميزات"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Noctalia corner radius"
 msgstr "نصف قطر زوايا Noctalia"
 
@@ -650,6 +676,14 @@ msgstr "إعادة البناء قيد التنفيذ"
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Apply & Rebuild"
 msgstr "تطبيق وإعادة بناء"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "No results"
+msgstr "لا توجد نتائج"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Try a different word."
+msgstr "جرّب كلمة مختلفة."
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "disabled"
@@ -747,6 +781,30 @@ msgid "✗ Rebuild failed (exit code {returncode})."
 msgstr "✗ فشلت إعادة البناء (رمز الخروج {returncode})."
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Open the app to see the log."
+msgstr "افتح التطبيق لعرض السجل."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Rebuild failed"
+msgstr "فشلت إعادة البناء"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Rebuild finished"
+msgstr "اكتملت إعادة البناء"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Restart to apply your changes."
+msgstr "أعد التشغيل لتطبيق تغييراتك."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Your changes are applied."
+msgstr "تم تطبيق تغييراتك."
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
+msgid "Log copied to clipboard"
+msgstr "تم نسخ السجل إلى الحافظة"
+
+#: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Restart now?"
 msgstr "إعادة التشغيل الآن؟"
 
@@ -769,18 +827,6 @@ msgstr "إعادة التشغيل الآن"
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Roudix — Customizer"
 msgstr "Roudix — أداة التخصيص"
-
-#: roudix-switcher-noctalia.py roudix-switcher.py
-msgid "Rebuild failed"
-msgstr "فشلت إعادة البناء"
-
-#: roudix-switcher-noctalia.py roudix-switcher.py
-msgid "Rebuild finished"
-msgstr "اكتملت إعادة البناء"
-
-#: roudix-switcher-noctalia.py roudix-switcher.py
-msgid "Open the app to see the log."
-msgstr "افتح التطبيق لعرض السجل."
 
 #: roudix-switcher-noctalia.py roudix-switcher.py
 msgid "Discard unapplied changes?"
@@ -2286,19 +2332,6 @@ msgid "Search options (Ctrl+F)"
 msgstr "بحث في الخيارات (Ctrl+F)"
 
 #: roudix-switcher.py
-msgid "Versions"
-msgstr "الإصدارات"
-
-#: roudix-switcher.py
-msgid "MangoHud — FPS limits and labels"
-msgstr "MangoHud — حدود FPS والتسميات"
-
-#: roudix-switcher.py
-msgid "No mods listed yet — add your mod IDs to ZEN_MODS in the script."
-msgstr ""
-"لا توجد تعديلات في القائمة بعد — أضف معرّفات تعديلاتك إلى ZEN_MODS في السكربت."
-
-#: roudix-switcher.py
 msgid "Nvidia"
 msgstr "Nvidia"
 
@@ -2313,10 +2346,6 @@ msgstr "النص"
 #: roudix-switcher.py
 msgid "Reset to default text"
 msgstr "إعادة النص الافتراضي"
-
-#: roudix-switcher.py
-msgid "Features"
-msgstr "الميزات"
 
 #: roudix-switcher.py
 msgid "Default browser"
@@ -2427,18 +2456,6 @@ msgid "Apply & Rebuild (Ctrl+Enter)"
 msgstr "تطبيق وإعادة بناء (Ctrl+Enter)"
 
 #: roudix-switcher.py
-msgid "Log copied to clipboard"
-msgstr "تم نسخ السجل إلى الحافظة"
-
-#: roudix-switcher.py
-msgid "No results"
-msgstr "لا توجد نتائج"
-
-#: roudix-switcher.py
-msgid "Try a different word."
-msgstr "جرّب كلمة مختلفة."
-
-#: roudix-switcher.py
 msgid ""
 "Closing this window now may interrupt the rebuild. It's safer to wait until "
 "it finishes."
@@ -2465,23 +2482,6 @@ msgstr "تجاهل"
 #: roudix-switcher.py
 msgid "Apply…"
 msgstr "تطبيق…"
-
-#: roudix-switcher.py
-msgid "Restart to apply your changes."
-msgstr "أعد التشغيل لتطبيق تغييراتك."
-
-#: roudix-switcher.py
-msgid "Your changes are applied."
-msgstr "تم تطبيق تغييراتك."
-
-#: roudix-switcher.py
-msgid "Gaming disabled"
-msgstr "الألعاب معطّلة"
-
-#: roudix-switcher.py
-#, python-brace-format
-msgid "{enabled}/{len} gaming apps enabled"
-msgstr "تم تفعيل {enabled}/{len} من تطبيقات الألعاب"
 
 #: roudix-switcher.py
 msgid "Shell"

@@ -23,6 +23,7 @@ VERSIONS = ["", "3.0", "2.1", "1.0"]
 class Samba:
     def __init__(self):
         self.app = ui.App("io.roudix.samba", width=680, height=640, icon="io.roudix.samba")
+        self.choosing, self.picker = False, None
         self.app.view = self.view
         self.shares, self.exports = core.load()
         self.services = core.load_services()
@@ -143,7 +144,7 @@ class Samba:
     def page_export(self):
         nodes = [
             self.field(tr("Share name"), "name"),
-            self.field(tr("Folder"), "path"),
+            self.field(tr("Folder"), "path", extra=[ui.button(tr("Browse"), self.browse_folder)]),
             self.switch(tr("Guest access (no password)"), "guest", rerender=True),
             self.switch(tr("Read only"), "readonly"),
             self.field(tr("Your Samba password (empty: unchanged)"), "password", password=True,
@@ -205,6 +206,37 @@ class Samba:
     def picked(self, value):
         self.form[self.pick_key] = value
         self.go("share")
+
+    def browse_folder(self):
+        """The desktop's file chooser; without a portal, the built-in list."""
+        if self.choosing:
+            return
+        self.choosing = True
+        form = self.form
+
+        def chosen(path):
+            form["path"] = path
+            if self.form is form:
+                self.go("export")
+
+        def ask():
+            try:
+                path = ui.choose_file(tr("Folder"), folder=True, start=form["path"] or None)
+            except Exception as e:  # noqa: BLE001 (no portal, no PyGObject)
+                print(f"roudix-samba: no desktop file chooser ({e})", file=sys.stderr)
+                self.picker = ui.Picker(self.app, chosen, choose=tr("OK"), start=form["path"] or None)
+                self.go("browse")
+            else:
+                if path and self.page == "export" and self.form is form:
+                    chosen(path)
+            finally:
+                self.choosing = False
+
+        # Daemon: a chooser left open must not keep the app alive.
+        threading.Thread(target=ask, daemon=True).start()
+
+    def page_browse(self):
+        return self.screen(tr("Folder"), self.picker.nodes(), back="export")
 
     def find_servers(self):
         self.pick(tr("Servers"), core.find_servers, "server")
