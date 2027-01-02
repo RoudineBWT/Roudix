@@ -15,6 +15,18 @@ tr = core.tr
 SELF = "@self@"
 
 
+def as_terminal(raw):
+    """A line as a terminal shows it: mkfs rewrites its progress with backspaces."""
+    out, pos = [], 0
+    for char in core.re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", raw.rstrip("\n").split("\r")[-1]):
+        if char == "\b":
+            pos = max(pos - 1, 0)
+        else:
+            out[pos:pos + 1] = char
+            pos += 1
+    return "".join(out).rstrip()
+
+
 class Disks:
     def __init__(self):
         import roudix_ui as ui  # not needed by the root helper
@@ -302,8 +314,7 @@ class Disks:
             with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                   text=True, errors="replace") as proc:
                 for raw in proc.stdout:
-                    line = core.re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", raw.rstrip("\n").split("\r")[-1])
-                    self.output.append(line)
+                    self.output.append(as_terminal(raw))
                     self.app.render()
             rc = proc.returncode
         except OSError as e:
