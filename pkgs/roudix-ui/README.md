@@ -27,8 +27,8 @@ installer and roudix-switcher.
 - **Wayland only.** Xfce and Cinnamon (X11) must keep the GTK apps. GNOME and KDE are untested.
 - The toolkit is **private, with no stable ABI**: a `nix flake update pollen` can
   break `host/main.cpp`. It is the only file to fix.
-- No dropdown; no window icon. Files and folders are chosen with `ui.Picker`
-  (drawn with the same widgets).
+- No dropdown; no window icon. Files and folders are chosen with `ui.choose_file`
+  (the XDG portal's chooser, not attached to the window), or `ui.Picker` without one.
 - The window cannot refuse to close: roudix-firewall only sends a notification
   when unsaved changes are lost.
 - It is compiled locally (no binary cache).

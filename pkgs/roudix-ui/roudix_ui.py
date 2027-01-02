@@ -10,6 +10,7 @@ changes. roudix-ui-host (host/main.cpp) does the drawing.
 """
 import json
 import os
+import secrets
 import subprocess
 import threading
 
@@ -121,8 +122,57 @@ class App:
         return proc.returncode
 
 
+def choose_file(title, *, folder=False, save_name=None, patterns=(), filter_name="", start=None):
+    """The desktop's own file chooser (XDG portal): the one of your file manager.
+
+    Blocks until it is closed, so call it from a thread. Returns the path, or None when cancelled.
+    Raises when there is no usable portal (fall back to Picker)."""
+    from gi.repository import Gio, GLib
+
+    context = GLib.MainContext.new()
+    context.push_thread_default()
+    subscription = bus = None
+    try:
+        bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        token = "roudix" + secrets.token_hex(8)
+        sender = bus.get_unique_name()[1:].replace(".", "_")
+        loop, answer = GLib.MainLoop.new(context, False), []
+
+        def response(*args):
+            answer.append(args[5].unpack())
+            loop.quit()
+
+        # Subscribed before the call, so that a quick answer is not missed.
+        subscription = bus.signal_subscribe(
+            "org.freedesktop.portal.Desktop", "org.freedesktop.portal.Request", "Response",
+            f"/org/freedesktop/portal/desktop/request/{sender}/{token}", None, Gio.DBusSignalFlags.NONE, response)
+        options = {"handle_token": GLib.Variant("s", token),
+                   "current_folder": GLib.Variant("ay", os.fsencode(start or os.path.expanduser("~")) + b"\0")}
+        if folder:
+            options["directory"] = GLib.Variant("b", True)
+        if save_name:
+            options["current_name"] = GLib.Variant("s", save_name)
+        if patterns:
+            options["filters"] = GLib.Variant("a(sa(us))", [(filter_name, [(0, p) for p in patterns])])
+        bus.call_sync("org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop",
+                      "org.freedesktop.portal.FileChooser", "SaveFile" if save_name else "OpenFile",
+                      GLib.Variant("(ssa{sv})", ("", title, options)), GLib.VariantType("(o)"),
+                      Gio.DBusCallFlags.NONE, -1, None)
+        loop.run()
+    finally:
+        if subscription is not None:
+            bus.signal_unsubscribe(subscription)
+        context.pop_thread_default()
+    code, results = answer[0]
+    if code == 1:
+        return None
+    if code != 0 or not results.get("uris"):
+        raise RuntimeError("the file chooser failed")
+    return Gio.File.new_for_uri(results["uris"][0]).get_path()
+
+
 class Picker:
-    """File or folder chooser built from the widgets above (the host has no native one).
+    """File or folder chooser built from the widgets above, for when choose_file() cannot be used.
 
     `on_pick` receives a path. With `accept` (a filter on file names), a click on a file picks it;
     without, the button `choose` picks the current folder. `filename` adds a name field: the

@@ -122,6 +122,10 @@ msgid "Restore these files?"
 msgstr ""
 
 #: roudix-transfer-noctalia.py roudix-transfer.py
+msgid "Roudix backup (.tar.gz, .zip)"
+msgstr ""
+
+#: roudix-transfer-noctalia.py roudix-transfer.py
 msgid "Save the archive"
 msgstr ""
 
@@ -340,8 +344,4 @@ msgstr ""
 
 #: roudix-transfer.py
 msgid "Creates a roudix-transfer folder inside the one you pick."
-msgstr ""
-
-#: roudix-transfer.py
-msgid "Roudix backup (.tar.gz, .zip)"
 msgstr ""

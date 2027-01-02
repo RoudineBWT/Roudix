@@ -18,6 +18,7 @@ else:  # run from a checkout
 import roudix_ui as ui
 
 tr, il = core.tr, core.il
+ARCHIVES = ("*.tar.gz", "*.tgz", "*.tar.xz", "*.tar.bz2", "*.tar", "*.zip")
 
 
 class Transfer:
@@ -31,6 +32,7 @@ class Transfer:
         self.page, self.picker, self.title = "home", None, ""
         self.message, self.error = "", False
         self.worker, self.source, self.rels, self.closed = None, None, [], False
+        self.choosing = False
 
     def go(self, page):
         self.page = page
@@ -42,7 +44,7 @@ class Transfer:
 
     @property
     def busy(self):
-        return self.worker is not None
+        return self.worker is not None or self.choosing
 
     # ── Screens ──────────────────────────────────────────────────────────
     def view(self):
@@ -60,7 +62,7 @@ class Transfer:
                              ui.row(ui.entry(getattr(self, attr), lambda v: setattr(self, attr, v), key=attr), *extra))
 
         nodes = []
-        if self.busy:
+        if self.worker:
             nodes.append(ui.label("…", "heading"))
         elif self.message:
             nodes.append(ui.label(self.message, "error" if self.error else "heading"))
@@ -101,7 +103,34 @@ class Transfer:
 
     # ── Actions ──────────────────────────────────────────────────────────
     def pick(self, title, on_pick, **kwargs):
-        self.title, self.message = title, ""
+        """Ask the desktop's file chooser; without a portal, the built-in list."""
+        if self.busy:
+            return
+        self.choosing, self.message = True, ""
+        self.app.render()
+
+        def ask():
+            try:
+                path = ui.choose_file(title, folder="choose" in kwargs and "filename" not in kwargs,
+                                      save_name=kwargs.get("filename"), filter_name=tr("Roudix backup (.tar.gz, .zip)"),
+                                      patterns=ARCHIVES if "accept" in kwargs else ())
+            except Exception as exc:  # noqa: BLE001 — no portal, no PyGObject...
+                print(f"roudix-transfer: no desktop file chooser ({exc})", file=sys.stderr)
+                self.choosing = False
+                return self.browse(title, on_pick, **kwargs)
+            self.choosing = False
+            if self.closed:
+                return
+            if path:
+                on_pick(path)
+            else:
+                self.app.render()
+
+        # Daemon: a chooser left open must not keep the app alive once its window is closed.
+        threading.Thread(target=ask, daemon=True).start()
+
+    def browse(self, title, on_pick, **kwargs):
+        self.title = title
         self.picker = ui.Picker(self.app, on_pick, **kwargs)
         self.go("pick")
 
