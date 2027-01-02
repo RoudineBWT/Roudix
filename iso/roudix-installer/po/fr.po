@@ -1101,8 +1101,8 @@ msgid ""
 "Formatted partitions will be erased. Partitions left on “Skip” are never "
 "touched."
 msgstr ""
-"Les partitions formatées seront effacées. Les partitions laissées sur « "
-"Ignorer » ne sont jamais modifiées."
+"Les partitions formatées seront effacées. Les partitions laissées sur "
+"« Ignorer » ne sont jamais modifiées."
 
 #: src/roudix_installer/pages/disk.py
 msgid "Assign mountpoints"
@@ -1662,8 +1662,8 @@ msgid ""
 "SMBus / RAM SKU aren't auto-detected — find them via \"i2cdetect -l\" and "
 "\"sudo dmidecode -t memory | grep 'Part Number'\"."
 msgstr ""
-"SMBus / SKU RAM ne sont pas détectés automatiquement — trouvez-les via « "
-"i2cdetect -l » et « sudo dmidecode -t memory | grep 'Part Number' »."
+"SMBus / SKU RAM ne sont pas détectés automatiquement — trouvez-les via "
+"« i2cdetect -l » et « sudo dmidecode -t memory | grep 'Part Number' »."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/questions.py
 #: src/roudix_installer/summary_rows.py
@@ -1771,8 +1771,8 @@ msgid ""
 msgstr ""
 "Crée un fichier swap aussi grand que ta RAM pour stocker l'image "
 "d'hibernation. Cela se fait en deux étapes : après le redémarrage, lance "
-"`sudo roudix-hibernation offset`, mets le nombre obtenu dans roudix.boot."
-"hibernation.swapFile.resumeOffset (local.nix) et reconstruis."
+"`sudo roudix-hibernation offset`, mets le nombre obtenu dans "
+"roudix.boot.hibernation.swapFile.resumeOffset (local.nix) et reconstruis."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/summary_rows.py
 msgid "Other systems"
@@ -1999,8 +1999,8 @@ msgid ""
 "Invalid username: use letters, digits, '_', '-' or '.', starting with a "
 "letter or '_' (max 32)."
 msgstr ""
-"Nom d'utilisateur invalide : utilisez des lettres, des chiffres, « _ », « - "
-"» ou « . », en commençant par une lettre ou « _ » (32 caractères max)."
+"Nom d'utilisateur invalide : utilisez des lettres, des chiffres, « _ », "
+"« - » ou « . », en commençant par une lettre ou « _ » (32 caractères max)."
 
 #: src/roudix_installer/pages/options.py src/roudix_installer/tui.py
 msgid ""
@@ -2111,9 +2111,9 @@ msgid ""
 "= false in local.nix to choose another desktop anyway."
 msgstr ""
 "ce GPU fait mal tourner les compositeurs Wayland, ou pas du tout : seuls "
-"Cinnamon et Xfce (sessions X11) sont proposés. Mets roudix.desktop."
-"forceCinnamonOnLegacyGpu = false dans local.nix pour choisir un autre bureau "
-"quand même."
+"Cinnamon et Xfce (sessions X11) sont proposés. Mets "
+"roudix.desktop.forceCinnamonOnLegacyGpu = false dans local.nix pour choisir "
+"un autre bureau quand même."
 
 #: src/roudix_installer/questions.py
 msgid ""
@@ -2148,7 +2148,7 @@ msgstr "Plugins OBS"
 msgid "Installation complete 🎉"
 msgstr "Installation terminée 🎉"
 
-#: src/roudix_installer/runner.py
+#: src/roudix_installer/runner.py src/roudix_installer/tui.py
 msgid "Error"
 msgstr "Erreur"
 
@@ -2180,8 +2180,8 @@ msgstr "Import : {count} fichier(s) lu(s) depuis {path} :"
 #, python-brace-format
 msgid "✓ imported {rel} (the wizard's version is kept as {rel}.installer.bak)."
 msgstr ""
-"✓ {rel} importé (la version de l'assistant est conservée en {rel}.installer."
-"bak)."
+"✓ {rel} importé (la version de l'assistant est conservée en "
+"{rel}.installer.bak)."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2391,8 +2391,8 @@ msgid ""
 "✓ hibernation: swap partition {device} found in hardware-configuration.nix "
 "(zram stays first in line)."
 msgstr ""
-"✓ hibernation : partition swap {device} trouvée dans hardware-configuration."
-"nix (zram reste en première ligne)."
+"✓ hibernation : partition swap {device} trouvée dans hardware-"
+"configuration.nix (zram reste en première ligne)."
 
 #: src/roudix_installer/runner.py
 #, python-brace-format
@@ -2560,6 +2560,10 @@ msgstr "effacé"
 #: src/roudix_installer/summary_rows.py
 msgid "custom disko"
 msgstr "disko custom"
+
+#: src/roudix_installer/summary_rows.py
+msgid "format"
+msgstr "formater"
 
 #: src/roudix_installer/summary_rows.py
 msgid "no partition assigned"
@@ -2899,9 +2903,6 @@ msgstr "Interrompu — l'installation est peut-être incomplète."
 msgid "Aborted — nothing was changed."
 msgstr "Abandonné — rien n'a été modifié."
 
-#~ msgid "format"
-#~ msgstr "formater"
-
 #~ msgid "Cancel"
 #~ msgstr "Annuler"
 
@@ -2953,9 +2954,9 @@ msgstr "Abandonné — rien n'a été modifié."
 #~ "in local.nix to choose another desktop anyway."
 #~ msgstr ""
 #~ "ce GPU fait mal tourner, voire pas du tout, les compositeurs Wayland, "
-#~ "donc Cinnamon (une session X11) est utilisé. Mettez roudix.desktop."
-#~ "forceCinnamonOnLegacyGpu = false dans local.nix pour choisir quand même "
-#~ "un autre bureau."
+#~ "donc Cinnamon (une session X11) est utilisé. Mettez "
+#~ "roudix.desktop.forceCinnamonOnLegacyGpu = false dans local.nix pour "
+#~ "choisir quand même un autre bureau."
 
 #~ msgid "Fedora kernel (nothing to enroll)"
 #~ msgstr "Kernel Fedora (rien à enregistrer)"

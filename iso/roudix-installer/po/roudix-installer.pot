@@ -2056,7 +2056,7 @@ msgstr ""
 msgid "Installation complete 🎉"
 msgstr ""
 
-#: src/roudix_installer/runner.py
+#: src/roudix_installer/runner.py src/roudix_installer/tui.py
 msgid "Error"
 msgstr ""
 
@@ -2411,6 +2411,10 @@ msgstr ""
 
 #: src/roudix_installer/summary_rows.py
 msgid "custom disko"
+msgstr ""
+
+#: src/roudix_installer/summary_rows.py
+msgid "format"
 msgstr ""
 
 #: src/roudix_installer/summary_rows.py

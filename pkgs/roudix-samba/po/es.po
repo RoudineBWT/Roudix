@@ -10,226 +10,226 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: roudix-samba.py
-msgid "Searching…"
-msgstr "Buscando…"
-
-#: roudix-samba.py
-msgid "Nothing found."
-msgstr "No se encontró nada."
-
-#: roudix-samba.py
-msgid "Shared folder"
-msgstr "Carpeta compartida"
-
-#: roudix-samba.py
-msgid "Share name"
-msgstr "Nombre del recurso"
-
-#: roudix-samba.py
-msgid "Folder"
-msgstr "Carpeta"
-
-#: roudix-samba.py
-msgid "Browse"
-msgstr "Examinar"
-
-#: roudix-samba.py
-msgid "Guest access (no password)"
-msgstr "Acceso de invitado (sin contraseña)"
-
-#: roudix-samba.py
-msgid "Read only"
-msgstr "Solo lectura"
-
-#: roudix-samba.py
-msgid "Your Samba password (empty: unchanged)"
-msgstr "Tu contraseña de Samba (vacío: sin cambios)"
-
-#: roudix-samba.py
-msgid "Turn on the Samba server to share this folder."
-msgstr "Activa el servidor Samba para compartir esta carpeta."
-
-#: roudix-samba.py
-msgid "OK"
-msgstr "OK"
-
-#: roudix-samba.py
-msgid "Samba share"
-msgstr "Recurso Samba"
-
-#: roudix-samba.py
-msgid "Name"
-msgstr "Nombre"
-
-#: roudix-samba.py
-msgid "Server (name or IP)"
-msgstr "Servidor (nombre o IP)"
-
-#: roudix-samba.py
-msgid "Mount point (empty: /mnt/name)"
-msgstr "Punto de montaje (vacío: /mnt/nombre)"
-
-#: roudix-samba.py
-msgid "User name"
-msgstr "Usuario"
-
-#: roudix-samba.py
-msgid "Password"
-msgstr "Contraseña"
-
-#: roudix-samba.py
-msgid "Password (empty: keep current)"
-msgstr "Contraseña (vacío: sin cambios)"
-
-#: roudix-samba.py
-msgid "Domain (optional)"
-msgstr "Dominio (opcional)"
-
-#: roudix-samba.py
-msgid "Mount on first access"
-msgstr "Montar al primer acceso"
-
-#: roudix-samba.py
-msgid "Automatic"
-msgstr "Automática"
-
-#: roudix-samba.py
-msgid "SMB version"
-msgstr "Versión SMB"
-
-#: roudix-samba.py
-msgid "Find"
-msgstr "Buscar"
-
-#: roudix-samba.py
-msgid "Servers"
-msgstr "Servidores"
-
-#: roudix-samba.py
-msgid "Shares"
-msgstr "Recursos"
-
-#: roudix-samba.py
-msgid "List"
-msgstr "Listar"
-
-#: roudix-samba.py
-msgid "Enter a user name, or use guest access."
-msgstr "Introduce un usuario o usa el acceso de invitado."
-
-#: roudix-samba.py
-msgid "Enter the password."
-msgstr "Introduce la contraseña."
-
-#: roudix-samba.py
-msgid "Roudix Samba"
-msgstr "Roudix Samba"
-
-#: roudix-samba.py
+#: roudix-samba-noctalia.py roudix-samba.py
 msgid "Apply"
 msgstr "Aplicar"
 
-#: roudix-samba.py
-msgid "Remote shares"
-msgstr "Recursos remotos"
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Roudix Samba"
+msgstr "Roudix Samba"
 
-#: roudix-samba.py
-msgid "Local shares"
-msgstr "Recursos locales"
-
-#: roudix-samba.py
-msgid "Services"
-msgstr "Servicios"
-
-#: roudix-samba.py
-msgid "Samba server"
-msgstr "Servidor Samba"
-
-#: roudix-samba.py
-msgid "Share folders from this PC (opens the Samba ports)"
-msgstr "Compartir carpetas desde este PC (abre los puertos de Samba)"
-
-#: roudix-samba.py
-msgid "Find servers on the network (Avahi, opens UDP 5353)"
-msgstr "Buscar servidores en la red (Avahi, abre UDP 5353)"
-
-#: roudix-samba.py
-msgid "Network discovery"
-msgstr "Detección de red"
-
-#: roudix-samba.py
-msgid "Manage your remote Samba shares"
-msgstr "Gestiona tus recursos Samba remotos"
-
-#: roudix-samba.py
-msgid "Remote share"
-msgstr "Recurso remoto"
-
-#: roudix-samba.py
-msgid "List remote shares"
-msgstr "Listar recursos remotos"
-
-#: roudix-samba.py
-msgid "Add remote share"
-msgstr "Añadir recurso remoto"
-
-#: roudix-samba.py
-msgid "Local share"
-msgstr "Recurso local"
-
-#: roudix-samba.py
-msgid "Share a local folder on your network via Samba"
-msgstr "Comparte una carpeta local en tu red con Samba"
-
-#: roudix-samba.py
-msgid "List local shares"
-msgstr "Listar recursos locales"
-
-#: roudix-samba.py
-msgid "Add local share"
-msgstr "Añadir recurso local"
-
-#: roudix-samba.py
+#: roudix-samba-noctalia.py roudix-samba.py
 msgid "configuration.nix does not import samba.local.nix: update Roudix first."
 msgstr ""
 "configuration.nix no importa samba.local.nix: actualiza Roudix primero."
 
-#: roudix-samba.py
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Services"
+msgstr "Servicios"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Samba server"
+msgstr "Servidor Samba"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Share folders from this PC (opens the Samba ports)"
+msgstr "Compartir carpetas desde este PC (abre los puertos de Samba)"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Find servers on the network (Avahi, opens UDP 5353)"
+msgstr "Buscar servidores en la red (Avahi, abre UDP 5353)"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Network discovery"
+msgstr "Detección de red"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Remote share"
+msgstr "Recurso remoto"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Manage your remote Samba shares"
+msgstr "Gestiona tus recursos Samba remotos"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "List remote shares"
+msgstr "Listar recursos remotos"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Add remote share"
+msgstr "Añadir recurso remoto"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Local share"
+msgstr "Recurso local"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Share a local folder on your network via Samba"
+msgstr "Comparte una carpeta local en tu red con Samba"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "List local shares"
+msgstr "Listar recursos locales"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Add local share"
+msgstr "Añadir recurso local"
+
+#: roudix-samba-noctalia.py roudix-samba.py
 msgid "Mounted"
 msgstr "Montado"
 
-#: roudix-samba.py
+#: roudix-samba-noctalia.py roudix-samba.py
 msgid "Not mounted"
 msgstr "Sin montar"
 
-#: roudix-samba.py
+#: roudix-samba-noctalia.py roudix-samba.py
 msgid "Open"
 msgstr "Abrir"
 
-#: roudix-samba.py
+#: roudix-samba-noctalia.py roudix-samba.py
 msgid "Edit"
 msgstr "Editar"
 
-#: roudix-samba.py
+#: roudix-samba-noctalia.py roudix-samba.py
 msgid "Remove"
 msgstr "Quitar"
 
-#: roudix-samba.py
+#: roudix-samba-noctalia.py roudix-samba.py
 msgid "No share yet."
 msgstr "Todavía no hay recursos."
 
-#: roudix-samba.py
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Remote shares"
+msgstr "Recursos remotos"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Local shares"
+msgstr "Recursos locales"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Name"
+msgstr "Nombre"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Find"
+msgstr "Buscar"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Server (name or IP)"
+msgstr "Servidor (nombre o IP)"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "List"
+msgstr "Listar"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Share name"
+msgstr "Nombre del recurso"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Mount point (empty: /mnt/name)"
+msgstr "Punto de montaje (vacío: /mnt/nombre)"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Guest access (no password)"
+msgstr "Acceso de invitado (sin contraseña)"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "User name"
+msgstr "Usuario"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Password"
+msgstr "Contraseña"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Password (empty: keep current)"
+msgstr "Contraseña (vacío: sin cambios)"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Domain (optional)"
+msgstr "Dominio (opcional)"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Mount on first access"
+msgstr "Montar al primer acceso"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Read only"
+msgstr "Solo lectura"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "SMB version"
+msgstr "Versión SMB"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Automatic"
+msgstr "Automática"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "OK"
+msgstr "OK"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Samba share"
+msgstr "Recurso Samba"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Folder"
+msgstr "Carpeta"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Your Samba password (empty: unchanged)"
+msgstr "Tu contraseña de Samba (vacío: sin cambios)"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Shared folder"
+msgstr "Carpeta compartida"
+
+#: roudix-samba-noctalia.py roudix-samba.py
 msgid "Applying…"
 msgstr "Aplicando…"
 
-#: roudix-samba.py
+#: roudix-samba-noctalia.py roudix-samba.py
 msgid "Done"
 msgstr "Hecho"
 
-#: roudix-samba.py
+#: roudix-samba-noctalia.py roudix-samba.py
 msgid "Failed"
 msgstr "Error"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Searching…"
+msgstr "Buscando…"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Nothing found."
+msgstr "No se encontró nada."
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Servers"
+msgstr "Servidores"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Shares"
+msgstr "Recursos"
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Enter a user name, or use guest access."
+msgstr "Introduce un usuario o usa el acceso de invitado."
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Enter the password."
+msgstr "Introduce la contraseña."
+
+#: roudix-samba-noctalia.py roudix-samba.py
+msgid "Turn on the Samba server to share this folder."
+msgstr "Activa el servidor Samba para compartir esta carpeta."
+
+#: roudix-samba.py
+msgid "Browse"
+msgstr "Examinar"
 
 #: roudix_samba_core.py
 msgid "Enter a name."
