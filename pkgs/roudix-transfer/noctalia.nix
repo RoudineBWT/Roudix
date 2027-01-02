@@ -18,6 +18,10 @@ stdenv.mkDerivation {
 
   installPhase = ''
     runHook preInstall
+    # Own icons, so the header also has one with `nix run`.
+    for icon in io.roudix.transfer.svg io.roudix.transfer-light.svg; do
+      install -Dm644 $icon $out/share/icons/hicolor/scalable/apps/$icon
+    done
     install -Dm644 roudix-transfer.py $out/lib/roudix-transfer/roudix_transfer.py
     install -Dm644 ${../../iso/roudix-installer/src/roudix_installer/import_local.py} \
       $out/lib/roudix-transfer/import_local.py
@@ -37,6 +41,7 @@ stdenv.mkDerivation {
   preFixup = ''
     gappsWrapperArgs+=(
       --set ROUDIX_UI_HOST ${lib.getExe roudix-ui-host}
+      --suffix XDG_DATA_DIRS : $out/share
       --prefix PATH : ${lib.makeBinPath [ git ]}
     )
   '';

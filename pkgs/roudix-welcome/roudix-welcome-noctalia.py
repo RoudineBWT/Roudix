@@ -39,9 +39,10 @@ class Welcome:
     def view(self):
         return getattr(self, "page_" + self.page)()
 
-    def item(self, title, subtitle, text, action, variant=None, enabled=True):
+    def item(self, title, subtitle, text, action, variant=None, enabled=True, icon=None):
         """One line of a list: title and subtitle on the left, a button on the right."""
-        return ui.card(ui.row(ui.column(ui.label(title, "heading"), ui.label(subtitle, "caption")),
+        lead = [ui.image(icon, 36)] if icon else []
+        return ui.card(ui.row(*lead, ui.column(ui.label(title, "heading"), ui.label(subtitle, "caption")),
                               ui.label("", grow=True),
                               ui.button(text, action, variant, enabled)))
 
@@ -53,19 +54,24 @@ class Welcome:
 
     def tab_welcome(self):
         def tile(e):
-            return self.item(e["title"], e["subtitle"], "→", lambda: core.launch(e["id"]))
+            return self.item(e["title"], e["subtitle"], "→", lambda: core.launch(e["id"]), icon=e["icon"])
 
-        nodes = [ui.card(ui.label(tr("Welcome to Roudix"), "heading"),
-                         ui.label(tr("NixOS, made simple. Made yours.")),
-                         ui.label(core.get_pretty_name(), "caption"))]
+        nodes = [ui.card(*map(ui.centered, (ui.image("roudix-logo", 96),
+                                            ui.label(tr("Welcome to Roudix"), "heading"),
+                                            ui.label(tr("NixOS, made simple. Made yours.")),
+                                            ui.label(core.get_pretty_name(), "caption"))))]
         nodes += [tile(e) for e in core.APPS]
         tools = [tile(e) for e in core.SYSTEM_APPS if core.shutil.which(e["id"])]
         if tools:
             nodes += [ui.label(tr("System tools"), "heading"), *tools]
+        # The GTK app uses Adwaita symbolic icons; the toolkit has its own glyphs.
+        glyphs = {core.DOCS_URL: "book", core.GITHUB_URL: "brand-github", core.RELEASES_URL: "star",
+                  core.ISSUES_URL: "bug", core.YOUTUBE_URL: "brand-youtube", core.DISCORD_URL: "brand-discord"}
         links = [(t, u) for t, _icon, u in core.LINKS if u]
         if links:
             nodes += [ui.label(tr("Resources"), "heading"),
-                      ui.row(*[ui.button(t, lambda u=u: self.open_uri(u)) for t, u in links])]
+                      ui.row(*[ui.button(t, lambda u=u: self.open_uri(u), glyph=glyphs.get(u))
+                               for t, u in links])]
         nodes.append(ui.card(ui.row(
             ui.column(ui.label(tr("Show at startup")), ui.label(tr("Show this window again on every login"), "caption")),
             ui.label("", grow=True),

@@ -37,7 +37,7 @@ def port_error_text(exc):
 
 class Firewall:
     def __init__(self):
-        self.app = ui.App("io.roudix.firewall", width=680, height=760)
+        self.app = ui.App("io.roudix.firewall", width=680, height=760, icon="io.roudix.firewall")
         self.app.view = self.view
         self.load()
         self.page = "home"

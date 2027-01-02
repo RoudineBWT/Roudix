@@ -23,7 +23,7 @@ ARCHIVES = ("*.tar.gz", "*.tgz", "*.tar.xz", "*.tar.bz2", "*.tar", "*.zip")
 
 class Transfer:
     def __init__(self, config_arg=None):
-        self.app = ui.App("io.roudix.Transfer", width=680, height=760)
+        self.app = ui.App("io.roudix.Transfer", width=680, height=760, icon="io.roudix.transfer")
         self.app.view = self.view
         self.cfg = core.config_dir(config_arg)
         saved = core.load_settings()

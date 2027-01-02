@@ -5,7 +5,7 @@ toolkit (the one behind Pollen and Luciole), instead of GTK.
 
 | File | Role |
 | --- | --- |
-| `roudix_ui.py` | what an app imports: `page`, `card`, `row`, `label`, `button`, `toggle`, `entry`, `segmented` |
+| `roudix_ui.py` | what an app imports: `page`, `card`, `row`, `label`, `button`, `toggle`, `entry`, `segmented`, `image`, `centered` |
 | `host/main.cpp` | `roudix-ui-host`, the window; talks JSON with Python over stdin/stdout |
 | `default.nix` | builds the host against the `pollen` flake input |
 | `roudix-ui.toml` | Noctalia and Pollen user template for the colors |

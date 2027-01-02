@@ -10,11 +10,15 @@
 #include "core/input/keybind_matcher.h"
 #include "core/text_clipboard.h"
 #include "core/timer_manager.h"
+#include "icons/icon_resolver.h"
 #include "render/animation/animation_manager.h"
+#include "render/backend/render_backend.h"
+#include "render/core/async_texture_cache.h"
 #include "render/gl_shared_context.h"
 #include "render/render_context.h"
 #include "render/scene/input_dispatcher.h"
 #include "ui/builders.h"
+#include "ui/controls/image.h"
 #include "ui/controls/input.h"
 #include "ui/controls/scroll_view.h"
 #include "ui/palette.h"
@@ -32,6 +36,8 @@
 #include <filesystem>
 #include <iostream>
 #include <map>
+#include <memory>
+#include <optional>
 #include <nlohmann/json.hpp>
 #include <poll.h>
 #include <stdexcept>
@@ -137,6 +143,7 @@ namespace {
         return;
       }
       auto& renderer = m_surface.renderTarget().renderer();
+      m_renderer = &renderer;
       if (m_dirty || !m_root) {
         build();
         layout = true;
@@ -186,6 +193,9 @@ namespace {
         header->addChild(ui::button({.glyph = "chevron-left", .variant = ButtonVariant::Ghost,
                                      .onClick = [back] { emit({{"type", "click"}, {"id", back}}); }}));
       }
+      if (const auto icon = m_spec.value("icon", ""); !icon.empty()) {
+        header->addChild(image(icon, 24.F));
+      }
       header->addChild(ui::label({.text = m_spec.value("title", "Roudix"),
                                   .font = {.size = Style::fontSizeHeader, .weight = FontWeight::SemiBold},
                                   .color = colorSpecFromRole(ColorRole::OnSurface),
@@ -214,6 +224,20 @@ namespace {
       m_root->addChild(std::move(column));
       m_surface.setSceneRoot(m_root.get());
       m_dispatcher.setSceneRoot(m_root.get());
+    }
+
+    // `source` is an icon name (looked up in the XDG icon directories) or a file path.
+    // A missing icon leaves a blank square, so rows stay aligned.
+    std::unique_ptr<Node> image(const std::string& source, float size) {
+      Image* view = nullptr;
+      auto node = ui::image({.out = &view, .fit = ImageFit::Contain, .width = size, .height = size});
+      const int pixels = static_cast<int>(size);
+      if (const auto path = m_icons.resolveImage(source, pixels); !path.empty()) {
+        // Decoded on a worker thread: redraw once it is there.
+        view->setAsyncReadyCallback([this] { m_surface.requestLayout(); });
+        view->setSourceFile(*m_renderer, path, {.targetSize = pixels, .mipmap = true});
+      }
+      return node;
     }
 
     // Unknown types become an empty box, so a newer roudix_ui.py does not crash an older host.
@@ -250,9 +274,14 @@ namespace {
         return ui::label({.text = text, .font = font, .color = colorSpecFromRole(role), .maxLines = 500,
                           .flexGrow = n.value("grow", false) ? 1.F : 0.F});
       }
+      if (type == "image") {
+        return image(n.value("source", ""), n.value("size", 32.F));
+      }
       if (type == "button") {
+        const auto glyph = n.value("glyph", "");
         const auto variant = n.value("variant", "secondary");
         return ui::button({.text = text,
+                           .glyph = glyph.empty() ? std::nullopt : std::optional<std::string>(glyph),
                            .enabled = enabled,
                            .variant = variant == "primary"       ? ButtonVariant::Primary
                                       : variant == "destructive" ? ButtonVariant::Destructive
@@ -341,6 +370,8 @@ namespace {
     WaylandConnection& m_connection;
     RenderContext& m_render;
     AnimationManager m_animations;
+    Renderer* m_renderer = nullptr;
+    IconResolver m_icons;
     ToplevelSurface m_surface;
     InputDispatcher m_dispatcher;
     ui::WindowControls m_controls;
@@ -382,7 +413,8 @@ namespace {
     }
   };
 
-  void run(WaylandConnection& connection, RenderContext& render, TextInputService& textInput, const std::string& appId) {
+  void run(WaylandConnection& connection, RenderContext& render, TextInputService& textInput,
+           AsyncTextureCache& images, const std::string& appId) {
     auto* display = connection.display();
     auto& clipboard = connection.extension<pollen::Clipboard>();
     Theme theme;
@@ -430,6 +462,7 @@ namespace {
                               {DeferredCall::wakeFd(), POLLIN, 0},
                               {commands.open ? STDIN_FILENO : -1, POLLIN, 0}};
       const auto clipboardFds = clipboard.addPollFds(fds);
+      const auto imageFds = images.addPollFds(fds);
       if (wl_display_flush(display) < 0) {
         if (errno != EAGAIN) {
           wl_display_cancel_read(display);
@@ -464,6 +497,7 @@ namespace {
         throw std::runtime_error("Wayland connection closed");
       }
       clipboard.dispatch(fds, clipboardFds);
+      images.dispatch(fds, imageFds);
       if (fds[2].revents & (POLLIN | POLLHUP)) {
         commands.read();
         if (!commands.open) {
@@ -495,10 +529,17 @@ int main(int argc, char** argv) {
     shared.initialize(connection.display());
     RenderContext render;
     render.initialize(shared);
+    // Declared before the window (in run), so it outlives the images that use it.
+    AsyncTextureCache images;
+    images.initialize(&shared);
+    render.setAsyncTextureCache(&images);
+    if (!shared.hasSharedContext()) {
+      images.setMakeCurrentCallback([&render] { render.backend().makeCurrentNoSurface(); });
+    }
     TextInputService textInput;
     connection.setTextInputService(&textInput);
     Input::setTextClipboard(&connection.extension<pollen::Clipboard>());
-    run(connection, render, textInput, appId);
+    run(connection, render, textInput, images, appId);
     Input::setTextClipboard(nullptr);
     connection.setTextInputService(nullptr);
   } catch (const std::exception& e) {

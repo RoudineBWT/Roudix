@@ -22,7 +22,7 @@ VERSIONS = ["", "3.0", "2.1", "1.0"]
 
 class Samba:
     def __init__(self):
-        self.app = ui.App("io.roudix.samba", width=680, height=640)
+        self.app = ui.App("io.roudix.samba", width=680, height=640, icon="io.roudix.samba")
         self.app.view = self.view
         self.shares, self.exports = core.load()
         self.services = core.load_services()

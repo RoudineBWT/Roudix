@@ -19,6 +19,7 @@
 
 ### ✨ Added
 
+- **Noctalia versions of the Roudix apps** · the Roudix logo and app icons in Welcome, and each app’s icon in the header of Samba, Firewall and Transfer.
 - **Umbriel · Pollen** (opt-in) · `roudix.desktop.shell = "pollen"` installs the [Pollen](https://github.com/noctalia-dev/pollen) desktop with its own Umbriel. Umbriel only, built from source.
 
 ---

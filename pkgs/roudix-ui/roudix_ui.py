@@ -34,8 +34,14 @@ def row(*nodes): return _node("row", nodes=list(nodes))
 def column(*nodes): return _node("column", nodes=list(nodes))
 def card(*nodes): return _node("card", nodes=list(nodes))
 def label(text, style="body", grow=False): return _node("label", text=text, style=style, grow=grow)
-def button(text, on_click, variant=None, enabled=True):
-    return _node("button", on_click, text=text, variant=variant, enabled=enabled)
+def image(source, size=32):
+    """An icon name (e.g. "io.roudix.store") or a file path, drawn in a size x size square."""
+    return _node("image", source=source, size=size)
+def centered(node):
+    return row(label("", grow=True), node, label("", grow=True))
+def button(text, on_click, variant=None, enabled=True, glyph=None):
+    """`glyph` is a Tabler icon name, drawn next to the text."""
+    return _node("button", on_click, text=text, variant=variant, enabled=enabled, glyph=glyph)
 def toggle(value, on_change, enabled=True):
     return _node("toggle", on_change, value=bool(value), enabled=enabled)
 def entry(value, on_change, *, placeholder=None, password=False, enabled=True, grow=True, key=None):
@@ -47,8 +53,9 @@ def segmented(options, value, on_change, enabled=True):
 
 
 class App:
-    def __init__(self, app_id, width=720, height=640):
+    def __init__(self, app_id, width=720, height=640, icon=None):
         self.app_id, self.width, self.height = app_id, width, height
+        self.icon = icon                # shown in the header
         self.view = None
         self._handlers = {}
         self._generation = 0
@@ -72,7 +79,7 @@ class App:
             return out
 
         result = {k: v for k, v in spec.items() if k not in ("nodes", "actions", "_back")}
-        result.update(type="render", width=self.width, height=self.height,
+        result.update(type="render", icon=self.icon or "", width=self.width, height=self.height,
                       actions=[walk(n) for n in spec["actions"]], nodes=[walk(n) for n in spec["nodes"]])
         if spec["_back"]:
             handlers["back"] = spec["_back"]
